@@ -1,0 +1,150 @@
+# MOTION.md — Hareket Sistemi
+
+Hareket bu uygulamada süs değil, **anlam** taşır: nereden nereye gittiğini, neyin değiştiğini, işlemin
+bittiğini söyler. Tema hareketle derinleşir: **mürekkep** (çizilen çizgiler), **varak** (altın parıltı),
+**cilt** (kapakların ağırlığı ve gölgesi), **mühür** (tamamlanan iş).
+
+## 1. İlkeler
+
+1. **Anlamlı:** her animasyon bir soruyu cevaplar (Nereye gitti? Ne değişti? Bitti mi?). Cevaplamıyorsa yok.
+2. **Hızlı ve kesilebilir:** arayüz animasyonları 140–360 ms. Kullanıcı animasyon bitmeden etkileşebilir, animasyon onu beklemez.
+3. **Bir görünüm, bir tören:** uzun (≥ 600 ms) "tören" animasyonları ekran başına en fazla bir tane,
+   ve çoğu **oturum başına bir kez** (sessionStorage ile).
+4. **Ağırlık hissi:** kitaplar hafif değildir. Kapaklar yaylı ama sönümlü hareket eder, zıplamaz.
+5. **60 fps:** sadece `transform`, `opacity`, `filter`, `clip-path`. Düzen (layout) özelliği animasyonu yok.
+   `will-change` sadece animasyon sırasında.
+6. **Azaltılmış harekete saygı:** §6.
+
+## 2. Kütüphaneler ve görev dağılımı
+
+| Araç | Ne için | Notlar |
+|---|---|---|
+| **Motion** (`motion/react`) | Bileşen düzeyi: giriş/çıkış (`AnimatePresence`), hover/basma, `layoutId` (sekme göstergesi, seçim), sayı animasyonu, sürükleme hareketleri | Varsayılan araç. Hafif işler için önce bu |
+| **GSAP** + `@gsap/react` (`useGSAP`) | Tören zaman çizelgeleri: giriş ekranı, siluet çizimi, mühür, köşebent çizimi. **Flip**: filtre/sıralama değişiminde ızgara yeniden dizilimi. **SplitText**: başlık harf animasyonları. **DrawSVG**: tek çizgi süslerin çizilmesi. **CustomEase**: eğri token'ları | Tüm eklentiler 2025'ten beri ücretsiz, `npm i gsap`. Eklentiler dinamik import ile sadece kullanan sayfada yüklenir |
+| **React `<ViewTransition>`** | Rota geçişleri ve **kart → detay kapak dönüşümü** (paylaşılan öğe) | Next.js 16 App Router'da çalışır (React 19.3). Desteklemeyen tarayıcıda animasyonsuz normal geçiş. Next sürümünde gerekiyorsa `experimental.viewTransition` açılır, Faz 5'te doğrulanır |
+| **WebGL (OGL veya çıplak shader)** | Sadece giriş ekranındaki **ebru** arka planı | Dinamik import, sekme gizliyken durur, DPR ≤ 1.5, düşük güçte/azaltılmış harekette statik WebP |
+| CSS | Basit geçişler (renk, kenar), iskelet parıltısı, odak halkası | |
+
+**Kullanılmayacaklar:** Lenis/yumuşak kaydırma (sanal liste ve uygulama hissiyle çatışır), Lottie
+(varlık üretimi gerektirir, SVG + GSAP yeterli), Three.js (gereksiz ağırlık), parallax kaydırma efektleri.
+
+## 3. Token'lar
+
+`lib/motion/tokens.ts` (Motion için) ve GSAP `CustomEase` kayıtları aynı değerleri paylaşır.
+
+**Süreler (ms):** `instant 80` · `fast 140` · `base 220` · `slow 360` · `deliberate 600` · `ceremony 1200`.
+Mobilde (`pointer: coarse`) arayüz süreleri ×0.85.
+
+**Eğriler:**
+| Ad | Değer | Kullanım |
+|---|---|---|
+| `quill` | `cubic-bezier(.22, 1, .36, 1)` | Varsayılan çıkış: girişler, açılmalar |
+| `silk` | `cubic-bezier(.65, 0, .35, 1)` | Yer değiştirmeler, sayfa geçişleri |
+| `ink` | `cubic-bezier(.16, 1, .3, 1)` | Çizgi çizimleri (DrawSVG), uzun törenler |
+| `press` | `cubic-bezier(.4, 0, .2, 1)` | Basma geri bildirimi |
+| `leaf` (yay) | `{ type: 'spring', stiffness: 380, damping: 34, mass: 0.9 }` | Kapak kalkması, sürükleme bırakma |
+| `tome` (yay) | `{ type: 'spring', stiffness: 220, damping: 28, mass: 1.2 }` | Ağır nesneler: detaya büyüyen kapak, raftan çekilen kitap |
+
+**Kademe (stagger):** liste girişlerinde 24 ms, en fazla 12 öğe (sonrakiler kademesiz). Asla tüm sayfa kademeli değil.
+
+## 4. İmza anlar (10)
+
+Her biri için azaltılmış hareket karşılığı §6'da.
+
+### İmza 1: Giriş kapısı (`/giris`)
+- Arka plan: koyu ceviz üstünde **ebru** desenleri çok yavaş akar (shader, altın ve lapis damarlar, %35 opaklık).
+- "İstanbul Kitaplığı" başlığı: SplitText ile harfler 40 ms kademeyle mürekkep gibi belirir, ardından
+  soldan sağa **varak parıltısı** geçer (maskeli gradyan, 900 ms).
+- Parola kutusu, köşebentlerin DrawSVG ile çizilmesiyle belirir (600 ms).
+- **Doğru parola:** şemse mühür ortada 90° döner, iki yarıya ayrılıp cilt kapağı gibi yanlara açılır
+  (clip-path), ana sayfa arkadan görünür (toplam ~1100 ms, tıklanınca atlanabilir).
+- **Yanlış parola:** kutu yatay 3 salınım (Motion, 320 ms), kenar mercan rengine döner.
+- Kullanılabilirlik: alan 400 ms içinde odaklanabilir olmalı, tören beklenmez.
+
+### İmza 2: Ana sayfa siluet ve sayılar
+- Oturumun ilk ziyaretinde başlık bandındaki İstanbul silueti (Ayasofya, Süleymaniye, Galata, Kız Kulesi)
+  DrawSVG ile soldan sağa çizilir (1400 ms, `ink`), sonra hafif varak dolgu.
+- Koleksiyon sayıları 0'dan değil, **son görülen değerden** yeni değere sayar (odometer, 600 ms).
+
+### İmza 3: Katalog yeniden dizilimi
+- Filtre/sıralama/arama değişince **ekrandaki** kartlar (en fazla 40) GSAP **Flip** ile yeni konumlarına
+  akar (`silk`, 360 ms), giren kartlar 0.96 → 1 ölçek + solma, çıkanlar solar (140 ms).
+  40'tan fazla kart değişiyorsa sadece çapraz solma.
+- Sanal liste ile uyum: Flip durumu `data-flip-id` ile değişiklikten hemen önce yakalanır, render sonrası `Flip.from`.
+- Sonuç sayısı odometer (220 ms).
+- Hızlı yazarken her tuşta Flip başlatılmaz: arama yazarken sadece solma, yazmayı bırakınca (250 ms) dizilim.
+
+### İmza 4: Kapak dokunuşu ve raftan çekme
+- Izgara kartı hover (fare): kapak `leaf` yayıyla 6px kalkar, işaretçiye göre en fazla 6° 3D eğim,
+  kapak üstünden çapraz **varak parıltısı** geçer (bir kez, 700 ms), köşebentler DrawSVG ile çizilir.
+- Raf görünümü: sırta dokunma → kitap raftan 24px dışarı kayar ve 90° dönerek kapağını gösterir (`tome`),
+  ikinci dokunuş detayı açar.
+
+### İmza 5: Kart → detay dönüşümü
+- `<ViewTransition name={'cover-' + id}>` hem kartta hem detayda. Kapak ızgaradaki yerinden detaydaki büyük
+  konumuna büyür. Detay içeriği (başlık, künye) 24 ms kademeyle 8px aşağıdan gelir.
+- Geri dönüşte ters yönde küçülür ve listedeki yerine oturur (kaydırma konumu korunmuş olmalı).
+
+### İmza 6: Sürükle-bırak kapısı (`/ekle`, PC)
+- Dosya pencereye girer girmez: ekran kenarlarında **zencerek** bordür DrawSVG ile çizilir (360 ms),
+  ortada şemse yavaşça "nefes alır" (ölçek 1 ↔ 1.04, 1600 ms döngü), metin: "Bırak, kapak olsun".
+- Bırakınca görsel bırakılan noktadan kapak çerçevesine uçar (`leaf`) ve kâğıt gibi oturur (hafif gölge açılması).
+- Yükleme ilerlemesi: kapak çevresinde ince altın halka dolar.
+
+### İmza 7: Mühür (kayıt tamam)
+- Kaydet → kapak üstüne şemse mühür iner (ölçek 1.4 → 1, 260 ms, `press`), mürekkep halkası dışa yayılıp
+  solar (420 ms). Ardından kapak küçülerek alt sekme çubuğundaki "Raflar" ikonuna (masaüstünde üst
+  çubuktaki "Raflar"a) doğru uçar ve ikon bir kez parlar: "kitaplığa girdi".
+- Android'de `navigator.vibrate(12)` (destek varsa).
+- Art arda modda tören kısa sürüm (mühür + halka, uçuş yok, toplam 400 ms).
+
+### İmza 8: Kâtip yazıyor (`/katip`)
+- Bekleme göstergesi: divit ucundan çıkan mürekkep izi kıvrılarak bir satır çizer (DrawSVG döngü).
+- Yanıt akışla gelir, metin kelime kelime belirir (opaklık, kayma yok).
+- Önerilen kitap kartları sırayla (80 ms kademe) "raftan çekilir": soldan 16px kayarak ve dönerek gelir.
+
+### İmza 9: Mekân & Raf (`/mekan`)
+- Salon seçilince rafları sırayla **kandil ışığıyla** aydınlanır (radyal altın parıltı, 40 ms kademe).
+- Rafa tıklayınca o raftaki kitap sırtları soldan sağa dizilir (24 ms kademe, en fazla 30).
+- Kitap detayından "Rafta göster" ile gelince ilgili raf 2 kez yumuşakça nabız atar.
+
+### İmza 10: Gezinti iskeleti
+- Rota geçişleri: `<ViewTransition>` ile içerik çapraz solma + 8px dikey kayma (220 ms).
+- Sekme göstergesi (masaüstü altın çizgi, mobil altın ikon zemini) `layoutId` ile sekmeler arasında kayar.
+- Alt sayfalar (vaul) yerel hissiyatla, yay ile açılır ve sürüklenerek kapanır.
+- Bildirimler alttan 12px kayarak, sağa kaydırılarak kapanır.
+
+## 5. Mikro etkileşimler (her yerde)
+
+- Düğme basma: 0.98 ölçek (`press`, 80 ms). Birincil düğmede hover'da varak parıltısı (CSS).
+- Onay kutusu: tik işareti DrawSVG ile çizilir (140 ms).
+- Çip ekleme/çıkarma: genişlik yerine ölçek + solma, komşular `layout` ile kayar.
+- Akordeon/filtre bölümleri: yükseklik yerine `grid-template-rows: 0fr → 1fr` geçişi (CSS) veya Motion `layout`.
+- Arama kutusu odak: genişleme (masaüstü) + altın kenar.
+- Sonuç vurguları (`mark`): yeni arama sonucunda alt çizgi soldan sağa çizilir (180 ms), sadece ilk 20 sonuçta.
+
+## 6. Azaltılmış hareket (`prefers-reduced-motion: reduce`)
+
+`lib/motion/useReducedMotion` + CSS medya sorgusu. Kural: **hareket yok, değişim var.**
+
+| Öğe | Azaltılmış hali |
+|---|---|
+| Ebru shader | Statik WebP görsel |
+| SplitText / DrawSVG törenleri | Son hâli doğrudan, 150 ms solma |
+| Flip yeniden dizilim | Anında yeni düzen, 120 ms solma |
+| 3D eğim, varak parıltısı | Yok, sadece gölge değişimi |
+| Kart → detay dönüşümü | 150 ms çapraz solma |
+| Mühür | Mühür ikonu solarak belirir, uçuş yok |
+| Kâtip mürekkep göstergesi | Statik "Kâtip yazıyor…" metni |
+| Odometer | Doğrudan yeni sayı |
+
+Uygulama içi ayar: Ayarlar → "Animasyonları azalt" (sistem ayarından bağımsız açılabilir).
+
+## 7. Performans bütçesi
+
+- Ana pakete GSAP çekirdeği dahil olabilir (~25 KB gz). Eklentiler (Flip, SplitText, DrawSVG, CustomEase)
+  ve shader **sadece kullanan rotada** dinamik yüklenir.
+- Düşük güçlü cihaz sezgisi (`navigator.hardwareConcurrency <= 4` veya `deviceMemory <= 4`) → shader statik,
+  3D eğim kapalı, Flip eşiği 20 karta düşer.
+- Sekme görünmezken (`visibilitychange`) döngüsel animasyonlar durur.
+- Her imza an Chrome DevTools Performance'ta 4× CPU yavaşlatmada 60 fps'e yakın kalmalı. Faz 10'da ölçülür.

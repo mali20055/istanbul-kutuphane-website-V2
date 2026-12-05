@@ -1,0 +1,249 @@
+# PRODUCT.md — Ürün Tanımı
+
+## 1. Amaç
+
+Kullanıcının fiziksel İstanbul kitaplığını (2.317+ kitap) yöneten, telefona uygulama gibi kurulan,
+profesyonel kalitede bir web uygulaması. Kullanıcının kendi değerlendirmesiyle mevcut site "1/10".
+Hedef "10/10": her ekran bir ürün tasarımcısının imzasını taşıyacak kadar özenli, arama hiç yanılmayan,
+ekleme akışı telefonda 30 saniyede biten bir uygulama.
+
+Bu uygulama Android uygulamasının (`istanbul-kutuphane-V2`) **yerini alır**. Android'deki işlevlerin
+web karşılıkları:
+
+| Android uygulamasında | Web'de |
+|---|---|
+| Kitap listesi + arama + filtre + sıralama | Katalog (`/katalog`): baştan tasarlanmış arama motoruyla |
+| Kitap ekle (kamera/galeri + kırp) | Kitap ekle (`/ekle`): PC'de sürükle-bırak/yapıştır, telefonda kamera |
+| Kitap detayı, düzenle, sil | Detay (`/kitap/[id]`), düzenle, **çöp kutusu** (geri alınabilir silme) |
+| Barkod okuma | Sonra (v1.1): `BarcodeDetector` destekleyen tarayıcılarda |
+| İstatistikler | Sonra (Faz 11) |
+| Çevrimdışı kayıt kuyruğu | PWA + Firestore kalıcı önbellek (`PWA.md`) |
+
+## 2. Kullanıcılar ve kullanım anları
+
+Kullanıcı: kitaplığın sahibi ve ortak parolayı bildiği birkaç kişi (aile vb.). Hepsi aynı yetkiye sahip.
+
+Tasarımın çözmesi gereken **gerçek anlar**:
+
+1. **Sahafta / kitap fuarında, telefonda:** Elinde bir kitap var. "Bende var mı?" Tek elle, zayıf
+   sinyalde, 3 saniyede cevap. → Açılışta arama kutusu hazır, çevrimdışı katalog, yazım hatasına
+   toleranslı arama, sonuçta kapak görseli (görerek teyit).
+2. **Evde, rafın önünde, telefonda:** Belli bir kitabı fiziksel olarak bulmak. → Detayda raf konumu
+   büyük ve net, Mekân & Raf planında konum.
+3. **Evde, masada, PC'de:** Yeni alınan 10 kitabı sisteme girmek. Kapaklar başka bir yerde
+   çekilmiş/taranmış dosyalar. → Sürükle-bırak, art arda ekleme modu ("Kaydet ve yenisini ekle"),
+   klavye kısayolları, otomatik tamamlama.
+4. **Evde, kanepede, telefonda:** Yeni aldığı kitabı kameraya çekip eklemek. → Kamera doğrudan açılır,
+   kırpma parmakla kolay, form tek elle doldurulur.
+5. **Gezinti:** Koleksiyonu keyifle dolaşmak, bir yazarın tüm kitaplarına, bir yayınevinin serisine,
+   bir on yıla göz atmak. → Yazar/yayınevi tıklanabilir, filtreler, raf görünümü, keşif şeritleri.
+6. **Bakım:** Kapağı eksik 141 kitabı tamamlamak, raf bilgilerini toplu girmek. → "Kapak eksik" akıllı
+   filtresi, çoklu seçim + "Rafa ata".
+
+## 3. Kapsam
+
+**v1 (bu yol haritası, Faz 0–10):**
+- Tek parolalı giriş, kalıcı oturum
+- Katalog: arama, filtre, sıralama, 3 görünüm (kapak ızgarası, liste, ahşap raf)
+- Kitap detay, düzenleme, çöp kutusu
+- Kitap ekleme (PC sürükle-bırak/yapıştır/dosya seç, telefon kamera/galeri, kırpma, sıkıştırma, mükerrer uyarısı)
+- Raf konumu ve etiketler (isteğe bağlı alanlar), salon/raf tanımlama, toplu atama
+- Mekân & Raf Planı (kullanıcının tanımladığı salon ve raflarla)
+- Kütüphane Kâtibi (yapay zekâ ile konu araması, sadece koleksiyondaki kitaplardan öneri)
+- PWA: kurulum, çevrimdışı katalog, güncelleme bildirimi
+- Ayarlar: parola değiştir, çıkış, tema (koyu/açık), çöp kutusu, dışa aktar (CSV/JSON)
+
+**v1.1 / sonra:**
+- İstatistik ekranı (Faz 11)
+- Barkod/ISBN ile ön doldurma (Google Books / Open Library)
+- Android'den Web Share Target (galeriden "Paylaş → Kitaplık" ile kapak gönderme)
+
+**Kapsam dışı:** çoklu kullanıcı/rol, ödünç takibi, sosyal özellikler, e-ticaret.
+
+## 4. Rotalar ve bilgi mimarisi
+
+| Rota | Ekran | Navigasyonda adı |
+|---|---|---|
+| `/giris` | Parola ekranı | — |
+| `/` | Giriş & Rehber (ana sayfa) | Giriş |
+| `/katalog` | Dijital Raflar | Raflar |
+| `/kitap/[id]` | Kitap detayı | — |
+| `/kitap/[id]/duzenle` | Kitap düzenle | — |
+| `/ekle` | Kitap ekle | (orta "+" düğmesi) |
+| `/katip` | Kütüphane Kâtibi (AI) | Kâtip |
+| `/mekan` | Mekân & Raf Planı | Plan |
+| `/ayarlar` | Ayarlar, çöp kutusu, dışa aktar | (menü) |
+| `/istatistik` | İstatistik (Faz 11) | — |
+
+**Navigasyon:**
+- Masaüstü (≥1024px): üst çubuk: logo, Giriş · Raflar · Kâtip · Plan, sağda büyük arama tetikleyici
+  (`/` veya `Ctrl+K`), "Kitap Ekle" birincil düğmesi, ayarlar menüsü.
+- Mobil (<1024px): alt sekme çubuğu: Giriş · Raflar · **(+)** · Kâtip · Plan. Ortadaki "+" düğmesi
+  öne çıkar, `/ekle`'yi açar. Üstte ince başlık + arama ikonu. Güvenli alan (safe-area) payları.
+
+Katalog durumu (arama sorgusu, filtreler, sıralama, görünüm, kaydırma konumu) **URL'de** tutulur.
+Geri tuşu her zaman beklenen yere döner. Detaydan geri gelince liste aynı kaydırma konumunda olur.
+
+## 5. Ekranlar
+
+Her ekran için yükleniyor, boş, hata ve çevrimdışı durumları tasarlanır. Aşağıdaki "Kabul" maddeleri
+fazların bitmiş sayılması için şarttır.
+
+### 5.1 `/giris` — Parola ekranı
+
+- Tek alan: **parola**. (Arka planda sabit bir e-posta hesabıyla Firebase'e girilir, `FIREBASE.md` §4.)
+- Göster/gizle düğmesi, Enter ile gönder, yanlışta sarsılma + "Parola yanlış" mesajı, çok denemede
+  Firebase'in bekletme mesajının Türkçesi.
+- Başarılı girişte oturum kalıcıdır (cihaz başına bir kez parola).
+- Görsel: temanın en iddialı anı burada olabilir (`MOTION.md` İmza 1). Ama 1,5 saniyede kullanılabilir olmalı.
+- **Kabul:** yanlış parolada veri okunamaz. Doğru parolada `/`'a yönlenir. Sayfa yenilenince oturum
+  sürer. Çıkış yapınca önbellekteki veri ekranda kalmaz.
+
+### 5.2 `/` — Giriş & Rehber (ana sayfa)
+
+Amaç: hızlı başlangıç noktası. Pazarlama sayfası değil, kitaplığın kapısı.
+
+İçerik (yukarıdan aşağı):
+1. **Büyük arama kutusu**, odakta değil ama tek dokunuşla açılır. Yazınca katalog sonuçlarına geçer.
+2. **Koleksiyon özeti:** canlı sayılar (toplam kitap, bu ay eklenen, kapağı eksik). Uydurma rakam yok.
+3. **Son eklenenler** şeridi (yatay, kapaklarla). Eski kayıtlarda tarih olmadığı için sadece tarihi olanlar.
+4. **Raftan bir kitap:** her açılışta rastgele bir kitap. Keşif hissi verir.
+5. **Salonlar:** kullanıcı salon tanımladıysa salon kartları. Tanımlamadıysa tek satırlık davet:
+   "Salon ve rafları tanımla →".
+6. **Bakım kartı:** "141 kitabın kapağı eksik" gibi. Tıklayınca ilgili akıllı filtreyle katalog açılır.
+
+Hızlı eylemler: "Kitap Ekle", "Kâtibe sor".
+- **Kabul:** ana sayfa 390px'te kaydırmadan aramaya ve "Kitap Ekle"ye erişilir. Tüm sayılar canlı veriden gelir.
+
+### 5.3 `/katalog` — Dijital Raflar (uygulamanın kalbi)
+
+**Arama çubuğu** (yapışkan): anlık sonuç (her tuşta, debounce yok, < 50 ms). Sorgu dili ipuçları
+(`SEARCH.md` §5): `yazar:`, `yayınevi:`, `yıl:1990-2000`, `"tam ifade"`, `-hariç`. Sağda temizle (×).
+Son 8 arama hatırlanır (cihazda).
+
+**Sonuç başlığı:** "1.618 kitap" (sayı animasyonlu). Gevşetilmiş aramada açıklama: "Tüm kelimeleri
+içeren kitap yok, en yakın sonuçlar gösteriliyor".
+
+**Filtreler** (masaüstünde sol panel, mobilde alt sayfa (bottom sheet); seçili olanlar çip olarak):
+- Yazar (aranabilir çoklu seçim, kitap sayılarıyla)
+- Yayınevi (aranabilir çoklu seçim, sayılarla)
+- Yayın yılı (aralık kaydırıcı + on yıl histogramı)
+- Ebat (gruplu: cep < 20 cm, orta 20–24 cm, büyük 24–30 cm, albüm > 30 cm, ham değerler alt seçenek)
+- Raf / Salon (tanımlıysa)
+- Etiketler (tanımlıysa)
+- Akıllı filtreler: **Kapak eksik**, **Raf atanmamış**, **Açıklaması olan**, **Son 30 günde eklenen**
+- Sayfa sayısı aralığı, fiyat/değer aralığı (açılır "Diğer" bölümünde)
+
+Her filtre seçeneğinin yanında **mevcut sonuç kümesindeki** sayı yazar (faceted). Sıfır sonuç
+verecek seçenekler soluk ama seçilebilir değildir.
+
+**Sıralama:** İlgi (arama varken varsayılan) · Ad A→Z (varsayılan, Türkçe sıralama) · Ad Z→A ·
+Yazar A→Z · Yayın yılı (yeni→eski / eski→yeni) · Eklenme (yeni→eski) · Sayfa sayısı · Alış fiyatı ·
+Güncel değer.
+
+**Görünümler** (seçim cihazda hatırlanır):
+1. **Kapak ızgarası** (varsayılan): kapak + ad + yazar + yıl. Masaüstü 6–7 sütun, tablet 4, mobil 2 (veya 3 sıkı).
+2. **Liste:** küçük kapak + ad + yazar + yayınevi + yıl + raf. Masaüstünde sütun başlığına tıklayarak sıralama.
+3. **Ahşap raf:** kitaplar sırt sırta, rafta. Sırt rengi kapaktan türetilir (`DESIGN.md` §8.3). Gezinti/keyif görünümü.
+
+**Eşleşme vurgusu:** arama varken ad/yazar içinde eşleşen kısım altın altı çizgiyle vurgulanır
+(Türkçe katlamadan bağımsız doğru konumda).
+
+**Çoklu seçim:** uzun basma (mobil) veya kart köşesindeki onay kutusu / Shift+tık (masaüstü).
+Seçim çubuğu: "12 kitap seçildi · Rafa ata · Etiket ekle · Dışa aktar · Çöp kutusuna taşı".
+
+**Performans:** 2.300+ kitap `@tanstack/react-virtual` ile sanal listede. Kapaklar küçük görselden
+(`thumbUrl`) tembel yüklenir, yer tutucu kapak sanatı (`BookCoverArt`, mevcut bileşen geliştirilir)
+yükleme sırasında ve kapak eksikse görünür.
+
+- **Kabul:** `docs/reference/search-golden-queries.json`'daki tüm sorgular geçer. 390px'te filtre
+  sayfası başparmakla kullanılır. Geri tuşu filtre durumunu korur. Kaydırma 60 fps.
+  Çevrimdışıyken son senkronize katalogla tam çalışır.
+
+### 5.4 `/kitap/[id]` — Kitap detayı
+
+- Büyük kapak (dokununca tam ekran, yakınlaştırılabilir). Kapak yoksa kapak sanatı + "Kapak ekle" düğmesi.
+- Ad (büyük, display font), yazar(lar) (her biri tıklanabilir → katalogda o yazar), yayınevi (tıklanabilir), yıl.
+- **Raf konumu**: büyük ve net ("Salon A · Raf A-03"). Tıklayınca planda gösterir. Yoksa "Raf ata".
+- Künye tablosu: sayfa, ebat, alış fiyatı, güncel değer (değer artışı yüzdesiyle), eklenme tarihi, kayıt no.
+- Açıklama/not (yoksa bölüm hiç görünmez; "AÇIKLAMA YOK" metni asla gösterilmez).
+- Etiketler.
+- "Aynı yazardan", "Aynı yayınevinden" şeritleri.
+- Eylemler: Düzenle · Rafa ata · Paylaş (künye metni) · Çöp kutusuna taşı (onaylı, 10 sn "Geri al").
+- Önceki/sonraki kitap (katalogdaki mevcut sıraya göre). Masaüstünde ← → tuşlarıyla.
+- Katalogdan gelişte kapak, karttan detaya **akışkan geçişle** büyür (`MOTION.md` İmza 5).
+- **Kabul:** derin link çalışır (`/kitap/2812793` doğrudan açılır). Silinen kitap linki "Bu kitap
+  çöp kutusunda: Geri yükle" gösterir.
+
+### 5.5 `/ekle` ve `/kitap/[id]/duzenle` — Form
+
+Ayrıntı: `ADD_BOOK.md`. Özet:
+- Kapak alanı en üstte. PC'de sürükle-bırak bölgesi + "Dosya seç" + Ctrl+V ile yapıştır. Telefonda
+  "Kamerayla çek" (doğrudan arka kamera) + "Galeriden seç". Ardından kırp/döndür.
+- Alanlar: **Kitap adı*** · Yazar(lar) · Yayınevi (otomatik tamamlama) · Yayın yılı · Sayfa · Ebat
+  (sık kullanılan ebat çipleri) · Alış fiyatı · Güncel değer · Raf (seçim) · Etiketler · Açıklama/Not.
+- Kitap adı yazılırken **mükerrer kontrolü**: "Bu kitap zaten olabilir" + benzer kitapların kapakları.
+- "Kaydet" ve "Kaydet ve yenisini ekle". Masaüstünde `Ctrl+Enter`.
+- Kaydedilmemiş değişiklikle çıkmaya çalışınca onay.
+- **Kabul:** telefonda kameradan kayda kadar < 30 sn mümkün. PC'de bir dosyayı sürükleyip bırakmak
+  kapağı yükler. Yükleme başarısızsa veri kaybolmaz, yeniden dene sunulur.
+
+### 5.6 `/katip` — Kütüphane Kâtibi (yapay zekâ)
+
+- Doğal dille konu sorusu: "Boğaziçi yalılarıyla ilgili ne var?", "Bizans surları hakkında kitaplarım".
+- Kâtip **sadece koleksiyondaki kitaplardan** önerir. Her öneri gerçek bir kitap kartıdır (tıklanır),
+  yanında 1 cümle "neden" açıklaması. Uydurma kitap asla gösterilmez (sunucu ID'leri doğrular).
+- Yanıt akışla (streaming) gelir, kâtip "yazıyor" hissi (`MOTION.md` İmza 8).
+- Örnek soru çipleri gerçek koleksiyondan türetilir (sabit uydurma liste değil).
+- Mimari ve sınırlar: `ARCHITECTURE.md` §9. Açıklamaların çoğu boş olduğu için Kâtip ağırlıkla
+  ad/yazar/yayınevi/yıl üzerinden akıl yürütür. Bu sınır arayüzde dürüstçe belirtilir.
+- **Kabul:** cevapta koleksiyonda olmayan kitap yok. Giriş yapmamış istek 401 alır. API anahtarı istemcide görünmez.
+
+### 5.7 `/mekan` — Mekân & Raf Planı
+
+- Kullanıcı **salonları** (ad, kat, açıklama, renk) ve **rafları** (kod: "A-03", salon, sıra, not) tanımlar.
+- Plan görünümü: salonlar şematik kartlar/bloklar halinde (gerçek kat planı çizimi v1'de yok; şematik,
+  sürükle-bırakla sıralanabilir ızgara). Her rafta kitap sayısı ve doluluk.
+- Bir rafa tıklayınca: o raftaki kitaplar (katalog filtresiyle). Kitap detayından gelince ilgili raf vurgulu.
+- Boş durum (hiç tanım yokken): açıklayıcı illüstrasyon + "İlk salonu ekle".
+- Toplu atama: katalogda çoklu seçim → "Rafa ata", ayrıca raf sayfasında "Bu rafa kitap ekle"
+  (arama ile seç).
+- **Kabul:** raf kodu değişince kitaplardaki referans bozulmaz (ID ile bağlı, `DATA.md` §5).
+
+### 5.8 `/ayarlar`
+
+- Görünüm: koyu (varsayılan) / açık / sistem.
+- Parolayı değiştir (eski parola + yeni parola ×2). Bilgi: "Diğer cihazlar en geç 1 saat içinde çıkış yapar."
+- Çıkış yap.
+- Çöp kutusu: listele, geri yükle, kalıcı sil (ayrı onay).
+- Dışa aktar: tüm katalog CSV (Excel'de Türkçe karakterler bozulmadan, UTF-8 BOM) ve JSON.
+- Uygulama hakkında: sürüm, son senkronizasyon zamanı, önbelleği yenile.
+
+## 6. Ortak davranışlar
+
+- **Bildirimler (toast):** alt ortada (mobil) / sağ altta (masaüstü). Geri alınabilir işlemlerde "Geri al" düğmesi.
+- **Çevrimdışı:** üstte ince şerit "Çevrimdışısın, son senkronize katalog gösteriliyor". Yazma
+  işlemleri Firestore tarafından kuyruğa alınır. Kapak yüklemesi çevrimiçi olunca devam eder (`ADD_BOOK.md` §7).
+- **Klavye kısayolları (masaüstü):** `/` veya `Ctrl+K` arama · `N` yeni kitap · `G` sonra `R` raflar ·
+  `Esc` kapat · detayda `←`/`→` · `E` düzenle. `?` kısayol listesini açar.
+- **Yükleniyor:** iskelet (skeleton) ekranlar, altın parıltı. 300 ms'den kısa yüklemelerde iskelet gösterilmez.
+- **Hata:** insan diliyle mesaj + "Tekrar dene". Teknik ayrıntı sadece konsolda.
+
+## 7. Görüntüleme kuralları (veri → ekran)
+
+Verinin %97'si BÜYÜK HARF girilmiş. Veri değiştirilmez, görüntüleme katmanı düzenler:
+
+- **Kitap adı:** `formatTitle()` → Türkçe kurallarla başlık düzeni ("TARİHİN AYNASINDA İSTANBUL HAYATI"
+  → "Tarihin Aynasında İstanbul Hayatı"). İstisnalar: Roma rakamları (XIX, II), kısaltmalar (T.C., İBB,
+  İTO, YKY, TBMM), "ve/ile/ya da/de/da/ki" küçük kalır (ilk kelime hariç), kesme sonrası ek küçük
+  ("İstanbul'un"). Ayarlarda "Özgün yazımı göster" seçeneği var.
+- **Yazar:** aynı kural. Birden fazla yazar virgül, tire veya "&" ile ayrılmışsa ayrı tıklanabilir
+  bağlantılar. "KOLLEKTİF" → "Kollektif" (soluk renkte).
+- **Yayınevi:** aynı kural. "YAYINEVİ BİLGİSİ YOK" → gösterilmez.
+- **Açıklama:** "AÇIKLAMA YOK" veya boşsa bölüm gizlenir.
+- **Yıl:** 0 ise "—". 2026'dan büyükse (veri hatası, örn. 2055) uyarı rozeti (sadece detayda).
+- **Para:** `₺1.162,50` (tr-TR). Değer artışı: "+%55".
+- **Ebat:** veri olduğu gibi ("13,5x19,5 cm"), filtrede gruplanır.
+- **Sayı:** `2.317`.
+
+`formatTitle` saf bir fonksiyon olarak `lib/format/` altında, birim testleriyle (en az 30 gerçek örnek).

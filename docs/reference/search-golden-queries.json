@@ -1,0 +1,431 @@
+{
+  "kaynak": "Firestore yedeği 2026-07-24 (2.317 kitap). Sayılar canlı veride artabilir: testler \"en az\" ve \"mutlaka içermeli\" ile yazılmalı.",
+  "sorgular": [
+    {
+      "query": "bizans",
+      "neyiTestEder": "Tek kelime; uygulama sadece adı tam 'BİZANS' olanı gösteriyordu",
+      "beklenenEnAz": 53,
+      "mutlakaIcermeli": [
+        {
+          "id": "189966",
+          "title": "BİZANS YIKILIYOR TARİHİ ROMANLAR SERİSİ.3"
+        },
+        {
+          "id": "297789",
+          "title": "YABANCILARIN GÖZÜYLE BİZANS İSTANBUL'U"
+        },
+        {
+          "id": "418163",
+          "title": "TOPKAPI SARAYI VE ÇEVRESİNİN BİZANS DEVRİ ARKEOLOJİSİ"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 53
+    },
+    {
+      "query": "beyoglu",
+      "neyiTestEder": "Tek kelime + Türkçe karakter (ğ) + kesme işareti (BEYOĞLU'NDAN)",
+      "beklenenEnAz": 37,
+      "mutlakaIcermeli": [
+        {
+          "id": "1114612",
+          "title": "PERA'DAN BEYOĞLU'NA İSTANBUL'UN LEVANTEN VE AZINLIK SEMTİNİN HİKAYESİ"
+        },
+        {
+          "id": "1128602",
+          "title": "ESKİ İNSANLAR ESKİ EVLER 19. YÜZYIL SONUNDA BEYOĞLU'NUN SOSYAL TOPOĞRAFYASI"
+        },
+        {
+          "id": "1247066",
+          "title": "İSTANBUL'UN İMGESİ BEYOĞLU'NUN SİMGESİ HÜSEYİN AVNİ DEDE İÇİN 30.000 İMZA"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 42
+    },
+    {
+      "query": "istanbul",
+      "neyiTestEder": "Çok sonuçlu sorgu; 50 sınırı ve erken durma olmamalı",
+      "beklenenEnAz": 1617,
+      "mutlakaIcermeli": [
+        {
+          "id": "108098",
+          "title": "ALTINKUM VAPURU İSTANBUL ŞİİRLERİ"
+        },
+        {
+          "id": "111649",
+          "title": "BEN DE YAZARIM İSTANBUL"
+        },
+        {
+          "id": "115038",
+          "title": "CUMHURİYET DEVRİNDE İSTANBUL"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 9,
+      "temmuzYedegindeOnerilenMotor": 1618
+    },
+    {
+      "query": "akif aydin",
+      "neyiTestEder": "Şapkalı harf (ÂKİF) ve noktalı kısaltma (M. ÂKİF)",
+      "beklenenEnAz": 11,
+      "mutlakaIcermeli": [
+        {
+          "id": "4115809",
+          "title": "KADI SİCİLLERİNDE İSTANBUL"
+        },
+        {
+          "id": "149aa161-aafc-4dc0-9dca-baaf28c538e9",
+          "title": "ANTİK ÇAĞ'DAN XXI. YÜZYILA BÜYÜK İSTANBUL TARİHİ CİLT 2 - SİYASET VE YÖNETİM-1"
+        },
+        {
+          "id": "2895980f-b733-4830-a22e-93e0c307c37d",
+          "title": "ANTİK ÇAĞ'DAN XXI. YÜZYILA BÜYÜK İSTANBUL TARİHİ CİLT 5 - DİN"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 11
+    },
+    {
+      "query": "humayunu",
+      "neyiTestEder": "Şapkalı harf: HÜMÂYUNU",
+      "beklenenEnAz": 2,
+      "mutlakaIcermeli": [
+        {
+          "id": "114321",
+          "title": "YILDIZ PALACE ŞALE KASR-I HÜMÂYUNU"
+        },
+        {
+          "id": "5217136",
+          "title": "YILDIZ SARAYI ŞALE KASR-I HÜMÂYUNU"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 0,
+      "temmuzYedegindeOnerilenMotor": 3
+    },
+    {
+      "query": "kasri humayunu",
+      "neyiTestEder": "Tire ile birleşik kelime: KASR-I HÜMÂYUNU",
+      "beklenenEnAz": 2,
+      "mutlakaIcermeli": [
+        {
+          "id": "114321",
+          "title": "YILDIZ PALACE ŞALE KASR-I HÜMÂYUNU"
+        },
+        {
+          "id": "5217136",
+          "title": "YILDIZ SARAYI ŞALE KASR-I HÜMÂYUNU"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 0,
+      "temmuzYedegindeOnerilenMotor": 2
+    },
+    {
+      "query": "orhan bayrak",
+      "neyiTestEder": "Boşluksuz noktalı kısaltma: M.ORHAN BAYRAK",
+      "beklenenEnAz": 1,
+      "mutlakaIcermeli": [
+        {
+          "id": "143703",
+          "title": "İSTANBUL'DA GÖMÜLÜ MEŞHUR ADAMLAR (1453-1978)"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 2
+    },
+    {
+      "query": "kultur sanat uskudar",
+      "neyiTestEder": "Boşluksuz virgül: KÜLTÜR,SANAT",
+      "beklenenEnAz": 1,
+      "mutlakaIcermeli": [
+        {
+          "id": "171833",
+          "title": "ÜSKÜDAR KÜLTÜR,SANAT VE MEDENİYET DERGİSİ SAYI 10- AYASOFYA'DA İLK CUMA"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 1
+    },
+    {
+      "query": "evliya celebi seyahatnamesi",
+      "neyiTestEder": "Şapkalı harf + kesme: SEYAHATNÂMESİ / SEYAHATNAMESİ'NDE",
+      "beklenenEnAz": 6,
+      "mutlakaIcermeli": [
+        {
+          "id": "636540",
+          "title": "EVLİYÂ ÇELEBİ SEYAHATNÂMESİ İSTANBUL 1.KİTAP 2. CİLT GÜNÜMÜZ TÜRKÇESİYLE"
+        },
+        {
+          "id": "1096737",
+          "title": "GÜNÜMÜZ TÜRKÇESİYLE EVLİYA ÇELEBİ SEYAHATNÂMESİ: İSTANBUL 1.CİLT-2. KİTAP"
+        },
+        {
+          "id": "3868913",
+          "title": "EVLİYA ÇELEBİ SEYAHATNÂMESİ  İSTANBUL"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 6
+    },
+    {
+      "query": "seyahatname",
+      "neyiTestEder": "Önek eşleşmesi + şapka",
+      "beklenenEnAz": 14,
+      "mutlakaIcermeli": [
+        {
+          "id": "186363",
+          "title": "LA MOTRAYE SEYAHATNAMESİ"
+        },
+        {
+          "id": "551055",
+          "title": "TAVERNİER SEYAHATNAMESİ"
+        },
+        {
+          "id": "636540",
+          "title": "EVLİYÂ ÇELEBİ SEYAHATNÂMESİ İSTANBUL 1.KİTAP 2. CİLT GÜNÜMÜZ TÜRKÇESİYLE"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 9,
+      "temmuzYedegindeOnerilenMotor": 14
+    },
+    {
+      "query": "mimar sinan",
+      "neyiTestEder": "Kesme işaretli ekler: SİNAN'IN, SİNAN'S",
+      "beklenenEnAz": 10,
+      "mutlakaIcermeli": [
+        {
+          "id": "114014",
+          "title": "MİMAR SİNAN ÜNİVERSİTESİ RESİM VE HEYKEL MÜZESİ KOLEKSİYONU"
+        },
+        {
+          "id": "967216",
+          "title": "İSTANBUL'UN 100 MİMAR SİNAN ESERİ"
+        },
+        {
+          "id": "1575714",
+          "title": "ZAMAN TÜNELİNDE BEYOĞLU KENT MÜZESİNE DOĞRU 6. DAİRE-İ BELEDİYE'DEN BEYOĞLU BELEDİYESİ'NE 155 YIL"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 6,
+      "temmuzYedegindeOnerilenMotor": 10
+    },
+    {
+      "query": "istanbulun altin yillari",
+      "neyiTestEder": "Kesmesiz yazılan ek: İSTANBUL'UN",
+      "beklenenEnAz": 2,
+      "mutlakaIcermeli": [
+        {
+          "id": "419638",
+          "title": "İSTANBUL'UN ALTIN YILLARI 94/98 CİLT 4"
+        },
+        {
+          "id": "4199928",
+          "title": "İSTANBUL'UN ALTIN YILLARI 94/98 CİLT 3"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 2,
+      "temmuzYedegindeOnerilenMotor": 3
+    },
+    {
+      "query": "19 yuzyil",
+      "neyiTestEder": "Arap rakamı; '19. YÜZYIL' başlıkları",
+      "beklenenEnAz": 23,
+      "mutlakaIcermeli": [
+        {
+          "id": "690683",
+          "title": "KONSTANTİNİYYE'DEN İSTANBUL'A XIX. YÜZYIL   I"
+        },
+        {
+          "id": "1128602",
+          "title": "ESKİ İNSANLAR ESKİ EVLER 19. YÜZYIL SONUNDA BEYOĞLU'NUN SOSYAL TOPOĞRAFYASI"
+        },
+        {
+          "id": "2317807",
+          "title": "19. YÜZYIL DARÜLACEZE FOTOĞRAF ALBÜMÜ II"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 15,
+      "temmuzYedegindeOnerilenMotor": 23
+    },
+    {
+      "query": "xix yuzyil",
+      "neyiTestEder": "Roma rakamı: XIX. YÜZYIL",
+      "beklenenEnAz": 7,
+      "mutlakaIcermeli": [
+        {
+          "id": "690683",
+          "title": "KONSTANTİNİYYE'DEN İSTANBUL'A XIX. YÜZYIL   I"
+        },
+        {
+          "id": "3434357",
+          "title": "KONSTANTİNİYYE'DEN İSTANBUL'A XIX. YÜZYIL   III"
+        },
+        {
+          "id": "3783761",
+          "title": "KONSTANTİNİYYE'DEN İSTANBUL'A XIX. YÜZYIL   II"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 7,
+      "temmuzYedegindeOnerilenMotor": 7
+    },
+    {
+      "query": "topkapi sarayi muzesi",
+      "neyiTestEder": "Çok kelimeli, sıralı",
+      "beklenenEnAz": 16,
+      "mutlakaIcermeli": [
+        {
+          "id": "1141390",
+          "title": "KÖŞKLER - TOPKAPI SARAYI MÜZESİ 1"
+        },
+        {
+          "id": "1403610",
+          "title": "ÇİN PORSELENLERİ   TOPKAPI SARAYI MÜZESİ 11"
+        },
+        {
+          "id": "3553570",
+          "title": "SİLAHLAR - TOPKAPI SARAYI MÜZESİ 9"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 15,
+      "temmuzYedegindeOnerilenMotor": 16
+    },
+    {
+      "query": "bogazici",
+      "neyiTestEder": "Kesme işaretli ek: BOĞAZİÇİ'NDE",
+      "beklenenEnAz": 76,
+      "mutlakaIcermeli": [
+        {
+          "id": "307712",
+          "title": "BOĞAZİÇİ SAHİLHANELERİ 2 ANADOLUHİSARI & ÜSKÜDAR"
+        },
+        {
+          "id": "359238",
+          "title": "BOĞAZİÇİNDEKİ MÜCEVHER DOLMABAHÇE SARAYI"
+        },
+        {
+          "id": "430711",
+          "title": "AMONG THE TURKS"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 50,
+      "temmuzYedegindeOnerilenMotor": 84
+    },
+    {
+      "query": "tarih vakfi",
+      "neyiTestEder": "Yayınevi alanı + sonda boşluklu veri ('TARİH VAKFI ')",
+      "beklenenEnAz": 59,
+      "mutlakaIcermeli": [
+        {
+          "id": "514691",
+          "title": "TARİHTE FENERBAHÇESİ TABLOLAR VE GRAVÜRLER"
+        },
+        {
+          "id": "581071",
+          "title": "TARİHİ HASTANELER GUREBA HASTANELERİ'NDEN MEMLEKET HASTANELERİ'NE İLK SİVİL HASTANELER"
+        },
+        {
+          "id": "730835",
+          "title": "FATİH VE FETİH ALBÜMÜ"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 31,
+      "temmuzYedegindeOnerilenMotor": 59
+    },
+    {
+      "query": "celik gulersoy",
+      "neyiTestEder": "Yazar alanı; sonda boşluklu kayıtlar",
+      "beklenenEnAz": 33,
+      "mutlakaIcermeli": [
+        {
+          "id": "514691",
+          "title": "TARİHTE FENERBAHÇESİ TABLOLAR VE GRAVÜRLER"
+        },
+        {
+          "id": "637064",
+          "title": "DOLMABAHÇE"
+        },
+        {
+          "id": "1334293",
+          "title": "İSTANBUL ESTETİĞİ"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 31,
+      "temmuzYedegindeOnerilenMotor": 33
+    },
+    {
+      "query": "ilber ortyli",
+      "neyiTestEder": "Yazım hatası toleransı (ORTAYLI)",
+      "beklenenEnAz": 8,
+      "mutlakaIcermeli": [
+        {
+          "id": "228298",
+          "title": "İSTANBUL'DAN SAYFALAR"
+        },
+        {
+          "id": "1960450",
+          "title": "MEKANLAR VE OLAYLARIYLA TOPKAPI SARAYI"
+        },
+        {
+          "id": "3243961",
+          "title": "İSTANBUL'DAN SAYFALAR"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 0,
+      "temmuzYedegindeOnerilenMotor": 10
+    },
+    {
+      "query": "yky",
+      "neyiTestEder": "Kısaltma eşanlamlısı: YAPI KREDİ YAYINLARI",
+      "beklenenEnAz": 66,
+      "mutlakaIcermeli": [
+        {
+          "id": "169489",
+          "title": "OTTOMAN COURT PAİNTER FAUSTO ZONARO"
+        },
+        {
+          "id": "219334",
+          "title": "İSTANBUL İÇİN ŞEHR-ENGİZ"
+        },
+        {
+          "id": "356471",
+          "title": "KARALARIN VE DENİZLERİN SULTANI İSTANBUL CİLT II"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 4,
+      "temmuzYedegindeOnerilenMotor": 66
+    },
+    {
+      "query": "ibb kultur",
+      "neyiTestEder": "Kısaltma eşanlamlısı: İSTANBUL BÜYÜKŞEHİR BELEDİYESİ",
+      "beklenenEnAz": 148,
+      "mutlakaIcermeli": [
+        {
+          "id": "228298",
+          "title": "İSTANBUL'DAN SAYFALAR"
+        },
+        {
+          "id": "250873",
+          "title": "İSTANBUL'U DİNLİYORUM"
+        },
+        {
+          "id": "282597",
+          "title": "AYASOFYA EFSANELERİ"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 10,
+      "temmuzYedegindeOnerilenMotor": 148
+    },
+    {
+      "query": "istanbulum 38",
+      "neyiTestEder": "Seri adı + sayı",
+      "beklenenEnAz": 1,
+      "mutlakaIcermeli": [
+        {
+          "id": "1077798",
+          "title": "FERİKÖY ANILARDA…ŞİMDİ - İSTANBULUM 38"
+        }
+      ],
+      "temmuzYedegindeUygulamaEmulasyonu": 1,
+      "temmuzYedegindeOnerilenMotor": 3
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+# CLAUDE.md — İstanbul Kitaplığı
+
+Bu dosya Claude Code için kalıcı proje rehberidir. Her oturumun başında bu dosyayı, sonra yaptığın işin
+ilgili olduğu `docs/` belgelerini oku. Buradaki kurallar her koşulda geçerlidir.
+
+---
+
+## 0. Önce bunu bil: üst klasördeki CLAUDE.md bu projeye ait değil
+
+`C:\Projects\CLAUDE.md` **Akademik İnşaat** web sitesine ait. Claude Code üst klasörlerdeki CLAUDE.md
+dosyalarını da otomatik yükler. O dosyadaki hiçbir kural (lacivert/turuncu renkler, Playfair Display,
+Sanity, Resend, Cloudflare, "Akademik İnşaat" metinleri…) bu projeye **uygulanmaz**. Çelişki olursa bu
+dosya ve `docs/` geçerlidir. (Kullanıcıya o dosyayı kendi proje klasörüne taşımasını önerdik.)
+
+---
+
+## 1. Proje nedir
+
+Kullanıcının **kişisel İstanbul kitaplığı**: İstanbul konulu ~2.317 kitaplık fiziksel bir koleksiyon.
+Kayıtlar Firebase'de (`istanbulkutuphane` projesi, `books` koleksiyonu) duruyor.
+
+Bu web uygulaması, kullanıcının memnun olmadığı Android uygulamasının
+(`C:\Projects\istanbul-kutuphane-V2`) **yerini alacak**. Android uygulaması emekliye ayrılacak.
+
+Uygulamanın üç asıl işi (öncelik sırasıyla):
+
+1. **Bul.** "Bu kitap bende var mı?" sorusuna kesin cevap. Arama, filtre ve sıralama kusursuz olmalı.
+   Kitap varken çıkmaması kabul edilemez (bkz. `docs/SEARCH.md`: eski uygulamanın neden kaçırdığı kanıtlı).
+2. **Ekle.** PC'de kapak fotoğrafını sürükle-bırak, telefonda kamerayla çek.
+3. **Her yerde.** Telefona PWA olarak kurulur, sahafta zayıf sinyalde bile katalog açılır.
+
+Ayrıca: Kütüphane Kâtibi (yapay zekâ ile konu araması) ve Mekân & Raf Planı (salon/raf bilgisi elle
+girilecek) kalıyor. İstatistik ekranı sonra.
+
+Erişim: siteye **tek bir ortak parola** ile girilir. Giren herkes her şeyi yapabilir. Kayıt ol yok.
+
+Tema: **Orta Çağ İstanbul'u**: Bizans ve Osmanlı el yazması, varak altın, deri cilt, çini, ebru.
+Tema çerçevede durur, içeriğin önüne geçmez. Kapaklar sahnenin yıldızıdır.
+
+---
+
+## 2. Belgeler: neyi nerede bulursun
+
+| Belge | İçerik | Ne zaman oku |
+|---|---|---|
+| `docs/README.md` | Belgelerin dizini, çalışma düzeni | İlk oturum |
+| `docs/PRODUCT.md` | Ekranlar, akışlar, kabul kriterleri, görüntüleme kuralları | Her ekran işinde |
+| `docs/DATA.md` | Gerçek Firestore şeması, veri profili, hedef şema, migrasyonlar | Veriye dokunan her işte |
+| `docs/FIREBASE.md` | Güvenlik denetimi, auth tasarımı, kurallar, env, maliyet | Faz 1 ve her Firebase işinde |
+| `docs/SEARCH.md` | Arama motoru tasarımı, eski uygulamanın hataları, testler | Faz 4 ve aramaya dokunan her işte |
+| `docs/ADD_BOOK.md` | Kitap ekleme/düzenleme, kapak hattı, kamera, sürükle-bırak | Faz 5–6 |
+| `docs/DESIGN.md` | Tasarım dili, token'lar, tipografi, bileşenler, kalite çıtası | Her UI işinde |
+| `docs/MOTION.md` | Animasyon sistemi, kütüphaneler, imza anlar | Her UI işinde |
+| `docs/ARCHITECTURE.md` | Yığın, klasör yapısı, veri katmanı, rotalar | Faz 0–2 ve yapısal kararlarda |
+| `docs/PWA.md` | Manifest, service worker, iOS, çevrimdışı | Faz 7 |
+| `docs/ROADMAP.md` | Fazlar ve her faz için yapıştırılacak promptlar, rapor formatı | Her faz başında |
+| `docs/QUALITY.md` | 10/10 puan kartı: her başlıkta "10 neye benzer" | Her faz sonunda öz-denetim |
+| `docs/DECISIONS.md` | Alınan kararlar ve açık sorular | Belirsizlikte |
+| `docs/reference/` | Arama altın testleri, referans arama kodu, eski sitenin ekran görüntüleri | İlgili fazda |
+
+---
+
+## 3. Teknik yığın (özet; ayrıntı `docs/ARCHITECTURE.md`)
+
+- Next.js 16 (App Router, Turbopack), React 19, TypeScript **strict**
+- Tailwind CSS v4 (token'lar CSS değişkeni olarak, `docs/DESIGN.md`)
+- Firebase JS SDK (Auth e-posta/parola, Firestore kalıcı önbellek, Storage)
+- Arama: MiniSearch + kendi Türkçe normalizer'ımız (`docs/SEARCH.md`)
+- Animasyon: Motion (`motion/react`) + GSAP (tüm eklentiler ücretsiz) — `docs/MOTION.md`
+- Form: react-hook-form + zod; URL durumu: nuqs; liste: @tanstack/react-virtual
+- PWA: Serwist; Hosting: Vercel; Test: Vitest + Playwright
+
+Kütüphane eklemeden önce `docs/ARCHITECTURE.md`'deki listeye bak. Listede olmayan bir bağımlılık
+ekleyeceksen gerekçesini rapora yaz.
+
+---
+
+## 4. Mutlak kurallar
+
+**Veri güvenliği (en önemli kural):**
+- Canlı Firestore'a toplu yazan/silen her script: önce yedek alır, varsayılan `--dry-run`'dır, rapor
+  JSON'u üretir, ancak kullanıcı açıkça onay verince `--apply` ile çalışır. İstisna yok.
+- Hiçbir koşulda koleksiyon silme, toplu silme, `books` üzerinde geri alınamaz işlem yapma.
+- Kitap silme = **çöp kutusuna taşıma** (`books_trash`), geri yüklenebilir. Kalıcı silme sadece
+  çöp kutusundan, ayrı onayla.
+- Yazmalar `merge` ile yapılır; bilmediğin alanları (Android'den kalan) silme.
+
+**Gizli bilgiler:**
+- Firebase web config değerleri `NEXT_PUBLIC_` olabilir (zaten herkese açık tasarlanmıştır).
+- `GEMINI_API_KEY`, servis hesabı anahtarı ve benzeri sunucu sırları asla istemciye, asla git'e.
+- Servis hesabı anahtarı `C:\Projects\istanbul-kutuphane-V2\scripts\serviceAccountKey.json`'da duruyor.
+  Bu repoya **kopyalama**. Scriptler yolunu `GOOGLE_APPLICATION_CREDENTIALS` ortam değişkeninden alır.
+- `.env.local`, `.data/`, yedek JSON'ları `.gitignore`'da olmalı. Commit'ten önce kontrol et.
+
+**Gerçek veri, uydurma yok:**
+- `lib/data.ts`'deki 15 örnek kitap, uydurma salonlar/raflar, uydurma "AI" cevapları kaldırılacak.
+- Veri yoksa (raf tanımlanmamış, kapak eksik, açıklama yok) bunu dürüstçe ve güzel tasarlanmış boş
+  durumlarla göster.
+
+**Türkçe:**
+- Tüm arayüz metinleri Türkçe ve doğal (çeviri kokmasın). Sıralama `Intl.Collator('tr')`, büyük/küçük
+  harf `toLocaleUpperCase('tr-TR')` / `toLocaleLowerCase('tr-TR')`. Sayılar ve para `Intl.NumberFormat('tr-TR')`.
+- Kod tanımlayıcıları İngilizce, yorumlar Türkçe veya İngilizce olabilir.
+
+**Teslim disiplini:**
+- Her push'tan önce: `npm run typecheck && npm run lint && npm run test && npm run build` geçmeli.
+  Vercel'de düşen deploy olmasın.
+- Her faz ayrı branch: `faz-N-kisa-ad`. Küçük, anlamlı commit'ler. `main`'e merge kullanıcı onayıyla.
+- Faz bitince `docs/ROADMAP.md`'deki **rapor formatında** rapor ver. Kullanıcı raporu Claude'a
+  (sohbetteki asistan) iletiyor, bir sonraki promptu o hazırlıyor.
+
+---
+
+## 5. Kalite çıtası (özet; tam liste `docs/DESIGN.md` §12 ve `docs/QUALITY.md`)
+
+- Her ekran **390px telefon** ve **1440px masaüstü**nde, **gerçek veriyle** (2.300+ kitap) kontrol edilir.
+- Dokunma hedefi ≥ 44×44px. Metin kontrastı ≥ 4.5:1, form çerçeveleri ≥ 3:1 (token'lar hesaplı, değiştirirsen yeniden hesapla).
+- Klavyeyle tam kullanım, görünür odak halkası, `prefers-reduced-motion` desteği.
+- Arama: tuşa basıştan sonuca < 50 ms (2.300 kitapta). Katalog sanal listeyle 60 fps kayar.
+- Mobil LCP < 2.5 s (4G). Animasyonlar sadece `transform`/`opacity`/`filter`.
+- Yerleşim kayması yok: kapak alanları en-boy oranıyla rezerve edilir.
+- **Yapay zekâ kokmasın:** jenerik 3'lü eşit kart ızgarası, her bölümde aynı fade-up, emoji ikon,
+  anlamsız gradyan, glassmorphism, "Lorem", uydurma rakam, "🚀 Hoş geldiniz!" tonu yok.
+- **Kostüm olmasın:** tema süs yağmuru değildir. Bir görünümde en fazla bir "imza" süsleme anı.
+
+---
+
+## 6. Çalışma prensipleri
+
+**Kod yazmadan önce:** ilgili belgeyi oku → mevcut kodu oku (varsayım yapma) → 3–6 maddelik plan yaz.
+
+**Belgeyle çelişki bulursan:** dur, kullanıcıya bildir, `docs/DECISIONS.md` "Açık sorular"a ekle.
+Belgeyi kendi kafana göre değiştirme. Küçük ve bariz düzeltmeleri yap, raporda belirt.
+
+**Her büyük değişiklikten sonra:** `npm run dev` ile çalıştır, 390px ve 1440px'te bak, konsol hatası
+olmasın, tip hatası olmasın.
+
+**Skill'ler** (`.claude/skills/` altında, varsa kullan):
+- `ui-ux-pro-max`: yeni ekran/bileşen öncesi tasarım zekâsı (`python .claude/skills/ui-ux-pro-max/scripts/search.py "<konu>" --design-system`).
+  Çıkan öneriler `docs/DESIGN.md` ile çelişirse **DESIGN.md kazanır**.
+- `design-system`, `ui-styling`: bileşen ve stil kalıpları.
+- `/impeccable` (globalde kuruluysa): `audit`, `critique`, `animate`, `polish`. Her faz sonunda
+  `audit` + `critique` çalıştır, bulguları rapora ekle.
+- Resmî `frontend-design` eklentisi kuruluysa UI işlerinde kullan.
+
+**Sorman gerekenler:** geri alınamaz veri işlemleri, maliyet doğuran Firebase/Vercel ayarları,
+belgede olmayan ürün kararları. Bunların dışında makul varsayımla ilerle ve raporda belirt.
+
+---
+
+## 7. Komutlar
+
+```bash
+npm run dev          # geliştirme (Turbopack)
+npm run build        # üretim derlemesi
+npm run start        # üretim sunucusu
+npm run typecheck    # tsc --noEmit
+npm run lint         # eslint
+npm run test         # vitest (birim + arama altın testleri)
+npm run test:e2e     # playwright (390px + 1440px duman testleri)
+npm run scripts:backup  # Firestore yedeği → .data/backups/ (servis hesabı gerekir)
+npm run scripts:profile # canlı veri profili → docs/reference/veri-profili-canli.md (salt okunur)
+npm run scripts:fixture # arama fixture'ı → .data/fixtures/books.json (salt okunur)
+```
+
+Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --env-file-if-exists`).
+
+---
+
+## 8. Durum (Claude Code günceller)
+
+| Faz | Konu | Durum |
+|---|---|---|
+| 0 | Kurulum, keşif raporu | ✅ `faz-0-kurulum` (merge bekliyor) |
+| 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | ⬜ |
+| 2 | Tasarım sistemi + uygulama iskeleti + rotalar | ⬜ |
+| 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ |
+| 4 | Katalog: arama, filtre, sıralama | ⬜ |
+| 5 | Kitap detay, düzenleme, çöp kutusu | ⬜ |
+| 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | ⬜ |
+| 7 | PWA | ⬜ |
+| 8 | Mekân & Raf, etiketler, toplu işlemler | ⬜ |
+| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | ⬜ |
+| 10 | İmza animasyonlar ve son cila | ⬜ |
+| 11 | İstatistik (sonra) | ⬜ |
