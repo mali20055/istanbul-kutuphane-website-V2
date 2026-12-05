@@ -1,7 +1,30 @@
+# bağımlılıklar ve derleme
 node_modules/
 .next/
+out/
 coverage/
+*.tsbuildinfo
 .DS_Store
 *.log
-.env*
+
+# testler
+playwright-report/
+test-results/
+blob-report/
+
+# ortam değişkenleri (sadece şablon girer)
+.env
+.env*.local
+.env.*
 !.env.example
+
+# gizli bilgiler ve yerel veri (asla git'e girmez)
+.data/
+*.keystore
+serviceAccount*.json
+firestore-backup-*.json
+
+# Vercel / Firebase yerel
+.vercel/
+.firebase/
+firebase-debug.log

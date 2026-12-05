@@ -1,7 +1,0 @@
-{
-  "name": "İstanbul Kitaplığı - Dijital Raf",
-  "description": "Fiziksel İstanbul kitaplığı ziyaretçileri için Orta Çağ ve Osmanlı kahverengi ahşap-deri cilt atmosferinde dijital raf ve koleksiyon keşif rehberi.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
-
