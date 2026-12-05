@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *main*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git branch -D *)",
+      "Bash(firebase deploy*)",
+      "Bash(npx firebase deploy*)",
+      "Bash(npx firebase-tools deploy*)",
+      "Bash(npx -y firebase-tools deploy*)",
+      "Bash(firebase firestore:delete*)",
+      "Bash(npx firebase firestore:delete*)",
+      "Bash(vercel *)",
+      "Bash(npx vercel *)",
+      "Bash(* --apply*)",
+      "Read(**/serviceAccountKey*.json)"
+    ]
+  }
+}
