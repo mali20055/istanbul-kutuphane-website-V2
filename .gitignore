@@ -28,3 +28,10 @@ firestore-backup-*.json
 .vercel/
 .firebase/
 firebase-debug.log
+
+# Firebase emülatör günlükleri
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+database-debug.log
+pubsub-debug.log

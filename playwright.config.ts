@@ -14,6 +14,8 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     locale: 'tr-TR',
     trace: 'retain-on-failure',
+    // Önceden kurulu bir Chromium kullanılacaksa yolu (ör. bulut ortamı). Boşsa Playwright'ın kendi tarayıcısı.
+    launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
   projects: [
     {

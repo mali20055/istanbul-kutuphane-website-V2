@@ -161,7 +161,15 @@ npm run test:e2e     # playwright (390px + 1440px duman testleri)
 npm run scripts:backup  # Firestore yedeği → .data/backups/ (servis hesabı gerekir)
 npm run scripts:profile # canlı veri profili → docs/reference/veri-profili-canli.md (salt okunur)
 npm run scripts:fixture # arama fixture'ı → .data/fixtures/books.json (salt okunur)
+npm run test:rules   # Firestore/Storage kural testleri (Firebase emülatörü, Java gerekir)
+npm run emulators    # Auth + Firestore + Storage emülatörü (demo-istanbulkutuphane)
+npm run scripts:seed-emulator # emülatöre örnek veri + ortak hesap (canlıya asla yazmaz)
+npm run scripts:measure-load  # A-12: yerel yedekten katalog yük ölçümü (ağ kullanmaz)
+npm run rules:check  # kurallar yayına hazır mı (UID, yedek, eski kurallar). YAYIN YAPMAZ
 ```
+
+Veri kaynağı (sadece geliştirme): `.env.local` → `NEXT_PUBLIC_DATA_SOURCE=live|emulator|fixture`.
+Fixture modunda parola `kitaplik`. Üretim derlemesi daima `live`.
 
 Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --env-file-if-exists`).
 
@@ -171,15 +179,15 @@ Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --en
 
 | Faz | Konu | Durum |
 |---|---|---|
-| 0 | Kurulum, keşif raporu | ✅ `faz-0-kurulum` (merge bekliyor) |
-| 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | ⬜ |
-| 2 | Tasarım sistemi + uygulama iskeleti + rotalar | ⬜ |
-| 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ |
-| 4 | Katalog: arama, filtre, sıralama | ⬜ |
-| 5 | Kitap detay, düzenleme, çöp kutusu | ⬜ |
-| 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | ⬜ |
-| 7 | PWA | ⬜ |
-| 8 | Mekân & Raf, etiketler, toplu işlemler | ⬜ |
-| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | ⬜ |
+| 0 | Kurulum, keşif raporu | ✅ `main`'e merge edildi |
+| 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | 🟡 `faz-1-firebase`: kurallar **yayında** (Seçenek A, 11 Ara 2026); Vercel kullanıcıda (`docs/raporlar/faz-1.md`) |
+| 2 | Tasarım sistemi + uygulama iskeleti + rotalar | 🟡 `faz-2-iskelet` (fixture ile hazır; `docs/raporlar/faz-2-9.md`) |
+| 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ canlı veri gerektiriyor, kullanıcıda |
+| 4 | Katalog: arama, filtre, sıralama | 🟡 `faz-4-katalog` (altın testler gerçek fixture bekliyor) |
+| 5 | Kitap detay, düzenleme, çöp kutusu | 🟡 `faz-5-detay` |
+| 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | 🟡 `faz-6-ekleme` |
+| 7 | PWA | 🟡 `faz-7-pwa` (gerçek cihazda denenmedi) |
+| 8 | Mekân & Raf, etiketler, toplu işlemler | 🟡 `faz-8-mekan` |
+| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | 🟡 `faz-9-katip` (Gemini anahtarı ve UID bekliyor) |
 | 10 | İmza animasyonlar ve son cila | ⬜ |
 | 11 | İstatistik (sonra) | ⬜ |
