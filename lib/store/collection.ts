@@ -1,0 +1,142 @@
+'use client';
+// Genel koleksiyon deposu: bir Firestore koleksiyonunu dinler, belgeleri dönüştürüp bellekte tutar.
+// useSyncExternalStore tabanlı, ek bağımlılık yok (ARCHITECTURE.md §5).
+import { useEffect, useSyncExternalStore } from 'react';
+import { getBackend } from '@/lib/backend';
+import type { CollectionName, RawChange } from '@/lib/backend/types';
+
+export type SyncStatus = {
+  phase: 'idle' | 'loading' | 'ready' | 'error';
+  fromCache: boolean;
+  hasPendingWrites: boolean;
+  lastSyncedAt: number | null;
+  error: string | null;
+};
+
+export const INITIAL_STATUS: SyncStatus = {
+  phase: 'idle',
+  fromCache: false,
+  hasPendingWrites: false,
+  lastSyncedAt: null,
+  error: null,
+};
+
+type State<T> = { map: Map<string, T>; list: T[]; status: SyncStatus };
+
+export function createCollectionStore<T>(
+  col: CollectionName,
+  convert: (id: string, data: Record<string, unknown> | undefined) => T,
+  sort: (a: T, b: T) => number,
+) {
+  let state: State<T> = { map: new Map(), list: [], status: INITIAL_STATUS };
+  // Ham belgeler: çöp kutusuna tam kopya ve bilinmeyen alanların korunması için.
+  const raws = new Map<string, Record<string, unknown>>();
+  const listeners = new Set<() => void>();
+  const changeListeners = new Set<(changes: RawChange[], map: Map<string, T>) => void>();
+  let unsub: (() => void) | null = null;
+  let generation = 0;
+  let running = false;
+  let refs = 0;
+
+  const emit = (next: State<T>) => {
+    state = next;
+    for (const l of listeners) l();
+  };
+
+  function start() {
+    if (running) return;
+    running = true;
+    const gen = ++generation;
+    emit({ ...state, status: { ...state.status, phase: 'loading', error: null } });
+    void getBackend().then((backend) => {
+      if (gen !== generation) return;
+      unsub = backend.subscribe(
+        col,
+        (snap) => {
+          if (gen !== generation) return;
+          let map = state.map;
+          if (snap.changes.length) {
+            map = new Map(map);
+            for (const c of snap.changes) {
+              if (c.type === 'removed') {
+                map.delete(c.id);
+                raws.delete(c.id);
+              } else {
+                map.set(c.id, convert(c.id, c.data));
+                if (c.data) raws.set(c.id, c.data);
+              }
+            }
+            for (const l of changeListeners) l(snap.changes, map);
+          }
+          emit({
+            map,
+            list: map === state.map ? state.list : [...map.values()].sort(sort),
+            status: {
+              phase: 'ready',
+              fromCache: snap.fromCache,
+              hasPendingWrites: snap.hasPendingWrites,
+              lastSyncedAt: snap.fromCache ? state.status.lastSyncedAt : Date.now(),
+              error: null,
+            },
+          });
+        },
+        (err) => emit({ ...state, status: { ...state.status, phase: 'error', error: err.message } }),
+      );
+    });
+  }
+
+  function stop() {
+    running = false;
+    generation++;
+    unsub?.();
+    unsub = null;
+    const removed = [...state.map.keys()].map((id) => ({ type: 'removed' as const, id }));
+    raws.clear();
+    emit({ map: new Map(), list: [], status: INITIAL_STATUS });
+    if (removed.length) for (const l of changeListeners) l(removed, state.map);
+  }
+
+  const subscribe = (l: () => void) => {
+    listeners.add(l);
+    return () => {
+      listeners.delete(l);
+    };
+  };
+  const getList = () => state.list;
+  const getMap = () => state.map;
+  const getStatus = () => state.status;
+  const EMPTY: T[] = [];
+  const EMPTY_MAP = new Map<string, T>();
+
+  return {
+    start,
+    stop,
+    get: (id: string) => state.map.get(id),
+    raw: (id: string) => raws.get(id),
+    all: () => state.list,
+    map: () => state.map,
+    status: () => state.status,
+    onChanges(fn: (changes: RawChange[], map: Map<string, T>) => void) {
+      changeListeners.add(fn);
+      return () => {
+        changeListeners.delete(fn);
+      };
+    },
+    useList: () => useSyncExternalStore(subscribe, getList, () => EMPTY),
+    useMap: () => useSyncExternalStore(subscribe, getMap, () => EMPTY_MAP),
+    useStatus: () => useSyncExternalStore(subscribe, getStatus, () => INITIAL_STATUS),
+    /** Sadece bileşen açıkken dinler (ör. çöp kutusu). */
+    useLive() {
+      useEffect(() => {
+        refs++;
+        if (refs === 1) start();
+        return () => {
+          refs--;
+          if (refs === 0) stop();
+        };
+      }, []);
+    },
+  };
+}
+
+export type CollectionStore<T> = ReturnType<typeof createCollectionStore<T>>;

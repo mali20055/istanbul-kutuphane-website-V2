@@ -73,8 +73,8 @@ for (const variant of ['A', 'B'] as const) {
       });
     }
 
-    it('books_trash, halls, shelves sadece sahibe açık', async () => {
-      for (const path of ['books_trash/a', 'halls/a', 'shelves/a']) {
+    it('books_trash, halls, shelves, book_vectors sadece sahibe açık', async () => {
+      for (const path of ['books_trash/a', 'halls/a', 'shelves/a', 'book_vectors/a']) {
         await assertSucceeds(setDoc(doc(owner(), path), { title: 'x' }));
         await assertSucceeds(getDoc(doc(owner(), path)));
         await assertFails(getDoc(doc(anon(), path)));

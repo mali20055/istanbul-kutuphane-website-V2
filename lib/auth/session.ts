@@ -3,7 +3,7 @@
 // Not: geliştirme dalları `process.env.NODE_ENV !== 'production'` ile ÇAĞRI YERİNDE korunur; derleyici
 // üretimde bu dalları (ve dinamik içe aktarılan fixture modülünü) pakete hiç koymaz.
 import { DATA_SOURCE, LIBRARY_LOGIN_EMAIL, missingLiveConfig } from '@/lib/firebase/config';
-import { stopBooks } from '@/lib/books/store';
+import { stopLibrary } from '@/lib/books/store';
 
 export type SessionUser = { uid: string };
 
@@ -64,7 +64,7 @@ export async function signIn(password: string): Promise<void> {
  * IndexedDB önbelleği silinir (cihazda kitap verisi kalmasın), sonra oturum kapanır.
  */
 export async function signOut(): Promise<void> {
-  stopBooks();
+  stopLibrary();
   if (process.env.NODE_ENV !== 'production' && DATA_SOURCE === 'fixture') {
     (await import('./fixture-session')).signOut();
     return;
