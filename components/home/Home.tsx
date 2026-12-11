@@ -21,6 +21,7 @@ import { InstallCard } from '@/components/pwa/InstallCard';
 import { HeroSearch } from './HeroSearch';
 import { ShelfStrip } from './ShelfStrip';
 import { DecadeChart } from './DecadeChart';
+import { DisplayText } from '@/components/ui/DisplayText';
 
 export function Home() {
   const books = useBooks();
@@ -120,7 +121,7 @@ export function Home() {
                   <Book3D book={random} restY={28} priority onActivate={() => router.push(`/kitap/${random.id}`)} />
                 </div>
                 <Link href={`/kitap/${random.id}`} className="group min-w-0 lg:text-center">
-                  <p className="font-display text-[23px] font-semibold leading-tight text-ink group-hover:text-gold-bright lg:text-[26px]">{d.title(random.title)}</p>
+                  <p className="font-display text-[23px] font-semibold leading-tight text-ink group-hover:text-gold-bright lg:text-[26px]"><DisplayText text={d.title(random.title)} /></p>
                   <p className="mt-1.5 text-[15px] text-ink-2">
                     <AuthorText author={random.author} />
                   </p>

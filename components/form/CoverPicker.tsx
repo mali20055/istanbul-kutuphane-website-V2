@@ -9,6 +9,7 @@ import type { CoverState } from '@/lib/images/useCover';
 import type { Encoded } from '@/lib/images/pipeline';
 import type { Book } from '@/lib/books/schema';
 import { Cover } from '@/components/book/Cover';
+import { Kosebent } from '@/components/ornament/Kosebent';
 import { CropDialog } from './CropDialog';
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 import { Semse } from '@/components/ornament/Semse';
@@ -172,15 +173,25 @@ export function CoverPicker({
           <button
             type="button"
             onClick={() => (touch ? camRef : fileRef).current?.click()}
-            className={cn(
-              'grid aspect-[2/3] w-full place-items-center rounded-s border-2 border-dashed p-5 text-center transition-colors',
-              dragging ? 'border-gold bg-gold/10' : 'border-line-strong bg-card hover:border-gold/70',
-            )}
+            data-over={dragging || undefined}
+            className="cover-slot group grid aspect-[2/3] w-full place-items-center p-6 text-center"
           >
-            <span>
-              {busy ? <Semse className="mx-auto h-8 w-8 animate-spin text-gold" /> : touch ? <Camera className="mx-auto h-9 w-9 text-gold" aria-hidden /> : <Upload className="mx-auto h-9 w-9 text-gold" aria-hidden />}
-              <span className="mt-3 block font-serif text-[17px] text-ink">{touch ? 'Kapağı fotoğrafla' : 'Kapak görselini buraya sürükle'}</span>
-              <span className="mt-1 block t-ui-s text-muted">{touch ? 'Kamera doğrudan açılır' : 'veya dosya seç · Ctrl+V ile yapıştır'}</span>
+            {/* Boş cilt: deri zemin, varak çift çerçeve, köşebentler; sürüklerken kandil yanar */}
+            <span aria-hidden className="cover-slot-frame" />
+            <Kosebent position="tl" className="absolute left-2.5 top-2.5" />
+            <Kosebent position="tr" className="absolute right-2.5 top-2.5" />
+            <Kosebent position="bl" className="absolute bottom-2.5 left-2.5" />
+            <Kosebent position="br" className="absolute bottom-2.5 right-2.5" />
+            <span className="relative">
+              {busy ? (
+                <Semse className="mx-auto h-10 w-10 animate-spin text-gold" />
+              ) : (
+                <span className="cover-slot-seal mx-auto grid h-16 w-16 place-items-center rounded-full border border-gold/45">
+                  {touch ? <Camera className="h-7 w-7 text-gold" aria-hidden /> : <Upload className="h-7 w-7 text-gold" aria-hidden />}
+                </span>
+              )}
+              <span className="mt-4 block font-display text-[22px] font-semibold leading-tight text-ink">{touch ? 'Kapağı fotoğrafla' : 'Kapağı buraya bırak'}</span>
+              <span className="mx-auto mt-2 block max-w-[22ch] t-ui-s text-muted">{touch ? 'Kamera doğrudan açılır; sonra kırpıp düzeltirsin.' : 'Sürükle, dosya seç ya da Ctrl+V ile yapıştır.'}</span>
             </span>
           </button>
         )}
@@ -202,8 +213,12 @@ export function CoverPicker({
 
       {dragging ? (
         <div className="anim-fade pointer-events-none fixed inset-0 z-[55] grid place-items-center bg-[var(--scrim)] backdrop-blur-[2px]" aria-hidden>
-          <div className="rounded-l border-2 border-dashed border-gold bg-raised/90 px-10 py-8 text-center shadow-lift">
-            <Upload className="mx-auto h-10 w-10 text-gold" />
+          <div className="relative rounded-l border border-gold/70 bg-raised/95 px-12 py-9 text-center shadow-lift">
+            <Kosebent position="tl" className="absolute left-1.5 top-1.5" />
+            <Kosebent position="tr" className="absolute right-1.5 top-1.5" />
+            <Kosebent position="bl" className="absolute bottom-1.5 left-1.5" />
+            <Kosebent position="br" className="absolute bottom-1.5 right-1.5" />
+            <Semse className="mx-auto h-11 w-11 text-gold" />
             <p className="mt-3 t-display-m text-ink">Bırak, kapak olsun</p>
           </div>
         </div>

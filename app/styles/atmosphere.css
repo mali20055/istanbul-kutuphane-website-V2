@@ -368,3 +368,56 @@
   .katip-word, .katip-pull { animation: none; opacity: 1; }
 }
 :root[data-motion='reduce'] .katip-word, :root[data-motion='reduce'] .katip-pull { animation: none; opacity: 1; }
+
+/* Başlık yazı tipinde şapkalı harf (components/ui/DisplayText.tsx) */
+.circ-glyph { font-family: var(--font-serif); font-size: .94em; font-weight: 600; }
+
+/* ---------- Kitap ekle: boş cilt kapağı (CoverPicker) ---------- */
+.cover-slot {
+  position: relative;
+  border-radius: 4px 8px 8px 4px;
+  background:
+    radial-gradient(120% 70% at 50% 40%, rgb(255 220 160 / .06), transparent 60%),
+    linear-gradient(90deg, rgb(0 0 0 / .35) 0 3%, transparent 7%),
+    var(--card);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25), 0 18px 40px -20px rgb(var(--shadow-rgb) / .9);
+  transition: border-color 240ms var(--ease-silk), box-shadow 320ms var(--ease-silk);
+}
+.cover-slot-frame {
+  position: absolute; inset: 14px;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--gold) 22%, transparent);
+  outline-offset: 4px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.cover-slot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 42%, rgb(232 190 100 / .22), transparent 70%);
+  opacity: 0; transition: opacity 320ms var(--ease-silk);
+}
+.cover-slot:hover, .cover-slot:focus-visible { border-color: color-mix(in oklab, var(--gold) 60%, transparent); }
+.cover-slot:hover::after { opacity: .5; }
+.cover-slot[data-over]::after { opacity: 1; }
+.cover-slot[data-over] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 60px -10px rgb(217 174 72 / .45); }
+.cover-slot-seal { transition: transform 320ms var(--ease-quill); }
+.cover-slot:hover .cover-slot-seal, .cover-slot[data-over] .cover-slot-seal { transform: translateY(-2px) scale(1.04); }
+
+/* ---------- Mekân (MOTION.md İmza 9): raf kutucuğu, sırtlar, kandil ---------- */
+.lamp-tile { position: relative; overflow: hidden; isolation: isolate; }
+.lamp-tile::before {
+  content: ''; position: absolute; inset: -30% -10% auto; height: 90%; z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 60% at 50% 0%, rgb(232 190 100 / .16), transparent 70%);
+  opacity: 0; animation: lamp-on 900ms var(--ease-silk) forwards; animation-delay: calc(var(--i, 0) * 40ms + 120ms);
+}
+@keyframes lamp-on { 0% { opacity: 0; } 45% { opacity: 1.6; } 100% { opacity: 1; } }
+.shelf-mini { display: flex; flex-direction: column; margin-top: auto; padding-top: .7rem; }
+.shelf-mini-row { display: flex; align-items: flex-end; gap: 1px; height: 38px; padding: 0 3px; overflow: hidden; }
+.shelf-mini-spine { flex: none; border-radius: 1px 1px 0 0; box-shadow: inset -1px 0 0 rgb(0 0 0 / .35), inset 1px 0 0 rgb(255 255 255 / .06); }
+.shelf-mini-more { margin-left: 4px; align-self: center; font: 600 11px/1 var(--font-sans); color: var(--muted); }
+.shelf-mini-empty { align-self: center; margin: 0 auto; font: italic 13px/1 var(--font-serif); color: var(--muted); }
+.shelf-mini-plank { height: 5px; border-radius: 1px; background: linear-gradient(180deg, #6a4527, #3a2414); box-shadow: 0 4px 8px -3px rgb(var(--shadow-rgb) / .9); }
+:root[data-theme='light'] .shelf-mini-plank { background: linear-gradient(180deg, #a77a4d, #7a5230); }
+@media (prefers-reduced-motion: reduce) { .lamp-tile::before { animation: none; opacity: 1; } }
+:root[data-motion='reduce'] .lamp-tile::before { animation: none; opacity: 1; }

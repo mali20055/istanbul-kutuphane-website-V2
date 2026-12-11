@@ -51,6 +51,7 @@ import { AssignShelfDialog } from "@/components/library/AssignShelfDialog";
 import { TagsDialog } from "@/components/library/TagsDialog";
 import { isCollective } from "@/lib/format/title";
 import { cn } from "@/lib/utils";
+import { DisplayText } from "@/components/ui/DisplayText";
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -360,7 +361,7 @@ function DetailView({ book }: { book: Book }) {
               <span className="tabular text-ink-2">Kayıt {book.id}</span>
             </p>
             <h1 className="mt-3 font-display text-[36px] font-bold leading-[1.02] tracking-[-0.005em] text-ink [overflow-wrap:anywhere] md:text-[48px] lg:text-[60px]">
-              {title}
+              <DisplayText text={title} />
             </h1>
             <p className="mt-4 font-serif text-[20px] italic text-ink-2 md:text-[22px]">
               {book.authors.length ? (
