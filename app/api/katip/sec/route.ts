@@ -1,15 +1,15 @@
 // Kâtip 2. adım: adaylar arasından seçer, gerekçesiyle akış olarak döner. Her id aday listesine karşı doğrulanır.
 import { HttpError, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
 import { gemini, model } from '@/lib/server/gemini';
-import { MAX_CANDIDATES, MAX_PICKS, type Candidate, type PickEvent } from '@/lib/katip/protocol';
+import { MAX_CANDIDATES, MAX_PICKS, OZET_LEN, type Candidate, type PickEvent } from '@/lib/katip/protocol';
 
 export const runtime = 'nodejs';
 
-const SYSTEM = `Sen İstanbul konulu kişisel bir kitaplığın kâtibisin. Sana bir soru ve kitaplıktaki ADAY kitapların künyeleri (id, ad, yazar, yayınevi, yıl) verilecek.
+const SYSTEM = `Sen İstanbul konulu kişisel bir kitaplığın kâtibisin. Sana bir soru ve kitaplıktaki ADAY kitapların künyeleri (id, ad, yazar, yayınevi, yıl) ve varsa açıklamalarının kısa özeti (ozet) verilecek.
 Kurallar:
 - YALNIZCA aday listesindeki kitapları öner. Listede olmayan kitap adı ASLA yazma.
 - Soruya en uygun en çok ${MAX_PICKS} kitabı, en uygundan başlayarak seç. Uygun olan yoksa hiç önerme.
-- Sadece künyeye bakarak akıl yürütüyorsun; kitabın içeriğini bildiğini iddia etme. Neden cümlesi kısa, somut ve dürüst olsun ("Adı doğrudan Boğaziçi yalılarını anıyor" gibi).
+- Sadece künyeye ve özete bakarak akıl yürütüyorsun; bunların dışında kitabın içeriğini bildiğini iddia etme. Neden cümlesi kısa, somut ve dürüst olsun; dayanağın özetse onu an ("Açıklamasına göre Tophane ve Azapkapı çeşmelerini ele alıyor" gibi).
 - Çıktıyı JSON Lines olarak yaz: her satır tek bir JSON nesnesi, başka hiçbir metin yok.
   İlk satır: {"type":"giris","metin":"<soruya bir cümlelik sıcak, kısa giriş>"}
   Sonra her öneri için: {"type":"oneri","id":"<aday id>","neden":"<tek cümle>"}
@@ -21,7 +21,7 @@ function clean(c: unknown): Candidate | null {
   const s = (v: unknown, n = 300) => (typeof v === 'string' ? v.slice(0, n) : '');
   const id = s(o.id, 64);
   if (!id) return null;
-  return { id, ad: s(o.ad), yazar: s(o.yazar, 200), yayinevi: s(o.yayinevi, 200), yil: typeof o.yil === 'number' ? o.yil : null };
+  return { id, ad: s(o.ad), yazar: s(o.yazar, 200), yayinevi: s(o.yayinevi, 200), yil: typeof o.yil === 'number' ? o.yil : null, ozet: s(o.ozet, OZET_LEN + 20) };
 }
 
 export async function POST(req: Request) {
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
         }
       };
       try {
-        const list = adaylar.map((c) => JSON.stringify({ id: c.id, ad: c.ad, yazar: c.yazar, yayinevi: c.yayinevi, yil: c.yil })).join('\n');
+        const list = adaylar.map((c) => JSON.stringify({ id: c.id, ad: c.ad, yazar: c.yazar, yayinevi: c.yayinevi, yil: c.yil, ...(c.ozet ? { ozet: c.ozet } : {}) })).join('\n');
         const it = await gemini().models.generateContentStream({
           model: model(),
           contents: `Soru: ${soru}\n\nAdaylar (JSON Lines):\n${list}`,

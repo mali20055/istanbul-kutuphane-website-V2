@@ -5,7 +5,7 @@ import { booksStore } from '@/lib/books/store';
 import { getEngine } from '@/lib/search/index-store';
 import { tokenize } from '@/lib/search/tokenize';
 import type { Book } from '@/lib/books/schema';
-import { MAX_CANDIDATES, type Candidate, type Expansion, type PickEvent } from './protocol';
+import { MAX_CANDIDATES, OZET_LEN, type Candidate, type Expansion, type PickEvent } from './protocol';
 
 export class KatipError extends Error {
   constructor(
@@ -47,16 +47,27 @@ export function candidates(soru: string, exp: Expansion | null): Book[] {
   for (const [i, t] of [...terms, ...own].entries()) {
     const weight = i < (exp?.anahtarKelimeler.length ?? 0) ? 3 : 1;
     const r = engine.search(t.replace(/["():\-]/g, ' '));
-    if (r.relaxed) continue;
-    for (const id of r.ids.slice(0, 80)) score.set(id, (score.get(id) ?? 0) + weight + (r.scores.get(id) ?? 0) / 100);
+    const add = (id: string, w: number) => score.set(id, (score.get(id) ?? 0) + w);
+    if (!r.relaxed) for (const id of r.ids.slice(0, 80)) add(id, weight + (r.scores.get(id) ?? 0) / 100);
+    // Konu çoğu zaman sadece açıklamada geçer (ör. "çeşme"): bu eşleşmeler daha düşük ağırlıkla aday olur.
+    for (const id of r.descriptionOnly.slice(0, 60)) add(id, weight * 0.5);
   }
   let list = [...score].sort((a, b) => b[1] - a[1]).map(([id]) => booksStore.get(id)).filter((b): b is Book => !!b);
   const y = exp?.yilAraligi;
-  if (y) list = list.filter((b) => b.year != null && (y.min == null || b.year >= y.min) && (y.max == null || b.year <= y.max));
+  if (y) {
+    // Yıl aralığı YAYIN yılıdır; model dönem yılı verip her şeyi elerse süzgeci uygulama.
+    const inRange = list.filter((b) => b.year != null && (y.min == null || b.year >= y.min) && (y.max == null || b.year <= y.max));
+    if (inRange.length) list = inRange;
+  }
   return list.slice(0, MAX_CANDIDATES);
 }
 
-export const toCandidate = (b: Book): Candidate => ({ id: b.id, ad: b.title, yazar: b.author, yayinevi: b.publisher, yil: b.year });
+const ozet = (d: string) => {
+  const t = d.replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim();
+  return t.length > OZET_LEN ? `${t.slice(0, OZET_LEN).replace(/\s+\S*$/, '')}…` : t;
+};
+
+export const toCandidate = (b: Book): Candidate => ({ id: b.id, ad: b.title, yazar: b.author, yayinevi: b.publisher, yil: b.year, ozet: ozet(b.description) });
 
 export async function* pick(soru: string, books: Book[], signal?: AbortSignal): AsyncGenerator<PickEvent> {
   const res = await call('/api/katip/sec', { soru, adaylar: books.map(toCandidate) }, signal);

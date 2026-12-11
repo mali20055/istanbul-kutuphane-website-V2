@@ -12,6 +12,13 @@ const bump = () => {
   for (const l of listeners) l();
 };
 
+// Bu modül kitaplar yüklendikten SONRA da açılabilir (ör. giriş → ana sayfa → Kâtip). Değişiklik olayları
+// geri oynatılmadığı için o ana kadar yüklenmiş kitaplarla bir kez doldur; yoksa indeks boş kalır.
+{
+  const existing = [...booksStore.map().values()];
+  if (existing.length) engine.addAll(existing);
+}
+
 booksStore.onChanges((changes, map) => {
   if (engine.size === 0 && changes.every((c) => c.type === 'added')) {
     engine.addAll(changes.map((c) => map.get(c.id)!).filter(Boolean));
