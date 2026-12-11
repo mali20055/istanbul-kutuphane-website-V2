@@ -33,7 +33,7 @@ export function MobileHeader() {
           {pageTitle(pathname)}
         </p>
         {!pathname.startsWith('/katalog') ? (
-          <button type="button" onClick={openSearch} aria-label="Ara" className="grid h-11 w-11 place-items-center rounded-m text-ink-2">
+          <button type="button" onClick={() => openSearch(true)} aria-label="Ara" className="grid h-11 w-11 place-items-center rounded-m text-ink-2">
             <Search className="h-5.5 w-5.5" aria-hidden />
           </button>
         ) : null}

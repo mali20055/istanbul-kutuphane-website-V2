@@ -1,11 +1,12 @@
 'use client';
 import { FOCUS_SEARCH_EVENT } from '@/lib/nav';
+import { openFinder } from '@/components/search/Finder';
 
-/** Kataloğa gidip arama kutusuna odaklanır (sayfadaysa sadece odak). */
-export function openSearch() {
-  if (window.location.pathname.startsWith('/katalog')) {
+/** Katalogdaysa oradaki arama kutusuna odaklanır; başka her yerde "Bul" penceresini açar. */
+export function openSearch(force = false) {
+  if (!force && window.location.pathname.startsWith('/katalog')) {
     window.dispatchEvent(new Event(FOCUS_SEARCH_EVENT));
     return;
   }
-  window.dispatchEvent(new CustomEvent('kitaplik:navigate', { detail: '/katalog?ara=1' }));
+  openFinder();
 }
