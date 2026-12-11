@@ -1,9 +1,17 @@
 # EMBEDDING / ANLAMSAL ARAMA — Teknik Spec (Taslak)
 
-> İstanbul Kütüphanesi'nin "büyük özelliği". Mimari daha önce konuşuldu, **henüz inşa
-> edilmedi.** Bu dosya, özelliği tek başına kurabilecek bir ajan için yeterli detayı
+> İstanbul Kütüphanesi'nin "büyük özelliği". Mimari daha önce konuşuldu, **web tarafında henüz
+> inşa edilmedi.** Bu dosya, özelliği tek başına kurabilecek bir ajan için yeterli detayı
 > hedefler. `[TEYİT]` işaretli yerleri koda/Firebase'e bakarak doğrula; `[KARAR]`
 > işaretli yerleri ben onaylamadan kodlama.
+>
+> **Teyit notu (11 Ara 2026, Faz 1):** Canlı veri profiline (`docs/reference/veri-profili-canli.md`,
+> 5 Ara 2026) göre **vektörler zaten üretilmiş**: 2.424 kitapta `descriptionEmbedding`
+> (Firestore VectorValue, **768 boyut**). Kaynak alan `aiSummary` değil **`description`**.
+> Vektörleri hangi aracın ürettiği bilinmiyor (A-11); `enrich-books.js` bu repoda yok (eski
+> Android reposunda olabilir). Bu yüzden "Aşama A"nın büyük kısmı fiilen yapılmış durumda;
+> asıl iş sorgu tarafı (Faz 9, `docs/ARCHITECTURE.md` §9 + `docs/GECE_MODU.md` §5.3, K-17 önerisi).
+> Aşağıda teyit edilen yerler ✅/⚠️ ile işaretlendi.
 
 ---
 
@@ -17,9 +25,14 @@ anlamsal arama burada belirgin fark yaratır.
 ## 2. İki aşamalı mimari
 
 **Aşama A — İndeksleme (bir kerelik + yeni kitapta tetiklenen):**
-- Her kitabın `aiSummary` (AI açıklaması) alanı Gemini embedding API'sine gönderilir.
-- Dönen vektör Firestore'da kitap dokümanına yazılır (`embedding` alanı).
-- Mevcut `enrich-books.js` scriptine benzer, ayrı bir script olur (ör. `embed-books.js`).
+- Her kitabın `description` (AI açıklaması) alanı Gemini embedding API'sine gönderilir.
+  ✅ Teyit: alan adı `description` (`aiSummary` diye bir alan yok).
+- Dönen vektör Firestore'da kitap dokümanına yazılır. ✅ Teyit: canlıda alan adı
+  **`descriptionEmbedding`** (2.424 belge, 768 boyut). Yeni ad (`embedding`) açılmaz.
+- ⚠️ `enrich-books.js` bu repoda yok. Mevcut vektörleri üreten araç bilinmiyor (A-11); Firebase
+  "Vector Search with Firestore" eklentisi olabilir (`npx firebase ext:list --project istanbulkutuphane`,
+  kullanıcı girişi gerekir). Eklenti etkinse her `books` yazmasında vektörü kendisi yeniden üretir:
+  ayrı bir `embed-books.js` gereksiz olabilir ve A-12 taşımasını etkiler.
 
 **Aşama B — Sorgu (hızlı, ucuz):**
 - Kullanıcının sorgusu çalışma anında embedding'e çevrilir.
@@ -29,31 +42,41 @@ anlamsal arama burada belirgin fark yaratır.
 
 ## 3. Teknik seçimler
 
-- **Embedding modeli:** Gemini embedding API. `[TEYİT]` model adı ve boyut (ör. 768 /
-  1536) — projede hangisinin kullanılacağına karar verince sabitle, hard-code etme,
-  config'ten oku.
+- **Embedding modeli:** Gemini embedding API. `[TEYİT]` ✅ **Boyut 768** (canlı veride ölçüldü).
+  ⚠️ Model adı veride yazmıyor (`embeddingModel` alanı yok). Sorgu vektörü **aynı modelle**
+  üretilmek zorunda; model adı vektörü üreten araçtan öğrenilmeli (A-11). Config'ten oku, hard-code etme.
 - **Vektör araması:** Firestore native vector search (KNN). `[TEYİT]` indeks gereksinimi
-  ve bölge (region) desteği.
+  ve bölge (region) desteği. ⚠️ Faz 1'de doğrulanmadı (ağ/konsol erişimi yok): veritabanı `eur3`
+  (Avrupa çoklu bölge, `docs/reference/firebase-durum.md`). Vektör indeksi konsol/CLI ile kullanıcı
+  onayıyla oluşturulur. Faz 9 başında Google belgelerinden teyit edilecek.
 - **Mesafe metriği:** `[KARAR]` COSINE öneri; DOT_PRODUCT / EUCLIDEAN alternatif.
 - **Döndürülecek sonuç sayısı:** `[KARAR]` ilk etapta 20, arayüzde 10 göster.
 
 ## 4. Veri modeli (books koleksiyonu)
 
-Mevcut alanlar: `description` / `aiSummary`, `categories` (21 + "Genel"), `hasDescription`.
-Eklenecek:
-- `embedding`: vektör (array) — Aşama A çıktısı.
+✅ Teyitli mevcut alanlar (canlı, 5 Ara 2026):
+- `description` (string): gerçek açıklama 2.376 kitapta, ort. 1.110 karakter, Markdown italik içerir.
+  `"AÇIKLAMA YOK"` veya boş: 163.
+- `hasDescription` (boolean): true 2.371, false 57, alan yok 111.
+- `categories` (string[]): 22 sabit konu ("Genel" dahil), 2.428 kitapta.
+- `descriptionEmbedding` (VectorValue, 768): 2.424 kitapta. Gerçek açıklaması olmayan ama vektörü olan: 51.
+
+Eklenecek (yazma işi; onay gerektirir):
 - `embeddingModel`: hangi model+sürümle üretildiği (model değişince yeniden indeksleme için).
 - `embeddedAt`: zaman damgası.
+- Vektör alanı **`descriptionEmbedding` olarak kalır** (K-08: Firestore alan adları değişmez).
+  A-12 onaylanırsa vektörler `book_vectors/{id}` koleksiyonuna taşınır (katalog yükü için).
 
-`[TEYİT]` alan adlarını mevcut Firestore şemasıyla hizala; Kotlin uygulamasının yazdığı
-alanları bozma.
+Web okuyucusu (`lib/books/schema.ts`, Faz 1) vektörü okumaz, sadece varlığını (`hasEmbedding`) not eder;
+yazmalar `merge` ile yapıldığından Android/araçların yazdığı alanlar korunur.
 
 ## 5. İndeksleme scripti — davranış
 
-- Yalnızca `hasDescription == true` ve (`embedding` yok **veya** `embeddingModel`
+- Yalnızca `hasDescription == true` ve (`descriptionEmbedding` yok **veya** `embeddingModel`
   güncel değil) olan kitapları işle → tekrar çalıştırınca baştan üretmesin.
 - Batch + hız sınırı (API kotası). Hata olan kitabı atla, sonunda özet rapor yaz.
-- `aiSummary` boşsa embedding üretme, atla ve logla.
+- `description` boşsa veya "AÇIKLAMA YOK" ise embedding üretme, atla ve logla.
+  (Bugün 51 kitapta açıklama yokken vektör var: bunlar ayrıca raporlanmalı.)
 - Script tek kaynaktan config okur; API anahtarı ortam değişkeninden gelir, **koda gömülmez.**
 
 ## 6. Sorgu akışı — arayüz
@@ -76,6 +99,10 @@ alanları bozma.
 `[KARAR]` Daha önce "hangi siteye eklenecek" sorusu açıktı: İstanbul Kütüphanesi keşif
 sitesi mi, yoksa ortak backend üzerinden ikisi de mi? Bu spec kütüphane sitesi içindir;
 ortak kullanılacaksa script ve API route paylaşımlı tasarlanır.
+
+Not: `CLAUDE.md`'ye göre bu repo **özel, parolalı** uygulamadır; sunucuda servis hesabı tutulmaz
+(K-13). Sorgu API'si kullanıcının Firebase ID belirteciyle Firestore REST `findNearest` çağırır
+(GECE_MODU.md §5.3). "Herkese açık site" yönü (A-17) seçilirse bu tasarım değişir.
 
 ## 9. SORMADAN YAPMA
 
