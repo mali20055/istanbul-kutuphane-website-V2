@@ -62,7 +62,7 @@ export async function requireOwner(req: Request): Promise<string> {
 
 // Basit hız sınırı (sunucu örneği başına): kişisel kullanım için yeterli.
 const hits = new Map<string, number[]>();
-export function rateLimit(key: string, max = 40, windowMs = 60 * 60 * 1000) {
+export function rateLimit(key: string, max = 150, windowMs = 60 * 60 * 1000) {
   const now = Date.now();
   const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (list.length >= max) throw new HttpError(429, 'Çok fazla istek');

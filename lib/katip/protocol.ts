@@ -8,6 +8,8 @@ export type Expansion = {
   yakinlar: string[];
   /** tamam: vektör araması yapıldı · yok: bu ortamda kapalı · hata: denendi, başarısız (sözcük adaylarıyla devam). */
   vektor: 'tamam' | 'yok' | 'hata';
+  /** Model genişletmesi: hata ise terimler boştur, Kâtip sorunun kendi kelimeleriyle devam eder. */
+  genisletme?: 'tamam' | 'hata';
 };
 
 /** `ozet`: açıklamanın ilk birkaç yüz karakteri (yoksa boş). Fiyat/değer asla gönderilmez. */

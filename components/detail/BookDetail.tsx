@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  Feather,
   ImagePlus,
   Library,
   MapPin,
@@ -471,6 +472,12 @@ function DetailView({ book }: { book: Book }) {
               >
                 <Tag className="h-4.5 w-4.5" aria-hidden /> Etiket
               </button>
+              <Link
+                href={`/katip?soru=${encodeURIComponent(`“${title}” kitabına konu olarak yakın başka neler var?`)}`}
+                className={action}
+              >
+                <Feather className="h-4.5 w-4.5" aria-hidden /> Benzerleri
+              </Link>
               <button type="button" className={action} onClick={share}>
                 <Share2 className="h-4.5 w-4.5" aria-hidden /> Paylaş
               </button>

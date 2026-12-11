@@ -336,3 +336,35 @@
 @keyframes seal-turn { 0% { transform: rotate(0) scale(1); opacity: 1; } 30% { transform: rotate(90deg) scale(1.06); opacity: 1; } 70% { opacity: .0; transform: rotate(90deg) scale(1.5); } 100% { opacity: 0; transform: rotate(90deg) scale(1.6); } }
 @keyframes door-l { to { transform: rotateY(78deg) translateX(-30%); opacity: 0; } }
 @keyframes door-r { to { transform: rotateY(-78deg) translateX(30%); opacity: 0; } }
+
+/* ---------- Kâtip (MOTION.md İmza 8) ---------- */
+.katip-word { opacity: 0; animation: fade-in 420ms var(--ease-silk) both; animation-delay: calc(var(--i, 0) * 38ms); }
+.katip-pull { animation: pull-from-shelf 520ms var(--ease-quill) both; animation-delay: calc(var(--i, 0) * 80ms); transform-origin: 0% 100%; }
+@keyframes pull-from-shelf {
+  from { opacity: 0; transform: translateX(-16px) rotate(-2.5deg); }
+  to { opacity: 1; transform: none; }
+}
+.katip-slip {
+  position: relative;
+  padding: .7rem 1.05rem .75rem;
+  border-radius: 10px 10px 2px 10px;
+  background:
+    linear-gradient(180deg, rgb(255 236 200 / .045), transparent 60%),
+    var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -16px rgb(var(--shadow-rgb) / .9);
+}
+.katip-slip::before {
+  content: '';
+  position: absolute;
+  left: .55rem; top: .7rem; bottom: .75rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  opacity: .55;
+}
+.katip-slip { padding-left: 1.25rem; }
+@media (prefers-reduced-motion: reduce) {
+  .katip-word, .katip-pull { animation: none; opacity: 1; }
+}
+:root[data-motion='reduce'] .katip-word, :root[data-motion='reduce'] .katip-pull { animation: none; opacity: 1; }

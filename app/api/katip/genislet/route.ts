@@ -1,7 +1,7 @@
 // Kâtip 1. adım: soruyu arama terimlerine genişletir (yapılandırılmış çıktı).
 import { Type } from '@google/genai';
 import { bearerToken, HttpError, isLiveToken, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
-import { gemini, model } from '@/lib/server/gemini';
+import { gemini, model, withRetry } from '@/lib/server/gemini';
 import { embed, embedConfig, nearestBooks } from '@/lib/server/vectors';
 import type { Expansion } from '@/lib/katip/protocol';
 
@@ -30,9 +30,11 @@ export async function POST(req: Request) {
   try {
     const uid = await requireOwner(req);
     rateLimit(uid);
-    const body = (await req.json().catch(() => null)) as { soru?: unknown } | null;
+    const body = (await req.json().catch(() => null)) as { soru?: unknown; onceki?: unknown } | null;
     const soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
+    const onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';
     if (!soru) throw new HttpError(400, 'Soru boş');
+    const ai = gemini(); // yapılandırılmamışsa 503 burada döner
     // Genişletme ve anlam araması paralel; anlam araması başarısız olursa Kâtip sözcük adaylarıyla devam eder.
     const token = bearerToken(req);
     const vectorSearch: Promise<{ yakinlar: string[]; vektor: Expansion['vektor'] }> = isLiveToken(token)
@@ -44,15 +46,21 @@ export async function POST(req: Request) {
             return { yakinlar: [], vektor: 'hata' as const };
           })
       : Promise.resolve({ yakinlar: [], vektor: 'yok' as const });
-    const [res, vec] = await Promise.all([
-      gemini().models.generateContent({
+    // Genişletme geçici hatalarda yeniden denenir; yine de olmazsa Kâtip durmaz: sorunun kendi kelimeleri
+    // ve anlam araması ile seçim adımına geçilir (genisletme: 'hata').
+    const expansion = withRetry(() =>
+      ai.models.generateContent({
         model: model(),
-        contents: soru,
+        contents: onceki ? `Önceki soru: ${onceki}\nYeni soru (öncekinin devamı olabilir; terimleri ikisini birlikte düşünerek üret): ${soru}` : soru,
         config: { systemInstruction: SYSTEM, responseMimeType: 'application/json', responseSchema: schema, temperature: 0.3 },
       }),
-      vectorSearch,
-    ]);
-    const raw = JSON.parse(res.text ?? '{}') as Record<string, unknown>;
+    )
+      .then((res) => ({ raw: JSON.parse(res.text ?? '{}') as Record<string, unknown>, ok: true }))
+      .catch((e: unknown) => {
+        console.error('[katip/genislet]', e instanceof Error ? e.message : e);
+        return { raw: {} as Record<string, unknown>, ok: false };
+      });
+    const [{ raw, ok }, vec] = await Promise.all([expansion, vectorSearch]);
     const list = (v: unknown, n: number) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim().slice(0, 60)).slice(0, n) : []);
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : null);
     const yilMin = num(raw.yilMin);
@@ -62,11 +70,11 @@ export async function POST(req: Request) {
       esAnlamlilar: list(raw.esAnlamlilar, 10),
       ilgiliAdlar: list(raw.ilgiliAdlar, 12),
       yilAraligi: yilMin != null || yilMax != null ? { min: yilMin, max: yilMax } : null,
+      genisletme: ok ? 'tamam' : 'hata',
       ...vec,
     };
     return Response.json(out);
   } catch (e) {
-    if (e instanceof SyntaxError) return Response.json({ error: 'Kâtip yanıtı okunamadı' }, { status: 502 });
     if (!(e instanceof HttpError) && e instanceof Error) return Response.json({ error: 'Kâtibe ulaşılamadı' }, { status: 502 });
     return jsonError(e);
   }
