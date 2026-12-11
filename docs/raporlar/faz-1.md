@@ -143,4 +143,4 @@
 
 ### 10. Branch ve commit'ler
 
-- Branch: `faz-1-firebase` (`main`'den). Push edildi, PR açıldı (bağlantı oturum özetinde). `main`'e merge **yok**.
+- Branch: `faz-1-firebase` (`main`'den). Push edildi, PR: https://github.com/mali20055/istanbul-kutuphane-website-V2/pull/1. `main`'e merge **yok**.
