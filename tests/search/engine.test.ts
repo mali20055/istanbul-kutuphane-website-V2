@@ -97,6 +97,26 @@ describe('SearchEngine', () => {
     expect(r.ids).not.toContain('13');
     expect(r.descriptionOnly).toContain('13');
   });
+  it('açıklama dizini arka planda kurulur, kurulmadan aranırsa eksiksiz tamamlanır', () => {
+    const e = new SearchEngine();
+    e.addAll(BOOKS);
+    expect(e.pendingDescriptions).toBeGreaterThan(0);
+    // Kuyruk bitmeden arama: sonuç yine tam olmalı
+    expect(e.search('yalilari').descriptionOnly).toContain('13');
+    expect(e.pendingDescriptions).toBe(0);
+    // Parça parça kurulum: 0 ms bütçe bile en az bir kayıt ilerletir
+    const f = new SearchEngine();
+    f.addAll(BOOKS);
+    const before = f.pendingDescriptions;
+    expect(f.buildDescriptions(0)).toBe(before - 1);
+    while (f.buildDescriptions(0) > 0);
+    expect(f.search('yalilari').descriptionOnly).toContain('13');
+    // Kuyruktayken silinen kitap açıklama sonucunda çıkmaz
+    const g = new SearchEngine();
+    g.addAll(BOOKS);
+    g.remove('13');
+    expect(g.search('yalilari').descriptionOnly).not.toContain('13');
+  });
   it('artımlı güncelleme', () => {
     const e = new SearchEngine();
     e.addAll(BOOKS.slice(0, 3));
@@ -157,7 +177,12 @@ describe.skipIf(!hasFixture)('altın arama testleri (.data/fixtures/books.json)'
   const t0 = performance.now();
   e.addAll(books);
   const build = performance.now() - t0;
+  const t1 = performance.now();
+  e.buildDescriptions();
+  const descBuild = performance.now() - t1;
+  // Açılışı kilitleyen kısım ana dizin; açıklama dizini arka planda parça parça kurulur.
   it('indeks kurulumu < 300 ms', () => expect(build).toBeLessThan(300));
+  it('açıklama dizini (arka plan) toplamı makul: < 1500 ms', () => expect(descBuild).toBeLessThan(1500));
   for (const g of golden.sorgular) {
     it(`${g.query} ≥ ${g.beklenenEnAz}`, () => {
       const r = new Set(e.search(g.query).ids);

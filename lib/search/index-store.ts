@@ -10,13 +10,34 @@ const listeners = new Set<() => void>();
 const bump = () => {
   version++;
   for (const l of listeners) l();
+  scheduleDescriptions();
 };
+
+// Açıklama dizinini tarayıcı boştayken küçük parçalarla kur (ana iş parçacığını kilitlemez).
+let descScheduled = false;
+function scheduleDescriptions() {
+  if (descScheduled || engine.pendingDescriptions === 0 || typeof window === 'undefined') return;
+  descScheduled = true;
+  const step = (budget: number) => {
+    const left = engine.buildDescriptions(budget);
+    if (left > 0) schedule();
+    else descScheduled = false;
+  };
+  const schedule = () =>
+    'requestIdleCallback' in window
+      ? window.requestIdleCallback((d) => step(Math.max(4, d.timeRemaining() - 1)), { timeout: 1000 })
+      : setTimeout(() => step(8), 16);
+  schedule();
+}
 
 // Bu modül kitaplar yüklendikten SONRA da açılabilir (ör. giriş → ana sayfa → Kâtip). Değişiklik olayları
 // geri oynatılmadığı için o ana kadar yüklenmiş kitaplarla bir kez doldur; yoksa indeks boş kalır.
 {
   const existing = [...booksStore.map().values()];
-  if (existing.length) engine.addAll(existing);
+  if (existing.length) {
+    engine.addAll(existing);
+    scheduleDescriptions();
+  }
 }
 
 booksStore.onChanges((changes, map) => {

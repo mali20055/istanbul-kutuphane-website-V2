@@ -53,6 +53,8 @@ export class SearchEngine {
   private ms: MiniSearch<IndexedDoc>;
   private desc: MiniSearch<{ id: string; description: string }>;
   private books = new Map<string, Book>();
+  /** Açıklama dizinine henüz eklenmemiş açıklamalar (açılışı hızlandırmak için arka planda eklenir). */
+  private descQueue = new Map<string, string>();
   private norm = new Map<string, { title: string; author: string; tokens: string[] }>();
   private shelfCode: (b: Book) => string;
 
@@ -90,19 +92,21 @@ export class SearchEngine {
   addAll(list: Book[]) {
     for (const b of list) this.remember(b);
     this.ms.addAll(list.map((b) => this.toDoc(b)));
-    this.desc.addAll(list.filter((b) => b.description).map((b) => ({ id: b.id, description: b.description })));
+    // Açıklama dizini kurulumun ~%85'i: kuyruğa alınır, buildDescriptions() ile parça parça eklenir.
+    for (const b of list) if (b.description) this.descQueue.set(b.id, b.description);
   }
 
   upsert(b: Book) {
     if (this.books.has(b.id)) this.remove(b.id);
     this.remember(b);
     this.ms.add(this.toDoc(b));
-    if (b.description) this.desc.add({ id: b.id, description: b.description });
+    if (b.description) this.descQueue.set(b.id, b.description);
   }
 
   remove(id: string) {
     if (!this.books.has(id)) return;
     this.ms.discard(id);
+    this.descQueue.delete(id);
     if (this.desc.has(id)) this.desc.discard(id);
     this.books.delete(id);
     this.norm.delete(id);
@@ -113,6 +117,22 @@ export class SearchEngine {
     const all = [...this.books.values()];
     this.ms.removeAll();
     this.ms.addAll(all.map((b) => this.toDoc(b)));
+  }
+
+  /** Kuyruktaki açıklamaları dizine ekler; `budgetMs` verilirse süre dolunca durur. Kalan sayıyı döner. */
+  buildDescriptions(budgetMs = Infinity) {
+    const start = performance.now();
+    for (const [id, description] of this.descQueue) {
+      this.descQueue.delete(id);
+      if (this.desc.has(id)) this.desc.discard(id);
+      this.desc.add({ id, description });
+      if (performance.now() - start >= budgetMs) break;
+    }
+    return this.descQueue.size;
+  }
+
+  get pendingDescriptions() {
+    return this.descQueue.size;
   }
 
   ids() {
@@ -195,6 +215,7 @@ export class SearchEngine {
     const descTerms = [...parsed.terms, ...parsed.phrases].join(' ').trim();
     if (descTerms && !parsed.author.length && !parsed.publisher.length && !parsed.title.length) {
       const inMain = new Set(ids);
+      this.buildDescriptions(); // kuyrukta kalan varsa önce tamamla: sonuç asla eksik olmaz
       descriptionOnly = this.desc.search(descTerms).map((r) => String(r.id)).filter((id) => !inMain.has(id));
     }
     return { ids, scores, relaxed, parsed, highlightTerms, descriptionOnly };
