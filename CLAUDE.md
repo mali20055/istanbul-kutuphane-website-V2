@@ -180,7 +180,7 @@ Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --en
 | Faz | Konu | Durum |
 |---|---|---|
 | 0 | Kurulum, keşif raporu | ✅ `main`'e merge edildi |
-| 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | 🟡 `faz-1-firebase`: kod + kurallar + testler hazır; hesap/UID, A/B, kural yayını, Vercel kullanıcıda (`docs/raporlar/faz-1.md`) |
+| 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | 🟡 `faz-1-firebase`: kurallar **yayında** (Seçenek A, 11 Ara 2026); Vercel kullanıcıda (`docs/raporlar/faz-1.md`) |
 | 2 | Tasarım sistemi + uygulama iskeleti + rotalar | 🟡 `faz-2-iskelet` (fixture ile hazır; `docs/raporlar/faz-2-9.md`) |
 | 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ canlı veri gerektiriyor, kullanıcıda |
 | 4 | Katalog: arama, filtre, sıralama | 🟡 `faz-4-katalog` (altın testler gerçek fixture bekliyor) |

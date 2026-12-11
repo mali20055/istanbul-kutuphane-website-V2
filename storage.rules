@@ -1,14 +1,14 @@
 rules_version = '2';
 
 // İstanbul Kitaplığı — Storage kuralları (FIREBASE.md §5).
-// ⚠️ YAYINLANMADI. OWNER_UID yer tutucusu (bkz. firestore.rules başlığı).
+// ✅ YAYINDA (11 Ara 2026). Sahip UID'si yazılı (bkz. firestore.rules başlığı).
 // Not: storage.googleapis.com/... biçimli genel URL'ler bu kurallardan değil, bucket IAM'inden
 // (allUsers okuyucu) geçer; kapakların genel okunur kalması bilinçli (K-07).
 // updates/ ve logs/ klasörleri (A-15) aşağıdaki son kuralla kapanır; dosyalar silinmez.
 service firebase.storage {
   match /b/{bucket}/o {
     function isOwner() {
-      return request.auth != null && request.auth.uid == 'OWNER_UID';
+      return request.auth != null && request.auth.uid == 'Yunf7bD0Q9gUtOSUbxogqpTRicW2';
     }
     function validImage() {
       return request.resource.size < 8 * 1024 * 1024
