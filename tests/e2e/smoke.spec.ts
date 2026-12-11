@@ -16,10 +16,10 @@ test('oturumsuz açılış parola ekranına yönlenir', async ({ page }, testInf
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('heading', { name: 'İstanbul Kitaplığı' })).toBeVisible();
   await expect(page.getByLabel('Parola', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Gir' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Kapıyı aç' })).toBeVisible();
 
   // Dokunma hedefleri ≥ 44px (CLAUDE.md §5)
-  for (const name of ['Gir', 'Parolayı göster']) {
+  for (const name of ['Kapıyı aç', 'Parolayı göster']) {
     const box = await page.getByRole('button', { name }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }

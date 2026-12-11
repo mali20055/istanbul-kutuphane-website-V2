@@ -12,8 +12,11 @@ export function PwaClient() {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
     let refreshing = false;
+    // İlk ziyarette SW `clients.claim()` ile denetimi alınca da controllerchange gelir; o an yenilemek
+    // sayfayı (yarım yazılmış parolayla birlikte) sebepsizce yeniden yükler. Yalnız güncellemede yenile.
+    let hadController = !!navigator.serviceWorker.controller;
     const onController = () => {
-      if (refreshing) return;
+      if (refreshing || !hadController) return;
       refreshing = true;
       location.reload();
     };
@@ -25,6 +28,7 @@ export function PwaClient() {
           label: 'Yenile',
           onClick: () => {
             // Form doluyken otomatik yenileme yok: kullanıcı kendisi basar.
+            hadController = true;
             w.postMessage('SKIP_WAITING');
           },
         },
