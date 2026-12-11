@@ -26,8 +26,9 @@ service cloud.firestore {
     match /books_trash/{bookId} { allow read, write: if isOwner(); }
     match /halls/{id}          { allow read, write: if isOwner(); }
     match /shelves/{id}        { allow read, write: if isOwner(); }
+    match /book_vectors/{id}   { allow read, write: if isOwner(); }   // K-21: Kâtip vektörleri
 
-    // Geri kalan her şey kapalı (debug_logs dahil). book_vectors (A-12) onaylanırsa buraya eklenir.
+    // Geri kalan her şey kapalı (debug_logs dahil).
     match /{document=**} { allow read, write: if false; }
   }
 }
