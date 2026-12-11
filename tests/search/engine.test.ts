@@ -169,9 +169,12 @@ describe('sort ve fasetler', () => {
 
 // Altın testler (SEARCH.md §9): sadece gerçek fixture varsa.
 const FIXTURE = path.resolve(__dirname, '../../.data/fixtures/books.json');
-const hasFixture = fs.existsSync(FIXTURE);
+// Gerçek fixture düz bir dizidir; scripts/dev/demo-library.mjs'in sentetik kitaplığı ({ _aciklama, books })
+// altın testlere uymaz (beklenen kayıtlar orada yok), o durumda bu blok atlanır.
+const fixtureRaw: unknown = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) : null;
+const hasFixture = Array.isArray(fixtureRaw);
 describe.skipIf(!hasFixture)('altın arama testleri (.data/fixtures/books.json)', () => {
-  const raw = hasFixture ? (JSON.parse(fs.readFileSync(FIXTURE, 'utf8')) as Record<string, unknown>[]) : [];
+  const raw = hasFixture ? (fixtureRaw as Record<string, unknown>[]) : [];
   const books = raw.map((r) => toBook(String(r.id), r).book);
   const e = new SearchEngine();
   const t0 = performance.now();

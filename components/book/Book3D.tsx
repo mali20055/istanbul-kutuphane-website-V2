@@ -9,7 +9,9 @@ import type { Book } from '@/lib/books/schema';
 import { Cover } from './Cover';
 import { useDisplay } from './Text';
 import { useFinePointer, useReducedMotion } from '@/lib/motion';
-import { spineColor, shade } from '@/lib/books/color';
+import { shade } from '@/lib/books/color';
+
+const LEATHER = '#3b2617';
 
 type Props = {
   book: Book;
@@ -51,7 +53,8 @@ export function Book3D({ book, full, restY = 24, interactive = 'drag', className
   }, [reduced, restY, rotX, rotY]);
 
   const t = thicknessRatio(book.pages);
-  const base = book.coverColor ?? spineColor(book.id);
+  // coverColor yoksa (küçük kapak üretilmemiş) nötr koyu deri: kapakla çatışmaz.
+  const base = book.coverColor ?? LEATHER;
   const spine = shade(base, -0.18);
   const style = { '--t': t, '--spine': spine, '--spine-hi': shade(base, 0.12), '--back': shade(base, -0.3) } as CSSProperties;
 

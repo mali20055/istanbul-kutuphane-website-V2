@@ -1,5 +1,6 @@
 'use client';
-// Parola ekranı (PRODUCT.md §5.1). Sade ama düzgün; imza animasyonu Faz 10'da.
+// Parola ekranı (PRODUCT.md §5.1) — kitaplığın kapısı (MOTION.md İmza 1): ebru zemin, cilt kapağı
+// gibi panel, mürekkeple belirip varakla parlayan başlık. Alan 400 ms içinde yazılabilir; tören beklenmez.
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, LoaderCircle } from 'lucide-react';
@@ -8,6 +9,9 @@ import { authErrorMessage, isWrongPassword } from '@/lib/auth/messages';
 import { AuthError, canSignIn, signIn } from '@/lib/auth/session';
 import { DATA_SOURCE } from '@/lib/firebase/config';
 import { Semse } from '@/components/ornament/Semse';
+import { InkText } from '@/components/ui/InkText';
+import { markGateOpening } from '@/components/gate/GateReveal';
+import { useReducedMotion } from '@/lib/motion';
 
 function safeNext(raw: string | null): string {
   // Sadece site içi yol: açık yönlendirme (open redirect) yok.
@@ -29,6 +33,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [shakeKey, setShakeKey] = useState(0);
   const config = canSignIn();
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     if (auth.status === 'signed-in') router.replace(next);
@@ -41,6 +46,7 @@ export function LoginForm() {
     setError(null);
     try {
       await signIn(password);
+      markGateOpening();
       // Yönlendirme oturum dinleyicisi üzerinden (useEffect) yapılır.
     } catch (err) {
       const code = err instanceof AuthError ? err.code : undefined;
@@ -54,21 +60,43 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <div className="mb-8 text-center">
-        <p className="t-eyebrow text-gold">Dersaadet</p>
-        <Semse className="mx-auto mt-4 h-12 w-12 text-gold" />
-        <h1 className="mt-3 t-display-l text-ink">
-          İstanbul Kitaplığı
-        </h1>
-        <div aria-hidden className="mx-auto mt-4 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
-      </div>
+    <div className="relative z-[2] w-full max-w-[400px]">
+      <div className="gate-panel">
+        <span className="gate-panel-frame" aria-hidden />
+        <svg viewBox="0 0 40 40" aria-hidden className="ink-draw absolute left-2 top-2 h-9 w-9 text-gold" style={{ ['--ink-dur' as string]: '900ms' }}>
+          <path d="M2 2h26M2 2v26M2 2l14 14M8 2c0 6 0 6 6 6M2 8c6 0 6 0 6 6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg viewBox="0 0 40 40" aria-hidden className="ink-draw absolute right-2 top-2 h-9 w-9 rotate-90 text-gold" style={{ ['--ink-dur' as string]: '900ms', ['--ink-delay' as string]: '120ms' }}>
+          <path d="M2 2h26M2 2v26M2 2l14 14M8 2c0 6 0 6 6 6M2 8c6 0 6 0 6 6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg viewBox="0 0 40 40" aria-hidden className="ink-draw absolute bottom-2 right-2 h-9 w-9 rotate-180 text-gold" style={{ ['--ink-dur' as string]: '900ms', ['--ink-delay' as string]: '240ms' }}>
+          <path d="M2 2h26M2 2v26M2 2l14 14M8 2c0 6 0 6 6 6M2 8c6 0 6 0 6 6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+        <svg viewBox="0 0 40 40" aria-hidden className="ink-draw absolute bottom-2 left-2 h-9 w-9 -rotate-90 text-gold" style={{ ['--ink-dur' as string]: '900ms', ['--ink-delay' as string]: '360ms' }}>
+          <path d="M2 2h26M2 2v26M2 2l14 14M8 2c0 6 0 6 6 6M2 8c6 0 6 0 6 6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+
+        <div className="mb-7 text-center">
+          <Semse className="gate-semse mx-auto h-14 w-14 text-gold" strokeWidth={1.1} />
+          <p className="mt-4 t-eyebrow text-gold/90">Dersaadet</p>
+          <h1 className="mt-2 font-display text-[40px] font-bold leading-none text-ink sm:text-[44px]">
+            <span className="gilt">
+              <InkText text="İstanbul Kitaplığı" play={!reduced} baseDelay={150} />
+              {!reduced && (
+                <span aria-hidden className="gilt-sheen">
+                  İstanbul Kitaplığı
+                </span>
+              )}
+            </span>
+          </h1>
+          <div aria-hidden className="mx-auto mt-5 h-px w-28 bg-gradient-to-r from-transparent via-gold to-transparent" />
+        </div>
 
       <form
         key={shakeKey}
         onSubmit={onSubmit}
         noValidate
-        className={`rounded-l border border-line-strong bg-raised p-6 shadow-lift ${shakeKey ? 'login-shake' : ''}`}
+        className={shakeKey ? 'login-shake' : ''}
       >
         <label htmlFor={inputId} className="block font-serif text-sm text-ink-2">
           Parola
@@ -109,7 +137,7 @@ export function LoginForm() {
           className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gold font-sans text-base font-bold text-on-gold transition-colors hover:bg-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? <LoaderCircle className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden /> : null}
-          {pending ? 'Kapı açılıyor…' : 'Gir'}
+          {pending ? 'Kapı açılıyor…' : 'Kapıyı aç'}
         </button>
 
         {!config.ok ? (
@@ -119,9 +147,10 @@ export function LoginForm() {
           </p>
         ) : null}
       </form>
+      </div>
 
       {process.env.NODE_ENV !== 'production' && DATA_SOURCE === 'fixture' ? (
-        <p className="mt-4 text-center font-serif text-xs text-muted">
+        <p className="mt-4 text-center font-serif text-xs text-ink-2">
           Geliştirme · örnek veri modu. Parola: <span className="font-mono">kitaplik</span>
         </p>
       ) : null}

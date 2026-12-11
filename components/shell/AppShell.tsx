@@ -11,6 +11,7 @@ import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { openSearch } from './shortcuts';
 import { useSettingsEffect } from './useSettingsEffect';
 import { Finder } from '@/components/search/Finder';
+import { GateReveal } from '@/components/gate/GateReveal';
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
@@ -88,6 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       <BottomTabs />
       <Finder />
+      <GateReveal />
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
           {SHORTCUTS.map(([k, v]) => (
