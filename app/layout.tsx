@@ -1,5 +1,6 @@
-import type {Metadata} from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, EB_Garamond, Cinzel } from 'next/font/google';
+import { AuthProvider } from '@/lib/auth/AuthProvider';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -23,28 +24,24 @@ const cinzel = Cinzel({
   display: 'swap',
 });
 
+// Kişisel, parolalı kitaplık: arama motorlarına kapalı (ARCHITECTURE.md §4).
 export const metadata: Metadata = {
-  title: 'İstanbul Kitaplığı - Dijital Raf',
-  description: 'Fiziksel İstanbul kitaplığı ziyaretçileri için Orta Çağ ve Osmanlı kahverengi ahşap-deri cilt atmosferinde dijital raf ve koleksiyon keşif rehberi.',
-  openGraph: {
-    title: 'İstanbul Kitaplığı - Dijital Raf',
-    description: 'Fiziksel İstanbul kitaplığı ziyaretçileri için Orta Çağ ve Osmanlı kahverengi ahşap-deri cilt atmosferinde dijital raf ve koleksiyon keşif rehberi.',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'İstanbul Kitaplığı - Dijital Raf',
-    description: 'Fiziksel İstanbul kitaplığı ziyaretçileri için Orta Çağ ve Osmanlı kahverengi ahşap-deri cilt atmosferinde dijital raf ve koleksiyon keşif rehberi.',
-  },
+  title: 'İstanbul Kitaplığı',
+  description: 'Kişisel İstanbul kitaplığının kataloğu.',
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export const viewport: Viewport = {
+  themeColor: '#140D08',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" className={`${cormorant.variable} ${ebGaramond.variable} ${cinzel.variable}`}>
-      <body suppressHydrationWarning className="bg-[#170E08] text-[#EFE3CF] font-serif antialiased selection:bg-[#C59B27]/30 selection:text-[#FFF7DE]">
-        {children}
+      <body suppressHydrationWarning className="bg-[#140D08] text-[#EFE3CF] font-serif antialiased">
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
 }
-

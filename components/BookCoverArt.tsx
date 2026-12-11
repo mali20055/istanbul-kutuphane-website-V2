@@ -1,12 +1,44 @@
 'use client';
 
 import React from 'react';
-import { CoverMotif, CoverTheme } from '@/lib/types';
+// Kapak sanatı (kapak görseli yokken). Faz 2/3'te kimlikten belirlenimci renk + coverColor ile yeniden yazılacak.
+export type CoverTheme =
+  | 'walnut-leather'
+  | 'deep-chestnut'
+  | 'antique-amber'
+  | 'ottoman-crimson'
+  | 'byzantine-gold'
+  | 'aged-parchment'
+  | 'imperial-purple'
+  | 'oxblood'
+  | 'mosaic-teal'
+  | 'deep-lapis';
+
+export type CoverMotif =
+  | 'hagia-sophia'
+  | 'byzantine-cross'
+  | 'galata-tower'
+  | 'golden-horn'
+  | 'imperial-eagle'
+  | 'imperial-seal'
+  | 'mosaic-arch'
+  | 'vintage-map'
+  | 'tramway'
+  | 'bosphorus-palace';
+
+export const COVER_THEMES: CoverTheme[] = [
+  'walnut-leather', 'deep-chestnut', 'antique-amber', 'ottoman-crimson', 'byzantine-gold',
+  'aged-parchment', 'imperial-purple', 'oxblood', 'mosaic-teal', 'deep-lapis',
+];
+export const COVER_MOTIFS: CoverMotif[] = [
+  'hagia-sophia', 'byzantine-cross', 'galata-tower', 'golden-horn', 'imperial-eagle',
+  'imperial-seal', 'mosaic-arch', 'vintage-map', 'tramway', 'bosphorus-palace',
+];
 
 interface BookCoverArtProps {
   title: string;
   author: string;
-  publishYear: number;
+  publishYear: number | null;
   theme: CoverTheme;
   motif: CoverMotif;
   size?: 'sm' | 'md' | 'lg';
@@ -286,9 +318,9 @@ export function BookCoverArt({
 
         {/* Bottom seal & publication year */}
         <div className="relative z-10 text-center pb-1">
-          <span className="inline-block text-[9px] tracking-widest text-[#D4AF37]/80 font-mono">
-            MD • {publishYear}
-          </span>
+          {publishYear ? (
+            <span className="inline-block text-[9px] tracking-widest text-[#D4AF37]/80 font-mono">{publishYear}</span>
+          ) : null}
         </div>
       </div>
 

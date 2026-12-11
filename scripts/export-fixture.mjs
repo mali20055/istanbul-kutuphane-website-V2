@@ -28,8 +28,13 @@ async function main() {
       imageUrl: s(d.imageUrl),
       coverSyncStatus: d.coverSyncStatus ?? null,
       createdAt: toMs(d.createdAt),
+      updatedAt: toMs(d.updatedAt),
+      isbn: s(d.isbn),
       location: s(d.location),
       categories: Array.isArray(d.categories) ? d.categories.map(s) : [],
+      // Vektörün kendisi fixture'a girmez (boyut); sadece varlığı (A-12 ölçümü ve toBook.hasEmbedding için).
+      hasDescription: typeof d.hasDescription === 'boolean' ? d.hasDescription : null,
+      descriptionEmbedding: d.descriptionEmbedding != null ? { omitted: true } : null,
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
 

@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+/* Parola ekranı: yanlış parolada kısa sarsılma (PRODUCT.md §5.1). Faz 2'de hareket token'larına taşınır. */
+@keyframes login-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+.login-shake { animation: login-shake 360ms cubic-bezier(.36,.07,.19,.97) both; }
+@media (prefers-reduced-motion: reduce) {
+  .login-shake { animation: none; }
+}
