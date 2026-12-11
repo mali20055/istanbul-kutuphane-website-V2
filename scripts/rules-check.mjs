@@ -13,7 +13,8 @@ const warnings = [];
 
 for (const f of ['firestore.rules', 'storage.rules']) {
   const src = fs.readFileSync(path.join(root, f), 'utf8');
-  if (src.includes('OWNER_UID')) problems.push(`${f}: OWNER_UID yer tutucusu duruyor (ortak hesabın UID'si girilmedi).`);
+  // Sadece kural içindeki tırnaklı yer tutucu sayılır; açıklama satırlarındaki "OWNER_UID" sözcüğü değil.
+  if (src.includes("'OWNER_UID'")) problems.push(`${f}: OWNER_UID yer tutucusu duruyor (ortak hesabın UID'si girilmedi).`);
   if (/match \/books\/\{bookId\}[\s\S]*?allow read: if true;/.test(src)) warnings.push(`${f}: Seçenek B (books okuma herkese açık) etkin.`);
 }
 
