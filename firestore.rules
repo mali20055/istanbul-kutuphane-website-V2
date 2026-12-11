@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// İstanbul Kitaplığı — Firestore kuralları (FIREBASE.md §5).
+//
+// ⚠️ YAYINLANMADI. Yayın kullanıcı onayıyla yapılır (BASLA.md §8, DECISIONS A-01, A-02, A-17).
+// ⚠️ OWNER_UID yer tutucusu: ortak hesabın UID'si belli olunca değiştirilir.
+//    `npm run rules:check` yer tutucu duruyorsa hata verir; yer tutucuyla yayın yapılmamalı.
+//
+// Bu dosya SEÇENEK A'dır (hemen kilitle). Seçenek B (books okuma geçici herkese açık) için
+// tek satırlık fark: docs/reference/kurallar-secenek-b.md. Hangisinin yayınlanacağı kullanıcı kararı.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'OWNER_UID';
+    }
+    function validBook() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 500;
+    }
+
+    match /books/{bookId} {
+      allow read: if isOwner();
+      allow create, update: if isOwner() && validBook();
+      allow delete: if isOwner();
+    }
+    match /books_trash/{bookId} { allow read, write: if isOwner(); }
+    match /halls/{id}          { allow read, write: if isOwner(); }
+    match /shelves/{id}        { allow read, write: if isOwner(); }
+
+    // Geri kalan her şey kapalı (debug_logs dahil). book_vectors (A-12) onaylanırsa buraya eklenir.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
