@@ -181,13 +181,13 @@ Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --en
 |---|---|---|
 | 0 | Kurulum, keşif raporu | ✅ `main`'e merge edildi |
 | 1 | Firebase güvenliği, giriş, gerçek veri katmanı, yedek | 🟡 `faz-1-firebase`: kod + kurallar + testler hazır; hesap/UID, A/B, kural yayını, Vercel kullanıcıda (`docs/raporlar/faz-1.md`) |
-| 2 | Tasarım sistemi + uygulama iskeleti + rotalar | ⬜ |
-| 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ |
-| 4 | Katalog: arama, filtre, sıralama | ⬜ |
-| 5 | Kitap detay, düzenleme, çöp kutusu | ⬜ |
-| 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | ⬜ |
-| 7 | PWA | ⬜ |
-| 8 | Mekân & Raf, etiketler, toplu işlemler | ⬜ |
-| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | ⬜ |
+| 2 | Tasarım sistemi + uygulama iskeleti + rotalar | 🟡 `faz-2-iskelet` (fixture ile hazır; `docs/raporlar/faz-2-9.md`) |
+| 3 | Veri temizliği ve kapak küçük görselleri (scriptler) | ⬜ canlı veri gerektiriyor, kullanıcıda |
+| 4 | Katalog: arama, filtre, sıralama | 🟡 `faz-4-katalog` (altın testler gerçek fixture bekliyor) |
+| 5 | Kitap detay, düzenleme, çöp kutusu | 🟡 `faz-5-detay` |
+| 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | 🟡 `faz-6-ekleme` |
+| 7 | PWA | 🟡 `faz-7-pwa` (gerçek cihazda denenmedi) |
+| 8 | Mekân & Raf, etiketler, toplu işlemler | 🟡 `faz-8-mekan` |
+| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | 🟡 `faz-9-katip` (Gemini anahtarı ve UID bekliyor) |
 | 10 | İmza animasyonlar ve son cila | ⬜ |
 | 11 | İstatistik (sonra) | ⬜ |
