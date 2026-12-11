@@ -13,6 +13,13 @@
 > asıl iş sorgu tarafı (Faz 9, `docs/ARCHITECTURE.md` §9 + `docs/GECE_MODU.md` §5.3, K-17 önerisi).
 > Aşağıda teyit edilen yerler ✅/⚠️ ile işaretlendi.
 
+
+> **Karar (11 Ara 2026, K-21):** Bu spec'in açık `[KARAR]` noktaları kapandı: vektörler `book_vectors/{id}`'ye
+> taşınır; metrik **COSINE**; en yakın **40** aday sözcük adaylarıyla birleştirilir, model en fazla **12** öneri
+> seçer; model adı mevcut vektörlerle kosinüs karşılaştırmasıyla belirlenir; sorgu sunucuda kullanıcının ID
+> belirteciyle REST `findNearest` (yedek: salt okunur servis hesabı). Ayrıntı ve sıra: `docs/DECISIONS.md` K-21.
+> Uygulama tüm diğer kullanıcı işleri bittikten sonra, kullanıcının "başla" demesiyle yapılır.
+
 ---
 
 ## 1. Amaç
