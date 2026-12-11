@@ -1,6 +1,6 @@
 // Kâtip 2. adım: adaylar arasından seçer, gerekçesiyle akış olarak döner. Her id aday listesine karşı doğrulanır.
 import { HttpError, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
-import { gemini, model } from '@/lib/server/gemini';
+import { gemini, selectModel } from '@/lib/server/gemini';
 import { MAX_CANDIDATES, MAX_PICKS, OZET_LEN, type Candidate, type PickEvent } from '@/lib/katip/protocol';
 
 export const runtime = 'nodejs';
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       try {
         const list = adaylar.map((c) => JSON.stringify({ id: c.id, ad: c.ad, yazar: c.yazar, yayinevi: c.yayinevi, yil: c.yil, ...(c.ozet ? { ozet: c.ozet } : {}) })).join('\n');
         const it = await gemini().models.generateContentStream({
-          model: model(),
+          model: selectModel(),
           contents: `Soru: ${soru}\n\nAdaylar (JSON Lines):\n${list}`,
           config: { systemInstruction: SYSTEM, temperature: 0.4 },
         });

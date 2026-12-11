@@ -4,6 +4,10 @@ export type Expansion = {
   esAnlamlilar: string[];
   ilgiliAdlar: string[];
   yilAraligi: { min: number | null; max: number | null } | null;
+  /** Anlamca en yakın kitaplar (K-21), en yakından uzağa. Vektör araması yapılamadıysa boş. */
+  yakinlar: string[];
+  /** tamam: vektör araması yapıldı · yok: bu ortamda kapalı · hata: denendi, başarısız (sözcük adaylarıyla devam). */
+  vektor: 'tamam' | 'yok' | 'hata';
 };
 
 /** `ozet`: açıklamanın ilk birkaç yüz karakteri (yoksa boş). Fiyat/değer asla gönderilmez. */
@@ -14,5 +18,5 @@ export const OZET_LEN = 280;
 /** /api/katip/sec akışı: satır başına bir JSON (NDJSON). */
 export type PickEvent = { type: 'giris'; metin: string } | { type: 'oneri'; id: string; neden: string } | { type: 'son' } | { type: 'hata'; mesaj: string };
 
-export const MAX_CANDIDATES = 150;
+export const MAX_CANDIDATES = 80;
 export const MAX_PICKS = 12;

@@ -11,7 +11,16 @@ export function gemini() {
   return client;
 }
 
-/** Model adı ortamdan; verilmezse Google'ın güncel hızlı model takma adı. */
+/**
+ * Model adları SABİT (K-22): kayan takma adlar (`gemini-flash-latest`) fiyatı ve davranışı habersiz değiştirir.
+ * GEMINI_MODEL genişletme + seçim; GEMINI_SELECT_MODEL verilirse sadece seçim/gerekçe adımı onu kullanır.
+ */
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
 export function model() {
-  return process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  return process.env.GEMINI_MODEL || DEFAULT_MODEL;
+}
+
+export function selectModel() {
+  return process.env.GEMINI_SELECT_MODEL || model();
 }

@@ -5,7 +5,9 @@ import { booksStore } from '@/lib/books/store';
 import { ensureIndexed, getEngine } from '@/lib/search/index-store';
 import { tokenize } from '@/lib/search/tokenize';
 import type { Book } from '@/lib/books/schema';
+import { asVector, SERVER_TIME } from '@/lib/backend/types';
 import { MAX_CANDIDATES, OZET_LEN, type Candidate, type Expansion, type PickEvent } from './protocol';
+import { cleanDescription, rrfMerge } from './vectors';
 
 export class KatipError extends Error {
   constructor(
@@ -55,7 +57,11 @@ export function candidates(soru: string, exp: Expansion | null): Book[] {
     // Konu çoğu zaman sadece açıklamada geçer (ör. "çeşme"): bu eşleşmeler daha düşük ağırlıkla aday olur.
     for (const id of r.descriptionOnly.slice(0, 60)) add(id, weight * 0.5);
   }
-  let list = [...score].sort((a, b) => b[1] - a[1]).map(([id]) => booksStore.get(id)).filter((b): b is Book => !!b);
+  // Sözcük adayları + anlamca yakın kitaplar (K-21), sıra füzyonuyla tek listede.
+  const lexical = [...score].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  const near = (exp?.yakinlar ?? []).filter((id) => booksStore.get(id));
+  const merged = near.length ? rrfMerge([{ ids: lexical }, { ids: near }]) : lexical;
+  let list = merged.map((id) => booksStore.get(id)).filter((b): b is Book => !!b);
   const y = exp?.yilAraligi;
   if (y) {
     // Yıl aralığı YAYIN yılıdır; model dönem yılı verip her şeyi elerse süzgeci uygulama.
@@ -63,7 +69,7 @@ export function candidates(soru: string, exp: Expansion | null): Book[] {
     if (inRange.length) list = inRange;
   }
   // Teşhis (konsol): dizin boyutu ve terim başına isabet. Kişisel veri içermez, sadece sayılar ve terimler.
-  console.info('[katip] dizin:', engine.size, 'kitap', rebuilt ? '(yeniden kuruldu)' : '', '| kitaplık:', booksStore.map().size, '| aday:', list.length, '| isabetler:', hits);
+  console.info('[katip] dizin:', engine.size, 'kitap', rebuilt ? '(yeniden kuruldu)' : '', '| kitaplık:', booksStore.map().size, '| aday:', list.length, '| anlam:', exp ? `${exp.vektor} (${near.length})` : '-', '| isabetler:', hits);
   return list.slice(0, MAX_CANDIDATES);
 }
 
@@ -91,4 +97,31 @@ export async function* pick(soru: string, books: Book[], signal?: AbortSignal): 
     }
   }
   if (buf.trim()) yield JSON.parse(buf) as PickEvent;
+}
+
+/**
+ * Açıklaması değişen kitabın vektörünü yeniler (K-21). Arka planda, sessizce: başarısız olursa
+ * `npm run scripts:embed-books` eksikleri sonradan tamamlar. Açıklama silindiyse vektör de silinir.
+ */
+export async function refreshBookVector(id: string, title: string, description: string) {
+  try {
+    const backend = await getBackend();
+    if (!cleanDescription(description)) {
+      await backend.commit([{ kind: 'delete', col: 'book_vectors', id }]);
+      return;
+    }
+    const res = await call('/api/katip/vektor', { ad: title, aciklama: description });
+    const v = (await res.json()) as { values: number[]; model: string; task: string; sourceHash: string };
+    await backend.commit([
+      {
+        kind: 'set',
+        col: 'book_vectors',
+        id,
+        data: { embedding: asVector(v.values), model: v.model, task: v.task, sourceHash: v.sourceHash, embeddedAt: SERVER_TIME, source: 'web' },
+        merge: false,
+      },
+    ]);
+  } catch (e) {
+    console.info('[katip] vektör yenilenemedi (sonra tamamlanır):', e instanceof Error ? e.message : e);
+  }
 }
