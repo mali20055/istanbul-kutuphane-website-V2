@@ -115,6 +115,10 @@ export class SearchEngine {
     this.ms.addAll(all.map((b) => this.toDoc(b)));
   }
 
+  ids() {
+    return [...this.books.keys()];
+  }
+
   get size() {
     return this.books.size;
   }

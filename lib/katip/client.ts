@@ -2,7 +2,7 @@
 // Kâtip istemcisi (ARCHITECTURE.md §9): genişlet → yerel aday seçimi → sunucuda seçim (akış).
 import { getBackend } from '@/lib/backend';
 import { booksStore } from '@/lib/books/store';
-import { getEngine } from '@/lib/search/index-store';
+import { ensureIndexed, getEngine } from '@/lib/search/index-store';
 import { tokenize } from '@/lib/search/tokenize';
 import type { Book } from '@/lib/books/schema';
 import { MAX_CANDIDATES, OZET_LEN, type Candidate, type Expansion, type PickEvent } from './protocol';
@@ -39,14 +39,17 @@ export async function expand(soru: string, signal?: AbortSignal): Promise<Expans
 
 /** Terimlerin her biriyle ara, kaç terimde çıktığına ve skora göre sırala, en fazla 150 aday. */
 export function candidates(soru: string, exp: Expansion | null): Book[] {
+  const rebuilt = ensureIndexed();
   const engine = getEngine();
   const score = new Map<string, number>();
+  const hits: Record<string, number> = {};
   const terms = exp ? [...exp.anahtarKelimeler, ...exp.esAnlamlilar, ...exp.ilgiliAdlar] : [];
   // Sorunun kendi kelimeleri de aday üretir (genişletme olmasa da çalışsın).
   const own = tokenize(soru).filter((t) => t.length >= 4);
   for (const [i, t] of [...terms, ...own].entries()) {
     const weight = i < (exp?.anahtarKelimeler.length ?? 0) ? 3 : 1;
     const r = engine.search(t.replace(/["():\-]/g, ' '));
+    hits[t] = r.relaxed ? 0 : r.ids.length + r.descriptionOnly.length;
     const add = (id: string, w: number) => score.set(id, (score.get(id) ?? 0) + w);
     if (!r.relaxed) for (const id of r.ids.slice(0, 80)) add(id, weight + (r.scores.get(id) ?? 0) / 100);
     // Konu çoğu zaman sadece açıklamada geçer (ör. "çeşme"): bu eşleşmeler daha düşük ağırlıkla aday olur.
@@ -59,6 +62,8 @@ export function candidates(soru: string, exp: Expansion | null): Book[] {
     const inRange = list.filter((b) => b.year != null && (y.min == null || b.year >= y.min) && (y.max == null || b.year <= y.max));
     if (inRange.length) list = inRange;
   }
+  // Teşhis (konsol): dizin boyutu ve terim başına isabet. Kişisel veri içermez, sadece sayılar ve terimler.
+  console.info('[katip] dizin:', engine.size, 'kitap', rebuilt ? '(yeniden kuruldu)' : '', '| kitaplık:', booksStore.map().size, '| aday:', list.length, '| isabetler:', hits);
   return list.slice(0, MAX_CANDIDATES);
 }
 

@@ -42,6 +42,16 @@ export function getEngine() {
   return engine;
 }
 
+/** Dizin, kitap deposundan eksik kaldıysa (olay kaçırıldıysa) yeniden kurar. Kâtip aday aramadan önce çağırır. */
+export function ensureIndexed() {
+  const map = booksStore.map();
+  if (engine.size === map.size) return false;
+  for (const id of engine.ids()) if (!map.has(id)) engine.remove(id);
+  for (const b of map.values()) engine.upsert(b);
+  bump();
+  return true;
+}
+
 /** İndeks değiştikçe artan sürüm (useMemo bağımlılığı için). */
 export function useIndexVersion() {
   return useSyncExternalStore(
