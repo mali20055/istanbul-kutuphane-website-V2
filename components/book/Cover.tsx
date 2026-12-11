@@ -19,7 +19,7 @@ export function Cover({ book, priority = false, className = '' }: { book: Book; 
 
   return (
     <div
-      className={`relative aspect-[2/3] w-full overflow-hidden rounded ${className}`}
+      className={`relative aspect-[2/3] w-full overflow-hidden rounded-s ${className}`}
       style={{ backgroundColor: book.coverColor ?? '#2A1A10' }}
     >
       {showImage ? (

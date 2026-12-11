@@ -1,28 +1,29 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { getCoercionReport, onBookChanges, startBooks, stopBooks } from '@/lib/books/store';
-import type { BooksSource, RawSnapshot } from '@/lib/data-source/types';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Backend, RawSnapshot } from '@/lib/backend/types';
 
-function fakeSource() {
-  let push: (s: RawSnapshot) => void = () => {};
-  const source: BooksSource = {
-    subscribe(onSnap) {
-      push = onSnap;
-      return () => {
-        push = () => {};
-      };
-    },
-  };
-  return { source, push: (s: RawSnapshot) => push(s) };
-}
+let push: (s: RawSnapshot) => void = () => {};
+const fake: Partial<Backend> = {
+  kind: 'fixture',
+  subscribe(col, onSnap) {
+    if (col === 'books') push = onSnap;
+    return () => {
+      if (col === 'books') push = () => {};
+    };
+  },
+};
+vi.mock('@/lib/backend', () => ({ getBackend: () => Promise.resolve(fake) }));
 
-afterEach(() => stopBooks());
+const { booksStore, getCoercionReport, startLibrary, stopLibrary } = await import('@/lib/books/store');
+const tick = () => new Promise((r) => setTimeout(r, 0));
 
-describe('BooksStore', () => {
-  it('added/modified/removed değişikliklerini uygular ve artımlı olay yayar', () => {
-    const { source, push } = fakeSource();
+afterEach(() => stopLibrary());
+
+describe('kitap deposu', () => {
+  it('added/modified/removed değişikliklerini uygular ve artımlı olay yayar', async () => {
     const seen: number[] = [];
-    const off = onBookChanges((changes, books) => seen.push(changes.length, books.size));
-    startBooks(source);
+    const off = booksStore.onChanges((changes, map) => seen.push(changes.length, map.size));
+    startLibrary();
+    await tick();
     push({
       changes: [
         { type: 'added', id: 'a', data: { title: 'B KİTAP', publisher: 'YAYINEVİ BİLGİSİ YOK' } },
@@ -31,7 +32,9 @@ describe('BooksStore', () => {
       fromCache: false,
       hasPendingWrites: false,
     });
+    expect(booksStore.all().map((b) => b.id)).toEqual(['b', 'a']);
     push({ changes: [{ type: 'modified', id: 'a', data: { title: 'C KİTAP' } }], fromCache: false, hasPendingWrites: true });
+    expect(booksStore.status().hasPendingWrites).toBe(true);
     push({ changes: [{ type: 'removed', id: 'b' }], fromCache: false, hasPendingWrites: false });
     off();
     expect(seen).toEqual([2, 2, 1, 2, 1, 1]);
@@ -39,15 +42,15 @@ describe('BooksStore', () => {
     expect(getCoercionReport()).toEqual({});
   });
 
-  it('çıkışta (stopBooks) dinleyici kapanır, bellek boşalır', () => {
-    const { source, push } = fakeSource();
-    startBooks(source);
+  it('çıkışta (stopLibrary) dinleyici kapanır, bellek boşalır', async () => {
+    startLibrary();
+    await tick();
     push({ changes: [{ type: 'added', id: 'a', data: { title: 'X', pages: 'yok' } }], fromCache: true, hasPendingWrites: false });
     expect(getCoercionReport()).toEqual({ pages: 1 });
-    stopBooks();
+    stopLibrary();
     expect(getCoercionReport()).toEqual({});
-    // kapanmış dinleyiciye gelen veri yok sayılır
+    expect(booksStore.all()).toEqual([]);
     push({ changes: [{ type: 'added', id: 'z', data: { title: 'Z' } }], fromCache: false, hasPendingWrites: false });
-    expect(getCoercionReport()).toEqual({});
+    expect(booksStore.all()).toEqual([]);
   });
 });

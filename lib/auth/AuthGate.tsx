@@ -4,6 +4,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from './AuthProvider';
+import { Semse } from '@/components/ornament/Semse';
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const auth = useAuth();
@@ -19,10 +20,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   if (auth.status !== 'signed-in') {
     return (
-      <div className="grid min-h-dvh place-items-center bg-[#140D08]" role="status" aria-live="polite">
-        <div className="flex flex-col items-center gap-4 text-[#C9B79C]">
-          <span className="h-10 w-10 animate-spin rounded-full border-2 border-[#C59B27]/30 border-t-[#C59B27] motion-reduce:animate-none" />
-          <span className="font-serif text-sm">Kitaplık açılıyor…</span>
+      <div className="grid min-h-dvh place-items-center bg-bg" role="status" aria-live="polite">
+        <div className="flex flex-col items-center gap-4 text-ink-2">
+          <Semse className="h-10 w-10 animate-spin text-gold [animation-duration:2.4s] motion-reduce:animate-none" />
+          <span className="font-serif text-[15px]">Kitaplık açılıyor…</span>
         </div>
       </div>
     );

@@ -1,0 +1,34 @@
+// Veri arka ucu soyutlaması: canlı Firestore/Storage ile geliştirme fixture'ı aynı arayüzü sunar.
+// Bileşenler doğrudan Firebase'e değil, bu arayüze (lib/books/mutations.ts üzerinden) konuşur.
+
+export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves';
+
+export type RawChange = { type: 'added' | 'modified' | 'removed'; id: string; data?: Record<string, unknown> };
+
+export type RawSnapshot = { changes: RawChange[]; fromCache: boolean; hasPendingWrites: boolean };
+
+/** Toplu yazma işlemi. `data` içinde SERVER_TIME değeri arka uçta sunucu zamanına çevrilir. */
+export type WriteOp =
+  | { kind: 'set'; col: CollectionName; id: string; data: Record<string, unknown>; merge?: boolean }
+  | { kind: 'delete'; col: CollectionName; id: string };
+
+/** Sunucu zamanı yer tutucusu (Firestore'da serverTimestamp(), fixture'da Date.now()). */
+export const SERVER_TIME = '__SERVER_TIME__' as const;
+/** Alanı silme yer tutucusu (Firestore'da deleteField()). */
+export const DELETE_FIELD = '__DELETE_FIELD__' as const;
+
+export type UploadProgress = (fraction: number) => void;
+
+export type UploadedCover = { imageUrl: string; thumbUrl: string; coverPath: string };
+
+export interface Backend {
+  readonly kind: 'live' | 'emulator' | 'fixture';
+  subscribe(col: CollectionName, onSnap: (s: RawSnapshot) => void, onError: (e: Error) => void): () => void;
+  newId(col: CollectionName): string;
+  commit(ops: WriteOp[]): Promise<void>;
+  uploadCover(id: string, full: Blob, thumb: Blob, onProgress?: UploadProgress, signal?: AbortSignal): Promise<UploadedCover>;
+  deleteCover(id: string): Promise<void>;
+  changePassword(oldPassword: string, newPassword: string): Promise<void>;
+  /** Kâtip API'si için kimlik belirteci. */
+  idToken(): Promise<string | null>;
+}

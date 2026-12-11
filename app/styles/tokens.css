@@ -1,0 +1,55 @@
+/* Tasarım token'ları (DESIGN.md §3–5). Kontrastlar belgede hesaplı; değiştirirsen yeniden hesapla. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #140d08;
+  --bg-raised: #1e140d;
+  --bg-card: #271a11;
+  --bg-sunken: #0e0905;
+  --text: #f3e8d2;
+  --text-2: #cdb89a;
+  --text-muted: #a08a72;
+  --gold: #d9ae48;
+  --gold-bright: #f1d27a;
+  --gold-deep: #9e7a22;
+  --on-gold: #1a1006;
+  --lapis: #6fa3d6;
+  --turquoise: #4db6a6;
+  --coral: #e0705f;
+  --amber: #e8a23a;
+  --line: #3b291b;
+  --line-strong: #5c4330;
+  --border-input: #866a4f;
+  --focus: #f1d27a;
+  --scrim: rgb(8 5 2 / 0.7);
+  --shadow-rgb: 10 6 3;
+  --wood-1: #3a2414;
+  --wood-2: #2a190d;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5eddf;
+  --bg-raised: #fcf8f0;
+  --bg-card: #fffdf8;
+  --bg-sunken: #ebe0cc;
+  --text: #24170d;
+  --text-2: #55402d;
+  --text-muted: #6f5a45;
+  --gold: #8a6510;
+  --gold-bright: #a57a17;
+  --gold-deep: #6c4f0c;
+  --on-gold: #fff8e8;
+  --lapis: #1e4f7e;
+  --turquoise: #1d6e63;
+  --coral: #9e2f22;
+  --amber: #8a5a00;
+  --line: #e2d4bc;
+  --line-strong: #cdb894;
+  --border-input: #977e5c;
+  --focus: #8a6510;
+  --scrim: rgb(36 23 13 / 0.45);
+  --shadow-rgb: 60 40 20;
+  --wood-1: #8a5a33;
+  --wood-2: #6e4524;
+}
