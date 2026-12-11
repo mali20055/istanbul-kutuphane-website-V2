@@ -30,3 +30,20 @@ varsayılan **deneme**, `--apply` sadece kullanıcı onayıyla, taze yedek (≤ 
 | M7 | — | `debug_logs` yedek + temizlik | Android kapandıktan sonra, onayla |
 
 Test: Firestore + Storage emülatöründe deneme → uygula → tekrar (idempotent) → bilinmeyen alanlar korunuyor mu.
+
+## Durum (11–12 Ara 2026 gecesi)
+M1–M6 yazıldı, emülatörde denendi (canlıya **hiçbir şey yazılmadı**). Kasıtlı bozuk 7 kitaplık tohum:
+
+| Script | Deneme | Uygula | Tekrar (idempotent) | Korunanlar |
+|---|---|---|---|---|
+| `clean-books` | 3 kitap / 6 değişiklik | 3 yazıldı | 0 değişecek | bilinmeyen alan (`android_alani`), `updatedAt`, farklı `id`, serbest raf metni, gerçek açıklamanın iç boşlukları |
+| `future-years` | 2 gelecek yıl listelendi | yalnız `--set` verilenler; hatası düzelmiş olan atlandı; 2099 reddedildi | — | diğer kitaplar |
+| `make-thumbs` | karar sayıları | 4 küçük kapak + `thumbUrl`/`coverPath` (`coverColor` yalnız boşsa) | 4 güncel; kaynak kapak değişince 1 "yenile" | kullanıcının kapak rengi |
+| `missing-covers` | CSV: BOM, `;`, CRLF; boş / başka site / depoda yok | yazmaz | — | — |
+
+Emülatörde denemek için: `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199`
+tanımlıyken script'ler demo projesine bağlanır, servis hesabını hiç kullanmaz, yedek şartını atlar.
+
+**Kullanıcının canlıda sırası** (her biri önce deneme, raporu oku, sonra `-- --apply`):
+`scripts:backup` → `scripts:clean-books` → `scripts:future-years` (listeyi bana göster, doğru yılları birlikte
+belirleyelim) → `scripts:make-thumbs -- --limit=20` (örneklere bak) → `scripts:make-thumbs` → `scripts:missing-covers`.

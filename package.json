@@ -25,7 +25,11 @@
     "scripts:embed-books": "node --env-file-if-exists=.env.local scripts/embed-books.mjs",
     "scripts:strip-book-vectors": "node --env-file-if-exists=.env.local scripts/strip-book-vectors.mjs",
     "scripts:seed-emulator": "node scripts/seed-emulator.mjs",
-    "scripts:measure-load": "node scripts/measure-load.mjs"
+    "scripts:measure-load": "node scripts/measure-load.mjs",
+    "scripts:clean-books": "node --env-file-if-exists=.env.local scripts/clean-books.mjs",
+    "scripts:future-years": "node --env-file-if-exists=.env.local scripts/future-years.mjs",
+    "scripts:make-thumbs": "node --env-file-if-exists=.env.local scripts/make-thumbs.mjs",
+    "scripts:missing-covers": "node --env-file-if-exists=.env.local scripts/missing-covers.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

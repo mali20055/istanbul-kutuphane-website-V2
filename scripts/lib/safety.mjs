@@ -2,7 +2,7 @@
 // taze yedek şartı, varsayılan deneme modu, her çalışmada rapor JSON'u.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DATA_DIR, REPO_ROOT, ensureDir, fail, timestampSlug } from './firebase.mjs';
+import { DATA_DIR, EMULATOR, REPO_ROOT, ensureDir, fail, timestampSlug } from './firebase.mjs';
 
 export function latestBackup() {
   const dir = path.join(DATA_DIR, 'backups');
@@ -12,6 +12,10 @@ export function latestBackup() {
 
 /** Canlıya yazan her script: son 24 saatte alınmış yedek şart (CLAUDE.md §4). */
 export function requireFreshBackup(maxHours = 24) {
+  if (EMULATOR) {
+    console.log('Yedek şartı emülatörde atlandı (canlı veri yok).');
+    return null;
+  }
   const file = latestBackup();
   if (!file) fail('Yedek yok. Önce: npm run scripts:backup');
   const ageH = (Date.now() - fs.statSync(file).mtimeMs) / 36e5;
