@@ -20,6 +20,10 @@
     "test:rules": "firebase emulators:exec --only firestore,storage --project demo-istanbulkutuphane \"vitest run --config vitest.rules.config.mts\"",
     "emulators": "firebase emulators:start --only auth,firestore,storage --project demo-istanbulkutuphane",
     "rules:check": "node --env-file-if-exists=.env.local scripts/rules-check.mjs",
+    "scripts:embed-probe": "node --env-file-if-exists=.env.local scripts/embed-probe.mjs",
+    "scripts:migrate-vectors": "node --env-file-if-exists=.env.local scripts/migrate-vectors.mjs",
+    "scripts:embed-books": "node --env-file-if-exists=.env.local scripts/embed-books.mjs",
+    "scripts:strip-book-vectors": "node --env-file-if-exists=.env.local scripts/strip-book-vectors.mjs",
     "scripts:seed-emulator": "node scripts/seed-emulator.mjs",
     "scripts:measure-load": "node scripts/measure-load.mjs"
   },
