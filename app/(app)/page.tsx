@@ -1,8 +1,5 @@
-import type { Metadata } from 'next';
-import { TemporaryCatalog } from './TemporaryCatalog';
-
-export const metadata: Metadata = { title: 'İstanbul Kitaplığı' };
+import { Home } from '@/components/home/Home';
 
 export default function HomePage() {
-  return <TemporaryCatalog />;
+  return <Home />;
 }

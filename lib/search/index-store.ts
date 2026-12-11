@@ -1,0 +1,50 @@
+'use client';
+// Uygulama genelinde tek arama indeksi: kitap deposundaki değişikliklerle artımlı güncellenir (SEARCH.md §3).
+import { useSyncExternalStore } from 'react';
+import { booksStore, shelvesStore } from '@/lib/books/store';
+import { SearchEngine } from './engine';
+
+const engine = new SearchEngine((b) => shelvesStore.get(b.location)?.code ?? '');
+let version = 0;
+const listeners = new Set<() => void>();
+const bump = () => {
+  version++;
+  for (const l of listeners) l();
+};
+
+booksStore.onChanges((changes, map) => {
+  if (engine.size === 0 && changes.every((c) => c.type === 'added')) {
+    engine.addAll(changes.map((c) => map.get(c.id)!).filter(Boolean));
+  } else {
+    for (const c of changes) {
+      if (c.type === 'removed') engine.remove(c.id);
+      else {
+        const b = map.get(c.id);
+        if (b) engine.upsert(b);
+      }
+    }
+  }
+  bump();
+});
+shelvesStore.onChanges(() => {
+  engine.reindexShelves();
+  bump();
+});
+
+export function getEngine() {
+  return engine;
+}
+
+/** İndeks değiştikçe artan sürüm (useMemo bağımlılığı için). */
+export function useIndexVersion() {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => {
+        listeners.delete(l);
+      };
+    },
+    () => version,
+    () => 0,
+  );
+}

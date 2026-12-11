@@ -1,0 +1,206 @@
+// Arama motoru (SEARCH.md §3, §6). Referans: docs/reference/search-prototype.mjs.
+// İlke: hiçbir şey gizlenmez — tüm terimleri içeren her kitap sonuçta, sınır yok.
+import MiniSearch, { type Query, type SearchResult } from 'minisearch';
+import type { Book } from '@/lib/books/schema';
+import { tokenize } from './tokenize';
+import { expandTerm } from './synonyms';
+import { fold } from './fold';
+import { isEmptyQuery, parseQuery, type ParsedQuery } from './queryParser';
+
+export type IndexedDoc = { id: string; title: string; author: string; publisher: string; shelf: string; tags: string };
+
+export type SearchOutcome = {
+  ids: string[];
+  scores: Map<string, number>;
+  relaxed: boolean;
+  parsed: ParsedQuery;
+  /** Vurgulanacak katlanmış terimler. */
+  highlightTerms: string[];
+  /** Açıklamasında geçen ama ana sonuçta olmayanlar (K-16 önerisi: ayrı bölüm). */
+  descriptionOnly: string[];
+};
+
+const BOOST = { title: 3, author: 2, publisher: 1, shelf: 1, tags: 1.5 };
+
+function termOptions() {
+  return {
+    prefix: (t: string) => t.length >= 2,
+    fuzzy: (t: string) => (t.length >= 5 ? 0.2 : t.length === 4 ? 1 : false),
+  };
+}
+
+/** Bir serbest terimi MiniSearch sorgu ağacına çevirir (eşanlamlılar açılmış). */
+function termQuery(raw: string, fields?: string[]): Query | null {
+  const toks = tokenize(raw);
+  if (!toks.length) return null;
+  const parts: Query[] = [];
+  // Prototiple aynı: tüm belirteçler VE (kesmeli kelimede birleşik biçim de belirteçtir).
+  for (const t of new Set(toks)) {
+    const exp = expandTerm(t);
+    const q: Query =
+      t === 'kollektif' || t === 'kolektif'
+        ? { queries: ['kollektif', 'kolektif'], combineWith: 'OR', ...termOptions() }
+        : exp.length > 1
+          ? { queries: exp, combineWith: 'AND', ...termOptions() }
+          : exp[0];
+    parts.push(q);
+  }
+  if (!parts.length) return null;
+  return { queries: parts, combineWith: 'AND', ...(fields ? { fields } : {}), ...termOptions() };
+}
+
+export class SearchEngine {
+  private ms: MiniSearch<IndexedDoc>;
+  private desc: MiniSearch<{ id: string; description: string }>;
+  private books = new Map<string, Book>();
+  private norm = new Map<string, { title: string; author: string; tokens: string[] }>();
+  private shelfCode: (b: Book) => string;
+
+  constructor(shelfCode: (b: Book) => string = () => '') {
+    this.shelfCode = shelfCode;
+    this.ms = new MiniSearch<IndexedDoc>({
+      idField: 'id',
+      fields: ['title', 'author', 'publisher', 'shelf', 'tags'],
+      tokenize,
+      processTerm: (t) => t,
+      searchOptions: { boost: BOOST, ...termOptions(), combineWith: 'AND' },
+    });
+    this.desc = new MiniSearch({
+      idField: 'id',
+      fields: ['description'],
+      tokenize,
+      processTerm: (t) => t,
+      searchOptions: { prefix: (t: string) => t.length >= 3, combineWith: 'AND' },
+    });
+  }
+
+  private toDoc(b: Book): IndexedDoc {
+    return { id: b.id, title: b.title, author: b.author, publisher: b.publisher, shelf: this.shelfCode(b), tags: b.tags.join(' ') };
+  }
+
+  private remember(b: Book) {
+    this.books.set(b.id, b);
+    this.norm.set(b.id, {
+      title: tokenize(b.title).join(' '),
+      author: tokenize(b.author).join(' '),
+      tokens: tokenize(`${b.title} ${b.author} ${b.publisher}`),
+    });
+  }
+
+  addAll(list: Book[]) {
+    for (const b of list) this.remember(b);
+    this.ms.addAll(list.map((b) => this.toDoc(b)));
+    this.desc.addAll(list.filter((b) => b.description).map((b) => ({ id: b.id, description: b.description })));
+  }
+
+  upsert(b: Book) {
+    if (this.books.has(b.id)) this.remove(b.id);
+    this.remember(b);
+    this.ms.add(this.toDoc(b));
+    if (b.description) this.desc.add({ id: b.id, description: b.description });
+  }
+
+  remove(id: string) {
+    if (!this.books.has(id)) return;
+    this.ms.discard(id);
+    if (this.desc.has(id)) this.desc.discard(id);
+    this.books.delete(id);
+    this.norm.delete(id);
+  }
+
+  /** Raf kodları değişince (raf yeniden adlandırma) indeksi tazeler. */
+  reindexShelves() {
+    const all = [...this.books.values()];
+    this.ms.removeAll();
+    this.ms.addAll(all.map((b) => this.toDoc(b)));
+  }
+
+  get size() {
+    return this.books.size;
+  }
+
+  search(input: string): SearchOutcome {
+    const parsed = parseQuery(input);
+    const highlightTerms = [
+      ...parsed.terms, ...parsed.phrases, ...parsed.author, ...parsed.publisher, ...parsed.title,
+    ].flatMap((t) => tokenize(t).flatMap(expandTerm));
+
+    if (isEmptyQuery(parsed)) {
+      return { ids: [...this.books.keys()], scores: new Map(), relaxed: false, parsed, highlightTerms, descriptionOnly: [] };
+    }
+
+    const groups: Query[] = [];
+    for (const t of [...parsed.terms, ...parsed.phrases]) {
+      const q = termQuery(t);
+      if (q) groups.push(q);
+    }
+    for (const t of parsed.author) { const q = termQuery(t, ['author']); if (q) groups.push(q); }
+    for (const t of parsed.publisher) { const q = termQuery(t, ['publisher']); if (q) groups.push(q); }
+    for (const t of parsed.title) { const q = termQuery(t, ['title']); if (q) groups.push(q); }
+
+    let results: SearchResult[];
+    let relaxed = false;
+    if (groups.length) {
+      results = this.ms.search({ queries: groups, combineWith: 'AND' });
+      if (!results.length && groups.length > 0) {
+        results = this.ms.search({ queries: groups, combineWith: 'OR' });
+        relaxed = results.length > 0;
+      }
+    } else {
+      results = [...this.books.keys()].map((id) => ({ id, score: 1, terms: [], queryTerms: [], match: {} }));
+    }
+
+    // İfade, hariç tutma, raf, etiket son süzgeçleri
+    const phraseToks = parsed.phrases.map((p) => tokenize(p).join(' ')).filter(Boolean);
+    const excl = parsed.excludes.flatMap((e) => tokenize(e));
+    const shelf = parsed.shelf ? fold(parsed.shelf) : null;
+    const tag = parsed.tag ? fold(parsed.tag) : null;
+    results = results.filter((r) => {
+      const id = String(r.id);
+      const n = this.norm.get(id);
+      const b = this.books.get(id);
+      if (!n || !b) return false;
+      if (phraseToks.length) {
+        const hay = ` ${n.tokens.join(' ')} `;
+        if (!phraseToks.every((p) => hay.includes(` ${p} `) || hay.includes(` ${p}`))) return false;
+      }
+      if (excl.length && excl.some((e) => n.tokens.some((t) => t.startsWith(e)))) return false;
+      if (shelf && fold(this.shelfCode(b)) !== shelf && !fold(this.shelfCode(b)).startsWith(shelf)) return false;
+      if (tag && !b.tags.some((t) => fold(t).startsWith(tag))) return false;
+      return true;
+    });
+
+    // Sonradan skor artırma (SEARCH.md §6)
+    const qn = [...parsed.terms, ...parsed.phrases].flatMap((t) => tokenize(t).flatMap(expandTerm)).join(' ');
+    const first = qn.split(' ')[0];
+    const scores = new Map<string, number>();
+    for (const r of results) {
+      const n = this.norm.get(String(r.id))!;
+      let s = r.score;
+      if (qn) {
+        if (n.title === qn || n.author === qn) s *= 5;
+        else if (` ${n.title} `.includes(` ${qn} `) || ` ${n.author} `.includes(` ${qn} `)) s *= 3;
+        if (first && n.title.startsWith(first)) s *= 1.3;
+      }
+      scores.set(String(r.id), s);
+    }
+    const ids = results.map((r) => String(r.id)).sort((a, b) => scores.get(b)! - scores.get(a)!);
+
+    // Açıklamada geçenler (ayrı bölüm)
+    let descriptionOnly: string[] = [];
+    const descTerms = [...parsed.terms, ...parsed.phrases].join(' ').trim();
+    if (descTerms && !parsed.author.length && !parsed.publisher.length && !parsed.title.length) {
+      const inMain = new Set(ids);
+      descriptionOnly = this.desc.search(descTerms).map((r) => String(r.id)).filter((id) => !inMain.has(id));
+    }
+    return { ids, scores, relaxed, parsed, highlightTerms, descriptionOnly };
+  }
+
+  /** Temel doğruluk kümesi (SEARCH.md §9 truth): her terim ad/yazar/yayınevi belirteçlerinden birinin başında. */
+  truth(input: string): string[] {
+    const terms = tokenize(input).flatMap(expandTerm);
+    const out: string[] = [];
+    for (const [id, n] of this.norm) if (terms.every((t) => n.tokens.some((tok) => tok.startsWith(t)))) out.push(id);
+    return out;
+  }
+}
