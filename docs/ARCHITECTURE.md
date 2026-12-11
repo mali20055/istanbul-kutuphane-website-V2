@@ -147,27 +147,32 @@ Firestore (persistentLocalCache + çoklu sekme)
 
 ## 9. Kütüphane Kâtibi (AI)
 
-Amaç: doğal dil konu sorusuna **sadece koleksiyondaki** kitaplardan, gerekçeli öneri. Sunucunun kitap
-verisine erişimi yok (kurallar sahip UID'sine kilitli, sunucuda servis hesabı tutmuyoruz). Bu yüzden iki adım:
+Amaç: doğal dil konu sorusuna **sadece koleksiyondaki** kitaplardan, gerekçeli öneri. Kararlar: K-13, K-21, K-22.
 
 ```
-1) İstemci ──POST /api/katip/genislet {soru}──▶ Sunucu ──▶ Gemini (yapılandırılmış çıktı)
-   ◀── { anahtarKelimeler[], esAnlamlilar[], ilgiliAdlar[] (semt, kişi, yapı, dönem), yilAraligi? }
+1) İstemci ──POST /api/katip/genislet {soru}──▶ Sunucu
+      ├─ Gemini (yapılandırılmış çıktı) → { anahtarKelimeler[], esAnlamlilar[], ilgiliAdlar[], yilAraligi? }
+      └─ (paralel) soruyu gömme modeliyle vektöre çevir → Firestore REST runQuery + findNearest
+         (book_vectors, COSINE, 40), KULLANICININ ID belirteciyle: kurallar uygulanır, sunucuda sır yok
+   ◀── { ...genişletme, yakinlar: [kitapId…], vektor: 'tamam' | 'yok' | 'hata' }
 
-2) İstemci yerel arama motoruyla bu terimlerden aday seçer (VEYA birleşimi, ilgi sırası, en fazla 150 aday)
+2) İstemci yerel arama motoruyla terimlerden aday seçer (ad/yazar/yayınevi + açıklamada geçenler),
+   `yakinlar` ile sıra füzyonu (RRF) yapar → en fazla 80 aday
 
-3) İstemci ──POST /api/katip/sec {soru, adaylar:[{id, ad, yazar, yayınevi, yıl}]}──▶ Sunucu ──▶ Gemini
-   ◀── akış: [{ id, neden (1 cümle) }] (en fazla 12), + kısa giriş cümlesi
-   Sunucu her id'yi aday listesine karşı doğrular, listede olmayanı atar.
+3) İstemci ──POST /api/katip/sec {soru, adaylar:[{id, ad, yazar, yayınevi, yıl, ozet}]}──▶ Sunucu ──▶ Gemini
+   ◀── akış (NDJSON): giriş cümlesi + [{ id, neden }] (en fazla 12). Sunucu her id'yi aday listesine karşı doğrular.
 ```
 
-- Her iki uç: `Authorization: Bearer <Firebase ID belirteci>`. `jose` ile Google'ın açık anahtarlarına
-  (`securetoken@system.gserviceaccount.com` JWKS) karşı doğrulama, `iss = https://securetoken.google.com/istanbulkutuphane`,
-  `aud = istanbulkutuphane`, `sub = LIBRARY_OWNER_UID`. Değilse 401.
-- Model `GEMINI_MODEL` ortam değişkeninden (güncel hızlı Gemini modeli, Faz 9'da Google belgelerinden doğrulanır).
-  Yapılandırılmış çıktı (JSON şeması) kullanılır.
-- Gemini'ye ulaşılamazsa: 2. adımın sonucu "yerel arama sonuçları" olarak gerekçesiz gösterilir, kullanıcıya söylenir.
-- Gizlilik: Gemini'ye sadece soru ve aday kitapların künyesi gider (fiyat/değer gitmez).
+- Vektörler `book_vectors/{kitapId}`: `embedding` (768), `model`, `task`, `sourceHash`, `embeddedAt`, `source`.
+  Katalog bunları indirmez (A-12: 26,8 MB → 4,2 MB). Kitap kaydedilirken açıklama/ad değiştiyse istemci
+  `/api/katip/vektor`'dan vektör alır ve `book_vectors`'a kendisi yazar; başarısızsa `scripts:embed-books` tamamlar.
+- Gömme ayarları `KATIP_EMBED_MODEL / _DOC_TASK / _QUERY_TASK / _TEXT` (değerleri `scripts:embed-probe` belirler);
+  sohbet modelleri `GEMINI_MODEL` (+ isteğe bağlı `GEMINI_SELECT_MODEL`), sabit adlar (K-22).
+- Script sırası: `embed-probe` (salt okunur) → `migrate-vectors` (kopya) → `embed-books` (eksikler) →
+  sonra ayrı onayla `strip-book-vectors`. Vektör indeksi: `firestore.indexes.json`.
+- Her uç: `Authorization: Bearer <Firebase ID belirteci>`; `jose` ile securetoken JWKS doğrulaması, `sub = LIBRARY_OWNER_UID`.
+- Gemini'ye ulaşılamazsa yerel sonuçlar gerekçesiz gösterilir; vektör araması başarısızsa sözcük adaylarıyla devam edilir.
+- Gizlilik: Gemini'ye soru, künye ve açıklama özeti gider; fiyat/değer gitmez.
 
 ## 10. Test stratejisi
 

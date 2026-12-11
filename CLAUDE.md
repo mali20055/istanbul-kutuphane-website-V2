@@ -188,6 +188,6 @@ Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --en
 | 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | 🟡 `faz-6-ekleme` |
 | 7 | PWA | 🟡 `faz-7-pwa` (gerçek cihazda denenmedi) |
 | 8 | Mekân & Raf, etiketler, toplu işlemler | 🟡 `faz-8-mekan` |
-| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | 🟡 `faz-9-katip` (Gemini anahtarı ve UID bekliyor) |
+| 9 | Kütüphane Kâtibi (AI) gerçek veriyle | 🟡 canlıda çalışıyor (sözcük adayları); K-21 anlam araması kodu `faz-3-veri`'de, script'ler kullanıcıda. Geliştirme hatırlatması A-22 |
 | 10 | İmza animasyonlar ve son cila | ⬜ |
 | 11 | İstatistik (sonra) | ⬜ |
