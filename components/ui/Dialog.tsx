@@ -2,7 +2,7 @@
 // İletişim kutusu (DESIGN.md §8.7): masaüstünde Radix Dialog, mobilde vaul alt sayfası.
 import * as RD from '@radix-ui/react-dialog';
 import { Drawer } from 'vaul';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { useIsDesktop } from '@/lib/hooks/useMediaQuery';
 import { Kosebent } from '@/components/ornament/Kosebent';
@@ -21,9 +21,12 @@ type Props = {
   tall?: boolean;
   /** Mobilde de ortada kutu (alt sayfa değil) */
   forceDialog?: boolean;
+  /** Onay isteyen (yıkıcı olabilecek) kutu: ekran okuyucuya role="alertdialog" */
+  alert?: boolean;
 };
 
-export function ResponsiveDialog({ open, onOpenChange, title, description, children, footer, width = 'max-w-md', tall, forceDialog }: Props) {
+export function ResponsiveDialog({ open, onOpenChange, title, description, children, footer, width = 'max-w-md', tall, forceDialog, alert }: Props) {
+  const role = alert ? 'alertdialog' : undefined;
   const desktop = useIsDesktop();
   if (desktop || forceDialog) {
     return (
@@ -31,6 +34,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
         <RD.Portal>
           <RD.Overlay className="anim-fade fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[4px]" />
           <RD.Content
+            role={role}
             className={cn(
               'anim-rise fixed left-1/2 top-1/2 z-50 flex max-h-[88dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-l border border-line-strong bg-raised shadow-lift',
               width,
@@ -59,6 +63,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-[var(--scrim)]" />
         <Drawer.Content
+          role={role}
           className={cn(
             'fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-l border-t border-line-strong bg-raised outline-none',
             tall ? 'h-[90dvh]' : 'max-h-[90dvh]',
@@ -93,12 +98,24 @@ export function ConfirmDialog({
   title: string;
   description?: ReactNode;
   confirmLabel: string;
-  onConfirm: () => void;
+  onConfirm: () => void | Promise<unknown>;
   danger?: boolean;
   busy?: boolean;
 }) {
+  // Çift tıklama kilidi: onay işlemi sürerken düğme ikinci kez çalışmaz.
+  const [pending, setPending] = useState(false);
+  const confirm = async () => {
+    if (pending || busy) return;
+    setPending(true);
+    try {
+      await onConfirm();
+    } finally {
+      setPending(false);
+    }
+  };
   return (
     <ResponsiveDialog
+      alert
       open={open}
       onOpenChange={onOpenChange}
       title={title}
@@ -110,8 +127,9 @@ export function ConfirmDialog({
           </button>
           <button
             type="button"
-            onClick={onConfirm}
-            disabled={busy}
+            onClick={() => void confirm()}
+            disabled={busy || pending}
+            aria-busy={busy || pending}
             className={cn(
               'h-11 rounded-m px-4 font-sans font-bold disabled:opacity-50',
               danger ? 'bg-coral text-[#1a0a06]' : 'bg-gold text-on-gold',

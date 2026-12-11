@@ -146,11 +146,17 @@ export async function restoreBooks(ids: string[]) {
     ops.push({ kind: 'set', col: 'books', id, data: { ...raw, updatedAt: SERVER_TIME }, merge: false });
     ops.push({ kind: 'delete', col: 'books_trash', id });
   }
+  // Hiçbir kopya bulunamadıysa "geri yüklendi" demek yanlış olur: hatayı yukarı bildir.
+  if (!ops.length) throw new Error('Geri yüklenecek kopya bulunamadı');
   await backend.commit(ops);
 }
 
 /** Kalıcı silme: sadece çöp kutusundan, ayrı onayla (CLAUDE.md §4). Kapak dosyaları da silinir. */
 export async function purgeBooks(ids: string[]) {
+  // Güvenlik: yalnızca gerçekten çöp kutusunda olan kayıtlar. Raftaki bir kitabın kapağı asla silinmez.
+  const inTrash = ids.filter((id) => trashStore.raw(id) && !booksStore.raw(id));
+  if (!inTrash.length) throw new Error('Çöp kutusunda silinecek kayıt yok');
+  ids = inTrash;
   const backend = await getBackend();
   await backend.commit(
     ids.flatMap((id) => [
