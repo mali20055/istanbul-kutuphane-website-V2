@@ -169,8 +169,8 @@ export function Katip() {
   const examples = useMemo(() => {
     const out: string[] = [];
     ex.topics.slice(0, 4).forEach((t) => out.push(`${d.name(t)} üzerine neler var?`));
-    if (ex.authors[0]) out.push(`${d.name(ex.authors[0])} kitaplarından hangileri bende?`);
-    if (out.length < 4) out.push('Boğaziçi yalılarıyla ilgili ne var?', 'Bizans surları hakkında kitaplarım', 'Lale Devri İstanbul’unu anlatanlar');
+    if (ex.authors[0]) out.push(`${d.name(ex.authors[0])} kitaplarından hangileri var?`);
+    if (out.length < 4) out.push('Boğaziçi yalılarıyla ilgili ne var?', 'Bizans surları hakkında neler var?', 'Lale Devri İstanbul’unu anlatanlar');
     return [...new Set(out)].slice(0, 5);
   }, [ex, d]);
 
@@ -231,7 +231,7 @@ export function Katip() {
         kind === 'offline'
           ? 'Çevrimdışısın. Kâtip çevrimiçi olunca yanıt verir; şimdilik yerel arama sonuçları:'
           : kind === 'limit'
-            ? 'Kâtibe kısa sürede çok soru soruldu. Biraz sonra tekrar dene. Yerel arama sonuçları:'
+            ? 'Kâtibin soru sınırı doldu (saatlik ya da günlük). Biraz sonra tekrar dene; bu arada yerel arama sonuçları:'
             : kind === 'auth'
               ? 'Oturum doğrulanamadı. Çıkış yapıp yeniden girmen gerekebilir. Yerel arama sonuçları:'
               : 'Kâtibe şu an ulaşılamıyor. Yerel arama sonuçları gerekçesiz gösteriliyor.';
@@ -268,10 +268,10 @@ export function Katip() {
             </p>
             <h1 className="mt-4 font-display text-[44px] font-semibold leading-[0.95] text-ink md:text-[64px]">
               Ne arıyorsan <em className="font-medium text-gold">sor</em>,
-              <br className="hidden sm:block" /> raflarından bulayım.
+              <br className="hidden sm:block" /> raflardan bulayım.
             </h1>
             <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-2 md:text-[17px]">
-              Bir konu, semt, dönem ya da kişi yaz. Kâtip yalnızca senin {books.length ? <strong className="font-semibold text-ink tabular">{formatNumber(books.length)}</strong> : null} kitabın arasından önerir ve her önerinin
+              Bir konu, semt, dönem ya da kişi yaz. Kâtip yalnızca bu kitaplıktaki {books.length ? <strong className="font-semibold text-ink tabular">{formatNumber(books.length)}</strong> : null} kitabın arasından önerir ve her önerinin
               gerekçesini söyler. Künyelere (ad, yazar, yayınevi, yıl) ve varsa açıklamaya bakar; kitabı okumuş gibi davranmaz.
             </p>
           </div>
@@ -352,7 +352,7 @@ export function Katip() {
                     </ol>
                   ) : null}
                   {t.phase === 'bitti' && !picked.length ? (
-                    <p className="mt-2 text-[15.5px] text-ink-2">{local.length ? 'Kâtip doğrudan bir öneri bulamadı. Terimlerle eşleşenler:' : 'Bu konuda kitaplığında bir şey bulamadım.'}</p>
+                    <p className="mt-2 text-[15.5px] text-ink-2">{local.length ? 'Kâtip doğrudan bir öneri bulamadı. Terimlerle eşleşenler:' : 'Bu konuda kitaplıkta bir şey bulamadım.'}</p>
                   ) : null}
                   {t.note ? (
                     <p className="mt-3 flex items-start gap-2 rounded-s border-l-2 border-amber bg-amber/10 px-3 py-2 t-ui-s text-ink">

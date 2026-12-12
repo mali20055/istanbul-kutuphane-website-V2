@@ -4,6 +4,7 @@ import { createCollectionStore, type SyncStatus } from '@/lib/store/collection';
 import { coercionReport, toBook, type Book, type ToBookResult } from './schema';
 import { toHall, toShelf, type Hall, type Shelf } from '@/lib/shelves/schema';
 import { toTrashed, type TrashedBook } from './trash';
+import { publicBooksSource, startPublisher, stopPublisher } from './public-sync';
 
 export type { SyncStatus };
 
@@ -37,15 +38,26 @@ booksStore.onChanges(() => {
   });
 });
 
-/** Oturum açılınca. */
-export function startLibrary() {
+export type LibraryMode = 'owner' | 'public';
+let mode: LibraryMode | null = null;
+
+/** Kitaplığı açar. Sahip: tam `books` (fiyatlar dahil) + herkese açık kopyanın yayımcısı.
+ * Ziyaretçi: fiyatsız herkese açık kopya (K-26). Salon ve raflar ikisinde de okunur. */
+export function startLibrary(next: LibraryMode) {
+  if (mode === next) return;
+  if (mode) stopLibrary();
+  mode = next;
+  booksStore.setSource(next === 'public' ? publicBooksSource : null);
   booksStore.start();
   hallsStore.start();
   shelvesStore.start();
+  if (next === 'owner') startPublisher();
 }
 
-/** Çıkışta: dinleyiciler kapanır, bellek boşalır (ARCHITECTURE.md §6). */
+/** Mod değişince ya da sayfa kapanırken: dinleyiciler kapanır, bellek boşalır (ARCHITECTURE.md §6). */
 export function stopLibrary() {
+  if (mode === 'owner') stopPublisher();
+  mode = null;
   booksStore.stop();
   hallsStore.stop();
   shelvesStore.stop();
@@ -53,6 +65,8 @@ export function stopLibrary() {
   results.clear();
   reported = false;
 }
+
+export const libraryMode = () => mode;
 
 export function getCoercionReport() {
   return coercionReport(results.values());

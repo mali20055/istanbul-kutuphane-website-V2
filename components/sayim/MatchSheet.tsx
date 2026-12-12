@@ -120,7 +120,7 @@ export function MatchSheet({
     return [...hits.filter((b) => !clash(b)), ...hits.filter(clash)].slice(0, 20);
   }, [open, query, request?.exclude, isbn, version]);
 
-  const addHref = `/ekle?${new URLSearchParams({
+  const addHref = `/panel/ekle?${new URLSearchParams({
     ...(isbn && { isbn }),
     ...(request && { raf: request.shelfId }),
     ...(pos != null && { sira: String(pos) }),

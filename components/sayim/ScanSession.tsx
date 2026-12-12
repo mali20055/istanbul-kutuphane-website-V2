@@ -346,7 +346,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-3 px-4 pt-3 pb-8">
       <header className="flex items-center gap-2">
-        <Link href="/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf seçimine dön">
+        <Link href="/panel/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf seçimine dön">
           <ArrowLeft className="h-5 w-5" aria-hidden />
         </Link>
         <div className="min-w-0 flex-1">

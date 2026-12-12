@@ -71,6 +71,8 @@ korur.
 
 ## 5. Güvenlik kuralları (taslak; Faz 1'de `firestore.rules` ve `storage.rules` olarak repoya)
 
+> **12 Ara 2026, K-26:** Site herkese açık. Repodaki `firestore.rules` geçerli kaynaktır: `books_public`, `halls`, `shelves`, `book_vectors` herkese okunur (yazma sahibe), `books` ve `books_trash` yalnız sahibe. Aşağıdaki taslak tarihçe olarak duruyor. Yayın: `npm run rules:check` → `firebase deploy --only firestore:rules`.
+
 `OWNER_UID` Faz 1'de gerçek UID ile değiştirilir.
 
 ```

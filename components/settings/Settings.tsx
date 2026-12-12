@@ -1,15 +1,15 @@
 'use client';
-// Ayarlar (PRODUCT.md §5.8).
+// Ayarlar (PRODUCT.md §5.8). Herkese açık kısım burada; çöp kutusu, dışa aktarma, parola ve çıkış
+// yönetim panelinde (components/panel/Panel.tsx, K-26). Ortak parçalar buradan dışa açılır.
 import { useState, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { Download, LogOut, Moon, RefreshCw, RotateCcw, Sun, SunMoon, Trash2 } from 'lucide-react';
+import { KeyRound, LayoutDashboard, Moon, RefreshCw, RotateCcw, Sun, SunMoon, Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { updateSettings, useSettings, type Settings as S } from '@/lib/settings';
-import { booksStore, trashStore, useShelvesMap, useSyncStatus } from '@/lib/books/store';
+import { booksStore, trashStore, useSyncStatus } from '@/lib/books/store';
 import { purgeBooks, restoreBooks } from '@/lib/books/mutations';
-import { download, stamp, toCsv, toJson } from '@/lib/export';
 import { formatDate, formatDateTime, formatNumber } from '@/lib/format/number';
-import { signOut } from '@/lib/auth/session';
 import { getBackend } from '@/lib/backend';
 import { authErrorMessage } from '@/lib/auth/messages';
 import { DATA_SOURCE } from '@/lib/firebase/config';
@@ -23,7 +23,7 @@ import { useDisplay } from '@/components/book/Text';
 import { InstallCard } from '@/components/pwa/InstallCard';
 import { cn } from '@/lib/utils';
 
-function Section({ id, title, children, desc }: { id?: string; title: string; desc?: ReactNode; children: ReactNode }) {
+export function Section({ id, title, children, desc }: { id?: string; title: string; desc?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24 border-b border-line py-7 last:border-0">
       <h2 className="t-title text-ink">{title}</h2>
@@ -33,7 +33,7 @@ function Section({ id, title, children, desc }: { id?: string; title: string; de
   );
 }
 
-function Toggle({ label, desc, checked, onChange }: { label: string; desc?: string; checked: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({ label, desc, checked, onChange }: { label: string; desc?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex min-h-14 cursor-pointer items-center gap-4 py-2">
       <span className="min-w-0 flex-1">
@@ -54,7 +54,7 @@ function Toggle({ label, desc, checked, onChange }: { label: string; desc?: stri
   );
 }
 
-function PasswordForm() {
+export function PasswordForm() {
   const [oldP, setOld] = useState('');
   const [p1, setP1] = useState('');
   const [p2, setP2] = useState('');
@@ -99,7 +99,7 @@ function PasswordForm() {
   );
 }
 
-function Trash() {
+export function Trash() {
   trashStore.useLive();
   const items = trashStore.useList();
   const status = trashStore.useStatus();
@@ -180,17 +180,14 @@ function Trash() {
 
 export function Settings() {
   const s = useSettings();
-  const router = useRouter();
+  const owner = useIsOwner();
   const status = useSyncStatus();
-  const shelves = useShelvesMap();
   const pending = usePendingCount();
-  const [leaving, setLeaving] = useState(false);
   const themes: { key: S['theme']; label: string; icon: typeof Sun }[] = [
     { key: 'dark', label: 'Koyu', icon: Moon },
     { key: 'light', label: 'Açık', icon: Sun },
     { key: 'system', label: 'Sistem', icon: SunMoon },
   ];
-  const books = () => booksStore.all();
 
   return (
     <div className="mx-auto max-w-2xl px-4 pt-2 md:px-6 lg:pt-8">
@@ -215,31 +212,14 @@ export function Settings() {
           <Toggle label="Hareketi azalt" desc="Animasyonlar sadeleşir. Sistem ayarın da dikkate alınır." checked={s.reduceMotion} onChange={(v) => updateSettings({ reduceMotion: v })} />
           <Toggle label="Özgün yazımı göster" desc="Adlar veride girildiği gibi (çoğu BÜYÜK HARF) görünür." checked={s.originalSpelling} onChange={(v) => updateSettings({ originalSpelling: v })} />
           <Toggle label="Sıkı kapak ızgarası" desc="Telefonda 3 sütun, daha az yazı." checked={s.compactGrid} onChange={(v) => updateSettings({ compactGrid: v })} />
-          <Toggle label="Yeni kitapları büyük harfle kaydet" desc="Koleksiyonun geri kalanıyla tutarlılık için." checked={s.uppercaseNew} onChange={(v) => updateSettings({ uppercaseNew: v })} />
+          {owner ? (
+            <Toggle label="Yeni kitapları büyük harfle kaydet" desc="Koleksiyonun geri kalanıyla tutarlılık için." checked={s.uppercaseNew} onChange={(v) => updateSettings({ uppercaseNew: v })} />
+          ) : null}
         </div>
       </Section>
 
-      <Section title="Uygulama" desc="Telefona kurulduğunda kitaplık çevrimdışı da açılır.">
+      <Section title="Uygulama" desc="Telefona kurulduğunda katalog çevrimdışı da açılır.">
         <InstallCard always />
-      </Section>
-
-      <Section id="cop-kutusu" title="Çöp kutusu" desc="Silinen kitaplar burada durur; geri yükleyebilirsin.">
-        <Trash />
-      </Section>
-
-      <Section title="Dışa aktar" desc="Tüm katalog. CSV Excel’de Türkçe karakterler bozulmadan açılır.">
-        <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" icon={<Download className="h-4.5 w-4.5" aria-hidden />} onClick={() => download(`kitaplik-${stamp()}.csv`, toCsv(books(), shelves), 'text/csv;charset=utf-8')}>
-            CSV indir
-          </Button>
-          <Button variant="secondary" icon={<Download className="h-4.5 w-4.5" aria-hidden />} onClick={() => download(`kitaplik-${stamp()}.json`, toJson(books()), 'application/json')}>
-            JSON indir
-          </Button>
-        </div>
-      </Section>
-
-      <Section title="Parolayı değiştir" desc="Ortak parola değişir. Diğer cihazlar en geç 1 saat içinde çıkış yapar.">
-        <PasswordForm />
       </Section>
 
       <Section title="Hakkında">
@@ -256,7 +236,7 @@ export function Settings() {
             <dt className="text-ink-2">Son senkronizasyon</dt>
             <dd className="tabular text-ink">{status.fromCache && !status.lastSyncedAt ? 'Önbellekten' : formatDateTime(status.lastSyncedAt)}</dd>
           </div>
-          {pending ? (
+          {owner && pending ? (
             <div className="flex items-center justify-between gap-4">
               <dt className="text-ink-2">Yüklenmeyi bekleyen kapak</dt>
               <dd className="flex items-center gap-2 tabular text-amber">
@@ -289,21 +269,17 @@ export function Settings() {
         </div>
       </Section>
 
-      <Section title="Oturum">
-        <Button
-          variant="danger"
-          loading={leaving}
-          icon={<LogOut className="h-4.5 w-4.5" aria-hidden />}
-          onClick={async () => {
-            setLeaving(true);
-            await signOut();
-            router.replace('/giris');
-          }}
-        >
-          Çıkış yap
-        </Button>
-        <p className="mt-2 t-ui-s text-muted">Çıkışta bu cihazdaki katalog önbelleği silinir.</p>
-      </Section>
+      <p className="pb-8 pt-2 t-ui-s text-muted">
+        {owner ? (
+          <Link href="/panel" className="inline-flex min-h-11 items-center gap-1.5 font-bold text-gold underline-offset-4 hover:underline">
+            <LayoutDashboard className="h-4 w-4" aria-hidden /> Yönetim paneline git
+          </Link>
+        ) : (
+          <Link href="/giris" className="inline-flex min-h-11 items-center gap-1.5 underline-offset-4 hover:text-ink-2 hover:underline">
+            <KeyRound className="h-4 w-4" aria-hidden /> Yönetim girişi
+          </Link>
+        )}
+      </p>
     </div>
   );
 }

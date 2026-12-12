@@ -1,5 +1,5 @@
 'use client';
-// Kitap formu (ADD_BOOK.md): /ekle ve /kitap/[id]/duzenle aynı bileşen.
+// Kitap formu (ADD_BOOK.md): /panel/ekle ve /panel/duzenle/[id] aynı bileşen.
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -221,7 +221,7 @@ export function BookForm({ book }: { book?: Book }) {
     }
     reset(values);
     // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam.
-    router.push(sayim?.raf ? `/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
+    router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
 

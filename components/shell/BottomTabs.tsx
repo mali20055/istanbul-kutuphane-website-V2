@@ -1,17 +1,20 @@
 'use client';
-// Mobil alt sekme çubuğu (DESIGN.md §8.11): 64px + safe-area, 5 öğe, ortada taşan 56px altın "+".
+// Mobil alt sekme çubuğu (DESIGN.md §8.11): 64px + safe-area. Sahipte 5 öğe, ortada taşan 56px altın "+";
+// ziyaretçide 4 sekme (K-26).
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Plus } from 'lucide-react';
 import { NAV, isActive } from '@/lib/nav';
 import { cn } from '@/lib/utils';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 
 export function BottomTabs() {
   const pathname = usePathname();
-  const items = [NAV[0], NAV[1], null, NAV[2], NAV[3]];
+  const owner = useIsOwner();
+  const items = owner ? [NAV[0], NAV[1], null, NAV[2], NAV[3]] : [...NAV];
   return (
     <nav aria-label="Ana gezinti" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/97 backdrop-blur-sm lg:hidden">
-      <ul className="mx-auto grid h-16 max-w-lg grid-cols-5">
+      <ul className={cn('mx-auto grid h-16 max-w-lg', owner ? 'grid-cols-5' : 'grid-cols-4')}>
         {items.map((n) =>
           n ? (
             <li key={n.href}>
@@ -30,9 +33,9 @@ export function BottomTabs() {
           ) : (
             <li key="ekle" className="relative flex justify-center">
               <Link
-                href="/ekle"
+                href="/panel/ekle"
                 aria-label="Kitap ekle"
-                aria-current={pathname.startsWith('/ekle') ? 'page' : undefined}
+                aria-current={pathname.startsWith('/panel/ekle') ? 'page' : undefined}
                 className="absolute -top-3 grid h-14 w-14 place-items-center rounded-full bg-gold text-on-gold shadow-lift ring-4 ring-bg transition-transform active:scale-95"
               >
                 <Plus className="h-7 w-7" aria-hidden strokeWidth={2.4} />

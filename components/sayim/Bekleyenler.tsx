@@ -69,7 +69,7 @@ export function Bekleyenler() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pt-4 pb-12">
       <header className="flex items-start gap-2">
-        <Link href="/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf sayımına dön">
+        <Link href="/panel/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf sayımına dön">
           <ArrowLeft className="h-5 w-5" aria-hidden />
         </Link>
         <div>

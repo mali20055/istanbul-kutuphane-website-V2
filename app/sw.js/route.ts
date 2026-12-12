@@ -8,7 +8,7 @@ const VERSION = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) ?? `b${Date.now()
 type SwEvent = { waitUntil(p: Promise<unknown>): void; respondWith(r: Promise<Response> | Response): void; request: Request; data: unknown };
 type SwScope = { addEventListener(type: string, cb: (e: SwEvent) => void): void; skipWaiting(): Promise<void>; clients: { claim(): Promise<void> } };
 
-const SHELL = ['/', '/katalog', '/ekle', '/katip', '/mekan', '/ayarlar', '/giris', '/manifest.webmanifest', '/icons/icon-192.png', '/icon.svg'];
+const SHELL = ['/', '/katalog', '/katip', '/mekan', '/ayarlar', '/giris', '/panel', '/panel/ekle', '/manifest.webmanifest', '/icons/icon-192.png', '/icon.svg'];
 
 function sw(version: string, shell: string[]) {
   // Bu fonksiyon metne çevrilip SW olarak sunulur; kapsamı yalnızca kendisidir.

@@ -6,8 +6,11 @@ rules_version = '2';
 // Sahip UID'si yazılı (ortak hesap, A-02).
 //    `npm run rules:check` yer tutucu duruyorsa hata verir; yer tutucuyla yayın yapılmamalı.
 //
-// Bu dosya SEÇENEK A'dır (hemen kilitle). Seçenek B (books okuma geçici herkese açık) için
-// tek satırlık fark: docs/reference/kurallar-secenek-b.md. Hangisinin yayınlanacağı kullanıcı kararı.
+// Herkese açık site (K-26, 12 Ara 2026): ziyaretçi `books`'u DEĞİL, fiyatları çıkarılmış
+// `books_public` kopyasını (16 parça belge) okur. `books` (fiyatlar), çöp kutusu ve tüm yazmalar
+// yalnız sahibe açık kalır. Salon/raf planı ve Kâtip vektörleri okunur (içlerinde fiyat yok).
+// ⚠ Bu sürüm yayınlanana kadar ziyaretçi kataloğu boş görür ve sahibin kopya yazması reddedilir;
+//   kitap yazmaları bundan etkilenmez.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {
@@ -23,10 +26,14 @@ service cloud.firestore {
       allow create, update: if isOwner() && validBook();
       allow delete: if isOwner();
     }
+    match /books_public/{chunk} {                                       // K-26: fiyatsız kopya
+      allow read: if true;
+      allow write: if isOwner() && chunk.matches('p[0-9]{2}');
+    }
     match /books_trash/{bookId} { allow read, write: if isOwner(); }
-    match /halls/{id}          { allow read, write: if isOwner(); }
-    match /shelves/{id}        { allow read, write: if isOwner(); }
-    match /book_vectors/{id}   { allow read, write: if isOwner(); }   // K-21: Kâtip vektörleri
+    match /halls/{id}          { allow read: if true; allow write: if isOwner(); }
+    match /shelves/{id}        { allow read: if true; allow write: if isOwner(); }
+    match /book_vectors/{id}   { allow read: if true; allow write: if isOwner(); }   // K-21: Kâtip vektörleri
 
     // Geri kalan her şey kapalı (debug_logs dahil).
     match /{document=**} { allow read, write: if false; }

@@ -1,11 +1,13 @@
 'use client';
 // Giriş & Rehber (PRODUCT.md §5.2): kitaplığın kapısı. Tüm sayılar canlı veriden.
+// Herkese açık (K-26): metinler ziyaretçiye göre; ekleme ve bakım yalnız sahibe görünür.
 // İmza an (MOTION.md İmza 2): oturumun ilk ziyaretinde başlık mürekkeple belirir, siluet çizilir.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
-import { ArrowRight, Feather, ImageOff, Library, Plus, Shuffle } from 'lucide-react';
+import { ArrowRight, BookOpen, Feather, ImageOff, Library, Plus, Shuffle } from 'lucide-react';
 import { useBooks, useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import type { Book } from '@/lib/books/schema';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
@@ -31,6 +33,7 @@ export function Home() {
   const router = useRouter();
   const d = useDisplay();
   const ceremony = useCeremony('ana-sayfa');
+  const owner = useIsOwner();
   const ready = status.phase === 'ready' || books.length > 0;
   // (app) sayfaları yalnızca istemcide çizilir (AuthGate), rastgelelik hidrasyon sorunu yaratmaz.
   const [seed, setSeed] = useState<number>(() => Math.random());
@@ -80,21 +83,27 @@ export function Home() {
               <span className="tabular text-ink-2">{ready ? `${formatNumber(stats.total)} cilt` : '…'}</span>
             </p>
             <h1 className="mt-4 font-display text-[44px] font-bold leading-[0.98] tracking-[-0.01em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[84px]">
-              <InkText text="Bu kitap" play={ceremony} />
+              <InkText text="Aradığın kitap" play={ceremony} />
               <br />
               <span className="italic text-gold-bright">
-                <InkText text="bende" play={ceremony} baseDelay={260} />
+                <InkText text="burada" play={ceremony} baseDelay={260} />
               </span>{' '}
-              <InkText text="var mı?" play={ceremony} baseDelay={420} />
+              <InkText text="mı?" play={ceremony} baseDelay={420} />
             </h1>
             <p className="mt-4 max-w-[34ch] font-serif text-[18px] leading-snug text-ink-2 lg:text-[20px]">
-              Adından, yazarından ya da yayınevinden birkaç harf yeter. Yazdıkça raflar cevap verir.
+              İstanbul üzerine özel bir kitaplık. Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir.
             </p>
             <HeroSearch className="mt-6 lg:mt-8" />
             <div className="mt-4 flex flex-wrap gap-3">
-              <ButtonLink href="/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-                Kitap Ekle
-              </ButtonLink>
+              {owner ? (
+                <ButtonLink href="/panel/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+                  Kitap Ekle
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="/katalog" icon={<BookOpen className="h-4.5 w-4.5" aria-hidden />}>
+                  Kataloğu gez
+                </ButtonLink>
+              )}
               <ButtonLink href="/katip" variant="secondary" icon={<Feather className="h-4.5 w-4.5" aria-hidden />}>
                 Kâtibe sor
               </ButtonLink>
@@ -186,8 +195,9 @@ export function Home() {
         ) : null}
 
         <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+          {halls.length || owner ? (
           <section>
-            <SectionHead eyebrow="Mekân" title="Salonlar" />
+            <SectionHead eyebrow="Mekân" title={halls.length === 1 ? 'Raf planı' : 'Salonlar'} />
             {halls.length ? (
               <ul className="mt-1 grid gap-3 sm:grid-cols-2">
                 {halls.map((h) => (
@@ -216,8 +226,9 @@ export function Home() {
               </div>
             )}
           </section>
+          ) : null}
 
-          {ready && (stats.missing || stats.noShelf) ? (
+          {owner && ready && (stats.missing || stats.noShelf) ? (
             <section aria-label="Bakım" className="rounded-l border border-line bg-raised/80 p-5">
               <h2 className="t-eyebrow text-gold">Bakım</h2>
               <ul className="mt-2 divide-y divide-line">

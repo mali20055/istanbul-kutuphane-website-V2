@@ -1,0 +1,155 @@
+'use client';
+// Yönetim paneli (K-26): yalnız parolayla girilir. Kitap ekleme, raf sayımı, plan düzenleme, herkese açık
+// kopyanın durumu, çöp kutusu, dışa aktarma, parola, çıkış.
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useMemo, useState, type ReactNode } from 'react';
+import { ArrowRight, BookPlus, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
+import { publishNow, usePublishState } from '@/lib/books/public-sync';
+import { signOut } from '@/lib/auth/session';
+import { download, stamp, toCsv, toJson } from '@/lib/export';
+import { catalogHref } from '@/lib/catalog/url-state';
+import { formatDateTime, formatNumber } from '@/lib/format/number';
+import { Button } from '@/components/ui/Button';
+import { PasswordForm, Section, Trash } from '@/components/settings/Settings';
+import { cn } from '@/lib/utils';
+
+function Row({ href, icon, title, desc, tone }: { href: string; icon: ReactNode; title: string; desc?: ReactNode; tone?: 'amber' }) {
+  return (
+    <li>
+      <Link href={href} className="group flex min-h-16 items-center gap-4 px-1 py-3 hover:bg-card/60">
+        <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-m border', tone === 'amber' ? 'border-amber/50 text-amber' : 'border-line-strong text-gold')}>{icon}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-serif text-[17px] font-medium text-ink group-hover:text-gold-bright">{title}</span>
+          {desc ? <span className="block t-ui-s text-ink-2">{desc}</span> : null}
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5" aria-hidden />
+      </Link>
+    </li>
+  );
+}
+
+function PublicCopy() {
+  const st = usePublishState();
+  const books = useBooks();
+  const icon =
+    st.phase === 'synced' ? (
+      <CheckCircle2 className="h-5 w-5 text-turquoise" aria-hidden />
+    ) : st.phase === 'error' || st.phase === 'held' ? (
+      <TriangleAlert className="h-5 w-5 text-amber" aria-hidden />
+    ) : st.phase === 'off' ? (
+      <CloudOff className="h-5 w-5 text-muted" aria-hidden />
+    ) : (
+      <RefreshCw className="h-5 w-5 animate-spin text-gold motion-reduce:animate-none" aria-hidden />
+    );
+  const text =
+    st.phase === 'synced'
+      ? `Ziyaretçiler ${formatNumber(st.published ?? books.length)} kitabın hepsini görüyor.`
+      : st.phase === 'publishing'
+        ? 'Değişiklikler yayımlanıyor…'
+        : st.phase === 'waiting'
+          ? 'Katalog yükleniyor; bitince değişiklikler kendiliğinden yayımlanır.'
+          : st.phase === 'off'
+            ? 'Eşitleme kapalı.'
+            : st.error;
+  return (
+    <div className="rounded-l border border-line bg-raised/70 p-4">
+      <p className="flex items-start gap-3 text-[15px] text-ink">
+        <span className="mt-0.5">{icon}</span>
+        <span className="flex-1">
+          {text}
+          <span className="mt-1 block t-ui-s text-muted">
+            Fiyat ve değer ziyaretçiye hiç gönderilmez. Eklediğin, düzenlediğin ya da sildiğin kitaplar birkaç saniye içinde herkese açık katalogda görünür.
+            {st.lastPublishedAt ? ` Son yayın: ${formatDateTime(st.lastPublishedAt)}.` : ''}
+          </span>
+        </span>
+      </p>
+      {st.phase === 'error' || st.phase === 'held' ? (
+        <div className="mt-3 flex justify-end">
+          <Button variant="secondary" size="s" className="h-11" icon={<RefreshCw className="h-4 w-4" aria-hidden />} onClick={publishNow}>
+            {st.phase === 'held' ? 'Yine de yayımla' : 'Yeniden dene'}
+          </Button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function Panel() {
+  const router = useRouter();
+  const books = useBooks();
+  const shelves = useShelves();
+  const shelvesMap = useShelvesMap();
+  const [leaving, setLeaving] = useState(false);
+  const stats = useMemo(
+    () => ({
+      missing: books.filter((b) => b.coverStatus === 'missing').length,
+      noShelf: books.filter((b) => !shelvesMap.has(b.location)).length,
+    }),
+    [books, shelvesMap],
+  );
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 pt-3 md:px-6 lg:pt-8">
+      <p className="t-eyebrow text-gold">Yönetim</p>
+      <h1 className="mt-1 font-display text-[38px] font-bold leading-tight text-ink md:text-[48px]">Panel</h1>
+      <p className="mt-1 max-w-[52ch] text-[15px] text-ink-2">Bu sayfaları yalnız parolayla girenler görür. Ziyaretçiler kataloğu, kitap sayfalarını, raf planını ve Kâtibi kullanabilir; hiçbir şeyi değiştiremez.</p>
+
+      <ul className="mt-6 divide-y divide-line border-y border-line">
+        <Row href="/panel/ekle" icon={<BookPlus className="h-5 w-5" aria-hidden />} title="Kitap ekle" desc="Kapak fotoğrafı, künye, raf" />
+        <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
+        <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Raf planını düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
+        <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
+        {stats.missing ? (
+          <Row href={catalogHref({ akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
+        ) : null}
+        {stats.noShelf && shelves.length ? (
+          <Row href={catalogHref({ akilli: 'raf-yok' })} tone="amber" icon={<Library className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.noShelf)} kitap rafa atanmamış`} />
+        ) : null}
+      </ul>
+
+      <Section title="Herkese açık katalog" desc="Site herkese açık; ziyaretçiler fiyatsız bir kopyayı okur.">
+        <PublicCopy />
+        <p className="mt-3 flex items-center gap-2 t-ui-s text-muted">
+          <Globe className="h-4 w-4" aria-hidden /> Arama motorları siteyi dizine eklemez (noindex).
+        </p>
+      </Section>
+
+      <Section id="cop-kutusu" title="Çöp kutusu" desc="Silinen kitaplar burada durur; geri yükleyebilirsin.">
+        <Trash />
+      </Section>
+
+      <Section title="Dışa aktar" desc="Tüm katalog, fiyatlar dahil. CSV Excel’de Türkçe karakterler bozulmadan açılır.">
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" icon={<Download className="h-4.5 w-4.5" aria-hidden />} onClick={() => download(`kitaplik-${stamp()}.csv`, toCsv(booksStore.all(), shelvesMap), 'text/csv;charset=utf-8')}>
+            CSV indir
+          </Button>
+          <Button variant="secondary" icon={<Download className="h-4.5 w-4.5" aria-hidden />} onClick={() => download(`kitaplik-${stamp()}.json`, toJson(booksStore.all()), 'application/json')}>
+            JSON indir
+          </Button>
+        </div>
+      </Section>
+
+      <Section title="Parolayı değiştir" desc="Yönetim parolası değişir. Diğer cihazlar en geç 1 saat içinde çıkış yapar.">
+        <PasswordForm />
+      </Section>
+
+      <Section title="Oturum">
+        <Button
+          variant="danger"
+          loading={leaving}
+          icon={<LogOut className="h-4.5 w-4.5" aria-hidden />}
+          onClick={async () => {
+            setLeaving(true);
+            await signOut();
+            router.replace('/');
+          }}
+        >
+          Çıkış yap
+        </Button>
+        <p className="mt-2 t-ui-s text-muted">Çıkınca site bu cihazda ziyaretçi görünümüne döner; fiyatlı katalog önbelleği silinir.</p>
+      </Section>
+    </div>
+  );
+}

@@ -1,8 +1,9 @@
 'use client';
-// "Bul" penceresi (Ctrl+K, /, üst çubuktaki arama): her sayfadan, sayfa değiştirmeden "bende var mı?".
+// "Bul" penceresi (Ctrl+K, /, üst çubuktaki arama): her sayfadan, sayfa değiştirmeden "kitaplıkta var mı?".
 // Katalogla aynı motor; ilk 8 sonuç önizleme, toplam gerçek. Mobilde tam ekran.
 import * as RD from '@radix-ui/react-dialog';
 import { useRouter } from 'next/navigation';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { useEffect, useRef, useState } from 'react';
 import { BookPlus, CornerDownLeft, Feather, History, Search, Shuffle, X } from 'lucide-react';
 import { booksStore } from '@/lib/books/store';
@@ -59,6 +60,7 @@ export function Finder() {
 
   const rows = r.empty ? 0 : r.total ? r.hits.length + 1 : r.descriptionOnly.length;
 
+  const owner = useIsOwner();
   const pick = (href: string) => {
     rememberSearch(q);
     setOpen(false);
@@ -66,7 +68,7 @@ export function Finder() {
   };
 
   const actions = [
-    { icon: BookPlus, label: 'Yeni kitap ekle', hint: 'N', href: '/ekle' },
+    ...(owner ? [{ icon: BookPlus, label: 'Yeni kitap ekle', hint: 'N', href: '/panel/ekle' }] : []),
     { icon: Feather, label: 'Kâtibe bir konu sor', hint: 'G K', href: '/katip' },
     {
       icon: Shuffle,
@@ -133,7 +135,7 @@ export function Finder() {
                 autoComplete="off"
                 autoCorrect="off"
                 spellCheck={false}
-                placeholder="Bu kitap bende var mı? Ad, yazar, yayınevi…"
+                placeholder="Kitaplıkta ara: ad, yazar, yayınevi…"
                 className="h-full min-w-0 flex-1 bg-transparent font-serif text-[19px] text-ink outline-none placeholder:text-muted md:text-[21px]"
               />
               <RD.Close className="grid h-11 shrink-0 place-items-center rounded-m px-3 font-sans text-[15px] font-medium text-ink-2 hover:bg-card hover:text-ink md:w-11 md:px-0" aria-label="Kapat">

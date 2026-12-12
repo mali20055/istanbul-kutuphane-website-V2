@@ -70,6 +70,55 @@ export function rateLimit(key: string, max = 150, windowMs = 60 * 60 * 1000) {
   hits.set(key, list);
 }
 
+/** İsteği yapan: sahip (geçerli belirteç) ya da ziyaretçi (K-26). Geçersiz/eski belirteç ziyaretçi sayılır. */
+export type Caller = { owner: true; uid: string; key: string } | { owner: false; key: string };
+
+export function clientIp(req: Request) {
+  const fwd = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  return fwd || req.headers.get('x-real-ip') || 'bilinmiyor';
+}
+
+export async function identify(req: Request): Promise<Caller> {
+  if (bearerToken(req)) {
+    try {
+      const uid = await requireOwner(req);
+      return { owner: true, uid, key: uid };
+    } catch {
+      /* ziyaretçi olarak devam */
+    }
+  }
+  return { owner: false, key: `ip:${clientIp(req)}` };
+}
+
+// Ziyaretçi Kâtip sınırları (K-26). Sunucu örneği başına bellekte; Vercel birden çok örnek açabileceği için
+// gerçek tavan Gemini anahtarının kotasıdır (Google AI Studio / Cloud Console). Ortamdan ayarlanabilir.
+const num = (v: string | undefined, d: number) => {
+  const n = Number(v);
+  return Number.isFinite(n) && n >= 0 ? n : d;
+};
+export const VISITOR_LIMITS = {
+  perHour: num(process.env.KATIP_ZIYARETCI_SAATLIK, 12),
+  perDay: num(process.env.KATIP_ZIYARETCI_GUNLUK, 40),
+  siteDaily: num(process.env.KATIP_ZIYARETCI_GENEL_GUNLUK, 400),
+};
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Kâtibe yeni bir soru (genişletme adımı) sayılır. Sahip için eski sınır, ziyaretçi için üç sınır. */
+export function limitQuestion(c: Caller) {
+  if (c.owner) return rateLimit(c.key);
+  if (VISITOR_LIMITS.siteDaily === 0) throw new HttpError(403, 'Kâtip ziyaretçilere kapalı');
+  // Önce kişisel sınırlar: tek bir ziyaretçi genel tavanı tüketemesin.
+  rateLimit(`${c.key}:saat`, VISITOR_LIMITS.perHour);
+  rateLimit(`${c.key}:gun`, VISITOR_LIMITS.perDay, DAY);
+  rateLimit('ziyaretci:genel', VISITOR_LIMITS.siteDaily, DAY);
+}
+
+/** Seçim adımı: soru başına bir-iki çağrı; kötüye kullanıma karşı ayrı, geniş bir sınır. */
+export function limitPick(c: Caller) {
+  if (c.owner) return rateLimit(c.key);
+  rateLimit(`${c.key}:sec`, VISITOR_LIMITS.perHour * 3);
+}
+
 export function jsonError(e: unknown) {
   const status = e instanceof HttpError ? e.status : 500;
   const message = e instanceof HttpError ? e.message : 'Beklenmeyen hata';

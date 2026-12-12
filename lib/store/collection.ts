@@ -3,7 +3,10 @@
 // useSyncExternalStore tabanlı, ek bağımlılık yok (ARCHITECTURE.md §5).
 import { useEffect, useSyncExternalStore } from 'react';
 import { getBackend } from '@/lib/backend';
-import type { CollectionName, RawChange } from '@/lib/backend/types';
+import type { Backend, CollectionName, RawChange, RawSnapshot } from '@/lib/backend/types';
+
+/** Koleksiyonun okunduğu kaynak. Varsayılan: koleksiyonun kendisi. (Ziyaretçi kitapları: herkese açık kopya.) */
+export type Source = (backend: Backend, onSnap: (s: RawSnapshot) => void, onError: (e: Error) => void) => () => void;
 
 export type SyncStatus = {
   phase: 'idle' | 'loading' | 'ready' | 'error';
@@ -37,6 +40,7 @@ export function createCollectionStore<T>(
   let generation = 0;
   let running = false;
   let refs = 0;
+  let source: Source | null = null;
 
   const emit = (next: State<T>) => {
     state = next;
@@ -50,8 +54,9 @@ export function createCollectionStore<T>(
     emit({ ...state, status: { ...state.status, phase: 'loading', error: null } });
     void getBackend().then((backend) => {
       if (gen !== generation) return;
-      unsub = backend.subscribe(
-        col,
+      const subscribe: Source = source ?? ((b, onSnap, onError) => b.subscribe(col, onSnap, onError));
+      unsub = subscribe(
+        backend,
         (snap) => {
           if (gen !== generation) return;
           let map = state.map;
@@ -111,6 +116,12 @@ export function createCollectionStore<T>(
   return {
     start,
     stop,
+    /** Kaynağı değiştirir (durdurulmuşken çağrılır; bir sonraki start() bunu kullanır). */
+    setSource(next: Source | null) {
+      source = next;
+    },
+    /** Her durum/veri değişiminde çağrılır. */
+    subscribeStatus: subscribe,
     get: (id: string) => state.map.get(id),
     raw: (id: string) => raws.get(id),
     all: () => state.list,
