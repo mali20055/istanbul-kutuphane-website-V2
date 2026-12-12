@@ -1,8 +1,10 @@
 'use client';
-// Masaüstü üst çubuğu (DESIGN.md §8.11): 64px, logo, sekmeler, arama tetikleyici, Kitap Ekle, ayarlar.
+// Masaüstü üst çubuğu (DESIGN.md §8.11): 64px, logo, sekmeler, arama tetikleyici, ayarlar.
+// Kitap Ekle ve Panel yalnız sahibe (K-26).
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Plus, Search, Settings } from 'lucide-react';
+import { LayoutDashboard, Plus, Search, Settings } from 'lucide-react';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { NAV, isActive } from '@/lib/nav';
 import { ButtonLink } from '@/components/ui/Button';
 import { Semse } from '@/components/ornament/Semse';
@@ -12,6 +14,7 @@ import { openSearch } from './shortcuts';
 
 export function TopBar() {
   const pathname = usePathname();
+  const owner = useIsOwner();
   return (
     <header className="sticky top-0 z-40 hidden bg-raised/95 backdrop-blur-sm lg:block">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-6 xl:px-10">
@@ -48,9 +51,22 @@ export function TopBar() {
             <span className="flex-1 text-[15px]">Kitaplıkta ara</span>
             <kbd className="rounded-xs border border-line-strong px-1.5 font-sans text-xs text-ink-2">/</kbd>
           </button>
-          <ButtonLink href="/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-            Kitap Ekle
-          </ButtonLink>
+          {owner ? (
+            <>
+              <ButtonLink href="/panel/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+                Kitap Ekle
+              </ButtonLink>
+              <Link
+                href="/panel"
+                aria-label="Yönetim paneli"
+                title="Yönetim paneli"
+                aria-current={pathname === '/panel' ? 'page' : undefined}
+                className={cn('grid h-11 w-11 place-items-center rounded-m hover:bg-card', pathname.startsWith('/panel') ? 'text-gold' : 'text-ink-2')}
+              >
+                <LayoutDashboard className="h-5 w-5" aria-hidden />
+              </Link>
+            </>
+          ) : null}
           <Link
             href="/ayarlar"
             aria-label="Ayarlar"

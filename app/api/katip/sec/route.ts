@@ -1,5 +1,5 @@
 // Kâtip 2. adım: adaylar arasından seçer, gerekçesiyle akış olarak döner. Her id aday listesine karşı doğrulanır.
-import { HttpError, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
+import { HttpError, identify, jsonError, limitPick } from '@/lib/server/auth';
 import { extractJsonObjects, gemini, isTransient, selectModel, withRetry } from '@/lib/server/gemini';
 import { MAX_CANDIDATES, MAX_PICKS, OZET_LEN, type Candidate, type PickEvent } from '@/lib/katip/protocol';
 
@@ -25,13 +25,11 @@ function clean(c: unknown): Candidate | null {
 }
 
 export async function POST(req: Request) {
-  let uid: string;
   let soru: string;
   let adaylar: Candidate[];
   let onceki = '';
   try {
-    uid = await requireOwner(req);
-    rateLimit(uid);
+    limitPick(await identify(req));
     const body = (await req.json().catch(() => null)) as { soru?: unknown; adaylar?: unknown; onceki?: unknown } | null;
     soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
     onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';

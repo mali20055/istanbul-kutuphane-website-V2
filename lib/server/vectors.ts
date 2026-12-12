@@ -1,7 +1,7 @@
 // Kâtip vektör araması, sunucu tarafı (K-21).
 // Soru, mevcut kitap vektörleriyle AYNI model/görev tipiyle gömülür; en yakın kitaplar Firestore REST
 // `runQuery` + `findNearest` ile, KULLANICININ ID belirteciyle istenir: güvenlik kuralları bu kullanıcı adına
-// uygulanır, sunucuda hiçbir servis hesabı tutulmaz (K-13).
+// uygulanır, sunucuda hiçbir servis hesabı tutulmaz (K-13). Ziyaretçi belirteçsiz okur (book_vectors herkese açık, K-26).
 import { EMBED_DIM, NEAREST_LIMIT, VECTOR_COLLECTION, type EmbedTextMode } from '@/lib/katip/vectors';
 import { gemini } from './gemini';
 
@@ -83,13 +83,13 @@ export class VectorSearchError extends Error {
   }
 }
 
-export async function nearestBooks(idToken: string, vector: number[], signal?: AbortSignal): Promise<Neighbor[]> {
+export async function nearestBooks(idToken: string | null, vector: number[], signal?: AbortSignal): Promise<Neighbor[]> {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   if (!projectId) throw new VectorSearchError(503, 'Proje kimliği yok');
   const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents:runQuery`;
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+    headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
     body: JSON.stringify(nearestQueryBody(vector)),
     signal,
   });

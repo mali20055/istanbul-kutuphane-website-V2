@@ -73,13 +73,30 @@ for (const variant of ['A', 'B'] as const) {
       });
     }
 
-    it('books_trash, halls, shelves, book_vectors sadece sahibe açık', async () => {
-      for (const path of ['books_trash/a', 'halls/a', 'shelves/a', 'book_vectors/a']) {
+    it('books_trash yalnız sahibe açık', async () => {
+      await assertSucceeds(setDoc(doc(owner(), 'books_trash/a'), { title: 'x' }));
+      await assertSucceeds(getDoc(doc(owner(), 'books_trash/a')));
+      await assertFails(getDoc(doc(anon(), 'books_trash/a')));
+      await assertFails(setDoc(doc(stranger(), 'books_trash/a'), { title: 'x' }));
+    });
+
+    it('K-26: halls, shelves, book_vectors herkese okunur, yalnız sahip yazar', async () => {
+      for (const path of ['halls/a', 'shelves/a', 'book_vectors/a']) {
         await assertSucceeds(setDoc(doc(owner(), path), { title: 'x' }));
-        await assertSucceeds(getDoc(doc(owner(), path)));
-        await assertFails(getDoc(doc(anon(), path)));
-        await assertFails(setDoc(doc(stranger(), path), { title: 'x' }));
+        await assertSucceeds(getDoc(doc(anon(), path)));
+        await assertFails(setDoc(doc(anon(), path), { title: 'y' }));
+        await assertFails(setDoc(doc(stranger(), path), { title: 'y' }));
+        await assertFails(deleteDoc(doc(stranger(), path)));
       }
+    });
+
+    it('K-26: books_public herkese okunur; yalnız sahip p00–p15 parçalarını yazar', async () => {
+      await assertSucceeds(setDoc(doc(owner(), 'books_public/p03'), { items: { a: { title: 'A' } }, count: 1 }));
+      await assertSucceeds(getDoc(doc(anon(), 'books_public/p03')));
+      await assertSucceeds(getDocs(collection(anon(), 'books_public')));
+      await assertFails(setDoc(doc(owner(), 'books_public/baska'), { items: {} }));
+      await assertFails(setDoc(doc(anon(), 'books_public/p03'), { items: {} }));
+      await assertFails(setDoc(doc(stranger(), 'books_public/p04'), { items: {} }));
     });
 
     it('debug_logs ve bilinmeyen koleksiyonlar herkese kapalı (sahip dahil)', async () => {

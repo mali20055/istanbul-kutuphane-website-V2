@@ -20,6 +20,7 @@ import { BookRow } from '@/components/book/BookRow';
 import { useDisplay } from '@/components/book/Text';
 import { Cover } from '@/components/book/Cover';
 import { BulkShelfDialog, HallDialog, ShelfDialog } from './Dialogs';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { cn } from '@/lib/utils';
 import { DisplayText } from '@/components/ui/DisplayText';
 import { spineColor } from '@/lib/books/color';
@@ -125,6 +126,7 @@ function AddBooksDialog({ shelf, open, onOpenChange }: { shelf: Shelf; open: boo
 function ShelfPanel({ shelf, books, open, onOpenChange, onEdit }: { shelf: Shelf | null; books: Book[]; open: boolean; onOpenChange: (o: boolean) => void; onEdit: () => void }) {
   const [adding, setAdding] = useState(false);
   const [del, setDel] = useState(false);
+  const owner = useIsOwner();
   if (!shelf) return null;
   return (
     <>
@@ -136,6 +138,7 @@ function ShelfPanel({ shelf, books, open, onOpenChange, onEdit }: { shelf: Shelf
         width="max-w-2xl"
         tall
         footer={
+          owner ? (
           <>
             <Button variant="ghost" size="s" className="h-11 !flex-none" onClick={() => setDel(true)} icon={<Trash2 className="h-4 w-4" aria-hidden />}>
               <span className="sr-only md:not-sr-only">Sil</span>
@@ -147,6 +150,7 @@ function ShelfPanel({ shelf, books, open, onOpenChange, onEdit }: { shelf: Shelf
               Kitap ekle
             </Button>
           </>
+          ) : undefined
         }
       >
         {books.length ? (
@@ -163,10 +167,10 @@ function ShelfPanel({ shelf, books, open, onOpenChange, onEdit }: { shelf: Shelf
             </ul>
           </>
         ) : (
-          <p className="py-6 text-center text-[15px] text-ink-2">Bu rafta henüz kitap yok. “Kitap ekle” ile arayıp seçebilirsin.</p>
+          <p className="py-6 text-center text-[15px] text-ink-2">{owner ? 'Bu rafta henüz kitap yok. “Kitap ekle” ile arayıp seçebilirsin.' : 'Bu rafa henüz kitap yerleştirilmemiş.'}</p>
         )}
       </ResponsiveDialog>
-      <AddBooksDialog shelf={shelf} open={adding} onOpenChange={setAdding} />
+      {owner ? <AddBooksDialog shelf={shelf} open={adding} onOpenChange={setAdding} /> : null}
       <ConfirmDialog
         open={del}
         onOpenChange={setDel}
@@ -223,6 +227,7 @@ export function Mekan() {
   const [panel, setPanel] = useState<string | null>(focusShelf);
   const [delHall, setDelHall] = useState<Hall | null>(null);
   const [bulk, setBulk] = useState<{ hallId: string; n: number } | null>(null);
+  const owner = useIsOwner();
   // Tek salonlu kitaplıkta salon katmanı gizlenir: raflar doğrudan gösterilir.
   const single = halls.length === 1 ? halls[0] : null;
   const singleShelves = single ? shelves.filter((s) => s.hallId === single.id) : [];
@@ -267,6 +272,7 @@ export function Mekan() {
               {s.label ? <span className="mt-0.5 line-clamp-1 t-ui-s text-ink-2">{s.label}</span> : null}
               <ShelfSpines books={byShelf.get(s.id) ?? []} />
             </button>
+            {owner ? (
             <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">
               <button type="button" aria-label="Öne al" disabled={si === 0} onClick={() => move(hs, si, -1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
                 <ArrowUp className="h-3.5 w-3.5 -rotate-90" aria-hidden />
@@ -275,9 +281,11 @@ export function Mekan() {
                 <ArrowDown className="h-3.5 w-3.5 -rotate-90" aria-hidden />
               </button>
             </div>
+            ) : null}
           </li>
         );
       })}
+      {owner ? (
       <li>
         <button
           type="button"
@@ -288,6 +296,7 @@ export function Mekan() {
           <span className="t-ui-s">Raf ekle</span>
         </button>
       </li>
+      ) : null}
     </ul>
   );
 
@@ -307,7 +316,10 @@ export function Mekan() {
             <p className="mt-1 text-[15px] text-ink-2">
               {single ? '' : `${formatNumber(halls.length)} salon · `}
               {formatNumber(shelves.length)} raf ·{' '}
-              {unassigned ? (
+              {!owner ? (
+                // Ziyaretçiye bakım işi değil, yerleşmiş olan gösterilir (K-26).
+                `${formatNumber(books.length - unassigned)} kitap rafında`
+              ) : unassigned ? (
                 <Link href={catalogHref({ akilli: 'raf-yok' })} className="text-gold underline-offset-4 hover:underline">
                   {formatNumber(unassigned)} kitap rafa atanmamış
                 </Link>
@@ -317,12 +329,12 @@ export function Mekan() {
             </p>
           ) : null}
         </div>
-        {shelves.length ? (
-          <ButtonLink href="/sayim" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
+        {owner && shelves.length ? (
+          <ButtonLink href="/panel/sayim" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
             Raf sayımı
           </ButtonLink>
         ) : null}
-        {single ? (
+        {!owner ? null : single ? (
           singleShelves.length ? (
             <Button onClick={() => setBulk({ hallId: single.id, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
               Rafları ekle
@@ -335,7 +347,11 @@ export function Mekan() {
         ) : null}
       </div>
 
-      {!halls.length ? (
+      {!halls.length && !owner ? (
+        <EmptyState title="Raf planı henüz hazır değil." glyph={<ShelfGlyph />}>
+          Kitapların hangi rafta durduğu burada görünecek.
+        </EmptyState>
+      ) : !halls.length ? (
         <EmptyState
           title="Henüz salon ve raf tanımlamadın."
           glyph={<ShelfGlyph />}
@@ -351,6 +367,10 @@ export function Mekan() {
         <>
           {singleShelves.length ? (
             <div className="mt-6 rounded-l border border-line bg-raised">{shelfGrid(single, singleShelves)}</div>
+          ) : !owner ? (
+            <EmptyState title="Raf planı henüz hazır değil." glyph={<ShelfGlyph />}>
+              Kitapların hangi rafta durduğu burada görünecek.
+            </EmptyState>
           ) : (
             <EmptyState
               title="Henüz raf yok."
@@ -369,6 +389,7 @@ export function Mekan() {
               Raflara verdiğin numaraları (A-01, A-02… ya da 1, 2, 3…) tek seferde ekle. Sonra Raf sayımında her rafın kitaplarını telefonla okutursun.
             </EmptyState>
           )}
+          {owner ? (
           <div className="mt-6 flex flex-wrap items-center gap-x-4 px-1 t-ui-s text-muted">
             <p className="w-full sm:w-auto">
               Bütün raflar <strong className="font-bold text-ink-2">{single.name}</strong> salonunda.
@@ -380,6 +401,7 @@ export function Mekan() {
               Başka salon ekle
             </button>
           </div>
+          ) : null}
         </>
       ) : (
         <div className="mt-6 space-y-6">
@@ -396,6 +418,7 @@ export function Mekan() {
                       {formatNumber(hs.length)} raf · {formatNumber(count)} kitap
                     </p>
                   </div>
+                  {owner ? (
                   <div className="flex shrink-0 items-center">
                     <button type="button" aria-label="Yukarı taşı" disabled={hi === 0} onClick={() => move(halls, hi, -1, 'halls')} className="grid h-11 w-9 place-items-center text-ink-2 disabled:opacity-30">
                       <ArrowUp className="h-4 w-4" aria-hidden />
@@ -412,6 +435,7 @@ export function Mekan() {
                       </button>
                     ) : null}
                   </div>
+                  ) : null}
                 </div>
                 {h.description ? <p className="px-4 pt-3 text-[15px] text-ink-2">{h.description}</p> : null}
                 {shelfGrid(h, hs)}

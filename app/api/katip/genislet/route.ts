@@ -1,6 +1,6 @@
 // Kâtip 1. adım: soruyu arama terimlerine genişletir (yapılandırılmış çıktı).
 import { Type } from '@google/genai';
-import { bearerToken, HttpError, isLiveToken, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
+import { bearerToken, HttpError, identify, isLiveToken, jsonError, limitQuestion } from '@/lib/server/auth';
 import { gemini, model, withRetry } from '@/lib/server/gemini';
 import { embed, embedConfig, nearestBooks } from '@/lib/server/vectors';
 import type { Expansion } from '@/lib/katip/protocol';
@@ -28,16 +28,18 @@ Terimler kısa olsun; cümle yazma. Uydurma kitap adı yazma.`;
 
 export async function POST(req: Request) {
   try {
-    const uid = await requireOwner(req);
-    rateLimit(uid);
+    // Herkese açık (K-26): ziyaretçi de sorar; sınırları ayrıdır.
+    const caller = await identify(req);
+    limitQuestion(caller);
     const body = (await req.json().catch(() => null)) as { soru?: unknown; onceki?: unknown } | null;
     const soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
     const onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';
     if (!soru) throw new HttpError(400, 'Soru boş');
     const ai = gemini(); // yapılandırılmamışsa 503 burada döner
     // Genişletme ve anlam araması paralel; anlam araması başarısız olursa Kâtip sözcük adaylarıyla devam eder.
-    const token = bearerToken(req);
-    const vectorSearch: Promise<{ yakinlar: string[]; vektor: Expansion['vektor'] }> = isLiveToken(token)
+    // Sahip kendi belirteciyle, ziyaretçi belirteçsiz okur (book_vectors herkese okunur, K-26).
+    const token = caller.owner ? bearerToken(req) : null;
+    const vectorSearch: Promise<{ yakinlar: string[]; vektor: Expansion['vektor'] }> = isLiveToken(token ?? '')
       ? embed(soru, embedConfig().queryTask)
           .then((v) => nearestBooks(token, v))
           .then((n) => ({ yakinlar: n.map((x) => x.id), vektor: 'tamam' as const }))

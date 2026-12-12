@@ -2,6 +2,7 @@
 // Kitap detayı (PRODUCT.md §5.4).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useIsOwner } from "@/lib/auth/AuthProvider";
 import { useEffect, useMemo, useState, ViewTransition } from "react";
 import { toast } from "sonner";
 import {
@@ -191,7 +192,21 @@ export function BookDetail({ id }: { id: string }) {
   const status = useSyncStatus();
   if (book) return <DetailView book={book} />;
   if (status.phase !== "ready") return <DetailSkeleton />;
-  return <TrashedState id={id} />;
+  return <Missing id={id} />;
+}
+
+/** Bulunamayan kitap: sahip çöp kutusuna bakar; ziyaretçi çöp kutusunu okuyamaz (K-26). */
+function Missing({ id }: { id: string }) {
+  const owner = useIsOwner();
+  if (owner) return <TrashedState id={id} />;
+  return (
+    <EmptyState
+      title="Bu kitap bulunamadı."
+      action={<ButtonLink href="/katalog">Kataloğa dön</ButtonLink>}
+    >
+      Bağlantı yanlış olabilir ya da kitap katalogdan çıkarılmış.
+    </EmptyState>
+  );
 }
 
 function DetailView({ book }: { book: Book }) {
@@ -201,6 +216,7 @@ function DetailView({ book }: { book: Book }) {
   const shelves = useShelvesMap();
   const halls = useHalls();
   const [viewer, setViewer] = useState(false);
+  const owner = useIsOwner();
   const [dlg, setDlg] = useState<"shelf" | "tags" | "trash" | null>(null);
   const [expanded, setExpanded] = useState(false);
 
@@ -256,12 +272,12 @@ function DetailView({ book }: { book: Book }) {
         return;
       if (e.key === "ArrowLeft" && prev) router.push(`/kitap/${prev}`);
       if (e.key === "ArrowRight" && next) router.push(`/kitap/${next}`);
-      if (e.key === "e" || e.key === "E")
-        router.push(`/kitap/${book.id}/duzenle`);
+      if ((e.key === "e" || e.key === "E") && owner)
+        router.push(`/panel/duzenle/${book.id}`);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [prev, next, router, book.id]);
+  }, [prev, next, router, book.id, owner]);
 
   const title = d.title(book.title);
   const gain =
@@ -319,7 +335,9 @@ function DetailView({ book }: { book: Book }) {
                 onActivate={() =>
                   hasImage
                     ? setViewer(true)
-                    : router.push(`/kitap/${book.id}/duzenle#kapak`)
+                    : owner
+                      ? router.push(`/panel/duzenle/${book.id}#kapak`)
+                      : undefined
                 }
                 coverSlot={(cover) => (
                   <ViewTransition
@@ -341,9 +359,11 @@ function DetailView({ book }: { book: Book }) {
                 >
                   Çevirmek için sürükle · büyütmek için dokun
                 </button>
+              ) : !owner ? (
+                <span>Bu kitabın kapak görseli henüz yok.</span>
               ) : (
                 <ButtonLink
-                  href={`/kitap/${book.id}/duzenle#kapak`}
+                  href={`/panel/duzenle/${book.id}#kapak`}
                   variant="secondary"
                   size="s"
                   icon={<ImagePlus className="h-4 w-4" aria-hidden />}
@@ -443,41 +463,47 @@ function DetailView({ book }: { book: Book }) {
                       ) : null}
                     </span>
                   </span>
-                  <Button
-                    variant="secondary"
-                    size="s"
-                    className="h-11"
-                    onClick={() => setDlg("shelf")}
-                  >
-                    Raf ata
-                  </Button>
+                  {owner ? (
+                    <Button
+                      variant="secondary"
+                      size="s"
+                      className="h-11"
+                      onClick={() => setDlg("shelf")}
+                    >
+                      Raf ata
+                    </Button>
+                  ) : null}
                 </div>
               )}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <ButtonLink
-                href={`/kitap/${book.id}/duzenle`}
-                size="s"
-                className="h-11"
-                icon={<Pencil className="h-4 w-4" aria-hidden />}
-              >
-                Düzenle
-              </ButtonLink>
-              <button
-                type="button"
-                className={action}
-                onClick={() => setDlg("shelf")}
-              >
-                <Library className="h-4.5 w-4.5" aria-hidden /> Rafa ata
-              </button>
-              <button
-                type="button"
-                className={action}
-                onClick={() => setDlg("tags")}
-              >
-                <Tag className="h-4.5 w-4.5" aria-hidden /> Etiket
-              </button>
+              {owner ? (
+                <>
+                  <ButtonLink
+                    href={`/panel/duzenle/${book.id}`}
+                    size="s"
+                    className="h-11"
+                    icon={<Pencil className="h-4 w-4" aria-hidden />}
+                  >
+                    Düzenle
+                  </ButtonLink>
+                  <button
+                    type="button"
+                    className={action}
+                    onClick={() => setDlg("shelf")}
+                  >
+                    <Library className="h-4.5 w-4.5" aria-hidden /> Rafa ata
+                  </button>
+                  <button
+                    type="button"
+                    className={action}
+                    onClick={() => setDlg("tags")}
+                  >
+                    <Tag className="h-4.5 w-4.5" aria-hidden /> Etiket
+                  </button>
+                </>
+              ) : null}
               <Link
                 href={`/katip?soru=${encodeURIComponent(`“${title}” kitabına konu olarak yakın başka neler var?`)}`}
                 className={action}
@@ -487,13 +513,15 @@ function DetailView({ book }: { book: Book }) {
               <button type="button" className={action} onClick={share}>
                 <Share2 className="h-4.5 w-4.5" aria-hidden /> Paylaş
               </button>
-              <button
-                type="button"
-                className={cn(action, "hover:text-coral")}
-                onClick={() => setDlg("trash")}
-              >
-                <Trash2 className="h-4.5 w-4.5" aria-hidden /> Çöp kutusuna taşı
-              </button>
+              {owner ? (
+                <button
+                  type="button"
+                  className={cn(action, "hover:text-coral")}
+                  onClick={() => setDlg("trash")}
+                >
+                  <Trash2 className="h-4.5 w-4.5" aria-hidden /> Çöp kutusuna taşı
+                </button>
+              ) : null}
             </div>
 
             <section className="mt-9" aria-labelledby="kunye">
@@ -506,20 +534,24 @@ function DetailView({ book }: { book: Book }) {
                 </Row>
                 <Row label="Ebat">{book.size || "—"}</Row>
                 {book.isbn ? <Row label="ISBN">{book.isbn}</Row> : null}
-                <Row label="Alış fiyatı">{formatMoney(book.price)}</Row>
-                <Row label="Güncel değer">
-                  {formatMoney(book.currentValue)}
-                  {gain != null && Math.abs(gain) >= 0.005 ? (
-                    <span
-                      className={cn(
-                        "ml-2 t-ui-s",
-                        gain > 0 ? "text-turquoise" : "text-coral",
-                      )}
-                    >
-                      {formatPercent(gain)}
-                    </span>
-                  ) : null}
-                </Row>
+                {owner ? (
+                  <>
+                    <Row label="Alış fiyatı">{formatMoney(book.price)}</Row>
+                    <Row label="Güncel değer">
+                      {formatMoney(book.currentValue)}
+                      {gain != null && Math.abs(gain) >= 0.005 ? (
+                        <span
+                          className={cn(
+                            "ml-2 t-ui-s",
+                            gain > 0 ? "text-turquoise" : "text-coral",
+                          )}
+                        >
+                          {formatPercent(gain)}
+                        </span>
+                      ) : null}
+                    </Row>
+                  </>
+                ) : null}
                 <Row label="Eklenme">{formatDate(book.createdAt)}</Row>
               </dl>
             </section>
@@ -653,6 +685,8 @@ function DetailView({ book }: { book: Book }) {
           onOpenChange={setViewer}
         />
       ) : null}
+      {owner ? (
+        <>
       <AssignShelfDialog
         ids={[book.id]}
         current={shelf?.id}
@@ -677,6 +711,8 @@ function DetailView({ book }: { book: Book }) {
           await trashWithUndo([book.id]);
         }}
       />
+        </>
+      ) : null}
     </article>
   );
 }

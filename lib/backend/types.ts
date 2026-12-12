@@ -1,7 +1,7 @@
 // Veri arka ucu soyutlaması: canlı Firestore/Storage ile geliştirme fixture'ı aynı arayüzü sunar.
 // Bileşenler doğrudan Firebase'e değil, bu arayüze (lib/books/mutations.ts üzerinden) konuşur.
 
-export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves' | 'book_vectors';
+export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves' | 'book_vectors' | 'books_public';
 
 export type RawChange = { type: 'added' | 'modified' | 'removed'; id: string; data?: Record<string, unknown> };
 

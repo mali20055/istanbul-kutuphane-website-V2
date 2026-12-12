@@ -8,7 +8,8 @@ import { useCatalog } from '@/lib/catalog/useCatalog';
 import { useCatalogUrl, VIEWS, type View } from '@/lib/catalog/url-state';
 import { setNavOrder } from '@/lib/catalog/nav-order';
 import { pushRecent } from '@/lib/catalog/recent';
-import { SORTS, type SortKey } from '@/lib/search/sort';
+import { OWNER_SORTS, SORTS, type SortKey } from '@/lib/search/sort';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { activeFilterCount } from '@/lib/search/facets';
 import { fold } from '@/lib/search/fold';
 import { useSyncStatus } from '@/lib/books/store';
@@ -57,6 +58,7 @@ export function Catalog() {
   const d = useDisplay();
   const params = useSearchParams();
   const searchRef = useRef<HTMLInputElement>(null);
+  const owner = useIsOwner();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [selecting, setSelecting] = useState(false);
@@ -199,7 +201,7 @@ export function Catalog() {
                 onChange={(e) => void set({ sira: e.target.value as SortKey }, { history: 'replace' })}
                 className="h-11 appearance-none rounded-m border border-line-strong bg-card pl-3 pr-8 font-sans text-sm text-ink outline-none focus:border-gold"
               >
-                {(Object.keys(SORTS) as SortKey[]).map((k) => (
+                {(Object.keys(SORTS) as SortKey[]).filter((k) => owner || !OWNER_SORTS.includes(k)).map((k) => (
                   <option key={k} value={k} disabled={k === 'ilgi' && !c.searching}>
                     {SORTS[k]}
                   </option>
@@ -264,9 +266,15 @@ export function Catalog() {
                 onLongPress={onLongPress}
               />
             ) : c.total === 0 && status.phase === 'ready' ? (
-              <EmptyState title="Kitaplık boş." action={<ButtonLink href="/ekle">İlk kitabı ekle</ButtonLink>}>
-                Henüz hiç kitap yok. İlk kaydı eklediğinde burada görünecek.
-              </EmptyState>
+              owner ? (
+                <EmptyState title="Kitaplık boş." action={<ButtonLink href="/panel/ekle">İlk kitabı ekle</ButtonLink>}>
+                  Henüz hiç kitap yok. İlk kaydı eklediğinde burada görünecek.
+                </EmptyState>
+              ) : (
+                <EmptyState title="Katalog şu an boş görünüyor.">
+                  Kitaplar henüz yayımlanmamış olabilir; biraz sonra yeniden dene.
+                </EmptyState>
+              )
             ) : (
               <EmptyState
                 title="Bu raflarda bulamadım."
@@ -313,12 +321,14 @@ export function Catalog() {
         </div>
       </div>
 
-      <SelectionBar
-        ids={[...selected]}
-        allCount={c.books.length}
-        onClear={() => setSelected(new Set())}
-        onSelectAll={() => setSelected(new Set(c.books.map((b) => b.id)))}
-      />
+      {owner ? (
+        <SelectionBar
+          ids={[...selected]}
+          allCount={c.books.length}
+          onClear={() => setSelected(new Set())}
+          onSelectAll={() => setSelected(new Set(c.books.map((b) => b.id)))}
+        />
+      ) : null}
 
       {!desktop ? (
         <ResponsiveDialog

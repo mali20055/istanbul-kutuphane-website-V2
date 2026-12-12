@@ -36,6 +36,11 @@ export const LIBRARY_LOGIN_EMAIL = process.env.NEXT_PUBLIC_LIBRARY_LOGIN_EMAIL ?
 export const EMULATOR_PROJECT_ID = 'demo-istanbulkutuphane';
 
 /** Canlı modda eksik olan yapılandırma anahtarları (boşsa sorun yok). */
+/** Herkese açık okuma için Firebase web ayarı yeterli mi (giriş e-postası gerekmez)? */
+export function canReadLive(): boolean {
+  return !!(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId);
+}
+
 export function missingLiveConfig(): string[] {
   const missing: string[] = [];
   if (!firebaseConfig.apiKey) missing.push('NEXT_PUBLIC_FIREBASE_API_KEY');

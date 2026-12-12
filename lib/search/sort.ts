@@ -16,6 +16,8 @@ export const SORTS = {
   deger: 'Güncel değer',
 } as const;
 export type SortKey = keyof typeof SORTS;
+/** Fiyat sıralamaları yalnız sahibe (ziyaretçi verisinde fiyat yok, K-26). */
+export const OWNER_SORTS: SortKey[] = ['fiyat', 'deger'];
 
 function nullsLast<T>(get: (b: Book) => T | null, cmp: (a: T, b: T) => number) {
   return (x: Book, y: Book) => {

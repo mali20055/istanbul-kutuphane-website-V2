@@ -2,12 +2,13 @@
 // Filtreler (PRODUCT.md §5.3, DESIGN.md §8.6). Her seçenekte mevcut kümedeki sayı (faceted).
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
-import { SIZE_LABEL, type FacetOption, type Facets, type Filters } from '@/lib/search/facets';
+import { OWNER_SMART, SIZE_LABEL, type FacetOption, type Facets, type Filters } from '@/lib/search/facets';
 import { fold } from '@/lib/search/fold';
 import type { SizeClass } from '@/lib/books/schema';
 import { useDisplay } from '@/components/book/Text';
 import { formatNumber } from '@/lib/format/number';
 import { cn } from '@/lib/utils';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 
 function Section({ title, count, children, defaultOpen = true }: { title: string; count?: number; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -148,10 +149,13 @@ const toggle = <T extends string>(arr: T[], v: T) => (arr.includes(v) ? arr.filt
 
 export function FilterPanel({ facets, filters, onChange }: { facets: Facets; filters: Filters; onChange: (f: Partial<Filters>) => void }) {
   const d = useDisplay();
+  const owner = useIsOwner();
+  // Ziyaretçi bakım süzgeçlerini görmez (seçiliyse, örn. eski bir bağlantıdan, kaldırabilsin diye kalır).
+  const smart = owner ? facets.smart : facets.smart.filter((o) => !OWNER_SMART.includes(o.key as never) || filters.smart.includes(o.key as never));
   return (
     <div>
       <Section title="Akıllı filtreler" count={filters.smart.length}>
-        {facets.smart.map((o) => (
+        {smart.map((o) => (
           <CheckRow
             key={o.key}
             label={o.label}

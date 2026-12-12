@@ -1,41 +1,66 @@
-// Duman testi: oturumsuz açılış /giris'e yönlenir, parola ekranı düzgün, konsol hatası ve yatay taşma yok.
-// E2E üretim derlemesine karşı koşar; üretimde veri kaynağı daima `live`. .env.local yoksa giriş ekranı
-// "yapılandırma eksik" uyarısını gösterir: bu da beklenen ve test edilen bir durum.
+// Duman testi (K-26): ana sayfa herkese açık ve düzenleme öğesi göstermez; yönetim paneli parola ister.
+// Konsol hatası ve yatay taşma yok. E2E üretim derlemesine karşı koşar; üretimde veri kaynağı daima `live`.
+// .env.local yoksa katalog boş kalır ve giriş ekranı "yapılandırma eksik" uyarısını gösterir: beklenen durum.
 import { expect, test } from '@playwright/test';
 
-test('oturumsuz açılış parola ekranına yönlenir', async ({ page }, testInfo) => {
+function collectErrors(page: import('@playwright/test').Page) {
   const errors: string[] = [];
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
   });
+  return errors;
+}
 
+async function noOverflow(page: import('@playwright/test').Page) {
+  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(scrollWidth, 'yatay taşma olmamalı').toBeLessThanOrEqual(innerWidth);
+}
+
+test('ana sayfa parolasız açılır, ziyaretçiye ekleme göstermez', async ({ page }, testInfo) => {
+  const errors = collectErrors(page);
   await page.goto('/');
-  await page.waitForURL(/\/giris/);
-  await expect(page).toHaveTitle(/Giriş · İstanbul Kitaplığı/);
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.getByRole('heading', { level: 1, name: /Aradığın kitap/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kataloğu gez' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Kitap Ekle/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Kitap ekle' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
+  await noOverflow(page);
+  await page.screenshot({ path: testInfo.outputPath('ana-sayfa.png'), fullPage: false });
+  expect(errors, 'konsol hatası olmamalı').toEqual([]);
+});
+
+test('yönetim paneli ve eski ekleme adresi parola ekranına yönlenir', async ({ page }, testInfo) => {
+  const errors = collectErrors(page);
+  await page.goto('/ekle');
+  await page.waitForURL(/\/giris\?sonra=%2Fpanel%2Fekle/);
+  await page.goto('/panel');
+  await page.waitForURL(/\/giris/);
+  await expect(page).toHaveTitle(/Yönetim girişi · İstanbul Kitaplığı/);
   await expect(page.getByRole('heading', { name: 'İstanbul Kitaplığı' })).toBeVisible();
   await expect(page.getByLabel('Parola', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Kapıyı aç' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Kitaplığa dön' })).toBeVisible();
 
   // Dokunma hedefleri ≥ 44px (CLAUDE.md §5)
   for (const name of ['Kapıyı aç', 'Parolayı göster']) {
     const box = await page.getByRole('button', { name }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
-
-  const { scrollWidth, innerWidth } = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    innerWidth: window.innerWidth,
-  }));
-  expect(scrollWidth, 'yatay taşma olmamalı').toBeLessThanOrEqual(innerWidth);
-
+  await noOverflow(page);
   await page.screenshot({ path: testInfo.outputPath('giris.png'), fullPage: false });
   expect(errors, 'konsol hatası olmamalı').toEqual([]);
 });
 
 test('noindex ve güvenlik başlıkları', async ({ request }) => {
-  const res = await request.get('/giris');
-  expect(res.headers()['x-robots-tag']).toContain('noindex');
-  expect(res.headers()['x-frame-options']).toBe('DENY');
+  for (const path of ['/', '/giris']) {
+    const res = await request.get(path);
+    expect(res.headers()['x-robots-tag']).toContain('noindex');
+    expect(res.headers()['x-frame-options']).toBe('DENY');
+  }
 });

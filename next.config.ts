@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  // K-26: yönetim sayfaları /panel altına taşındı. Eski adresler (yer imleri, kurulu PWA kısayolu) yönlenir.
+  async redirects() {
+    return [
+      { source: '/ekle', destination: '/panel/ekle', permanent: false },
+      { source: '/sayim', destination: '/panel/sayim', permanent: false },
+      { source: '/sayim/:path*', destination: '/panel/sayim/:path*', permanent: false },
+      { source: '/kitap/:id/duzenle', destination: '/panel/duzenle/:id', permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -217,7 +217,7 @@ export function toBook(docId: string, data: unknown): ToBookResult {
     tags: strArray(raw, 'tags', coerced, 'tags'),
     location: str(raw, 'location', coerced, 'location'),
     shelfPos: num(raw, 'shelfPos', coerced, 'shelfPos'),
-    hasEmbedding: raw.descriptionEmbedding != null,
+    hasEmbedding: raw.descriptionEmbedding != null || raw.hasEmbedding === true,
     createdAt: time(raw, 'createdAt', coerced, 'createdAt'),
     updatedAt: time(raw, 'updatedAt', coerced, 'updatedAt'),
   };

@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
     shortcuts: [
-      { name: 'Kitap Ekle', short_name: 'Ekle', url: '/ekle?kaynak=kisayol', icons: [{ src: '/icons/sc-ekle.png', sizes: '96x96', type: 'image/png' }] },
+      { name: 'Kitap Ekle', short_name: 'Ekle', url: '/panel/ekle?kaynak=kisayol', icons: [{ src: '/icons/sc-ekle.png', sizes: '96x96', type: 'image/png' }] },
       { name: 'Ara', short_name: 'Ara', url: '/katalog?ara=1', icons: [{ src: '/icons/sc-ara.png', sizes: '96x96', type: 'image/png' }] },
     ],
   };

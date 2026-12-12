@@ -146,10 +146,10 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
       )}
 
       <div className="flex flex-wrap gap-2">
-        <ButtonLink href="/sayim/bekleyenler" variant="ghost" size="s" icon={<Clock className="h-4 w-4" aria-hidden />}>
+        <ButtonLink href="/panel/sayim/bekleyenler" variant="ghost" size="s" icon={<Clock className="h-4 w-4" aria-hidden />}>
           Eşleşme bekleyenler{pendingTotal > 0 && ` (${formatNumber(pendingTotal)})`}
         </ButtonLink>
-        <ButtonLink href="/sayim/etiketler" variant="ghost" size="s" icon={<Printer className="h-4 w-4" aria-hidden />}>
+        <ButtonLink href="/panel/sayim/etiketler" variant="ghost" size="s" icon={<Printer className="h-4 w-4" aria-hidden />}>
           Raf etiketlerini yazdır
         </ButtonLink>
       </div>
@@ -199,14 +199,14 @@ export function Sayim() {
     } catch {
       // önemli değil
     }
-    router.push(`/sayim?raf=${encodeURIComponent(id)}`);
+    router.push(`/panel/sayim?raf=${encodeURIComponent(id)}`);
   };
 
   if (shelfId && !shelf) {
     if (status.phase !== 'ready' || !shelves.size) return <p className="px-4 py-10 text-center t-ui text-ink-2">Raflar yükleniyor…</p>;
     return (
       <div className="mx-auto max-w-xl px-4 py-10">
-        <EmptyState title="Bu raf bulunamadı" action={<ButtonLink href="/sayim">Raf seç</ButtonLink>}>
+        <EmptyState title="Bu raf bulunamadı" action={<ButtonLink href="/panel/sayim">Raf seç</ButtonLink>}>
           Silinmiş ya da başka bir kitaplığa ait olabilir.
         </EmptyState>
       </div>

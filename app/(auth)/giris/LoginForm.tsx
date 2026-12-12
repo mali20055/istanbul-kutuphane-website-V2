@@ -1,9 +1,10 @@
 'use client';
-// Parola ekranı (PRODUCT.md §5.1) — kitaplığın kapısı (MOTION.md İmza 1): ebru zemin, cilt kapağı
+// Yönetim girişi (K-26; önceden sitenin tamamının kapısıydı, PRODUCT.md §5.1) — kitaplığın kapısı (MOTION.md İmza 1): ebru zemin, cilt kapağı
 // gibi panel, mürekkeple belirip varakla parlayan başlık. Alan 400 ms içinde yazılabilir; tören beklenmez.
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Eye, EyeOff, LoaderCircle } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, Eye, EyeOff, LoaderCircle } from 'lucide-react';
 import { useAuth } from '@/lib/auth/AuthProvider';
 import { authErrorMessage, isWrongPassword } from '@/lib/auth/messages';
 import { AuthError, canSignIn, signIn } from '@/lib/auth/session';
@@ -15,7 +16,7 @@ import { useReducedMotion } from '@/lib/motion';
 
 function safeNext(raw: string | null): string {
   // Sadece site içi yol: açık yönlendirme (open redirect) yok.
-  return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : '/';
+  return raw && raw.startsWith('/') && !raw.startsWith('//') ? raw : '/panel';
 }
 
 export function LoginForm() {
@@ -78,7 +79,7 @@ export function LoginForm() {
 
         <div className="mb-7 text-center">
           <Semse className="gate-semse mx-auto h-14 w-14 text-gold" strokeWidth={1.1} />
-          <p className="mt-4 t-eyebrow text-gold/90">Dersaadet</p>
+          <p className="mt-4 t-eyebrow text-gold/90">Yönetim paneli</p>
           <h1 className="mt-2 font-display text-[40px] font-bold leading-none text-ink sm:text-[44px]">
             <span className="gilt">
               <InkText text="İstanbul Kitaplığı" play={!reduced} baseDelay={150} />
@@ -148,6 +149,12 @@ export function LoginForm() {
         ) : null}
       </form>
       </div>
+
+      <p className="mt-5 text-center">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 font-serif text-[15px] text-ink-2 underline-offset-4 hover:text-gold hover:underline">
+          <ArrowLeft className="h-4 w-4" aria-hidden /> Kitaplığa dön
+        </Link>
+      </p>
 
       {process.env.NODE_ENV !== 'production' && DATA_SOURCE === 'fixture' ? (
         <p className="mt-4 text-center font-serif text-xs text-ink-2">

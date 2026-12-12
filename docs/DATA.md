@@ -122,7 +122,9 @@ halls/{hallId}       { name, floor?, description?, color?, order, createdAt, upd
 shelves/{shelfId}    { code: "A-03", hallId, label?, order, note?, createdAt, updatedAt,
                        pending?: { [anahtar]: { isbn, pos, at } } }   // sayımda okunup kitaba bağlanmamış barkodlar
 books_trash/{bookId} { ...silinen kitabın tam kopyası, deletedAt }
+books_public/p00…p15 { items: { [bookId]: herkese açık kayıt }, count }   // K-26: fiyatsız kopya
 ```
+- `books_public` (K-26): ziyaretçinin okuduğu kopya. Kayıtta yalnız `lib/books/public.ts` `PUBLIC_FIELDS` alanları (ad, yazar, yayınevi, yıl, sayfa, ebat, açıklama, ISBN, kapak alanları, `location`, `shelfPos`, konular, etiketler, tarihler milisaniye) ve vektörü varsa `hasEmbedding: true` bulunur. `purchase_price`, `current_value` ve bilinmeyen alanlar **asla** girmez. Kopyayı sahibin tarayıcısı `books`'tan üretir (`lib/books/public-sync.ts`); `books`'a yazmaz, parçayı `merge` olmadan bütün yazar (kendi ürettiği belge).
 - Silme = `books/{id}` → `books_trash/{id}` taşıma, tek `writeBatch` içinde. Geri yükleme tersi.
 - Raf silinirse: o raftaki kitapların `location`'ı boşaltılır (toplu, onaylı), raf silme engellenmez.
 - `debug_logs`: Android emekliye ayrıldıktan sonra yedeklenip temizlenir (kullanıcı onayıyla, Faz 3).

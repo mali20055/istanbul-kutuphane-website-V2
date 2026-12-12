@@ -8,6 +8,7 @@ import { Cover } from './Cover';
 import { AuthorText, Highlighted, TitleText, useDisplay } from './Text';
 import type { SelectProps } from './BookCard';
 import { cn } from '@/lib/utils';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 
 export const BookRow = memo(function BookRow({
   book,
@@ -18,8 +19,10 @@ export const BookRow = memo(function BookRow({
   onToggle,
 }: { book: Book; terms?: string[]; shelfCode?: string } & SelectProps) {
   const d = useDisplay();
+  const owner = useIsOwner();
   return (
     <div className={cn('group relative flex h-16 items-center gap-1 rounded-s', selected && 'bg-gold/10')}>
+      {owner ? (
       <button
         type="button"
         role="checkbox"
@@ -35,10 +38,11 @@ export const BookRow = memo(function BookRow({
           <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
         </span>
       </button>
+      ) : null}
       <Link
         href={`/kitap/${book.id}`}
         onClick={(e) => {
-          if (selecting || e.shiftKey) {
+          if (owner && (selecting || e.shiftKey)) {
             e.preventDefault();
             onToggle(book.id, e);
           }

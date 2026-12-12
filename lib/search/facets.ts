@@ -10,6 +10,8 @@ export const SMART = {
   'son-30': 'Son 30 günde eklenen',
 } as const;
 export type SmartKey = keyof typeof SMART;
+/** Bakım süzgeçleri: yalnız sahibe gösterilir (K-26). */
+export const OWNER_SMART: SmartKey[] = ['kapak-eksik', 'raf-yok'];
 
 export const SIZE_LABEL: Record<SizeClass, string> = { cep: 'Cep (< 18 cm)', orta: 'Orta (18–24 cm)', buyuk: 'Büyük (24–30 cm)', album: 'Albüm (> 30 cm)' };
 

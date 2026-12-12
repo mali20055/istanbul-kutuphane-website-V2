@@ -4,7 +4,7 @@ import { LoginForm } from './LoginForm';
 import { Ebru } from '@/components/gate/Ebru';
 import { SkylineGrand } from '@/components/ornament/SkylineGrand';
 
-export const metadata: Metadata = { title: 'Giriş · İstanbul Kitaplığı' };
+export const metadata: Metadata = { title: 'Yönetim girişi · İstanbul Kitaplığı' };
 
 export default function GirisPage() {
   return (

@@ -11,43 +11,63 @@ export function PwaClient() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+    // Sayfalar ağdan gelir (SW: gezinti ağ önce), yani açılan sayfa zaten en yeni sürümdür; bekleyen
+    // SW yalnız önbellek katmanıdır. Bu yüzden açılışta bulunan yeni SW sessizce devreye alınır.
+    // Bildirim yalnız sayfa uzun süre açıkken yeni sürüm yayınlanırsa çıkar (o zaman sayfa gerçekten eskidir).
+    // Eski davranış: her açılışta bekleyen SW için "Yeni sürüm hazır" çıkıyordu; normal yenileme bekleyen
+    // SW'yi devreye almadığından bildirim kaybolmuyordu.
+    const loadedAt = Date.now();
+    let reloadOnSwitch = false;
     let refreshing = false;
-    // İlk ziyarette SW `clients.claim()` ile denetimi alınca da controllerchange gelir; o an yenilemek
-    // sayfayı (yarım yazılmış parolayla birlikte) sebepsizce yeniden yükler. Yalnız güncellemede yenile.
-    let hadController = !!navigator.serviceWorker.controller;
     const onController = () => {
-      if (refreshing || !hadController) return;
+      if (!reloadOnSwitch || refreshing) return;
       refreshing = true;
       location.reload();
     };
     navigator.serviceWorker.addEventListener('controllerchange', onController);
-    const announce = (w: ServiceWorker) =>
-      toast('Yeni sürüm hazır.', {
-        duration: Infinity,
+    const activate = (w: ServiceWorker) => w.postMessage('SKIP_WAITING');
+    let announced = false;
+    const announce = (w: ServiceWorker) => {
+      if (announced) return;
+      announced = true;
+      toast('Sitenin yeni sürümü yayınlandı.', {
+        duration: 20000,
         action: {
           label: 'Yenile',
           onClick: () => {
             // Form doluyken otomatik yenileme yok: kullanıcı kendisi basar.
-            hadController = true;
-            w.postMessage('SKIP_WAITING');
+            reloadOnSwitch = true;
+            activate(w);
           },
         },
+        // Kapatılırsa sessizce devreye al; sonraki gezintide yeni sayfa zaten ağdan gelir.
+        onDismiss: () => activate(w),
+        onAutoClose: () => activate(w),
       });
+    };
+    const onWaiting = (w: ServiceWorker) => {
+      if (!navigator.serviceWorker.controller) return; // ilk kurulum: bildirim yok
+      if (Date.now() - loadedAt < 60_000) activate(w);
+      else announce(w);
+    };
+    let timer = 0;
     navigator.serviceWorker
       .register('/sw.js', { scope: '/' })
       .then((reg) => {
-        if (reg.waiting && navigator.serviceWorker.controller) announce(reg.waiting);
+        if (reg.waiting) activate(reg.waiting);
         reg.addEventListener('updatefound', () => {
           const w = reg.installing;
           w?.addEventListener('statechange', () => {
-            if (w.state === 'installed' && navigator.serviceWorker.controller) announce(w);
+            if (w.state === 'installed') onWaiting(w);
           });
         });
-        const iv = window.setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
-        return () => window.clearInterval(iv);
+        timer = window.setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
       })
       .catch((e) => console.warn('[sw] kaydedilemedi', e));
-    return () => navigator.serviceWorker.removeEventListener('controllerchange', onController);
+    return () => {
+      window.clearInterval(timer);
+      navigator.serviceWorker.removeEventListener('controllerchange', onController);
+    };
   }, []);
 
   useEffect(() => {

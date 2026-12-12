@@ -12,16 +12,14 @@ import { openSearch } from './shortcuts';
 import { useSettingsEffect } from './useSettingsEffect';
 import { Finder } from '@/components/search/Finder';
 import { GateReveal } from '@/components/gate/GateReveal';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
   ['/', 'Arama kutusuna odaklan'],
-  ['N', 'Yeni kitap ekle'],
   ['G sonra R', 'Raflara git'],
   ['G sonra P', 'Plana git'],
   ['← / →', 'Detayda önceki / sonraki kitap'],
-  ['E', 'Detayda düzenle'],
-  ['Ctrl+Enter', 'Formu kaydet'],
   ['Esc', 'Kapat'],
   ['?', 'Bu listeyi aç'],
 ];
@@ -36,6 +34,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [help, setHelp] = useState(false);
   const gPressed = useRef(0);
+  const owner = useIsOwner();
+  const shortcuts: [string, string][] = owner
+    ? [...SHORTCUTS.slice(0, 2), ['N', 'Yeni kitap ekle'], ...SHORTCUTS.slice(2, 5), ['E', 'Detayda düzenle'], ['Ctrl+Enter', 'Formu kaydet'], ...SHORTCUTS.slice(5)]
+    : SHORTCUTS;
   useSettingsEffect();
 
   useEffect(() => {
@@ -57,8 +59,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         openSearch();
       } else if (e.key === '?') {
         setHelp(true);
-      } else if (e.key === 'n' || e.key === 'N') {
-        if (!pathname.startsWith('/ekle')) router.push('/ekle');
+      } else if ((e.key === 'n' || e.key === 'N') && owner) {
+        if (!pathname.startsWith('/panel/ekle')) router.push('/panel/ekle');
       } else if (e.key === 'g' || e.key === 'G') {
         gPressed.current = Date.now();
       } else if (Date.now() - gPressed.current < 1200) {
@@ -70,7 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [pathname, router]);
+  }, [owner, pathname, router]);
 
   return (
     <div className="relative flex min-h-dvh flex-col">
@@ -92,7 +94,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GateReveal />
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
-          {SHORTCUTS.map(([k, v]) => (
+          {shortcuts.map(([k, v]) => (
             <div key={k} className="contents">
               <dt>
                 <kbd className="rounded-xs border border-line-strong bg-card px-2 py-0.5 font-sans text-sm text-ink">{k}</kbd>

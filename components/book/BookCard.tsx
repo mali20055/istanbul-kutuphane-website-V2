@@ -8,6 +8,7 @@ import { Cover } from './Cover';
 import { Kosebent } from '@/components/ornament/Kosebent';
 import { AuthorText, TitleText } from './Text';
 import { cn } from '@/lib/utils';
+import { useIsOwner } from '@/lib/auth/AuthProvider';
 
 export type SelectProps = {
   selecting: boolean;
@@ -75,7 +76,9 @@ export const BookCard = memo(function BookCard({
   onToggle,
   onLongPress,
 }: { book: Book; terms?: string[]; priority?: boolean; compact?: boolean } & SelectProps) {
-  const lp = useLongPress(() => onLongPress(book.id));
+  // Seçim (toplu işler) yalnız sahibe (K-26).
+  const owner = useIsOwner();
+  const lp = useLongPress(() => owner && onLongPress(book.id));
   return (
     <div className="group relative">
       <Link
@@ -88,7 +91,7 @@ export const BookCard = memo(function BookCard({
             e.preventDefault();
             return;
           }
-          if (selecting || e.shiftKey) {
+          if (owner && (selecting || e.shiftKey)) {
             e.preventDefault();
             onToggle(book.id, e);
           }
@@ -121,6 +124,7 @@ export const BookCard = memo(function BookCard({
           {!compact ? <p className="t-ui-s tabular text-muted">{book.year ?? '—'}</p> : null}
         </div>
       </Link>
+      {owner ? (
       <button
         type="button"
         role="checkbox"
@@ -141,6 +145,7 @@ export const BookCard = memo(function BookCard({
           <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
         </span>
       </button>
+      ) : null}
     </div>
   );
 });
