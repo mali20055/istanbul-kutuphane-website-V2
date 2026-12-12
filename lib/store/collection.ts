@@ -14,6 +14,8 @@ export type SyncStatus = {
   hasPendingWrites: boolean;
   lastSyncedAt: number | null;
   error: string | null;
+  /** Firestore hata kodu (ör. permission-denied); arayüz mesajı buna göre seçer. */
+  errorCode?: string | null;
 };
 
 export const INITIAL_STATUS: SyncStatus = {
@@ -51,7 +53,7 @@ export function createCollectionStore<T>(
     if (running) return;
     running = true;
     const gen = ++generation;
-    emit({ ...state, status: { ...state.status, phase: 'loading', error: null } });
+    emit({ ...state, status: { ...state.status, phase: 'loading', error: null, errorCode: null } });
     void getBackend().then((backend) => {
       if (gen !== generation) return;
       const subscribe: Source = source ?? ((b, onSnap, onError) => b.subscribe(col, onSnap, onError));
@@ -82,10 +84,12 @@ export function createCollectionStore<T>(
               hasPendingWrites: snap.hasPendingWrites,
               lastSyncedAt: snap.fromCache ? state.status.lastSyncedAt : Date.now(),
               error: null,
+              errorCode: null,
             },
           });
         },
-        (err) => emit({ ...state, status: { ...state.status, phase: 'error', error: err.message } }),
+        (err) =>
+          emit({ ...state, status: { ...state.status, phase: 'error', error: err.message, errorCode: (err as { code?: string }).code ?? null } }),
       );
     });
   }
