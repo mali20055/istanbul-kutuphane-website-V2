@@ -79,6 +79,8 @@ export async function addBook(
   id: string,
   input: BookInput,
   cover: { imageUrl: string; thumbUrl: string; coverPath: string; coverColor?: string | null; pending?: boolean } | null,
+  /** Raf sayımından gelen ek alanlar (isbn, shelfPos) ve aynı işlemde yapılacak yazmalar (bekleyeni silme). */
+  extra: { fields?: Record<string, unknown>; ops?: WriteOp[] } = {},
 ) {
   const backend = await getBackend();
   const data: Record<string, unknown> = {
@@ -93,13 +95,16 @@ export async function addBook(
     updatedAt: SERVER_TIME,
   };
   if (cover?.coverColor) data.coverColor = cover.coverColor;
-  await backend.commit([{ kind: 'set', col: 'books', id, data, merge: true }]);
+  Object.assign(data, extra.fields);
+  await backend.commit([{ kind: 'set', col: 'books', id, data, merge: true }, ...(extra.ops ?? [])]);
   if (input.description.trim()) void refreshBookVector(id, input.title, input.description);
 }
 
 export async function updateBook(id: string, before: BookInput, after: BookInput, extra: Record<string, unknown> = {}) {
-  const changed = { ...diffBook(before, after), ...extra };
+  const changed: Record<string, unknown> = { ...diffBook(before, after), ...extra };
   if (!Object.keys(changed).length) return false;
+  // Raf değişti: sayımdaki raf içi sıra artık geçersiz.
+  if ('location' in changed) changed.shelfPos = DELETE_FIELD;
   const backend = await getBackend();
   await backend.commit([{ kind: 'set', col: 'books', id, data: { ...changed, updatedAt: SERVER_TIME }, merge: true }]);
   // Vektör metni açıklamadan (ve ayara göre addan) kurulur: ikisinden biri değiştiyse yenile.
@@ -170,7 +175,10 @@ export async function purgeBooks(ids: string[]) {
 /** Toplu raf ataması (500'lük partiler arka uçta). */
 export async function assignShelf(ids: string[], shelfId: string) {
   const backend = await getBackend();
-  await backend.commit(ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { location: shelfId, updatedAt: SERVER_TIME }, merge: true })));
+  // Raf içi sıra (sayım) yeni rafta geçersiz: silinir; sayım ekranı yeniden numaralar.
+  await backend.commit(
+    ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { location: shelfId, shelfPos: DELETE_FIELD, updatedAt: SERVER_TIME }, merge: true })),
+  );
 }
 
 export async function setTags(changes: { id: string; tags: string[] }[]) {

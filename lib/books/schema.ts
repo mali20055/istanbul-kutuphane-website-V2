@@ -29,6 +29,8 @@ export type Book = {
   tags: string[];
   /** `location` ham değeri. Raf kimliği mi not mu, Faz 8'de raflarla eşleştirilerek anlaşılır. */
   location: string;
+  /** `shelfPos`: raf sayımında rafın içindeki sıra (1'den başlar). Yoksa null. */
+  shelfPos: number | null;
   hasEmbedding: boolean;
   createdAt: number | null;
   updatedAt: number | null;
@@ -214,6 +216,7 @@ export function toBook(docId: string, data: unknown): ToBookResult {
     topics: strArray(raw, 'categories', coerced, 'topics'),
     tags: strArray(raw, 'tags', coerced, 'tags'),
     location: str(raw, 'location', coerced, 'location'),
+    shelfPos: num(raw, 'shelfPos', coerced, 'shelfPos'),
     hasEmbedding: raw.descriptionEmbedding != null,
     createdAt: time(raw, 'createdAt', coerced, 'createdAt'),
     updatedAt: time(raw, 'updatedAt', coerced, 'updatedAt'),

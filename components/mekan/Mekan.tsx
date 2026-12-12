@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowDown, ArrowRight, ArrowUp, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, Pencil, Plus, ScanBarcode, Search, Trash2 } from 'lucide-react';
 import { useBooks, useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
 import type { Book } from '@/lib/books/schema';
 import type { Hall, Shelf } from '@/lib/shelves/schema';
@@ -13,7 +13,7 @@ import { assignShelf } from '@/lib/books/mutations';
 import { getEngine } from '@/lib/search/index-store';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
-import { Button } from '@/components/ui/Button';
+import { Button, ButtonLink } from '@/components/ui/Button';
 import { ConfirmDialog, ResponsiveDialog } from '@/components/ui/Dialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { BookRow } from '@/components/book/BookRow';
@@ -226,6 +226,8 @@ export function Mekan() {
   const byShelf = useMemo(() => {
     const m = new Map<string, Book[]>();
     for (const b of books) if (b.location) m.set(b.location, [...(m.get(b.location) ?? []), b]);
+    // Sayılmış kitaplar raftaki sırasıyla (soldan sağa), sayılmamışlar sonda.
+    for (const list of m.values()) list.sort((a, b) => (a.shelfPos ?? 1e9) - (b.shelfPos ?? 1e9));
     return m;
   }, [books]);
   const unassigned = books.filter((b) => !shelves.some((s) => s.id === b.location)).length;
@@ -265,6 +267,11 @@ export function Mekan() {
             </p>
           ) : null}
         </div>
+        {shelves.length ? (
+          <ButtonLink href="/sayim" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
+            Raf sayımı
+          </ButtonLink>
+        ) : null}
         {halls.length ? (
           <Button onClick={() => setHallDlg({ hall: null, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
             Salon ekle

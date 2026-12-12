@@ -356,7 +356,7 @@ function DetailView({ book }: { book: Book }) {
 
           <div className="min-w-0">
             <p className="t-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-gold">
-              {shelf ? <span>Raf {shelf.code}</span> : <span>Kitaplıkta</span>}
+              {shelf ? <span>Raf {shelf.code}{book.shelfPos != null && ` · ${book.shelfPos}`}</span> : <span>Kitaplıkta</span>}
               <span className="h-px w-8 bg-gold/50" aria-hidden />
               <span className="tabular text-ink-2">Kayıt {book.id}</span>
             </p>
@@ -418,9 +418,14 @@ function DetailView({ book }: { book: Book }) {
                   <MapPin className="h-6 w-6 shrink-0 text-gold" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="block t-eyebrow text-muted">Yer fişi</span>
-                    <span className="block font-display text-[30px] font-bold leading-tight text-ink">
+                    <span className="block font-display text-[30px] font-bold leading-tight text-ink lining-nums">
                       {hall ? `${hall.name} · ` : ""}Raf {shelf.code}
                     </span>
+                    {book.shelfPos != null && (
+                      <span className="block t-ui text-ink-2">
+                        Soldan <strong className="text-ink tabular-nums">{book.shelfPos}.</strong> kitap
+                      </span>
+                    )}
                   </span>
                   <span className="t-ui-s font-bold text-gold">Planda gör →</span>
                 </Link>

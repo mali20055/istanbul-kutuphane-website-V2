@@ -1,7 +1,7 @@
 'use client';
 // Kitap formu (ADD_BOOK.md): /ekle ve /kitap/[id]/duzenle aynı bileşen.
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -9,6 +9,8 @@ import { toast } from 'sonner';
 import { AlertTriangle, Copy, Trash2 } from 'lucide-react';
 import { bookFormSchema, bookToForm, EMPTY_FORM, formToInput, type BookFormValues } from '@/lib/books/formSchema';
 import { addBook, bookToInput, newBookId, updateBook } from '@/lib/books/mutations';
+import { checkIsbn, formatIsbn } from '@/lib/isbn';
+import { DELETE_FIELD } from '@/lib/backend/types';
 import { booksStore, useBooks, useHalls, useShelves } from '@/lib/books/store';
 import type { Book } from '@/lib/books/schema';
 import { getEngine } from '@/lib/search/index-store';
@@ -91,7 +93,17 @@ export function BookForm({ book }: { book?: Book }) {
   // Form, açıldığı andaki kayda göre kurulur ve fark ona göre hesaplanır. Başka cihazdan gelen
   // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
   const [loaded] = useState(book);
-  const initial = useMemo(() => (loaded ? bookToForm(loaded) : EMPTY_FORM), [loaded]);
+  // Raf sayımından "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır (/ekle?isbn=&raf=&sira=&bekleyen=).
+  const params = useSearchParams();
+  const [sayim, setSayim] = useState(() => {
+    if (book) return null;
+    const c = checkIsbn(params.get('isbn') ?? '');
+    const raf = params.get('raf') ?? '';
+    const sira = Number(params.get('sira'));
+    if (!c.ok && !raf) return null;
+    return { isbn: c.ok ? c.isbn : null, raf, sira: Number.isInteger(sira) && sira > 0 ? sira : null, bekleyen: params.get('bekleyen') };
+  });
+  const initial = useMemo(() => (loaded ? bookToForm(loaded) : sayim?.raf ? { ...EMPTY_FORM, location: sayim.raf } : EMPTY_FORM), [loaded, sayim]);
   const busy = useRef(false);
 
   useEffect(() => {
@@ -156,7 +168,17 @@ export function BookForm({ book }: { book?: Book }) {
     try {
       if (mode === 'new') {
         const input = formToInput(values, { upper: settings.uppercaseNew, topics: [] });
-        await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null);
+        const fromSayim = sayim && (!sayim.raf || values.location === sayim.raf) ? sayim : null;
+        await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null, {
+          fields: {
+            ...(sayim?.isbn && { isbn: sayim.isbn }),
+            ...(fromSayim?.sira != null && fromSayim.raf && { shelfPos: fromSayim.sira }),
+          },
+          ops:
+            sayim?.bekleyen && sayim.raf
+              ? [{ kind: 'set', col: 'shelves', id: sayim.raf, data: { pending: { [sayim.bekleyen]: DELETE_FIELD } }, merge: true }]
+              : [],
+        });
       } else {
         const base = loaded ?? book!;
         const before = bookToInput(base);
@@ -190,13 +212,16 @@ export function BookForm({ book }: { book?: Book }) {
       reset({ ...EMPTY_FORM, publisher: keep.publisher, year: keep.year, size: keep.size, location: keep.location, tags: keep.tags });
       cover.clear();
       setId(null);
+      // Sayım bilgisi (ISBN, sıra) yalnız ilk kitaba aittir: sıradaki kitaba taşınmaz.
+      setSayim(null);
       setSavedSeal((n) => n + 1);
       window.scrollTo({ top: 0 });
       setTimeout(() => titleRef.current?.focus(), 50);
       return false;
     }
     reset(values);
-    router.push(`/kitap/${id}`);
+    // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam.
+    router.push(sayim?.raf ? `/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
 
@@ -239,6 +264,25 @@ export function BookForm({ book }: { book?: Book }) {
         <h1 className="t-display-l flex-1 text-ink">{mode === 'new' ? 'Kitap ekle' : 'Kitabı düzenle'}</h1>
         {savedSeal ? <Semse key={savedSeal} className="anim-seal h-10 w-10 text-gold" /> : null}
       </div>
+      {sayim && (
+        <p className="mb-5 rounded-m border border-gold/40 bg-gold/8 px-4 py-3 t-ui text-ink-2">
+          Raf sayımından geldin.
+          {sayim.isbn && (
+            <>
+              {' '}
+              ISBN <strong className="text-ink tabular-nums">{formatIsbn(sayim.isbn)}</strong>
+            </>
+          )}
+          {sayim.raf && shelves.some((s) => s.id === sayim.raf) && (
+            <>
+              {' · '}
+              raf <strong className="text-ink">{shelves.find((s) => s.id === sayim.raf)?.code}</strong>
+              {sayim.sira != null && `, ${sayim.sira}. sıra`}
+            </>
+          )}{' '}
+          kayda eklenecek; kaydedince sayıma dönersin.
+        </p>
+      )}
 
       <div className="grid gap-8 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
         <div className="md:sticky md:top-24 md:self-start">

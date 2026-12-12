@@ -11,13 +11,16 @@ import {
 import { deleteObject, getDownloadURL, getStorage, ref, uploadBytesResumable } from 'firebase/storage';
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { firebaseApp, firebaseAuth, firestore } from '@/lib/firebase/client';
-import { DELETE_FIELD, SERVER_TIME, vectorValues, type Backend, type WriteOp } from './types';
+import { DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type WriteOp } from './types';
 
-function prepare(data: Record<string, unknown>) {
+// İç içe düz nesnelerde de yer tutucular çevrilir (ör. raf belgesindeki `pending.{anahtar}` haritası;
+// merge ile Firestore iç içe haritaları alan alan birleştirir). Timestamp gibi sınıf örneklerine dokunulmaz.
+function prepare(data: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(data)) {
     const vec = vectorValues(v);
-    out[k] = v === SERVER_TIME ? serverTimestamp() : v === DELETE_FIELD ? deleteField() : vec ? vector(vec) : v;
+    out[k] =
+      v === SERVER_TIME ? serverTimestamp() : v === DELETE_FIELD ? deleteField() : vec ? vector(vec) : isPlainObject(v) ? prepare(v) : v;
   }
   return out;
 }
