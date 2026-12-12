@@ -1,8 +1,9 @@
 'use client';
 // Filtreler (PRODUCT.md §5.3, DESIGN.md §8.6). Her seçenekte mevcut kümedeki sayı (faceted).
+// Sıra: en çok işe yarayan önde: konu (22 sabit konu, çip), dönem, yazar, yayınevi; bakım süzgeçleri sahibe, en sonda.
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
-import { OWNER_SMART, SIZE_LABEL, type FacetOption, type Facets, type Filters } from '@/lib/search/facets';
+import { ERAS, OWNER_SMART, SIZE_LABEL, type FacetOption, type Facets, type Filters } from '@/lib/search/facets';
 import { fold } from '@/lib/search/fold';
 import type { SizeClass } from '@/lib/books/schema';
 import { useDisplay } from '@/components/book/Text';
@@ -97,29 +98,99 @@ function OptionList({
   );
 }
 
-function YearFilter({ facets, filters, onChange }: { facets: Facets; filters: Filters; onChange: (f: Partial<Filters>) => void }) {
-  const max = Math.max(1, ...facets.decades.map((d) => d.count));
-  const inRange = (d: number) =>
-    (filters.yearMin == null || d + 9 >= filters.yearMin) && (filters.yearMax == null || d <= filters.yearMax) && (filters.yearMin != null || filters.yearMax != null);
-  const decades = facets.decades.filter((d) => d.decade >= 1800 || d.count > 0);
+/** Dokunulabilir seçim çipi: konu, dönem ve öne çıkanlar için. Mobilde 44px, masaüstünde sıkı. */
+function Chip({ label, count, pressed, onClick }: { label: ReactNode; count?: number; pressed: boolean; onClick: () => void }) {
+  const disabled = count === 0 && !pressed;
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      disabled={disabled}
+      onClick={onClick}
+      className={cn(
+        'inline-flex min-h-11 items-center gap-1.5 rounded-s border px-2.5 text-left text-[14px] leading-tight transition-colors lg:min-h-9',
+        pressed
+          ? 'border-gold bg-gold font-semibold text-on-gold'
+          : 'border-line-strong text-ink hover:border-gold hover:bg-gold/10',
+        disabled && 'cursor-default opacity-40 hover:border-line-strong hover:bg-transparent',
+      )}
+    >
+      <span>{label}</span>
+      {count != null ? <span className={cn('tabular text-[12px]', pressed ? 'text-on-gold/80' : 'text-muted')}>{formatNumber(count)}</span> : null}
+    </button>
+  );
+}
+
+function TopicChips({ facets, filters, onChange }: { facets: Facets; filters: Filters; onChange: (f: Partial<Filters>) => void }) {
+  const [all, setAll] = useState(false);
+  const total = facets.topics.length;
+  // Seçililer her zaman görünür; gerisi sayıya göre.
+  const chosen = filters.topics.map((t) => facets.topics.find((o) => o.key === t) ?? { key: t, label: t, count: 0 });
+  const rest = facets.topics.filter((o) => !filters.topics.includes(o.key));
+  const shown = all ? rest : rest.slice(0, Math.max(0, 12 - chosen.length));
   return (
     <div>
-      {decades.length ? (
-        <div className="mb-3 flex h-16 items-end gap-[2px]" role="group" aria-label="On yıllara göre dağılım">
-          {decades.map((d) => (
-            <button
-              key={d.decade}
-              type="button"
-              title={`${d.decade}'ler: ${formatNumber(d.count)} kitap`}
-              aria-label={`${d.decade}'ler, ${d.count} kitap`}
-              onClick={() => onChange({ yearMin: d.decade, yearMax: d.decade + 9 })}
-              className={cn('min-w-[4px] flex-1 rounded-t-[2px] transition-colors', inRange(d.decade) ? 'bg-gold' : 'bg-line-strong hover:bg-gold/60')}
-              style={{ height: `${Math.max(6, (d.count / max) * 100)}%` }}
-            />
-          ))}
+      <div className="flex flex-wrap gap-1.5">
+        {chosen.map((o) => (
+          <Chip key={o.key} label={o.label} pressed onClick={() => onChange({ topics: filters.topics.filter((x) => x !== o.key) })} />
+        ))}
+        {shown.map((o) => (
+          <Chip key={o.key} label={o.label} count={o.count} pressed={false} onClick={() => onChange({ topics: [...filters.topics, o.key] })} />
+        ))}
+      </div>
+      {rest.length > shown.length || all ? (
+        <button type="button" onClick={() => setAll((a) => !a)} className="mt-1.5 min-h-10 px-0.5 t-ui-s font-bold text-gold">
+          {all ? 'Daha az göster' : `Tüm konular (${formatNumber(total)})`}
+        </button>
+      ) : null}
+      <p className="mt-1 t-ui-s text-muted">
+        {filters.topics.length > 1 ? 'Seçtiğin konuların hepsini taşıyan kitaplar gösteriliyor.' : 'Birden çok konu seçersen hepsini taşıyan kitaplar kalır.'}
+      </p>
+    </div>
+  );
+}
+
+function YearFilter({ facets, filters, onChange }: { facets: Facets; filters: Filters; onChange: (f: Partial<Filters>) => void }) {
+  const max = Math.max(1, ...facets.decades.map((d) => d.count));
+  const active = filters.yearMin != null || filters.yearMax != null;
+  const inRange = (d: number) => active && (filters.yearMin == null || d + 9 >= filters.yearMin) && (filters.yearMax == null || d <= filters.yearMax);
+  const decades = facets.decades.filter((d) => d.decade >= 1800 || d.count > 0);
+  const era = ERAS.findIndex((e) => filters.yearMin === e.min && filters.yearMax === e.max);
+  return (
+    <div>
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Dönem">
+        {ERAS.map((e, i) => (
+          <Chip
+            key={e.key}
+            label={e.label}
+            count={facets.eras[i]}
+            pressed={era === i}
+            onClick={() => onChange(era === i ? { yearMin: null, yearMax: null } : { yearMin: e.min, yearMax: e.max })}
+          />
+        ))}
+      </div>
+      {decades.length > 1 ? (
+        <div className="mt-4">
+          <div className="flex h-14 items-end gap-[2px]" role="group" aria-label="On yıllara göre dağılım; bir sütuna dokun, o on yılı seç">
+            {decades.map((d) => (
+              <button
+                key={d.decade}
+                type="button"
+                title={`${d.decade}'ler: ${formatNumber(d.count)} kitap`}
+                aria-label={`${d.decade}'ler, ${d.count} kitap`}
+                onClick={() => onChange({ yearMin: d.decade, yearMax: d.decade + 9 })}
+                className={cn('min-w-[4px] flex-1 rounded-t-[2px] transition-colors', inRange(d.decade) ? 'bg-gold' : 'bg-line-strong hover:bg-gold/60')}
+                style={{ height: `${Math.max(6, (d.count / max) * 100)}%` }}
+              />
+            ))}
+          </div>
+          <div className="mt-1 flex justify-between t-ui-s tabular text-muted" aria-hidden>
+            <span>{decades[0].decade}</span>
+            <span>{decades[decades.length - 1].decade + 9}</span>
+          </div>
         </div>
       ) : null}
-      <div className="flex items-center gap-2">
+      <div className="mt-3 flex items-center gap-2">
         <input
           type="number"
           inputMode="numeric"
@@ -140,30 +211,31 @@ function YearFilter({ facets, filters, onChange }: { facets: Facets; filters: Fi
           className="h-10 w-full min-w-0 rounded-s border border-input bg-card px-2.5 text-[15px] tabular text-ink outline-none focus:border-gold"
         />
       </div>
-      <p className="mt-1.5 t-ui-s text-muted">Yılı bilinmeyen kitaplar yıl filtresinde görünmez.</p>
+      {active ? <p className="mt-1.5 t-ui-s text-muted">Yılı bilinmeyen kitaplar bu süzgeçte görünmez.</p> : null}
     </div>
   );
 }
 
 const toggle = <T extends string>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
+type SmartK = Filters['smart'][number];
 
 export function FilterPanel({ facets, filters, onChange }: { facets: Facets; filters: Filters; onChange: (f: Partial<Filters>) => void }) {
   const d = useDisplay();
   const owner = useIsOwner();
-  // Ziyaretçi bakım süzgeçlerini görmez (seçiliyse, örn. eski bir bağlantıdan, kaldırabilsin diye kalır).
-  const smart = owner ? facets.smart : facets.smart.filter((o) => !OWNER_SMART.includes(o.key as never) || filters.smart.includes(o.key as never));
+  const smartOf = (k: SmartK) => facets.smart.find((o) => o.key === k);
+  const featured = facets.smart.filter((o) => !OWNER_SMART.includes(o.key as SmartK));
+  // Bakım süzgeçleri yalnız sahibe; ziyaretçide seçiliyse (eski bağlantı) kaldırabilsin diye görünür.
+  const upkeep = OWNER_SMART.filter((k) => owner || filters.smart.includes(k)).map(smartOf).filter((o) => o != null);
+  const yearActive = filters.yearMin != null || filters.yearMax != null;
   return (
     <div>
-      <Section title="Akıllı filtreler" count={filters.smart.length}>
-        {smart.map((o) => (
-          <CheckRow
-            key={o.key}
-            label={o.label}
-            count={o.count}
-            checked={filters.smart.includes(o.key as never)}
-            onChange={() => onChange({ smart: toggle(filters.smart, o.key as Filters['smart'][number]) })}
-          />
-        ))}
+      {facets.topics.length || filters.topics.length ? (
+        <Section title="Konu" count={filters.topics.length}>
+          <TopicChips facets={facets} filters={filters} onChange={onChange} />
+        </Section>
+      ) : null}
+      <Section title="Dönem" count={yearActive ? 1 : 0}>
+        <YearFilter facets={facets} filters={filters} onChange={onChange} />
       </Section>
       <Section title="Yazar" count={filters.authors.length}>
         <OptionList label="Yazar" options={facets.authors} selected={filters.authors} onToggle={(k) => onChange({ authors: toggle(filters.authors, k) })} searchable format={d.name} />
@@ -171,9 +243,18 @@ export function FilterPanel({ facets, filters, onChange }: { facets: Facets; fil
       <Section title="Yayınevi" count={filters.publishers.length}>
         <OptionList label="Yayınevi" options={facets.publishers} selected={filters.publishers} onToggle={(k) => onChange({ publishers: toggle(filters.publishers, k) })} searchable format={d.name} />
       </Section>
-      <Section title="Yayın yılı" count={filters.yearMin != null || filters.yearMax != null ? 1 : 0}>
-        <YearFilter facets={facets} filters={filters} onChange={onChange} />
+      <Section title="Öne çıkanlar" count={filters.smart.filter((k) => !OWNER_SMART.includes(k)).length}>
+        <div className="flex flex-wrap gap-1.5">
+          {featured.map((o) => (
+            <Chip key={o.key} label={o.label} count={o.count} pressed={filters.smart.includes(o.key as SmartK)} onClick={() => onChange({ smart: toggle(filters.smart, o.key as SmartK) })} />
+          ))}
+        </div>
       </Section>
+      {facets.shelves.length || filters.shelves.length ? (
+        <Section title="Raf" count={filters.shelves.length} defaultOpen={false}>
+          <OptionList label="Raf" options={facets.shelves} selected={filters.shelves} onToggle={(k) => onChange({ shelves: toggle(filters.shelves, k) })} searchable />
+        </Section>
+      ) : null}
       <Section title="Ebat" count={filters.sizes.length} defaultOpen={false}>
         {(Object.keys(SIZE_LABEL) as SizeClass[]).map((k) => (
           <CheckRow
@@ -185,19 +266,22 @@ export function FilterPanel({ facets, filters, onChange }: { facets: Facets; fil
           />
         ))}
       </Section>
-      {facets.shelves.length || filters.shelves.length ? (
-        <Section title="Raf" count={filters.shelves.length} defaultOpen={false}>
-          <OptionList label="Raf" options={facets.shelves} selected={filters.shelves} onToggle={(k) => onChange({ shelves: toggle(filters.shelves, k) })} searchable />
-        </Section>
-      ) : null}
       {facets.tags.length || filters.tags.length ? (
         <Section title="Etiketler" count={filters.tags.length} defaultOpen={false}>
           <OptionList label="Etiket" options={facets.tags} selected={filters.tags} onToggle={(k) => onChange({ tags: toggle(filters.tags, k) })} searchable />
         </Section>
       ) : null}
-      {facets.topics.length || filters.topics.length ? (
-        <Section title="Konu" count={filters.topics.length} defaultOpen={false}>
-          <OptionList label="Konu" options={facets.topics} selected={filters.topics} onToggle={(k) => onChange({ topics: toggle(filters.topics, k) })} searchable />
+      {upkeep.length ? (
+        <Section title="Bakım" count={filters.smart.filter((k) => OWNER_SMART.includes(k)).length} defaultOpen={false}>
+          {upkeep.map((o) => (
+            <CheckRow
+              key={o.key}
+              label={o.label}
+              count={o.count}
+              checked={filters.smart.includes(o.key as SmartK)}
+              onChange={() => onChange({ smart: toggle(filters.smart, o.key as SmartK) })}
+            />
+          ))}
         </Section>
       ) : null}
     </div>
@@ -212,7 +296,11 @@ export function chipLabels(filters: Filters, facets: Facets, shelfCode: (id: str
   for (const a of filters.authors) chips.push({ id: `a-${a}`, text: name(label(facets.authors, a)), remove: { authors: filters.authors.filter((x) => x !== a) } });
   for (const p of filters.publishers) chips.push({ id: `p-${p}`, text: name(label(facets.publishers, p)), remove: { publishers: filters.publishers.filter((x) => x !== p) } });
   if (filters.yearMin != null || filters.yearMax != null)
-    chips.push({ id: 'y', text: `${filters.yearMin ?? '…'}–${filters.yearMax ?? '…'}`, remove: { yearMin: null, yearMax: null } });
+    chips.push({
+      id: 'y',
+      text: ERAS.find((e) => e.min === filters.yearMin && e.max === filters.yearMax)?.label ?? `${filters.yearMin ?? '…'}–${filters.yearMax ?? '…'}`,
+      remove: { yearMin: null, yearMax: null },
+    });
   for (const s of filters.sizes) chips.push({ id: `z-${s}`, text: SIZE_LABEL[s], remove: { sizes: filters.sizes.filter((x) => x !== s) } });
   for (const r of filters.shelves) chips.push({ id: `r-${r}`, text: `Raf ${shelfCode(r)}`, remove: { shelves: filters.shelves.filter((x) => x !== r) } });
   for (const t of filters.tags) chips.push({ id: `t-${t}`, text: `#${label(facets.tags, t)}`, remove: { tags: filters.tags.filter((x) => x !== t) } });

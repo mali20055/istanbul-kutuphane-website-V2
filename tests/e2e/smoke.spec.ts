@@ -26,7 +26,7 @@ test('ana sayfa parolasız açılır, ziyaretçiye ekleme göstermez', async ({ 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   await expect(page.getByRole('heading', { level: 1, name: /Aradığın kitap/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Kataloğu gez' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Envantere göz at' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Kitap Ekle/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Kitap ekle' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
