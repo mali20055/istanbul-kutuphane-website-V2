@@ -1,10 +1,12 @@
 'use client';
 // Dışa aktarma (PRODUCT.md §5.8): CSV (UTF-8 BOM, Excel'de Türkçe karakter bozulmaz) ve JSON.
 import type { Book } from '@/lib/books/schema';
+import { collectionName } from '@/lib/books/collections';
 import type { Shelf } from '@/lib/shelves/schema';
 
 const COLS: [string, (b: Book, shelf: (id: string) => string) => string | number | null][] = [
   ['Kayıt no', (b) => b.id],
+  ['Koleksiyon', (b) => collectionName(b.collection)],
   ['Kitap adı', (b) => b.title],
   ['Yazar', (b) => b.author],
   ['Yayınevi', (b) => b.publisher],
@@ -38,6 +40,7 @@ export function toJson(books: Book[]) {
   return JSON.stringify(
     books.map((b) => ({
       id: b.id,
+      collection: b.collection,
       title: b.title,
       author: b.author,
       publisher: b.publisher,

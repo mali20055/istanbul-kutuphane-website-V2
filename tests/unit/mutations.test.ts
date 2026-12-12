@@ -3,7 +3,7 @@ import { diffBook, type BookInput } from '@/lib/books/mutations';
 
 const base: BookInput = {
   title: 'GALATA', author: 'X', publisher: 'Y', year: 1990, pages: 200, size: '', price: 100, currentValue: null,
-  description: '', location: '', tags: ['imzalı'], topics: ['semt'],
+  description: '', location: '', tags: ['imzalı'], topics: ['semt'], collection: 'istanbul',
 };
 
 describe('diffBook (yalnız değişen alanlar, Firestore adlarıyla)', () => {
@@ -14,6 +14,6 @@ describe('diffBook (yalnız değişen alanlar, Firestore adlarıyla)', () => {
   });
   it('yıl silinirse eski kayıtlarla uyumlu 0 yazılır', () => expect(diffBook(base, { ...base, year: null })).toEqual({ year: 0 }));
   it('yeni kitapta tüm alanlar yazılır', () => expect(Object.keys(diffBook(null, base)).sort()).toEqual(
-    ['author', 'categories', 'current_value', 'description', 'location', 'pages', 'price', 'publisher', 'size', 'tags', 'title', 'year'],
+    ['author', 'categories', 'collection', 'current_value', 'description', 'location', 'pages', 'price', 'publisher', 'size', 'tags', 'title', 'year'],
   ));
 });

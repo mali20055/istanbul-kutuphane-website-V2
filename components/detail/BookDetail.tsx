@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useIsOwner } from "@/lib/auth/AuthProvider";
 import { useEffect, useMemo, useState, ViewTransition } from "react";
+import { DEFAULT_COLLECTION, collectionName } from "@/lib/books/collections";
 import { toast } from "sonner";
 import {
   AlertTriangle,
@@ -223,6 +224,8 @@ function DetailView({ book }: { book: Book }) {
   const shelf = shelves.get(book.location);
   const hall = shelf ? halls.find((h) => h.id === shelf.hallId) : undefined;
   const locationNote = !shelf && book.location ? book.location : "";
+  // Bağlantılar ve "aynı yazardan" rafları kitabın kendi koleksiyonunda kalır (K-28).
+  const inColl = book.collection === DEFAULT_COLLECTION ? {} : { koleksiyon: book.collection };
 
   const { prev, next } = useMemo(() => {
     const order = getNavOrder() ?? all.map((b) => b.id);
@@ -239,6 +242,7 @@ function DetailView({ book }: { book: Book }) {
         ? all.filter(
             (b) =>
               b.id !== book.id &&
+              b.collection === book.collection &&
               b.authors.some((a) =>
                 book.authors.some((x) => keyOf(x) === keyOf(a)),
               ),
@@ -252,6 +256,7 @@ function DetailView({ book }: { book: Book }) {
         ? all.filter(
             (b) =>
               b.id !== book.id &&
+              b.collection === book.collection &&
               keyOf(b.publisher) === keyOf(book.publisher) &&
               !sameAuthor.includes(b),
           )
@@ -392,7 +397,7 @@ function DetailView({ book }: { book: Book }) {
                       <span className="opacity-70">{d.name(a)}</span>
                     ) : (
                       <Link
-                        href={catalogHref({ yazar: keyOf(a) })}
+                        href={catalogHref({ ...inColl, yazar: keyOf(a) })}
                         className="underline decoration-line-strong decoration-1 underline-offset-[6px] hover:text-gold hover:decoration-gold"
                       >
                         {d.name(a)}
@@ -407,7 +412,7 @@ function DetailView({ book }: { book: Book }) {
             <p className="mt-1.5 text-[15px] text-ink-2">
               {book.publisher ? (
                 <Link
-                  href={catalogHref({ yayinevi: keyOf(book.publisher) })}
+                  href={catalogHref({ ...inColl, yayinevi: keyOf(book.publisher) })}
                   className="hover:text-gold"
                 >
                   {d.name(book.publisher)}
@@ -529,6 +534,11 @@ function DetailView({ book }: { book: Book }) {
                 Künye <span className="varak-line flex-1" aria-hidden />
               </h2>
               <dl className="colophon max-w-xl">
+                <Row label="Koleksiyon">
+                  <Link href={catalogHref(book.collection === DEFAULT_COLLECTION ? {} : { koleksiyon: book.collection })} className="text-gold underline-offset-4 hover:underline">
+                    {collectionName(book.collection)}
+                  </Link>
+                </Row>
                 <Row label="Sayfa">
                   {book.pages ? formatNumber(book.pages) : "—"}
                 </Row>
@@ -594,7 +604,7 @@ function DetailView({ book }: { book: Book }) {
                     {book.tags.map((t) => (
                       <Link
                         key={t}
-                        href={catalogHref({ etiket: keyOf(t) })}
+                        href={catalogHref({ ...inColl, etiket: keyOf(t) })}
                         className="inline-flex min-h-9 items-center rounded-s border border-gold/50 px-3 text-sm text-ink hover:bg-gold/10"
                       >
                         #{t}
@@ -609,7 +619,7 @@ function DetailView({ book }: { book: Book }) {
                       {book.topics.map((t) => (
                         <Link
                           key={t}
-                          href={catalogHref({ konu: t })}
+                          href={catalogHref({ ...inColl, konu: t })}
                           className="inline-flex min-h-9 items-center rounded-s bg-card px-2.5 text-sm text-ink-2 hover:text-ink"
                         >
                           {d.name(t)}
@@ -626,12 +636,12 @@ function DetailView({ book }: { book: Book }) {
         <MiniStrip
           title="Aynı yazardan"
           books={sameAuthor}
-          href={catalogHref({ yazar: keyOf(book.authors[0] ?? "") })}
+          href={catalogHref({ ...inColl, yazar: keyOf(book.authors[0] ?? "") })}
         />
         <MiniStrip
           title="Aynı yayınevinden"
           books={samePublisher}
-          href={catalogHref({ yayinevi: keyOf(book.publisher) })}
+          href={catalogHref({ ...inColl, yayinevi: keyOf(book.publisher) })}
         />
 
         <nav

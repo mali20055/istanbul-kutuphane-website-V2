@@ -166,6 +166,7 @@ npm run emulators    # Auth + Firestore + Storage emülatörü (demo-istanbulkut
 npm run scripts:seed-emulator # emülatöre örnek veri + ortak hesap (canlıya asla yazmaz)
 npm run scripts:measure-load  # A-12: yerel yedekten katalog yük ölçümü (ağ kullanmaz)
 npm run rules:check  # kurallar yayına hazır mı (UID, yedek, eski kurallar). YAYIN YAPMAZ
+npm run scripts:set-collection # K-28 M7: koleksiyonsuz kitaplara 'istanbul' (deneme; --apply, --verify)
 ```
 
 Veri kaynağı (sadece geliştirme): `.env.local` → `NEXT_PUBLIC_DATA_SOURCE=live|emulator|fixture`.

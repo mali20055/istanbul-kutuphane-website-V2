@@ -7,6 +7,7 @@ import type { QuickResult } from '@/lib/search/useQuickSearch';
 import { useShelvesMap } from '@/lib/books/store';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
+import { DEFAULT_COLLECTION, collectionName } from '@/lib/books/collections';
 import { Cover } from '@/components/book/Cover';
 import { AuthorText, TitleText } from '@/components/book/Text';
 import { cn } from '@/lib/utils';
@@ -78,7 +79,7 @@ export function FinderResults({
           <button
             type="button"
             onMouseEnter={() => onHover(allIndex)}
-            onClick={() => onPick(catalogHref({ q }))}
+            onClick={() => onPick(catalogHref({ koleksiyon: 'tumu', q }))}
             className={cn(
               'flex w-full items-center gap-3 border-t border-line px-4 py-3 text-left md:px-5',
               active === allIndex ? 'bg-card text-gold' : 'text-ink-2 hover:text-ink',
@@ -148,6 +149,8 @@ function Row({
           <span className="line-clamp-1 t-ui-s text-ink-2">
             <AuthorText author={b.author} terms={terms} />
             {b.year ? <span className="tabular text-muted"> · {b.year}</span> : null}
+            {/* İstanbul dışındaki koleksiyonlar adıyla belirtilir (K-28): arama hepsinde yapılır. */}
+            {b.collection !== DEFAULT_COLLECTION ? <span className="text-amber"> · {collectionName(b.collection)}</span> : null}
           </span>
         </span>
         {shelf ? (

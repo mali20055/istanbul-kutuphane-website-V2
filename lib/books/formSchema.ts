@@ -4,6 +4,7 @@ import { parseMoney } from '@/lib/format/number';
 import type { Book } from './schema';
 import type { BookInput } from './mutations';
 import { cleanText } from './schema';
+import { DEFAULT_COLLECTION } from './collections';
 
 const intOrEmpty = (min: number, max: number, msg: string) =>
   z
@@ -29,6 +30,7 @@ export const bookFormSchema = z.object({
   price: money,
   currentValue: money,
   location: z.string(),
+  collection: z.string().min(1, 'Koleksiyon seç.'),
   tags: z.array(z.string()),
   description: z.string().max(20000, 'Açıklama çok uzun.'),
 });
@@ -45,6 +47,7 @@ export const EMPTY_FORM: BookFormValues = {
   price: '',
   currentValue: '',
   location: '',
+  collection: DEFAULT_COLLECTION,
   tags: [],
   description: '',
 };
@@ -62,6 +65,7 @@ export function bookToForm(b: Book): BookFormValues {
     price: moneyText(b.price),
     currentValue: moneyText(b.currentValue),
     location: b.location,
+    collection: b.collection,
     tags: b.tags,
     description: b.description,
   };
@@ -85,5 +89,6 @@ export function formToInput(v: BookFormValues, opts: { upper: boolean; topics: s
     location: v.location,
     tags: [...new Set(v.tags.map(cleanText).filter(Boolean))],
     topics: opts.topics,
+    collection: v.collection || DEFAULT_COLLECTION,
   };
 }

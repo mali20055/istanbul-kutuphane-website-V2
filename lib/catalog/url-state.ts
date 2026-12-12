@@ -24,6 +24,7 @@ export const catalogParsers = {
   etiket: list,
   konu: parseAsArrayOf(parseAsString, '|').withDefault([]),
   akilli: parseAsArrayOf(parseAsStringLiteral(SMART_KEYS), ',').withDefault([]),
+  koleksiyon: parseAsString,
   sira: parseAsStringLiteral(SORT_KEYS),
   gorunum: parseAsStringLiteral(VIEWS),
 };
@@ -59,7 +60,7 @@ export function useCatalogUrl() {
 }
 
 /** Başka sayfalardan kataloğa bağlantı üretir. */
-export function catalogHref(p: { q?: string; yazar?: string; yayinevi?: string; raf?: string; akilli?: SmartKey; etiket?: string; konu?: string; yilmin?: number; yilmax?: number; sira?: SortKey }) {
+export function catalogHref(p: { koleksiyon?: string; q?: string; yazar?: string; yayinevi?: string; raf?: string; akilli?: SmartKey; etiket?: string; konu?: string; yilmin?: number; yilmax?: number; sira?: SortKey }) {
   const u = new URLSearchParams();
   for (const [k, v] of Object.entries(p)) if (v != null && v !== '') u.set(k, String(v));
   const s = u.toString();

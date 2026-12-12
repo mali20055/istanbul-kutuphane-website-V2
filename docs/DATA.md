@@ -115,6 +115,7 @@ eklemede `createdAt: serverTimestamp()` ve `id`.
 | `searchVersion` | number | Gerekirse ileride arama alanı türetmek için (şimdilik kullanılmıyor) |
 | `isbn` | string | (Mevcut alan, hepsi boş.) Raf sayımında barkoddan doldurulur: yalnız rakam, 13 hane (ISBN-10 okunursa 13'e çevrilir), denetim hanesi doğrulanmış |
 | `shelfPos` | number | Raftaki sıra (soldan sağa, 1'den). Raf sayımı yazar; `location` değişince silinir (eski raftaki sıra anlamsız kalır) |
+| `collection` | string | **Koleksiyon anahtarı** (K-28): `istanbul`, `boyut`, `hasan-ali-yucel`, `ataturk`, `imaj` (adları `lib/books/collections.ts`). Her kitap tek koleksiyonda. Alan yoksa okuyucu `istanbul` sayar; mevcut kitaplara `scripts:set-collection` (M7) yazar. Etiketten (`tags`) ve konudan (`categories`) ayrıdır |
 
 ### Yeni koleksiyonlar
 ```

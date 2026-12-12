@@ -102,10 +102,10 @@ export function Panel() {
         <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Raf planını düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
         {stats.missing ? (
-          <Row href={catalogHref({ akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
+          <Row href={catalogHref({ koleksiyon: 'tumu', akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
         ) : null}
         {stats.noShelf && shelves.length ? (
-          <Row href={catalogHref({ akilli: 'raf-yok' })} tone="amber" icon={<Library className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.noShelf)} kitap rafa atanmamış`} />
+          <Row href={catalogHref({ koleksiyon: 'tumu', akilli: 'raf-yok' })} tone="amber" icon={<Library className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.noShelf)} kitap rafa atanmamış`} />
         ) : null}
       </ul>
 

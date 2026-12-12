@@ -29,7 +29,8 @@
     "scripts:clean-books": "node --env-file-if-exists=.env.local scripts/clean-books.mjs",
     "scripts:future-years": "node --env-file-if-exists=.env.local scripts/future-years.mjs",
     "scripts:make-thumbs": "node --env-file-if-exists=.env.local scripts/make-thumbs.mjs",
-    "scripts:missing-covers": "node --env-file-if-exists=.env.local scripts/missing-covers.mjs"
+    "scripts:missing-covers": "node --env-file-if-exists=.env.local scripts/missing-covers.mjs",
+    "scripts:set-collection": "node --env-file-if-exists=.env.local scripts/set-collection.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

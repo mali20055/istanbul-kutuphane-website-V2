@@ -23,6 +23,8 @@ export type Book = {
   thumbUrl: string | null;
   coverColor: string | null;
   coverStatus: CoverStatus;
+  /** `collection`: koleksiyon anahtarı (K-28). Alan yoksa 'istanbul'. */
+  collection: string;
   /** `categories`: 22 sabit konu (K-15 önerisi, onay bekliyor). Salt okunur. */
   topics: string[];
   /** `tags`: kullanıcının serbest etiketleri (K-15 önerisi; alan henüz canlıda yok). */
@@ -43,6 +45,8 @@ export type ToBookResult = {
   /** Zorlanan alanlar: tip uymadı veya bilinen "boş" değer temizlendi. */
   coerced: BookField[];
 };
+
+import { normalizeCollection } from './collections';
 
 type Raw = Record<string, unknown>;
 
@@ -213,6 +217,7 @@ export function toBook(docId: string, data: unknown): ToBookResult {
     thumbUrl,
     coverColor,
     coverStatus,
+    collection: normalizeCollection(raw.collection),
     topics: strArray(raw, 'categories', coerced, 'topics'),
     tags: strArray(raw, 'tags', coerced, 'tags'),
     location: str(raw, 'location', coerced, 'location'),
