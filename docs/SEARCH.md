@@ -90,6 +90,19 @@ Sorgu tarafında açılır (indeks değişmez):
 
 Liste genişletilebilir. Kullanıcı ileride ayarlardan ekleyebilir (v1.1).
 
+### 4.4 Geri çağırma genişletmeleri (11 Ara 2026, `lib/search/stem.ts`, `engine.ts`)
+Sonuç kümesini yalnızca **genişletir**; temel doğruluk kümesi (§9) aynen korunur.
+
+- **Ek atma (sorgu tarafı):** yazılan biçim kitaplıkta hiçbir belirtecin başında geçmiyorsa kökleri de
+  önek olarak aranır: "yalılarıyla" → `yali`, "sokağındaki" → `sokak`, "kitabı" → `kitap` (ünsüz
+  yumuşaması geri alınır). Yazılan biçim geçiyorsa kök eklenmez ("evliya" yazana "evlilik" gelmez).
+- **Bitişik ↔ ayrı yazım:** dizine yan yana kelimelerin birleşik hali de girer ("Sultan Ahmet" →
+  `sultanahmet`); sorguda yan yana iki kelime birleşik olarak da denenir ("boğaz içi" → `bogazici`).
+- **Kesme:** sorguda kesmeden sonrası çekim ekidir; "istanbul'un fethi" kesmesiz "İstanbul Fethi"ni de bulur.
+- **Roma ↔ Arap rakamı iki yönde:** "xix yüzyıl" hem "XIX." hem "19." yazılanı bulur (önceden yalnız biri).
+- **ISBN** (tireli/tiresiz) ve **yayın yılı** ("1985") aranabilir; yıl sadece tam eşleşir.
+- Gevşetme (VE boşsa VEYA) kelime kelime yapılır.
+
 ## 5. Sorgu dili
 
 Serbest metin her zaman çalışır. İleri kullanıcı için (arama kutusunun altında ipucu satırı ve `?` yardım):

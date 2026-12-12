@@ -20,7 +20,10 @@ export const bookFormSchema = z.object({
   title: z.string().trim().min(1, 'Kitap adını yaz.').max(500, 'Kitap adı en fazla 500 karakter olabilir.'),
   authors: z.array(z.string()),
   publisher: z.string().max(300),
-  year: intOrEmpty(1, 9999, 'Yılı dört haneli sayı olarak yaz (ör. 1998).'),
+  year: intOrEmpty(1, 9999, 'Yılı dört haneli sayı olarak yaz (ör. 1998).').refine(
+    (v) => v === '' || Number(v) <= new Date().getFullYear() + 1,
+    'Yayın yılı gelecekte olamaz.',
+  ),
   pages: intOrEmpty(1, 10000, 'Sayfa sayısı 1 ile 10.000 arasında olmalı.'),
   size: z.string().max(60),
   price: money,

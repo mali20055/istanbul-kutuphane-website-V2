@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
+@import "./styles/atmosphere.css";
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -153,3 +154,12 @@
 /* Kâtip yazıyor: mürekkep izi (MOTION.md İmza 8) */
 .katip-ink { stroke-dasharray: 160; stroke-dashoffset: 160; animation: ink-draw 1.6s var(--ease-silk) infinite; }
 @keyframes ink-draw { 0% { stroke-dashoffset: 160; } 60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -160; } }
+
+/* Bul penceresi: masaüstünde yukarıdan hafifçe iner, mobilde alttan gelir */
+@keyframes finder-in { from { opacity: 0; transform: translateY(-8px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes finder-in-m { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.finder-pop { animation: finder-in-m 260ms var(--ease-quill) both; }
+@media (min-width: 768px) { .finder-pop { animation: finder-in 240ms var(--ease-quill) both; } }
+
+/* Tarayıcının kendi "temizle" düğmesi: kendi düğmelerimiz var */
+input[type='search']::-webkit-search-cancel-button, input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }

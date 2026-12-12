@@ -2,12 +2,13 @@
 // Kitap detayı (PRODUCT.md §5.4).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, ViewTransition } from "react";
 import { toast } from "sonner";
 import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  Feather,
   ImagePlus,
   Library,
   MapPin,
@@ -38,17 +39,19 @@ import {
 import { restoreBooks } from "@/lib/books/mutations";
 import { trashWithUndo } from "@/lib/books/trash-actions";
 import { Cover } from "@/components/book/Cover";
+import { Book3D } from "@/components/book/Book3D";
+import { Kosebent } from "@/components/ornament/Kosebent";
 import { CoverViewer } from "@/components/book/CoverViewer";
 import { RichText } from "@/components/book/RichText";
 import { useDisplay } from "@/components/book/Text";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/Dialog";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { VarakLine } from "@/components/ornament/VarakLine";
 import { AssignShelfDialog } from "@/components/library/AssignShelfDialog";
 import { TagsDialog } from "@/components/library/TagsDialog";
 import { isCollective } from "@/lib/format/title";
 import { cn } from "@/lib/utils";
+import { DisplayText } from "@/components/ui/DisplayText";
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -106,9 +109,10 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-line py-2.5 last:border-0">
-      <dt className="t-ui-s text-muted">{label}</dt>
-      <dd className="text-right text-[15px] tabular text-ink">{children}</dd>
+    <div className="colophon-row">
+      <dt className="font-serif text-[16px] text-ink-2">{label}</dt>
+      <span className="colophon-dots" aria-hidden />
+      <dd className="text-right font-sans text-[15px] tabular text-ink">{children}</dd>
     </div>
   );
 }
@@ -288,290 +292,353 @@ function DetailView({ book }: { book: Book }) {
   const action =
     "inline-flex min-h-11 items-center gap-2 rounded-m px-3 font-sans text-[15px] font-medium text-ink-2 hover:bg-card hover:text-ink";
 
+  const color = book.coverColor ?? "#6b4a1c";
+  const ambient = book.thumbUrl || book.imageUrl;
+  const prevBook = prev ? booksStore.get(prev) : undefined;
+  const nextBook = next ? booksStore.get(next) : undefined;
+
   return (
-    <article className="mx-auto max-w-[1200px] px-4 pt-4 md:px-6 md:pt-8">
-      <div className="grid gap-6 md:grid-cols-[260px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-14">
-        <div className="md:sticky md:top-24 md:self-start">
-          <button
-            type="button"
-            onClick={() =>
-              hasImage
-                ? setViewer(true)
-                : router.push(`/kitap/${book.id}/duzenle#kapak`)
-            }
-            className="mx-auto block w-[62%] max-w-[300px] rounded-s md:w-full md:max-w-none"
-            aria-label={hasImage ? `${title} kapağını büyüt` : "Kapak ekle"}
-          >
-            <Cover
-              book={{ ...book, thumbUrl: book.imageUrl || book.thumbUrl }}
-              priority
-              className="shadow-lift cover-spine"
-            />
-          </button>
-          {!hasImage ? (
-            <div className="mt-3 flex justify-center">
-              <ButtonLink
-                href={`/kitap/${book.id}/duzenle#kapak`}
-                variant="secondary"
-                size="s"
-                icon={<ImagePlus className="h-4 w-4" aria-hidden />}
-              >
-                Kapak ekle
-              </ButtonLink>
-            </div>
-          ) : null}
-        </div>
+    <article className="relative">
+      {/* Ortam ışığı: kapağın kendisinden, çok bulanık ve soluk (içeriğin önüne geçmez). */}
+      <div className="detail-ambient" aria-hidden style={{ "--amb": color } as React.CSSProperties}>
+        {hasImage && ambient ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={ambient} alt="" decoding="async" />
+        ) : null}
+      </div>
 
-        <div className="min-w-0">
-          <h1 className="t-display-l text-ink [overflow-wrap:anywhere]">
-            {title}
-          </h1>
-          <p className="mt-2 text-[18px] text-ink-2">
-            {book.authors.length ? (
-              book.authors.map((a, i) => (
-                <span key={a}>
-                  {i > 0 ? ", " : ""}
-                  {isCollective(a) ? (
-                    <span className="opacity-70">{d.name(a)}</span>
-                  ) : (
-                    <Link
-                      href={catalogHref({ yazar: keyOf(a) })}
-                      className="underline decoration-line-strong underline-offset-4 hover:text-gold hover:decoration-gold"
-                    >
-                      {d.name(a)}
-                    </Link>
-                  )}
-                </span>
-              ))
-            ) : (
-              <span className="text-muted">Yazar bilinmiyor</span>
-            )}
-          </p>
-          <p className="mt-1 text-[15px] text-ink-2">
-            {book.publisher ? (
-              <Link
-                href={catalogHref({ yayinevi: keyOf(book.publisher) })}
-                className="hover:text-gold"
-              >
-                {d.name(book.publisher)}
-              </Link>
-            ) : null}
-            {book.publisher && book.year ? " · " : ""}
-            {book.year ? (
-              <span className="tabular">{book.year}</span>
-            ) : book.publisher ? null : (
-              <span className="text-muted">Yıl bilinmiyor</span>
-            )}
-            {book.year && book.year > THIS_YEAR ? (
-              <span className="ml-2 inline-flex items-center gap-1 rounded-xs border border-amber/60 px-1.5 py-0.5 align-middle t-ui-s text-amber">
-                <AlertTriangle className="h-3.5 w-3.5" aria-hidden /> Yıl hatalı
-                olabilir
-              </span>
-            ) : null}
-          </p>
-
-          <div className="mt-5 rounded-m border border-line bg-raised p-4">
-            {shelf ? (
-              <Link
-                href={`/mekan?raf=${shelf.id}`}
-                className="flex items-center gap-3"
-              >
-                <MapPin className="h-6 w-6 shrink-0 text-gold" aria-hidden />
-                <span className="min-w-0 flex-1">
-                  <span className="block t-eyebrow text-muted">Raf konumu</span>
-                  <span className="block font-display text-[26px] font-bold leading-tight text-ink">
-                    {hall ? `${hall.name} · ` : ""}Raf {shelf.code}
-                  </span>
-                </span>
-                <span className="t-ui-s font-bold text-gold">Planda gör →</span>
-              </Link>
-            ) : (
-              <div className="flex flex-wrap items-center gap-3">
-                <MapPin className="h-6 w-6 shrink-0 text-muted" aria-hidden />
-                <span className="flex-1 text-[15px] text-ink-2">
-                  Rafa atanmamış.
-                  {locationNote ? (
-                    <span className="mt-0.5 block t-ui-s text-muted">
-                      Not: {locationNote}
-                    </span>
-                  ) : null}
-                </span>
-                <Button
-                  variant="secondary"
-                  size="s"
-                  className="h-11"
-                  onClick={() => setDlg("shelf")}
-                >
-                  Raf ata
-                </Button>
-              </div>
-            )}
-          </div>
-
-          <div className="mt-4 -ml-3 flex flex-wrap gap-1">
-            <Link href={`/kitap/${book.id}/duzenle`} className={action}>
-              <Pencil className="h-4.5 w-4.5" aria-hidden /> Düzenle
-            </Link>
-            <button
-              type="button"
-              className={action}
-              onClick={() => setDlg("shelf")}
-            >
-              <Library className="h-4.5 w-4.5" aria-hidden /> Rafa ata
-            </button>
-            <button
-              type="button"
-              className={action}
-              onClick={() => setDlg("tags")}
-            >
-              <Tag className="h-4.5 w-4.5" aria-hidden /> Etiket
-            </button>
-            <button type="button" className={action} onClick={share}>
-              <Share2 className="h-4.5 w-4.5" aria-hidden /> Paylaş
-            </button>
-            <button
-              type="button"
-              className={cn(action, "hover:text-coral")}
-              onClick={() => setDlg("trash")}
-            >
-              <Trash2 className="h-4.5 w-4.5" aria-hidden /> Çöp kutusuna taşı
-            </button>
-          </div>
-
-          <VarakLine className="my-6" />
-
-          <dl className="max-w-lg">
-            <Row label="Sayfa">
-              {book.pages ? formatNumber(book.pages) : "—"}
-            </Row>
-            <Row label="Ebat">{book.size || "—"}</Row>
-            <Row label="Alış fiyatı">{formatMoney(book.price)}</Row>
-            <Row label="Güncel değer">
-              {formatMoney(book.currentValue)}
-              {gain != null && Math.abs(gain) >= 0.005 ? (
-                <span
-                  className={cn(
-                    "ml-2 t-ui-s",
-                    gain > 0 ? "text-turquoise" : "text-coral",
-                  )}
-                >
-                  {formatPercent(gain)}
-                </span>
-              ) : null}
-            </Row>
-            <Row label="Eklenme">{formatDate(book.createdAt)}</Row>
-            <Row label="Kayıt no">
-              <span className="font-mono text-[13px] text-ink-2">
-                {book.id}
-              </span>
-            </Row>
-          </dl>
-
-          {book.description ? (
-            <section className="mt-8">
-              <h2 className="t-eyebrow mb-3 text-gold">Açıklama</h2>
-              <div
-                className={cn(
-                  "relative t-body text-ink-2",
-                  !expanded && "max-h-[11.5em] overflow-hidden md:max-h-none",
+      <div className="relative mx-auto max-w-[1200px] px-4 pt-5 md:px-6 md:pt-10">
+        <div className="grid gap-8 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-20">
+          <div className="md:sticky md:top-24 md:self-start">
+            <div className="mx-auto w-[58%] max-w-[280px] md:w-full md:max-w-none">
+              <Book3D
+                book={book}
+                full
+                priority
+                restY={18}
+                onActivate={() =>
+                  hasImage
+                    ? setViewer(true)
+                    : router.push(`/kitap/${book.id}/duzenle#kapak`)
+                }
+                coverSlot={(cover) => (
+                  <ViewTransition
+                    name={`kapak-${book.id}`}
+                    share="cover-morph"
+                    default="none"
+                  >
+                    <div className="h-full">{cover}</div>
+                  </ViewTransition>
                 )}
-              >
-                <RichText text={book.description} />
-                {!expanded ? (
-                  <div
-                    className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-bg md:hidden"
-                    aria-hidden
-                  />
-                ) : null}
-              </div>
-              {!expanded ? (
+              />
+            </div>
+            <p className="mt-6 text-center t-ui-s text-muted">
+              {hasImage ? (
                 <button
                   type="button"
-                  onClick={() => setExpanded(true)}
-                  className="mt-1 min-h-11 font-sans font-bold text-gold md:hidden"
+                  onClick={() => setViewer(true)}
+                  className="min-h-11 px-2 hover:text-gold"
                 >
-                  Devamını oku
+                  Çevirmek için sürükle · büyütmek için dokun
                 </button>
-              ) : null}
-            </section>
-          ) : null}
+              ) : (
+                <ButtonLink
+                  href={`/kitap/${book.id}/duzenle#kapak`}
+                  variant="secondary"
+                  size="s"
+                  icon={<ImagePlus className="h-4 w-4" aria-hidden />}
+                >
+                  Kapak ekle
+                </ButtonLink>
+              )}
+            </p>
+          </div>
 
-          {book.tags.length || book.topics.length ? (
-            <section className="mt-8 space-y-3">
-              {book.tags.length ? (
-                <div className="flex flex-wrap gap-2">
-                  {book.tags.map((t) => (
-                    <Link
-                      key={t}
-                      href={catalogHref({ etiket: keyOf(t) })}
-                      className="inline-flex min-h-9 items-center rounded-s border border-gold/50 px-3 text-sm text-ink hover:bg-gold/10"
-                    >
-                      #{t}
-                    </Link>
-                  ))}
-                </div>
+          <div className="min-w-0">
+            <p className="t-eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-gold">
+              {shelf ? <span>Raf {shelf.code}</span> : <span>Kitaplıkta</span>}
+              <span className="h-px w-8 bg-gold/50" aria-hidden />
+              <span className="tabular text-ink-2">Kayıt {book.id}</span>
+            </p>
+            <h1 className="mt-3 font-display text-[36px] font-bold leading-[1.02] tracking-[-0.005em] text-ink [overflow-wrap:anywhere] md:text-[48px] lg:text-[60px]">
+              <DisplayText text={title} />
+            </h1>
+            <p className="mt-4 font-serif text-[20px] italic text-ink-2 md:text-[22px]">
+              {book.authors.length ? (
+                book.authors.map((a, i) => (
+                  <span key={a}>
+                    {i > 0 ? ", " : ""}
+                    {isCollective(a) ? (
+                      <span className="opacity-70">{d.name(a)}</span>
+                    ) : (
+                      <Link
+                        href={catalogHref({ yazar: keyOf(a) })}
+                        className="underline decoration-line-strong decoration-1 underline-offset-[6px] hover:text-gold hover:decoration-gold"
+                      >
+                        {d.name(a)}
+                      </Link>
+                    )}
+                  </span>
+                ))
+              ) : (
+                <span className="not-italic text-muted">Yazar bilinmiyor</span>
+              )}
+            </p>
+            <p className="mt-1.5 text-[15px] text-ink-2">
+              {book.publisher ? (
+                <Link
+                  href={catalogHref({ yayinevi: keyOf(book.publisher) })}
+                  className="hover:text-gold"
+                >
+                  {d.name(book.publisher)}
+                </Link>
               ) : null}
-              {book.topics.length ? (
-                <div>
-                  <h2 className="t-eyebrow mb-2 text-muted">Konular</h2>
-                  <div className="flex flex-wrap gap-1.5">
-                    {book.topics.map((t) => (
+              {book.publisher && book.year ? " · " : ""}
+              {book.year ? (
+                <span className="tabular">{book.year}</span>
+              ) : book.publisher ? null : (
+                <span className="text-muted">Yıl bilinmiyor</span>
+              )}
+              {book.year && book.year > THIS_YEAR ? (
+                <span className="ml-2 inline-flex items-center gap-1 rounded-xs border border-amber/60 px-1.5 py-0.5 align-middle t-ui-s text-amber">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden /> Yıl hatalı
+                  olabilir
+                </span>
+              ) : null}
+            </p>
+
+            <div className="call-slip mt-7">
+              <Kosebent position="tl" className="absolute left-1 top-1 !h-4 !w-4 opacity-70" />
+              <Kosebent position="br" className="absolute bottom-1 right-1 !h-4 !w-4 opacity-70" />
+              {shelf ? (
+                <Link
+                  href={`/mekan?raf=${shelf.id}`}
+                  className="flex items-center gap-4"
+                >
+                  <MapPin className="h-6 w-6 shrink-0 text-gold" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block t-eyebrow text-muted">Yer fişi</span>
+                    <span className="block font-display text-[30px] font-bold leading-tight text-ink">
+                      {hall ? `${hall.name} · ` : ""}Raf {shelf.code}
+                    </span>
+                  </span>
+                  <span className="t-ui-s font-bold text-gold">Planda gör →</span>
+                </Link>
+              ) : (
+                <div className="flex flex-wrap items-center gap-4">
+                  <MapPin className="h-6 w-6 shrink-0 text-muted" aria-hidden />
+                  <span className="min-w-0 flex-1">
+                    <span className="block t-eyebrow text-muted">Yer fişi</span>
+                    <span className="block text-[15px] text-ink-2">
+                      Rafa atanmamış.
+                      {locationNote ? (
+                        <span className="mt-0.5 block t-ui-s text-muted">
+                          Not: {locationNote}
+                        </span>
+                      ) : null}
+                    </span>
+                  </span>
+                  <Button
+                    variant="secondary"
+                    size="s"
+                    className="h-11"
+                    onClick={() => setDlg("shelf")}
+                  >
+                    Raf ata
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <ButtonLink
+                href={`/kitap/${book.id}/duzenle`}
+                size="s"
+                className="h-11"
+                icon={<Pencil className="h-4 w-4" aria-hidden />}
+              >
+                Düzenle
+              </ButtonLink>
+              <button
+                type="button"
+                className={action}
+                onClick={() => setDlg("shelf")}
+              >
+                <Library className="h-4.5 w-4.5" aria-hidden /> Rafa ata
+              </button>
+              <button
+                type="button"
+                className={action}
+                onClick={() => setDlg("tags")}
+              >
+                <Tag className="h-4.5 w-4.5" aria-hidden /> Etiket
+              </button>
+              <Link
+                href={`/katip?soru=${encodeURIComponent(`“${title}” kitabına konu olarak yakın başka neler var?`)}`}
+                className={action}
+              >
+                <Feather className="h-4.5 w-4.5" aria-hidden /> Benzerleri
+              </Link>
+              <button type="button" className={action} onClick={share}>
+                <Share2 className="h-4.5 w-4.5" aria-hidden /> Paylaş
+              </button>
+              <button
+                type="button"
+                className={cn(action, "hover:text-coral")}
+                onClick={() => setDlg("trash")}
+              >
+                <Trash2 className="h-4.5 w-4.5" aria-hidden /> Çöp kutusuna taşı
+              </button>
+            </div>
+
+            <section className="mt-9" aria-labelledby="kunye">
+              <h2 id="kunye" className="t-eyebrow mb-2 flex items-center gap-3 text-gold">
+                Künye <span className="varak-line flex-1" aria-hidden />
+              </h2>
+              <dl className="colophon max-w-xl">
+                <Row label="Sayfa">
+                  {book.pages ? formatNumber(book.pages) : "—"}
+                </Row>
+                <Row label="Ebat">{book.size || "—"}</Row>
+                {book.isbn ? <Row label="ISBN">{book.isbn}</Row> : null}
+                <Row label="Alış fiyatı">{formatMoney(book.price)}</Row>
+                <Row label="Güncel değer">
+                  {formatMoney(book.currentValue)}
+                  {gain != null && Math.abs(gain) >= 0.005 ? (
+                    <span
+                      className={cn(
+                        "ml-2 t-ui-s",
+                        gain > 0 ? "text-turquoise" : "text-coral",
+                      )}
+                    >
+                      {formatPercent(gain)}
+                    </span>
+                  ) : null}
+                </Row>
+                <Row label="Eklenme">{formatDate(book.createdAt)}</Row>
+              </dl>
+            </section>
+
+            {book.description ? (
+              <section className="mt-9">
+                <h2 className="t-eyebrow mb-3 flex items-center gap-3 text-gold">
+                  Açıklama <span className="varak-line flex-1" aria-hidden />
+                </h2>
+                <div
+                  className={cn(
+                    "drop-cap relative max-w-[68ch] t-body text-ink-2",
+                    !expanded && "max-h-[11.5em] overflow-hidden md:max-h-none",
+                  )}
+                >
+                  <RichText text={book.description} />
+                  {!expanded ? (
+                    <div
+                      className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-bg md:hidden"
+                      aria-hidden
+                    />
+                  ) : null}
+                </div>
+                {!expanded ? (
+                  <button
+                    type="button"
+                    onClick={() => setExpanded(true)}
+                    className="mt-1 min-h-11 font-sans font-bold text-gold md:hidden"
+                  >
+                    Devamını oku
+                  </button>
+                ) : null}
+              </section>
+            ) : null}
+
+            {book.tags.length || book.topics.length ? (
+              <section className="mt-8 space-y-3">
+                {book.tags.length ? (
+                  <div className="flex flex-wrap gap-2">
+                    {book.tags.map((t) => (
                       <Link
                         key={t}
-                        href={catalogHref({ konu: t })}
-                        className="inline-flex min-h-9 items-center rounded-s bg-card px-2.5 text-sm text-ink-2 hover:text-ink"
+                        href={catalogHref({ etiket: keyOf(t) })}
+                        className="inline-flex min-h-9 items-center rounded-s border border-gold/50 px-3 text-sm text-ink hover:bg-gold/10"
                       >
-                        {d.name(t)}
+                        #{t}
                       </Link>
                     ))}
                   </div>
-                </div>
-              ) : null}
-            </section>
-          ) : null}
+                ) : null}
+                {book.topics.length ? (
+                  <div>
+                    <h2 className="t-eyebrow mb-2 text-muted">Konular</h2>
+                    <div className="flex flex-wrap gap-1.5">
+                      {book.topics.map((t) => (
+                        <Link
+                          key={t}
+                          href={catalogHref({ konu: t })}
+                          className="inline-flex min-h-9 items-center rounded-s bg-card px-2.5 text-sm text-ink-2 hover:text-ink"
+                        >
+                          {d.name(t)}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </section>
+            ) : null}
+          </div>
         </div>
+
+        <MiniStrip
+          title="Aynı yazardan"
+          books={sameAuthor}
+          href={catalogHref({ yazar: keyOf(book.authors[0] ?? "") })}
+        />
+        <MiniStrip
+          title="Aynı yayınevinden"
+          books={samePublisher}
+          href={catalogHref({ yayinevi: keyOf(book.publisher) })}
+        />
+
+        <nav
+          aria-label="Önceki ve sonraki kitap"
+          className="mt-14 grid grid-cols-2 gap-3 border-t border-line pt-5"
+        >
+          {prevBook ? (
+            <Link
+              href={`/kitap/${prevBook.id}`}
+              className="group flex min-h-16 items-center gap-3 rounded-m p-2 hover:bg-card/60"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0 text-muted group-hover:text-gold" aria-hidden />
+              <span className="hidden w-10 shrink-0 sm:block">
+                <Cover book={prevBook} className="!rounded-xs shadow-book" />
+              </span>
+              <span className="min-w-0">
+                <span className="block t-eyebrow text-muted">Önceki</span>
+                <span className="line-clamp-2 font-serif text-[15px] text-ink-2 group-hover:text-ink">
+                  {d.title(prevBook.title)}
+                </span>
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextBook ? (
+            <Link
+              href={`/kitap/${nextBook.id}`}
+              className="group flex min-h-16 items-center justify-end gap-3 rounded-m p-2 text-right hover:bg-card/60"
+            >
+              <span className="min-w-0">
+                <span className="block t-eyebrow text-muted">Sonraki</span>
+                <span className="line-clamp-2 font-serif text-[15px] text-ink-2 group-hover:text-ink">
+                  {d.title(nextBook.title)}
+                </span>
+              </span>
+              <span className="hidden w-10 shrink-0 sm:block">
+                <Cover book={nextBook} className="!rounded-xs shadow-book" />
+              </span>
+              <ChevronRight className="h-5 w-5 shrink-0 text-muted group-hover:text-gold" aria-hidden />
+            </Link>
+          ) : null}
+        </nav>
       </div>
-
-      <MiniStrip
-        title="Aynı yazardan"
-        books={sameAuthor}
-        href={catalogHref({ yazar: keyOf(book.authors[0] ?? "") })}
-      />
-      <MiniStrip
-        title="Aynı yayınevinden"
-        books={samePublisher}
-        href={catalogHref({ yayinevi: keyOf(book.publisher) })}
-      />
-
-      <nav
-        aria-label="Önceki ve sonraki kitap"
-        className="mt-12 flex justify-between gap-3 border-t border-line pt-4"
-      >
-        {prev ? (
-          <Link
-            href={`/kitap/${prev}`}
-            className="inline-flex min-h-11 max-w-[48%] items-center gap-1.5 text-ink-2 hover:text-gold"
-          >
-            <ChevronLeft className="h-5 w-5 shrink-0" aria-hidden />
-            <span className="truncate text-[15px]">
-              {d.title(booksStore.get(prev)?.title ?? "Önceki")}
-            </span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/kitap/${next}`}
-            className="inline-flex min-h-11 max-w-[48%] items-center gap-1.5 text-right text-ink-2 hover:text-gold"
-          >
-            <span className="truncate text-[15px]">
-              {d.title(booksStore.get(next)?.title ?? "Sonraki")}
-            </span>
-            <ChevronRight className="h-5 w-5 shrink-0" aria-hidden />
-          </Link>
-        ) : null}
-      </nav>
 
       {hasImage ? (
         <CoverViewer

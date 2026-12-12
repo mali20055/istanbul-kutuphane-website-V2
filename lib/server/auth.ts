@@ -12,9 +12,20 @@ export class HttpError extends Error {
   }
 }
 
-export async function requireOwner(req: Request): Promise<string> {
+export function bearerToken(req: Request) {
   const header = req.headers.get('authorization') ?? '';
-  const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+  return header.startsWith('Bearer ') ? header.slice(7) : '';
+}
+
+/** Canlı Firestore'a bu belirteçle REST isteği atılabilir mi? (fixture/emülatör belirteçleri hayır.) */
+export function isLiveToken(token: string) {
+  return process.env.NODE_ENV === 'production' || process.env.NEXT_PUBLIC_DATA_SOURCE === 'live' || !process.env.NEXT_PUBLIC_DATA_SOURCE
+    ? token !== 'fixture-token'
+    : false;
+}
+
+export async function requireOwner(req: Request): Promise<string> {
+  const token = bearerToken(req);
   if (!token) throw new HttpError(401, 'Giriş gerekli');
 
   // Geliştirme: fixture ve emülatör belirteçleri (üretim derlemesinde bu dallar ölü kod).
@@ -51,7 +62,7 @@ export async function requireOwner(req: Request): Promise<string> {
 
 // Basit hız sınırı (sunucu örneği başına): kişisel kullanım için yeterli.
 const hits = new Map<string, number[]>();
-export function rateLimit(key: string, max = 40, windowMs = 60 * 60 * 1000) {
+export function rateLimit(key: string, max = 150, windowMs = 60 * 60 * 1000) {
   const now = Date.now();
   const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (list.length >= max) throw new HttpError(429, 'Çok fazla istek');

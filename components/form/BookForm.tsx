@@ -88,7 +88,11 @@ export function BookForm({ book }: { book?: Book }) {
   const [confirmTrash, setConfirmTrash] = useState(false);
   const titleRef = useRef<HTMLInputElement | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const initial = useMemo(() => (book ? bookToForm(book) : EMPTY_FORM), [book]);
+  // Form, açıldığı andaki kayda göre kurulur ve fark ona göre hesaplanır. Başka cihazdan gelen
+  // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
+  const [loaded] = useState(book);
+  const initial = useMemo(() => (loaded ? bookToForm(loaded) : EMPTY_FORM), [loaded]);
+  const busy = useRef(false);
 
   useEffect(() => {
     if (!id) void newBookId().then(setId);
@@ -130,7 +134,16 @@ export function BookForm({ book }: { book?: Book }) {
   }, [dirty]);
 
   async function save(values: BookFormValues, again: boolean) {
-    if (!id) return;
+    // Çift gönderim kilidi (Ctrl+Enter'a art arda basma, çift tıklama)
+    if (!id || busy.current) return;
+    busy.current = true;
+    // Başarılı kayıttan sonra sayfadan çıkılıyorsa kilit açılmaz: arkadan gelen ikinci basış yok sayılır.
+    const leaving = await saveInner(values, again).catch(() => false);
+    if (!leaving) busy.current = false;
+  }
+
+  async function saveInner(values: BookFormValues, again: boolean): Promise<boolean> {
+    if (!id) return false;
     setSaving(again ? 'next' : 'save');
     let coverRes: Awaited<ReturnType<typeof cover.finalize>> = null;
     try {
@@ -138,16 +151,17 @@ export function BookForm({ book }: { book?: Book }) {
     } catch {
       setSaving(null);
       toast.error('Kapak yüklenemedi. Kitabı kapaksız kaydetmek için kapağı kaldır ya da tekrar dene.', { duration: 8000 });
-      return;
+      return false;
     }
     try {
       if (mode === 'new') {
         const input = formToInput(values, { upper: settings.uppercaseNew, topics: [] });
         await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null);
       } else {
-        const before = bookToInput(book!);
+        const base = loaded ?? book!;
+        const before = bookToInput(base);
         const sameAuthors = JSON.stringify(values.authors) === JSON.stringify(initial.authors);
-        const after = formToInput(values, { upper: false, topics: book!.topics, authorRaw: sameAuthors ? book!.author : undefined });
+        const after = formToInput(values, { upper: false, topics: base.topics, authorRaw: sameAuthors ? base.author : undefined });
         const extra: Record<string, unknown> = {};
         if (coverRes && !coverRes.pending) Object.assign(extra, { imageUrl: coverRes.imageUrl, thumbUrl: coverRes.thumbUrl, coverPath: coverRes.coverPath, coverColor: coverRes.coverColor, coverSyncStatus: 'synced' });
         if (coverRes?.pending) Object.assign(extra, { coverSyncStatus: 'pending', coverColor: coverRes.coverColor });
@@ -157,7 +171,7 @@ export function BookForm({ book }: { book?: Book }) {
     } catch {
       setSaving(null);
       toast.error('Kaydedilemedi. Bağlantını kontrol edip tekrar dene; yazdıkların duruyor.');
-      return;
+      return false;
     }
     setSaving(null);
     navigator.vibrate?.(15);
@@ -165,7 +179,7 @@ export function BookForm({ book }: { book?: Book }) {
       reset(values);
       toast.success('Değişiklikler kaydedildi.');
       router.push(`/kitap/${book!.id}`);
-      return;
+      return true;
     }
     toast.success(coverRes?.pending ? 'Kitaplığa eklendi. Kapak bağlantı gelince yüklenecek.' : 'Kitaplığa eklendi.', {
       action: { label: 'Aç', onClick: () => router.push(`/kitap/${id}`) },
@@ -179,10 +193,11 @@ export function BookForm({ book }: { book?: Book }) {
       setSavedSeal((n) => n + 1);
       window.scrollTo({ top: 0 });
       setTimeout(() => titleRef.current?.focus(), 50);
-    } else {
-      reset(values);
-      router.push(`/kitap/${id}`);
+      return false;
     }
+    reset(values);
+    router.push(`/kitap/${id}`);
+    return true;
   }
 
   const submit = (again: boolean) => handleSubmit((v) => save(v, again), () => toast.error('Formda düzeltilecek alanlar var.'))();

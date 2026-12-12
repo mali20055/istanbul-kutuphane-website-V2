@@ -10,9 +10,12 @@ import { SyncErrorBanner } from './SyncErrorBanner';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { openSearch } from './shortcuts';
 import { useSettingsEffect } from './useSettingsEffect';
+import { Finder } from '@/components/search/Finder';
+import { GateReveal } from '@/components/gate/GateReveal';
 
 const SHORTCUTS: [string, string][] = [
-  ['/ veya Ctrl+K', 'Kitaplıkta ara'],
+  ['Ctrl+K', 'Bul: her yerden anlık arama'],
+  ['/', 'Arama kutusuna odaklan'],
   ['N', 'Yeni kitap ekle'],
   ['G sonra R', 'Raflara git'],
   ['G sonra P', 'Plana git'],
@@ -45,7 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        openSearch();
+        openSearch(true);
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey || typingTarget(e.target) || document.querySelector('[role="dialog"]')) return;
@@ -70,7 +73,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname, router]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative flex min-h-dvh flex-col">
+      <div className="atmosphere" aria-hidden>
+        <div className="vignette" />
+      </div>
       <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-m focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">
         İçeriğe geç
       </a>
@@ -78,10 +84,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       <MobileHeader />
       <OfflineBanner />
       <SyncErrorBanner />
-      <main id="icerik" className="flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
+      <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
         {children}
       </main>
       <BottomTabs />
+      <Finder />
+      <GateReveal />
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
           {SHORTCUTS.map(([k, v]) => (

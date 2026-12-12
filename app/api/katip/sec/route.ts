@@ -1,6 +1,6 @@
 // Kâtip 2. adım: adaylar arasından seçer, gerekçesiyle akış olarak döner. Her id aday listesine karşı doğrulanır.
 import { HttpError, jsonError, rateLimit, requireOwner } from '@/lib/server/auth';
-import { gemini, model } from '@/lib/server/gemini';
+import { extractJsonObjects, gemini, isTransient, selectModel, withRetry } from '@/lib/server/gemini';
 import { MAX_CANDIDATES, MAX_PICKS, OZET_LEN, type Candidate, type PickEvent } from '@/lib/katip/protocol';
 
 export const runtime = 'nodejs';
@@ -28,11 +28,13 @@ export async function POST(req: Request) {
   let uid: string;
   let soru: string;
   let adaylar: Candidate[];
+  let onceki = '';
   try {
     uid = await requireOwner(req);
     rateLimit(uid);
-    const body = (await req.json().catch(() => null)) as { soru?: unknown; adaylar?: unknown } | null;
+    const body = (await req.json().catch(() => null)) as { soru?: unknown; adaylar?: unknown; onceki?: unknown } | null;
     soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
+    onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';
     adaylar = (Array.isArray(body?.adaylar) ? body.adaylar : []).map(clean).filter((c): c is Candidate => !!c).slice(0, MAX_CANDIDATES);
     if (!soru) throw new HttpError(400, 'Soru boş');
     gemini();
@@ -53,42 +55,62 @@ export async function POST(req: Request) {
       }
       const seen = new Set<string>();
       let picks = 0;
-      let buf = '';
-      const handle = (line: string) => {
-        const t = line.trim().replace(/^```(json)?/, '').replace(/```$/, '').trim();
-        if (!t.startsWith('{')) return;
-        try {
-          const o = JSON.parse(t) as Record<string, unknown>;
-          if (o.type === 'giris' && typeof o.metin === 'string') send({ type: 'giris', metin: o.metin.slice(0, 400) });
-          else if (o.type === 'oneri' && typeof o.id === 'string' && valid.has(o.id) && !seen.has(o.id) && picks < MAX_PICKS) {
-            seen.add(o.id);
-            picks++;
-            send({ type: 'oneri', id: o.id, neden: typeof o.neden === 'string' ? o.neden.slice(0, 300) : '' });
-          }
-        } catch {
-          /* yarım ya da bozuk satır: atla */
+      let intro = false;
+      const take = (o: Record<string, unknown>) => {
+        if (o.type === 'giris' && typeof o.metin === 'string' && !intro) {
+          intro = true;
+          send({ type: 'giris', metin: o.metin.slice(0, 400) });
+        } else if ((o.type === 'oneri' || (o.type == null && 'id' in o)) && typeof o.id === 'string' && valid.has(o.id) && !seen.has(o.id) && picks < MAX_PICKS) {
+          seen.add(o.id);
+          picks++;
+          send({ type: 'oneri', id: o.id, neden: typeof o.neden === 'string' ? o.neden.slice(0, 300) : '' });
         }
       };
-      try {
-        const list = adaylar.map((c) => JSON.stringify({ id: c.id, ad: c.ad, yazar: c.yazar, yayinevi: c.yayinevi, yil: c.yil, ...(c.ozet ? { ozet: c.ozet } : {}) })).join('\n');
-        const it = await gemini().models.generateContentStream({
-          model: model(),
-          contents: `Soru: ${soru}\n\nAdaylar (JSON Lines):\n${list}`,
-          config: { systemInstruction: SYSTEM, temperature: 0.4 },
-        });
-        for await (const chunk of it) {
-          buf += chunk.text ?? '';
-          let i: number;
-          while ((i = buf.indexOf('\n')) >= 0) {
-            handle(buf.slice(0, i));
-            buf = buf.slice(i + 1);
+      const handle = (line: string) => {
+        const t = line.trim().replace(/^```(json)?/, '').replace(/```$/, '').replace(/^\[|\]$|,$/g, '').trim();
+        if (!t.startsWith('{')) return;
+        try {
+          take(JSON.parse(t) as Record<string, unknown>);
+        } catch {
+          /* yarım ya da bozuk satır: sonda metnin tamamından yeniden toplanır */
+        }
+      };
+      const list = adaylar.map((c) => JSON.stringify({ id: c.id, ad: c.ad, yazar: c.yazar, yayinevi: c.yayinevi, yil: c.yil, ...(c.ozet ? { ozet: c.ozet } : {}) })).join('\n');
+      const contents = `${onceki ? `Önceki soru (bu soru onun devamı olabilir): ${onceki}\n\n` : ''}Soru: ${soru}\n\nAdaylar (JSON Lines):\n${list}`;
+      // Akış hiç çıktı vermeden koparsa bir kez baştan denenir; çıktı başladıktan sonra kopan akışta
+      // o ana kadar gelen öneriler korunur (hata yerine olağan son).
+      for (let attempt = 0; attempt < 2; attempt++) {
+        let all = '';
+        let buf = '';
+        try {
+          const it = await withRetry(() => gemini().models.generateContentStream({ model: selectModel(), contents, config: { systemInstruction: SYSTEM, temperature: 0.4 } }));
+          for await (const chunk of it) {
+            const piece = chunk.text ?? '';
+            all += piece;
+            buf += piece;
+            let i: number;
+            while ((i = buf.indexOf('\n')) >= 0) {
+              handle(buf.slice(0, i));
+              buf = buf.slice(i + 1);
+            }
+          }
+          handle(buf);
+          // Model satır satır yazmadıysa (tek satırlık dizi, kod bloğu…) metnin tamamından topla.
+          if (!picks) for (const o of extractJsonObjects(all)) take(o);
+          send({ type: 'son' });
+          break;
+        } catch (e) {
+          console.error('[katip/sec]', e instanceof Error ? e.message : e);
+          for (const o of extractJsonObjects(all)) take(o);
+          if (picks || intro) {
+            send({ type: 'son' });
+            break;
+          }
+          if (attempt === 1 || !isTransient(e)) {
+            send({ type: 'hata', mesaj: 'Kâtibe ulaşılamadı.' });
+            break;
           }
         }
-        handle(buf);
-        send({ type: 'son' });
-      } catch (e) {
-        console.error('[katip/sec]', e);
-        send({ type: 'hata', mesaj: 'Kâtibe ulaşılamadı.' });
       }
       controller.close();
     },

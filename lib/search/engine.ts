@@ -2,12 +2,13 @@
 // İlke: hiçbir şey gizlenmez — tüm terimleri içeren her kitap sonuçta, sınır yok.
 import MiniSearch, { type Query, type SearchResult } from 'minisearch';
 import type { Book } from '@/lib/books/schema';
-import { tokenize } from './tokenize';
+import { indexTokenize, ROMAN, tokenize, words } from './tokenize';
+import { stems } from './stem';
 import { expandTerm } from './synonyms';
 import { fold } from './fold';
 import { isEmptyQuery, parseQuery, type ParsedQuery } from './queryParser';
 
-export type IndexedDoc = { id: string; title: string; author: string; publisher: string; shelf: string; tags: string };
+export type IndexedDoc = { id: string; title: string; author: string; publisher: string; shelf: string; tags: string; isbn: string; year: string };
 
 export type SearchOutcome = {
   ids: string[];
@@ -20,7 +21,7 @@ export type SearchOutcome = {
   descriptionOnly: string[];
 };
 
-const BOOST = { title: 3, author: 2, publisher: 1, shelf: 1, tags: 1.5 };
+const BOOST = { title: 3, author: 2, publisher: 1, shelf: 1, tags: 1.5, isbn: 1, year: 0.6 };
 
 function termOptions() {
   return {
@@ -29,41 +30,63 @@ function termOptions() {
   };
 }
 
-/** Bir serbest terimi MiniSearch sorgu ağacına çevirir (eşanlamlılar açılmış). */
-function termQuery(raw: string, fields?: string[]): Query | null {
-  const toks = tokenize(raw);
-  if (!toks.length) return null;
-  const parts: Query[] = [];
-  // Prototiple aynı: tüm belirteçler VE (kesmeli kelimede birleşik biçim de belirteçtir).
-  for (const t of new Set(toks)) {
-    const exp = expandTerm(t);
-    const q: Query =
-      t === 'kollektif' || t === 'kolektif'
-        ? { queries: ['kollektif', 'kolektif'], combineWith: 'OR', ...termOptions() }
-        : exp.length > 1
-          ? { queries: exp, combineWith: 'AND', ...termOptions() }
-          : exp[0];
-    parts.push(q);
+/** Kelime grubu: alternatifler (VEYA), her alternatif belirteçlerin VE'si. */
+type Group = string[][];
+
+const YEAR = /^(1[0-9]|20)\d\d$/;
+const ISBN = /^(?=(?:[^\d]*\d){9})[\d-]{9,17}[xX]?$/;
+
+/**
+ * Serbest metni kelime gruplarına ayırır (SEARCH.md §4.2'nin sorgu tarafı):
+ * - kesmeli kelime: kesmeden sonrası çekim ekidir, sadece kök aranır ya da birleşik hal ("istanbul'un" → istanbul | istanbulun)
+ * - tireli kelime: parçalar ya da birleşik hal ("kasr-ı" → kasr+ı | kasri)
+ * - Roma rakamı: kendisi ya da Arap karşılığı ("xix" → xix | 19)
+ * - dört haneli yıl: başlıkta geçen ya da yayın yılı ("1985" → 1985 | y1985)
+ * - ISBN: tire ve boşluksuz rakam dizisi
+ */
+export function queryGroups(raw: string): Group[] {
+  const compact = raw.replace(/\s+/g, '');
+  if (ISBN.test(compact) && compact.replace(/\D/g, '').length >= 10) return [[[fold(compact.replace(/-/g, ''))]]];
+  const groups: Group[] = [];
+  for (const w of words(raw)) {
+    const apo = /['’]/.test(w);
+    const head = apo ? w.split(/['’]+/)[0] : w;
+    const parts = head.split(/-+/).filter(Boolean);
+    const whole = w.split(/['’-]+/).filter(Boolean).join('');
+    if (!parts.length) continue;
+    const alts: string[][] = [parts];
+    if (parts.length > 1 || whole !== parts[0]) alts.push([whole]);
+    if (parts.length === 1) {
+      const t = parts[0];
+      if (ROMAN[t]) alts.push([String(ROMAN[t])]);
+      if (YEAR.test(t)) alts.push([`y${t}`]);
+    }
+    groups.push(alts);
   }
-  if (!parts.length) return null;
-  return { queries: parts, combineWith: 'AND', ...(fields ? { fields } : {}), ...termOptions() };
+  return groups;
 }
 
 export class SearchEngine {
   private ms: MiniSearch<IndexedDoc>;
   private desc: MiniSearch<{ id: string; description: string }>;
   private books = new Map<string, Book>();
+  /** Açıklama dizinine henüz eklenmemiş açıklamalar (açılışı hızlandırmak için arka planda eklenir). */
+  private descQueue = new Map<string, string>();
   private norm = new Map<string, { title: string; author: string; tokens: string[] }>();
   private shelfCode: (b: Book) => string;
+  /** Dizindeki tüm belirteçler (sıralı): "bu kelime kitaplıkta önek olarak geçiyor mu?" için. */
+  private docTokens = new Map<string, string[]>();
+  private vocab: string[] = [];
+  private vocabDirty = true;
 
   constructor(shelfCode: (b: Book) => string = () => '') {
     this.shelfCode = shelfCode;
     this.ms = new MiniSearch<IndexedDoc>({
       idField: 'id',
-      fields: ['title', 'author', 'publisher', 'shelf', 'tags'],
-      tokenize,
+      fields: ['title', 'author', 'publisher', 'shelf', 'tags', 'isbn', 'year'],
+      tokenize: (text) => indexTokenize(text),
       processTerm: (t) => t,
-      searchOptions: { boost: BOOST, ...termOptions(), combineWith: 'AND' },
+      searchOptions: { boost: BOOST, ...termOptions(), combineWith: 'AND', tokenize },
     });
     this.desc = new MiniSearch({
       idField: 'id',
@@ -75,7 +98,94 @@ export class SearchEngine {
   }
 
   private toDoc(b: Book): IndexedDoc {
-    return { id: b.id, title: b.title, author: b.author, publisher: b.publisher, shelf: this.shelfCode(b), tags: b.tags.join(' ') };
+    return {
+      id: b.id,
+      title: b.title,
+      author: b.author,
+      publisher: b.publisher,
+      shelf: this.shelfCode(b),
+      tags: b.tags.join(' '),
+      isbn: (b.isbn ?? '').replace(/[^\dXx]/g, ''),
+      year: b.year != null ? `y${b.year}` : '',
+    };
+  }
+
+  private trackTokens(doc: IndexedDoc) {
+    this.docTokens.set(doc.id, [doc.title, doc.author, doc.publisher, doc.shelf, doc.tags, doc.isbn].flatMap((f) => indexTokenize(f)));
+    this.vocabDirty = true;
+  }
+
+  /** Kitaplıkta bu önekle başlayan bir belirteç var mı? (ikili arama) */
+  private hasPrefix(t: string) {
+    if (this.vocabDirty) {
+      const all = new Set<string>();
+      for (const list of this.docTokens.values()) for (const tok of list) all.add(tok);
+      this.vocab = [...all].sort();
+      this.vocabDirty = false;
+    }
+    let lo = 0;
+    let hi = this.vocab.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (this.vocab[mid] < t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo < this.vocab.length && this.vocab[lo].startsWith(t);
+  }
+
+  /**
+   * Kullanıcının yazdığı biçim kitaplıkta hiç geçmiyorsa denenecek kökler ("yalilariyla" → yali).
+   * Yazılan biçim geçiyorsa kök eklenmez: "evliya" yazana "evlilik" gelmesin.
+   */
+  private stemsFor(t: string) {
+    if (t.length < 5 || this.hasPrefix(t)) return [];
+    return stems(t).filter((s) => this.hasPrefix(s));
+  }
+
+  private tokenQuery(t: string): Query {
+    if (t === 'kollektif' || t === 'kolektif') return { queries: ['kollektif', 'kolektif'], combineWith: 'OR', ...termOptions() };
+    const exp = expandTerm(t);
+    if (exp.length > 1) return { queries: exp, combineWith: 'AND', ...termOptions() };
+    const st = this.stemsFor(t);
+    if (!st.length) return { queries: [t], ...termOptions() };
+    return { queries: [{ queries: [t], ...termOptions() }, { queries: st, combineWith: 'OR', prefix: true, fuzzy: false }], combineWith: 'OR' };
+  }
+
+  private groupsQuery(groups: Group[]): Query {
+    const parts: Query[] = groups.map((alts) => {
+      const qs: Query[] = alts.map((toks) => (toks.length === 1 ? this.tokenQuery(toks[0]) : { queries: toks.map((t) => this.tokenQuery(t)), combineWith: 'AND' }));
+      return qs.length === 1 ? qs[0] : { queries: qs, combineWith: 'OR' };
+    });
+    return parts.length === 1 ? parts[0] : { queries: parts, combineWith: 'AND' };
+  }
+
+  /**
+   * Bir serbest terimi sorgu ağacına çevirir. Yan yana iki basit kelime birleşik yazılmış olarak da
+   * aranır ("sultan ahmet" → … | sultanahmet), çünkü kitap adında bitişik olabilir.
+   */
+  private termQuery(raw: string, fields?: string[]): Query | null {
+    const groups = queryGroups(raw);
+    if (!groups.length) return null;
+    const variants: Query[] = [this.groupsQuery(groups)];
+    if (groups.length >= 2 && groups.length <= 5) {
+      for (let i = 0; i + 1 < groups.length; i++) {
+        const a = groups[i];
+        const b = groups[i + 1];
+        if (a[0].length !== 1 || b[0].length !== 1) continue;
+        const joined = a[0][0] + b[0][0];
+        if (/\d/.test(joined) || a[0][0].length < 2 || b[0][0].length < 2) continue;
+        variants.push(this.groupsQuery([...groups.slice(0, i), [[joined]], ...groups.slice(i + 2)]));
+      }
+    }
+    const q: Query = variants.length === 1 ? variants[0] : { queries: variants, combineWith: 'OR' };
+    return fields ? { queries: [q], combineWith: 'AND', fields } : q;
+  }
+
+  /** Vurgu için: kullanıcı terimleri, eşanlamlılar ve kullanılan kökler. */
+  private highlightFor(raw: string) {
+    const out: string[] = [];
+    for (const alts of queryGroups(raw)) for (const toks of alts) for (const t of toks) out.push(...expandTerm(t), ...this.stemsFor(t));
+    return out.filter((t) => !/^y\d{4}$/.test(t));
   }
 
   private remember(b: Book) {
@@ -89,30 +199,56 @@ export class SearchEngine {
 
   addAll(list: Book[]) {
     for (const b of list) this.remember(b);
-    this.ms.addAll(list.map((b) => this.toDoc(b)));
-    this.desc.addAll(list.filter((b) => b.description).map((b) => ({ id: b.id, description: b.description })));
+    const docs = list.map((b) => this.toDoc(b));
+    for (const d of docs) this.trackTokens(d);
+    this.ms.addAll(docs);
+    // Açıklama dizini kurulumun ~%85'i: kuyruğa alınır, buildDescriptions() ile parça parça eklenir.
+    for (const b of list) if (b.description) this.descQueue.set(b.id, b.description);
   }
 
   upsert(b: Book) {
     if (this.books.has(b.id)) this.remove(b.id);
     this.remember(b);
-    this.ms.add(this.toDoc(b));
-    if (b.description) this.desc.add({ id: b.id, description: b.description });
+    const doc = this.toDoc(b);
+    this.trackTokens(doc);
+    this.ms.add(doc);
+    if (b.description) this.descQueue.set(b.id, b.description);
   }
 
   remove(id: string) {
     if (!this.books.has(id)) return;
     this.ms.discard(id);
+    this.descQueue.delete(id);
     if (this.desc.has(id)) this.desc.discard(id);
     this.books.delete(id);
     this.norm.delete(id);
+    this.docTokens.delete(id);
+    this.vocabDirty = true;
   }
 
   /** Raf kodları değişince (raf yeniden adlandırma) indeksi tazeler. */
   reindexShelves() {
     const all = [...this.books.values()];
     this.ms.removeAll();
-    this.ms.addAll(all.map((b) => this.toDoc(b)));
+    const docs = all.map((b) => this.toDoc(b));
+    for (const d of docs) this.trackTokens(d);
+    this.ms.addAll(docs);
+  }
+
+  /** Kuyruktaki açıklamaları dizine ekler; `budgetMs` verilirse süre dolunca durur. Kalan sayıyı döner. */
+  buildDescriptions(budgetMs = Infinity) {
+    const start = performance.now();
+    for (const [id, description] of this.descQueue) {
+      this.descQueue.delete(id);
+      if (this.desc.has(id)) this.desc.discard(id);
+      this.desc.add({ id, description });
+      if (performance.now() - start >= budgetMs) break;
+    }
+    return this.descQueue.size;
+  }
+
+  get pendingDescriptions() {
+    return this.descQueue.size;
   }
 
   ids() {
@@ -125,29 +261,36 @@ export class SearchEngine {
 
   search(input: string): SearchOutcome {
     const parsed = parseQuery(input);
-    const highlightTerms = [
-      ...parsed.terms, ...parsed.phrases, ...parsed.author, ...parsed.publisher, ...parsed.title,
-    ].flatMap((t) => tokenize(t).flatMap(expandTerm));
+    const highlightTerms = [...new Set([...parsed.terms, ...parsed.phrases, ...parsed.author, ...parsed.publisher, ...parsed.title].flatMap((t) => this.highlightFor(t)))];
 
     if (isEmptyQuery(parsed)) {
       return { ids: [...this.books.keys()], scores: new Map(), relaxed: false, parsed, highlightTerms, descriptionOnly: [] };
     }
 
     const groups: Query[] = [];
-    for (const t of [...parsed.terms, ...parsed.phrases]) {
-      const q = termQuery(t);
+    // Serbest kelimeler tek metin olarak işlenir: yan yana kelimeler birleşik yazım olarak da denenir.
+    const free = this.termQuery(parsed.terms.join(' '));
+    if (free) groups.push(free);
+    for (const t of parsed.phrases) {
+      const q = this.termQuery(t);
       if (q) groups.push(q);
     }
-    for (const t of parsed.author) { const q = termQuery(t, ['author']); if (q) groups.push(q); }
-    for (const t of parsed.publisher) { const q = termQuery(t, ['publisher']); if (q) groups.push(q); }
-    for (const t of parsed.title) { const q = termQuery(t, ['title']); if (q) groups.push(q); }
+    for (const t of parsed.author) { const q = this.termQuery(t, ['author']); if (q) groups.push(q); }
+    for (const t of parsed.publisher) { const q = this.termQuery(t, ['publisher']); if (q) groups.push(q); }
+    for (const t of parsed.title) { const q = this.termQuery(t, ['title']); if (q) groups.push(q); }
 
     let results: SearchResult[];
     let relaxed = false;
     if (groups.length) {
       results = this.ms.search({ queries: groups, combineWith: 'AND' });
-      if (!results.length && groups.length > 0) {
-        results = this.ms.search({ queries: groups, combineWith: 'OR' });
+      if (!results.length) {
+        // Gevşetme: her kelime ayrı ayrı, VEYA ile; en çok kelimesi tutan en üstte.
+        const loose: Query[] = groups.filter((g) => g !== free);
+        for (const t of parsed.terms) {
+          const q = this.termQuery(t);
+          if (q) loose.push(q);
+        }
+        results = this.ms.search({ queries: loose, combineWith: 'OR' });
         relaxed = results.length > 0;
       }
     } else {
@@ -195,6 +338,7 @@ export class SearchEngine {
     const descTerms = [...parsed.terms, ...parsed.phrases].join(' ').trim();
     if (descTerms && !parsed.author.length && !parsed.publisher.length && !parsed.title.length) {
       const inMain = new Set(ids);
+      this.buildDescriptions(); // kuyrukta kalan varsa önce tamamla: sonuç asla eksik olmaz
       descriptionOnly = this.desc.search(descTerms).map((r) => String(r.id)).filter((id) => !inMain.has(id));
     }
     return { ids, scores, relaxed, parsed, highlightTerms, descriptionOnly };

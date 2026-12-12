@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatTitle, isCollective } from '@/lib/format/title';
+import { formatName, formatTitle, isCollective } from '@/lib/format/title';
 import { formatMoney, parseMoney } from '@/lib/format/number';
 
 const CASES: [string, string][] = [
@@ -63,4 +63,25 @@ describe('para', () => {
     expect(parseMoney('1250.5')).toBe(1250.5);
     expect(parseMoney('')).toBeNull();
   });
+});
+
+describe('yabancı adlar (BÜYÜK harfle yazılmış)', () => {
+  it.each([
+    ['PHILIP MANSEL', 'Philip Mansel'],
+    ['EDMONDO DE AMICIS', 'Edmondo de Amicis'],
+    ['CYRIL MANGO', 'Cyril Mango'],
+    ['PIERRE LOTI', 'Pierre Loti'],
+    ['WOLFGANG MÜLLER-WIENER', 'Wolfgang Müller-Wiener'],
+    ['İLBER ORTAYLI', 'İlber Ortaylı'],
+    ['AHMET HAMDİ TANPINAR', 'Ahmet Hamdi Tanpınar'],
+  ])('ad: %s', (input, expected) => expect(formatName(input)).toBe(expected));
+  it.each([
+    ['BYZANTIUM', 'Byzantium'],
+    ['CONSTANTINOPLE', 'Constantinople'],
+    ['THE CITY OF CONSTANTINOPLE', 'The City of Constantinople'],
+    ['XIX. YÜZYILDA İSTANBUL', 'XIX. Yüzyılda İstanbul'],
+    ['YILDIZ SARAYI', 'Yıldız Sarayı'],
+    ['BEYAZIT MEYDANI', 'Beyazıt Meydanı'],
+    ['KASR-I HÜMAYUN', 'Kasr-ı Hümayun'],
+  ])('başlık: %s', (input, expected) => expect(formatTitle(input)).toBe(expected));
 });

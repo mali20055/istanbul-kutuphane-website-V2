@@ -8,8 +8,13 @@ import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 
-export const PROJECT_ID = 'istanbulkutuphane';
-export const BUCKET = 'istanbulkutuphane.firebasestorage.app';
+/**
+ * Emülatör modu: FIRESTORE_EMULATOR_HOST tanımlıysa script'ler yalnızca yerel emülatöre bağlanır
+ * (demo-* proje, kimlik dosyası kullanılmaz). Yazan script'ler önce burada denenir (faz-3-plan.md).
+ */
+export const EMULATOR = !!process.env.FIRESTORE_EMULATOR_HOST;
+export const PROJECT_ID = EMULATOR ? 'demo-istanbulkutuphane' : 'istanbulkutuphane';
+export const BUCKET = EMULATOR ? 'demo-istanbulkutuphane.appspot.com' : 'istanbulkutuphane.firebasestorage.app';
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const DATA_DIR = path.join(REPO_ROOT, '.data');
 
@@ -18,6 +23,12 @@ let app;
 /** Firebase Admin'i başlatır. Kimlik dosyası yoksa veya repo içindeyse durur. */
 export function initAdmin() {
   if (app) return app;
+  if (EMULATOR) {
+    delete process.env.GOOGLE_APPLICATION_CREDENTIALS; // emülatörde servis hesabı asla kullanılmaz
+    console.log(`◆ EMÜLATÖR: ${process.env.FIRESTORE_EMULATOR_HOST} (proje ${PROJECT_ID}). Canlı veriye dokunulmaz.`);
+    app = initializeApp({ projectId: PROJECT_ID, storageBucket: BUCKET });
+    return app;
+  }
   const cred = process.env.GOOGLE_APPLICATION_CREDENTIALS;
   if (!cred) {
     fail(
@@ -42,6 +53,7 @@ export function db() {
 }
 
 export function bucket() {
+  if (EMULATOR && !process.env.FIREBASE_STORAGE_EMULATOR_HOST) fail('Emülatör modunda FIREBASE_STORAGE_EMULATOR_HOST da tanımlı olmalı (ör. 127.0.0.1:9199).');
   initAdmin();
   return getStorage().bucket(BUCKET);
 }

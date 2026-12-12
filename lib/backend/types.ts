@@ -1,7 +1,7 @@
 // Veri arka ucu soyutlaması: canlı Firestore/Storage ile geliştirme fixture'ı aynı arayüzü sunar.
 // Bileşenler doğrudan Firebase'e değil, bu arayüze (lib/books/mutations.ts üzerinden) konuşur.
 
-export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves';
+export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves' | 'book_vectors';
 
 export type RawChange = { type: 'added' | 'modified' | 'removed'; id: string; data?: Record<string, unknown> };
 
@@ -16,6 +16,14 @@ export type WriteOp =
 export const SERVER_TIME = '__SERVER_TIME__' as const;
 /** Alanı silme yer tutucusu (Firestore'da deleteField()). */
 export const DELETE_FIELD = '__DELETE_FIELD__' as const;
+
+/** Vektör değeri işareti (Firestore'da vector(), fixture'da düz dizi). */
+const VECTOR_KEY = '__vector__';
+export type VectorMarker = { [VECTOR_KEY]: number[] };
+export const asVector = (values: number[]): VectorMarker => ({ [VECTOR_KEY]: values });
+export function vectorValues(v: unknown): number[] | null {
+  return v && typeof v === 'object' && Array.isArray((v as VectorMarker)[VECTOR_KEY]) ? (v as VectorMarker)[VECTOR_KEY] : null;
+}
 
 export type UploadProgress = (fraction: number) => void;
 

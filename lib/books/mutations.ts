@@ -4,6 +4,7 @@
 import { getBackend } from '@/lib/backend';
 import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
 import { booksStore, trashStore } from './store';
+import { refreshBookVector } from '@/lib/katip/client';
 import type { Book } from './schema';
 
 /** Formdan gelen düzenlenebilir alanlar (uygulama adlarıyla). */
@@ -93,6 +94,7 @@ export async function addBook(
   };
   if (cover?.coverColor) data.coverColor = cover.coverColor;
   await backend.commit([{ kind: 'set', col: 'books', id, data, merge: true }]);
+  if (input.description.trim()) void refreshBookVector(id, input.title, input.description);
 }
 
 export async function updateBook(id: string, before: BookInput, after: BookInput, extra: Record<string, unknown> = {}) {
@@ -100,6 +102,8 @@ export async function updateBook(id: string, before: BookInput, after: BookInput
   if (!Object.keys(changed).length) return false;
   const backend = await getBackend();
   await backend.commit([{ kind: 'set', col: 'books', id, data: { ...changed, updatedAt: SERVER_TIME }, merge: true }]);
+  // Vektör metni açıklamadan (ve ayara göre addan) kurulur: ikisinden biri değiştiyse yenile.
+  if (before.description !== after.description || before.title !== after.title) void refreshBookVector(id, after.title, after.description);
   return true;
 }
 
@@ -142,13 +146,24 @@ export async function restoreBooks(ids: string[]) {
     ops.push({ kind: 'set', col: 'books', id, data: { ...raw, updatedAt: SERVER_TIME }, merge: false });
     ops.push({ kind: 'delete', col: 'books_trash', id });
   }
+  // Hiçbir kopya bulunamadıysa "geri yüklendi" demek yanlış olur: hatayı yukarı bildir.
+  if (!ops.length) throw new Error('Geri yüklenecek kopya bulunamadı');
   await backend.commit(ops);
 }
 
 /** Kalıcı silme: sadece çöp kutusundan, ayrı onayla (CLAUDE.md §4). Kapak dosyaları da silinir. */
 export async function purgeBooks(ids: string[]) {
+  // Güvenlik: yalnızca gerçekten çöp kutusunda olan kayıtlar. Raftaki bir kitabın kapağı asla silinmez.
+  const inTrash = ids.filter((id) => trashStore.raw(id) && !booksStore.raw(id));
+  if (!inTrash.length) throw new Error('Çöp kutusunda silinecek kayıt yok');
+  ids = inTrash;
   const backend = await getBackend();
-  await backend.commit(ids.map((id) => ({ kind: 'delete' as const, col: 'books_trash' as const, id })));
+  await backend.commit(
+    ids.flatMap((id) => [
+      { kind: 'delete' as const, col: 'books_trash' as const, id },
+      { kind: 'delete' as const, col: 'book_vectors' as const, id },
+    ]),
+  );
   await Promise.allSettled(ids.map((id) => backend.deleteCover(id)));
 }
 

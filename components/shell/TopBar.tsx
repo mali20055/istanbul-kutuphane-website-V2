@@ -41,7 +41,7 @@ export function TopBar() {
         <div className="ml-auto flex items-center gap-3">
           <button
             type="button"
-            onClick={openSearch}
+            onClick={() => openSearch(true)}
             className="flex h-11 w-[300px] items-center gap-2 rounded-m border border-input bg-card px-3 text-left text-muted transition-colors hover:border-gold/70 xl:w-[360px]"
           >
             <Search className="h-4.5 w-4.5" aria-hidden />

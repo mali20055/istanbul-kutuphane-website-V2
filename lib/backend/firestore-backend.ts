@@ -5,17 +5,19 @@ import {
   doc,
   onSnapshot,
   serverTimestamp,
+  vector,
   writeBatch,
 } from 'firebase/firestore';
 import { deleteObject, getDownloadURL, getStorage, ref, uploadBytesResumable } from 'firebase/storage';
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { firebaseApp, firebaseAuth, firestore } from '@/lib/firebase/client';
-import { DELETE_FIELD, SERVER_TIME, type Backend, type WriteOp } from './types';
+import { DELETE_FIELD, SERVER_TIME, vectorValues, type Backend, type WriteOp } from './types';
 
 function prepare(data: Record<string, unknown>) {
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(data)) {
-    out[k] = v === SERVER_TIME ? serverTimestamp() : v === DELETE_FIELD ? deleteField() : v;
+    const vec = vectorValues(v);
+    out[k] = v === SERVER_TIME ? serverTimestamp() : v === DELETE_FIELD ? deleteField() : vec ? vector(vec) : v;
   }
   return out;
 }

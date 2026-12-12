@@ -1,10 +1,11 @@
 'use client';
 // Izgara kartı (DESIGN.md §8.3): 2:3 kapak, ad (2 satır), yazar (1 satır), yıl. Tek bağlantı.
 import Link from 'next/link';
-import { memo, useRef } from 'react';
+import { memo, useRef, ViewTransition } from 'react';
 import { Check } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { Cover } from './Cover';
+import { Kosebent } from '@/components/ornament/Kosebent';
 import { AuthorText, TitleText } from './Text';
 import { cn } from '@/lib/utils';
 
@@ -49,6 +50,21 @@ function useLongPress(cb: () => void) {
   };
 }
 
+/** Farede kapak işaretçiye doğru en fazla 6° eğilir (MOTION.md İmza 4). Dokunmatikte CSS bunu kapatır. */
+function tilt(e: React.PointerEvent<HTMLDivElement>) {
+  if (e.pointerType !== 'mouse') return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width - 0.5;
+  const py = (e.clientY - r.top) / r.height - 0.5;
+  el.style.setProperty('--ry', `${(px * 12).toFixed(2)}deg`);
+  el.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+}
+function untilt(e: React.PointerEvent<HTMLDivElement>) {
+  e.currentTarget.style.removeProperty('--ry');
+  e.currentTarget.style.removeProperty('--rx');
+}
+
 export const BookCard = memo(function BookCard({
   book,
   terms,
@@ -78,8 +94,20 @@ export const BookCard = memo(function BookCard({
           }
         }}
       >
-        <div className={cn('hover-lift rounded-s', selected && 'ring-2 ring-gold ring-offset-2 ring-offset-bg')}>
-          <Cover book={book} priority={priority} className="shadow-book cover-spine" />
+        <div
+          className={cn('card-cover sheen rounded-s', selected && 'ring-2 ring-gold ring-offset-2 ring-offset-bg')}
+          onPointerMove={tilt}
+          onPointerLeave={untilt}
+        >
+          <ViewTransition name={`kapak-${book.id}`} share="cover-morph" default="none">
+            <Cover book={book} priority={priority} className="shadow-book cover-spine" />
+          </ViewTransition>
+          <span className="card-corners" aria-hidden>
+            <Kosebent position="tl" className="absolute left-1 top-1 !h-5 !w-5 text-gold-bright" />
+            <Kosebent position="tr" className="absolute right-1 top-1 !h-5 !w-5 text-gold-bright" />
+            <Kosebent position="bl" className="absolute bottom-1 left-1 !h-5 !w-5 text-gold-bright" />
+            <Kosebent position="br" className="absolute bottom-1 right-1 !h-5 !w-5 text-gold-bright" />
+          </span>
         </div>
         <div className={cn('mt-2.5', compact && 'mt-1.5')}>
           <h3 className={cn('t-card line-clamp-2 text-ink', compact && 'text-[13px]')}>
