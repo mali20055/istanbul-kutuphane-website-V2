@@ -350,7 +350,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
           <ArrowLeft className="h-5 w-5" aria-hidden />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">{hall?.name ?? 'Raf sayımı'}</p>
+          <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">{halls.length > 1 && hall ? hall.name : 'Raf sayımı'}</p>
           <h1 className="font-display text-[30px] leading-none text-ink lining-nums tabular-nums">{shelf.code}</h1>
         </div>
         {scanner.torch.available && (

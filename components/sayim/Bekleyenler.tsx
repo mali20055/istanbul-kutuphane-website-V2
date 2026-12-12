@@ -90,7 +90,7 @@ export function Bekleyenler() {
           <section key={g.shelf.id} aria-labelledby={`r-${g.shelf.id}`}>
             <h2 id={`r-${g.shelf.id}`} className="mb-1 flex items-baseline gap-2 px-1">
               <span className="font-display text-[24px] leading-none text-ink lining-nums">{g.shelf.code}</span>
-              <span className="t-ui-s text-ink-2">{halls.find((h) => h.id === g.shelf.hallId)?.name}</span>
+              <span className="t-ui-s text-ink-2">{halls.length > 1 ? halls.find((h) => h.id === g.shelf.hallId)?.name : null}</span>
             </h2>
             <ul className="divide-y divide-line rounded-l border border-line bg-raised/60">
               {g.items.map((it) => (

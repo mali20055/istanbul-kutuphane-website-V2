@@ -1,6 +1,7 @@
 'use client';
 // Raf sayımı girişi: raf seç (ya da raf etiketini okut) → oturum. Raf URL'de (?raf=) durur: yenileyince kaybolmaz.
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Clock, Printer, QrCode, ScanBarcode, X } from 'lucide-react';
@@ -158,7 +159,7 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
         if (!list.length) return null;
         return (
           <section key={h.id} aria-labelledby={`salon-${h.id}`}>
-            <h2 id={`salon-${h.id}`} className="mb-1 px-3 t-ui-s tracking-[.14em] text-gold uppercase">
+            <h2 id={`salon-${h.id}`} className={cn('mb-1 px-3 t-ui-s tracking-[.14em] text-gold uppercase', halls.length === 1 && 'sr-only')}>
               {h.name}
             </h2>
             <ul className="divide-y divide-line rounded-l border border-line bg-raised/60">{list.map(row)}</ul>

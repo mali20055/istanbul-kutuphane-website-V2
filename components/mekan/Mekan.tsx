@@ -19,7 +19,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { BookRow } from '@/components/book/BookRow';
 import { useDisplay } from '@/components/book/Text';
 import { Cover } from '@/components/book/Cover';
-import { HallDialog, ShelfDialog } from './Dialogs';
+import { BulkShelfDialog, HallDialog, ShelfDialog } from './Dialogs';
 import { cn } from '@/lib/utils';
 import { DisplayText } from '@/components/ui/DisplayText';
 import { spineColor } from '@/lib/books/color';
@@ -222,6 +222,10 @@ export function Mekan() {
   const [shelfDlg, setShelfDlg] = useState<{ shelf: Shelf | null; hallId: string; n: number } | null>(null);
   const [panel, setPanel] = useState<string | null>(focusShelf);
   const [delHall, setDelHall] = useState<Hall | null>(null);
+  const [bulk, setBulk] = useState<{ hallId: string; n: number } | null>(null);
+  // Tek salonlu kitaplıkta salon katmanı gizlenir: raflar doğrudan gösterilir.
+  const single = halls.length === 1 ? halls[0] : null;
+  const singleShelves = single ? shelves.filter((s) => s.hallId === single.id) : [];
 
   const byShelf = useMemo(() => {
     const m = new Map<string, Book[]>();
@@ -242,6 +246,51 @@ export function Mekan() {
     void reorder(col, ids);
   };
 
+  const shelfGrid = (h: Hall, hs: Shelf[], cls = 'p-4') => (
+    <ul className={cn('grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3', cls)}>
+      {hs.map((s, si) => {
+        const n = byShelf.get(s.id)?.length ?? 0;
+        return (
+          <li key={s.id} className="group relative" style={{ '--i': si } as CSSProperties}>
+            <button
+              type="button"
+              onClick={() => setPanel(s.id)}
+              className={cn(
+                'lamp-tile flex h-full min-h-32 w-full flex-col rounded-m border bg-card p-3 text-left transition-colors hover:border-gold/70',
+                focusShelf === s.id ? 'border-gold glow-gold' : 'border-line-strong',
+              )}
+            >
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-display text-[24px] font-bold leading-none tabular text-ink">{s.code}</span>
+                <span className="t-ui-s tabular text-muted">{formatNumber(n)}</span>
+              </span>
+              {s.label ? <span className="mt-0.5 line-clamp-1 t-ui-s text-ink-2">{s.label}</span> : null}
+              <ShelfSpines books={byShelf.get(s.id) ?? []} />
+            </button>
+            <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">
+              <button type="button" aria-label="Öne al" disabled={si === 0} onClick={() => move(hs, si, -1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
+                <ArrowUp className="h-3.5 w-3.5 -rotate-90" aria-hidden />
+              </button>
+              <button type="button" aria-label="Arkaya al" disabled={si === hs.length - 1} onClick={() => move(hs, si, 1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
+                <ArrowDown className="h-3.5 w-3.5 -rotate-90" aria-hidden />
+              </button>
+            </div>
+          </li>
+        );
+      })}
+      <li>
+        <button
+          type="button"
+          onClick={() => setShelfDlg({ shelf: null, hallId: h.id, n: Date.now() })}
+          className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-1 rounded-m border border-dashed border-line-strong text-ink-2 hover:border-gold hover:text-ink"
+        >
+          <Plus className="h-5 w-5" aria-hidden />
+          <span className="t-ui-s">Raf ekle</span>
+        </button>
+      </li>
+    </ul>
+  );
+
   if (status.phase !== 'ready' && !halls.length)
     return (
       <div className="mx-auto max-w-5xl px-4 pt-8" aria-hidden>
@@ -256,7 +305,8 @@ export function Mekan() {
           <h1 className="t-display-l sr-only text-ink lg:not-sr-only"><DisplayText text="Mekân & Raf" /></h1>
           {shelves.length ? (
             <p className="mt-1 text-[15px] text-ink-2">
-              {formatNumber(halls.length)} salon · {formatNumber(shelves.length)} raf ·{' '}
+              {single ? '' : `${formatNumber(halls.length)} salon · `}
+              {formatNumber(shelves.length)} raf ·{' '}
               {unassigned ? (
                 <Link href={catalogHref({ akilli: 'raf-yok' })} className="text-gold underline-offset-4 hover:underline">
                   {formatNumber(unassigned)} kitap rafa atanmamış
@@ -272,7 +322,13 @@ export function Mekan() {
             Raf sayımı
           </ButtonLink>
         ) : null}
-        {halls.length ? (
+        {single ? (
+          singleShelves.length ? (
+            <Button onClick={() => setBulk({ hallId: single.id, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+              Rafları ekle
+            </Button>
+          ) : null
+        ) : halls.length ? (
           <Button onClick={() => setHallDlg({ hall: null, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
             Salon ekle
           </Button>
@@ -291,6 +347,40 @@ export function Mekan() {
         >
           Önce kitapların durduğu odaları (salon), sonra her odadaki rafları kodlarıyla ekle. Kitapları tek tek ya da katalogda toplu seçerek raflara atayabilirsin.
         </EmptyState>
+      ) : single && !orphanShelves.length ? (
+        <>
+          {singleShelves.length ? (
+            <div className="mt-6 rounded-l border border-line bg-raised">{shelfGrid(single, singleShelves)}</div>
+          ) : (
+            <EmptyState
+              title="Henüz raf yok."
+              glyph={<ShelfGlyph />}
+              action={
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button onClick={() => setBulk({ hallId: single.id, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+                    Rafları ekle
+                  </Button>
+                  <Button variant="secondary" onClick={() => setShelfDlg({ shelf: null, hallId: single.id, n: Date.now() })}>
+                    Tek raf ekle
+                  </Button>
+                </div>
+              }
+            >
+              Raflara verdiğin numaraları (A-01, A-02… ya da 1, 2, 3…) tek seferde ekle. Sonra Raf sayımında her rafın kitaplarını telefonla okutursun.
+            </EmptyState>
+          )}
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 px-1 t-ui-s text-muted">
+            <p className="w-full sm:w-auto">
+              Bütün raflar <strong className="font-bold text-ink-2">{single.name}</strong> salonunda.
+            </p>
+            <button type="button" onClick={() => setHallDlg({ hall: single, n: Date.now() })} className="min-h-11 text-gold underline-offset-4 hover:underline">
+              Salonun adını değiştir
+            </button>
+            <button type="button" onClick={() => setHallDlg({ hall: null, n: Date.now() })} className="min-h-11 text-gold underline-offset-4 hover:underline">
+              Başka salon ekle
+            </button>
+          </div>
+        </>
       ) : (
         <div className="mt-6 space-y-6">
           {halls.map((h, hi) => {
@@ -324,48 +414,7 @@ export function Mekan() {
                   </div>
                 </div>
                 {h.description ? <p className="px-4 pt-3 text-[15px] text-ink-2">{h.description}</p> : null}
-                <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 p-4">
-                  {hs.map((s, si) => {
-                    const n = byShelf.get(s.id)?.length ?? 0;
-                    return (
-                      <li key={s.id} className="group relative" style={{ '--i': si } as CSSProperties}>
-                        <button
-                          type="button"
-                          onClick={() => setPanel(s.id)}
-                          className={cn(
-                            'lamp-tile flex h-full min-h-32 w-full flex-col rounded-m border bg-card p-3 text-left transition-colors hover:border-gold/70',
-                            focusShelf === s.id ? 'border-gold glow-gold' : 'border-line-strong',
-                          )}
-                        >
-                          <span className="flex items-baseline justify-between gap-2">
-                            <span className="font-display text-[24px] font-bold leading-none tabular text-ink">{s.code}</span>
-                            <span className="t-ui-s tabular text-muted">{formatNumber(n)}</span>
-                          </span>
-                          {s.label ? <span className="mt-0.5 line-clamp-1 t-ui-s text-ink-2">{s.label}</span> : null}
-                          <ShelfSpines books={byShelf.get(s.id) ?? []} />
-                        </button>
-                        <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">
-                          <button type="button" aria-label="Öne al" disabled={si === 0} onClick={() => move(hs, si, -1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
-                            <ArrowUp className="h-3.5 w-3.5 -rotate-90" aria-hidden />
-                          </button>
-                          <button type="button" aria-label="Arkaya al" disabled={si === hs.length - 1} onClick={() => move(hs, si, 1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
-                            <ArrowDown className="h-3.5 w-3.5 -rotate-90" aria-hidden />
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                  <li>
-                    <button
-                      type="button"
-                      onClick={() => setShelfDlg({ shelf: null, hallId: h.id, n: Date.now() })}
-                      className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-1 rounded-m border border-dashed border-line-strong text-ink-2 hover:border-gold hover:text-ink"
-                    >
-                      <Plus className="h-5 w-5" aria-hidden />
-                      <span className="t-ui-s">Raf ekle</span>
-                    </button>
-                  </li>
-                </ul>
+                {shelfGrid(h, hs)}
               </section>
             );
           })}
@@ -385,6 +434,7 @@ export function Mekan() {
       )}
 
       {hallDlg ? <HallDialog key={hallDlg.n} hall={hallDlg.hall} open onOpenChange={(o) => !o && setHallDlg(null)} /> : null}
+      {bulk ? <BulkShelfDialog key={bulk.n} hallId={bulk.hallId} open onOpenChange={(o) => !o && setBulk(null)} /> : null}
       {shelfDlg ? <ShelfDialog key={shelfDlg.n} shelf={shelfDlg.shelf} hallId={shelfDlg.hallId} open onOpenChange={(o) => !o && setShelfDlg(null)} /> : null}
       <ShelfPanel
         shelf={panelShelf}
