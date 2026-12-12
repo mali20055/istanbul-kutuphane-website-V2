@@ -155,7 +155,7 @@ function ShelfPanel({ shelf, books, open, onOpenChange, onEdit }: { shelf: Shelf
       >
         {books.length ? (
           <>
-            <Link href={catalogHref({ raf: shelf.id })} className="mb-2 inline-flex min-h-11 items-center gap-1 t-ui-s font-bold text-gold">
+            <Link href={catalogHref({ koleksiyon: 'tumu', raf: shelf.id })} className="mb-2 inline-flex min-h-11 items-center gap-1 t-ui-s font-bold text-gold">
               Katalogda aç <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             <ul>
@@ -320,7 +320,7 @@ export function Mekan() {
                 // Ziyaretçiye bakım işi değil, yerleşmiş olan gösterilir (K-26).
                 `${formatNumber(books.length - unassigned)} kitap rafında`
               ) : unassigned ? (
-                <Link href={catalogHref({ akilli: 'raf-yok' })} className="text-gold underline-offset-4 hover:underline">
+                <Link href={catalogHref({ koleksiyon: 'tumu', akilli: 'raf-yok' })} className="text-gold underline-offset-4 hover:underline">
                   {formatNumber(unassigned)} kitap rafa atanmamış
                 </Link>
               ) : (

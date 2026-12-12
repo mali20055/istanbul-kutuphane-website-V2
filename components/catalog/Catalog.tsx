@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ChevronDown, Feather, LayoutGrid, Library, List, SlidersHorizontal } from 'lucide-react';
-import { useCatalog } from '@/lib/catalog/useCatalog';
+import { ALL_COLLECTIONS, useCatalog } from '@/lib/catalog/useCatalog';
+import { DEFAULT_COLLECTION, collectionName, collectionShortName, orderCollections } from '@/lib/books/collections';
 import { useCatalogUrl, VIEWS, type View } from '@/lib/catalog/url-state';
 import { setNavOrder } from '@/lib/catalog/nav-order';
 import { pushRecent } from '@/lib/catalog/recent';
@@ -65,7 +66,17 @@ export function Catalog() {
   const lastClicked = useRef<string | null>(null);
   const [descOpen, setDescOpen] = useState(false);
 
-  const c = useCatalog(state.q, filters, state.sira);
+  const collection = state.koleksiyon || DEFAULT_COLLECTION;
+  const c = useCatalog(state.q, filters, state.sira, collection);
+  // Sekmeler yalnız birden çok koleksiyon varken (ya da adres başka bir koleksiyonu gösterirken).
+  const collectionKeys = orderCollections([...c.collectionTotals.keys()].filter((k) => (c.collectionTotals.get(k) ?? 0) > 0));
+  const showTabs = collectionKeys.length > 1 || collection !== DEFAULT_COLLECTION;
+  // Boş bir koleksiyon adresle açıldıysa sekmesi yine görünür; en sonda "Tümü".
+  const tabKeys = [...collectionKeys, ...(collectionKeys.includes(collection) || collection === ALL_COLLECTIONS ? [] : [collection]), ALL_COLLECTIONS];
+  const setCollection = (k: string) => {
+    setSelected(new Set());
+    void set({ koleksiyon: k === DEFAULT_COLLECTION ? null : k });
+  };
   const nFilters = activeFilterCount(filters);
 
   // Sıra: detayda önceki/sonraki için
@@ -184,6 +195,31 @@ export function Catalog() {
             ) : null}
           </div>
 
+          {showTabs ? (
+            <nav aria-label="Koleksiyonlar" className="no-scrollbar -mx-4 mt-2 flex gap-1 overflow-x-auto border-b border-line px-4 md:mx-0 md:px-0">
+              {tabKeys.map((k) => {
+                const on = k === collection;
+                const n = k === ALL_COLLECTIONS ? [...c.collectionCounts.values()].reduce((a, b) => a + b, 0) : (c.collectionCounts.get(k) ?? 0);
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-current={on ? 'page' : undefined}
+                    onClick={() => setCollection(k)}
+                    className={cn(
+                      'relative inline-flex min-h-11 shrink-0 items-center gap-1.5 px-3 font-sans text-[15px] transition-colors',
+                      on ? 'font-semibold text-gold' : 'text-ink-2 hover:text-ink',
+                      on && 'after:absolute after:inset-x-2 after:-bottom-px after:h-0.5 after:bg-gold',
+                    )}
+                  >
+                    {k === ALL_COLLECTIONS ? 'Tümü' : collectionShortName(k)}
+                    <span className="tabular text-[12px] text-muted">{formatNumber(n)}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          ) : null}
+
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
             <p className="mr-auto font-sans text-[15px] text-ink-2" aria-live="polite">
               <strong className="font-display text-[22px] font-bold tabular text-ink">{formatNumber(c.books.length)}</strong> kitap
@@ -236,6 +272,15 @@ export function Catalog() {
             </p>
           ) : null}
 
+          {c.searching && c.outside > 0 ? (
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 t-ui-s text-ink-2">
+              Diğer koleksiyonlarda da {formatNumber(c.outside)} sonuç var.
+              <button type="button" onClick={() => setCollection(ALL_COLLECTIONS)} className="min-h-9 font-bold text-gold hover:underline">
+                Tümünde göster
+              </button>
+            </p>
+          ) : null}
+
           {chips.length ? (
             <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
               {chips.map((ch) => (
@@ -265,6 +310,13 @@ export function Catalog() {
                 onToggle={onToggle}
                 onLongPress={onLongPress}
               />
+            ) : c.total === 0 && status.phase === 'ready' && c.allBooks > 0 ? (
+              <EmptyState
+                title={`${collectionName(collection)} koleksiyonunda henüz kitap yok.`}
+                action={owner ? <ButtonLink href={`/panel/ekle?koleksiyon=${encodeURIComponent(collection)}`}>Bu koleksiyona kitap ekle</ButtonLink> : undefined}
+              >
+                {owner ? 'Kitap eklerken koleksiyon olarak bunu seç; burada görünür.' : 'Bu bölüm henüz kataloğa girilmedi.'}
+              </EmptyState>
             ) : c.total === 0 && status.phase === 'ready' ? (
               owner ? (
                 <EmptyState title="Kitaplık boş." action={<ButtonLink href="/panel/ekle">İlk kitabı ekle</ButtonLink>}>

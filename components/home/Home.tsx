@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Feather, ImageOff, Library, Plus, Shuffle } from 'lucide-react';
+import { DEFAULT_COLLECTION } from '@/lib/books/collections';
 import { useBooks, useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
 import type { Book } from '@/lib/books/schema';
@@ -26,7 +27,9 @@ import { DecadeChart } from './DecadeChart';
 import { DisplayText } from '@/components/ui/DisplayText';
 
 export function Home() {
-  const books = useBooks();
+  const allBooks = useBooks();
+  // Ana sayfa İstanbul koleksiyonunu anlatır (K-28); bakım sayıları bütün kitaplıktan.
+  const books = useMemo(() => allBooks.filter((b) => b.collection === DEFAULT_COLLECTION), [allBooks]);
   const halls = useHalls();
   const shelves = useShelves();
   const status = useSyncStatus();
@@ -53,14 +56,14 @@ export function Home() {
       authors: authors.size,
       publishers: publishers.size,
       thisMonth: books.filter((b) => b.createdAt != null && b.createdAt >= monthStart).length,
-      missing: books.filter((b) => b.coverStatus === 'missing').length,
-      noShelf: books.filter((b) => !shelfIds.has(b.location)).length,
+      missing: allBooks.filter((b) => b.coverStatus === 'missing').length,
+      noShelf: allBooks.filter((b) => !shelfIds.has(b.location)).length,
       recent: books
         .filter((b) => b.createdAt != null)
         .sort((a, b) => b.createdAt! - a.createdAt!)
         .slice(0, 18),
     };
-  }, [books, shelves]);
+  }, [books, allBooks, shelves]);
 
   const random = useMemo<Book | null>(() => {
     if (!books.length) return null;
@@ -234,7 +237,7 @@ export function Home() {
               <ul className="mt-2 divide-y divide-line">
                 {stats.missing ? (
                   <li>
-                    <Link href={catalogHref({ akilli: 'kapak-eksik' })} className="flex min-h-12 items-center gap-3 py-2 text-[15px] text-ink hover:text-gold">
+                    <Link href={catalogHref({ koleksiyon: 'tumu', akilli: 'kapak-eksik' })} className="flex min-h-12 items-center gap-3 py-2 text-[15px] text-ink hover:text-gold">
                       <ImageOff className="h-5 w-5 shrink-0 text-amber" aria-hidden />
                       <span className="flex-1">
                         <strong className="tabular">{formatNumber(stats.missing)}</strong> kitabın kapağı eksik
@@ -245,7 +248,7 @@ export function Home() {
                 ) : null}
                 {stats.noShelf && shelves.length ? (
                   <li>
-                    <Link href={catalogHref({ akilli: 'raf-yok' })} className="flex min-h-12 items-center gap-3 py-2 text-[15px] text-ink hover:text-gold">
+                    <Link href={catalogHref({ koleksiyon: 'tumu', akilli: 'raf-yok' })} className="flex min-h-12 items-center gap-3 py-2 text-[15px] text-ink hover:text-gold">
                       <Library className="h-5 w-5 shrink-0 text-amber" aria-hidden />
                       <span className="flex-1">
                         <strong className="tabular">{formatNumber(stats.noShelf)}</strong> kitap rafa atanmamış

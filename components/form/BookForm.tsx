@@ -30,6 +30,7 @@ import { ChipAutocomplete, SingleAutocomplete, type Option } from './Autocomplet
 import { CoverPicker } from './CoverPicker';
 import { useAllTags } from '@/components/library/TagsDialog';
 import { cn } from '@/lib/utils';
+import { CollectionPicker, initialCollection, rememberCollection } from '@/components/library/CollectionPicker';
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -103,7 +104,11 @@ export function BookForm({ book }: { book?: Book }) {
     if (!c.ok && !raf) return null;
     return { isbn: c.ok ? c.isbn : null, raf, sira: Number.isInteger(sira) && sira > 0 ? sira : null, bekleyen: params.get('bekleyen') };
   });
-  const initial = useMemo(() => (loaded ? bookToForm(loaded) : sayim?.raf ? { ...EMPTY_FORM, location: sayim.raf } : EMPTY_FORM), [loaded, sayim]);
+  const [startCollection] = useState(() => initialCollection(params.get('koleksiyon')));
+  const initial = useMemo(
+    () => (loaded ? bookToForm(loaded) : { ...EMPTY_FORM, collection: startCollection, ...(sayim?.raf && { location: sayim.raf }) }),
+    [loaded, sayim, startCollection],
+  );
   const busy = useRef(false);
 
   useEffect(() => {
@@ -169,6 +174,7 @@ export function BookForm({ book }: { book?: Book }) {
       if (mode === 'new') {
         const input = formToInput(values, { upper: settings.uppercaseNew, topics: [] });
         const fromSayim = sayim && (!sayim.raf || values.location === sayim.raf) ? sayim : null;
+        rememberCollection(input.collection);
         await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null, {
           fields: {
             ...(sayim?.isbn && { isbn: sayim.isbn }),
@@ -209,7 +215,7 @@ export function BookForm({ book }: { book?: Book }) {
     if (again) {
       // Art arda ekleme: yayınevi, yıl, ebat, raf ve etiketler korunur (ADD_BOOK.md §8)
       const keep = getValues();
-      reset({ ...EMPTY_FORM, publisher: keep.publisher, year: keep.year, size: keep.size, location: keep.location, tags: keep.tags });
+      reset({ ...EMPTY_FORM, collection: keep.collection, publisher: keep.publisher, year: keep.year, size: keep.size, location: keep.location, tags: keep.tags });
       cover.clear();
       setId(null);
       // Sayım bilgisi (ISBN, sıra) yalnız ilk kitaba aittir: sıradaki kitaba taşınmaz.
@@ -290,6 +296,9 @@ export function BookForm({ book }: { book?: Book }) {
         </div>
 
         <div className="min-w-0 space-y-5">
+          <Field label="Koleksiyon" required error={errors.collection?.message} hint="Envanter koleksiyonları ayrı gösterir; İstanbul kitaplarıyla karışmaz.">
+            <Controller control={control} name="collection" render={({ field }) => <CollectionPicker id="f-collection" value={field.value} onChange={field.onChange} />} />
+          </Field>
           <Field label="Kitap adı" required error={errors.title?.message} htmlFor="f-title">
             <input
               id="f-title"

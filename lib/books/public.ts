@@ -26,6 +26,7 @@ export const PUBLIC_FIELDS = [
   'shelfPos',
   'categories',
   'tags',
+  'collection',
   'createdAt',
   'updatedAt',
 ] as const;

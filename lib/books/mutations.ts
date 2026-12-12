@@ -21,6 +21,8 @@ export type BookInput = {
   location: string;
   tags: string[];
   topics: string[];
+  /** Koleksiyon anahtarı (K-28). */
+  collection: string;
 };
 
 const FIELD_MAP: Record<keyof BookInput, string> = {
@@ -36,6 +38,7 @@ const FIELD_MAP: Record<keyof BookInput, string> = {
   location: 'location',
   tags: 'tags',
   topics: 'categories',
+  collection: 'collection',
 };
 
 function same(a: unknown, b: unknown) {
@@ -68,6 +71,7 @@ export function bookToInput(b: Book): BookInput {
     location: b.location,
     tags: b.tags,
     topics: b.topics,
+    collection: b.collection,
   };
 }
 
@@ -179,6 +183,12 @@ export async function assignShelf(ids: string[], shelfId: string) {
   await backend.commit(
     ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { location: shelfId, shelfPos: DELETE_FIELD, updatedAt: SERVER_TIME }, merge: true })),
   );
+}
+
+/** Toplu koleksiyon değişikliği (K-28). Yalnız `collection` alanı yazılır. */
+export async function setCollection(ids: string[], collection: string) {
+  const backend = await getBackend();
+  await backend.commit(ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { collection, updatedAt: SERVER_TIME }, merge: true })));
 }
 
 export async function setTags(changes: { id: string; tags: string[] }[]) {
