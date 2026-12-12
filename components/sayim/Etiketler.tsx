@@ -34,7 +34,7 @@ function Label({ shelf, hallName }: { shelf: Shelf; hallName: string }) {
         <Qr value={`${SHELF_QR_PREFIX}${shelf.id}`} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-sans text-[7pt] tracking-[.14em] text-[#5b4a2e] uppercase">{hallName}</p>
+        {hallName ? <p className="truncate font-sans text-[7pt] tracking-[.14em] text-[#5b4a2e] uppercase">{hallName}</p> : null}
         <p className="font-display text-[26pt] leading-none font-semibold lining-nums">{shelf.code}</p>
         {shelf.label && <p className="mt-[1mm] line-clamp-2 font-serif text-[8pt] leading-tight text-[#3d3324]">{shelf.label}</p>}
       </div>
@@ -47,7 +47,8 @@ export function Etiketler() {
   const shelves = useShelves();
   const [hall, setHall] = useState<string>('hepsi');
   const list = shelves.filter((s) => hall === 'hepsi' || s.hallId === hall);
-  const hallName = (id: string) => halls.find((h) => h.id === id)?.name ?? '';
+  // Tek salon varsa salon adı ne süzgeçte ne etikette gerekir.
+  const hallName = (id: string) => (halls.length > 1 ? halls.find((h) => h.id === id)?.name ?? '' : '');
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 pt-4 pb-12">
@@ -65,11 +66,11 @@ export function Etiketler() {
       </header>
 
       {shelves.length === 0 ? (
-        <EmptyState title="Henüz raf yok">Önce Mekân sayfasında salon ve raf ekle.</EmptyState>
+        <EmptyState title="Henüz raf yok">Önce Mekân sayfasında rafları ekle.</EmptyState>
       ) : (
         <>
           <div className="etiket-gizle flex flex-wrap items-center gap-2">
-            {[{ id: 'hepsi', name: 'Bütün raflar' }, ...halls].map((h) => (
+            {(halls.length > 1 ? [{ id: 'hepsi', name: 'Bütün raflar' }, ...halls] : []).map((h) => (
               <button
                 key={h.id}
                 type="button"

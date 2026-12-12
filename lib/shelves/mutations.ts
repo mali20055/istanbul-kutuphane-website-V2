@@ -28,6 +28,21 @@ export async function saveShelf(id: string | null, input: ShelfInput) {
   return sid;
 }
 
+/** Birden çok rafı tek yazmada ekler (ör. A-01 … A-20). Var olan kodlar çağıran tarafta elenir. */
+export async function addShelves(hallId: string, codes: string[]) {
+  const backend = await getBackend();
+  const start = shelvesStore.all().filter((s) => s.hallId === hallId).length;
+  await backend.commit(
+    codes.map((code, i) => ({
+      kind: 'set' as const,
+      col: 'shelves' as const,
+      id: backend.newId('shelves'),
+      data: { code, hallId, label: '', note: '', order: start + i, updatedAt: SERVER_TIME },
+      merge: true,
+    })),
+  );
+}
+
 /** Sıralama: verilen kimlik sırasıyla order alanını yazar. */
 export async function reorder(col: 'halls' | 'shelves', ids: string[]) {
   const backend = await getBackend();
