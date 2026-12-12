@@ -25,6 +25,13 @@ export function vectorValues(v: unknown): number[] | null {
   return v && typeof v === 'object' && Array.isArray((v as VectorMarker)[VECTOR_KEY]) ? (v as VectorMarker)[VECTOR_KEY] : null;
 }
 
+/** Düz nesne mi (sınıf örneği, dizi, vektör işareti değil)? */
+export function isPlainObject(v: unknown): v is Record<string, unknown> {
+  if (!v || typeof v !== 'object' || Array.isArray(v) || vectorValues(v)) return false;
+  const p = Object.getPrototypeOf(v);
+  return p === Object.prototype || p === null;
+}
+
 export type UploadProgress = (fraction: number) => void;
 
 export type UploadedCover = { imageUrl: string; thumbUrl: string; coverPath: string };

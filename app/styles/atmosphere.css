@@ -421,3 +421,25 @@
 :root[data-theme='light'] .shelf-mini-plank { background: linear-gradient(180deg, #a77a4d, #7a5230); }
 @media (prefers-reduced-motion: reduce) { .lamp-tile::before { animation: none; opacity: 1; } }
 :root[data-motion='reduce'] .lamp-tile::before { animation: none; opacity: 1; }
+
+/* Raf sayımı: nişangâhta gezinen ince çizgi ve okutma anındaki renkli parlama (yeşil yerine varak/mercan). */
+.scan-line { animation: scan-sweep 1.6s var(--ease-quill) infinite alternate; }
+@keyframes scan-sweep { from { transform: translateY(-40%); opacity: .35; } to { transform: translateY(40%); opacity: .9; } }
+.scan-flash { animation: scan-flash 480ms ease-out both; }
+.scan-flash-ok { box-shadow: inset 0 0 0 4px var(--gold-bright); background: color-mix(in srgb, var(--gold) 22%, transparent); }
+.scan-flash-attention { box-shadow: inset 0 0 0 4px var(--coral); background: color-mix(in srgb, var(--coral) 18%, transparent); }
+.scan-flash-same { box-shadow: inset 0 0 0 4px var(--ink-2); background: color-mix(in srgb, var(--ink-2) 12%, transparent); }
+@keyframes scan-flash { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scan-line { animation: none; opacity: .7; } }
+:root[data-motion='reduce'] .scan-line { animation: none; opacity: .7; }
+
+/* Raf etiketleri: yazdırırken yalnız etiket sayfası, A4'e 3×7 (70×42 mm), kenar boşluğu 8 mm. */
+@media print {
+  @page { size: A4; margin: 8mm 0; }
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .etiket-sayfa, .etiket-sayfa * { visibility: visible; }
+  .etiket-sayfa { position: absolute; inset: 0 auto auto 0; width: 210mm; display: grid !important; grid-template-columns: repeat(3, 70mm) !important; grid-auto-rows: 42mm; gap: 0 !important; padding: 0 !important; background: #fff !important; border-radius: 0 !important; }
+  .etiket { height: 42mm; border-radius: 0 !important; border-color: #ddd !important; break-inside: avoid; }
+  .etiket-gizle { display: none !important; }
+}

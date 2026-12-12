@@ -124,8 +124,8 @@ function sw(version: string, shell: string[]) {
     if (url.pathname.startsWith('/api/')) return;
     if (url.pathname === '/sw.js') return;
 
-    // Değişmez statik dosyalar
-    if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/_next/image')) {
+    // Değişmez statik dosyalar (/zxing/<sürüm>/: barkod okuyucu WASM, sürüm klasörlü)
+    if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/zxing/') || url.pathname.startsWith('/_next/image')) {
       e.respondWith(
         caches.open(STATIC).then(async (c) => {
           const hit = await c.match(req);

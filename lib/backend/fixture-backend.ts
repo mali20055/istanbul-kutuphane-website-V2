@@ -1,6 +1,6 @@
 // Fixture arka ucu (SADECE geliştirme): örnek veriyi bellekte tutar, yazmaları localStorage'a kaydeder.
 // Canlı veriye hiçbir şekilde dokunmaz. Üretim paketine girmez (çağrı yerinde NODE_ENV korumalı içe aktarılır).
-import { DELETE_FIELD, SERVER_TIME, vectorValues, type Backend, type CollectionName, type RawSnapshot } from './types';
+import { DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type CollectionName, type RawSnapshot } from './types';
 
 type Doc = Record<string, unknown>;
 const STORE_KEY = 'fixture-yazmalar-v1';
@@ -44,11 +44,15 @@ function emit(name: CollectionName, changes: RawSnapshot['changes']) {
   for (const l of listeners.get(name) ?? []) l({ changes, fromCache: false, hasPendingWrites: false });
 }
 
+// Firestore'un set(merge) davranışı: iç içe düz nesneler alan alan birleşir.
 function resolve(data: Doc, prev: Doc | undefined, merge: boolean): Doc {
   const base: Doc = merge && prev ? { ...prev } : {};
   for (const [k, v] of Object.entries(data)) {
     if (v === DELETE_FIELD) delete base[k];
-    else base[k] = v === SERVER_TIME ? Date.now() : (vectorValues(v) ?? v);
+    else if (v === SERVER_TIME) base[k] = Date.now();
+    else if (vectorValues(v)) base[k] = vectorValues(v);
+    else if (isPlainObject(v)) base[k] = resolve(v, isPlainObject(base[k]) ? base[k] : undefined, merge);
+    else base[k] = v;
   }
   return base;
 }

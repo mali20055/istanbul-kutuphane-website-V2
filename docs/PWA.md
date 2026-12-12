@@ -89,7 +89,7 @@ Mağaza yok, ücret yok.
 
 - Kamera `input capture` ile yerel kamerayı açar: ek izin penceresi yok, kurulu PWA'da iOS ve Android'de çalışır.
 - `Permissions-Policy: camera=(self)` başlığı (`ARCHITECTURE.md` §4).
-- (v1.1) Barkod: `BarcodeDetector` (Android Chrome) varsa canlı tarama, yoksa gizli.
+- Barkod: `BarcodeDetector` (Android Chrome) varsa yerel okuyucu, yoksa zxing WASM (`barcode-detector` paketi, iPhone dahil). Raf sayımında kullanılıyor (K-25).
 
 ## 8. (v1.1) Paylaşım hedefi
 

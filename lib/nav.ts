@@ -11,6 +11,7 @@ export const NAV = [
 export function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
   if (href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/kitap/');
+  if (href === '/mekan') return pathname.startsWith('/mekan') || pathname.startsWith('/sayim');
   return pathname.startsWith(href);
 }
 
@@ -22,6 +23,7 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/ekle')) return 'Kitap ekle';
   if (pathname.startsWith('/katip')) return 'Kütüphane Kâtibi';
   if (pathname.startsWith('/mekan')) return 'Mekân & Raf';
+  if (pathname.startsWith('/sayim')) return 'Raf sayımı';
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';
   return 'İstanbul Kitaplığı';
 }

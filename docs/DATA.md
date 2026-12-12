@@ -113,11 +113,14 @@ eklemede `createdAt: serverTimestamp()` ve `id`.
 | `coverPath` | string | Storage yolu (`kapak_gorselleri/{id}.jpg`), URL biçiminden bağımsız referans |
 | `coverColor` | string | Kapağın baskın rengi (`#RRGGBB`): raf görünümünde sırt rengi, kart yüklenirken zemin |
 | `searchVersion` | number | Gerekirse ileride arama alanı türetmek için (şimdilik kullanılmıyor) |
+| `isbn` | string | (Mevcut alan, hepsi boş.) Raf sayımında barkoddan doldurulur: yalnız rakam, 13 hane (ISBN-10 okunursa 13'e çevrilir), denetim hanesi doğrulanmış |
+| `shelfPos` | number | Raftaki sıra (soldan sağa, 1'den). Raf sayımı yazar; `location` değişince silinir (eski raftaki sıra anlamsız kalır) |
 
 ### Yeni koleksiyonlar
 ```
 halls/{hallId}       { name, floor?, description?, color?, order, createdAt, updatedAt }
-shelves/{shelfId}    { code: "A-03", hallId, label?, order, note?, createdAt, updatedAt }
+shelves/{shelfId}    { code: "A-03", hallId, label?, order, note?, createdAt, updatedAt,
+                       pending?: { [anahtar]: { isbn, pos, at } } }   // sayımda okunup kitaba bağlanmamış barkodlar
 books_trash/{bookId} { ...silinen kitabın tam kopyası, deletedAt }
 ```
 - Silme = `books/{id}` → `books_trash/{id}` taşıma, tek `writeBatch` içinde. Geri yükleme tersi.

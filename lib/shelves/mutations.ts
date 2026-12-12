@@ -1,7 +1,7 @@
 'use client';
 // Salon ve raf yazmaları (PRODUCT.md §5.7, DATA.md §5). Kitaplar rafa kimlikle bağlıdır: kod değişse de bağ bozulmaz.
 import { getBackend } from '@/lib/backend';
-import { SERVER_TIME, type WriteOp } from '@/lib/backend/types';
+import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
 import { booksStore, hallsStore, shelvesStore } from '@/lib/books/store';
 import type { Hall, Shelf } from './schema';
 
@@ -40,7 +40,7 @@ export async function deleteShelf(id: string) {
   const ops: WriteOp[] = booksStore
     .all()
     .filter((b) => b.location === id)
-    .map((b) => ({ kind: 'set', col: 'books', id: b.id, data: { location: '', updatedAt: SERVER_TIME }, merge: true }));
+    .map((b) => ({ kind: 'set', col: 'books', id: b.id, data: { location: '', shelfPos: DELETE_FIELD, updatedAt: SERVER_TIME }, merge: true }));
   ops.push({ kind: 'delete', col: 'shelves', id });
   await backend.commit(ops);
 }
