@@ -148,12 +148,12 @@ export function Catalog() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-3 md:px-6 lg:pt-6 xl:px-10">
-      <h1 className="sr-only">Raflar</h1>
+      <h1 className="sr-only">Envanter</h1>
       <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         {desktop ? (
           <aside aria-label="Filtreler" className="sticky top-[88px] hidden max-h-[calc(100dvh-104px)] self-start overflow-y-auto pr-2 lg:block">
             <div className="mb-1 flex items-center justify-between">
-              <h2 className="t-eyebrow text-gold">Süz</h2>
+              <h2 className="t-eyebrow text-gold">Filtreler</h2>
               {nFilters ? (
                 <button type="button" onClick={clearFilters} className="min-h-9 px-1 t-ui-s font-bold text-gold">
                   Temizle

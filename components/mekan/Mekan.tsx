@@ -311,7 +311,7 @@ export function Mekan() {
     <div className="mx-auto max-w-[1200px] px-4 pt-3 md:px-6 lg:pt-8">
       <div className="flex flex-wrap items-end gap-4">
         <div className="mr-auto">
-          <h1 className="t-display-l sr-only text-ink lg:not-sr-only"><DisplayText text="Mekân & Raf" /></h1>
+          <h1 className="t-display-l sr-only text-ink lg:not-sr-only"><DisplayText text="Kütüphane" /></h1>
           {shelves.length ? (
             <p className="mt-1 text-[15px] text-ink-2">
               {single ? '' : `${formatNumber(halls.length)} salon · `}

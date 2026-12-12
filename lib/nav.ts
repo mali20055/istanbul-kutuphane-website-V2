@@ -3,9 +3,9 @@ import { BookOpen, Feather, Home, Map } from 'lucide-react';
 
 export const NAV = [
   { href: '/', label: 'Ana sayfa', icon: Home },
-  { href: '/katalog', label: 'Raflar', icon: BookOpen },
+  { href: '/katalog', label: 'Envanter', icon: BookOpen },
   { href: '/katip', label: 'Kâtip', icon: Feather },
-  { href: '/mekan', label: 'Plan', icon: Map },
+  { href: '/mekan', label: 'Kütüphane', icon: Map },
 ] as const;
 
 export function isActive(pathname: string, href: string) {
@@ -17,12 +17,12 @@ export function isActive(pathname: string, href: string) {
 
 export function pageTitle(pathname: string): string {
   if (pathname === '/') return 'İstanbul Kitaplığı';
-  if (pathname.startsWith('/katalog')) return 'Raflar';
+  if (pathname.startsWith('/katalog')) return 'Envanter';
   if (pathname.startsWith('/panel/duzenle')) return 'Kitabı düzenle';
   if (pathname.startsWith('/kitap/')) return 'Kitap';
   if (pathname.startsWith('/panel/ekle')) return 'Kitap ekle';
   if (pathname.startsWith('/katip')) return 'Kütüphane Kâtibi';
-  if (pathname.startsWith('/mekan')) return 'Mekân & Raf';
+  if (pathname.startsWith('/mekan')) return 'Kütüphane';
   if (pathname.startsWith('/panel/sayim')) return 'Raf sayımı';
   if (pathname.startsWith('/panel')) return 'Yönetim paneli';
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';

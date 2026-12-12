@@ -17,8 +17,8 @@ import { useIsOwner } from '@/lib/auth/AuthProvider';
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
   ['/', 'Arama kutusuna odaklan'],
-  ['G sonra R', 'Raflara git'],
-  ['G sonra P', 'Plana git'],
+  ['G sonra E', 'Envantere git'],
+  ['G sonra M', 'Kütüphaneye git'],
   ['← / →', 'Detayda önceki / sonraki kitap'],
   ['Esc', 'Kapat'],
   ['?', 'Bu listeyi aç'],
@@ -64,8 +64,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       } else if (e.key === 'g' || e.key === 'G') {
         gPressed.current = Date.now();
       } else if (Date.now() - gPressed.current < 1200) {
-        if (e.key === 'r' || e.key === 'R') router.push('/katalog');
-        if (e.key === 'p' || e.key === 'P') router.push('/mekan');
+        if (e.key === 'e' || e.key === 'E') router.push('/katalog');
+        if (e.key === 'm' || e.key === 'M') router.push('/mekan');
         if (e.key === 'k' || e.key === 'K') router.push('/katip');
         gPressed.current = 0;
       }

@@ -13,6 +13,17 @@ export type SmartKey = keyof typeof SMART;
 /** Bakım süzgeçleri: yalnız sahibe gösterilir (K-26). */
 export const OWNER_SMART: SmartKey[] = ['kapak-eksik', 'raf-yok'];
 
+/** Dönem kısayolları (yıl aralığı). 1928: harf devrimi; öncesi eski harfli baskılar. 1400 altı veri hatasıdır. */
+export const ERAS = [
+  { key: 'eski', label: '1928 öncesi', min: 1400, max: 1927 },
+  { key: '1928', label: '1928–1979', min: 1928, max: 1979 },
+  { key: '1980', label: "1980'ler", min: 1980, max: 1989 },
+  { key: '1990', label: "1990'lar", min: 1990, max: 1999 },
+  { key: '2000', label: "2000'ler", min: 2000, max: 2009 },
+  { key: '2010', label: "2010'lar", min: 2010, max: 2019 },
+  { key: '2020', label: "2020'ler", min: 2020, max: 2029 },
+] as const;
+
 export const SIZE_LABEL: Record<SizeClass, string> = { cep: 'Cep (< 18 cm)', orta: 'Orta (18–24 cm)', buyuk: 'Büyük (24–30 cm)', album: 'Albüm (> 30 cm)' };
 
 export type Filters = {
@@ -46,7 +57,8 @@ function matches(b: Book, f: Filters, ctx: FilterContext, skip?: FacetName): boo
   if (skip !== 'sizes' && f.sizes.length && (!b.sizeClass || !f.sizes.includes(b.sizeClass))) return false;
   if (skip !== 'shelves' && f.shelves.length && !f.shelves.includes(b.location)) return false;
   if (skip !== 'tags' && f.tags.length && !b.tags.some((t) => f.tags.includes(keyOf(t)))) return false;
-  if (skip !== 'topics' && f.topics.length && !b.topics.some((t) => f.topics.includes(t))) return false;
+  // Konular daraltır: seçilen konuların hepsini taşıyan kitaplar kalır ("Bizans + Mimari").
+  if (skip !== 'topics' && f.topics.length && !f.topics.every((t) => b.topics.includes(t))) return false;
   if (skip !== 'smart') {
     for (const s of f.smart) if (!smartMatch(b, s, ctx)) return false;
   }
@@ -80,6 +92,8 @@ export type Facets = {
   topics: FacetOption[];
   smart: FacetOption[];
   decades: { decade: number; count: number }[];
+  /** ERAS sırasıyla, yıl süzgeci uygulanmamış kümedeki sayılar. */
+  eras: number[];
   yearRange: [number, number] | null;
 };
 
@@ -120,6 +134,8 @@ export function computeFacets(list: Book[], f: Filters, ctx: FilterContext, shel
     max = Math.max(max, b.year);
   }
   const smartBase = sub('smart');
+  const all = list.filter((b) => matches(b, f, ctx));
+  const eras = ERAS.map((e) => yearsBase.filter((b) => b.year != null && b.year >= e.min && b.year <= e.max).length);
   return {
     authors: tally(sub('authors'), (b) => b.authors.map((a) => ({ key: keyOf(a), label: a }))).sort(byCount),
     publishers: tally(sub('publishers'), (b) => (b.publisher ? [{ key: keyOf(b.publisher), label: b.publisher }] : [])).sort(byCount),
@@ -130,9 +146,11 @@ export function computeFacets(list: Book[], f: Filters, ctx: FilterContext, shel
       collator.compare(a.label, b.label),
     ),
     tags: tally(sub('tags'), (b) => b.tags.map((t) => ({ key: keyOf(t), label: t }))).sort(byCount),
-    topics: tally(sub('topics'), (b) => b.topics.map((t) => ({ key: t, label: t }))).sort(byCount),
+    // Konular VE ile birleştiği için sayılar mevcut sonuç kümesinden: "bunu da seçersen kaç kitap kalır".
+    topics: tally(all, (b) => b.topics.map((t) => ({ key: t, label: t }))).sort(byCount),
     smart: (Object.keys(SMART) as SmartKey[]).map((k) => ({ key: k, label: SMART[k], count: smartBase.filter((b) => smartMatch(b, k, ctx)).length })),
     decades: [...decades].sort((a, b) => a[0] - b[0]).map(([decade, count]) => ({ decade, count })),
+    eras,
     yearRange: Number.isFinite(min) ? [min, max] : null,
   };
 }

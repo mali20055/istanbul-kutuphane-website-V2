@@ -101,7 +101,7 @@ export function Home() {
                 </ButtonLink>
               ) : (
                 <ButtonLink href="/katalog" icon={<BookOpen className="h-4.5 w-4.5" aria-hidden />}>
-                  Kataloğu gez
+                  Envantere göz at
                 </ButtonLink>
               )}
               <ButtonLink href="/katip" variant="secondary" icon={<Feather className="h-4.5 w-4.5" aria-hidden />}>

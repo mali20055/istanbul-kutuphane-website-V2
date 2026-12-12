@@ -141,7 +141,7 @@ function TrashedState({ id }: { id: string }) {
       action={
         <>
           <ButtonLink href="/katalog" variant="ghost">
-            Raflara dön
+            Envantere dön
           </ButtonLink>
           <Button
             loading={busy}
