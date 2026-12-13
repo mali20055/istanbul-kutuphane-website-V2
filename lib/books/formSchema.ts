@@ -5,6 +5,7 @@ import type { Book } from './schema';
 import type { BookInput } from './mutations';
 import { cleanText } from './schema';
 import { DEFAULT_COLLECTION } from './collections';
+import { normalizeIsbn } from './mutations-shared';
 
 const intOrEmpty = (min: number, max: number, msg: string) =>
   z
@@ -18,6 +19,7 @@ const money = z
   .refine((v) => v === '' || parseMoney(v) != null, 'Tutarı 1.250,50 biçiminde yaz.');
 
 export const bookFormSchema = z.object({
+  isbn: z.string().max(40, 'ISBN çok uzun.'),
   title: z.string().trim().min(1, 'Kitap adını yaz.').max(500, 'Kitap adı en fazla 500 karakter olabilir.'),
   authors: z.array(z.string()),
   publisher: z.string().max(300),
@@ -38,6 +40,7 @@ export const bookFormSchema = z.object({
 export type BookFormValues = z.infer<typeof bookFormSchema>;
 
 export const EMPTY_FORM: BookFormValues = {
+  isbn: '',
   title: '',
   authors: [],
   publisher: '',
@@ -56,6 +59,7 @@ const moneyText = (n: number | null) => (n == null ? '' : new Intl.NumberFormat(
 
 export function bookToForm(b: Book): BookFormValues {
   return {
+    isbn: b.isbn,
     title: b.title,
     authors: b.authors.length ? b.authors : b.author ? [b.author] : [],
     publisher: b.publisher,
@@ -76,6 +80,7 @@ export function formToInput(v: BookFormValues, opts: { upper: boolean; topics: s
   const up = (s: string) => (opts.upper ? s.toLocaleUpperCase('tr-TR') : s);
   const authors = v.authors.map(cleanText).filter(Boolean);
   return {
+    isbn: normalizeIsbn(v.isbn),
     title: up(cleanText(v.title)),
     // Yazar listesi değişmediyse özgün yazım (ayraçlarıyla) korunur
     author: opts.authorRaw ?? up(authors.join(', ')),

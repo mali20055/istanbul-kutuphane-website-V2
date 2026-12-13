@@ -31,6 +31,9 @@ import { CoverPicker } from './CoverPicker';
 import { useAllTags } from '@/components/library/TagsDialog';
 import { cn } from '@/lib/utils';
 import { CollectionPicker, initialCollection, rememberCollection } from '@/components/library/CollectionPicker';
+import { IsbnLookup, type ApplyOptions } from './IsbnLookup';
+import { fetchCoverBlob } from '@/lib/isbn-lookup/client';
+import type { IsbnCandidate } from '@/lib/isbn-lookup/sources';
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -106,10 +109,11 @@ export function BookForm({ book }: { book?: Book }) {
   });
   const [startCollection] = useState(() => initialCollection(params.get('koleksiyon')));
   const initial = useMemo(
-    () => (loaded ? bookToForm(loaded) : { ...EMPTY_FORM, collection: startCollection, ...(sayim?.raf && { location: sayim.raf }) }),
+    () => (loaded ? bookToForm(loaded) : { ...EMPTY_FORM, collection: startCollection, ...(sayim?.raf && { location: sayim.raf }), ...(sayim?.isbn && { isbn: sayim.isbn }) }),
     [loaded, sayim, startCollection],
   );
   const busy = useRef(false);
+  const [incoming, setIncoming] = useState<{ blob: Blob; n: number } | null>(null);
 
   useEffect(() => {
     if (!id) void newBookId().then(setId);
@@ -177,7 +181,6 @@ export function BookForm({ book }: { book?: Book }) {
         rememberCollection(input.collection);
         await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null, {
           fields: {
-            ...(sayim?.isbn && { isbn: sayim.isbn }),
             ...(fromSayim?.sira != null && fromSayim.raf && { shelfPos: fromSayim.sira }),
           },
           ops:
@@ -252,6 +255,38 @@ export function BookForm({ book }: { book?: Book }) {
       ),
     [halls, shelves],
   );
+  /** Seçilen baskıyı forma yazar. Yeni kitapta kaynağın değerleri yazılır; düzenlemede yalnız boş alanlar doldurulur. */
+  async function applyCandidate(c: IsbnCandidate, isbn: string, o: ApplyOptions) {
+    const cur = getValues();
+    const canFill = (v: unknown) => mode === 'new' || v === '' || v == null || (Array.isArray(v) && !v.length);
+    const set = <K extends keyof BookFormValues>(k: K, v: BookFormValues[K]) => {
+      if (v === '' || (Array.isArray(v) && !v.length) || !canFill(cur[k])) return;
+      setValue(k, v as never, { shouldDirty: true, shouldValidate: k === 'title' || k === 'year' || k === 'pages' });
+    };
+    // Koleksiyonda zaten geçen yazar/yayınevi varsa onun yazımı kullanılır (aynı kişi iki farklı yazımla çıkmasın).
+    const canon = (opts: Option[], v: string) => opts.find((x) => keyOf(x.label) === keyOf(v))?.label ?? v;
+    setValue('isbn', isbn, { shouldDirty: true });
+    set('title', c.subtitle && !keyOf(c.title).includes(keyOf(c.subtitle)) ? `${c.title}: ${c.subtitle}` : c.title);
+    set('authors', c.authors.map((a) => canon(options.authors, a)));
+    set('publisher', c.publisher ? canon(options.publishers, c.publisher) : '');
+    set('year', c.year ? String(c.year) : '');
+    set('pages', c.pages ? String(c.pages) : '');
+    set('size', c.size);
+    set('description', c.description);
+    toast.success('Bilgiler forma yazıldı. Kaydetmeden önce göz at.');
+    if (!o.withCover) return;
+    for (const url of [c.coverUrl, c.thumbUrl]) {
+      if (!url) continue;
+      try {
+        setIncoming({ blob: await fetchCoverBlob(url), n: Date.now() });
+        return;
+      } catch {
+        // sıradaki boyutu dene
+      }
+    }
+    toast.error('Kapak indirilemedi; kapağı kendin ekleyebilirsin.');
+  }
+
   const yearN = Number(year);
   const yearWarn = year && /^\d+$/.test(year) && (yearN < 1400 || yearN > THIS_YEAR + 1);
   const { ref: titleReg, ...titleField } = register('title');
@@ -292,12 +327,28 @@ export function BookForm({ book }: { book?: Book }) {
 
       <div className="grid gap-8 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
         <div className="md:sticky md:top-24 md:self-start">
-          <CoverPicker cover={cover.state} existing={book} onPicked={cover.set} onClear={cover.clear} onRetry={cover.retry} />
+          <CoverPicker cover={cover.state} existing={book} onPicked={cover.set} onClear={cover.clear} onRetry={cover.retry} incoming={incoming} />
         </div>
 
         <div className="min-w-0 space-y-5">
           <Field label="Koleksiyon" required error={errors.collection?.message} hint="Envanter koleksiyonları ayrı gösterir; İstanbul kitaplarıyla karışmaz.">
             <Controller control={control} name="collection" render={({ field }) => <CollectionPicker id="f-collection" value={field.value} onChange={field.onChange} />} />
+          </Field>
+          <Field label="ISBN" htmlFor="f-isbn" hint="Yaz ya da barkodu okut; Google Books, Open Library, Crossref ve Internet Archive'da aranır. Hangi baskı olduğunu sen seçersin.">
+            <Controller
+              control={control}
+              name="isbn"
+              render={({ field }) => (
+                <IsbnLookup
+                  value={field.value}
+                  onChange={field.onChange}
+                  onApply={(c, isbn, o) => void applyCandidate(c, isbn, o)}
+                  selfId={id}
+                  autoStart={mode === 'new' && !!sayim?.isbn}
+                  hasCover={cover.state.kind === 'ready' || !!(book && book.coverStatus !== 'missing' && book.imageUrl)}
+                />
+              )}
+            />
           </Field>
           <Field label="Kitap adı" required error={errors.title?.message} htmlFor="f-title">
             <input

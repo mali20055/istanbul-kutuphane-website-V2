@@ -6,6 +6,7 @@ import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
 import { booksStore, trashStore } from './store';
 import { refreshBookVector } from '@/lib/katip/client';
 import type { Book } from './schema';
+import { normalizeIsbn } from './mutations-shared';
 
 /** Formdan gelen düzenlenebilir alanlar (uygulama adlarıyla). */
 export type BookInput = {
@@ -23,6 +24,8 @@ export type BookInput = {
   topics: string[];
   /** Koleksiyon anahtarı (K-28). */
   collection: string;
+  /** 13 haneli tiresiz ISBN; geçersiz eski değer olduğu gibi (K-29). */
+  isbn: string;
 };
 
 const FIELD_MAP: Record<keyof BookInput, string> = {
@@ -39,6 +42,7 @@ const FIELD_MAP: Record<keyof BookInput, string> = {
   tags: 'tags',
   topics: 'categories',
   collection: 'collection',
+  isbn: 'isbn',
 };
 
 function same(a: unknown, b: unknown) {
@@ -72,6 +76,7 @@ export function bookToInput(b: Book): BookInput {
     tags: b.tags,
     topics: b.topics,
     collection: b.collection,
+    isbn: normalizeIsbn(b.isbn),
   };
 }
 
@@ -90,7 +95,6 @@ export async function addBook(
   const data: Record<string, unknown> = {
     ...diffBook(null, input),
     id,
-    isbn: '',
     imageUrl: cover?.imageUrl ?? '',
     thumbUrl: cover?.thumbUrl ?? '',
     coverPath: cover?.coverPath ?? '',
