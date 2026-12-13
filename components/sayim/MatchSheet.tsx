@@ -9,6 +9,7 @@ import { quickSearch } from '@/lib/search/useQuickSearch';
 import { useIndexVersion } from '@/lib/search/index-store';
 import { formatIsbn, isbnKey } from '@/lib/isbn';
 import { lookupIsbn, type IsbnInfo } from '@/lib/sayim/lookup';
+import { SOURCE_LABEL } from '@/lib/isbn-lookup/sources';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { Cover } from '@/components/book/Cover';
@@ -188,7 +189,7 @@ export function MatchSheet({
         </label>
         {info && (
           <p className="t-ui-s text-ink-2">
-            <span className="text-muted">{info.source === 'google' ? 'Google Books' : 'Open Library'}: </span>
+            <span className="text-muted">{SOURCE_LABEL[info.source]}: </span>
             {info.title}
             {info.authors.length > 0 && ` · ${info.authors.join(', ')}`}
             {info.year && ` · ${info.year}`}

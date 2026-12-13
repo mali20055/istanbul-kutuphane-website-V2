@@ -79,6 +79,7 @@ Android'deki "atomik yazma" fikri korunur, web'e uyarlanır:
 
 | Alan | Bileşen | Kurallar |
 |---|---|---|
+| ISBN | metin + "Okut" (kamera) + "Bilgileri getir" | K-29: geçerli ISBN girilince Google Books, Open Library, Crossref, Internet Archive'a aynı anda sorulur; bulunan baskılar listelenir, kullanıcı seçtiğini forma yazdırır (kapak isteğe bağlı). Kitaplıkta aynı ISBN varsa uyarı. Kayıtta 13 hane tiresiz |
 | **Kitap adı*** | metin, büyük | Zorunlu, 1–500 karakter. Yazarken mükerrer kontrolü (§6) |
 | Yazar(lar) | çoklu değer girişi (çip) + otomatik tamamlama | Mevcut 1.587 yazardan öneri (katlanmış arama). Enter/virgül yeni yazar. Kayıtta `author` alanına ", " ile birleştirilir |
 | Yayınevi | otomatik tamamlamalı metin | Mevcut 941 yayınevinden öneri, sayılarıyla. Yeni değer serbest |

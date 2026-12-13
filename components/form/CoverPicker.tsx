@@ -40,7 +40,10 @@ export function CoverPicker({
   onPicked,
   onClear,
   onRetry,
+  incoming,
 }: {
+  /** ISBN sorgusundan gelen kapak: kırpma penceresinde açılır (K-29). */
+  incoming?: { blob: Blob; n: number } | null;
   cover: CoverState;
   existing?: Book | null;
   onPicked: (enc: Encoded) => void;
@@ -68,6 +71,12 @@ export function CoverPicker({
       setBusy(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (!incoming) return;
+    const t = setTimeout(() => void accept(incoming.blob), 0);
+    return () => clearTimeout(t);
+  }, [incoming, accept]);
 
   // Tüm sayfa bırakma hedefi + yapıştırma
   useEffect(() => {
