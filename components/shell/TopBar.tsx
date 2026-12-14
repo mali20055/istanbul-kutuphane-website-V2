@@ -31,12 +31,19 @@ export function TopBar() {
                 href={n.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex items-center px-3 font-sans text-[15px] font-medium transition-colors',
+                  'group relative flex items-center px-3 font-sans text-[15px] font-medium transition-colors',
                   active ? 'text-gold' : 'text-ink-2 hover:text-ink',
                 )}
               >
                 {n.label}
-                {active ? <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-gold" aria-hidden /> : null}
+                {/* Altın çizgi: etkin sekmede dolu; üzerine gelince ortadan yanlara açılır */}
+                <span
+                  className={cn(
+                    'absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-gold transition-transform duration-300 ease-[var(--ease-quill)] motion-reduce:transition-none',
+                    active ? 'scale-x-100' : 'scale-x-0 opacity-50 group-hover:scale-x-100',
+                  )}
+                  aria-hidden
+                />
               </Link>
             );
           })}

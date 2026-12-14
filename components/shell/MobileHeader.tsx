@@ -22,7 +22,7 @@ export function MobileHeader() {
             type="button"
             onClick={() => (window.history.length > 1 ? router.back() : router.push('/katalog'))}
             aria-label="Geri"
-            className="grid h-11 w-11 place-items-center rounded-m text-ink-2"
+            className="grid h-11 w-11 place-items-center rounded-m text-ink-2 active:bg-card"
           >
             <ChevronLeft className="h-6 w-6" aria-hidden />
           </button>
@@ -35,16 +35,16 @@ export function MobileHeader() {
           {pageTitle(pathname)}
         </p>
         {!pathname.startsWith('/katalog') ? (
-          <button type="button" onClick={() => openSearch(true)} aria-label="Ara" className="grid h-11 w-11 place-items-center rounded-m text-ink-2">
+          <button type="button" onClick={() => openSearch(true)} aria-label="Ara" className="grid h-11 w-11 place-items-center rounded-m text-ink-2 active:bg-card">
             <Search className="h-5.5 w-5.5" aria-hidden />
           </button>
         ) : null}
         {owner && !pathname.startsWith('/panel') ? (
-          <Link href="/panel" aria-label="Yönetim paneli" className="grid h-11 w-11 place-items-center rounded-m text-ink-2">
+          <Link href="/panel" aria-label="Yönetim paneli" className="grid h-11 w-11 place-items-center rounded-m text-ink-2 active:bg-card">
             <LayoutDashboard className="h-5.5 w-5.5" aria-hidden />
           </Link>
         ) : null}
-        <Link href="/ayarlar" aria-label="Ayarlar" className="grid h-11 w-11 place-items-center rounded-m text-ink-2">
+        <Link href="/ayarlar" aria-label="Ayarlar" className="grid h-11 w-11 place-items-center rounded-m text-ink-2 active:bg-card">
           <Settings className="h-5.5 w-5.5" aria-hidden />
         </Link>
       </div>

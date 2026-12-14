@@ -12,6 +12,7 @@ import { addShelves } from '@/lib/shelves/mutations';
 import { useIsDesktop } from '@/lib/hooks/useMediaQuery';
 import { formatNumber } from '@/lib/format/number';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 import {
   PRESETS,
   clone,
@@ -596,16 +597,26 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
 
 function Shell({ hall, halls, onHall, dirty, actions, children }: { hall: Hall | null; halls: Hall[]; onHall: (id: string) => void; dirty: boolean; actions?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pt-3 md:px-6 lg:pt-8">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="mr-auto">
-          <Link href="/panel" className="t-eyebrow text-gold hover:text-gold-bright">
-            Panel
-          </Link>
-          <h1 className="mt-1 font-display text-[34px] font-bold leading-tight text-ink md:text-[44px]">Kütüphane planı</h1>
-          <Link href="/panel/plan/demo" className="inline-flex min-h-11 items-center gap-1.5 t-ui-s font-bold text-gold hover:text-gold-bright">
+    <>
+      <PageHead
+        id="plan"
+        title="Kütüphane planı"
+        word={WORDS.plan}
+        plate="vavassore"
+        back={{ href: '/panel', label: 'Panel' }}
+        inner="max-w-[1400px] px-4 md:px-6"
+        lede={
+          <Link href="/panel/plan/demo" className="inline-flex min-h-11 items-center gap-1.5 font-sans t-ui-s font-bold text-gold hover:text-gold-bright">
             <PlayCircle className="h-4 w-4" aria-hidden /> Yerleştirme animasyonu demosu
           </Link>
+        }
+        actions={
+          <div className="flex items-center gap-1.5">
+            {dirty ? <span className="mr-1 t-ui-s text-amber">Kaydedilmedi</span> : null}
+            {actions}
+          </div>
+        }
+      >
           {halls.length > 1 ? (
             <label className="mt-1 flex items-center gap-2 t-ui text-ink-2">
               Salon
@@ -625,14 +636,9 @@ function Shell({ hall, halls, onHall, dirty, actions, children }: { hall: Hall |
               </select>
             </label>
           ) : null}
-        </div>
-        <div className="flex items-center gap-1.5">
-          {dirty ? <span className="mr-1 t-ui-s text-amber">Kaydedilmedi</span> : null}
-          {actions}
-        </div>
-      </div>
-      {children}
-    </div>
+      </PageHead>
+      <div className="mx-auto max-w-[1400px] px-4 md:px-6">{children}</div>
+    </>
   );
 }
 

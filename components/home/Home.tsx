@@ -16,7 +16,6 @@ import { Book3D } from '@/components/book/Book3D';
 import { AuthorText, useDisplay } from '@/components/book/Text';
 import { ButtonLink } from '@/components/ui/Button';
 import { Odometer } from '@/components/ui/Odometer';
-import { VarakLine } from '@/components/ornament/VarakLine';
 import { InstallCard } from '@/components/pwa/InstallCard';
 import { SearchReveal } from './SearchReveal';
 import { ShelfStrip } from './ShelfStrip';
@@ -255,7 +254,6 @@ export function Home() {
         <div className="mt-10 max-w-xl">
           <InstallCard />
         </div>
-        <VarakLine withSeal className="mx-auto mt-16 max-w-xs" />
       </div>
     </div>
   );

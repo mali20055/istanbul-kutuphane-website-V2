@@ -22,7 +22,7 @@ export function BottomTabs() {
                 href={n.href}
                 aria-current={isActive(pathname, n.href) ? 'page' : undefined}
                 className={cn(
-                  'flex h-full flex-col items-center justify-center gap-1 font-sans text-[12px] font-medium',
+                  'flex h-full flex-col items-center justify-center gap-1 font-sans text-[12px] font-medium transition-[color,transform] duration-150 active:scale-95 motion-reduce:active:scale-100',
                   isActive(pathname, n.href) ? 'text-gold' : 'text-ink-2',
                 )}
               >

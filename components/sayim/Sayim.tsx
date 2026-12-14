@@ -13,6 +13,7 @@ import { useScanner } from './useScanner';
 import { ScanSession } from './ScanSession';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 const LAST_KEY = 'sayim:sonRaf';
 
@@ -71,7 +72,9 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
 
   if (status.phase === 'ready' && shelves.length === 0) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-10">
+      <>
+      <PageHead id="sayim" title="Raf sayımı" word={WORDS.sayim} plate="fatih" inner="max-w-xl px-4" lede="Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır." />
+      <div className="mx-auto max-w-xl px-4 pb-10">
         <EmptyState
           title="Önce rafları tanımla"
           glyph={<ScanBarcode className="h-12 w-12" aria-hidden />}
@@ -80,6 +83,7 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
           Sayım raf raf yapılır. Mekân sayfasında salonları ve rafları kodlarıyla (A-01, A-02…) ekle, sonra buraya dön.
         </EmptyState>
       </div>
+      </>
     );
   }
 
@@ -105,12 +109,9 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pt-4 pb-10">
-      <header>
-        <p className="t-ui-s tracking-[.16em] text-gold uppercase">Raf sayımı</p>
-        <h1 className="mt-1 font-display text-[34px] leading-tight text-ink">Hangi raftasın?</h1>
-        <p className="mt-1 t-ui text-ink-2">Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır.</p>
-      </header>
+    <>
+    <PageHead id="sayim" title="Raf sayımı" word={WORDS.sayim} plate="fatih" inner="max-w-xl px-4" lede="Hangi raftasın? Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır." />
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-10">
 
       <div className="rounded-l border border-line bg-raised p-4">
         <div className="flex items-baseline justify-between t-ui-s text-ink-2">
@@ -182,6 +183,7 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
         </Link>
       </p>
     </div>
+    </>
   );
 }
 

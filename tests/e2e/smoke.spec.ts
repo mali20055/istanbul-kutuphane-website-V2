@@ -60,6 +60,18 @@ test('yönetim paneli ve eski ekleme adresi parola ekranına yönlenir', async (
   expect(errors, 'konsol hatası olmamalı').toEqual([]);
 });
 
+test('olmayan sayfa: kendi 404 ekranı, iki yol önerir (K-36)', async ({ page }) => {
+  const errors = collectErrors(page);
+  const res = await page.goto('/olmayan-bir-sayfa');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: 'Bu sokak haritada yok.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ana sayfaya dön' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Envanterde ara' })).toBeVisible();
+  await noOverflow(page);
+  // Belgenin kendisi 404 döner; tarayıcı bunu konsola yazar. Başka hata olmamalı.
+  expect(errors.filter((e) => !/status of 404/.test(e)), 'konsol hatası olmamalı').toEqual([]);
+});
+
 test('noindex ve güvenlik başlıkları', async ({ request }) => {
   for (const path of ['/', '/giris']) {
     const res = await request.get(path);

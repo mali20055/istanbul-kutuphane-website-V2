@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, EB_Garamond, Cinzel, Alegreya_Sans } from 'next/font/google';
+import { Cormorant_Garamond, EB_Garamond, Cinzel, Alegreya_Sans, Amiri } from 'next/font/google';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { AuthProvider } from '@/lib/auth/AuthProvider';
 import { THEME_SCRIPT } from '@/lib/settings-script';
@@ -24,6 +24,8 @@ const alegreya = Alegreya_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400'
 // Cinzel latin-ext: İ, Ş, Ğ büyük harfleri (DESIGN.md §12).
 // Ana sayfa açılışındaki Yunanca (εἰς τὴν Πόλιν, K-35). Ön yükleme yok: yalnız Yunanca harf görünen sayfada indirilir.
 const greek = EB_Garamond({ subsets: ['greek', 'greek-ext'], weight: ['500'], style: ['normal'], variable: '--font-greek', display: 'swap', preload: false });
+// Sayfa başlıklarındaki Osmanlıca sözler (K-36: كاتب, كتبخانه…). Ön yükleme yok: yalnız Arap harfi görünen sayfada indirilir.
+const arabic = Amiri({ subsets: ['arabic'], weight: ['400'], style: ['normal'], variable: '--font-arabic', display: 'swap', preload: false });
 const cinzel = Cinzel({ subsets: ['latin', 'latin-ext'], weight: ['600', '700'], variable: '--font-cinzel', display: 'swap' });
 
 // Kişisel, parolalı kitaplık: arama motorlarına kapalı (ARCHITECTURE.md §4).
@@ -59,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="tr"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${ebGaramond.variable} ${alegreya.variable} ${cinzel.variable} ${greek.variable}`}
+      className={`${cormorant.variable} ${ebGaramond.variable} ${alegreya.variable} ${cinzel.variable} ${greek.variable} ${arabic.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

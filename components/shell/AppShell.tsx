@@ -13,6 +13,7 @@ import { useSettingsEffect } from './useSettingsEffect';
 import { Finder } from '@/components/search/Finder';
 import { GateReveal } from '@/components/gate/GateReveal';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
+import { Colophon } from './Colophon';
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
@@ -23,6 +24,8 @@ const SHORTCUTS: [string, string][] = [
   ['Esc', 'Kapat'],
   ['?', 'Bu listeyi aç'],
 ];
+
+const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan');
 
 function typingTarget(t: EventTarget | null) {
   const el = t as HTMLElement | null;
@@ -88,6 +91,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SyncErrorBanner />
       <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
         {children}
+        {/* Künye: araç ekranlarında (Kâtip sohbeti, raf sayımı, 3D plan) değil, okunan sayfalarda */}
+        {quiet(pathname) ? null : <Colophon />}
       </main>
       <BottomTabs />
       <Finder />

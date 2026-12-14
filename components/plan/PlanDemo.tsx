@@ -2,7 +2,6 @@
 // Rafa yerleştirme animasyonu demosu (K-32). Rastgele bir kitap rastgele bir göze "atanır" ve 3D'de canlandırılır.
 // Hiçbir şey kaydedilmez: eklenen kitaplar yalnız bu sayfanın belleğinde durur, sayfadan çıkınca silinir.
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LibraryBig, ListVideo, Play, RotateCcw, Shuffle } from 'lucide-react';
 import { useBooks, useHalls, useSyncStatus } from '@/lib/books/store';
@@ -15,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Cover } from '@/components/book/Cover';
 import { cn } from '@/lib/utils';
 import type { Plan3DControl } from './Plan3D';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 const Plan3D = dynamic(() => import('./Plan3D').then((m) => m.Plan3D), {
   ssr: false,
@@ -145,26 +145,25 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
   const added = [...extra.values()].reduce((n, l) => n + l.length, 0);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-3 md:px-6 lg:pt-8">
-      <nav aria-label="Konum" className="t-eyebrow text-gold">
-        <Link href="/panel" className="hover:text-gold-bright">
-          Panel
-        </Link>
-        <span className="mx-1.5 text-muted" aria-hidden>
-          /
-        </span>
-        <Link href="/panel/plan" className="hover:text-gold-bright">
-          Kütüphane planı
-        </Link>
-      </nav>
-      <h1 className="mt-1 font-display text-[34px] font-bold leading-tight text-ink md:text-[44px]">Rafa yerleştirme: animasyon demosu</h1>
-      <p className="mt-1 max-w-[70ch] text-[15px] text-ink-2">
-        Bir kitaba raf konumu atandığında 3D planda ne olacağını dene. Varsayılan “Kırmızı işaret”; diğerleri karşılaştırma için duruyor.{' '}
-        <strong className="text-ink">Demo: hiçbir şey kaydedilmez.</strong>
-        {sample ? ' Henüz kayıtlı planın olmadığı için örnek plan kullanılıyor.' : ''}
-      </p>
+    <>
+    <PageHead
+      id="plan-demo"
+      title="Rafa yerleştirme"
+      word={WORDS.plan}
+      plate="vavassore"
+      back={{ href: '/panel/plan', label: 'Kütüphane planı' }}
+      inner="max-w-[1400px] px-4 md:px-6"
+      lede={
+        <>
+          Bir kitaba raf konumu atandığında 3D planda ne olacağını dene. Varsayılan “Kırmızı işaret”; diğerleri karşılaştırma için duruyor.{' '}
+          <strong className="text-ink">Demo: hiçbir şey kaydedilmez.</strong>
+          {sample ? ' Henüz kayıtlı planın olmadığı için örnek plan kullanılıyor.' : ''}
+        </>
+      }
+    />
+    <div className="mx-auto max-w-[1400px] px-4 pb-16 md:px-6">
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div ref={stage} className="relative scroll-mt-20 lg:sticky lg:top-20 lg:self-start">
           <Plan3D plan={plan} fills={merged} onReady={setControl} label="Yerleştirme animasyonu demosu: 3D kütüphane" className="h-[52vh] min-h-[340px] w-full lg:h-[calc(100vh-6.5rem)] lg:max-h-[780px]" />
           {playing ? (
@@ -318,5 +317,6 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
         </div>
       </div>
     </div>
+    </>
   );
 }

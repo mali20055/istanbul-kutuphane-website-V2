@@ -34,6 +34,7 @@ import { CollectionPicker, initialCollection, rememberCollection } from '@/compo
 import { IsbnLookup, type ApplyOptions } from './IsbnLookup';
 import { fetchCoverBlob } from '@/lib/isbn-lookup/client';
 import type { IsbnCandidate } from '@/lib/isbn-lookup/sources';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -292,6 +293,17 @@ export function BookForm({ book }: { book?: Book }) {
   const { ref: titleReg, ...titleField } = register('title');
 
   return (
+    <>
+    {/* Telefonda doğrudan kapak ve alanlar: başlığı üst çubuk söyler; geniş ekranda sayfa başlığı (K-36) */}
+    <PageHead
+      id={mode === 'new' ? 'ekle' : 'duzenle'}
+      className="max-lg:hidden"
+      title={mode === 'new' ? 'Kitap ekle' : 'Kitabı düzenle'}
+      word={mode === 'new' ? WORDS.ekle : WORDS.duzenle}
+      plate="kasimpasa"
+      inner="max-w-[1200px] px-4 md:px-6"
+      actions={savedSeal ? <Semse key={savedSeal} className="anim-seal h-10 w-10 text-gold" /> : undefined}
+    />
     <form
       ref={formRef}
       noValidate
@@ -299,12 +311,9 @@ export function BookForm({ book }: { book?: Book }) {
         e.preventDefault();
         void submit(false);
       }}
-      className="mx-auto max-w-[1200px] px-4 pb-28 pt-4 md:px-6 md:pt-8 lg:pb-10"
+      className="mx-auto max-w-[1200px] px-4 pb-28 pt-4 md:px-6 md:pt-8 lg:pb-10 lg:pt-2"
     >
-      <div className="mb-6 flex items-center gap-4 max-lg:sr-only">
-        <h1 className="t-display-l flex-1 text-ink">{mode === 'new' ? 'Kitap ekle' : 'Kitabı düzenle'}</h1>
-        {savedSeal ? <Semse key={savedSeal} className="anim-seal h-10 w-10 text-gold" /> : null}
-      </div>
+      <h1 className="sr-only lg:hidden">{mode === 'new' ? 'Kitap ekle' : 'Kitabı düzenle'}</h1>
       {sayim && (
         <p className="mb-5 rounded-m border border-gold/40 bg-gold/8 px-4 py-3 t-ui text-ink-2">
           Raf sayımından geldin.
@@ -546,5 +555,6 @@ export function BookForm({ book }: { book?: Book }) {
         />
       ) : null}
     </form>
+    </>
   );
 }

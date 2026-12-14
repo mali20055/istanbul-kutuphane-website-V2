@@ -11,6 +11,7 @@ import { ChevronDown, ScrollText } from 'lucide-react';
 import { useCeremony, useFinePointer, useReducedMotion } from '@/lib/motion';
 import { InkText } from '@/components/ui/InkText';
 import { NameStory } from './NameStory';
+import { useLamp, usePlate, VAVASSORE } from '@/lib/plate';
 
 const GREEK = 'εἰς τὴν Πόλιν';
 const LATIN = 'eis tēn polin';
@@ -137,59 +138,9 @@ export function NameHero({ eyebrow, children }: { eyebrow: ReactNode; children?:
     if (phase === 'done') flyLayer.current?.replaceChildren();
   }, [phase]);
 
-  // Gravür: sayfa çizildikten sonra, tarayıcının desteklediği biçim ve ekrana uygun boyutla
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    let off = false;
-    const start = async () => {
-      // 1×1 AVIF (sharp ile üretildi): çözülebiliyorsa AVIF, yoksa WebP
-      const avif = await canDecode('data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAAB0AAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAAlbWRhdBIACgc4AAaQENBpMhAZQmMEwAA0AACQQM6Xt10S');
-      const big = window.innerWidth * Math.min(2, window.devicePixelRatio || 1) > 1300;
-      const url = avif ? `/img/vavassore-${big ? 2000 : 1000}.avif` : '/img/vavassore-1000.webp';
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = url;
-      await img.decode().catch(() => {});
-      if (off) return;
-      el.style.setProperty('--map', `url("${url}")`);
-      el.dataset.map = 'ready';
-    };
-    // Safari'de requestIdleCallback yok
-    const idle = 'requestIdleCallback' in window;
-    const id = idle ? window.requestIdleCallback(() => void start(), { timeout: 1200 }) : window.setTimeout(() => void start(), 400);
-    return () => {
-      off = true;
-      if (idle) window.cancelIdleCallback(id);
-      else clearTimeout(id);
-    };
-  }, []);
-
-  // Kandil: fareyle imleci izler (rAF ile); dokunmatikte CSS'teki yavaş gezinti
-  useEffect(() => {
-    const el = root.current;
-    if (!el || !fine || reduce) return;
-    let raf = 0;
-    let x = 0;
-    let y = 0;
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      x = ((e.clientX - r.left) / r.width) * 100;
-      y = ((e.clientY - r.top) / r.height) * 100;
-      if (!raf)
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          el.style.setProperty('--lx', `${x.toFixed(1)}%`);
-          el.style.setProperty('--ly', `${y.toFixed(1)}%`);
-          el.dataset.lamp = 'hand';
-        });
-    };
-    el.addEventListener('pointermove', onMove);
-    return () => {
-      el.removeEventListener('pointermove', onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, [fine, reduce]);
+  // Gravür (boşta yüklenir) ve kandil (fareyle imleci izler; dokunmatikte CSS'teki yavaş gezinti)
+  usePlate(root, VAVASSORE, '--map', 'map');
+  useLamp(root, fine && !reduce);
 
   const at = (p: Phase) => ORDER.indexOf(phase) >= ORDER.indexOf(p);
 
@@ -277,13 +228,3 @@ export function NameHero({ eyebrow, children }: { eyebrow: ReactNode; children?:
 }
 
 const ORDER: Phase[] = ['greek', 'latin', 'mark', 'fly', 'done'];
-
-function canDecode(src: string): Promise<boolean> {
-  return new Promise((res) => {
-    const i = new Image();
-    i.onload = () => res(i.width > 0);
-    i.onerror = () => res(false);
-    i.src = src;
-  });
-}
-

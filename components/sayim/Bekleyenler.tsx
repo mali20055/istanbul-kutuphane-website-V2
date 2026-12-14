@@ -1,10 +1,9 @@
 'use client';
 // Rafın başında eşleştirilemeyip "Sonra eşleştir" denen okutmalar. Bilgisayarda ya da telefonda sakin kafayla
 // tek tek bağlanır; okutulduğu andaki sıra korunur.
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, Link2, Trash2 } from 'lucide-react';
+import { Link2, Trash2 } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { useHalls, useShelves } from '@/lib/books/store';
 import type { PendingScan, Shelf } from '@/lib/shelves/schema';
@@ -15,6 +14,7 @@ import { MatchSheet, type MatchRequest } from './MatchSheet';
 import { IsbnClash } from './IsbnClash';
 import { Button, IconButton } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 type Item = PendingScan & { shelf: Shelf };
 
@@ -67,21 +67,11 @@ export function Bekleyenler() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pt-4 pb-12">
-      <header className="flex items-start gap-2">
-        <Link href="/panel/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf sayımına dön">
-          <ArrowLeft className="h-5 w-5" aria-hidden />
-        </Link>
-        <div>
-          <p className="t-ui-s tracking-[.16em] text-gold uppercase">Raf sayımı</p>
-          <h1 className="mt-1 font-display text-[32px] leading-tight text-ink">Eşleşme bekleyenler</h1>
-          <p className="mt-1 t-ui text-ink-2">
-            {total
+    <>
+    <PageHead id="bekleyenler" title="Eşleşme bekleyenler" word={WORDS.sayim} plate="fatih" back={{ href: '/panel/sayim', label: 'Raf sayımı' }} inner="max-w-2xl px-4" lede={total
               ? `${formatNumber(total)} okutma bir kitaba bağlanmayı bekliyor. Her birinin raftaki sırası ayrıldı.`
-              : 'Bekleyen okutma yok.'}
-          </p>
-        </div>
-      </header>
+              : 'Bekleyen okutma yok.'} />
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-12">
 
       {total === 0 ? (
         <EmptyState title="Hepsi eşleşti">Rafın başında “Sonra eşleştir” dediğin okutmalar burada birikir.</EmptyState>
@@ -129,5 +119,6 @@ export function Bekleyenler() {
         onCancel={() => setClash(null)}
       />
     </div>
+    </>
   );
 }
