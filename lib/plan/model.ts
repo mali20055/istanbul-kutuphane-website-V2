@@ -14,7 +14,11 @@
 export type PieceKind = 'cabinet' | 'door';
 export type Rot = 0 | 90 | 180 | 270;
 
-export type Cell = { h: number; void?: boolean; code?: string };
+/**
+ * Göz. `rows: 2`: gözde iki sıra kitap var; ön sıra yerde, arka sıra bir yükseltici üstünde daha geride
+ * (yer kazanmak için). Arka sıranın kodu ön sıranın kodu + "/2" (ör. A1-1/2); `code2` ile elle verilebilir.
+ */
+export type Cell = { h: number; void?: boolean; code?: string; rows?: 2; code2?: string };
 export type Col = { w: number; cells: Cell[] };
 export type Band = { h: number; cols: Col[] };
 export type Face = { bands: Band[] };
@@ -79,6 +83,11 @@ function readFace(v: unknown): Face | null {
             if (r.void === true) cell.void = true;
             const code = str(r.code, 24);
             if (code) cell.code = code;
+            if (r.rows === 2 && !cell.void) {
+              cell.rows = 2;
+              const code2 = str(r.code2, 24);
+              if (code2) cell.code2 = code2;
+            }
             return cell;
           })
         : [];
@@ -160,13 +169,18 @@ export type CellBox = {
   code: string;
   auto: string;
   void: boolean;
+  /** Gözdeki sıra: 1 ön (yerde), 2 arka (yükseltilmiş). `rows` gözdeki sıra sayısı. */
+  row: 1 | 2;
+  rows: 1 | 2;
 };
 
 const sum = (a: number[]) => a.reduce((s, v) => s + v, 0);
 
 /** Yüzün gözlerini yüz düzlemine yerleştirir (genişlik W, yükseklik H; oranlar göreli). */
-export function layoutFace(f: Face, W: number, H: number): Omit<CellBox, 'side' | 'code' | 'auto'>[] {
-  const out: Omit<CellBox, 'side' | 'code' | 'auto'>[] = [];
+type RawBox = Omit<CellBox, 'side' | 'code' | 'auto' | 'row' | 'rows'>;
+
+export function layoutFace(f: Face, W: number, H: number): RawBox[] {
+  const out: RawBox[] = [];
   const bh = sum(f.bands.map((b) => b.h)) || 1;
   let y = 0;
   f.bands.forEach((b, bi) => {
@@ -227,8 +241,14 @@ export function planCells(plan: Plan): Map<string, CellBox[]> {
           const n = r.void ? 0 : (levelInCol.get(key) ?? 0) + 1;
           if (!r.void) levelInCol.set(key, n);
           const auto = r.void ? '' : `${zone}${colOffset + r.col + 1}-${levelStart[r.band] + n}`;
-          const manual = f.bands[r.band].cols[r.col].cells[r.cell].code;
-          boxes.push({ ...r, side, auto, code: r.void ? '' : manual ? normCode(manual) : auto });
+          const cell = f.bands[r.band].cols[r.col].cells[r.cell];
+          const code = r.void ? '' : cell.code ? normCode(cell.code) : auto;
+          const rows = cell.rows === 2 && !r.void ? 2 : 1;
+          boxes.push({ ...r, side, auto, code, row: 1, rows });
+          if (rows === 2) {
+            const auto2 = `${code}/2`;
+            boxes.push({ ...r, side, auto: auto2, code: cell.code2 ? normCode(cell.code2) : auto2, row: 2, rows });
+          }
         }
         colOffset += faceColumns(f);
       }

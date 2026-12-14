@@ -1,7 +1,7 @@
 'use client';
 // Dolap yüzü düzenleyici (K-30): önden görünüş. Göze dokun, sonra böl / birleştir / boşluk yap.
 // Bölge (yatay kuşak) her biri kendi sütun düzenine sahip: "altta iki sütun, üstte birleşik tek sütun".
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useId, useRef, type CSSProperties, type ReactNode } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import type { CellBox, Face, Piece } from '@/lib/plan/model';
 import {
@@ -14,12 +14,14 @@ import {
   removeColumn,
   setBandLevels,
   setCellCode,
+  setCellCode2,
   setColumnCount,
   setLevelCount,
   setSize,
   splitBand,
   splitCell,
   splitColumn,
+  toggleRows,
   toggleVoid,
   type CellPath,
 } from '@/lib/plan/ops';
@@ -46,11 +48,13 @@ export function FaceEditor({
   /** Raf koduna göre kitap sayısı. */
   counts?: Map<string, number>;
   onPath: (p: CellPath | null) => void;
-  onChange: (f: Face, path: CellPath | null) => void;
+  /** `key`: art arda gelen değişiklikler (tahta sürükleme) tek geri alma adımı olsun diye. */
+  onChange: (f: Face, path: CellPath | null, key?: string) => void;
 }) {
   const f = (side === 'front' ? piece.front : piece.back) ?? piece.front;
   const sel = path ? clampPath(f, path) : null;
-  const codeAt = new Map(boxes.filter((b) => b.side === side).map((b) => [`${b.band}:${b.col}:${b.cell}`, b]));
+  const codeAt = new Map(boxes.filter((b) => b.side === side && b.row === 1).map((b) => [`${b.band}:${b.col}:${b.cell}`, b]));
+  const code2At = new Map(boxes.filter((b) => b.side === side && b.row === 2).map((b) => [`${b.band}:${b.col}:${b.cell}`, b]));
   const maxCols = Math.max(...f.bands.map((b) => b.cols.length));
   const levels = f.bands.reduce((s, b) => s + Math.max(...b.cols.map((c) => c.cells.length)), 0);
   const apply = (next: Face, p: CellPath | null = sel) => onChange(next, p ? clampPath(next, p) : null);
@@ -66,52 +70,90 @@ export function FaceEditor({
   const c = sel && b ? b.cols[sel.col] : null;
   const k = sel && c ? c.cells[sel.cell] : null;
   const box = sel ? codeAt.get(`${sel.band}:${sel.col}:${sel.cell}`) : undefined;
+  const box2 = sel ? code2At.get(`${sel.band}:${sel.col}:${sel.cell}`) : undefined;
+
+  // Raf tahtası sürükleme: başlangıçtaki yüzden hesaplanır, yalnız iki komşu göz/sütun/bölge değişir.
+  const dragKey = (what: string) => `board-${piece.id}-${side}-${what}`;
+  const cellBoard = (bi: number, ci: number, ki: number) => () => {
+    const f0 = f;
+    const start = cellH({ band: bi, col: ci, cell: ki });
+    const total = bandH(bi);
+    return (d: number) => onChange(setSize(f0, { band: bi, col: ci, cell: ki }, 'cell', start + d, total), sel, dragKey(`c${bi}.${ci}.${ki}`));
+  };
+  const colBoard = (bi: number, ci: number) => () => {
+    const f0 = f;
+    const start = colW(bi, ci);
+    return (d: number) => onChange(setSize(f0, { band: bi, col: ci, cell: 0 }, 'col', start + d, piece.w), sel, dragKey(`v${bi}.${ci}`));
+  };
+  const bandBoard = (bi: number) => () => {
+    const f0 = f;
+    const start = bandH(bi);
+    return (d: number) => onChange(setSize(f0, { band: bi, col: 0, cell: 0 }, 'band', start + d, piece.h), sel, dragKey(`b${bi}`));
+  };
 
   return (
     <div>
       <div className="overflow-x-auto pb-1">
         <div
-          className="mx-auto flex flex-col-reverse gap-[3px] rounded-s border-[5px] border-[#5a3a22] bg-[#5a3a22] p-0"
-          style={{ aspectRatio: `${piece.w} / ${piece.h}`, minWidth: `${Math.max(maxCols * 48, 260)}px`, minHeight: `${Math.max(levels * 42, 160)}px`, maxHeight: '62vh' }}
+          className="mx-auto flex flex-col-reverse rounded-s border-[5px] border-[#5a3a22] bg-[#5a3a22] p-0"
+          style={{ aspectRatio: `${piece.w} / ${piece.h}`, minWidth: `${Math.max(maxCols * 48, 260)}px`, minHeight: `${Math.max(levels * 44, 160)}px`, maxHeight: '62vh' }}
           role="grid"
           aria-label={`${side === 'front' ? 'Ön' : 'Arka'} yüz: ${f.bands.length} bölge`}
         >
           {f.bands.map((band, bi) => (
-            <div key={bi} className={cn('flex gap-[3px]', sel?.band === bi && 'outline outline-2 outline-offset-1 outline-gold/40')} style={{ flex: `${band.h} 1 0` }}>
-              {band.cols.map((col, ci) => (
-                <div key={ci} className="flex min-w-0 flex-col-reverse gap-[3px]" style={{ flex: `${col.w} 1 0` }}>
-                  {col.cells.map((cell, ki) => {
-                    const bx = codeAt.get(`${bi}:${ci}:${ki}`);
-                    const on = sel?.band === bi && sel.col === ci && sel.cell === ki;
-                    const n = bx?.code ? counts?.get(bx.code) : undefined;
-                    return (
-                      <button
-                        key={ki}
-                        type="button"
-                        onClick={() => onPath({ band: bi, col: ci, cell: ki })}
-                        aria-pressed={on}
-                        aria-label={cell.void ? 'Boşluk (raf değil)' : `Göz ${bx?.code ?? ''}${n ? `, ${n} kitap` : ''}`}
-                        className={cn(
-                          'relative flex min-h-0 min-w-0 flex-col items-center justify-center overflow-hidden rounded-[2px] px-0.5 text-center transition-colors',
-                          cell.void ? 'void-cell text-muted' : 'bg-[#e9dcc3] text-[#2a1d12] hover:bg-[#f4ead6]',
-                          on && 'z-10 !bg-gold text-on-gold ring-2 ring-gold-bright',
-                        )}
-                        style={{ flex: `${cell.h} 1 0` } as CSSProperties}
-                      >
-                        {cell.void ? (
-                          <span className="t-ui-s">boşluk</span>
-                        ) : (
-                          <>
-                            <span className={cn('font-sans text-[13px] font-bold leading-none tabular-nums', bx && bx.code !== bx.auto && 'underline decoration-dotted underline-offset-2')}>{bx?.code}</span>
-                            {n ? <span className="mt-0.5 text-[11px] leading-none tabular-nums opacity-75">{formatNumber(n)}</span> : null}
-                          </>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+            <Fragment key={bi}>
+              {bi > 0 ? <Board dir="h" thick label={`${bi}. ve ${bi + 1}. bölge arasındaki tahta`} scale={(el) => piece.h / (el.parentElement?.clientHeight || 1)} begin={bandBoard(bi - 1)} /> : null}
+              <div className={cn('flex min-h-0', sel?.band === bi && 'outline outline-2 outline-offset-1 outline-gold/40')} style={{ flex: `${band.h} 1 0` }}>
+                {band.cols.map((col, ci) => (
+                  <Fragment key={ci}>
+                    {ci > 0 ? <Board dir="v" label={`${ci}. ve ${ci + 1}. sütun arasındaki tahta`} scale={(el) => piece.w / (el.parentElement?.clientWidth || 1)} begin={colBoard(bi, ci - 1)} /> : null}
+                    <div className="flex min-w-0 flex-col-reverse" style={{ flex: `${col.w} 1 0` }}>
+                      {col.cells.map((cell, ki) => {
+                        const key = `${bi}:${ci}:${ki}`;
+                        const bx = codeAt.get(key);
+                        const bx2 = code2At.get(key);
+                        const on = sel?.band === bi && sel.col === ci && sel.cell === ki;
+                        const n = (bx?.code ? counts?.get(bx.code) ?? 0 : 0) + (bx2?.code ? counts?.get(bx2.code) ?? 0 : 0);
+                        const hCm = cellH({ band: bi, col: ci, cell: ki });
+                        return (
+                          <Fragment key={ki}>
+                            {ki > 0 ? <Board dir="h" label={`${codeAt.get(`${bi}:${ci}:${ki - 1}`)?.code || 'boşluk'} üstündeki raf tahtası`} scale={(el) => bandH(bi) / (el.parentElement?.clientHeight || 1)} begin={cellBoard(bi, ci, ki - 1)} /> : null}
+                            <button
+                              type="button"
+                              onClick={() => onPath({ band: bi, col: ci, cell: ki })}
+                              aria-pressed={on}
+                              aria-label={cell.void ? 'Boşluk (raf değil)' : `Göz ${bx?.code ?? ''}${bx2 ? `, arka sıra ${bx2.code}` : ''}, ${Math.round(hCm)} santim${n ? `, ${n} kitap` : ''}`}
+                              className={cn(
+                                'relative flex min-h-0 min-w-0 flex-col items-center justify-center overflow-hidden px-0.5 text-center transition-colors',
+                                cell.void ? 'void-cell text-muted' : 'bg-[#e9dcc3] text-[#2a1d12] hover:bg-[#f4ead6]',
+                                on && 'z-10 !bg-gold text-on-gold ring-2 ring-inset ring-gold-bright',
+                              )}
+                              style={{ flex: `${cell.h} 1 0` } as CSSProperties}
+                            >
+                              {cell.void ? (
+                                <span className="t-ui-s">boşluk</span>
+                              ) : (
+                                <>
+                                  {bx2 ? (
+                                    <span className="mb-0.5 border-b border-dashed border-current pb-0.5 font-sans text-[11px] font-bold leading-none tabular-nums opacity-80" title="Arka sıra">
+                                      {bx2.code}
+                                    </span>
+                                  ) : null}
+                                  <span className={cn('font-sans text-[13px] font-bold leading-none tabular-nums', bx && bx.code !== bx.auto && 'underline decoration-dotted underline-offset-2')}>{bx?.code}</span>
+                                  <span className="mt-0.5 text-[10px] leading-none tabular-nums opacity-70">
+                                    {Math.round(hCm)} cm{n ? ` · ${formatNumber(n)}` : ''}
+                                  </span>
+                                </>
+                              )}
+                            </button>
+                          </Fragment>
+                        );
+                      })}
+                    </div>
+                  </Fragment>
+                ))}
+              </div>
+            </Fragment>
           ))}
         </div>
       </div>
@@ -142,14 +184,31 @@ export function FaceEditor({
             </Act>
             <Act onClick={() => apply(toggleVoid(f, sel))}>{k.void ? 'Rafa çevir' : 'Boşluk yap (pencere, açıklık)'}</Act>
             {!k.void ? (
+              <Act onClick={() => apply(toggleRows(f, sel))} hint={k.rows === 2 ? undefined : 'Arkada yükseltilmiş ikinci kitap sırası'}>
+                {k.rows === 2 ? 'Arka sırayı kaldır' : 'Arkaya ikinci sıra ekle'}
+                {k.rows === 2 ? null : <span className="block t-ui-s text-muted">Önde bir sıra, arkada yükseltilmiş bir sıra</span>}
+              </Act>
+            ) : null}
+            {!k.void ? (
               <CodeField
                 key={`${piece.id}:${side}:${sel.band}:${sel.col}:${sel.cell}`}
+                label={k.rows === 2 ? 'Ön sıra kodu' : 'Raf kodu'}
                 auto={box?.auto ?? ''}
                 value={k.code ?? ''}
                 onCommit={(v) => apply(setCellCode(f, sel, v))}
               />
             ) : null}
+            {!k.void && k.rows === 2 ? (
+              <CodeField
+                key={`${piece.id}:${side}:${sel.band}:${sel.col}:${sel.cell}:2:${box?.code}`}
+                label="Arka sıra kodu"
+                auto={box2?.auto ?? ''}
+                value={k.code2 ?? ''}
+                onCommit={(v) => apply(setCellCode2(f, sel, v))}
+              />
+            ) : null}
             <Size label="Göz yüksekliği" value={cellH(sel)} disabled={c.cells.length < 2} onCommit={(v) => apply(setSize(f, sel, 'cell', v, bandH(sel.band)))} />
+            {c.cells.length > 1 ? <p className="t-ui-s text-muted">Diğer gözler yerinde kalır; yalnız {sel.cell + 1 < c.cells.length ? 'üstündeki' : 'altındaki'} göz farkı alır. Tahtayı sürükleyerek de ayarlayabilirsin.</p> : null}
           </Group>
 
           <Group title={`Sütun ${sel.col + 1} / ${b.cols.length}`} sub={cm(colW(sel.band, sel.col))}>
@@ -162,6 +221,7 @@ export function FaceEditor({
             </Act>
             <Stepper label="Kat sayısı" value={c.cells.length} onChange={(n) => apply(setLevelCount(f, sel, n))} />
             <Size label="Sütun genişliği" value={colW(sel.band, sel.col)} disabled={b.cols.length < 2} onCommit={(v) => apply(setSize(f, sel, 'col', v, piece.w))} />
+            {b.cols.length > 1 ? <p className="t-ui-s text-muted">Yalnız {sel.col + 1 < b.cols.length ? 'sağındaki' : 'solundaki'} sütun farkı alır.</p> : null}
           </Group>
 
           <Group title={`Bölge ${sel.band + 1} / ${f.bands.length}`} sub={`${cm(bandH(sel.band))} · ${sel.band === 0 ? 'en alt' : sel.band === f.bands.length - 1 ? 'en üst' : 'orta'}`}>
@@ -273,7 +333,7 @@ const Size = ({ label, value, onCommit, disabled }: { label: string; value: numb
   <NumField label={label} value={value} onCommit={onCommit} disabled={disabled} />
 );
 
-function CodeField({ auto, value, onCommit }: { auto: string; value: string; onCommit: (v: string) => void }) {
+function CodeField({ label = 'Raf kodu', auto, value, onCommit }: { label?: string; auto: string; value: string; onCommit: (v: string) => void }) {
   const id = useId();
   const commit = (el: HTMLInputElement) => {
     const v = el.value.trim().toLocaleUpperCase('tr-TR');
@@ -282,7 +342,7 @@ function CodeField({ auto, value, onCommit }: { auto: string; value: string; onC
   };
   return (
     <label htmlFor={id} className="flex min-h-11 items-center justify-between gap-2 rounded-s border border-line px-2">
-      <span className="t-ui text-ink-2">Raf kodu</span>
+      <span className="t-ui text-ink-2">{label}</span>
       <input
         id={id}
         defaultValue={value}
@@ -299,5 +359,52 @@ function CodeField({ auto, value, onCommit }: { auto: string; value: string; onC
         Boş bırakırsan otomatik kod: {auto}
       </span>
     </label>
+  );
+}
+
+type BoardDrag = (deltaCm: number) => void;
+
+/**
+ * Raf tahtası: sürükle (fare/parmak) ya da odaklanıp ok tuşları (1 cm, Shift ile 5 cm). Yalnız iki yanındaki
+ * göz (ya da sütun, bölge) değişir.
+ */
+function Board({ dir, label, scale, begin, thick }: { dir: 'h' | 'v'; label: string; scale: (el: HTMLElement) => number; begin: () => BoardDrag; thick?: boolean }) {
+  const st = useRef<{ x: number; y: number; per: number; drag: BoardDrag } | null>(null);
+  const delta = (e: { clientX: number; clientY: number }) => {
+    const s = st.current!;
+    return Math.round((dir === 'h' ? s.y - e.clientY : e.clientX - s.x) * s.per);
+  };
+  return (
+    <div
+      role="separator"
+      aria-orientation={dir === 'h' ? 'horizontal' : 'vertical'}
+      aria-label={`${label}: sürükle ya da ok tuşlarıyla kaydır`}
+      tabIndex={0}
+      className={cn(
+        'relative z-20 shrink-0 touch-none bg-[#5a3a22] outline-none transition-colors hover:bg-gold focus-visible:bg-gold before:absolute before:content-[""]',
+        dir === 'h' ? cn('cursor-row-resize before:inset-x-0 before:-inset-y-2', thick ? 'h-[5px]' : 'h-[3px]') : 'w-[3px] cursor-col-resize before:inset-y-0 before:-inset-x-2',
+      )}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        st.current = { x: e.clientX, y: e.clientY, per: scale(e.currentTarget), drag: begin() };
+      }}
+      onPointerMove={(e) => {
+        if (st.current) st.current.drag(delta(e));
+      }}
+      onPointerUp={(e) => {
+        if (st.current) st.current.drag(delta(e));
+        st.current = null;
+      }}
+      onPointerCancel={() => (st.current = null)}
+      onKeyDown={(e) => {
+        const step = e.shiftKey ? 5 : 1;
+        const d = dir === 'h' ? (e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0) : e.key === 'ArrowRight' ? step : e.key === 'ArrowLeft' ? -step : 0;
+        if (!d) return;
+        e.preventDefault();
+        begin()(d);
+      }}
+    />
   );
 }

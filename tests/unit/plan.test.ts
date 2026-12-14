@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { band, draftPlan, duplicateCodes, face, footprint, frontNormal, layoutFace, parsePlan, planCells, serializePlan, type Plan, type Piece } from '@/lib/plan/model';
-import { canMergeBandUp, mergeBandUp, mergeCellUp, mergeColumnRight, resizeShare, setCellCode, setSize, splitBand, splitCell, splitColumn, toggleVoid } from '@/lib/plan/ops';
+import { canMergeBandUp, mergeBandUp, mergeCellUp, mergeColumnRight, moveBoard, resizeShare, setCellCode, setCellCode2, setSize, splitBand, splitCell, splitColumn, toggleRows, toggleVoid } from '@/lib/plan/ops';
 
 const cab = (o: Partial<Piece>): Piece => ({ id: 'x', kind: 'cabinet', zone: 'A', label: '', order: 0, x: 0, y: 0, w: 100, d: 30, h: 200, rot: 0, front: face(band(2, 3)), back: null, ...o });
 const plan = (...pieces: Piece[]): Plan => ({ v: 1, rooms: [], pieces, wallH: 260 });
@@ -59,8 +59,28 @@ describe('yüz işlemleri', () => {
     expect(w[1] + w[2]).toBeCloseTo(120);
     expect(w[2] / w[1]).toBeCloseTo(2);
     expect(resizeShare([1, 1], 0, 999, 100)[0]).toBe(95);
-    const f = setSize(face(band(1, 2), band(1, 2)), { band: 0, col: 0, cell: 0 }, 'band', 150, 200);
-    expect(f.bands.map((b) => b.h)).toEqual([150, 50]);
+  });
+  it('göz ölçüsü bağımsız: yalnız üstteki komşu farkı alır', () => {
+    // 4 göz, 200 cm: 50/50/50/50 → ikinci göz 70 olursa üçüncü 30, diğerleri 50 kalır
+    expect(moveBoard([1, 1, 1, 1], 1, 70, 200)).toEqual([50, 70, 30, 50]);
+    // en üstteki göz değişirse alttaki alır
+    expect(moveBoard([1, 1, 1], 2, 80, 150)).toEqual([50, 20, 80]);
+    // komşu en az 3 cm kalır
+    expect(moveBoard([1, 1], 0, 500, 100)).toEqual([97, 3]);
+    const f = setSize(face(band(1, 4)), { band: 0, col: 0, cell: 0 }, 'cell', 20, 200);
+    expect(f.bands[0].cols[0].cells.map((k) => Math.round(k.h))).toEqual([20, 80, 50, 50]);
+  });
+  it('ikinci sıra: arka sıranın kodu /2, elle kod, kaldırınca gider', () => {
+    let f = face(band(1, 2));
+    f = toggleRows(f, { band: 0, col: 0, cell: 0 });
+    const pl = plan(cab({ id: 'p1', front: f }));
+    const boxes = planCells(pl).get('p1')!;
+    expect(boxes.map((b) => `${b.code}:${b.row}`)).toEqual(['A1-1:1', 'A1-1/2:2', 'A1-2:1']);
+    f = setCellCode2(f, { band: 0, col: 0, cell: 0 }, 'a1-arka');
+    expect(planCells(plan(cab({ id: 'p1', front: f }))).get('p1')![1].code).toBe('A1-ARKA');
+    expect(parsePlan(serializePlan(plan(cab({ id: 'p1', front: f }))))!.pieces[0].front.bands[0].cols[0].cells[0]).toMatchObject({ rows: 2, code2: 'a1-arka' });
+    f = toggleVoid(f, { band: 0, col: 0, cell: 0 });
+    expect(f.bands[0].cols[0].cells[0].rows).toBeUndefined();
   });
   it('geometri yüz boyunu doldurur', () => {
     const boxes = layoutFace(face(band(2, 2, 1), band(1, 1, 1)), 100, 200);

@@ -247,7 +247,13 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
       } catch {
         /* yok say */
       }
-      toast.success('Plan kaydedildi.');
+      if (missingShelves.length && hall)
+        toast.success('Plan kaydedildi.', {
+          description: `${formatNumber(missingShelves.length)} göz henüz raf olarak yok; kitap atayabilmek için rafları oluştur.`,
+          action: { label: 'Rafları oluştur', onClick: () => setConfirmShelves(true) },
+          duration: 10000,
+        });
+      else toast.success('Plan kaydedildi.');
       if (!hall) onHall(id);
     } catch {
       toast.error('Plan kaydedilemedi. Bağlantını kontrol edip yeniden dene.');
@@ -561,8 +567,8 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
                 path={path}
                 counts={countByCode}
                 onPath={setPath}
-                onChange={(f, p) => {
-                  setPieces([primary.id], (x) => (faceSide === 'front' ? { ...x, front: f } : { ...x, back: f }));
+                onChange={(f, p, key) => {
+                  setPieces([primary.id], (x) => (faceSide === 'front' ? { ...x, front: f } : { ...x, back: f }), key ?? null);
                   setPath(p);
                 }}
               />

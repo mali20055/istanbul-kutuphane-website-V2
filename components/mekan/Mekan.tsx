@@ -229,7 +229,7 @@ function findCell(cells: ReturnType<typeof planCells> | null, code: string | nul
   const c = normCode(code);
   for (const [pieceId, list] of cells) {
     const b = list.find((x) => x.code === c);
-    if (b) return { pieceId, side: b.side, band: b.band, col: b.col, cell: b.cell };
+    if (b) return { pieceId, side: b.side, band: b.band, col: b.col, cell: b.cell, row: b.row };
   }
   return null;
 }
@@ -264,7 +264,7 @@ function PlanSection({ hall, title, focusShelf, owner, onShelf }: { hall: Hall; 
         className="h-[min(64vh,620px)] w-full"
         onPick={(pk) => {
           if (!pk?.box?.code) return setPicked(null);
-          setPicked({ pieceId: pk.pieceId, side: pk.box.side, band: pk.box.band, col: pk.box.col, cell: pk.box.cell });
+          setPicked({ pieceId: pk.pieceId, side: pk.box.side, band: pk.box.band, col: pk.box.col, cell: pk.box.cell, row: pk.box.row });
           const shelf = shelfByCode.get(pk.box.code);
           if (shelf) onShelf(shelf.id);
           else toast(owner ? `${pk.box.code} henüz raf olarak tanımlı değil. Plan düzenleyicide “rafları plandan oluştur” ile eklenir.` : `${pk.box.code}: bu göze henüz kitap yerleştirilmemiş.`, { id: 'plan-pick' });
