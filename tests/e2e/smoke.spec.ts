@@ -25,7 +25,10 @@ test('ana sayfa parolasız açılır, ziyaretçiye ekleme göstermez', async ({ 
   await page.goto('/');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
-  await expect(page.getByRole('heading', { level: 1, name: /Aradığın kitap/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'İstanbul Kitaplığı' })).toBeVisible();
+  // K-35: açılış, adın kökeninden (εἰς τὴν Πόλιν) doğar
+  await expect(page.locator('p[lang="grc"]').first()).toContainText('εἰς τὴν Πόλιν');
+  await expect(page.getByRole('search').first()).toBeVisible();
   await expect(page.getByRole('link', { name: 'Envantere göz at' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Kitap Ekle/i })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Kitap ekle' })).toHaveCount(0);
