@@ -1,7 +1,7 @@
 'use client';
 // Giriş & Rehber (PRODUCT.md §5.2): kitaplığın kapısı. Tüm sayılar canlı veriden.
 // Herkese açık (K-26): metinler ziyaretçiye göre; ekleme ve bakım yalnız sahibe görünür.
-// İmza an (MOTION.md İmza 2): oturumun ilk ziyaretinde başlık mürekkeple belirir, siluet çizilir.
+// İmza an (K-35): adın kökeninden doğan açılış, NameHero. Oturumun ilk ziyaretinde oynar.
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
@@ -12,18 +12,16 @@ import { useIsOwner } from '@/lib/auth/AuthProvider';
 import type { Book } from '@/lib/books/schema';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
-import { useCeremony } from '@/lib/motion';
 import { Book3D } from '@/components/book/Book3D';
 import { AuthorText, useDisplay } from '@/components/book/Text';
 import { ButtonLink } from '@/components/ui/Button';
-import { InkText } from '@/components/ui/InkText';
 import { Odometer } from '@/components/ui/Odometer';
 import { VarakLine } from '@/components/ornament/VarakLine';
-import { SkylineGrand } from '@/components/ornament/SkylineGrand';
 import { InstallCard } from '@/components/pwa/InstallCard';
 import { HeroSearch } from './HeroSearch';
 import { ShelfStrip } from './ShelfStrip';
 import { DecadeChart } from './DecadeChart';
+import { NameHero } from './NameHero';
 import { DisplayText } from '@/components/ui/DisplayText';
 
 export function Home() {
@@ -35,7 +33,6 @@ export function Home() {
   const status = useSyncStatus();
   const router = useRouter();
   const d = useDisplay();
-  const ceremony = useCeremony('ana-sayfa');
   const owner = useIsOwner();
   const ready = status.phase === 'ready' || books.length > 0;
   // (app) sayfaları yalnızca istemcide çizilir (AuthGate), rastgelelik hidrasyon sorunu yaratmaz.
@@ -76,86 +73,35 @@ export function Home() {
 
   return (
     <div className="relative">
-      {/* ---------- Kapı: başlık, anlık arama, raftan bir kitap ---------- */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid max-w-[1280px] gap-10 px-4 pb-6 pt-7 md:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:pb-2 lg:pt-16 xl:px-10">
-          <div className="relative z-[2]">
-            <p className="t-eyebrow flex items-center gap-3 text-gold">
-              <span>Dersaadet Kitaplığı</span>
-              <span className="h-px w-10 bg-gold/50" aria-hidden />
-              <span className="tabular text-ink-2">{ready ? `${formatNumber(stats.total)} cilt` : '…'}</span>
-            </p>
-            <h1 className="mt-4 font-display text-[44px] font-bold leading-[0.98] tracking-[-0.01em] text-ink sm:text-[56px] lg:text-[76px] xl:text-[84px]">
-              <InkText text="Aradığın kitap" play={ceremony} />
-              <br />
-              <span className="italic text-gold-bright">
-                <InkText text="burada" play={ceremony} baseDelay={260} />
-              </span>{' '}
-              <InkText text="mı?" play={ceremony} baseDelay={420} />
-            </h1>
-            <p className="mt-4 max-w-[34ch] font-serif text-[18px] leading-snug text-ink-2 lg:text-[20px]">
-              İstanbul üzerine özel bir kitaplık. Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir.
-            </p>
-            <HeroSearch className="mt-6 lg:mt-8" />
-            <div className="mt-4 flex flex-wrap gap-3">
-              {owner ? (
-                <ButtonLink href="/panel/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-                  Kitap Ekle
-                </ButtonLink>
-              ) : (
-                <ButtonLink href="/katalog" icon={<BookOpen className="h-4.5 w-4.5" aria-hidden />}>
-                  Envantere göz at
-                </ButtonLink>
-              )}
-              <ButtonLink href="/katip" variant="secondary" icon={<Feather className="h-4.5 w-4.5" aria-hidden />}>
-                Kâtibe sor
-              </ButtonLink>
-            </div>
-          </div>
-
-          <aside aria-label="Raftan bir kitap" className="relative z-[2] mx-auto flex w-full max-w-sm flex-col items-center lg:max-w-none lg:pt-4">
-            <div className="lamp-pool" aria-hidden />
-            <div className="flex w-full items-center justify-between">
-              <h2 className="t-eyebrow text-gold">Raftan bir kitap</h2>
-              <button
-                type="button"
-                onClick={() => setSeed(Math.random())}
-                aria-label="Başka bir kitap çek"
-                title="Başka bir kitap çek"
-                className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-card hover:text-gold"
-              >
-                <Shuffle className="h-5 w-5" aria-hidden />
-              </button>
-            </div>
-            {random ? (
-              <div key={random.id} className="anim-rise mt-2 flex w-full flex-row items-center gap-5 lg:flex-col lg:gap-6">
-                <div className="w-[44%] shrink-0 lg:w-[58%] lg:max-w-[250px]">
-                  <Book3D book={random} restY={28} priority onActivate={() => router.push(`/kitap/${random.id}`)} />
-                </div>
-                <Link href={`/kitap/${random.id}`} className="group min-w-0 lg:text-center">
-                  <p className="font-display text-[23px] font-semibold leading-tight text-ink group-hover:text-gold-bright lg:text-[26px]"><DisplayText text={d.title(random.title)} /></p>
-                  <p className="mt-1.5 text-[15px] text-ink-2">
-                    <AuthorText author={random.author} />
-                  </p>
-                  <p className="mt-0.5 t-ui-s text-muted">{[random.publisher ? d.name(random.publisher) : '', random.year ?? ''].filter(Boolean).join(' · ')}</p>
-                </Link>
-              </div>
-            ) : (
-              <div className="mt-2 flex w-full items-center gap-5 lg:flex-col" aria-hidden>
-                <div className="skeleton aspect-[2/3] w-[44%] rounded-s lg:w-[58%] lg:max-w-[250px]" />
-                <div className="flex-1 space-y-2 lg:w-2/3">
-                  <div className="skeleton h-6 w-4/5 rounded-xs" />
-                  <div className="skeleton h-4 w-1/2 rounded-xs" />
-                </div>
-              </div>
-            )}
-          </aside>
+      {/* ---------- Kapı: adın kökeni (K-35), anlık arama ---------- */}
+      <NameHero
+        eyebrow={
+          <>
+            <span>Dersaadet Kitaplığı</span>
+            <span className="h-px w-10 bg-gold/50" aria-hidden />
+            <span className="tabular text-ink-2">{ready ? `${formatNumber(stats.total)} cilt` : '…'}</span>
+          </>
+        }
+      >
+        <div className="mt-7 w-full max-w-[640px] text-left md:mt-9">
+          <HeroSearch />
+          <p className="mt-2 text-center t-ui-s text-muted">Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir.</p>
         </div>
-
-        <div className="pointer-events-none relative -mt-2 lg:-mt-16">
-          <SkylineGrand draw={ceremony} className="mx-auto block h-[92px] w-full max-w-[1440px] text-gold/40 sm:h-[130px] lg:h-[190px]" />
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          {owner ? (
+            <ButtonLink href="/panel/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+              Kitap Ekle
+            </ButtonLink>
+          ) : (
+            <ButtonLink href="/katalog" icon={<BookOpen className="h-4.5 w-4.5" aria-hidden />}>
+              Envantere göz at
+            </ButtonLink>
+          )}
+          <ButtonLink href="/katip" variant="secondary" icon={<Feather className="h-4.5 w-4.5" aria-hidden />}>
+            Kâtibe sor
+          </ButtonLink>
         </div>
-      </section>
+      </NameHero>
 
       <div className="mx-auto max-w-[1280px] px-4 md:px-6 xl:px-10">
         {/* ---------- Defter: canlı sayılar ---------- */}
@@ -180,6 +126,52 @@ export function Home() {
             </div>
           ))}
         </dl>
+
+        {/* ---------- Raftan bir kitap ---------- */}
+        <section aria-labelledby="raftan" className="relative mt-14">
+          <div className="lamp-pool" style={{ width: 'min(520px, 95%)', left: 'clamp(140px, 16%, 220px)', top: '-6%' }} aria-hidden />
+          <div className="relative flex items-end justify-between gap-4">
+            <div>
+              <p className="t-eyebrow text-gold/90">Rastgele</p>
+              <h2 id="raftan" className="mt-1.5 font-display text-[30px] font-semibold leading-none text-ink md:text-[38px]">
+                Raftan bir kitap
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSeed(Math.random())}
+              aria-label="Başka bir kitap çek"
+              title="Başka bir kitap çek"
+              className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-card hover:text-gold"
+            >
+              <Shuffle className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          {random ? (
+            <div key={random.id} className="anim-rise relative mt-5 flex items-center gap-5 md:gap-10">
+              <div className="w-[40%] max-w-[230px] shrink-0">
+                <Book3D book={random} restY={28} onActivate={() => router.push(`/kitap/${random.id}`)} />
+              </div>
+              <Link href={`/kitap/${random.id}`} className="group min-w-0">
+                <p className="font-display text-[24px] font-semibold leading-tight text-ink group-hover:text-gold-bright md:text-[34px]">
+                  <DisplayText text={d.title(random.title)} />
+                </p>
+                <p className="mt-1.5 text-[16px] text-ink-2 md:text-[18px]">
+                  <AuthorText author={random.author} />
+                </p>
+                <p className="mt-0.5 t-ui-s text-muted">{[random.publisher ? d.name(random.publisher) : '', random.year ?? ''].filter(Boolean).join(' · ')}</p>
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-5 flex items-center gap-5" aria-hidden>
+              <div className="skeleton aspect-[2/3] w-[40%] max-w-[230px] rounded-s" />
+              <div className="flex-1 space-y-2">
+                <div className="skeleton h-6 w-4/5 rounded-xs" />
+                <div className="skeleton h-4 w-1/2 rounded-xs" />
+              </div>
+            </div>
+          )}
+        </section>
 
         {/* ---------- Son eklenenler: ahşap raf ---------- */}
         {stats.recent.length ? (

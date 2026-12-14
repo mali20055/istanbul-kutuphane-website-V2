@@ -22,6 +22,8 @@ const cormorant = Cormorant_Garamond({ subsets: ['latin', 'latin-ext'], weight: 
 const ebGaramond = EB_Garamond({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600'], style: ['normal', 'italic'], variable: '--font-eb-garamond', display: 'swap' });
 const alegreya = Alegreya_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '700'], variable: '--font-alegreya-sans', display: 'swap' });
 // Cinzel latin-ext: İ, Ş, Ğ büyük harfleri (DESIGN.md §12).
+// Ana sayfa açılışındaki Yunanca (εἰς τὴν Πόλιν, K-35). Ön yükleme yok: yalnız Yunanca harf görünen sayfada indirilir.
+const greek = EB_Garamond({ subsets: ['greek', 'greek-ext'], weight: ['500'], style: ['normal'], variable: '--font-greek', display: 'swap', preload: false });
 const cinzel = Cinzel({ subsets: ['latin', 'latin-ext'], weight: ['600', '700'], variable: '--font-cinzel', display: 'swap' });
 
 // Kişisel, parolalı kitaplık: arama motorlarına kapalı (ARCHITECTURE.md §4).
@@ -57,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="tr"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${ebGaramond.variable} ${alegreya.variable} ${cinzel.variable}`}
+      className={`${cormorant.variable} ${ebGaramond.variable} ${alegreya.variable} ${cinzel.variable} ${greek.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
