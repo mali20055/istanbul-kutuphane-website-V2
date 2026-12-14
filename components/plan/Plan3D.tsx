@@ -1,14 +1,21 @@
 'use client';
-// 3D kütüphane (K-30). Plan verisinden düz three.js ile kurulur (React sarmalayıcısı yok: tek bağımlılık `three`).
-// Kare yalnız gerektiğinde çizilir (döndürürken, değişince); boşta GPU çalışmaz.
+// 3D kütüphane (K-30, K-33). Plan verisinden düz three.js ile kurulur (React sarmalayıcısı yok: tek bağımlılık `three`).
+// Kare yalnız gerektiğinde çizilir (döndürürken, değişince); boşta GPU çalışmaz. Gölge haritası da yalnız sahne
+// değişince yeniden hesaplanır. Görünüm kalitesi cihaza göre seçilir (three/quality.ts).
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Box, Eye, ScanSearch } from 'lucide-react';
-import { frontNormal, layoutFace, planBounds, planCells, type CellBox, type Face, type Plan } from '@/lib/plan/model';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { Box, Eye, ScanSearch, SlidersHorizontal } from 'lucide-react';
+import { frontNormal, planBounds, type CellBox, type Plan } from '@/lib/plan/model';
 import type { CellFill } from '@/lib/plan/fills';
 import type { AssignAnim } from '@/lib/plan/anims';
 import { easeInOut, playAssign, type AnimCtx, type AnimSlot, type Pose } from './assignAnim';
+import { buildScene, disposeTree, GOLD, keyOf, S, type Built } from './three/scene';
+import { makeKit } from './three/materials';
+import { spineDims, SpineDecals, SPINE_INSET } from './three/spines';
+import { makePost, type Post } from './three/post';
+import { lower, probeTier, readAutoDowngrade, readPrefs, TIER_LABEL, TIERS, writeAutoDowngrade, writePrefs, type LightMode, type Prefs, type Tier } from './three/quality';
 import { cn } from '@/lib/utils';
 
 export type { CellFill };
@@ -22,259 +29,20 @@ export type Plan3DControl = {
   overview: () => void;
 };
 
-const S = 0.01; // cm → m
-const T = 1.8; // tahta kalınlığı (cm)
-const COLORS = { board: '#e8dcc6', back: '#d9ccb4', floor: '#6b4a2e', floor2: '#5c3f27', wall: '#d8cfc0', door: '#7a4b23', gold: '#c9a45a', sky: '#15110d' };
-
-type Seg = { at: number; a: number; b: number };
-
-/** Aynı doğru üzerindeki parçaları birleştirir (çakışan tahtalar titremesin). */
-function union(segs: Seg[]): Seg[] {
-  const byLine = new Map<number, Seg[]>();
-  for (const s of segs) {
-    const k = Math.round(s.at * 10) / 10;
-    byLine.set(k, [...(byLine.get(k) ?? []), { ...s, at: k }]);
-  }
-  const out: Seg[] = [];
-  for (const list of byLine.values()) {
-    list.sort((p, q) => p.a - q.a);
-    let cur = { ...list[0] };
-    for (const s of list.slice(1)) {
-      if (s.a <= cur.b + 0.01) cur.b = Math.max(cur.b, s.b);
-      else (out.push(cur), (cur = { ...s }));
-    }
-    out.push(cur);
-  }
-  return out;
-}
-
-function hash(s: string) {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-  return h >>> 0;
-}
-
-function labelSprite(text: string) {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d')!;
-  g.fillStyle = 'rgba(21,17,13,.82)';
-  g.beginPath();
-  g.arc(64, 64, 58, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = COLORS.gold;
-  g.lineWidth = 5;
-  g.stroke();
-  g.fillStyle = '#f1e6cf';
-  g.font = 'bold 64px Georgia, serif';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(text, 64, 70);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true }));
-  sp.scale.set(0.42, 0.42, 1);
-  sp.renderOrder = 10;
-  return sp;
-}
-
-/** Bir gözün bir sonraki kitabı nereye koyacağı: buildScene'deki formülle aynı (yeniden kurulunca kitap aynı yerde). */
-type Slot = {
-  pieceId: string;
-  g: THREE.Group;
-  hit: THREE.Mesh;
-  X: (fx: number) => number;
-  sign: number;
-  base: number;
-  avail: number;
-  slice: number;
-  zA: number;
-  xMid: number;
-  w: number;
-  cursor: number;
-  end: number;
-  count: number;
+const SKY = { day: '#15110d', evening: '#0c0907' };
+/** Işık düzenleri: gündüz pencereden gelen ışık, akşam tavandaki sıcak lambalar. */
+const LIGHTS: Record<LightMode, { hemi: number; sun: number; env: number; lamp: number; exposure: number }> = {
+  day: { hemi: 0.5, sun: 2.4, env: 0.55, lamp: 1.5, exposure: 1 },
+  evening: { hemi: 0.12, sun: 0.3, env: 0.2, lamp: 16, exposure: 1.2 },
 };
 
-type Built = { root: THREE.Group; hits: THREE.Mesh[]; byKey: Map<string, THREE.Mesh>; pieces: Map<string, THREE.Group>; slots: Map<string, Slot> };
-
-const keyOf = (pieceId: string, b: Pick<CellBox, 'side' | 'band' | 'col' | 'cell'> & { row?: 1 | 2 }) => `${pieceId}|${b.side}|${b.band}|${b.col}|${b.cell}|${b.row ?? 1}`;
-
-function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadows: boolean): Built {
-  const root = new THREE.Group();
-  const unit = new THREE.BoxGeometry(1, 1, 1);
-  const boardMat = new THREE.MeshStandardMaterial({ color: COLORS.board, roughness: 0.85 });
-  const backMat = new THREE.MeshStandardMaterial({ color: COLORS.back, roughness: 0.95 });
-  const hitMat = new THREE.MeshBasicMaterial({ visible: false });
-  const hits: THREE.Mesh[] = [];
-  const byKey = new Map<string, THREE.Mesh>();
-  const pieces = new Map<string, THREE.Group>();
-  const slots = new Map<string, Slot>();
-  const box = (parent: THREE.Object3D, mat: THREE.Material, cx: number, cy: number, cz: number, sx: number, sy: number, sz: number) => {
-    const m = new THREE.Mesh(unit, mat);
-    m.position.set(cx * S, cy * S, cz * S);
-    m.scale.set(Math.max(sx, 0.1) * S, Math.max(sy, 0.1) * S, Math.max(sz, 0.1) * S);
-    m.castShadow = shadows;
-    m.receiveShadow = shadows;
-    parent.add(m);
-    return m;
-  };
-
-  // Zemin ve duvarlar
-  for (const [i, r] of plan.rooms.entries()) {
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(r.w * S, r.d * S), new THREE.MeshStandardMaterial({ color: i % 2 ? COLORS.floor2 : COLORS.floor, roughness: 0.9 }));
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.set((r.x + r.w / 2) * S, 0, (r.y + r.d / 2) * S);
-    floor.receiveShadow = shadows;
-    root.add(floor);
-  }
-  const wallMat = new THREE.MeshStandardMaterial({ color: COLORS.wall, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
-  const baseMat = new THREE.MeshStandardMaterial({ color: '#3a2a1c' });
-  for (const r of plan.rooms) {
-    const edges: { x0: number; y0: number; x1: number; y1: number }[] = [
-      { x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y },
-      { x0: r.x, y0: r.y + r.d, x1: r.x + r.w, y1: r.y + r.d },
-      { x0: r.x, y0: r.y, x1: r.x, y1: r.y + r.d },
-      { x0: r.x + r.w, y0: r.y, x1: r.x + r.w, y1: r.y + r.d },
-    ];
-    for (const e of edges) {
-      const horiz = e.y0 === e.y1;
-      // Başka bir odaya açılan kısım duvar değildir (L biçimli oda).
-      let parts: [number, number][] = [horiz ? [e.x0, e.x1] : [e.y0, e.y1]];
-      for (const q of plan.rooms) {
-        if (q === r) continue;
-        const touches = horiz ? q.y === e.y0 || q.y + q.d === e.y0 : q.x === e.x0 || q.x + q.w === e.x0;
-        if (!touches) continue;
-        const [qa, qb] = horiz ? [q.x, q.x + q.w] : [q.y, q.y + q.d];
-        parts = parts.flatMap(([a, b]) => (qb <= a || qa >= b ? [[a, b]] : ([[a, Math.max(a, qa)], [Math.min(b, qb), b]] as [number, number][]).filter(([s, t]) => t - s > 1)));
-      }
-      for (const [a, b] of parts) {
-        const len = b - a;
-        const mid = (a + b) / 2;
-        const [cx, cz] = horiz ? [mid, e.y0] : [e.x0, mid];
-        const [sx, sz] = horiz ? [len, 2] : [2, len];
-        const wall = new THREE.Mesh(unit, wallMat);
-        wall.position.set(cx * S, (plan.wallH / 2) * S, cz * S);
-        wall.scale.set(sx * S, plan.wallH * S, sz * S);
-        root.add(wall);
-        box(root, baseMat, cx, 4, cz, sx + 0.5, 8, sz + 0.5);
-      }
-    }
-  }
-
-  // Kitap sırtları: dolap başına bir InstancedMesh (gerçek sayılardan; raf eşleşmesi yoksa hiç çizilmez)
-  const spineMat = new THREE.MeshStandardMaterial({ roughness: 0.7 });
-  let spineTotal = 0;
-  const cellsByPiece = planCells(plan);
-  const zoneLabelled = new Set<string>();
-
-  for (const p of plan.pieces) {
-    const g = new THREE.Group();
-    g.position.set(p.x * S, 0, p.y * S);
-    g.rotation.y = (-p.rot * Math.PI) / 180;
-    g.userData.pieceId = p.id;
-    root.add(g);
-    pieces.set(p.id, g);
-
-    const spines: { m: THREE.Matrix4; c: THREE.Color }[] = [];
-    if (p.kind === 'door') {
-      const mat = new THREE.MeshStandardMaterial({ color: COLORS.door, roughness: 0.6 });
-      box(g, mat, 0, p.h / 2, 0, p.w, p.h, Math.min(p.d, 6));
-      continue;
-    }
-
-    const boxes = cellsByPiece.get(p.id) ?? [];
-    const sides: ['front' | 'back', Face][] = [['front', p.front]];
-    if (p.back) sides.push(['back', p.back]);
-    for (const [side, f] of sides) {
-      const depth = p.back ? p.d / 2 : p.d;
-      // Ön yüz: z ∈ [zBack, d/2], arka yüz aynalanır. x yüzün solundan ölçülür.
-      const sign = side === 'front' ? 1 : -1;
-      const zFront = (sign * p.d) / 2;
-      const zBack = zFront - sign * depth;
-      const zMid = (zFront + zBack) / 2;
-      const X = (fx: number) => (side === 'front' ? fx - p.w / 2 : p.w / 2 - fx);
-      const raw = layoutFace(f, p.w, p.h).filter((b) => !b.void);
-      const vs: Seg[] = [];
-      const hs: Seg[] = [];
-      for (const b of raw) {
-        vs.push({ at: b.x0, a: b.y0, b: b.y1 }, { at: b.x1, a: b.y0, b: b.y1 });
-        hs.push({ at: b.y0, a: b.x0, b: b.x1 }, { at: b.y1, a: b.x0, b: b.x1 });
-        box(g, backMat, X((b.x0 + b.x1) / 2), (b.y0 + b.y1) / 2, zBack + sign * 0.4, b.x1 - b.x0, b.y1 - b.y0, 0.8);
-      }
-      for (const s of union(vs)) box(g, boardMat, X(Math.min(Math.max(s.at, T / 2), p.w - T / 2)), (s.a + s.b) / 2, zMid, T, s.b - s.a, depth);
-      for (const s of union(hs)) box(g, boardMat, X((s.a + s.b) / 2), Math.min(Math.max(s.at, T / 2), p.h - T / 2), zMid, s.b - s.a, T, depth);
-
-      for (const b of boxes.filter((x) => x.side === side && !x.void)) {
-        const w = b.x1 - b.x0 - T;
-        const h = b.y1 - b.y0 - T;
-        const xMid = X((b.x0 + b.x1) / 2);
-        // İki sıralı göz: ön sıra yerde ve önde, arka sıra yükselticinin üstünde ve geride.
-        const two = b.rows === 2;
-        const back = two && b.row === 2;
-        const slice = two ? depth / 2 : depth;
-        const riser = two ? Math.min(14, Math.max(5, h * 0.28)) : 0;
-        const zA = back ? zFront - sign * slice : zFront; // dilimin önü
-        const zC = zA - (sign * slice) / 2; // dilimin ortası
-        const base = b.y0 + T / 2 + (back ? riser : 0);
-        const avail = Math.max(2, b.y1 - T / 2 - base);
-        if (back) box(g, boardMat, xMid, b.y0 + T / 2 + riser / 2, zC, w, riser, slice - 0.4);
-
-        const hit = new THREE.Mesh(unit, hitMat);
-        hit.position.set(xMid * S, (base + avail / 2) * S, zC * S);
-        hit.scale.set(Math.max(w, 1) * S, Math.max(avail, 1) * S, slice * 0.98 * S);
-        hit.userData = { pieceId: p.id, box: b };
-        g.add(hit);
-        hits.push(hit);
-        byKey.set(keyOf(p.id, b), hit);
-
-        const fill = fills?.get(b.code);
-        let cursor = b.x0 + T / 2 + 0.6;
-        const end = b.x1 - T / 2 - 0.6;
-        if (fill?.count) {
-          for (let i = 0; i < fill.count && spineTotal < 12000; i++, spineTotal++) {
-            const info = fill.books[i];
-            const r = hash(`${b.code}:${i}`);
-            const sw = info?.w ?? 2.4 + (r % 17) / 10;
-            if (cursor + sw > end) break;
-            const sh = Math.min(avail - 1.5, 19 + ((r >> 5) % 90) / 10);
-            const sd = Math.min(slice - 2, 15 + ((r >> 9) % 60) / 10);
-            const local = new THREE.Vector3(X(cursor + sw / 2) * S, (base + sh / 2) * S, (zA - sign * (sd / 2 + 1)) * S);
-            const m = new THREE.Matrix4().compose(local, new THREE.Quaternion(), new THREE.Vector3(sw * S, sh * S, sd * S));
-            spines.push({ m, c: new THREE.Color(info?.color ?? '#6b1f2a') });
-            cursor += sw + 0.12;
-          }
-        }
-        if (b.code && !slots.has(b.code)) slots.set(b.code, { pieceId: p.id, g, hit, X, sign, base, avail, slice, zA, xMid, w, cursor, end, count: fill?.count ?? 0 });
-      }
-    }
-    if (spines.length) {
-      const inst = new THREE.InstancedMesh(unit, spineMat, spines.length);
-      spines.forEach((x, i) => (inst.setMatrixAt(i, x.m), inst.setColorAt(i, x.c)));
-      inst.castShadow = shadows;
-      g.add(inst);
-    }
-    if (p.zone && !zoneLabelled.has(p.zone)) {
-      zoneLabelled.add(p.zone);
-      const sp = labelSprite(p.zone);
-      sp.position.set(0, (p.h + 28) * S, 0);
-      g.add(sp);
-    }
-  }
-  return { root, hits, byKey, pieces, slots };
-}
-
-function disposeTree(o: THREE.Object3D) {
-  o.traverse((n) => {
-    const m = n as THREE.Mesh;
-    if (m.geometry) m.geometry.dispose();
-    const mat = (m as { material?: THREE.Material | THREE.Material[] }).material;
-    for (const x of Array.isArray(mat) ? mat : mat ? [mat] : []) {
-      (x as THREE.SpriteMaterial).map?.dispose();
-      x.dispose();
-    }
-  });
-}
+type Api = {
+  setScene: (plan: Plan, fills?: Map<string, CellFill>) => void;
+  select: (s: Selection) => void;
+  view: (k: 'top' | 'persp') => void;
+  focus: () => void;
+  setLight: (m: LightMode) => void;
+};
 
 export function Plan3D({
   plan,
@@ -295,53 +63,86 @@ export function Plan3D({
   label?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const api = useRef<{
-    render: () => void;
-    setScene: (plan: Plan, fills?: Map<string, CellFill>) => void;
-    select: (s: Selection) => void;
-    view: (k: 'top' | 'persp') => void;
-    focus: () => void;
-  } | null>(null);
+  const api = useRef<Api | null>(null);
   const pickRef = useRef(onPick);
   const readyRef = useRef(onReady);
+  const planRef = useRef(plan);
+  const fillsRef = useRef(fills);
+  const selRef = useRef(selection);
+  /** Kalite değişince sahne yeniden kurulur; kamera yerinde kalsın. */
+  const poseRef = useRef<{ pos: THREE.Vector3; target: THREE.Vector3 } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [solo, setSolo] = useState(false);
+  const [prefs, setPrefs] = useState<Prefs>(readPrefs);
+  const [autoTier, setAutoTier] = useState<Tier>(() => readAutoDowngrade() ?? probeTier(typeof window !== 'undefined' && window.innerWidth < 700));
+  const [menu, setMenu] = useState(false);
+  const tier: Tier = prefs.quality === 'auto' ? autoTier : prefs.quality;
+  const lightRef = useRef(prefs.light);
+  const autoRef = useRef(prefs.quality === 'auto');
   useEffect(() => {
     pickRef.current = onPick;
     readyRef.current = onReady;
+    planRef.current = plan;
+    fillsRef.current = fills;
+    selRef.current = selection;
+    lightRef.current = prefs.light;
+    autoRef.current = prefs.quality === 'auto';
   });
 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
+    const spec = TIERS[tier];
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ antialias: !spec.post, alpha: false, powerPreference: tier === 'high' ? 'high-performance' : 'default' });
     } catch {
       queueMicrotask(() => setFailed(true));
       return;
     }
-    const small = el.clientWidth < 700;
-    const shadows = !small;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.75 : 2));
+    const shadows = spec.shadows;
+    let dpr = Math.min(window.devicePixelRatio, spec.dpr);
+    renderer.setPixelRatio(dpr);
     renderer.shadowMap.enabled = shadows;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.domElement.style.touchAction = 'none';
     renderer.domElement.setAttribute('role', 'img');
     renderer.domElement.setAttribute('aria-label', label);
     el.appendChild(renderer.domElement);
+    const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(COLORS.sky);
-    const hemi = new THREE.HemisphereLight('#fff4e0', '#3a2a1c', 1.6);
-    scene.add(hemi);
-    const sun = new THREE.DirectionalLight('#ffe9c7', 1.5);
+    scene.background = new THREE.Color(SKY.day);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    const hemi = new THREE.HemisphereLight('#fff1dc', '#3a2a1c', 1);
+    const sun = new THREE.DirectionalLight('#ffe6c0', 1);
     sun.castShadow = shadows;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.bias = -0.0005;
-    scene.add(sun, sun.target);
+    sun.shadow.mapSize.set(spec.shadowSize, spec.shadowSize);
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.012;
+    sun.shadow.radius = 3;
+    scene.add(hemi, sun, sun.target);
+    let lamps: THREE.PointLight[] = [];
+    let mode: LightMode = lightRef.current;
+    let ambientK = 1;
+    const applyLight = () => {
+      const L = LIGHTS[mode];
+      hemi.intensity = L.hemi * ambientK;
+      sun.intensity = L.sun * ambientK;
+      scene.environmentIntensity = L.env * ambientK;
+      for (const l of lamps) l.intensity = L.lamp * ambientK;
+      renderer.toneMappingExposure = L.exposure;
+      (scene.background as THREE.Color).set(SKY[mode]);
+    };
+
+    const kit = makeKit(aniso);
+    const decals = new SpineDecals(spec.spinePx, spec.spineDist, spec.spineCap, aniso);
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -351,11 +152,19 @@ export function Plan3D({
     controls.minDistance = 0.6;
     controls.maxDistance = 40;
 
-    const selMat = new THREE.MeshBasicMaterial({ color: COLORS.gold, transparent: true, opacity: 0.38, depthWrite: false });
-    const hovMat = new THREE.MeshBasicMaterial({ color: '#fff1cf', transparent: true, opacity: 0.2, depthWrite: false });
-    const unit = new THREE.BoxGeometry(1, 1, 1);
-    const selMesh = new THREE.Mesh(unit, selMat);
-    const hovMesh = new THREE.Mesh(unit, hovMat);
+    let post: Post | null = null;
+    if (spec.post) {
+      try {
+        post = makePost(renderer, scene, camera);
+      } catch {
+        post = null;
+      }
+    }
+
+    const selMat = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.38, depthWrite: false, toneMapped: false });
+    const hovMat = new THREE.MeshBasicMaterial({ color: '#fff1cf', transparent: true, opacity: 0.2, depthWrite: false, toneMapped: false });
+    const selMesh = new THREE.Mesh(kit.unit, selMat);
+    const hovMesh = new THREE.Mesh(kit.unit, hovMat);
     selMesh.visible = hovMesh.visible = false;
     selMesh.renderOrder = hovMesh.renderOrder = 5;
     let outline: THREE.LineSegments | null = null;
@@ -366,7 +175,11 @@ export function Plan3D({
     // Animasyonlar: her kare ilerletilir; sürerken kare döngüsü durmaz.
     type Tween = { t0: number; ms: number; fn: (k: number) => void; done: () => void };
     let tweens: Tween[] = [];
-    const draw = () => {
+    // Kare süresi koruması (yalnız Otomatik'te): sürekli çizimde kareler çok yavaşsa seviye düşer.
+    const slow: number[] = [];
+    let lastT = 0;
+    let soloId: string | null = null;
+    const draw = (t: number) => {
       frame = 0;
       if (tweens.length) {
         const now = performance.now();
@@ -378,10 +191,32 @@ export function Plan3D({
           else tw.done();
         }
         tweens = live; // yeni tween'ler söz (promise) çözülünce, bu döngüden sonra eklenir
+        if (shadows) renderer.shadowMap.needsUpdate = true;
       }
       const moving = controls.enabled ? controls.update() : false;
-      renderer.render(scene, camera);
-      if (moving || tweens.length) render();
+      const more = decals.update(camera);
+      if (post) {
+        // Alan derinliği yalnız yakın planda (uzakta derinlik tamponunun hassasiyeti yetmez, her yer bulanıklaşır)
+        const fd = camera.position.distanceTo(controls.target);
+        post.focus(soloId && fd < 3 ? fd : null);
+        post.render();
+      } else renderer.render(scene, camera);
+      const continuous = moving || tweens.length > 0;
+      if (continuous && lastT) {
+        slow.push(t - lastT);
+        if (slow.length > 50) slow.shift();
+        if (autoRef.current && tier !== 'low' && slow.length >= 50) {
+          const sorted = [...slow].sort((a, b) => a - b);
+          if (sorted[25] > 45) {
+            slow.length = 0;
+            const next = lower(tier);
+            writeAutoDowngrade(next);
+            queueMicrotask(() => setAutoTier(next));
+          }
+        }
+      }
+      lastT = continuous ? t : 0;
+      if (continuous || more) render();
     };
     const render = () => {
       if (!frame) frame = requestAnimationFrame(draw);
@@ -397,12 +232,12 @@ export function Plan3D({
     };
 
     // Yakından bakış: yalnız seçili dolap görünür (önündeki adalar görüşü kapatmasın).
-    let soloId: string | null = null;
     // Animasyonda kamerayla göz arasında kalan dolaplar gizlenir; kullanıcı kamerayı oynatınca geri gelir.
     let ghosts = new Set<string>();
     const applySolo = () => {
       if (!built) return;
       for (const [id, g] of built.pieces) g.visible = (!soloId || id === soloId) && !ghosts.has(id);
+      if (shadows) renderer.shadowMap.needsUpdate = true;
     };
     const clearGhosts = () => {
       if (!ghosts.size) return;
@@ -418,6 +253,7 @@ export function Plan3D({
     };
 
     let currentSel: Selection = null;
+    let plan0: Plan | null = null;
     const select = (s: Selection) => {
       if (soloId && s?.pieceId !== soloId) unsolo();
       currentSel = s;
@@ -432,7 +268,7 @@ export function Plan3D({
       const g = built.pieces.get(s.pieceId);
       const p = plan0?.pieces.find((x) => x.id === s.pieceId);
       if (g && p) {
-        outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry((p.w + 3) * S, (p.h + 3) * S, (p.d + 3) * S)), new THREE.LineBasicMaterial({ color: COLORS.gold }));
+        outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry((p.w + 3) * S, (p.h + 3) * S, (p.d + 3) * S)), new THREE.LineBasicMaterial({ color: GOLD, toneMapped: false }));
         outline.position.y = (p.h / 2) * S;
         g.add(outline);
       }
@@ -440,34 +276,58 @@ export function Plan3D({
       render();
     };
 
-    let plan0: Plan | null = null;
-    const fitPose = (mode: 'top' | 'persp'): Pose => {
+    const fitPose = (m: 'top' | 'persp'): Pose => {
       const cx = ((bounds.x0 + bounds.x1) / 2) * S;
       const cz = ((bounds.y0 + bounds.y1) / 2) * S;
       const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
       const aspect = camera.aspect || 1;
       const dist = (span / (2 * Math.tan((camera.fov * Math.PI) / 360))) * (aspect < 1 ? 0.9 / aspect : 1.1);
       const target = new THREE.Vector3(cx, 0.6, cz);
-      const pos = mode === 'top' ? new THREE.Vector3(cx, dist * 1.05, cz + 0.01) : new THREE.Vector3(cx - dist * 0.5, dist * 0.62, cz + dist * 0.58);
+      const pos = m === 'top' ? new THREE.Vector3(cx, dist * 1.05, cz + 0.01) : new THREE.Vector3(cx - dist * 0.5, dist * 0.62, cz + dist * 0.58);
       return { pos, target };
     };
-    const fit = (mode: 'top' | 'persp') => {
-      unsolo();
-      clearGhosts();
+    /** Güneş ve gölge kamerası planı sarar (kameradan bağımsız: gölge haritası yeniden hesaplanmaz). */
+    const fitSun = () => {
       const cx = ((bounds.x0 + bounds.x1) / 2) * S;
       const cz = ((bounds.y0 + bounds.y1) / 2) * S;
       const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
-      const pose = fitPose(mode);
-      controls.target.copy(pose.target);
-      camera.position.copy(pose.pos);
-      sun.position.set(cx + span * 0.4, span * 1.2 + 3, cz + span * 0.3);
+      sun.position.set(cx + span * 0.35, span * 1.1 + 3, cz + span * 0.45);
       sun.target.position.set(cx, 0, cz);
       const sc = sun.shadow.camera;
-      sc.left = sc.bottom = -span * 0.75;
-      sc.right = sc.top = span * 0.75;
-      sc.far = span * 4 + 10;
+      sc.left = sc.bottom = -span * 0.62;
+      sc.right = sc.top = span * 0.62;
+      sc.near = 0.5;
+      sc.far = span * 3 + 10;
       sc.updateProjectionMatrix();
+      if (shadows) renderer.shadowMap.needsUpdate = true;
+    };
+    const fit = (m: 'top' | 'persp') => {
+      unsolo();
+      clearGhosts();
+      const pose = fitPose(m);
+      controls.target.copy(pose.target);
+      camera.position.copy(pose.pos);
       render();
+    };
+
+    /** Tavanda sıcak lambalar: uzun odada boyuna dizilir (gölgesiz; sayı seviyeye göre sınırlı). */
+    const setLamps = (p: Plan) => {
+      const spots: [number, number][] = [];
+      for (const r of p.rooms) {
+        const n = Math.min(3, Math.max(1, Math.round(Math.max(r.w, r.d) / 380)));
+        for (let i = 0; i < n; i++) {
+          const k = (i + 0.5) / n;
+          spots.push(r.w >= r.d ? [r.x + r.w * k, r.y + r.d / 2] : [r.x + r.w / 2, r.y + r.d * k]);
+        }
+      }
+      const want = spots.slice(0, spec.lamps);
+      if (want.length !== lamps.length) {
+        for (const l of lamps) scene.remove(l);
+        lamps = want.map(() => new THREE.PointLight('#ffc183', 0, 0, 2));
+        for (const l of lamps) scene.add(l);
+      }
+      want.forEach(([x, z], i) => lamps[i].position.set(x * S, (p.wallH - 30) * S, z * S));
+      applyLight();
     };
 
     let first = true;
@@ -479,20 +339,35 @@ export function Plan3D({
       }
       kept = [];
     };
+    let lastPlan: Plan | null = null;
+    let lastFills: Map<string, CellFill> | undefined;
     const setScene = (p: Plan, f?: Map<string, CellFill>) => {
+      if (p === lastPlan && f === lastFills && built) return;
+      lastPlan = p;
+      lastFills = f;
       plan0 = p;
       dropKept();
+      decals.setSlots([]);
       if (built) {
         scene.remove(built.root);
         disposeTree(built.root);
       }
-      built = buildScene(p, f, shadows);
+      built = buildScene(p, f, kit, { shadows, bakedAO: post ? spec.bakedAO : 1 });
       scene.add(built.root, selMesh, hovMesh);
+      built.root.updateMatrixWorld(true); // sırt resimleri dünya konumunu ilk karede de doğru bilsin
+      decals.setSlots(built.decals);
       bounds = planBounds(p);
+      setLamps(p);
+      fitSun();
       applySolo();
       if (first) {
         first = false;
-        fit('persp');
+        const pose = poseRef.current;
+        if (pose) {
+          camera.position.copy(pose.pos);
+          controls.target.copy(pose.target);
+          render();
+        } else fit('persp');
         queueMicrotask(() => readyRef.current?.(control));
       }
       hovMesh.visible = false;
@@ -503,9 +378,12 @@ export function Plan3D({
       const w = el.clientWidth;
       const h = el.clientHeight;
       if (!w || !h) return;
+      dpr = Math.min(window.devicePixelRatio, spec.dpr);
+      renderer.setPixelRatio(dpr);
       renderer.setSize(w, h, false);
       renderer.domElement.style.width = `${w}px`;
       renderer.domElement.style.height = `${h}px`;
+      post?.setSize(w, h, dpr);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       render();
@@ -524,7 +402,10 @@ export function Plan3D({
       const r = renderer.domElement.getBoundingClientRect();
       ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      const hit = ray.intersectObjects(soloId ? built.hits.filter((h) => h.parent?.visible) : built.hits, false)[0];
+      const hit = ray.intersectObjects(
+        built.hits.filter((h) => h.parent?.visible),
+        false,
+      )[0];
       return hit ? (hit.object as THREE.Mesh) : null;
     };
     let down: { x: number; y: number } | null = null;
@@ -614,12 +495,10 @@ export function Plan3D({
       if (busy) return 'ok';
       const full = sl.cursor + w > sl.end;
       // buildScene'deki formülün aynısı: kitap, sahne yeniden kurulunca da tam burada durur.
-      const r = hash(`${code}:${sl.count}`);
-      const sh = Math.min(sl.avail - 1.5, 19 + ((r >> 5) % 90) / 10);
-      const sd = Math.min(sl.slice - 2, 15 + ((r >> 9) % 60) / 10);
+      const { sh, sd } = spineDims(code, sl.count, sl.avail, sl.slice);
       const fx = full ? sl.end - w / 2 : sl.cursor + w / 2;
       sl.g.updateWorldMatrix(true, true);
-      const local = new THREE.Vector3(sl.X(fx) * S, (sl.base + sh / 2) * S, (sl.zA - sl.sign * (sd / 2 + 1)) * S);
+      const local = new THREE.Vector3(sl.X(fx) * S, (sl.base + sh / 2) * S, (sl.zA - sl.sign * (sd / 2 + SPINE_INSET)) * S);
       const quat = sl.g.getWorldQuaternion(new THREE.Quaternion());
       const slot: AnimSlot = {
         g: sl.g,
@@ -667,6 +546,7 @@ export function Plan3D({
       hovMesh.visible = false;
       selMesh.visible = false;
       setHover(null);
+      post?.bloom(true);
       const ctx: AnimCtx = {
         scene,
         camera,
@@ -675,7 +555,10 @@ export function Plan3D({
         flyTo,
         cellPose,
         overviewPose: () => fitPose('persp'),
-        lights: [hemi, sun],
+        ambient: (k) => {
+          ambientK = k;
+          applyLight();
+        },
         door: doorAt,
         keep: (o) => kept.push(o),
         reduce: reduced(),
@@ -686,6 +569,9 @@ export function Plan3D({
       try {
         await playAssign(ctx, variant, color);
       } finally {
+        ambientK = 1;
+        applyLight();
+        post?.bloom(false);
         busy = false;
         controls.enabled = true;
         controls.update();
@@ -705,9 +591,19 @@ export function Plan3D({
       });
     };
     const control: Plan3DControl = { assign, overview };
+    const setLight = (m: LightMode) => {
+      mode = m;
+      applyLight();
+      render();
+    };
+    applyLight();
 
-    api.current = { render, setScene, select, view: fit, focus };
+    api.current = { setScene, select, view: fit, focus, setLight };
+    // Kalite değişince yeni sahne en son veriyle kurulur
+    setScene(planRef.current, fillsRef.current);
+    select(selRef.current ?? null);
     return () => {
+      poseRef.current = { pos: camera.position.clone(), target: controls.target.clone() };
       api.current = null;
       readyRef.current?.(null);
       tweens = [];
@@ -716,14 +612,19 @@ export function Plan3D({
       ro.disconnect();
       controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', onLost);
+      decals.setSlots([]);
+      decals.dispose();
       if (built) disposeTree(built.root);
-      unit.dispose();
+      kit.dispose();
+      post?.dispose();
+      envTex.dispose();
+      pmrem.dispose();
       selMat.dispose();
       hovMat.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [label]);
+  }, [label, tier]);
 
   useEffect(() => {
     api.current?.setScene(plan, fills);
@@ -732,6 +633,13 @@ export function Plan3D({
     api.current?.select(selection ?? null);
   }, [selection]);
 
+  const update = (p: Partial<Prefs>) => {
+    const next = { ...prefs, ...p };
+    setPrefs(next);
+    writePrefs(next);
+    if (p.light) api.current?.setLight(p.light);
+  };
+
   if (failed)
     return (
       <div className={cn('grid place-items-center rounded-l border border-line bg-sunken p-6 text-center', className)}>
@@ -739,14 +647,17 @@ export function Plan3D({
       </div>
     );
 
+  const btn = 'inline-flex min-h-11 items-center gap-1.5 rounded-m border border-white/15 bg-black/55 px-3 t-ui-s font-bold text-[#f1e6cf] backdrop-blur-sm hover:bg-black/70';
   return (
     <div className={cn('relative overflow-hidden rounded-l border border-line bg-[#15110d]', className)}>
       <div ref={host} className="absolute inset-0" />
+      {/* Hafif kenar kararması: göz ortaya toplanır (bütün seviyelerde, GPU'ya yük değil) */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgb(0_0_0/.32)_100%)]" />
       <div className="absolute right-2 top-2 flex gap-1.5">
-        <button type="button" onClick={() => api.current?.view('top')} className="inline-flex min-h-11 items-center gap-1.5 rounded-m border border-white/15 bg-black/55 px-3 t-ui-s font-bold text-[#f1e6cf] backdrop-blur-sm hover:bg-black/70">
-          <Eye className="h-4 w-4" aria-hidden /> Kuşbakışı
+        <button type="button" onClick={() => api.current?.view('top')} className={btn}>
+          <Eye className="h-4 w-4" aria-hidden /> <span className="max-[420px]:sr-only">Kuşbakışı</span>
         </button>
-        <button type="button" onClick={() => api.current?.view('persp')} className="inline-flex min-h-11 items-center gap-1.5 rounded-m border border-white/15 bg-black/55 px-3 t-ui-s font-bold text-[#f1e6cf] backdrop-blur-sm hover:bg-black/70">
+        <button type="button" onClick={() => api.current?.view('persp')} className={btn}>
           <Box className="h-4 w-4" aria-hidden /> 3D
         </button>
         {selection?.pieceId ? (
@@ -759,6 +670,20 @@ export function Plan3D({
             <ScanSearch className="h-4 w-4" aria-hidden /> {solo ? 'Tümü' : 'Yakından'}
           </button>
         ) : null}
+        <div className="relative">
+          <button type="button" aria-label="Görünüm ayarları" aria-expanded={menu} aria-controls="plan3d-gorunum" onClick={() => setMenu((m) => !m)} className={cn(btn, 'min-w-11 justify-center px-0', menu && 'border-gold')}>
+            <SlidersHorizontal className="h-4 w-4" aria-hidden />
+          </button>
+          {menu ? (
+            <ViewMenu
+              tier={tier}
+              autoTier={autoTier}
+              prefs={prefs}
+              onChange={update}
+              onClose={() => setMenu(false)}
+            />
+          ) : null}
+        </div>
       </div>
       {hover ? <p className="pointer-events-none absolute bottom-2 left-2 rounded-s bg-black/70 px-2.5 py-1 font-sans text-[15px] font-bold tabular-nums text-[#f1e6cf]">{hover}</p> : null}
       <p className="pointer-events-none absolute bottom-2 right-2 rounded-s bg-black/45 px-2 py-0.5 t-ui-s text-[#d9ccb4] max-sm:hidden">Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır</p>
@@ -766,3 +691,62 @@ export function Plan3D({
   );
 }
 
+function ViewMenu({ tier, autoTier, prefs, onChange, onClose }: { tier: Tier; autoTier: Tier; prefs: Prefs; onChange: (p: Partial<Prefs>) => void; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const onDoc = (e: PointerEvent) => {
+      if (!ref.current?.parentElement?.contains(e.target as Node)) onClose();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('pointerdown', onDoc);
+    document.addEventListener('keydown', onKey);
+    ref.current?.querySelector<HTMLInputElement>('input:checked')?.focus();
+    return () => {
+      document.removeEventListener('pointerdown', onDoc);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+  const opt = 'flex min-h-11 cursor-pointer items-center gap-2.5 rounded-s px-2 t-ui text-[#f1e6cf] hover:bg-white/10';
+  const qualities: { v: Prefs['quality']; label: string; hint: string }[] = [
+    { v: 'auto', label: `Otomatik (${TIER_LABEL[autoTier]})`, hint: 'Cihaza göre' },
+    { v: 'high', label: 'Yüksek', hint: 'Gerçek gölge, ortam kapanması, derinlik' },
+    { v: 'medium', label: 'Dengeli', hint: 'Gölge ve dokular' },
+    { v: 'low', label: 'Hafif', hint: 'Eski telefonlar için' },
+  ];
+  return (
+    <div id="plan3d-gorunum" ref={ref} className="absolute right-0 top-[calc(100%+6px)] z-10 w-[min(290px,calc(100vw-2rem))] rounded-m border border-white/15 bg-[#1b1510]/95 p-2 shadow-xl backdrop-blur-sm">
+      <fieldset>
+        <legend className="px-2 pb-1 t-eyebrow text-[#d9ccb4]">Kalite</legend>
+        {qualities.map((q) => (
+          <label key={q.v} className={opt}>
+            <input type="radio" name="plan3d-kalite" checked={prefs.quality === q.v} onChange={() => onChange({ quality: q.v })} className="h-4 w-4 accent-[var(--gold)]" />
+            <span className="min-w-0">
+              <span className="block font-bold">{q.label}</span>
+              <span className="block t-ui-s text-[#bfb29b]">{q.hint}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <fieldset className="mt-2 border-t border-white/10 pt-2">
+        <legend className="sr-only">Işık</legend>
+        <p className="px-2 pb-1 t-eyebrow text-[#d9ccb4]" aria-hidden>
+          Işık
+        </p>
+        <div className="flex gap-1.5 px-1">
+          {(
+            [
+              ['day', 'Gündüz'],
+              ['evening', 'Akşam'],
+            ] as const
+          ).map(([v, l]) => (
+            <label key={v} className={cn(opt, 'flex-1 justify-center border has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold', prefs.light === v ? 'border-gold' : 'border-white/10')}>
+              <input type="radio" name="plan3d-isik" checked={prefs.light === v} onChange={() => onChange({ light: v })} className="sr-only" />
+              {l}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p className="mt-2 px-2 t-ui-s text-[#bfb29b]">Şu an: {TIER_LABEL[tier]}</p>
+    </div>
+  );
+}

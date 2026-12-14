@@ -8,7 +8,7 @@ import type { Book } from '@/lib/books/schema';
 import type { Shelf } from '@/lib/shelves/schema';
 import { normCode } from './model';
 
-export type SpineInfo = { color: string; /** sırt kalınlığı, cm */ w: number };
+export type SpineInfo = { color: string; /** sırt kalınlığı, cm */ w: number; /** 3D'de yakından sırtta yazar (K-33) */ title?: string; author?: string };
 export type CellFill = { count: number; books: SpineInfo[] };
 
 /** Sırt kalınlığı: sayfa sayısından (≈ 0,006 cm/sayfa + kapak); bilinmiyorsa kimlikten sabit bir tahmin. */
@@ -43,7 +43,7 @@ export function usePlanFills() {
       if (!list.length) continue;
       // Sayımla sıralanmış kitaplar raftaki sırasıyla; diğerleri sonda.
       const sorted = [...list].sort((a, b) => (a.shelfPos ?? 1e9) - (b.shelfPos ?? 1e9));
-      fills.set(code, { count: list.length, books: sorted.slice(0, 400).map((b) => ({ color: b.coverColor ?? spineColor(b.id), w: spineWidth(b) })) });
+      fills.set(code, { count: list.length, books: sorted.slice(0, 400).map((b) => ({ color: b.coverColor ?? spineColor(b.id), w: spineWidth(b), title: b.title, author: b.authors[0] ?? b.author })) });
     }
     return { fills, countByCode, shelfByCode };
   }, [books, shelves]);
