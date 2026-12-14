@@ -7,11 +7,20 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Box, Eye, ScanSearch } from 'lucide-react';
 import { frontNormal, layoutFace, planBounds, planCells, type CellBox, type Face, type Plan } from '@/lib/plan/model';
 import type { CellFill } from '@/lib/plan/fills';
+import type { AssignAnim } from '@/lib/plan/anims';
+import { easeInOut, playAssign, type AnimCtx, type AnimSlot, type Pose } from './assignAnim';
 import { cn } from '@/lib/utils';
 
 export type { CellFill };
 export type PlanPick = { pieceId: string; box: CellBox | null };
 export type Selection = { pieceId: string; side?: 'front' | 'back'; band?: number; col?: number; cell?: number; row?: 1 | 2 } | null;
+/** Rafa yerleştirme animasyonu (K-32): 'ok' oynadı; 'full' göz dolu (kitap 3D'de sığmaz); 'missing' kod planda yok. */
+export type AssignResult = 'ok' | 'full' | 'missing';
+export type Plan3DControl = {
+  assign: (a: { code: string; color: string; w: number; variant: AssignAnim; cover?: AnimCtx['cover'] }) => Promise<AssignResult>;
+  /** Sahnenin genel görünümüne dön. */
+  overview: () => void;
+};
 
 const S = 0.01; // cm → m
 const T = 1.8; // tahta kalınlığı (cm)
@@ -69,7 +78,25 @@ function labelSprite(text: string) {
   return sp;
 }
 
-type Built = { root: THREE.Group; hits: THREE.Mesh[]; byKey: Map<string, THREE.Mesh>; pieces: Map<string, THREE.Group> };
+/** Bir gözün bir sonraki kitabı nereye koyacağı: buildScene'deki formülle aynı (yeniden kurulunca kitap aynı yerde). */
+type Slot = {
+  pieceId: string;
+  g: THREE.Group;
+  hit: THREE.Mesh;
+  X: (fx: number) => number;
+  sign: number;
+  base: number;
+  avail: number;
+  slice: number;
+  zA: number;
+  xMid: number;
+  w: number;
+  cursor: number;
+  end: number;
+  count: number;
+};
+
+type Built = { root: THREE.Group; hits: THREE.Mesh[]; byKey: Map<string, THREE.Mesh>; pieces: Map<string, THREE.Group>; slots: Map<string, Slot> };
 
 const keyOf = (pieceId: string, b: Pick<CellBox, 'side' | 'band' | 'col' | 'cell'> & { row?: 1 | 2 }) => `${pieceId}|${b.side}|${b.band}|${b.col}|${b.cell}|${b.row ?? 1}`;
 
@@ -82,6 +109,7 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
   const hits: THREE.Mesh[] = [];
   const byKey = new Map<string, THREE.Mesh>();
   const pieces = new Map<string, THREE.Group>();
+  const slots = new Map<string, Slot>();
   const box = (parent: THREE.Object3D, mat: THREE.Material, cx: number, cy: number, cz: number, sx: number, sy: number, sz: number) => {
     const m = new THREE.Mesh(unit, mat);
     m.position.set(cx * S, cy * S, cz * S);
@@ -201,9 +229,9 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
         byKey.set(keyOf(p.id, b), hit);
 
         const fill = fills?.get(b.code);
+        let cursor = b.x0 + T / 2 + 0.6;
+        const end = b.x1 - T / 2 - 0.6;
         if (fill?.count) {
-          let cursor = b.x0 + T / 2 + 0.6;
-          const end = b.x1 - T / 2 - 0.6;
           for (let i = 0; i < fill.count && spineTotal < 12000; i++, spineTotal++) {
             const info = fill.books[i];
             const r = hash(`${b.code}:${i}`);
@@ -217,6 +245,7 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
             cursor += sw + 0.12;
           }
         }
+        if (b.code && !slots.has(b.code)) slots.set(b.code, { pieceId: p.id, g, hit, X, sign, base, avail, slice, zA, xMid, w, cursor, end, count: fill?.count ?? 0 });
       }
     }
     if (spines.length) {
@@ -232,7 +261,7 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
       g.add(sp);
     }
   }
-  return { root, hits, byKey, pieces };
+  return { root, hits, byKey, pieces, slots };
 }
 
 function disposeTree(o: THREE.Object3D) {
@@ -253,6 +282,7 @@ export function Plan3D({
   selection,
   onPick,
   className,
+  onReady,
   label = 'Kütüphanenin 3D görünümü',
 }: {
   plan: Plan;
@@ -260,6 +290,8 @@ export function Plan3D({
   selection?: Selection;
   onPick?: (p: PlanPick | null) => void;
   className?: string;
+  /** Animasyon denetimi (demo, K-32). Sahne kurulunca bir kez, kapanınca null ile çağrılır. */
+  onReady?: (c: Plan3DControl | null) => void;
   label?: string;
 }) {
   const host = useRef<HTMLDivElement>(null);
@@ -271,11 +303,13 @@ export function Plan3D({
     focus: () => void;
   } | null>(null);
   const pickRef = useRef(onPick);
+  const readyRef = useRef(onReady);
   const [hover, setHover] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [solo, setSolo] = useState(false);
   useEffect(() => {
     pickRef.current = onPick;
+    readyRef.current = onReady;
   });
 
   useEffect(() => {
@@ -301,7 +335,8 @@ export function Plan3D({
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(COLORS.sky);
-    scene.add(new THREE.HemisphereLight('#fff4e0', '#3a2a1c', 1.6));
+    const hemi = new THREE.HemisphereLight('#fff4e0', '#3a2a1c', 1.6);
+    scene.add(hemi);
     const sun = new THREE.DirectionalLight('#ffe9c7', 1.5);
     sun.castShadow = shadows;
     sun.shadow.mapSize.set(2048, 2048);
@@ -328,11 +363,25 @@ export function Plan3D({
     let built: Built | null = null;
     let bounds = { x0: 0, y0: 0, x1: 4, y1: 4 };
     let frame = 0;
+    // Animasyonlar: her kare ilerletilir; sürerken kare döngüsü durmaz.
+    type Tween = { t0: number; ms: number; fn: (k: number) => void; done: () => void };
+    let tweens: Tween[] = [];
     const draw = () => {
       frame = 0;
-      const moving = controls.update();
+      if (tweens.length) {
+        const now = performance.now();
+        const live: Tween[] = [];
+        for (const tw of tweens) {
+          const k = Math.min(1, (now - tw.t0) / tw.ms);
+          tw.fn(k);
+          if (k < 1) live.push(tw);
+          else tw.done();
+        }
+        tweens = live; // yeni tween'ler söz (promise) çözülünce, bu döngüden sonra eklenir
+      }
+      const moving = controls.enabled ? controls.update() : false;
       renderer.render(scene, camera);
-      if (moving) render();
+      if (moving || tweens.length) render();
     };
     const render = () => {
       if (!frame) frame = requestAnimationFrame(draw);
@@ -349,9 +398,17 @@ export function Plan3D({
 
     // Yakından bakış: yalnız seçili dolap görünür (önündeki adalar görüşü kapatmasın).
     let soloId: string | null = null;
+    // Animasyonda kamerayla göz arasında kalan dolaplar gizlenir; kullanıcı kamerayı oynatınca geri gelir.
+    let ghosts = new Set<string>();
     const applySolo = () => {
       if (!built) return;
-      for (const [id, g] of built.pieces) g.visible = !soloId || id === soloId;
+      for (const [id, g] of built.pieces) g.visible = (!soloId || id === soloId) && !ghosts.has(id);
+    };
+    const clearGhosts = () => {
+      if (!ghosts.size) return;
+      ghosts = new Set();
+      applySolo();
+      render();
     };
     const unsolo = () => {
       if (!soloId) return;
@@ -384,16 +441,25 @@ export function Plan3D({
     };
 
     let plan0: Plan | null = null;
-    const fit = (mode: 'top' | 'persp') => {
-      unsolo();
+    const fitPose = (mode: 'top' | 'persp'): Pose => {
       const cx = ((bounds.x0 + bounds.x1) / 2) * S;
       const cz = ((bounds.y0 + bounds.y1) / 2) * S;
       const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
       const aspect = camera.aspect || 1;
       const dist = (span / (2 * Math.tan((camera.fov * Math.PI) / 360))) * (aspect < 1 ? 0.9 / aspect : 1.1);
-      controls.target.set(cx, 0.6, cz);
-      if (mode === 'top') camera.position.set(cx, dist * 1.05, cz + 0.01);
-      else camera.position.set(cx - dist * 0.5, dist * 0.62, cz + dist * 0.58);
+      const target = new THREE.Vector3(cx, 0.6, cz);
+      const pos = mode === 'top' ? new THREE.Vector3(cx, dist * 1.05, cz + 0.01) : new THREE.Vector3(cx - dist * 0.5, dist * 0.62, cz + dist * 0.58);
+      return { pos, target };
+    };
+    const fit = (mode: 'top' | 'persp') => {
+      unsolo();
+      clearGhosts();
+      const cx = ((bounds.x0 + bounds.x1) / 2) * S;
+      const cz = ((bounds.y0 + bounds.y1) / 2) * S;
+      const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
+      const pose = fitPose(mode);
+      controls.target.copy(pose.target);
+      camera.position.copy(pose.pos);
       sun.position.set(cx + span * 0.4, span * 1.2 + 3, cz + span * 0.3);
       sun.target.position.set(cx, 0, cz);
       const sc = sun.shadow.camera;
@@ -405,8 +471,17 @@ export function Plan3D({
     };
 
     let first = true;
+    let kept: THREE.Object3D[] = [];
+    const dropKept = () => {
+      for (const o of kept) {
+        scene.remove(o);
+        disposeTree(o);
+      }
+      kept = [];
+    };
     const setScene = (p: Plan, f?: Map<string, CellFill>) => {
       plan0 = p;
+      dropKept();
       if (built) {
         scene.remove(built.root);
         disposeTree(built.root);
@@ -418,6 +493,7 @@ export function Plan3D({
       if (first) {
         first = false;
         fit('persp');
+        queueMicrotask(() => readyRef.current?.(control));
       }
       hovMesh.visible = false;
       select(currentSel);
@@ -438,6 +514,7 @@ export function Plan3D({
     ro.observe(el);
     resize();
     controls.addEventListener('change', render);
+    controls.addEventListener('start', clearGhosts);
 
     // Dokun/tıkla seç; sürüklemek döndürür (6 px eşiği).
     const ray = new THREE.Raycaster();
@@ -452,14 +529,16 @@ export function Plan3D({
     };
     let down: { x: number; y: number } | null = null;
     const onDown = (e: PointerEvent) => (down = { x: e.clientX, y: e.clientY });
+    let busy = false;
     const onUp = (e: MouseEvent) => {
+      if (busy) return void (down = null);
       if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return void (down = null);
       down = null;
       const m = hitAt(e);
       pickRef.current?.(m ? { pieceId: m.userData.pieceId as string, box: m.userData.box as CellBox } : null);
     };
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse' || e.buttons) return;
+      if (e.pointerType !== 'mouse' || e.buttons || busy) return;
       const m = hitAt(e);
       const shown = place(hovMesh, m ?? undefined);
       renderer.domElement.style.cursor = shown ? 'pointer' : 'grab';
@@ -500,10 +579,140 @@ export function Plan3D({
       camera.position.set(cx + nx * sgn * dist, cy + dist * 0.15, cz + nz * sgn * dist);
       render();
     };
+
+    // Rafa yerleştirme animasyonu (K-32)
+    const tween = (ms: number, fn: (k: number) => void) =>
+      new Promise<void>((done) => {
+        if (ms <= 0) {
+          fn(1);
+          render();
+          return done();
+        }
+        tweens.push({ t0: performance.now(), ms, fn, done });
+        render();
+      });
+    const wait = (ms: number) => tween(ms, () => {});
+    const flyTo = (pose: Pose, ms: number) => {
+      const p0 = camera.position.clone();
+      const t0 = controls.target.clone();
+      // Uzun uçuşta kamera kavisle yükselir: yoldaki dolapların içinden geçmesin.
+      const lift = Math.min(1.4, p0.distanceTo(pose.pos) * 0.3);
+      return tween(ms, (k) => {
+        const e = easeInOut(k);
+        camera.position.lerpVectors(p0, pose.pos, e);
+        camera.position.y += Math.sin(Math.PI * e) * lift;
+        controls.target.lerpVectors(t0, pose.target, e);
+        camera.lookAt(controls.target);
+      });
+    };
+    const reduced = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const assign: Plan3DControl['assign'] = async ({ code, color, w, variant, cover }) => {
+      const sl = built?.slots.get(code);
+      const piece = sl && plan0?.pieces.find((x) => x.id === sl.pieceId);
+      if (!built || !sl || !piece) return 'missing';
+      if (busy) return 'ok';
+      const full = sl.cursor + w > sl.end;
+      // buildScene'deki formülün aynısı: kitap, sahne yeniden kurulunca da tam burada durur.
+      const r = hash(`${code}:${sl.count}`);
+      const sh = Math.min(sl.avail - 1.5, 19 + ((r >> 5) % 90) / 10);
+      const sd = Math.min(sl.slice - 2, 15 + ((r >> 9) % 60) / 10);
+      const fx = full ? sl.end - w / 2 : sl.cursor + w / 2;
+      sl.g.updateWorldMatrix(true, true);
+      const local = new THREE.Vector3(sl.X(fx) * S, (sl.base + sh / 2) * S, (sl.zA - sl.sign * (sd / 2 + 1)) * S);
+      const quat = sl.g.getWorldQuaternion(new THREE.Quaternion());
+      const slot: AnimSlot = {
+        g: sl.g,
+        final: sl.g.localToWorld(local),
+        quat,
+        size: new THREE.Vector3(w * S, sh * S, sd * S),
+        front: sl.g.localToWorld(new THREE.Vector3(sl.xMid * S, (sl.base + sl.avail / 2) * S, sl.zA * S)),
+        normal: new THREE.Vector3(0, 0, sl.sign).applyQuaternion(quat),
+        cellW: sl.w * S,
+        cellH: sl.avail * S,
+        cellMatrix: sl.hit.matrixWorld.clone(),
+      };
+      const cellPose = (dist?: number): Pose => {
+        const aspect = camera.aspect || 1;
+        const need = Math.max(Math.min(slot.cellW, 0.6) * 1.5, slot.cellH * 1.9) / (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.min(1, aspect);
+        const d = dist ?? Math.min(1.8, Math.max(0.8, need));
+        // Geniş gözde bakış kitabın yerine kayar (kitap ekranın ortasına yakın olsun).
+        const onFront = slot.final.clone().sub(slot.front);
+        onFront.addScaledVector(slot.normal, -onFront.dot(slot.normal));
+        onFront.y = 0;
+        const target = slot.front.clone().addScaledVector(onFront, 0.7);
+        const pos = target.clone().addScaledVector(slot.normal, d).add(new THREE.Vector3(0, d * 0.16, 0));
+        // Aradaki dolapları gizle (kamera → göz doğrusu).
+        const seg = new THREE.Ray(pos, target.clone().sub(pos).normalize());
+        const len = pos.distanceTo(target);
+        const hit = new THREE.Vector3();
+        const bb = new THREE.Box3();
+        for (const [id, g] of built!.pieces) {
+          if (id === sl.pieceId) continue;
+          bb.setFromObject(g).expandByScalar(0.05);
+          if (seg.intersectBox(bb, hit) && hit.distanceTo(pos) < len) ghosts.add(id);
+        }
+        applySolo();
+        return { pos, target };
+      };
+      const door = plan0?.pieces.find((x) => x.kind === 'door');
+      let doorAt: THREE.Vector3 | null = null;
+      if (door) {
+        const [nx, nz] = frontNormal(door.rot);
+        doorAt = new THREE.Vector3((door.x + nx * 70) * S, 0, (door.y + nz * 70) * S);
+      }
+      unsolo();
+      busy = true;
+      controls.enabled = false;
+      hovMesh.visible = false;
+      selMesh.visible = false;
+      setHover(null);
+      const ctx: AnimCtx = {
+        scene,
+        camera,
+        tween,
+        wait,
+        flyTo,
+        cellPose,
+        overviewPose: () => fitPose('persp'),
+        lights: [hemi, sun],
+        door: doorAt,
+        keep: (o) => kept.push(o),
+        reduce: reduced(),
+        code,
+        slot,
+        cover,
+      };
+      try {
+        await playAssign(ctx, variant, color);
+      } finally {
+        busy = false;
+        controls.enabled = true;
+        controls.update();
+        if (currentSel) select(currentSel);
+        render();
+      }
+      return full ? 'full' : 'ok';
+    };
+    const overview = () => {
+      if (busy) return;
+      unsolo();
+      clearGhosts();
+      controls.enabled = false;
+      void flyTo(fitPose('persp'), reduced() ? 0 : 900).then(() => {
+        controls.enabled = true;
+        render();
+      });
+    };
+    const control: Plan3DControl = { assign, overview };
+
     api.current = { render, setScene, select, view: fit, focus };
     return () => {
       api.current = null;
+      readyRef.current?.(null);
+      tweens = [];
       cancelAnimationFrame(frame);
+      dropKept();
       ro.disconnect();
       controls.dispose();
       renderer.domElement.removeEventListener('webglcontextlost', onLost);
