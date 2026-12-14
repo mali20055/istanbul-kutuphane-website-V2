@@ -84,7 +84,28 @@ export const toggleVoid = (f: Face, p: CellPath) =>
     else {
       k.void = true;
       delete k.code;
+      delete k.rows;
+      delete k.code2;
     }
+  });
+
+/** Gözde arkaya ikinci (yükseltilmiş) bir kitap sırası açar ya da kaldırır. */
+export const toggleRows = (f: Face, p: CellPath) =>
+  edit(f, (g) => {
+    const k = g.bands[p.band].cols[p.col].cells[p.cell];
+    if (k.void) return;
+    if (k.rows === 2) {
+      delete k.rows;
+      delete k.code2;
+    } else k.rows = 2;
+  });
+
+export const setCellCode2 = (f: Face, p: CellPath, code: string) =>
+  edit(f, (g) => {
+    const k = g.bands[p.band].cols[p.col].cells[p.cell];
+    const c = code.trim().slice(0, 24);
+    if (c) k.code2 = c;
+    else delete k.code2;
   });
 
 export const setCellCode = (f: Face, p: CellPath, code: string) =>
@@ -175,18 +196,36 @@ export function resizeShare(weights: number[], i: number, cm: number, total: num
   return weights.map((w, j) => (j === i ? v : Math.max(min, (w / rest) * (total - v))));
 }
 
+/**
+ * Bir payı cm olarak ayarlar, **yalnız komşusu** farkı alır (raf tahtası kaydırmak gibi): göz için
+ * üstündeki göz (en üstteyse alttaki), sütun için sağındaki (en sağdaysa soldaki), bölge için üstündeki.
+ * Diğer bütün ölçüler olduğu gibi kalır. Sonuç cm cinsinden saklanır (toplam = `total`).
+ */
+export function moveBoard(weights: number[], i: number, cm: number, total: number, min = 3): number[] {
+  if (weights.length < 2 || !(total > 0)) return weights.slice();
+  const sumW = weights.reduce((s, w) => s + w, 0) || 1;
+  const cms = weights.map((w) => (w / sumW) * total);
+  const n = i + 1 < cms.length ? i + 1 : i - 1;
+  const pair = cms[i] + cms[n];
+  const lo = Math.min(min, pair / 2);
+  const v = Math.min(pair - lo, Math.max(lo, cm));
+  cms[i] = v;
+  cms[n] = pair - v;
+  return cms;
+}
+
 export const setSize = (f: Face, p: CellPath, what: 'band' | 'col' | 'cell', cm: number, total: number) =>
   edit(f, (g) => {
     if (what === 'band') {
-      const next = resizeShare(g.bands.map((b) => b.h), p.band, cm, total);
+      const next = moveBoard(g.bands.map((b) => b.h), p.band, cm, total);
       g.bands.forEach((b, j) => (b.h = next[j]));
     } else if (what === 'col') {
       const cols = g.bands[p.band].cols;
-      const next = resizeShare(cols.map((c) => c.w), p.col, cm, total);
+      const next = moveBoard(cols.map((c) => c.w), p.col, cm, total);
       cols.forEach((c, j) => (c.w = next[j]));
     } else {
       const list = g.bands[p.band].cols[p.col].cells;
-      const next = resizeShare(list.map((k) => k.h), p.cell, cm, total);
+      const next = moveBoard(list.map((k) => k.h), p.cell, cm, total);
       list.forEach((k, j) => (k.h = next[j]));
     }
   });

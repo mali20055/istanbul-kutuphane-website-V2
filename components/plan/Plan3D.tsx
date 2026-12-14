@@ -4,14 +4,14 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Box, Eye } from 'lucide-react';
-import { layoutFace, planBounds, planCells, type CellBox, type Face, type Plan } from '@/lib/plan/model';
+import { Box, Eye, ScanSearch } from 'lucide-react';
+import { frontNormal, layoutFace, planBounds, planCells, type CellBox, type Face, type Plan } from '@/lib/plan/model';
 import type { CellFill } from '@/lib/plan/fills';
 import { cn } from '@/lib/utils';
 
 export type { CellFill };
 export type PlanPick = { pieceId: string; box: CellBox | null };
-export type Selection = { pieceId: string; side?: 'front' | 'back'; band?: number; col?: number; cell?: number } | null;
+export type Selection = { pieceId: string; side?: 'front' | 'back'; band?: number; col?: number; cell?: number; row?: 1 | 2 } | null;
 
 const S = 0.01; // cm → m
 const T = 1.8; // tahta kalınlığı (cm)
@@ -63,7 +63,7 @@ function labelSprite(text: string) {
   g.fillText(text, 64, 70);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: true, transparent: true }));
   sp.scale.set(0.42, 0.42, 1);
   sp.renderOrder = 10;
   return sp;
@@ -71,7 +71,7 @@ function labelSprite(text: string) {
 
 type Built = { root: THREE.Group; hits: THREE.Mesh[]; byKey: Map<string, THREE.Mesh>; pieces: Map<string, THREE.Group> };
 
-const keyOf = (pieceId: string, b: Pick<CellBox, 'side' | 'band' | 'col' | 'cell'>) => `${pieceId}|${b.side}|${b.band}|${b.col}|${b.cell}`;
+const keyOf = (pieceId: string, b: Pick<CellBox, 'side' | 'band' | 'col' | 'cell'> & { row?: 1 | 2 }) => `${pieceId}|${b.side}|${b.band}|${b.col}|${b.cell}|${b.row ?? 1}`;
 
 function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadows: boolean): Built {
   const root = new THREE.Group();
@@ -134,8 +134,9 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
     }
   }
 
-  // Kitap sırtları: tek InstancedMesh (gerçek sayılardan; raf eşleşmesi yoksa hiç çizilmez)
-  const spines: { m: THREE.Matrix4; c: THREE.Color }[] = [];
+  // Kitap sırtları: dolap başına bir InstancedMesh (gerçek sayılardan; raf eşleşmesi yoksa hiç çizilmez)
+  const spineMat = new THREE.MeshStandardMaterial({ roughness: 0.7 });
+  let spineTotal = 0;
   const cellsByPiece = planCells(plan);
   const zoneLabelled = new Set<string>();
 
@@ -147,6 +148,7 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
     root.add(g);
     pieces.set(p.id, g);
 
+    const spines: { m: THREE.Matrix4; c: THREE.Color }[] = [];
     if (p.kind === 'door') {
       const mat = new THREE.MeshStandardMaterial({ color: COLORS.door, roughness: 0.6 });
       box(g, mat, 0, p.h / 2, 0, p.w, p.h, Math.min(p.d, 6));
@@ -178,9 +180,21 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
       for (const b of boxes.filter((x) => x.side === side && !x.void)) {
         const w = b.x1 - b.x0 - T;
         const h = b.y1 - b.y0 - T;
+        const xMid = X((b.x0 + b.x1) / 2);
+        // İki sıralı göz: ön sıra yerde ve önde, arka sıra yükselticinin üstünde ve geride.
+        const two = b.rows === 2;
+        const back = two && b.row === 2;
+        const slice = two ? depth / 2 : depth;
+        const riser = two ? Math.min(14, Math.max(5, h * 0.28)) : 0;
+        const zA = back ? zFront - sign * slice : zFront; // dilimin önü
+        const zC = zA - (sign * slice) / 2; // dilimin ortası
+        const base = b.y0 + T / 2 + (back ? riser : 0);
+        const avail = Math.max(2, b.y1 - T / 2 - base);
+        if (back) box(g, boardMat, xMid, b.y0 + T / 2 + riser / 2, zC, w, riser, slice - 0.4);
+
         const hit = new THREE.Mesh(unit, hitMat);
-        hit.position.set(X((b.x0 + b.x1) / 2) * S, ((b.y0 + b.y1) / 2) * S, zMid * S);
-        hit.scale.set(Math.max(w, 1) * S, Math.max(h, 1) * S, depth * 0.98 * S);
+        hit.position.set(xMid * S, (base + avail / 2) * S, zC * S);
+        hit.scale.set(Math.max(w, 1) * S, Math.max(avail, 1) * S, slice * 0.98 * S);
         hit.userData = { pieceId: p.id, box: b };
         g.add(hit);
         hits.push(hit);
@@ -190,19 +204,26 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
         if (fill?.count) {
           let cursor = b.x0 + T / 2 + 0.6;
           const end = b.x1 - T / 2 - 0.6;
-          for (let i = 0; i < fill.count && spines.length < 8000; i++) {
+          for (let i = 0; i < fill.count && spineTotal < 12000; i++, spineTotal++) {
+            const info = fill.books[i];
             const r = hash(`${b.code}:${i}`);
-            const sw = 2.4 + (r % 17) / 10;
+            const sw = info?.w ?? 2.4 + (r % 17) / 10;
             if (cursor + sw > end) break;
-            const sh = Math.min(h - 1.5, 19 + ((r >> 5) % 90) / 10);
-            const sd = Math.min(depth - 3, 15 + ((r >> 9) % 60) / 10);
-            const local = new THREE.Vector3(X(cursor + sw / 2) * S, (b.y0 + T / 2 + sh / 2) * S, (zFront - sign * (sd / 2 + 1)) * S);
-            const m = new THREE.Matrix4().compose(local.applyEuler(g.rotation).add(g.position), new THREE.Quaternion().setFromEuler(g.rotation), new THREE.Vector3(sw * S, sh * S, sd * S));
-            spines.push({ m, c: new THREE.Color(fill.colors[i % Math.max(1, fill.colors.length)] ?? '#6b1f2a') });
-            cursor += sw + 0.15;
+            const sh = Math.min(avail - 1.5, 19 + ((r >> 5) % 90) / 10);
+            const sd = Math.min(slice - 2, 15 + ((r >> 9) % 60) / 10);
+            const local = new THREE.Vector3(X(cursor + sw / 2) * S, (base + sh / 2) * S, (zA - sign * (sd / 2 + 1)) * S);
+            const m = new THREE.Matrix4().compose(local, new THREE.Quaternion(), new THREE.Vector3(sw * S, sh * S, sd * S));
+            spines.push({ m, c: new THREE.Color(info?.color ?? '#6b1f2a') });
+            cursor += sw + 0.12;
           }
         }
       }
+    }
+    if (spines.length) {
+      const inst = new THREE.InstancedMesh(unit, spineMat, spines.length);
+      spines.forEach((x, i) => (inst.setMatrixAt(i, x.m), inst.setColorAt(i, x.c)));
+      inst.castShadow = shadows;
+      g.add(inst);
     }
     if (p.zone && !zoneLabelled.has(p.zone)) {
       zoneLabelled.add(p.zone);
@@ -210,12 +231,6 @@ function buildScene(plan: Plan, fills: Map<string, CellFill> | undefined, shadow
       sp.position.set(0, (p.h + 28) * S, 0);
       g.add(sp);
     }
-  }
-  if (spines.length) {
-    const inst = new THREE.InstancedMesh(unit, new THREE.MeshStandardMaterial({ roughness: 0.7 }), spines.length);
-    spines.forEach((s, i) => (inst.setMatrixAt(i, s.m), inst.setColorAt(i, s.c)));
-    inst.castShadow = shadows;
-    root.add(inst);
   }
   return { root, hits, byKey, pieces };
 }
@@ -253,10 +268,12 @@ export function Plan3D({
     setScene: (plan: Plan, fills?: Map<string, CellFill>) => void;
     select: (s: Selection) => void;
     view: (k: 'top' | 'persp') => void;
+    focus: () => void;
   } | null>(null);
   const pickRef = useRef(onPick);
   const [hover, setHover] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [solo, setSolo] = useState(false);
   useEffect(() => {
     pickRef.current = onPick;
   });
@@ -330,8 +347,22 @@ export function Plan3D({
       return true;
     };
 
+    // Yakından bakış: yalnız seçili dolap görünür (önündeki adalar görüşü kapatmasın).
+    let soloId: string | null = null;
+    const applySolo = () => {
+      if (!built) return;
+      for (const [id, g] of built.pieces) g.visible = !soloId || id === soloId;
+    };
+    const unsolo = () => {
+      if (!soloId) return;
+      soloId = null;
+      applySolo();
+      setSolo(false);
+    };
+
     let currentSel: Selection = null;
     const select = (s: Selection) => {
+      if (soloId && s?.pieceId !== soloId) unsolo();
       currentSel = s;
       if (outline) {
         outline.parent?.remove(outline);
@@ -348,12 +379,13 @@ export function Plan3D({
         outline.position.y = (p.h / 2) * S;
         g.add(outline);
       }
-      if (s.side && s.band != null && s.col != null && s.cell != null) place(selMesh, built.byKey.get(keyOf(s.pieceId, { side: s.side, band: s.band, col: s.col, cell: s.cell })));
+      if (s.side && s.band != null && s.col != null && s.cell != null) place(selMesh, built.byKey.get(keyOf(s.pieceId, { side: s.side, band: s.band, col: s.col, cell: s.cell, row: s.row })));
       render();
     };
 
     let plan0: Plan | null = null;
     const fit = (mode: 'top' | 'persp') => {
+      unsolo();
       const cx = ((bounds.x0 + bounds.x1) / 2) * S;
       const cz = ((bounds.y0 + bounds.y1) / 2) * S;
       const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
@@ -382,6 +414,7 @@ export function Plan3D({
       built = buildScene(p, f, shadows);
       scene.add(built.root, selMesh, hovMesh);
       bounds = planBounds(p);
+      applySolo();
       if (first) {
         first = false;
         fit('persp');
@@ -414,7 +447,7 @@ export function Plan3D({
       const r = renderer.domElement.getBoundingClientRect();
       ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      const hit = ray.intersectObjects(built.hits, false)[0];
+      const hit = ray.intersectObjects(soloId ? built.hits.filter((h) => h.parent?.visible) : built.hits, false)[0];
       return hit ? (hit.object as THREE.Mesh) : null;
     };
     let down: { x: number; y: number } | null = null;
@@ -448,7 +481,26 @@ export function Plan3D({
     };
     renderer.domElement.addEventListener('webglcontextlost', onLost);
 
-    api.current = { render, setScene, select, view: fit };
+    // Seçili dolabın önüne geç (arka yüz seçiliyse arkasına): raflardaki kitaplar yakından görünür.
+    const focus = () => {
+      const p = currentSel && plan0?.pieces.find((x) => x.id === currentSel!.pieceId);
+      if (!p) return;
+      const [nx, nz] = frontNormal(p.rot);
+      const sgn = currentSel?.side === 'back' ? -1 : 1;
+      soloId = p.id;
+      applySolo();
+      setSolo(true);
+      const aspect = camera.aspect || 1;
+      const span = Math.max(p.w / Math.min(1, aspect * 1.1), p.h) * S;
+      const dist = Math.max(0.8, (span / (2 * Math.tan((camera.fov * Math.PI) / 360))) * 1.22);
+      const cx = p.x * S;
+      const cz = p.y * S;
+      const cy = (p.h / 2) * S;
+      controls.target.set(cx, cy, cz);
+      camera.position.set(cx + nx * sgn * dist, cy + dist * 0.15, cz + nz * sgn * dist);
+      render();
+    };
+    api.current = { render, setScene, select, view: fit, focus };
     return () => {
       api.current = null;
       cancelAnimationFrame(frame);
@@ -488,6 +540,16 @@ export function Plan3D({
         <button type="button" onClick={() => api.current?.view('persp')} className="inline-flex min-h-11 items-center gap-1.5 rounded-m border border-white/15 bg-black/55 px-3 t-ui-s font-bold text-[#f1e6cf] backdrop-blur-sm hover:bg-black/70">
           <Box className="h-4 w-4" aria-hidden /> 3D
         </button>
+        {selection?.pieceId ? (
+          <button
+            type="button"
+            aria-pressed={solo}
+            onClick={() => (solo ? api.current?.view('persp') : api.current?.focus())}
+            className={cn('inline-flex min-h-11 items-center gap-1.5 rounded-m border px-3 t-ui-s font-bold backdrop-blur-sm', solo ? 'border-gold bg-gold text-on-gold' : 'border-white/15 bg-black/55 text-[#f1e6cf] hover:bg-black/70')}
+          >
+            <ScanSearch className="h-4 w-4" aria-hidden /> {solo ? 'Tümü' : 'Yakından'}
+          </button>
+        ) : null}
       </div>
       {hover ? <p className="pointer-events-none absolute bottom-2 left-2 rounded-s bg-black/70 px-2.5 py-1 font-sans text-[15px] font-bold tabular-nums text-[#f1e6cf]">{hover}</p> : null}
       <p className="pointer-events-none absolute bottom-2 right-2 rounded-s bg-black/45 px-2 py-0.5 t-ui-s text-[#d9ccb4] max-sm:hidden">Sürükle: döndür · Tekerlek: yakınlaş · Sağ tık: kaydır</p>

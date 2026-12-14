@@ -15,13 +15,17 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
   const shelves = useShelves();
   const [choice, setChoice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [q, setQ] = useState('');
   const picked = choice ?? current ?? '';
   const grouped = useMemo(() => {
     const out = halls.map((h) => ({ hall: h, shelves: shelves.filter((s) => s.hallId === h.id) }));
     const orphan = shelves.filter((s) => !halls.some((h) => h.id === s.hallId));
     if (orphan.length) out.push({ hall: { id: '_', name: 'Salonsuz raflar', floor: '', description: '', color: null, order: 1e9, updatedAt: null, plan: '' }, shelves: orphan });
-    return out.filter((g) => g.shelves.length);
-  }, [halls, shelves]);
+    // Çok raf varsa kodla süz: "a1" → A1-1, A1-2 …; "a1-1" → A1-1 ve A1-1/2.
+    const needle = q.replace(/\s+/g, '').toLocaleUpperCase('tr-TR');
+    const match = (code: string) => !needle || code.replace(/\s+/g, '').toLocaleUpperCase('tr-TR').startsWith(needle);
+    return out.map((g) => ({ ...g, shelves: g.shelves.filter((s) => match(s.code) || s.id === picked) })).filter((g) => g.shelves.length);
+  }, [halls, shelves, q, picked]);
 
   async function save() {
     setBusy(true);
@@ -43,7 +47,10 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
       open={open}
       onOpenChange={(o) => {
         onOpenChange(o);
-        if (!o) setChoice(null);
+        if (!o) {
+          setChoice(null);
+          setQ('');
+        }
       }}
       title={ids.length > 1 ? `${formatNumber(ids.length)} kitabı rafa ata` : 'Rafa ata'}
       footer={
@@ -68,6 +75,20 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
         </div>
       ) : (
         <div className="space-y-4 pb-2">
+          {shelves.length > 24 ? (
+            <label className="sticky top-0 z-10 block bg-raised pb-1">
+              <span className="sr-only">Raf kodu ara</span>
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Raf kodu: A1, A1-6, C3…"
+                inputMode="text"
+                autoCapitalize="characters"
+                className="h-12 w-full rounded-m border border-input bg-card px-3 font-sans text-[16px] font-bold uppercase tabular-nums text-ink outline-none placeholder:font-normal placeholder:normal-case placeholder:text-muted focus:border-gold"
+              />
+            </label>
+          ) : null}
+          {q && !grouped.length ? <p className="py-3 text-center text-[15px] text-ink-2">“{q}” ile başlayan raf yok.</p> : null}
           {grouped.map((g) => (
             <div key={g.hall.id}>
               <p className="t-eyebrow mb-2 text-muted">{g.hall.name}</p>
