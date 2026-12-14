@@ -27,9 +27,11 @@ export type AnimCtx = {
   camera: THREE.PerspectiveCamera;
   tween: (ms: number, fn: (k: number) => void) => Promise<void>;
   wait: (ms: number) => Promise<void>;
-  flyTo: (pose: Pose, ms: number) => Promise<void>;
+  flyTo: (pose: Pose, ms: number, o?: { lift?: number }) => Promise<void>;
   cellPose: (dist?: number) => Pose;
   overviewPose: () => Pose;
+  /** Gözün önünden geniş açı (uzak ve yüksek). */
+  widePose: () => Pose;
   /** Ortam ışığını (güneş, gök, yansıma, lambalar) ölçekler: 1 = olağan. */
   ambient: (k: number) => void;
   /** Kapının oda içindeki önü (zemin); yoksa null. */
@@ -195,6 +197,73 @@ function codeSprite(text: string) {
   sp.scale.set(0.34, 0.1275, 1);
   sp.renderOrder = 12;
   return sp;
+}
+
+/** Gözün üstüne kırmızı işaret: dolgu + biraz büyük yumuşak hale + kenar çizgisi. Tonu sahne ışığından bağımsız. */
+function makeMarker(c: AnimCtx) {
+  const RED = '#e5372b';
+  const mk = (scale: number, opacity: number) => {
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshBasicMaterial({ color: RED, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }),
+    );
+    m.matrixAutoUpdate = false;
+    m.matrix.copy(c.slot.cellMatrix).multiply(new THREE.Matrix4().makeScale(scale, scale, scale));
+    m.renderOrder = 6;
+    m.userData.peak = opacity;
+    c.scene.add(m);
+    return m;
+  };
+  const fill = mk(1.02, 0.5);
+  const halo = mk(1.22, 0.16);
+  const glow = mk(1.6, 0.07); // uzaktan da seçilsin diye geniş, soluk bir hale
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: '#ff5a48', transparent: true, opacity: 0, toneMapped: false }));
+  edges.matrixAutoUpdate = false;
+  edges.matrix.copy(c.slot.cellMatrix).multiply(new THREE.Matrix4().makeScale(1.04, 1.04, 1.04));
+  edges.renderOrder = 7;
+  c.scene.add(edges);
+  return {
+    /** 0–1 arası yoğunluk. */
+    set(v: number) {
+      fill.material.opacity = fill.userData.peak * v;
+      halo.material.opacity = halo.userData.peak * v;
+      glow.material.opacity = glow.userData.peak * v;
+      edges.material.opacity = Math.min(1, v * 1.1);
+    },
+    dispose() {
+      for (const o of [fill, halo, glow, edges]) dispose(o);
+    },
+  };
+}
+
+/** 0. Kırmızı işaret: geniş açıda göz kırmızı yanar, kamera yavaşça yaklaşır, kitap yerine girer. */
+async function isaret(c: AnimCtx, color: string) {
+  const s = c.slot;
+  const mark = makeMarker(c);
+  await c.flyTo(c.widePose(), 1400);
+  // Yanıp sönerek dikkat çeker (iki nabız), sonra yanık kalır
+  await c.tween(1700, (k) => mark.set(k < 0.18 ? k / 0.18 : 0.62 + 0.38 * Math.cos(((k - 0.18) / 0.82) * Math.PI * 4)));
+  mark.set(1);
+  // Yavaş yaklaşma: düz çizgide, kavissiz; işaret hafifçe nefes alır
+  await Promise.all([
+    c.flyTo(c.cellPose(), 3400, { lift: 0 }),
+    c.tween(3400, (k) => mark.set(0.82 + 0.18 * Math.cos(k * Math.PI * 3))),
+  ]);
+  // Kitap gözün önünde belirir ve içeri kayar
+  const b = makeBook(c, color);
+  b.mat.transparent = true;
+  b.mat.opacity = 0;
+  const from = s.final.clone().addScaledVector(s.normal, 0.28);
+  b.position.copy(from);
+  await c.tween(900, (k) => {
+    b.mat.opacity = Math.min(1, k * 2.5);
+    b.position.lerpVectors(from, s.final, easeInOut(k));
+  });
+  b.mat.transparent = false;
+  b.mat.opacity = 1;
+  await c.tween(900, (k) => mark.set(1 - k));
+  mark.dispose();
+  c.keep(b);
 }
 
 /** 1. Süzülüş: havada dönerek gelir, yerine oturur. */
@@ -390,17 +459,17 @@ async function el(c: AnimCtx, color: string) {
   c.keep(b);
 }
 
-const RUN: Record<AssignAnim, (c: AnimCtx, color: string) => Promise<void>> = { suzulus, kandil, iz, nabiz, el };
+const RUN: Record<AssignAnim, (c: AnimCtx, color: string) => Promise<void>> = { isaret, suzulus, kandil, iz, nabiz, el };
 
 export async function playAssign(c: AnimCtx, variant: AssignAnim, color: string) {
   if (c.reduce) {
     // Hareket azaltılmışsa: kamera doğrudan rafa, kitap yerinde, kısa bir parıltı.
     await c.flyTo(c.cellPose(), 0);
-    const glow = makeGlow(c);
+    const mark = makeMarker(c);
     const b = makeBook(c, color);
-    glow.material.opacity = 0.35;
-    await c.wait(700);
-    dispose(glow);
+    mark.set(1);
+    await c.wait(900);
+    mark.dispose();
     c.keep(b);
     return;
   }

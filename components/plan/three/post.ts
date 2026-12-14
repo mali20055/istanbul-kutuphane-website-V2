@@ -1,18 +1,15 @@
-// Son işlem (K-33), yalnız Yüksek seviyede: ortam kapanması (GTAO), animasyonda parlama, yakından bakışta
-// alan derinliği. Çoklu örneklemeli hedefle kenarlar yumuşak; ton eşleme OutputPass'ta.
+// Son işlem (K-33), yalnız Yüksek seviyede: ortam kapanması (GTAO) ve yakından bakışta alan derinliği.
+// Parlama (bloom) kaldırıldı: güneşle aydınlanan beyaz dolapları da parlatıp sahneyi bembeyaz yapıyordu. Çoklu örneklemeli hedefle kenarlar yumuşak; ton eşleme OutputPass'ta.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 export type Post = {
   render: () => void;
   setSize: (w: number, h: number, dpr: number) => void;
-  /** Parlama (animasyonlarda). */
-  bloom: (on: boolean) => void;
   /** Alan derinliği: odak mesafesi (m) ya da kapalı. */
   focus: (dist: number | null) => void;
   dispose: () => void;
@@ -49,10 +46,6 @@ export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
   };
   composer.addPass(gtao);
 
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.5, 0.82);
-  bloomPass.enabled = false;
-  composer.addPass(bloomPass);
-
   const bokeh = new BokehPass(scene, camera, { focus: 1, aperture: 0.0022, maxblur: 0.0055 });
   bokeh.enabled = false;
   // Alan derinliği de kendi derinlik çizimini yapar: önde duran duvar camı odağı bozmasın.
@@ -75,9 +68,7 @@ export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
       composer.setPixelRatio(dpr);
       composer.setSize(w, h);
       gtao.setSize(Math.round(w * dpr), Math.round(h * dpr));
-      bloomPass.setSize(Math.round((w * dpr) / 2), Math.round((h * dpr) / 2));
     },
-    bloom: (on) => (bloomPass.enabled = on),
     focus: (d) => {
       bokeh.enabled = d != null;
       if (d != null) (bokeh.uniforms as Record<string, THREE.IUniform>).focus.value = d;
@@ -85,7 +76,6 @@ export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
     dispose: () => {
       composer.dispose();
       gtao.dispose();
-      bloomPass.dispose();
       bokeh.dispose();
       target.dispose();
     },
