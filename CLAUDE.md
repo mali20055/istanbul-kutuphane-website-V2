@@ -188,7 +188,7 @@ Script'ler `GOOGLE_APPLICATION_CREDENTIALS`'ı `.env.local`'dan okur (`node --en
 | 5 | Kitap detay, düzenleme, çöp kutusu | 🟡 `faz-5-detay` |
 | 6 | Kitap ekleme (sürükle-bırak, kamera, kırpma) | 🟡 `faz-6-ekleme`; ISBN ile doldurma (K-29, 4 ücretsiz kaynak, baskı seçimi) canlıda |
 | 7 | PWA | 🟡 `faz-7-pwa` (gerçek cihazda denenmedi) |
-| 8 | Mekân & Raf, etiketler, toplu işlemler | 🟡 `faz-8-mekan`; raf sayımı `/panel/sayim` (K-25, `docs/raporlar/raf-sayimi.md`, gerçek telefonda denenmedi) |
+| 8 | Mekân & Raf, etiketler, toplu işlemler | 🟡 `faz-8-mekan`; raf sayımı `/panel/sayim` (K-25, `docs/raporlar/raf-sayimi.md`, gerçek telefonda denenmedi); 3D kütüphane planı `/panel/plan` (K-30) |
 | 9 | Kütüphane Kâtibi (AI) gerçek veriyle | 🟡 canlıda çalışıyor (sözcük adayları); K-21 anlam araması kodu `faz-3-veri`'de, script'ler kullanıcıda. Geliştirme hatırlatması A-22 |
 | 10 | İmza animasyonlar ve son cila | 🟡 gece çalışması `claude/admiring-euler-bkzlsx` (arayüz, arama, Kâtip, yazma akışları; `docs/raporlar/gece-11-12-aralik.md`); herkese açık site + `/panel` (K-26, `docs/raporlar/herkese-acik.md`; yeni kuralların yayını kullanıcıda) |
 | 11 | İstatistik (sonra) | ⬜ |

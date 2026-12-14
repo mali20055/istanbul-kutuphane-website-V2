@@ -34,7 +34,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
         <RD.Portal>
           <RD.Overlay className="anim-fade fixed inset-0 z-50 bg-[var(--scrim)] backdrop-blur-[4px]" />
           <RD.Content
-            role={role}
+            {...(role && { role })}
             className={cn(
               'anim-rise fixed left-1/2 top-1/2 z-50 flex max-h-[88dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-l border border-line-strong bg-raised shadow-lift',
               width,
@@ -63,7 +63,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 z-50 bg-[var(--scrim)]" />
         <Drawer.Content
-          role={role}
+          {...(role && { role })}
           className={cn(
             'fixed inset-x-0 bottom-0 z-50 flex flex-col rounded-t-l border-t border-line-strong bg-raised outline-none',
             tall ? 'h-[90dvh]' : 'max-h-[90dvh]',

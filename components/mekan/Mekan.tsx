@@ -25,6 +25,10 @@ import { cn } from '@/lib/utils';
 import { DisplayText } from '@/components/ui/DisplayText';
 import { spineColor } from '@/lib/books/color';
 import type { CSSProperties } from 'react';
+import dynamic from 'next/dynamic';
+import { normCode, parsePlan, planCells } from '@/lib/plan/model';
+import { usePlanFills } from '@/lib/plan/fills';
+import type { Selection } from '@/components/plan/Plan3D';
 
 function ShelfGlyph() {
   return (
@@ -215,6 +219,62 @@ function ShelfSpines({ books }: { books: Book[] }) {
   );
 }
 
+const Plan3D = dynamic(() => import('@/components/plan/Plan3D').then((m) => m.Plan3D), {
+  ssr: false,
+  loading: () => <div className="skeleton h-full w-full rounded-l" aria-hidden />,
+});
+
+function findCell(cells: ReturnType<typeof planCells> | null, code: string | null): Selection {
+  if (!code || !cells) return null;
+  const c = normCode(code);
+  for (const [pieceId, list] of cells) {
+    const b = list.find((x) => x.code === c);
+    if (b) return { pieceId, side: b.side, band: b.band, col: b.col, cell: b.cell };
+  }
+  return null;
+}
+
+/** Salonun 3D planı (K-30): göze dokununca o rafın kitapları açılır. */
+function PlanSection({ hall, title, focusShelf, owner, onShelf }: { hall: Hall; title: string | null; focusShelf: string | null; owner: boolean; onShelf: (id: string) => void }) {
+  const plan = useMemo(() => parsePlan(hall.plan), [hall.plan]);
+  const { fills, shelfByCode } = usePlanFills();
+  const shelves = useShelves();
+  const cells = useMemo(() => (plan ? planCells(plan) : null), [plan]);
+  const [picked, setPicked] = useState<Selection>(null);
+  // Bağlantıyla gelen raf (?raf=…) planda işaretlenir.
+  const focusCode = shelves.find((s) => s.id === focusShelf)?.code ?? null;
+  const focused = useMemo(() => findCell(cells, focusCode), [cells, focusCode]);
+  if (!plan || !plan.pieces.length) return null;
+  return (
+    <section className="mt-6" aria-label={title ? `${title} planı` : 'Kütüphane planı'}>
+      {title || owner ? (
+        <div className="mb-2 flex items-center gap-3">
+          {title ? <h2 className="mr-auto font-display text-[22px] font-bold text-ink">{title}</h2> : <span className="mr-auto" />}
+          {owner ? (
+            <Link href="/panel/plan" className="inline-flex min-h-11 items-center gap-1.5 t-ui-s font-bold text-gold">
+              <Pencil className="h-4 w-4" aria-hidden /> Planı düzenle
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+      <Plan3D
+        plan={plan}
+        fills={fills}
+        selection={picked ?? focused}
+        className="h-[min(64vh,620px)] w-full"
+        onPick={(pk) => {
+          if (!pk?.box?.code) return setPicked(null);
+          setPicked({ pieceId: pk.pieceId, side: pk.box.side, band: pk.box.band, col: pk.box.col, cell: pk.box.cell });
+          const shelf = shelfByCode.get(pk.box.code);
+          if (shelf) onShelf(shelf.id);
+          else toast(owner ? `${pk.box.code} henüz raf olarak tanımlı değil. Plan düzenleyicide “rafları plandan oluştur” ile eklenir.` : `${pk.box.code}: bu göze henüz kitap yerleştirilmemiş.`, { id: 'plan-pick' });
+        }}
+      />
+      <p className="mt-2 t-ui-s text-muted">Bir göze dokun: o raftaki kitaplar açılır.</p>
+    </section>
+  );
+}
+
 export function Mekan() {
   const halls = useHalls();
   const shelves = useShelves();
@@ -346,6 +406,10 @@ export function Mekan() {
           </Button>
         ) : null}
       </div>
+
+      {halls.filter((h) => h.plan).map((h) => (
+        <PlanSection key={h.id} hall={h} title={halls.length > 1 ? h.name : null} focusShelf={focusShelf} owner={owner} onShelf={setPanel} />
+      ))}
 
       {!halls.length && !owner ? (
         <EmptyState title="Raf planı henüz hazır değil." glyph={<ShelfGlyph />}>
