@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Layers, Plus, Redo2, RotateCw, Save, SquareDashed, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Layers, PlayCircle, Plus, Redo2, RotateCw, Save, SquareDashed, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
 import type { Hall } from '@/lib/shelves/schema';
 import { addShelves } from '@/lib/shelves/mutations';
@@ -603,6 +603,9 @@ function Shell({ hall, halls, onHall, dirty, actions, children }: { hall: Hall |
             Panel
           </Link>
           <h1 className="mt-1 font-display text-[34px] font-bold leading-tight text-ink md:text-[44px]">Kütüphane planı</h1>
+          <Link href="/panel/plan/demo" className="inline-flex min-h-11 items-center gap-1.5 t-ui-s font-bold text-gold hover:text-gold-bright">
+            <PlayCircle className="h-4 w-4" aria-hidden /> Yerleştirme animasyonu demosu
+          </Link>
           {halls.length > 1 ? (
             <label className="mt-1 flex items-center gap-2 t-ui text-ink-2">
               Salon
