@@ -63,7 +63,7 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
   const [book, setBook] = useState<Book | null>(null);
   const [code, setCode] = useState<string | null>(null);
   const [codeInput, setCodeInput] = useState('');
-  const [variant, setVariant] = useState<AssignAnim>('suzulus');
+  const [variant, setVariant] = useState<AssignAnim>('isaret');
   const [control, setControl] = useState<Plan3DControl | null>(null);
   const [playing, setPlaying] = useState<{ book: Book; code: string; label: string } | null>(null);
   const [msg, setMsg] = useState('');
@@ -159,7 +159,7 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
       </nav>
       <h1 className="mt-1 font-display text-[34px] font-bold leading-tight text-ink md:text-[44px]">Rafa yerleştirme: animasyon demosu</h1>
       <p className="mt-1 max-w-[70ch] text-[15px] text-ink-2">
-        Bir kitaba raf konumu atandığında 3D planda ne olacağını dene. Beş canlandırmadan birini seç, oynat; en çok hangisini sevdiğini söyle, kalıcı olarak o kullanılsın.{' '}
+        Bir kitaba raf konumu atandığında 3D planda ne olacağını dene. Varsayılan “Kırmızı işaret”; diğerleri karşılaştırma için duruyor.{' '}
         <strong className="text-ink">Demo: hiçbir şey kaydedilmez.</strong>
         {sample ? ' Henüz kayıtlı planın olmadığı için örnek plan kullanılıyor.' : ''}
       </p>
@@ -278,7 +278,7 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
               Oynat
             </Button>
             <Button size="l" variant="secondary" onClick={() => void playAll()} disabled={!control || busy || !codes.length} loading={queue} icon={<ListVideo className="h-5 w-5" aria-hidden />}>
-              Beşini sırayla
+              Hepsini sırayla
             </Button>
             <Button
               variant="ghost"

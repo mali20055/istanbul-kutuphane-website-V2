@@ -30,7 +30,7 @@ Kurulumda **güncel kararlı sürümler** alınır (Aralık 2026: Next.js 16.x).
 | URL durumu | `nuqs` | Katalog filtreleri URL'de |
 | Sanal liste | `@tanstack/react-virtual` | |
 | Görsel | `react-easy-crop`, `heic2any` (dinamik), `idb` | `ADD_BOOK.md` |
-| 3D plan | `three` (+ `@types/three`, dev) | K-30. Düz three.js, React sarmalayıcısı yok (fiber/drei eklenmedi); yalnız 3D görünüm açılınca dinamik yüklenir. K-33: three'nin kendi `examples/jsm` eklentileri (RoomEnvironment, EffectComposer, GTAO, bloom, bokeh); kod `components/plan/three/` |
+| 3D plan | `three` (+ `@types/three`, dev) | K-30. Düz three.js, React sarmalayıcısı yok (fiber/drei eklenmedi); yalnız 3D görünüm açılınca dinamik yüklenir. K-33: three'nin kendi `examples/jsm` eklentileri (RoomEnvironment, EffectComposer, GTAO, bokeh; bloom K-34 ile kaldırıldı); kod `components/plan/three/` |
 | PWA | `serwist`, `@serwist/turbopack` (veya Serwist "configurator" modu) | `PWA.md`. Turbopack ile uyum Faz 7'de doğrulanır, olmazsa `next build --webpack` |
 | Sunucu | `@google/genai` (mevcut), `jose` | Kâtip API'si, Firebase ID belirteci doğrulama |
 | Test | `vitest`, `@testing-library/react`, `happy-dom`, `@playwright/test` | |

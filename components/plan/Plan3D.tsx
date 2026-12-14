@@ -473,11 +473,11 @@ export function Plan3D({
         render();
       });
     const wait = (ms: number) => tween(ms, () => {});
-    const flyTo = (pose: Pose, ms: number) => {
+    const flyTo = (pose: Pose, ms: number, o?: { lift?: number }) => {
       const p0 = camera.position.clone();
       const t0 = controls.target.clone();
       // Uzun uçuşta kamera kavisle yükselir: yoldaki dolapların içinden geçmesin.
-      const lift = Math.min(1.4, p0.distanceTo(pose.pos) * 0.3);
+      const lift = o?.lift ?? Math.min(1.4, p0.distanceTo(pose.pos) * 0.3);
       return tween(ms, (k) => {
         const e = easeInOut(k);
         camera.position.lerpVectors(p0, pose.pos, e);
@@ -521,7 +521,11 @@ export function Plan3D({
         onFront.y = 0;
         const target = slot.front.clone().addScaledVector(onFront, 0.7);
         const pos = target.clone().addScaledVector(slot.normal, d).add(new THREE.Vector3(0, d * 0.16, 0));
-        // Aradaki dolapları gizle (kamera → göz doğrusu).
+        clearLine(pos, target);
+        return { pos, target };
+      };
+      /** Aradaki dolapları gizle (kamera → göz doğrusu). */
+      const clearLine = (pos: THREE.Vector3, target: THREE.Vector3) => {
         const seg = new THREE.Ray(pos, target.clone().sub(pos).normalize());
         const len = pos.distanceTo(target);
         const hit = new THREE.Vector3();
@@ -532,6 +536,15 @@ export function Plan3D({
           if (seg.intersectBox(bb, hit) && hit.distanceTo(pos) < len) ghosts.add(id);
         }
         applySolo();
+      };
+      /** Geniş açı: gözün önünden, uzaktan ve yüksekten (oda görünür, göz de görünür). */
+      const widePose = (): Pose => {
+        const span = Math.max(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0) * S;
+        const aspect = camera.aspect || 1;
+        const d = Math.min(7.5, Math.min(5.2, Math.max(2.8, span * 0.36)) / Math.min(1, aspect * 1.15));
+        const target = slot.front.clone();
+        const pos = target.clone().addScaledVector(slot.normal, d).add(new THREE.Vector3(0, d * 0.55, 0));
+        clearLine(pos, target);
         return { pos, target };
       };
       const door = plan0?.pieces.find((x) => x.kind === 'door');
@@ -546,7 +559,6 @@ export function Plan3D({
       hovMesh.visible = false;
       selMesh.visible = false;
       setHover(null);
-      post?.bloom(true);
       const ctx: AnimCtx = {
         scene,
         camera,
@@ -555,6 +567,7 @@ export function Plan3D({
         flyTo,
         cellPose,
         overviewPose: () => fitPose('persp'),
+        widePose,
         ambient: (k) => {
           ambientK = k;
           applyLight();
@@ -571,7 +584,6 @@ export function Plan3D({
       } finally {
         ambientK = 1;
         applyLight();
-        post?.bloom(false);
         busy = false;
         controls.enabled = true;
         controls.update();
