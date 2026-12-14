@@ -30,7 +30,8 @@ export type AnimCtx = {
   flyTo: (pose: Pose, ms: number) => Promise<void>;
   cellPose: (dist?: number) => Pose;
   overviewPose: () => Pose;
-  lights: THREE.Light[];
+  /** Ortam ışığını (güneş, gök, yansıma, lambalar) ölçekler: 1 = olağan. */
+  ambient: (k: number) => void;
   /** Kapının oda içindeki önü (zemin); yoksa null. */
   door: THREE.Vector3 | null;
   /** Kitap yerinde kalır; sahne yeniden kurulunca kaldırılır. */
@@ -224,7 +225,6 @@ async function suzulus(c: AnimCtx, color: string) {
 async function kandil(c: AnimCtx, color: string) {
   const s = c.slot;
   await c.flyTo(c.cellPose(1.7), 900);
-  const base = c.lights.map((l) => l.intensity);
   const top = s.front.clone().addScaledVector(s.normal, 0.5).addScaledVector(UP, 1.3);
   const spot = new THREE.SpotLight('#ffd9a0', 0, 5, 0.32, 0.55, 1.4);
   spot.position.copy(top);
@@ -239,7 +239,7 @@ async function kandil(c: AnimCtx, color: string) {
   cone.quaternion.setFromUnitVectors(UP, top.clone().sub(s.front).normalize());
   c.scene.add(cone);
   await c.tween(600, (k) => {
-    c.lights.forEach((l, i) => (l.intensity = base[i] * (1 - 0.75 * k)));
+    c.ambient(1 - 0.75 * k);
     spot.intensity = 9 * k;
     cone.material.opacity = 0.14 * k;
   });
@@ -254,12 +254,12 @@ async function kandil(c: AnimCtx, color: string) {
   });
   await c.tween(420, (k) => b.position.lerpVectors(p1, s.final, easeInOut(k)));
   await c.tween(700, (k) => {
-    c.lights.forEach((l, i) => (l.intensity = base[i] * (0.25 + 0.75 * k)));
+    c.ambient(0.25 + 0.75 * k);
     spot.intensity = 9 * (1 - k);
     cone.material.opacity = 0.14 * (1 - k);
     b.mat.emissiveIntensity = 0.55 * (1 - k);
   });
-  c.lights.forEach((l, i) => (l.intensity = base[i]));
+  c.ambient(1);
   c.scene.remove(spot, spot.target);
   spot.dispose();
   dispose(cone);

@@ -4,7 +4,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ListVideo, Play, RotateCcw, Shuffle } from 'lucide-react';
+import { LibraryBig, ListVideo, Play, RotateCcw, Shuffle } from 'lucide-react';
 import { useBooks, useHalls, useSyncStatus } from '@/lib/books/store';
 import { spineColor } from '@/lib/books/color';
 import type { Book } from '@/lib/books/schema';
@@ -22,6 +22,7 @@ const Plan3D = dynamic(() => import('./Plan3D').then((m) => m.Plan3D), {
 });
 
 const pick = <T,>(list: T[]): T | null => (list.length ? list[Math.floor(Math.random() * list.length)] : null);
+const toSpine = (b: Book): SpineInfo => ({ color: b.coverColor ?? spineColor(b.id), w: spineWidth(b), title: b.title, author: b.authors[0] ?? b.author });
 
 export function PlanDemo() {
   const halls = useHalls();
@@ -87,7 +88,7 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
     async (v: AssignAnim, b: Book, c: string) => {
       if (!control) return false;
       const label = ASSIGN_ANIMS.find((a) => a.key === v)!.label;
-      const info: SpineInfo = { color: b.coverColor ?? spineColor(b.id), w: spineWidth(b) };
+      const info = toSpine(b);
       // Telefonda düğmeler 3D'nin altında: oynarken sahne görünsün.
       const r = stage.current?.getBoundingClientRect();
       if (r && (r.top < 0 || r.bottom > window.innerHeight)) stage.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -278,6 +279,25 @@ function Demo({ plan, books, sample }: { plan: Plan; books: Book[]; sample: bool
             </Button>
             <Button size="l" variant="secondary" onClick={() => void playAll()} disabled={!control || busy || !codes.length} loading={queue} icon={<ListVideo className="h-5 w-5" aria-hidden />}>
               Beşini sırayla
+            </Button>
+            <Button
+              variant="ghost"
+              disabled={busy || !withTitle.length}
+              onClick={() => {
+                // Bütün gözlere rastgele kitaplar (yalnız bu sayfada): dolu bir kütüphanenin nasıl görüneceği
+                const m = new Map(extra);
+                for (const c of codes) {
+                  const n = 12 + Math.floor(Math.random() * 34);
+                  const list = [...(m.get(c) ?? [])];
+                  for (let i = 0; i < n; i++) list.push(toSpine(pick(withTitle)!));
+                  m.set(c, list);
+                }
+                setExtra(m);
+                setMsg('Raflar örnek kitaplarla dolduruldu (yalnız bu sayfada). Yakına gel: sırtlarda adlar okunur.');
+              }}
+              icon={<LibraryBig className="h-4.5 w-4.5" aria-hidden />}
+            >
+              Rafları örnekle doldur
             </Button>
             <Button
               variant="ghost"
