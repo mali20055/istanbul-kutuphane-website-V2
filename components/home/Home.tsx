@@ -18,7 +18,7 @@ import { ButtonLink } from '@/components/ui/Button';
 import { Odometer } from '@/components/ui/Odometer';
 import { VarakLine } from '@/components/ornament/VarakLine';
 import { InstallCard } from '@/components/pwa/InstallCard';
-import { HeroSearch } from './HeroSearch';
+import { SearchReveal } from './SearchReveal';
 import { ShelfStrip } from './ShelfStrip';
 import { DecadeChart } from './DecadeChart';
 import { NameHero } from './NameHero';
@@ -73,21 +73,17 @@ export function Home() {
 
   return (
     <div className="relative">
-      {/* ---------- Kapı: adın kökeni (K-35), anlık arama ---------- */}
+      {/* ---------- Kapı: adın kökeni (K-35) ---------- */}
       <NameHero
         eyebrow={
           <>
-            <span>Dersaadet Kitaplığı</span>
             <span className="h-px w-10 bg-gold/50" aria-hidden />
-            <span className="tabular text-ink-2">{ready ? `${formatNumber(stats.total)} cilt` : '…'}</span>
+            <span className="tabular">{ready ? `${formatNumber(stats.total)} cilt` : '…'}</span>
+            <span className="h-px w-10 bg-gold/50" aria-hidden />
           </>
         }
       >
-        <div className="mt-7 w-full max-w-[640px] text-left md:mt-9">
-          <HeroSearch />
-          <p className="mt-2 text-center t-ui-s text-muted">Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir.</p>
-        </div>
-        <div className="mt-4 flex flex-wrap justify-center gap-3">
+        <div className="mt-7 flex flex-wrap justify-center gap-3 md:mt-9">
           {owner ? (
             <ButtonLink href="/panel/ekle" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
               Kitap Ekle
@@ -102,6 +98,9 @@ export function Home() {
           </ButtonLink>
         </div>
       </NameHero>
+
+      {/* ---------- Arama: aşağı kaydırınca belirir ---------- */}
+      <SearchReveal />
 
       <div className="mx-auto max-w-[1280px] px-4 md:px-6 xl:px-10">
         {/* ---------- Defter: canlı sayılar ---------- */}

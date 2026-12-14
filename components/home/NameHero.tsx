@@ -7,7 +7,7 @@
 // Arka plan: Vavassore'nin Konstantinopolis gravürü (≈1535, kamu malı), imleç kandil gibi aydınlatır.
 // Tören oturumda bir kez; sonra ve "hareketi azalt"ta son hâli durağan.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ScrollText } from 'lucide-react';
+import { ChevronDown, ScrollText } from 'lucide-react';
 import { useCeremony, useFinePointer, useReducedMotion } from '@/lib/motion';
 import { InkText } from '@/components/ui/InkText';
 import { NameStory } from './NameStory';
@@ -264,6 +264,11 @@ export function NameHero({ eyebrow, children }: { eyebrow: ReactNode; children?:
         </p>
 
         {children}
+
+        <a href="#ara" className="name-scroll mt-8 inline-flex min-h-11 flex-col items-center gap-1 font-sans text-[14px] font-bold text-ink-2 hover:text-gold md:mt-12">
+          Kitaplıkta ara
+          <ChevronDown className="name-scroll-arrow h-5 w-5" aria-hidden />
+        </a>
       </div>
       <div ref={flyLayer} className="pointer-events-none absolute inset-0 z-[3]" aria-hidden />
       <NameStory open={story} onOpenChange={setStory} />

@@ -618,3 +618,16 @@
 :root[data-motion='reduce'] .name-hero, :root[data-motion='reduce'] .name-hero-map { animation: none; }
 /* Yunanca sözler her yerde aynı yazı tipiyle (Cormorant'ta Yunanca harf yok) */
 [lang='grc'] { font-family: var(--font-greek), var(--font-serif); }
+
+/* Hero altındaki kaydırma işareti ve aşağıda beliren arama (K-35) */
+.name-scroll-arrow { animation: scroll-nudge 2.4s var(--ease-silk) infinite; }
+@keyframes scroll-nudge { 0%, 100% { transform: translateY(0); opacity: .6; } 50% { transform: translateY(5px); opacity: 1; } }
+.name-hero:not([data-phase='done']) .name-scroll { opacity: 0; }
+.name-hero[data-phase='done'][data-played] .name-scroll { animation: rise-in 900ms var(--ease-quill) 1100ms both; }
+.search-reveal > * { transition: opacity 900ms var(--ease-quill), transform 900ms var(--ease-quill), filter 900ms var(--ease-quill); }
+.search-reveal:not([data-shown]) > * { opacity: 0; transform: translateY(28px); filter: blur(4px); }
+.search-reveal[data-shown] > :nth-child(2) { transition-delay: 90ms; }
+.search-reveal[data-shown] > :nth-child(3) { transition-delay: 200ms; }
+.search-reveal[data-shown] > :nth-child(4) { transition-delay: 300ms; }
+@media (prefers-reduced-motion: reduce) { .name-scroll-arrow { animation: none; } }
+:root[data-motion='reduce'] .name-scroll-arrow { animation: none; }
