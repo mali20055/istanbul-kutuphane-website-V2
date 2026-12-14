@@ -422,6 +422,9 @@
 @media (prefers-reduced-motion: reduce) { .lamp-tile::before { animation: none; opacity: 1; } }
 :root[data-motion='reduce'] .lamp-tile::before { animation: none; opacity: 1; }
 
+/* Plan düzenleyici (K-30): raf olmayan göz (pencere, açıklık) taralı görünür */
+.void-cell { background: repeating-linear-gradient(135deg, var(--bg-sunken) 0 6px, var(--bg-card) 6px 12px); }
+
 /* Raf sayımı: nişangâhta gezinen ince çizgi ve okutma anındaki renkli parlama (yeşil yerine varak/mercan). */
 .scan-line { animation: scan-sweep 1.6s var(--ease-quill) infinite alternate; }
 @keyframes scan-sweep { from { transform: translateY(-40%); opacity: .35; } to { transform: translateY(40%); opacity: .9; } }

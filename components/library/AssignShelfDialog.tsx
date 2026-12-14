@@ -19,7 +19,7 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
   const grouped = useMemo(() => {
     const out = halls.map((h) => ({ hall: h, shelves: shelves.filter((s) => s.hallId === h.id) }));
     const orphan = shelves.filter((s) => !halls.some((h) => h.id === s.hallId));
-    if (orphan.length) out.push({ hall: { id: '_', name: 'Salonsuz raflar', floor: '', description: '', color: null, order: 1e9, updatedAt: null }, shelves: orphan });
+    if (orphan.length) out.push({ hall: { id: '_', name: 'Salonsuz raflar', floor: '', description: '', color: null, order: 1e9, updatedAt: null, plan: '' }, shelves: orphan });
     return out.filter((g) => g.shelves.length);
   }, [halls, shelves]);
 

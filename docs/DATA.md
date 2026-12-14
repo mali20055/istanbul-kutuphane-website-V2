@@ -119,7 +119,8 @@ eklemede `createdAt: serverTimestamp()` ve `id`.
 
 ### Yeni koleksiyonlar
 ```
-halls/{hallId}       { name, floor?, description?, color?, order, createdAt, updatedAt }
+halls/{hallId}       { name, floor?, description?, color?, order, plan?, createdAt, updatedAt }
+                     // plan: K-30 3D planı, JSON metni (lib/plan/model.ts); yoksa alan yok
 shelves/{shelfId}    { code: "A-03", hallId, label?, order, note?, createdAt, updatedAt,
                        pending?: { [anahtar]: { isbn, pos, at } } }   // sayımda okunup kitaba bağlanmamış barkodlar
 books_trash/{bookId} { ...silinen kitabın tam kopyası, deletedAt }

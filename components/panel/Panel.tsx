@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookPlus, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookPlus, Box, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
 import { signOut } from '@/lib/auth/session';
@@ -99,7 +99,8 @@ export function Panel() {
       <ul className="mt-6 divide-y divide-line border-y border-line">
         <Row href="/panel/ekle" icon={<BookPlus className="h-5 w-5" aria-hidden />} title="Kitap ekle" desc="Kapak fotoğrafı, künye, raf" />
         <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
-        <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Raf planını düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
+        <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
+        <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
         {stats.missing ? (
           <Row href={catalogHref({ koleksiyon: 'tumu', akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
