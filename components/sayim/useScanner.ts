@@ -25,7 +25,18 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
     let stopped = false;
     let timer = 0;
     let lock: WakeLockSentinel | null = null;
-    const video = videoRef.current;
+    // Görüntü kutusu kameradan sonra da sayfaya gelebilir (telefonda alt sayfa kayarak açılır):
+    // yayın, kutu her göründüğünde ona bağlanır. Açılışta bir kez bağlamak yetmez.
+    let bound: HTMLVideoElement | null = null;
+    let bindTimer = 0;
+    const attach = () => {
+      const v = videoRef.current;
+      const stream = streamRef.current;
+      if (!v || !stream || v.srcObject === stream) return;
+      v.srcObject = stream;
+      bound = v;
+      void v.play().catch(() => {});
+    };
     const takeLock = async () => {
       try {
         if (document.visibilityState === 'visible') lock = (await navigator.wakeLock?.request('screen')) ?? null;
@@ -49,10 +60,9 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
         return;
       }
       streamRef.current = stream;
-      if (video) {
-        video.srcObject = stream;
-        await video.play().catch(() => {});
-      }
+      attach();
+      // Okuyucu (WASM) yüklenirken de görüntü gelsin: kutu bağlanana dek kısa aralıkla dene.
+      bindTimer = window.setInterval(() => (attach(), bound && window.clearInterval(bindTimer)), 100);
       setTorchState({ available: torchSupported(stream), on: false });
       let detector;
       try {
@@ -68,6 +78,7 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
 
       const tick = async () => {
         if (stopped) return;
+        attach();
         const v = videoRef.current;
         if (v && !live.current.paused && !document.hidden && v.readyState >= 2 && v.videoWidth > 0) {
           try {
@@ -94,11 +105,12 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
     return () => {
       stopped = true;
       window.clearTimeout(timer);
+      window.clearInterval(bindTimer);
       document.removeEventListener('visibilitychange', onVisible);
       void lock?.release().catch(() => {});
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
-      if (video) video.srcObject = null;
+      if (bound) bound.srcObject = null;
       setState({ phase: 'off' });
     };
   }, [active]);
