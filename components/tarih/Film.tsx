@@ -44,6 +44,9 @@ export function Film() {
   const nativeFs = useRef(false);
   const auto = useRef(false); // programla kaydırılıyor
   const want = useRef<number | null>(null); // süren yumuşak kaydırmanın hedefi (art arda basışlar birikir)
+  const hold = useRef<number | null>(null); // ekran boyu değişirken etkin perde (yanlış perde seçilmesin)
+  const holdTimer = useRef(0);
+  const lastToggle = useRef(0); // son tam ekran / sinema geçişi
 
   useEffect(() => {
     activeRef.current = active;
@@ -142,7 +145,7 @@ export function Film() {
             start: 'top 55%',
             end: 'bottom 55%',
             onToggle: (s) => {
-              if (s.isActive) setActive(i);
+              if (s.isActive && hold.current === null) setActive(i);
             },
           })
         : null,
@@ -168,16 +171,65 @@ export function Film() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
-  // Sinema kipine girip çıkınca yerleşim değişir: perdeyi yerinde tut
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
+  /**
+   * Ekranın boyu değişince (tam ekran, sinema kipi, pencere, telefonu çevirme) her perde 100svh olduğu için
+   * hepsi uzar/kısalır ve aynı kaydırma konumunda başka bir perde görünür. Etkin perdeyi yerinde tut:
+   * boyut otururken ScrollTrigger'ın seçtiği perde yok sayılır, sonra etkin perdeye dönülür.
+   */
+  const keepInPlace = useCallback(() => {
+    if (hold.current === null) hold.current = want.current ?? activeRef.current;
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = window.setTimeout(() => {
+      const i = hold.current ?? activeRef.current;
       ScrollTrigger.refresh();
+      gsap.killTweensOf(window);
+      want.current = null;
       auto.current = true;
-      window.scrollTo({ top: targetTop(activeRef.current), behavior: 'instant' as ScrollBehavior });
-      requestAnimationFrame(() => (auto.current = false));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [sinema, targetTop]);
+      window.scrollTo({ top: targetTop(i), behavior: 'instant' as ScrollBehavior });
+      activeRef.current = i;
+      setActive(i);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          hold.current = null;
+          auto.current = false;
+        }),
+      );
+    }, 260);
+  }, [targetTop]);
+
+  // Sinema kipine girip çıkınca yerleşim değişir (üst çubuk gizlenir)
+  const prevSinema = useRef(sinema);
+  useEffect(() => {
+    if (prevSinema.current === sinema) return;
+    prevSinema.current = sinema;
+    lastToggle.current = performance.now();
+    keepInPlace();
+  }, [sinema, keepInPlace]);
+
+  // Boyut değişimi. Telefonda adres çubuğu kaydırırken görünüp kaybolur (yalnız yükseklik): ona dokunma.
+  useEffect(() => {
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const onResize = () => {
+      const dw = window.innerWidth !== w;
+      const dh = window.innerHeight !== h;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      if (dw || (dh && (fine || performance.now() - lastToggle.current < 1500))) keepInPlace();
+    };
+    const onFs = () => {
+      lastToggle.current = performance.now();
+      keepInPlace();
+    };
+    window.addEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onFs);
+      window.clearTimeout(holdTimer.current);
+    };
+  }, [keepInPlace]);
 
   // Bölüm değişince adres çubuğu (paylaşılabilir bağlantı)
   const ci = items[active]?.ci ?? -1;
