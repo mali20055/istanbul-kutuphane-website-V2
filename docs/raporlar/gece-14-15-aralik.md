@@ -37,7 +37,7 @@ Bütün denetimler (typecheck, lint, test, build, e2e) → PR → main → Verce
 
 ## İlerleme notları
 
-### G1.1 Envanter (22:10) ✅
+### G1.1 Envanter (22:05) ✅
 15 sayfa × 3 genişlik (1440, 820, 390) ekran görüntüsü alındı. Hero düzeyinde olmayanlar:
 
 | Sayfa / bölüm | Durum | Eksik |
@@ -65,7 +65,7 @@ panoramasından o sayfaya uyan bir parça (kamu malı); altın kandil ışığı
 başlık; sayfanın adı eski dillerde (κατάλογος, كاتب, كتبخانه, ديوان, تحرير, تنظيمات…) okunuşu ve
 anlamıyla, tıpkı hero'daki εἰς τὴν Πόλιν gibi.
 
-### G1.2–G1.4 Ortak parçalar, sayfa sayfa uygulama, kontrol (22:40) ✅
+### G1.2–G1.4 Ortak parçalar, sayfa sayfa uygulama, kontrol (22:25) ✅
 **Yapılan:**
 - **Sayfa başlığı** (`components/shell/PageHead.tsx`, `app/styles/plate.css`): her sayfada Lorichs 1559
   panoramasından bir levha + kandil ışığı + sayfanın adı eski dilde (yazılış · okunuş · anlam) + Cinzel varak
@@ -88,3 +88,29 @@ typecheck ✓ · lint ✓ · test 208 ✓ (25 atlandı) · build ✓ · e2e 8/8 
 
 **Kalan / bilinçli bırakılan:** kitap sayfasına levha konmadı (kapak sahnenin yıldızı, tek imza 3D kitap);
 telefonda kitap ekleme formu başlıksız (hız); ana sayfanın hero altı bölümleri zaten aynı dilde, dokunulmadı.
+
+### G2.1 Araştırma (22:26 – 00:26 UTC) ✅
+**Çıktı:** `docs/arastirma/istanbul-tarihi.md` (~1.540 satır, 31 bölüm, 134 kaynak).
+
+**Yapılan:**
+- Tarih öncesinden bugüne 18 dönem: tarih aralığı, yönetenler, olaylar, kuşatmalar, yapılar, sınırlar (surlar),
+  gündelik hayat, az bilinenler. Her bilgi `[belgeli] / [geç kaynak] / [tartışmalı] / [rivayet] / [hesap]` işaretli.
+- Özel konular: Dareios'un gemi köprüsü ve Samoslu Mandrokles (Herodotos 4.83–4.144 birincil metinden okundu;
+  köprünün yeri Herodotos'un tarifiyle haritada hesaplandı); Belisarius ve "Belisarius Kulesi" (efsane / belge
+  ayrımı); şehrin 40'ı aşkın adı (Lygos'tan İstanbul'a, Mikligarðr, Tsarigrad, Fulin, Bolis, Kushta…).
+- 43 "Biliyor muydunuz?" kartı, dönem geçiş motifleri, hükümdar çizelgesi, nüfus tablosu, yazım kılavuzu.
+- **Harita verisi** (gerçek): Mapzen yükselti karolarından kabartma; Sémhur'un 1453 haritası gerçek araziye
+  hizalandı (%96 kara/deniz uyumu, ±100 m), surlar, limanlar, Haliç zinciri, gemilerin karadan yolu koordinata
+  çevrildi. Köprü uçları ve Boğaz'ın en dar yeri (~740 m) ölçüldü. Gemilerin aştığı sırt: en az ~70 m (hesap).
+- **Silüet verisi**: Salacak kıyısından gerçek arazi profili + 16 yapının yön, uzaklık, yükseklikleri.
+- **Video denemeleri**: yapay zekâyla "tarihî görüntü" üretilmeyecek (uydurma olur). Gerçek veriden: three.js ile
+  Karadeniz ağzından tarihî yarımadaya kabartma uçuşu (prototip çalışıyor, kare başına 0,3 sn), gravürlerden Ken
+  Burns (6 sn ≈ 390 KB).
+- İki bağımsız doğrulama turu (benden bağımsız bir okuyucu, yerel Vikipedi derlemi ve Perseus metinleriyle): ilkinde
+  22 düzeltme; ikincisinde 42 kartın 22'si daha temkinli ya da düzeltilmiş hâliyle yeniden yazıldı (ör. San Marco
+  atları "bronz" değil bakır; Sphrantzes'in sayımı 4.773 + 200; "dünyanın" değil "Avrupa'nın en büyük şehri").
+
+**Kalan / sınırlar:** Wikimedia Commons paylaşılan IP yüzünden hız sınırı (429) veriyor; görseller dakikada bir,
+sırayla iniyor (şimdilik 29/50). Bazı ayrıntılar doğrulanamadı ve sayfada ya kullanılmayacak ya yumuşak dille
+anılacak (liste dosyanın §28'inde).
+
