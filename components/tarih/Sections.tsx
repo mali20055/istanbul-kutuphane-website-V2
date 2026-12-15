@@ -6,6 +6,7 @@ import { Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
 import { IMAGES } from '@/lib/tarih/images';
 import { parseRuns, type Item } from '@/lib/tarih/timeline';
+import { VIDEO_CREDIT } from './FilmMedia';
 import { SplitText, gsap, setupGsap } from './gsap';
 
 const TAG_HINT: Record<Tag, string> = {
@@ -142,6 +143,14 @@ function Card({ b, label }: { b: Beat; label: string | null }) {
       ) : null}
       {b.note && !img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)]">{b.note}</p> : null}
       {b.note && img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)] lg:hidden">{b.note}</p> : null}
+      {/* Telefonda künye: görselin üstünde değil, burada (masaüstünde sahnede, görselin yanında) */}
+      {img ? (
+        <p className="film-credit-flow lg:hidden" aria-hidden="true">
+          <b>{img.by}</b>, {img.year} · {img.lic} · Wikimedia Commons
+        </p>
+      ) : b.stage.k === 'video' ? (
+        <p className="film-credit-flow lg:hidden">{VIDEO_CREDIT[b.stage.v]}</p>
+      ) : null}
       {b.card ? (
         <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
@@ -180,7 +189,7 @@ const OpeningSection = memo(function OpeningSection({ item, on, reduced, setRef,
             ya da kendiniz kaydırın
             <span className="hidden lg:inline">
               {' '}
-              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran
+              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran · <kbd>M</kbd> müzik
             </span>
           </p>
         </div>
@@ -264,6 +273,19 @@ const CreditsSection = memo(function CreditsSection({ item, on, setRef }: SecPro
               bu çizgiler ondan uyarlandı ve aynı lisansla paylaşılır. Byzas, Severus ve Konstantin surları şematiktir.
             </p>
             <p className="mt-3">Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı.</p>
+            <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
+            <p>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Husseyni_Saz_Semayissi_.ogg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
+              >
+                Hüseynî Saz Semâîsi
+              </a>
+              : Hafız Kemal Bey (kemençe) ve Hayriye Hanım (ud), 20. yüzyıl başı taş plak kaydı. Gallica (Fransa Millî Kütüphanesi) aracılığıyla Wikimedia
+              Commons, kamu malı. Uğultu ve cızırtı hafifçe azaltıldı.
+            </p>
           </div>
         </div>
         <h3 className="film-eyebrow mb-3 mt-10">Görseller (Wikimedia Commons)</h3>

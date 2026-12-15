@@ -120,6 +120,22 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+/* Ayrıntı karoları yüklendikçe altlığın üstüne yumuşakça oturur (aynı görüntü, daha keskin). */
+.fm-world .fm-tile {
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+.fm-world .fm-tile[data-ok] {
+  opacity: 1;
+}
+.fm-world .fm-tile[data-bad] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-world .fm-tile {
+    transition: none;
+  }
+}
 .fm-svg {
   position: absolute;
   inset: 0;
@@ -298,14 +314,24 @@
   color: var(--f-muted);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
 }
-/* Resmin ya da videonun üstünde: parlak görüntüde de okunsun diye koyu, düz bir zemin */
+/* Resmin ya da videonun üstünde: en açık kâğıt tonunda bile ≥4,5:1 okunsun diye koyu, düz bir zemin */
 .film-credit[data-over] {
   padding: 5px 10px 6px;
   border-radius: 6px;
-  background: rgb(10 7 5 / 0.66);
+  background: rgb(10 7 5 / 0.84);
   text-shadow: none;
 }
 .film-credit b { color: var(--f-ink-2); font-weight: 500; }
+/* Telefonda künye akışta, notun altında */
+.film-credit-flow {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--f-muted);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+.film-credit-flow b { color: var(--f-ink-2); font-weight: 500; }
 .film-credit em { display: block; font-family: var(--font-serif); font-size: 14px; color: var(--f-ink-2); margin-bottom: 2px; }
 
 /* --- Video --- */
@@ -620,6 +646,18 @@
   transition: background 0.15s, color 0.15s, transform 0.12s;
 }
 .film-ctl button:active { transform: scale(0.94); }
+/* Dar telefonda çubuk sığsın: oynat düğmesi yalnız simge (adı aria-label'da), ayraç yok; çok darda hız da yok */
+.film-ctl > * { flex: none; }
+.film-ctl .speed { min-width: 52px; }
+@media (max-width: 419px) {
+  .film-ctl .sep,
+  .film-ctl .play > span:not(.bar) { display: none; }
+  .film-ctl .play { padding: 0 16px; }
+  .film-ctl .speed { min-width: 44px; padding: 0 6px; }
+}
+@media (max-width: 374px) {
+  .film-ctl .speed { display: none; }
+}
 @media (hover: hover) {
   .film-ctl button:hover { background: rgb(217 174 72 / 0.12); color: var(--f-ink); }
 }

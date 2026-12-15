@@ -1,7 +1,8 @@
 'use client';
 // Belgesel sayfası: sahne (arkada, sabit) + perdeler (akışta) + seyir araçları.
 // Etkin perde ScrollTrigger ile belirlenir; "İzle" kipinde sayfa kendi kendine perde perde ilerler.
-// Klavye: boşluk oynat/duraklat, ← → (↑ ↓) önceki/sonraki, F tam ekran, Esc çıkış. Telefonda yana kaydırma da sahne değiştirir.
+// Klavye: boşluk oynat/duraklat, ← → (↑ ↓) önceki/sonraki, F tam ekran, M müzik, Esc çıkış. Telefonda yana kaydırma da sahne değiştirir.
+// Fon müziği (music.ts) izlerken çalar; durdurulunca kısılır. Elle gezerken de düğmeyle açılabilir.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CHAPTERS } from '@/lib/tarih/film';
@@ -12,6 +13,7 @@ import { measure, type Rects } from './rects';
 import { Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
+import { FilmMusic, readMusicPref, writeMusicPref } from './music';
 import './film.css';
 
 function typingTarget(t: EventTarget | null) {
@@ -34,6 +36,8 @@ export function Film() {
   const [idle, setIdle] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [saveData] = useState(() => typeof navigator !== 'undefined' && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+  const [musicOn, setMusicOn] = useState(() => typeof window !== 'undefined' && readMusicPref());
+  const [musicForced, setMusicForced] = useState(false); // izlemeden, düğmeyle açıldı
 
   const secs = useRef<(HTMLElement | null)[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -44,6 +48,10 @@ export function Film() {
   const nativeFs = useRef(false);
   const auto = useRef(false); // programla kaydırılıyor
   const want = useRef<number | null>(null); // süren yumuşak kaydırmanın hedefi (art arda basışlar birikir)
+  const hold = useRef<number | null>(null); // ekran boyu değişirken etkin perde (yanlış perde seçilmesin)
+  const holdTimer = useRef(0);
+  const lastToggle = useRef(0); // son tam ekran / sinema geçişi
+  const musicRef = useRef<FilmMusic | null>(null);
 
   useEffect(() => {
     activeRef.current = active;
@@ -142,7 +150,7 @@ export function Film() {
             start: 'top 55%',
             end: 'bottom 55%',
             onToggle: (s) => {
-              if (s.isActive) setActive(i);
+              if (s.isActive && hold.current === null) setActive(i);
             },
           })
         : null,
@@ -168,16 +176,65 @@ export function Film() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
-  // Sinema kipine girip çıkınca yerleşim değişir: perdeyi yerinde tut
-  useEffect(() => {
-    const id = requestAnimationFrame(() => {
+  /**
+   * Ekranın boyu değişince (tam ekran, sinema kipi, pencere, telefonu çevirme) her perde 100svh olduğu için
+   * hepsi uzar/kısalır ve aynı kaydırma konumunda başka bir perde görünür. Etkin perdeyi yerinde tut:
+   * boyut otururken ScrollTrigger'ın seçtiği perde yok sayılır, sonra etkin perdeye dönülür.
+   */
+  const keepInPlace = useCallback(() => {
+    if (hold.current === null) hold.current = want.current ?? activeRef.current;
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = window.setTimeout(() => {
+      const i = hold.current ?? activeRef.current;
       ScrollTrigger.refresh();
+      gsap.killTweensOf(window);
+      want.current = null;
       auto.current = true;
-      window.scrollTo({ top: targetTop(activeRef.current), behavior: 'instant' as ScrollBehavior });
-      requestAnimationFrame(() => (auto.current = false));
-    });
-    return () => cancelAnimationFrame(id);
-  }, [sinema, targetTop]);
+      window.scrollTo({ top: targetTop(i), behavior: 'instant' as ScrollBehavior });
+      activeRef.current = i;
+      setActive(i);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          hold.current = null;
+          auto.current = false;
+        }),
+      );
+    }, 260);
+  }, [targetTop]);
+
+  // Sinema kipine girip çıkınca yerleşim değişir (üst çubuk gizlenir)
+  const prevSinema = useRef(sinema);
+  useEffect(() => {
+    if (prevSinema.current === sinema) return;
+    prevSinema.current = sinema;
+    lastToggle.current = performance.now();
+    keepInPlace();
+  }, [sinema, keepInPlace]);
+
+  // Boyut değişimi. Telefonda adres çubuğu kaydırırken görünüp kaybolur (yalnız yükseklik): ona dokunma.
+  useEffect(() => {
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const onResize = () => {
+      const dw = window.innerWidth !== w;
+      const dh = window.innerHeight !== h;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      if (dw || (dh && (fine || performance.now() - lastToggle.current < 1500))) keepInPlace();
+    };
+    const onFs = () => {
+      lastToggle.current = performance.now();
+      keepInPlace();
+    };
+    window.addEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onFs);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onFs);
+      window.clearTimeout(holdTimer.current);
+    };
+  }, [keepInPlace]);
 
   // Bölüm değişince adres çubuğu (paylaşılabilir bağlantı)
   const ci = items[active]?.ci ?? -1;
@@ -216,14 +273,47 @@ export function Film() {
     };
   }, [mode]);
 
+  // Fon müziği: Safari sesi ancak bir dokunuşun içinde başlatır, bu yüzden oynatmayı başlatan olaylarda hazırlanır.
+  const primeMusic = useCallback(() => {
+    if (musicOn) (musicRef.current ??= new FilmMusic()).prime();
+  }, [musicOn]);
+  const musicAudible = musicOn && (mode === 'playing' || musicForced);
+  useEffect(() => {
+    if (musicAudible) (musicRef.current ??= new FilmMusic()).set(true);
+    else musicRef.current?.set(false);
+  }, [musicAudible]);
+  useEffect(() => () => musicRef.current?.dispose(), []);
+  // Sekme arka plana geçince belgesel duraklar (müzik başka sekmede çalmaya devam etmesin)
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden) {
+        setMusicForced(false);
+        if (modeRef.current === 'playing') setMode('paused');
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+  const toggleMusic = useCallback(() => {
+    const on = !musicOn;
+    setMusicOn(on);
+    writeMusicPref(on);
+    setMusicForced(on && modeRef.current !== 'playing');
+    if (on) (musicRef.current ??= new FilmMusic()).prime();
+  }, [musicOn]);
+
   const togglePlay = useCallback(() => {
-    setMode((m) => {
-      if (m === 'playing') return 'paused';
-      if (activeRef.current >= items.length - 1) requestAnimationFrame(() => goTo(0, 'jump'));
-      else if (m === 'manual') requestAnimationFrame(() => goTo(activeRef.current, 'smooth'));
-      return 'playing';
-    });
-  }, [goTo, items.length]);
+    const m = modeRef.current;
+    setMusicForced(false);
+    if (m === 'playing') {
+      setMode('paused');
+      return;
+    }
+    primeMusic();
+    if (activeRef.current >= items.length - 1) requestAnimationFrame(() => goTo(0, 'jump'));
+    else if (m === 'manual') requestAnimationFrame(() => goTo(activeRef.current, 'smooth'));
+    setMode('playing');
+  }, [goTo, items.length, primeMusic]);
 
   const enterSinema = useCallback(async () => {
     document.documentElement.classList.add('film-sinema');
@@ -285,6 +375,11 @@ export function Film() {
           e.preventDefault();
           toggleSinema();
           break;
+        case 'm':
+        case 'M':
+          e.preventDefault();
+          toggleMusic();
+          break;
         case 'Escape':
           if (sinema) exitSinema();
           else if (modeRef.current === 'playing') setMode('paused');
@@ -301,7 +396,7 @@ export function Film() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goTo, step, togglePlay, toggleSinema, exitSinema, sinema, items.length]);
+  }, [goTo, step, togglePlay, toggleSinema, toggleMusic, exitSinema, sinema, items.length]);
 
   // Telefonda yana kaydırma: sonraki / önceki sahne (dikey kaydırma olduğu gibi kalır)
   useEffect(() => {
@@ -341,11 +436,13 @@ export function Film() {
   const setRef = useCallback((i: number) => (el: HTMLElement | null) => void (secs.current[i] = el), []);
   const refs = useMemo(() => items.map((_, i) => setRef(i)), [items, setRef]);
   const play = useCallback(() => {
+    primeMusic();
+    setMusicForced(false);
     setMode('playing');
     goTo(1, 'smooth');
     // Odak açılıştaki düğmede kalırsa boşluk onu yeniden "tıklar"; odağı oynat/duraklat düğmesine taşı
     requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.film-ctl .play')?.focus({ preventScroll: true }));
-  }, [goTo]);
+  }, [goTo, primeMusic]);
 
   const hideChrome = idle && (mode === 'playing' || sinema);
   return (
@@ -376,6 +473,8 @@ export function Film() {
         onNext={() => step(1)}
         onSpeed={setSpeed}
         onSinema={toggleSinema}
+        music={musicOn}
+        onMusic={toggleMusic}
         onChapters={() => setSheet(true)}
       />
       <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} />

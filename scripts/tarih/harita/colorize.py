@@ -1,5 +1,7 @@
-# Colorize DEM mosaic as a dark engraved map (2x supersampled, smooth coast).
+# Colorize DEM mosaic as a dark engraved map (supersampled, smooth coast).
 # usage: python3 -I colorize.py prefix mpp scale out.png
+# mpp: metres per DEM sample. Coast and near-coast shading are smoothed in metres (~32 m), because the
+# Terrarium DEM along the Bosphorus is upsampled from coarser data and shows ~100 m steps at high zoom.
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
@@ -7,12 +9,19 @@ pre, mpp, sc, out = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[
 E=np.load(pre+'_elev.npy').astype(np.float32)
 E=ndi.zoom(E,sc,order=3); mpp=mpp/sc
 Es=ndi.gaussian_filter(E,1.2*sc)
-Em=ndi.gaussian_filter(np.clip(E,-2,6),2.6*sc)
+sig_c=max(2.6, 32.0/(mpp*sc))  # samples
+Em=ndi.gaussian_filter(np.clip(E,-2,6),sig_c*sc)
 # soft land mask (antialiased): smoothstep around 0.6 m
 t=np.clip((Em-0.35)/0.7,0,1); soft=t*t*(3-2*t)
 land=soft>0.5
 # hillshade (two lights, exaggerated)
-gy,gx=np.gradient(ndi.gaussian_filter(np.maximum(E,0),0.9*sc),mpp)
+# hillshade source: ~11 m smoothing inland, ~32 m within ~90 m of the coast (blocky data there); in samples
+E0=np.maximum(E,0)
+m0=mpp*sc
+wc=np.clip(ndi.distance_transform_edt(land)/sc/(90.0/m0),0,1); wc=wc*wc*(3-2*wc)
+sh=max(0.9, 10.8/m0)
+Eh=ndi.gaussian_filter(E0,sh*sc)*wc+ndi.gaussian_filter(E0,max(sh,32.0/m0)*sc)*(1-wc)
+gy,gx=np.gradient(Eh,mpp)
 def hs(az,alt,ex):
     slope=np.arctan(np.hypot(gx,gy)*ex); aspect=np.arctan2(-gx,gy)
     return np.sin(alt)*np.cos(slope)+np.cos(alt)*np.sin(slope)*np.cos(az-aspect)

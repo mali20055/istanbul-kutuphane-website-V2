@@ -185,7 +185,7 @@ ve 60 fps için). @use-gesture yerine GSAP Observer (zaten yüklü), Rive yerine
 **Kalan:** gerçek telefonda (iOS Safari, Android Chrome) deneme; iOS'ta tam ekran yalnız sinema modu (Safari `requestFullscreen`
 vermiyor).
 
-### Son: denetimler ve canlıya alma (02:05 – 02:35 UTC) ✅
+### Son: denetimler ve canlıya alma (02:00 – 02:11 UTC) ✅
 - typecheck ✓ · lint ✓ · test **229 ✓** (25 atlandı: emülatör/gerçek fixture bekleyenler) · build ✓ · e2e **10/10 ✓** (390 + 1440).
 - E2E'ye `/tarih` duman testi eklendi (açılış, 44 px dokunma hedefleri, İzle → Boşluk ile duraklat, oklar, End/Home,
   paylaşılan bölüm bağlantısı, yatay taşma yok, konsol temiz). Test iki gerçek kusur yakaladı, düzeltildi:
@@ -208,8 +208,8 @@ vermiyor).
   “sinema” kipi açılır (Safari sayfaya tam ekran vermiyor). Önceki geceden: `npm run scripts:backup` →
   `scripts:set-collection` (deneme, sonra `--apply`, `--verify`) ve yeni Firestore kurallarının yayını hâlâ sende.
 
-### Ek kalite turu: performans ve erişilebilirlik (02:12 – 02:50 UTC) ✅
-6 saati doldurmak için, görevler canlıya alındıktan sonra yapıldı.
+### Ek kalite turu: performans ve erişilebilirlik (02:12 – 02:26 UTC) ✅
+Görevler canlıya alındıktan sonra yapıldı (PR #19, canlıda). Toplam çalışma: 21:56 – 02:26 UTC, ~4,5 saat.
 - **Akıcılık** (390 px, işlemci 4 kat yavaşlatılmış, üretim derlemesi): harita kamera geçişleri 57,6 fps, silüet 58,4,
   görsel geçişleri + elle kaydırma 55,8, adlar 59,8; karelerin %95'i ≤ 16,8 ms. Sahne değişiminde tek bir kısa takılma
   (yavaşlatılmışta 50–80 ms, gerçek hızda ~15 ms): React'in sahneyi değiştirmesi + yerleşim. Kabul edilebilir, dokunulmadı.

@@ -150,7 +150,7 @@ export interface Beat {
   quote?: Quote;
   card?: Card;
   tag?: Tag;
-  /** Görselin altına düşülen not (ör. "1904'te hayal edilmiş") */
+  /** Görselin altına düşülen not (ör. "1850'de hayal edilmiş") */
   note?: string;
   /** İzleme modunda en az bekleme (ms); yoksa metnin uzunluğundan hesaplanır. */
   hold?: number;
@@ -317,7 +317,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'dareios-resim',
         stage: { k: 'gorsel', img: 'darius', kb: 'sag' },
-        note: 'Dareios’un ordusu köprüde: 1904’te yayımlanmış bir kitap için hayal edilmiş sahne.',
+        note: 'Dareios’un ordusu köprüde: 1850’de yayımlanmış bir kitap için hayal edilmiş sahne.',
         text: 'Dareios kıyıya iki beyaz mermer taş diktirdi; birine Asur, öbürüne Yunan harfleriyle ordusundaki bütün kavimleri yazdırdı. Taşlar sonra Byzantion’a taşınıp bir sunakta kullanıldı.',
       },
       {
@@ -482,8 +482,8 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'belisarius',
-        stage: { k: 'gorsel', img: 'belisariuskule', kb: 'in', pos: '23% 47%' },
-        note: 'Nicolas de Fer, 1705: Marmara kıyısının önünde, denizde bir kule.',
+        stage: { k: 'gorsel', img: 'belisariuskule', kb: 'in', pos: '12% 46%' },
+        note: 'Nicolas de Fer, 1696: solda, Marmara kıyısının önünde denizde “Tour de Belisaire”.',
         text: '**Efsane:** Justinianus’un komutanı Belisarius kör edilip “Belisarius’a bir obolos verin” diye dilendi; Yenikapı açığındaki kule de onun adını taşır.\n\n**Tarih:** Belisarius 562’de yargılandı, 563’te affedildi, 565’te öldü. Körlük hikâyesi yüzyıllar sonra çıkar. Kuleyi ona bağlayan çağdaş bir kaynak yok; Piri Reis’in haritasında adı *Kule-i Hamza*.',
         tag: 'rivayet',
         hold: 15000,
@@ -633,7 +633,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'zonaro',
         stage: { k: 'gorsel', img: 'zonaro_gemiler', kb: 'sag' },
-        note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1903.',
+        note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908.',
         text: '29 Mayıs, şafaktan önce: üç dalga saldırı. Cenevizli komutan Giustiniani yaralanıp çekilince savunma çöktü. XI. Konstantin’in nasıl öldüğü bilinmiyor.',
       },
       {
@@ -716,8 +716,8 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'sinan-portre',
-        stage: { k: 'gorsel', img: 'lokman_sinan', kb: 'in' },
-        note: 'Mimar Sinan, 1579 civarı bir minyatürden.',
+        stage: { k: 'gorsel', img: 'lokman_sinan', kb: 'in', pos: '25% 40%' },
+        note: 'Ölçü çubuklu ak sakallı figür Mimar Sinan olarak bilinir: Kanuni’nin türbesinin yapımı, 1579 minyatürü.',
         text: 'Şehrin onur adları çoğaldı: *Dersaadet*, “Mutluluk Kapısı”; *Âsitâne*, “Eşik”; *Pâyitaht*, “tahtın ayağı”.',
         card: { t: 'İstanbul’un ilk kahvehanesi 1554 ya da 1555’te açıldı. III. Murad kapatılmalarını emretti, emir uygulanmadı.', src: 'Araştırma §13 [K88][K128]' },
       },

@@ -1069,6 +1069,11 @@ yapılmış" diye etiketlenen tabloları ve bizim çizdiğimiz, şematik olduğu
 | §17 | *Istanbul panorama (16293921746).jpg* | Bugünkü silüet | Juraj Patekar, 2014 | CC BY 2.0 |
 | harita | *Siege of Constantinople 1453 map-en.svg* | Kıyı çizgisi, kara surları, Haliç, Pera | Sémhur (Ivan d'Hostingue), 2012/2020 | CC BY-SA 4.0 → bizim şematik haritamızın tabanı |
 
+> **15 Aralık 2026 notu:** belgeselde bu tablodaki beş dosya aynı eserin daha büyük taramalarıyla değiştirildi
+> (Dareios 1850 ilk baskısı, Yılanlı Sütun tam sayfa, de Fer gravürünün kendisi, Zonaro tablosunun fotoğrafı,
+> Sinan için Chester Beatty T 413 f. 115b). Tarih düzeltmeleri: Dareios gravürü 1850, de Fer 1696, Zonaro 1908.
+> Ayrıntı: `docs/raporlar/tarih-netlik-muzik.md`, güncel liste: `scripts/tarih/images.src.json`.
+
 **Kullanılmayacaklar ve nedenleri**: *Islambol 1203.jpg* (GFDL, sitede kullanmak lisans metnini eklemeyi gerektirir;
 yerine sikke metnini kendimiz yazarız); *Matraki1.jpg* (çarpma tablosu, İstanbul değil); *Hezarfen Ahmed Çelebi.jpg*
 (1950 pulu; rivayeti görselleştirmek yanıltıcı olur); Ara Güler fotoğrafları (telif); Bizansist touchup.jpg (3D

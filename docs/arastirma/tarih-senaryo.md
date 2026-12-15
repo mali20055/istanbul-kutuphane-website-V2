@@ -131,7 +131,7 @@ Köprüyü Samoslu mühendis Mandrokles kurdu: yan yana bağlanmış gemilerin �
 
 Dareios kıyıya iki beyaz mermer taş diktirdi; birine Asur, öbürüne Yunan harfleriyle ordusundaki bütün kavimleri yazdırdı. Taşlar sonra Byzantion’a taşınıp bir sunakta kullanıldı.
 
-_Görsel notu: Dareios’un ordusu köprüde: 1904’te yayımlanmış bir kitap için hayal edilmiş sahne._
+_Görsel notu: Dareios’un ordusu köprüde: 1850’de yayımlanmış bir kitap için hayal edilmiş sahne._
 
 **5. mandrokles** · Harita **dar** (2.6×2.2 km) · katmanlar: gemikoprusu · işaretler: Rumelihisarı, Anadoluhisarı
 
@@ -255,7 +255,7 @@ _Görsel notu: Ayasofya’nın içi, Fossati’nin 1852 litografisinde._
 **Efsane:** Justinianus’un komutanı Belisarius kör edilip “Belisarius’a bir obolos verin” diye dilendi; Yenikapı açığındaki kule de onun adını taşır.  
 **Tarih:** Belisarius 562’de yargılandı, 563’te affedildi, 565’te öldü. Körlük hikâyesi yüzyıllar sonra çıkar. Kuleyi ona bağlayan çağdaş bir kaynak yok; Piri Reis’in haritasında adı *Kule-i Hamza*.
 
-_Görsel notu: Nicolas de Fer, 1705: Marmara kıyısının önünde, denizde bir kule._
+_Görsel notu: Nicolas de Fer, 1696: solda, Marmara kıyısının önünde denizde “Tour de Belisaire”._
 
 ## VIII. Kuşatmalar çağı · 565 – 1081
 
@@ -367,7 +367,7 @@ Tam güzergâh tartışmalı. Bugünkü araziye göre Boğaz’dan Haliç’e Ga
 
 29 Mayıs, şafaktan önce: üç dalga saldırı. Cenevizli komutan Giustiniani yaralanıp çekilince savunma çöktü. XI. Konstantin’in nasıl öldüğü bilinmiyor.
 
-_Görsel notu: Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1903._
+_Görsel notu: Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908._
 
 **6. giris** · Görsel **zonaro_giris** (Ken Burns: in)
 
@@ -429,7 +429,7 @@ Ve Mimar Sinan: elli yıla yakın baş mimarlıkta tepeleri birer birer taçland
 
 Şehrin onur adları çoğaldı: *Dersaadet*, “Mutluluk Kapısı”; *Âsitâne*, “Eşik”; *Pâyitaht*, “tahtın ayağı”.
 
-_Görsel notu: Mimar Sinan, 1579 civarı bir minyatürden._
+_Görsel notu: Ölçü çubuklu ak sakallı figür Mimar Sinan olarak bilinir: Kanuni’nin türbesinin yapımı, 1579 minyatürü._
 
 > **Biliyor muydunuz?** İstanbul’un ilk kahvehanesi 1554 ya da 1555’te açıldı. III. Murad kapatılmalarını emretti, emir uygulanmadı. _(Araştırma §13 [K88][K128])_
 
