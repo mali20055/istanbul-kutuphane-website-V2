@@ -19,7 +19,7 @@ export function measure(sinema: boolean): Rects {
   const desktop = vw >= 1024;
   if (desktop) {
     const top = sinema ? 0 : 64;
-    const colRight = Math.min(Math.max(28, vw * 0.055), 96) + Math.min(vw * 0.3, 460) + 28;
+    const colRight = Math.min(Math.max(28, vw * 0.055), 96) + Math.min(vw * 0.34, 540) + 28;
     return {
       vw,
       vh,

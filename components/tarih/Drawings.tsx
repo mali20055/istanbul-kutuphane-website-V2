@@ -2,7 +2,7 @@
 // Mimari çizimler: Ayasofya'nın kubbe sistemi (anlatıdaki sırayla: kemerler → pandantifler → halka → kubbe)
 // ve Hipodrom planı. Çizgiler DrawSVG ile çizilir; ölçüler araştırma §7 ve §6'dan.
 import { memo, useEffect, useRef } from 'react';
-import { gsap, setupGsap } from './gsap';
+import { gsap, setupGsap, setupGsapMatrix } from './gsap';
 import type { Rects } from './rects';
 
 /** Sırayla çizilen öğeler: data-seq adımı, data-k türü (line | fill | label | dot) */
@@ -245,6 +245,7 @@ export const HipodromDrawing = memo(function HipodromDrawing({ on, rects, reduce
 function runChariot(svg: SVGSVGElement, tl: gsap.core.Timeline) {
   const dot = svg.querySelector('.hp-araba');
   if (!dot) return;
+  setupGsapMatrix();
   const run = gsap.to(dot, { motionPath: { path: LAP, alignOrigin: [0.5, 0.5] }, duration: 7, repeat: -1, ease: 'none', paused: true });
   tl.call(
     () => {

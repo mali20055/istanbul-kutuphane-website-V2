@@ -35,7 +35,7 @@ describe('buildItems', () => {
     const titles = items.filter((i) => i.kind === 'title');
     expect(titles.map((t) => t.id)).toEqual(CHAPTERS.map((c) => `bolum-${c.id}`));
     expect(items[0].ci).toBe(-1);
-    expect(items.at(-1)?.id).toBe('kunye');
+    expect(items.at(-1)?.id).toBe('sehrin-haritasi');
     expect(items.at(-1)?.ci).toBe(CHAPTERS.length);
   });
 
@@ -139,7 +139,8 @@ describe('sceneKey', () => {
     expect(sceneKey({ k: 'gorsel', img: 'a' })).not.toBe(sceneKey({ k: 'gorsel', img: 'b' }));
     expect(sceneKey({ k: 'video', v: 'ucus' })).toBe('video:ucus');
     expect(sceneKey({ k: 'acilis' })).toBe(sceneKey({ k: 'epigraf' }));
-    expect(sceneKey({ k: 'kunye' })).toBe(sceneKey({ k: 'adlar', set: 'hepsi' }));
+    // Kapanış haritası belgeselin haritasını devralır (kamera son haritadan uçar)
+    expect(sceneKey({ k: 'atlas' })).toBe(sceneKey({ k: 'harita', view: 'bogaz' }));
   });
 });
 

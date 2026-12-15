@@ -39,7 +39,7 @@ const ORDER = Object.keys(STYLE) as LayerId[];
 let geoCache: Promise<Geo> | null = null;
 const loadGeo = () => (geoCache ??= fetch('/tarih/geo.json').then((r) => r.json() as Promise<Geo>));
 
-type Label = { key: string; x: number; y: number; label: string; sub?: string };
+type Label = { key: string; x: number; y: number; label: string; sub?: string; pick?: string };
 
 /** Ölçek çubuğu için "yuvarlak" uzaklık (m): 60–150 px arası. */
 function niceDistance(pxPerM: number): number {
@@ -56,6 +56,8 @@ interface Props {
   from: Cam | null;
   rects: Rects;
   reduced: boolean;
+  /** Tıklanabilir işaretler (kapanış haritası): dokunulan yerin kimliği */
+  onPick?: (id: string) => void;
 }
 
 type Box = [number, number, number, number];
@@ -66,14 +68,19 @@ const SHIFT: Record<string, string> = { r: '0, -50%', l: '-100%, -50%', up: '-50
  * Yer adlarını yerleştir: nokta yerinde kalır, ad sağa, sola, üste ya da alta konur; görünür adlar ve
  * noktalar birbirinin üstüne binmesin diye ilk çakışmayan yer seçilir (ekranın sağ yanında önce sol).
  */
-function placeMarks(root: HTMLDivElement | null, tx: number, ty: number, s: number, flipAt: number) {
+function placeMarks(root: HTMLDivElement | null, tx: number, ty: number, s: number, flipAt: number, W: number, H: number) {
   if (!root) return;
   const els = [...root.querySelectorAll<HTMLElement>('[data-x]')];
   const pts = els.map((el) => [tx + Number(el.dataset.x) * s, ty + Number(el.dataset.y) * s] as const);
   const shown = els.map((el) => el.hasAttribute('data-on'));
   const dots: Box[] = pts.filter((_, i) => shown[i]).map(([X, Y]) => [X - 6, Y - 6, X + 6, Y + 6]);
   const placed: Box[] = [];
+  const now = performance.now();
+  // Ekranın dışına taşan ad okunmaz: önce hem boş hem ekranda kalan yer aranır (ölçü okunmaz: uçuşta her kare)
+  const inside = (b: Box) => b[0] >= 6 && b[2] <= W - 6 && b[1] >= 0 && b[3] <= H;
   els.forEach((el, i) => {
+    // Sönmüş adlar (söndükten 1 sn sonra) her karede taşınmaz: uçuşta stil hesabı yalnız görünenler için
+    if (!shown[i] && now - Number(el.dataset.offAt || 0) > 1000) return;
     const [X, Y] = pts[i];
     let pos = X > flipAt ? 'l' : 'r';
     if (shown[i]) {
@@ -90,17 +97,26 @@ function placeMarks(root: HTMLDivElement | null, tx: number, ty: number, s: numb
         up: [X - w / 2, Y - 10 - h, X + w / 2, Y - 8],
         down: [X - w / 2, Y + 8, X + w / 2, Y + 10 + h],
       };
+      // Üstteki/alttaki ad kenara taşarsa yana kayar (nokta yerinde kalır, yalnız yazı kayar)
+      const nudge = (b: Box) => (b[0] < 6 ? 6 - b[0] : b[2] > W - 6 ? W - 6 - b[2] : 0);
+      for (const o of ['up', 'down']) {
+        const d = nudge(box[o]);
+        if (d) box[o] = [box[o][0] + d, box[o][1], box[o][2] + d, box[o][3]];
+      }
       const order = pos === 'l' ? ['l', 'up', 'down', 'r'] : ['r', 'up', 'down', 'l'];
       const free = (b: Box) => !placed.some((p) => hit(b, p)) && !dots.some((d) => !(d[0] === X - 6 && d[1] === Y - 6) && hit(b, d));
-      pos = order.find((o) => free(box[o])) ?? pos;
+      pos = order.find((o) => free(box[o]) && inside(box[o])) ?? order.find((o) => free(box[o])) ?? pos;
       placed.push(box[pos]);
+      const dx = pos === 'up' || pos === 'down' ? box[pos][0] - (X - w / 2) : 0;
+      const want = dx ? `translateX(${dx.toFixed(1)}px)` : '';
+      if (sp && sp.style.transform !== want) sp.style.transform = want;
     }
     el.style.transform = `translate3d(${X.toFixed(1)}px, ${Y.toFixed(1)}px, 0) translate(${SHIFT[pos]})`;
     if (el.dataset.pos !== pos) el.dataset.pos = pos;
   });
 }
 
-export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects, reduced }: Props) {
+export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects, reduced, onPick }: Props) {
   const worldRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const marksRef = useRef<HTMLDivElement>(null);
@@ -142,7 +158,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
       svg.setAttribute('viewBox', `${-tx / s} ${-ty / s} ${r.vw / s} ${r.vh / s}`);
       svg.style.setProperty('--k', String(1 / s));
     }
-    placeMarks(marksRef.current, tx, ty, s, r.safe.x + r.safe.w * 0.7);
+    placeMarks(marksRef.current, tx, ty, s, r.safe.x + r.safe.w * 0.7, r.vw, r.vh);
     const sc = scaleRef.current;
     if (sc) {
       // Ölçek: kameranın merkezindeki enlemde
@@ -170,7 +186,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
     rectsRef.current = rects;
     if (stage && on) {
       stopFlight();
-      camRef.current = fitCam(stage.view, rects.safe, rects.vw, rects.vh);
+      camRef.current = fitCam(stage.frame ?? stage.view, rects.safe, rects.vw, rects.vh);
       apply(camRef.current);
       setTiles(tilesAt(camRef.current));
     } else if (camRef.current) apply(camRef.current);
@@ -185,7 +201,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
     if (!stage) return;
     setupGsap();
     const r = rectsRef.current;
-    const target = fitCam(stage.view, r.safe, r.vw, r.vh);
+    const target = fitCam(stage.frame ?? stage.view, r.safe, r.vw, r.vh);
     stopFlight();
     let start = camRef.current;
     if (!wasOn.current && from) start = from;
@@ -223,6 +239,11 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
       const [x, y] = project(m.ll);
       return { key: id, x, y, label: m.label, sub: 'sub' in m ? m.sub : undefined };
     });
+    for (const p of stage.pins ?? []) {
+      const [x, y] = project(p.ll);
+      now.push({ key: p.key, x, y, label: p.label, sub: p.sub, pick: p.pick });
+    }
+    const selKeys = new Set((stage.pins ?? []).filter((p) => p.sel).map((p) => p.key));
     if (stage.layers?.includes('ordular') && geo?.layers.ordular?.items) {
       for (const it of geo.layers.ordular.items) now.push({ key: `ordu:${it.label}`, x: it.at[0], y: it.at[1], label: it.label });
     }
@@ -241,11 +262,18 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
     const nowKeys = new Set(now.map((l) => l.key));
     const delayMarks = reduced ? 0 : camDur * 0.75;
     const tm = window.setTimeout(() => {
-      marksRef.current?.querySelectorAll<HTMLElement>('[data-x]').forEach((el) => el.toggleAttribute('data-on', nowKeys.has(el.dataset.key!)));
+      marksRef.current?.querySelectorAll<HTMLElement>('[data-x]').forEach((el) => {
+        el.toggleAttribute('data-on', nowKeys.has(el.dataset.key!));
+        el.toggleAttribute('data-sel', selKeys.has(el.dataset.key!));
+      });
       if (camRef.current) apply(camRef.current);
     }, delayMarks * 1000);
     marksRef.current?.querySelectorAll<HTMLElement>('[data-x]').forEach((el) => {
-      if (!nowKeys.has(el.dataset.key!)) el.removeAttribute('data-on');
+      el.toggleAttribute('data-sel', selKeys.has(el.dataset.key!));
+      if (!nowKeys.has(el.dataset.key!) && el.hasAttribute('data-on')) {
+        el.removeAttribute('data-on');
+        el.dataset.offAt = String(performance.now());
+      }
     });
 
     // Çizgiler
@@ -350,9 +378,18 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
           })}
       </svg>
       <div className="fm-tint" data-t={on && stage?.tint ? stage.tint : ''} />
-      <div ref={marksRef} className="fm-marks" aria-hidden>
+      {/* Tıklanabilir yerler ekran okuyucuya kapalı: aynı seçim kartta düğme listesi olarak var (Sections, AtlasSection). */}
+      <div
+        ref={marksRef}
+        className="fm-marks"
+        aria-hidden
+        onClick={(e) => {
+          const el = (e.target as HTMLElement).closest<HTMLElement>('[data-pick][data-on]');
+          if (el && onPick) onPick(el.dataset.pick!);
+        }}
+      >
         {seen.map((l) => (
-          <div key={l.key} className="fm-mark" data-key={l.key} data-x={l.x} data-y={l.y}>
+          <div key={l.key} className="fm-mark" data-key={l.key} data-x={l.x} data-y={l.y} data-pick={l.pick}>
             <i />
             <span>
               {l.label}

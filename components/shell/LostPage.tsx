@@ -15,9 +15,11 @@ export function LostPage({ mark, title, children, actions, full = false }: { mar
   return (
     <section ref={root} className={cn('lost', full ? 'min-h-dvh' : 'min-h-[72dvh]')} aria-labelledby="kayip-baslik">
       <div className="page-head-bg" aria-hidden>
-        <div className="page-head-glow" />
+        <div className="lamp-light page-head-glow" />
         <div className="page-head-plate" />
-        <div className="page-head-plate page-head-lit" />
+        <div className="page-head-plate page-head-lit">
+          <div className="lamp-light" />
+        </div>
         <div className="lost-scrim" />
       </div>
       <div className="relative z-[1] mx-auto flex max-w-[640px] flex-col items-center px-5 py-16 text-center">

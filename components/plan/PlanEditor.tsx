@@ -427,7 +427,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
       ) : null}
 
       {/* Araç çubuğu: ekle + seçim işlemleri */}
-      <div className="-mx-4 mt-3 flex items-center gap-1.5 overflow-x-auto border-y border-line bg-bg/95 px-4 py-2 backdrop-blur-sm md:mx-0 md:rounded-m md:border">
+      <div className="-mx-4 mt-3 flex items-center gap-1.5 overflow-x-auto border-y border-line bg-bg px-4 py-2 md:mx-0 md:rounded-m md:border">
         <span className="shrink-0 pr-1 t-eyebrow text-muted">Ekle</span>
         {PRESETS.map((p) => (
           <button key={p.key} type="button" onClick={() => addPreset(p.key)} title={p.hint} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-m border border-line-strong px-3 t-ui-s font-bold text-ink hover:border-gold hover:text-gold-bright">

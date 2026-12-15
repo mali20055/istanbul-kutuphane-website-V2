@@ -87,6 +87,11 @@ Tailwind v4 `@theme` ile eşlenir. Tema seçimi ilk boyamadan önce (inline scri
   Mevcut sitede Cinzel sadece `latin` yükleniyor: Türkçe harfler yedek fonta düşüyor, düzeltilecek.)
 - Alegreya Sans, Garamond ailesiyle aynı hümanist kökten gelir: arayüzde okunaklı, temayla uyumlu.
   Sayılar için `font-variant-numeric: tabular-nums` (liste sütunları, fiyatlar).
+- **Belgesel okuma harfi (K-39, yalnız `/tarih`):** anlatım metni **Literata** (değişken ağırlık, düz + italik,
+  `latin` + `latin-ext`; `components/tarih/fonts.ts`). x-yüksekliği EB Garamond'dan ~%24 büyük; koyu sahnede,
+  görüntünün üstünde uzun okuma için. Boylar: 17,5 px (telefon) · 18,5 (tablet) · 19–21 (masaüstü), satır 1,56–1,6.
+  Önceden yüklenmez, sayfa açılınca boşta ısıtılır. Sitenin geri kalanı yukarıdaki dört aileyle; yayılıp
+  yayılmayacağı açık soru A-25.
 
 **Ölçek** (mobil → masaüstü, `clamp`):
 

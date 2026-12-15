@@ -7,13 +7,18 @@ import { Semse } from '@/components/ornament/Semse';
 
 const noop = () => () => {};
 
-export function ClientOnly({ children }: { children: ReactNode }) {
+/**
+ * `fallback` verilirse sunucuda ve ilk karede o çizilir (ör. null: yalnız tarayıcıda anlamlı şeritler, pencereler).
+ * Verilmezse sakin yükleme ekranı.
+ */
+export function ClientOnly({ children, fallback }: { children: ReactNode; fallback?: ReactNode }) {
   const mounted = useSyncExternalStore(
     noop,
     () => true,
     () => false,
   );
   if (!mounted) {
+    if (fallback !== undefined) return <>{fallback}</>;
     return (
       <div className="grid min-h-dvh place-items-center bg-bg" role="status" aria-live="polite">
         <div className="flex flex-col items-center gap-5 text-ink-2">

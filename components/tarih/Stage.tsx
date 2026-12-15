@@ -10,6 +10,8 @@ import { Silhouette } from './Silhouette';
 import { AyasofyaDrawing, HipodromDrawing } from './Drawings';
 import { HaneChart, NufusChart } from './Charts';
 import { AllNames, IstanbulName, OuterNames } from './Names';
+import { atlasKey, atlasStage } from '@/lib/tarih/atlas';
+import { pickPlace, useAtlas } from './atlas-store';
 import type { Rects } from './rects';
 
 type MapStage = Extract<StageT, { k: 'harita' }>;
@@ -24,7 +26,8 @@ interface Props {
   still: boolean;
 }
 
-function OpeningLayer({ dark, rects }: { dark: boolean; rects: Rects }) {
+/** Açılışın arka planı. Ölçü gerektirmez: Sahne ölçülmeden önce sunucuda da çizilir (OpeningBackdrop). */
+function OpeningLayer({ dark }: { dark: boolean }) {
   return (
     <div className="absolute inset-0">
       <picture>
@@ -37,10 +40,22 @@ function OpeningLayer({ dark, rects }: { dark: boolean; rects: Rects }) {
           fetchPriority="high"
         />
       </picture>
-      <div
-        className="absolute inset-0"
-        style={{ background: rects.desktop ? 'radial-gradient(ellipse at 50% 55%, transparent 20%, rgb(10 7 5 / .75) 85%)' : 'radial-gradient(ellipse at 50% 45%, transparent 10%, rgb(10 7 5 / .8) 80%)' }}
-      />
+      <div className="open-vig absolute inset-0" />
+    </div>
+  );
+}
+
+/**
+ * Sahne ilk çizimden sonra ölçülür (ekran ve çubuk boyları). O ana kadar açılışın arka planı sunucudan gelir: ilk
+ * boyamada görünür, Sahne gelince aynı katman yerini alır (geçiş yok, kesinti yok).
+ */
+export function OpeningBackdrop() {
+  return (
+    <div className="film-stage" aria-hidden>
+      <div className="film-layer" data-on="">
+        <OpeningLayer dark={false} />
+      </div>
+      <div className="film-scrim" />
     </div>
   );
 }
@@ -90,20 +105,32 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
     };
     return { map: find('harita'), sil: find('siluet') };
   }, [items, active]);
-  const mapStage: MapStage | null = lastOf.map;
+  // Kapanış haritası: dönem ve seçili yer kartla paylaşılan durumdan
+  const atlas = useAtlas();
+  const isAtlas = st.k === 'atlas';
+  const atlasMap = useMemo(() => (isAtlas ? atlasStage(atlas) : null), [isAtlas, atlas]);
+  const mapStage: MapStage | null = atlasMap ?? lastOf.map;
   const silStage: SilStage | null = lastOf.sil;
 
   // Videonun son karesinden haritaya
   const prevStage = stageOf(prevItem);
   const from = key === 'map' && prevStage.k === 'video' && Math.abs(prevIndex - active) === 1 ? camFromVideoEnd(prevStage.v, rects.area, rects.safe) : null;
 
-  const dim = item.kind === 'title' || item.id === 'kunye';
+  const dim = item.kind === 'title';
 
   return (
     <div className={`film-stage${reduced ? ' film-reduced' : ''}`} aria-hidden>
       {mounted.map || wantMap ? (
         <div className="film-layer" data-on={key === 'map' ? '' : undefined}>
-          <FilmMap on={key === 'map'} stage={mapStage} stageKey={key === 'map' ? item.id : 'off'} from={from} rects={rects} reduced={reduced} />
+          <FilmMap
+            on={key === 'map'}
+            stage={mapStage}
+            stageKey={key !== 'map' ? 'off' : isAtlas ? atlasKey(atlas) : item.id}
+            from={from}
+            rects={rects}
+            reduced={reduced}
+            onPick={isAtlas ? pickPlace : undefined}
+          />
         </div>
       ) : null}
       {(mounted.sil || wantSil) && silStage ? (
@@ -117,14 +144,14 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           const on = k === key;
           const s = v.stage;
           let el: React.ReactNode = null;
-          if (s.k === 'acilis' || s.k === 'epigraf') el = <OpeningLayer dark={item.id !== 'acilis'} rects={rects} />;
+          if (s.k === 'acilis' || s.k === 'epigraf') el = <OpeningLayer dark={item.id !== 'acilis'} />;
           else if (s.k === 'video') el = <FilmVideo v={s.v} on={on} paused={paused} still={still} near={v.dist <= 1} rects={rects} />;
           else if (s.k === 'gorsel') el = <FilmImage stage={s} note={v.note} on={on} rects={rects} />;
           else if (s.k === 'ayasofya') el = <AyasofyaDrawing on={on} rects={rects} reduced={reduced} />;
           else if (s.k === 'hipodrom') el = <HipodromDrawing on={on} rects={rects} reduced={reduced} />;
           else if (s.k === 'grafik') el = s.g === 'nufus' ? <NufusChart on={on} rects={rects} reduced={reduced} /> : <HaneChart on={on} rects={rects} reduced={reduced} />;
-          else if (s.k === 'adlar' || s.k === 'kunye') {
-            const set = s.k === 'kunye' ? 'hepsi' : s.set;
+          else if (s.k === 'adlar') {
+            const set = s.set;
             el = set === 'disaridan' ? <OuterNames on={on} rects={rects} reduced={reduced} /> : set === 'istanbul' ? <IstanbulName on={on} rects={rects} reduced={reduced} /> : <AllNames on={on} rects={rects} reduced={reduced} />;
           }
           return (
@@ -134,7 +161,7 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           );
         })}
       <div className="film-scrim" />
-      <div className="film-dim" data-on={dim ? '' : undefined} data-full={item.id === 'kunye' ? '' : undefined} />
+      <div className="film-dim" data-on={dim ? '' : undefined} />
     </div>
   );
 });

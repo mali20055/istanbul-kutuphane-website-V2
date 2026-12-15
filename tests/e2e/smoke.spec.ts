@@ -132,7 +132,28 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
   await expect(page).toHaveURL(/#bolum-[a-z0-9-]+$/, { timeout: 10_000 });
   await page.keyboard.press('End');
-  await expect(page.getByRole('heading', { level: 2, name: 'Künye' })).toBeInViewport({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 2, name: 'Şehrin haritası' })).toBeInViewport({ timeout: 15_000 });
+
+  // Kapanış: şehrin haritası (K-39). Dönem seçilir, listeden ya da haritadan bir yer seçilince bilgisi açılır.
+  const eras = page.getByRole('group', { name: 'Dönem' });
+  await eras.getByRole('button', { name: /Kostantiniyye/ }).click();
+  await expect(eras.getByRole('button', { name: /Kostantiniyye/ })).toHaveAttribute('aria-pressed', 'true');
+  const place = page.getByRole('button', { name: 'Süleymaniye', exact: true });
+  await place.click();
+  await expect(page.getByRole('heading', { level: 3, name: 'Süleymaniye' })).toBeVisible();
+  await expect(place).toHaveAttribute('aria-pressed', 'true');
+  for (const b of [...(await eras.getByRole('button').all()), place, page.getByRole('button', { name: 'Belgeselde izle' })]) {
+    const box = await b.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+  // Haritadaki işaret de seçilir (sahnede, ekran okuyucuya kapalı)
+  const pin = page.locator('.fm-mark[data-pick="topkapi"][data-on]');
+  await expect(pin).toHaveCount(1);
+  await pin.dispatchEvent('click');
+  await expect(page.getByRole('heading', { level: 3, name: 'Topkapı Sarayı' })).toBeVisible();
+  await page.getByRole('button', { name: 'Dönemin haritasına dön' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Şehrin haritası' })).toBeVisible();
+
   await page.keyboard.press('Home');
   await expect(page.getByRole('heading', { level: 1, name: 'Şehrin Hikâyesi' })).toBeInViewport({ timeout: 15_000 });
 

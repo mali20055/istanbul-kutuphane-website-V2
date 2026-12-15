@@ -147,9 +147,11 @@ export function NameHero({ eyebrow, children }: { eyebrow: ReactNode; children?:
   return (
     <section ref={root} className="name-hero" data-phase={phase} data-played={play ? '' : undefined} aria-labelledby="ad-baslik">
       <div className="name-hero-bg" aria-hidden>
-        <div className="name-hero-glow" />
+        <div className="lamp-light name-hero-glow" />
         <div className="name-hero-map" />
-        <div className="name-hero-map name-hero-lit" />
+        <div className="name-hero-map name-hero-lit">
+          <div className="lamp-light" />
+        </div>
         <div className="name-hero-scrim" />
       </div>
 

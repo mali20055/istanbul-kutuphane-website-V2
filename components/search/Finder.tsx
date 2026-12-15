@@ -3,7 +3,7 @@
 // Katalogla aynı motor; ilk 8 sonuç önizleme, toplam gerçek. Mobilde tam ekran.
 import * as RD from '@radix-ui/react-dialog';
 import { useRouter } from 'next/navigation';
-import { useIsOwner } from '@/lib/auth/AuthProvider';
+import { needLibrary, useIsOwner } from '@/lib/auth/AuthProvider';
 import { useEffect, useRef, useState } from 'react';
 import { BookPlus, CornerDownLeft, Feather, History, Search, Shuffle, X } from 'lucide-react';
 import { booksStore } from '@/lib/books/store';
@@ -49,6 +49,7 @@ export function Finder() {
 
   useEffect(() => {
     const on = (e: Event) => {
+      needLibrary();
       setQ((e as CustomEvent<string>).detail ?? '');
       setActive(0);
       setRecent(readRecent());
