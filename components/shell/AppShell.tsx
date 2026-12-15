@@ -14,6 +14,7 @@ import { Finder } from '@/components/search/Finder';
 import { GateReveal } from '@/components/gate/GateReveal';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { Colophon } from './Colophon';
+import { ClientOnly } from './ClientOnly';
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
@@ -87,24 +88,28 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <div className="atmosphere" aria-hidden>
-        <div className="vignette" />
-      </div>
+      <div className="atmosphere" aria-hidden />
       <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-m focus:bg-gold focus:px-4 focus:py-2 focus:text-on-gold">
         İçeriğe geç
       </a>
       <TopBar />
       <MobileHeader />
-      <OfflineBanner />
-      <SyncErrorBanner />
+      {/* Tarayıcı durumuna bağlı parçalar (bağlantı, senkron, oturum töreni, Bul): sunucuda çizilmez.
+          Kabuk böylece sunucuda da çizilebilir (belgesel sayfası, K-39). */}
+      <ClientOnly fallback={null}>
+        <OfflineBanner />
+        <SyncErrorBanner />
+      </ClientOnly>
       <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
         {children}
         {/* Künye: araç ekranlarında (Kâtip sohbeti, raf sayımı, 3D plan) değil, okunan sayfalarda */}
         {quiet(pathname) ? null : <Colophon />}
       </main>
       <BottomTabs />
-      <Finder />
-      <GateReveal />
+      <ClientOnly fallback={null}>
+        <Finder />
+        <GateReveal />
+      </ClientOnly>
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
           {helpKeys.map(([k, v]) => (

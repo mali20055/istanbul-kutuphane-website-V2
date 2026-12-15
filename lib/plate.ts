@@ -62,24 +62,37 @@ export function usePlate(ref: RefObject<HTMLElement | null>, files: PlateFiles |
   }, [ref, files, varName, flag]);
 }
 
-/** Kandil: ince işaretçide (fare) ışık imleci izler; rAF ile, yalnız `transform`suz bir gradyan konumu. */
+/**
+ * Kandil: ince işaretçide (fare) ışık imleci izler. Işık, kökün içindeki `.lamp-light` diskleridir; yalnız
+ * `transform` yazılır (CSS geçişiyle yumuşar, ekran kartında taşınır). Kökteki `data-lamp="hand"` CSS'teki
+ * kendi kendine gezintiyi durdurur.
+ */
 export function useLamp(ref: RefObject<HTMLElement | null>, enabled: boolean) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !enabled) return;
+    const lights = [...el.querySelectorAll<HTMLElement>('.lamp-light')];
+    if (!lights.length) return;
     let raf = 0;
-    let x = 0;
-    let y = 0;
+    let cx = 0;
+    let cy = 0;
     const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      x = ((e.clientX - r.left) / r.width) * 100;
-      y = ((e.clientY - r.top) / r.height) * 100;
+      cx = e.clientX;
+      cy = e.clientY;
       if (!raf)
         raf = requestAnimationFrame(() => {
           raf = 0;
-          el.style.setProperty('--lx', `${x.toFixed(1)}%`);
-          el.style.setProperty('--ly', `${y.toFixed(1)}%`);
+          // Önce hepsini oku, sonra yaz (zorunlu yerleşim tekrarlanmasın)
+          const at = lights.map((l) => {
+            const r = (l.offsetParent ?? el).getBoundingClientRect();
+            // Diskin merkezi, dönüşümsüz hâlde kabın sol üstüne göre: offsetLeft (negatif kenar boşluğu dahil) + yarıçap
+            return [cx - r.left - (l.offsetLeft + l.offsetWidth / 2), cy - r.top - (l.offsetTop + l.offsetHeight / 2)] as const;
+          });
           el.dataset.lamp = 'hand';
+          lights.forEach((l, i) => {
+            const [x, y] = at[i]!;
+            l.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+          });
         });
     };
     el.addEventListener('pointermove', onMove);

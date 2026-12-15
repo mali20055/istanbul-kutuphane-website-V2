@@ -15,7 +15,7 @@ export function MobileHeader() {
   const deep = pathname.startsWith('/kitap/') || pathname.startsWith('/ayarlar') || pathname.startsWith('/panel/');
   const isHome = pathname === '/';
   return (
-    <header data-chrome="mhead" className="safe-top sticky top-0 z-40 border-b border-line bg-raised/95 backdrop-blur-sm lg:hidden">
+    <header data-chrome="mhead" className="safe-top sticky top-0 z-40 border-b border-line bg-raised lg:hidden">
       <div className="flex h-13 items-center gap-1 px-1.5">
         {deep ? (
           <button

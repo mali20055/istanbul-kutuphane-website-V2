@@ -79,9 +79,11 @@ export function PageHead({ id, title, word, plate, lede, actions, back, size = '
     >
       {p ? (
         <div className="page-head-bg" aria-hidden>
-          <div className="page-head-glow" />
+          <div className="lamp-light page-head-glow" />
           <div className="page-head-plate" />
-          <div className="page-head-plate page-head-lit" />
+          <div className="page-head-plate page-head-lit">
+          <div className="lamp-light" />
+        </div>
           <div className="page-head-scrim" />
         </div>
       ) : null}

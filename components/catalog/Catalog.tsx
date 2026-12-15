@@ -184,7 +184,7 @@ export function Catalog() {
         ) : null}
 
         <div className="min-w-0">
-          <div className="sticky top-[calc(52px+env(safe-area-inset-top))] z-20 -mx-4 bg-bg/95 px-4 pb-2 pt-1 backdrop-blur-sm md:-mx-6 md:px-6 lg:top-[65px] lg:mx-0 lg:px-0 lg:pt-0">
+          <div className="sticky top-[calc(52px+env(safe-area-inset-top))] z-20 -mx-4 bg-bg px-4 pb-2 pt-1 md:-mx-6 md:px-6 lg:top-[65px] lg:mx-0 lg:px-0 lg:pt-0">
             <SearchBar ref={searchRef} value={state.q} onChange={(v) => void set({ q: v || null })} onCommit={() => pushRecent(state.q)} />
             {suggestions.length ? (
               <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">

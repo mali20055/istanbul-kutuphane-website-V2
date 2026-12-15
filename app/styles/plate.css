@@ -7,8 +7,6 @@
 .page-head {
   position: relative;
   isolation: isolate;
-  --lx: 78%;
-  --ly: 42%;
   padding: 26px 0 26px;
 }
 .page-head[data-size='tall'] { padding: 40px 0 34px; }
@@ -16,7 +14,7 @@
   .page-head { padding: 36px 0 32px; }
   .page-head[data-size='tall'] { padding: 64px 0 48px; }
 }
-.page-head-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.page-head-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
 .page-head-plate {
   position: absolute;
   inset: 0;
@@ -33,12 +31,17 @@
   transition: opacity 1600ms var(--ease-silk);
 }
 .page-head[data-plate='ready'] .page-head-plate { opacity: .15; }
-.page-head-lit { background: radial-gradient(circle min(30vmax, 440px) at var(--lx) var(--ly), var(--gold-bright) 0%, rgb(241 210 122 / .3) 45%, transparent 75%); }
+/* Kandil (atmosphere.css .lamp-light): sağda, sabit; fareyle imleci izler */
+.page-head-lit { background: transparent; }
+.page-head-lit > .lamp-light {
+  --d: calc(min(30vmax, 440px) * 1.5);
+  background: radial-gradient(closest-side, var(--gold-bright) 0%, rgb(241 210 122 / .3) 60%, transparent 100%);
+}
+.page-head .lamp-light { transform: translate(78cqw, 42cqh); }
 .page-head[data-plate='ready'] .page-head-lit { opacity: .75; }
 .page-head-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle min(28vmax, 400px) at var(--lx) var(--ly), rgb(255 190 100 / .08), transparent 70%);
+  --d: calc(min(28vmax, 400px) * 1.4);
+  background: radial-gradient(closest-side, rgb(255 190 100 / .08), transparent 100%);
 }
 /* Yazının arkası sakin: solda koyu, sağa doğru gravür açılır; altta sayfaya yumuşak geçiş */
 .page-head-scrim {
@@ -54,9 +57,9 @@
 }
 :root[data-theme='light'] .page-head-plate { background: var(--gold-deep); }
 :root[data-theme='light'] .page-head[data-plate='ready'] .page-head-plate { opacity: .16; }
-:root[data-theme='light'] .page-head-lit { background: radial-gradient(circle min(30vmax, 440px) at var(--lx) var(--ly), #5a3a12 0%, rgb(90 58 18 / .3) 45%, transparent 75%); }
+:root[data-theme='light'] .page-head-lit > .lamp-light { background: radial-gradient(closest-side, #5a3a12 0%, rgb(90 58 18 / .3) 60%, transparent 100%); }
 :root[data-theme='light'] .page-head[data-plate='ready'] .page-head-lit { opacity: .45; }
-:root[data-theme='light'] .page-head-glow { background: radial-gradient(circle min(28vmax, 400px) at var(--lx) var(--ly), rgb(255 214 140 / .3), transparent 70%); }
+:root[data-theme='light'] .page-head-glow { background: radial-gradient(closest-side, rgb(255 214 140 / .3), transparent 100%); }
 
 .page-head-back { margin-bottom: 6px; }
 .page-head-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
@@ -171,7 +174,7 @@
 .colophon-temmet { font-size: 30px; line-height: 1; color: var(--gold); opacity: .85; }
 
 /* 404 ve hata */
-.lost { position: relative; isolation: isolate; display: grid; place-items: center; --lx: 50%; --ly: 46%; }
+.lost { position: relative; isolation: isolate; display: grid; place-items: center; }
 .lost .page-head-plate { -webkit-mask-position: center 42%; mask-position: center 42%; }
 .lost[data-plate='ready'] .page-head-plate { opacity: .18; }
 .lost[data-plate='ready'] .page-head-lit { opacity: .85; }
@@ -185,6 +188,6 @@
 }
 @media (max-width: 767px) { .lost-scrim { background: radial-gradient(ellipse 90% 46% at 50% 50%, color-mix(in srgb, var(--bg) 86%, transparent) 0%, color-mix(in srgb, var(--bg) 45%, transparent) 70%, transparent 100%); } }
 .lost-mark { font-family: var(--font-caps); font-weight: 600; font-size: 13px; letter-spacing: .3em; margin-right: -.3em; }
-.lost:not([data-lamp='hand']) { animation: lamp-wander 26s ease-in-out infinite alternate; }
-@media (prefers-reduced-motion: reduce) { .lost { animation: none !important; } }
-:root[data-motion='reduce'] .lost { animation: none !important; }
+.lost .lamp-light { transform: translate(50cqw, 46cqh); animation: lamp-roam 26s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .lost .lamp-light { animation: none; } }
+:root[data-motion='reduce'] .lost .lamp-light { animation: none; }

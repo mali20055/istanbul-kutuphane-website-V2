@@ -497,7 +497,7 @@ export function BookForm({ book }: { book?: Book }) {
             <p className="t-ui-s text-muted">Ad, yazar ve yayınevi koleksiyonla tutarlı olsun diye büyük harfle kaydedilir. Ayarlardan kapatabilirsin.</p>
           ) : null}
 
-          <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 flex gap-2 border-t border-line bg-raised/97 px-4 py-2.5 backdrop-blur-sm lg:static lg:mt-2 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-30 flex gap-2 border-t border-line bg-raised px-4 py-2.5 lg:static lg:mt-2 lg:border-0 lg:bg-transparent lg:p-0">
             {mode === 'edit' ? (
               <Button type="button" variant="ghost" onClick={() => setConfirmTrash(true)} className="hidden text-coral hover:text-coral lg:inline-flex" icon={<Trash2 className="h-4.5 w-4.5" aria-hidden />}>
                 Çöp kutusuna taşı
