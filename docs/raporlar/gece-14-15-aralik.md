@@ -207,3 +207,20 @@ vermiyor).
 - **Senin için kalanlar:** gerçek telefonda (iOS Safari, Android Chrome) bir tur izlemek; iPhone'da tam ekran yerine
   “sinema” kipi açılır (Safari sayfaya tam ekran vermiyor). Önceki geceden: `npm run scripts:backup` →
   `scripts:set-collection` (deneme, sonra `--apply`, `--verify`) ve yeni Firestore kurallarının yayını hâlâ sende.
+
+### Ek kalite turu: performans ve erişilebilirlik (02:12 – 02:50 UTC) ✅
+6 saati doldurmak için, görevler canlıya alındıktan sonra yapıldı.
+- **Akıcılık** (390 px, işlemci 4 kat yavaşlatılmış, üretim derlemesi): harita kamera geçişleri 57,6 fps, silüet 58,4,
+  görsel geçişleri + elle kaydırma 55,8, adlar 59,8; karelerin %95'i ≤ 16,8 ms. Sahne değişiminde tek bir kısa takılma
+  (yavaşlatılmışta 50–80 ms, gerçek hızda ~15 ms): React'in sahneyi değiştirmesi + yerleşim. Kabul edilebilir, dokunulmadı.
+- **LCP** (390 px, 4G + işlemci 4 kat yavaş): ana sayfa 1,4 sn, Envanter 1,7 sn, `/tarih` **2,7 → 1,7–2,2 sn**
+  (açılıştaki alt yazı, başlığın harfleri netleşirken gelir; eskiden harfler bitince geliyordu).
+  Not: bütün uygulama tarayıcıda çiziliyor (`ClientOnly`); “yavaş 4G”de (1,6 Mb/sn) her sayfa ~5 sn. En büyük pay
+  önceden yüklenen fontlar (~530–670 KB). Ayrı bir iş olarak önerilir: font ağırlıklarını azaltmak / yalnız ilk ekranda
+  gerekenleri önceden yüklemek.
+- **Erişilebilirlik** (axe-core 4, WCAG 2.1 AA): ana sayfa, Envanter, Kâtip, Ayarlar, Giriş, 404: ihlal yok. Düzeltilenler:
+  `/tarih`'te telefondaki “Bölümler” düğmesinin adı görünen bölüm numarasını içeriyor; “Biliyor muydunuz?” kartları
+  aynı adlı yer imi (landmark) yığını oluşturmuyor (`role="note"`); Kütüphane sayfası yüklenirken de başlığını (h1)
+  gösteriyor. Kalan tek uyarı bilinçli: etkin olmayan perdelerin yazısı soluk (%18) tutuluyor; etkin perde ve
+  denetimler iki genişlikte de temiz.
+- Denetimler yeniden: typecheck ✓ · lint ✓ · test 229 ✓ · build ✓ · e2e 10/10 ✓.

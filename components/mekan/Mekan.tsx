@@ -361,11 +361,15 @@ export function Mekan() {
     </ul>
   );
 
+  // Yüklenirken de başlık yerinde: sayfanın adı (h1) hemen okunur, veri gelince yerleşim kaymaz
   if (status.phase !== 'ready' && !halls.length)
     return (
-      <div className="mx-auto max-w-5xl px-4 pt-8" aria-hidden>
-        <div className="skeleton h-40 rounded-l" />
-      </div>
+      <>
+        <PageHead id="kutuphane" title="Kütüphane" word={WORDS.kutuphane} plate="suleymaniye" inner="max-w-[1200px] px-4 md:px-6" />
+        <div className="mx-auto max-w-[1200px] px-4 md:px-6" aria-hidden>
+          <div className="skeleton h-40 rounded-l" />
+        </div>
+      </>
     );
 
   return (
