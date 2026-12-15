@@ -184,3 +184,26 @@ ve 60 fps için). @use-gesture yerine GSAP Observer (zaten yüklü), Rive yerine
 
 **Kalan:** gerçek telefonda (iOS Safari, Android Chrome) deneme; iOS'ta tam ekran yalnız sinema modu (Safari `requestFullscreen`
 vermiyor).
+
+### Son: denetimler ve canlıya alma (02:05 – 02:35 UTC) ✅
+- typecheck ✓ · lint ✓ · test **229 ✓** (25 atlandı: emülatör/gerçek fixture bekleyenler) · build ✓ · e2e **10/10 ✓** (390 + 1440).
+- E2E'ye `/tarih` duman testi eklendi (açılış, 44 px dokunma hedefleri, İzle → Boşluk ile duraklat, oklar, End/Home,
+  paylaşılan bölüm bağlantısı, yatay taşma yok, konsol temiz). Test iki gerçek kusur yakaladı, düzeltildi:
+  1. Oklara (ya da ileri düğmesine, telefonda kaydırmaya) hızlı art arda basınca kaydırma bitmeden her basış aynı
+     sahneye gidiyordu; artık basışlar birikir (üç kez → üç sahne).
+  2. Ekrana sığmayan Künye'ye atlayınca sayfa sonuna hizalanıyor, başlık görünmüyordu; artık baştan açılıyor.
+- Etkileşim denetimi üretim derlemesinde 1440 ve 390'da yeniden koşuldu (hareketi azalt açık/kapalı): hata yok.
+- PWA: service worker `/tarih` görsel ve videolarını önbelleğe almıyor (kurulumda ~10 MB inmesin); sayfa ziyaret
+  edilince kendisi çevrimdışı açılır.
+- Belgeler: DECISIONS **K-37**, ARCHITECTURE (bağımlılık + klasörler), CLAUDE.md durum satırı, `scripts/tarih/README.md`.
+
+## Sabah özeti
+- **Görev 1 (hero kalitesi bütün sitede):** bitti. Her sayfada Lorichs gravürlü ortak başlık + eski dilde sayfa adı,
+  künye altbilgisi, kendi 404 / hata / yükleme ekranları (K-36).
+- **Görev 2 (`/tarih`, Şehrin Hikâyesi):** bitti. 2 saatlik araştırma (134 kaynak, iki bağımsız doğrulama turu),
+  17 bölümlük senaryo, 27 Commons görseli, gerçek yükselti verisinden 4 video, dört katmanlı gerçek harita;
+  sayfa, izleme modu, klavye, telefon kaydırması, hareketi azalt. Menüde “Tarih”, ana sayfada bant.
+- **Denetimler:** hepsi geçti; masaüstü, tablet, telefon genişliklerinde ekran ekran bakıldı.
+- **Senin için kalanlar:** gerçek telefonda (iOS Safari, Android Chrome) bir tur izlemek; iPhone'da tam ekran yerine
+  “sinema” kipi açılır (Safari sayfaya tam ekran vermiyor). Önceki geceden: `npm run scripts:backup` →
+  `scripts:set-collection` (deneme, sonra `--apply`, `--verify`) ve yeni Firestore kurallarının yayını hâlâ sende.

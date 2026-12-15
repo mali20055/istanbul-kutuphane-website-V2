@@ -43,6 +43,7 @@ export function Film() {
   const modeRef = useRef<Mode>('manual');
   const nativeFs = useRef(false);
   const auto = useRef(false); // programla kaydırılıyor
+  const want = useRef<number | null>(null); // süren yumuşak kaydırmanın hedefi (art arda basışlar birikir)
 
   useEffect(() => {
     activeRef.current = active;
@@ -75,7 +76,8 @@ export function Film() {
     const top = el.getBoundingClientRect().top + window.scrollY;
     const h = el.offsetHeight;
     const vh = window.innerHeight;
-    return Math.max(0, h > vh + 4 ? top + h - vh : top + (h - vh) / 2);
+    // Ekrana sığmayan perde (künye) baştan okunur; sığanlar ortalanır
+    return Math.max(0, h > vh + 4 ? top : top + (h - vh) / 2);
   }, []);
 
   /** Perdeye git: yakınsa yumuşak kaydırma, uzaksa (ya da hareket azaltılmışsa) görünüm geçişiyle atla. */
@@ -87,6 +89,7 @@ export function Film() {
       const top = targetTop(n);
       gsap.killTweensOf(window);
       if (reduced || how === 'jump' || (how === 'auto' && far)) {
+        want.current = null;
         const run = () => {
           flushSync(() => setActive(n));
           activeRef.current = n;
@@ -105,17 +108,29 @@ export function Film() {
         return;
       }
       auto.current = true;
+      want.current = n;
       gsap.to(window, {
-        scrollTo: { y: top, autoKill: true, onAutoKill: () => ((auto.current = false), modeRef.current === 'playing' && setMode('paused')) },
+        scrollTo: {
+          y: top,
+          autoKill: true,
+          onAutoKill: () => {
+            auto.current = false;
+            want.current = null;
+            if (modeRef.current === 'playing') setMode('paused');
+          },
+        },
         duration: Math.min(1.8, 0.9 + Math.abs(n - activeRef.current) * 0.3),
         ease: 'perde',
         onComplete: () => {
           auto.current = false;
+          want.current = null;
         },
       });
     },
     [items.length, reduced, targetTop],
   );
+  /** Bir sahne ileri/geri: kaydırma sürerken basılırsa hedeften sayar. */
+  const step = useCallback((d: number) => goTo((want.current ?? activeRef.current) + d, 'smooth'), [goTo]);
 
   // Etkin perde ve ilerleme
   useEffect(() => {
@@ -258,12 +273,12 @@ export function Film() {
         case 'ArrowRight':
         case 'ArrowDown':
           e.preventDefault();
-          goTo(activeRef.current + 1, 'smooth');
+          step(1);
           break;
         case 'ArrowLeft':
         case 'ArrowUp':
           e.preventDefault();
-          goTo(activeRef.current - 1, 'smooth');
+          step(-1);
           break;
         case 'f':
         case 'F':
@@ -286,7 +301,7 @@ export function Film() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goTo, togglePlay, toggleSinema, exitSinema, sinema, items.length]);
+  }, [goTo, step, togglePlay, toggleSinema, exitSinema, sinema, items.length]);
 
   // Telefonda yana kaydırma: sonraki / önceki sahne (dikey kaydırma olduğu gibi kalır)
   useEffect(() => {
@@ -296,11 +311,11 @@ export function Film() {
       type: 'touch',
       tolerance: 48,
       lockAxis: true,
-      onLeft: () => goTo(activeRef.current + 1, 'smooth'),
-      onRight: () => goTo(activeRef.current - 1, 'smooth'),
+      onLeft: () => step(1),
+      onRight: () => step(-1),
     });
     return () => obs.kill();
-  }, [goTo]);
+  }, [step]);
 
   // İzlerken ya da sinema kipinde araçlar 3 sn hareketsizlikte çekilir
   useEffect(() => {
@@ -357,8 +372,8 @@ export function Film() {
         barKey={`${active}-${speed}`}
         ci={ci}
         onToggle={togglePlay}
-        onPrev={() => goTo(activeRef.current - 1, 'smooth')}
-        onNext={() => goTo(activeRef.current + 1, 'smooth')}
+        onPrev={() => step(-1)}
+        onNext={() => step(1)}
         onSpeed={setSpeed}
         onSinema={toggleSinema}
         onChapters={() => setSheet(true)}

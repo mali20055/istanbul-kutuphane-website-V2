@@ -1,4 +1,5 @@
-// Duman testi (K-26): ana sayfa herkese açık ve düzenleme öğesi göstermez; yönetim paneli parola ister.
+// Duman testi (K-26): ana sayfa herkese açık ve düzenleme öğesi göstermez; yönetim paneli parola ister;
+// /tarih belgeseli açılır ve izleme modu çalışır (K-37).
 // Konsol hatası ve yatay taşma yok. E2E üretim derlemesine karşı koşar; üretimde veri kaynağı daima `live`.
 // .env.local yoksa katalog boş kalır ve giriş ekranı "yapılandırma eksik" uyarısını gösterir: beklenen durum.
 import { expect, test } from '@playwright/test';
@@ -78,4 +79,40 @@ test('noindex ve güvenlik başlıkları', async ({ request }) => {
     expect(res.headers()['x-robots-tag']).toContain('noindex');
     expect(res.headers()['x-frame-options']).toBe('DENY');
   }
+});
+
+test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', async ({ page }, testInfo) => {
+  const errors = collectErrors(page);
+  await page.goto('/tarih');
+  await expect(page.getByRole('heading', { level: 1, name: 'Şehrin Hikâyesi' })).toBeVisible();
+  const bar = page.getByRole('toolbar', { name: 'Oynatma' });
+  await expect(bar).toBeVisible();
+  // Dokunma hedefleri ≥ 44px (CLAUDE.md §5)
+  for (const b of await bar.getByRole('button').all()) {
+    if (!(await b.isVisible())) continue;
+    const box = await b.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+  }
+
+  await page.locator('.film-bigplay').click();
+  await expect(bar.getByRole('button', { name: 'Duraklat (boşluk)' })).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(bar.getByRole('button', { name: 'İzle (boşluk)' })).toContainText('Devam');
+
+  // Oklar sahne sahne ilerler; bölüme girilince adres çubuğu o bölümü gösterir
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(/#bolum-[a-z0-9-]+$/, { timeout: 10_000 });
+  await page.keyboard.press('End');
+  await expect(page.getByRole('heading', { level: 2, name: 'Künye' })).toBeInViewport({ timeout: 15_000 });
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('heading', { level: 1, name: 'Şehrin Hikâyesi' })).toBeInViewport({ timeout: 15_000 });
+
+  // Paylaşılan bağlantı doğrudan bölüme açılır
+  await page.goto('/tarih#bolum-fetih');
+  await expect(page.getByRole('heading', { level: 2, name: 'Elli üç gün' })).toBeInViewport({ timeout: 15_000 });
+
+  await noOverflow(page);
+  await page.screenshot({ path: testInfo.outputPath('tarih.png'), fullPage: false });
+  expect(errors, 'konsol hatası olmamalı').toEqual([]);
 });
