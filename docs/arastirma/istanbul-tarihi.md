@@ -25,7 +25,7 @@ Tarihler: MÖ/MS. Bizans tarihlerinde Jülyen takvimi, Osmanlı tarihlerinde Mil
 **[tek kaynak]** = yalnız bir antik tanık var.
 
 **Bölümler**: §0–§17 dönemler · §18 bütün adlar · §19 "Biliyor muydunuz?" kartları · §20 geçiş motifleri ·
-§21 görseller ve lisanslar · §22 kaynaklar (K1–K134) · §23 koordinatlar ve köprü uçları · §24 Salacak'tan silüet ·
+§21 görseller ve lisanslar · §22 kaynaklar (K1–K135) · §23 koordinatlar ve köprü uçları · §24 Salacak'tan silüet ·
 §25 harita altlığı ve hizalanmış katmanlar · §26 videolar ve uçuş prototipi · §27 açılış epigrafı · §28 bağımsız
 doğrulama · §29 hükümdar çizelgesi · §30 nüfus tablosu.
 
@@ -1227,6 +1227,7 @@ surlar, 1453 rakamları, adlar) basılı bir kaynakla karşılaştırılmalı (b
 | K132 | Enrico Dandolo (en); Hagia Sophia (en) | 1205 ölüm, Ayasofya'ya gömülme, 19. yy levha, 16 Mayıs 1204 taç giyme |
 | K133 | List of Byzantine emperors (en); List of sultans of the Ottoman Empire (en) | Saltanat yılları (örneklem karşılaştırıldı) |
 | K134 | Demographics of Istanbul (en) | 1950–2000 büyüme; 1914 ve 1927 Yahudi nüfusu |
+| K135 | Copernicus DEM GLO-30 (ESA / AB Copernicus; AWS Open Data `copernicus-dem-30m`) | Yükselti verisi, 30 m (K-40'tan beri harita ve videolar). Uyarlanmış veri notu: *produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved* |
 | K126 | Vikipedi (en): Cistern of Aspar, Cistern of Mocius, Cistern of Aetius, Church of the Holy Apostles, Atatürk Bridge, Galata Bridge, Kontoskalion, Neorion | Koordinatlar (çoğu frwiki/dewiki kaynaklı) |
 | K121 | Perseus metinleri (GitHub `PerseusDL`): Strabon 7.6.2 (H. L. Jones çev.), Polybios 4.43, 4.46–47 (E. S. Shuckburgh çev.), Plinius NH 4.46 (Bostock–Riley çev.), Tacitus Ann. 12.63 (Church–Brodribb çev.), Ksenophon Hell. 1.1.22 ve 1.3, Thukydides 1.132 (Hobbes çev.), Pausanias 4.31.5 (Jones çev.) | **Birincil metin doğrudan okundu** |
 | K120 | Herodotos, *Tarih*, A. D. Godley çevirisi (Perseus, CC BY-SA 4.0; GitHub `PerseusDL/canonical-greekLit`, tlg0016.tlg001.perseus-eng2) | **Birincil metin doğrudan okundu**: 4.85, 4.87, 4.88, 4.143, 4.144, 5.26, 5.103, 6.33, 9.81 |
@@ -1295,18 +1296,23 @@ Barbaro, Sakızlı Leonardo, Tursun Bey, Aşıkpaşazade, Peçevi, Evliya Çeleb
 z14'te ~7 m; sonuçlar ±20 m. Asma köprülerin kuleleri karada olduğu için gerçek açıklık biraz daha uzundur: Boğaziçi 1.074 m,
 FSM 1.090 m, YSS 1.408 m. Bu ölçü sadece haritada çizgi çekmek içindir):
 
-| Geçiş | Kıyıdan kıyıya (m) | Yön (°) | Uç A (enlem / boylam) | Uç B (enlem / boylam) |
-|---|---|---|---|---|
-| Galata Köprüsü | 400 | 0 | 41,02157 / 28,97310 | 41,01798 / 28,97310 |
-| Atatürk (Unkapanı) Köprüsü | 560 | 63 | 41,02679 / 28,96685 | 41,02450 / 28,96090 |
-| Haliç Metro Köprüsü | 445 | 36 | 41,02364 / 28,96889 | 41,02040 / 28,96577 |
-| Boğaziçi (15 Temmuz Şehitler) | 975 | 142 | 41,04190 / 29,03792 | 41,04881 / 29,03077 |
-| Fatih Sultan Mehmet | 740 | 87 | 41,09146 / 29,06605 | 41,09111 / 29,05723 |
-| Yavuz Sultan Selim | 1345 | 121 | 41,19930 / 29,11877 | 41,20553 / 29,10499 |
-| Boğaz'ın en dar yeri (Rumelihisarı–Anadoluhisarı) | 740 | 84 | 41,08643 / 29,06640 | 41,08573 / 29,05762 |
+| Geçiş | Kıyıdan kıyıya (m) | Yön (°) | Uç A (enlem / boylam) | Uç B (enlem / boylam) | Terrarium (m) |
+|---|---|---|---|---|---|
+| Galata Köprüsü | 375 | 5 | 41,02170 / 28,97330 | 41,01834 / 28,97291 | 400 |
+| Atatürk (Unkapanı) Köprüsü | 560 | 64 | 41,02664 / 28,96661 | 41,02444 / 28,96061 | 560 |
+| Haliç Metro Köprüsü | 395 | 46 | 41,02321 / 28,96881 | 41,02074 / 28,96543 | 445 |
+| Boğaziçi (15 Temmuz Şehitler) | 995 | 161 | 41,04101 / 29,03636 | 41,04947 / 29,03250 | 975 |
+| Fatih Sultan Mehmet | 760 | 80 | 41,09182 / 29,06588 | 41,09063 / 29,05695 | 740 |
+| Yavuz Sultan Selim | 1.305 | 120 | 41,19969 / 29,11817 | 41,20556 / 29,10466 | 1.345 |
+| Boğaz'ın en dar yeri (Rumelihisarı–Anadoluhisarı) | 775 | 80 | 41,08667 / 29,06605 | 41,08546 / 29,05695 | 740 |
 
 Bulgu: Rumelihisarı–Anadoluhisarı arası DEM'de **~740 m** çıkıyor (kaynaklarda 660–750 m). Herodotos'un köprü yeri için
 verilen "en dar yer" ile 1452 hisarlarının ve 1988 köprüsünün aynı geçidi kullandığı ölçüyle de doğrulanıyor. [K123][hesap]
+
+**K-40 (15 Ara 2026):** tablo Copernicus GLO-30 (K135) ile yeniden hesaplandı; son sütun eski Mapzen Terrarium (K123)
+sonucu. GLO-30'da en dar yer **~775 m** çıkıyor, kaynakların 660–750 m aralığının biraz üstünde. Ölçü kıyıyı rakım > 0,5 m
+eşiğinden alıyor; 30 m'lik ızgarada ve kıyısı yumuşatılmış bir yüzeyde her uç birkaç on metre oynayabilir (±30 m). Sayfa metni ölçüyü kaynaklardan verir ("yedi yüz metre
+kadar"); bu tablo yalnız haritada çizgi çekmek içindir. [K135][hesap]
 
 **Sur hatları** (Byzas, Severus ve Konstantin surlarının bugün izi yok; çizgiler kaynaklardaki tarife göre şematik):
 
@@ -1393,7 +1399,7 @@ Kapalıçarşı, Çemberlitaş; III Bayezid ve Süleymaniye; IV Fatih; V Yavuz S
 
 ## 25. Harita altlığı: gerçek kabartma + hizalanmış tarihî katmanlar
 
-**Altlık**: Mapzen Terrain Tiles'tan (K123) türetilen **kabartma (hillshade)**. Kıyı çizgisi rakım ≤ 0,5 m'den çıkar;
+**Altlık**: Mapzen Terrain Tiles'tan (K123) türetilen **kabartma (hillshade)**; K-40'tan beri Copernicus GLO-30'dan (K135). Kıyı çizgisi rakım ≤ 0,5 m'den çıkar;
 Boğaz, Haliç, Marmara, yedi tepe ve Lykos vadisi gerçek ölçüsünde görünür. İki ölçek: z12 (bütün Boğaz, Karadeniz'den
 Marmara'ya; Dareios'un köprüsü, hisarlar, köprüler) ve z14 (tarihî yarımada; surlar, limanlar, gemilerin yolu). İkisi de
 Web Mercator'da olduğu için biri ötekinin içinde **kesintisiz yakınlaşır**: sayfa boyunca tek harita, bölüm bölüm
@@ -1466,7 +1472,7 @@ Bizans sokağı, ne kadar güzel olursa olsun, bu sayfada **yanlış bilgi** olu
 
 | Video | Malzeme | Yöntem |
 |---|---|---|
-| Açılış uçuşu | Mapzen yükselti verisi (K123) | three.js ile kabartma; kamera Karadeniz ağzından Boğaz boyunca yarımadaya iner. Playwright ile kare kare çekim, ffmpeg ile kodlama |
+| Açılış uçuşu | Mapzen yükselti verisi (K123); K-40'tan beri Copernicus GLO-30 (K135) | three.js ile kabartma; kamera Karadeniz ağzından Boğaz boyunca yarımadaya iner. Playwright ile kare kare çekim, ffmpeg ile kodlama |
 | Gravürlerin içinden | Kamu malı gravür ve minyatürler (§21) | Ken Burns: yüksek çözünürlüklü kaynaktan yavaş yakınlaşma ve kaydırma, çapraz geçiş |
 | Silüet zaman atlaması | §24'teki ölçülü silüet | Sayfadaki SVG animasyonu Playwright ile kare kare kaydedilir |
 

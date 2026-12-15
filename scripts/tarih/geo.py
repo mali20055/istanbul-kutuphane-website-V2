@@ -7,7 +7,7 @@
 #   --semhur  semhur_ll.json   Sémhur'un 1453 haritasından hizalanmış çizgiler (CC BY-SA 4.0)
 #   --ships   ships_route_lcp.json  yükseltiden çıkarılmış şematik gemi yolu
 #   --bridges bridges.json     köprü uçları (DEM deniz maskesinden)
-#   --elev    z13_elev.npy     z13 yükselti mozaiği (Mapzen Terrain Tiles)
+#   --elev    z13_elev.npy     z13 yükselti mozaiği (Copernicus GLO-30, harita/glo30.py; K-40)
 #
 # Çalıştır: python3 -I scripts/tarih/geo.py --semhur ... --ships ... --bridges ... --elev ... --out public/tarih/geo.json
 import argparse, json, math

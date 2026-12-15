@@ -1,16 +1,24 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0c1317;overflow:hidden}canvas{display:block}</style>
-<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<script type="importmap">{"imports":{"three":"./three.module.js","three/addons/lines/":"./jsm/lines/"}}</script></head><body>
 <script type="module">
+// Uçuş videolarının sahnesi (K-40). Kare başına: SS kat büyük çizim (4× MSAA), NSUB alt kare (kısa pozlama, hareket
+// bulanıklığı), doğrusal ışıkta ortalama, sonra kutu süzgeciyle W×H'ye küçültme. İnce çizgiler kareden kareye
+// titremesin diye: eğik bakışta su çizgileri yok, kıyı ekranda sabit kalınlıkta vektör çizgi; kamera yukarıdan
+// bakmaya döndükçe doku, sayfadaki haritanın kendisine (kıyı ve su çizgileriyle) geçer ve video haritaya dikişsiz bağlanır.
 import * as THREE from 'three';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 const Q=new URLSearchParams(location.search);
-const W=+Q.get('w')||1280, H=+Q.get('h')||720, SCENE=Q.get('scene')||'ucus';
+const W=+Q.get('w')||1920, H=+Q.get('h')||1080, SCENE=Q.get('scene')||'ucus', SS=+Q.get('ss')||2, NSUB=+Q.get('sub')||1, N=+Q.get('n')||360, MSAA=Q.has('msaa')?+Q.get('msaa'):4;
 
-// Veri kümeleri: z13 (bütün Boğaz) ve z14 (tarihî yarımada + Galata)
+// Veri kümeleri (prep.py): z13 bütün Boğaz, z14 tarihî yarımada + Galata. Izgara hücre 2 (z pikselinin 2 katı).
 const DS={
-  z13:{h:'z13_h512.f32',f:'fade512.f32',tex:'z13_tex.jpg',GW:512,GH:768,cell:4,px:0.0144,z:13,x0:4752*256,y0:3062*256,cw:1024,ch:1536,ex:3.0},
-  z14:{h:'z14_h.f32',f:'fade14.f32',tex:'z14_tex.jpg',GW:768,GH:640,cell:2,px:0.00721,z:14,x0:9507*256,y0:6139*256,cw:768,ch:640,ex:2.0},
+  z13:{p:'z13',GW:1024,GH:1536,cell:2,px:0.0144,z:13,x0:4752*256,y0:3062*256,cw:1024,ch:1536,ex:1.5},
+  z14:{p:'z14',GW:768,GH:640,cell:2,px:0.00721,z:14,x0:9507*256,y0:6139*256,cw:768,ch:640,ex:1.5},
 };
-// Kamera anahtar kareleri: [enlem, boylam, yükseklik km, bakış enlem, bakış boylam]
+// Kamera anahtar kareleri: [enlem, boylam, yükseklik km, bakış enlem, bakış boylam]. Son kareler yukarıdan bakar ve
+// lib/tarih/timeline.ts VIDEO_END ile aynıdır (değiştirirseniz orayı da güncelleyin).
 const SC={
   ucus:{ds:'z13',fog:0.04,K:[[41.30,29.16,4.2,41.20,29.10],[41.215,29.125,3.0,41.12,29.07],[41.115,29.075,2.4,41.045,29.02],[41.06,29.03,3.2,41.015,28.975],[41.022,28.97,11.0,41.022,28.9699]],top:0.72},
   bogaz:{ds:'z13',fog:0.045,K:[[40.975,29.0,2.4,41.03,29.03],[41.02,29.02,1.5,41.06,29.045],[41.055,29.035,1.3,41.085,29.06],[41.072,29.052,2.4,41.0868,29.0618],[41.0868,29.0618,8.6,41.0868,29.06179]],top:0.68},
@@ -18,22 +26,37 @@ const SC={
 };
 const S=SC[SCENE], D=DS[S.ds], EX=D.ex;
 function ll2km(lat,lon){const n=2**D.z*256;const px=(lon+180)/360*n-D.x0;const r=lat*Math.PI/180;const py=(1-Math.asinh(Math.tan(r))/Math.PI)/2*n-D.y0;return [(px-D.cw)*D.px,(py-D.ch)*D.px];}
-const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);renderer.setSize(W,H);renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c1317);
-scene.fog=new THREE.FogExp2(0x0c1317,S.fog);
+const BG=0x0c1317;
+const scene=new THREE.Scene();scene.background=new THREE.Color(BG);
+scene.fog=new THREE.FogExp2(BG,S.fog);
 const cam=new THREE.PerspectiveCamera(38,W/H,0.02,200);
-const hm=new Float32Array(await (await fetch(D.h)).arrayBuffer());const fm=new Float32Array(await (await fetch(D.f)).arrayBuffer());
+const f32=async u=>new Float32Array(await (await fetch(u)).arrayBuffer());
+const hm=await f32(`${D.p}_h.f32`), fm=await f32(`${D.p}_fade.f32`);
 const sizeX=D.GW*D.cell*D.px, sizeZ=D.GH*D.cell*D.px;
 const geo=new THREE.PlaneGeometry(sizeX,sizeZ,D.GW-1,D.GH-1);geo.rotateX(-Math.PI/2);
 const pos=geo.attributes.position;for(let i=0;i<pos.count;i++){const ff=fm[i];pos.setY(i,Math.max(hm[i],0)/1000*EX*ff-0.004*(1-ff));}
-geo.computeVertexNormals();
-const tex=await new THREE.TextureLoader().loadAsync(D.tex);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-scene.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex})));
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshBasicMaterial({color:0x0c1317}));sea.rotation.x=-Math.PI/2;sea.position.y=-0.002;scene.add(sea);
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+const loadTex=async u=>{const t=await new THREE.TextureLoader().loadAsync(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t;};
+const tex0=await loadTex(`${D.p}_tex0.jpg`), tex1=await loadTex(`${D.p}_tex.jpg`);
+// Çizgisiz doku → harita dokusu, uLines ile (kamera yukarıdan bakmaya döndükçe)
+const uLines={value:0};
+const ground=new THREE.MeshBasicMaterial({map:tex0});
+ground.onBeforeCompile=sh=>{
+  sh.uniforms.map2={value:tex1};sh.uniforms.uLines=uLines;
+  sh.fragmentShader='uniform sampler2D map2;\nuniform float uLines;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+    '#ifdef USE_MAP\n  vec4 c0 = texture2D( map, vMapUv );\n  vec4 c1 = texture2D( map2, vMapUv );\n  diffuseColor *= mix( c0, c1, uLines );\n#endif');
+};
+scene.add(new THREE.Mesh(geo,ground));
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshBasicMaterial({color:BG}));sea.rotation.x=-Math.PI/2;sea.position.y=-0.002;scene.add(sea);
 // arazi yüksekliği (km, abartılı) bir noktada
 function hAt(x,z){const gx=(x+sizeX/2)/sizeX*(D.GW-1), gz=(z+sizeZ/2)/sizeZ*(D.GH-1);const ix=Math.max(0,Math.min(D.GW-2,Math.floor(gx))), iz=Math.max(0,Math.min(D.GH-2,Math.floor(gz)));const fx=gx-ix, fz=gz-iz;const v=(a,b)=>Math.max(hm[b*D.GW+a],0);const h=v(ix,iz)*(1-fx)*(1-fz)+v(ix+1,iz)*fx*(1-fz)+v(ix,iz+1)*(1-fx)*fz+v(ix+1,iz+1)*fx*fz;return h/1000*EX;}
+// Kıyı: ekranda sabit kalınlıkta, kenarı yumuşatılmış vektör çizgi (büyük çizimde SS kat kalın)
+const coastMat=new LineMaterial({color:0xd9ae48,linewidth:1.3*SS,transparent:true,opacity:0.8,worldUnits:false,fog:true,depthWrite:false});
+coastMat.resolution.set(W*SS,H*SS);
+for(const seg of await (await fetch(`${D.p}_coast.json`)).json()){const p=[];for(const [x,z] of seg)p.push(x,hAt(x,z)+0.0012,z);const g=new LineGeometry();g.setPositions(p);scene.add(new Line2(g,coastMat));}
 let tube=null, head=null, total=0;
 if(S.route){
   const pts=await (await fetch('route.json')).json();
@@ -56,11 +79,33 @@ const L=S.K.map(k=>{const [x,z]=ll2km(k[3],k[4]);return new THREE.Vector3(x,0,z)
 const cp=new THREE.CatmullRomCurve3(P,false,'centripetal'),cl=new THREE.CatmullRomCurve3(L,false,'centripetal');
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const smooth=(a,b,t)=>{const x=Math.min(Math.max((t-a)/(b-a),0),1);return x*x*(3-2*x);};
-window.frame=(t)=>{const u=ease(Math.min(Math.max(t,0),1));
+function pose(t){const u=ease(Math.min(Math.max(t,0),1));
   const p=cp.getPoint(u),l=cl.getPoint(u);cam.position.copy(p);
   const k=smooth(S.top,1,u);cam.up.set(0,1-k,-k).normalize();
   cam.lookAt(l);scene.fog.density=S.fog*(1-k*0.92);
+  uLines.value=k*k;coastMat.opacity=0.8*(1-k*k);
   if(tube){const g=smooth(0.06,0.7,t);tube.geometry.setDrawRange(0,Math.floor(total*g/6)*6);const hp=head.userData.curve.getPoint(Math.max(0.001,g));head.position.copy(hp);head.visible=g>0.001&&g<0.999;head.scale.setScalar(1+0.25*Math.sin(t*40));}
-  renderer.render(scene,cam);return true;};
+}
+// Büyük çizim + birikim + küçültme
+const big=new THREE.WebGLRenderTarget(W*SS,H*SS,{samples:MSAA,type:THREE.HalfFloatType});
+const acc=new THREE.WebGLRenderTarget(W*SS,H*SS,{type:THREE.HalfFloatType});
+const quad=(frag,uniforms,extra={})=>{const m=new THREE.ShaderMaterial({uniforms,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:frag,depthTest:false,depthWrite:false,...extra});const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));return {s,m};};
+const add=quad('uniform sampler2D t;uniform float w;varying vec2 vUv;void main(){gl_FragColor=vec4(texture2D(t,vUv).rgb*w,1.);}',{t:{value:big.texture},w:{value:1/NSUB}},{blending:THREE.AdditiveBlending,transparent:true});
+// SS×SS kutu süzgeci: her çıktı pikseli kendi SS×SS bloğunun ortalaması (SS=2'de tek çift doğrusal örnek)
+const down=quad(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 c=vec3(0.);const int S=${SS};
+  for(int j=0;j<S;j++)for(int i=0;i<S;i++)c+=texture2D(t,vUv+(vec2(float(i),float(j))-0.5*float(S-1))*px).rgb;
+  gl_FragColor=vec4(c/float(S*S),1.);
+  #include <colorspace_fragment>
+}`,{t:{value:acc.texture},px:{value:new THREE.Vector2(1/(W*SS),1/(H*SS))}});
+const ocam=new THREE.Camera();
+window.frame=(i)=>{
+  renderer.setRenderTarget(acc);renderer.setClearColor(0x000000,1);renderer.clear();
+  for(let s=0;s<NSUB;s++){
+    const o=NSUB>1?-0.25+0.5*(s+0.5)/NSUB:0;      // 180° pozlama: kare aralığının yarısı
+    pose(N>1?(i+o)/(N-1):0);
+    renderer.setRenderTarget(big);renderer.render(scene,cam);
+    renderer.setRenderTarget(acc);renderer.autoClear=false;renderer.render(add.s,ocam);renderer.autoClear=true;
+  }
+  renderer.setRenderTarget(null);renderer.render(down.s,ocam);return true;};
 window.ready=true;
 </script></body></html>
