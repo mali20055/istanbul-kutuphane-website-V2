@@ -217,10 +217,83 @@ export function chapterLabel(ch: Chapter): string {
   return `${ch.num} · ${ch.short}`;
 }
 
-/** Harita katmanları (dünya birimiyle [x, y, genişlik, yükseklik]); dosyalar public/tarih/harita. */
+/**
+ * Harita altlıkları (dünya birimiyle [x, y, genişlik, yükseklik]; `px`: dosyanın genişliği); dosyalar
+ * public/tarih/harita. Hemen yüklenen kaba katmandır; ayrıntıyı üstteki karolar (TILE_LEVELS) verir.
+ */
 export const RASTERS = [
-  { id: 'z11', r: [-4864, -6912, 12288, 12288], big: 2048, small: 1024 },
-  { id: 'z13', r: [-768, -3840, 4096, 6144], big: 2048, small: 1024 },
-  { id: 'z14', r: [0, 0, 1536, 1280], big: 3072, small: 1536 },
-  { id: 'dar', r: [1280, -1024, 1280, 1280], big: 2560, small: 1280 },
+  { id: 'z11', r: [-4864, -6912, 12288, 12288], px: 1024 },
+  { id: 'z13', r: [-768, -3840, 4096, 6144], px: 1024 },
+  { id: 'z14', r: [0, 0, 1536, 1280], px: 1536 },
+  { id: 'dar', r: [1280, -1024, 1280, 1280], px: 1280 },
 ] as const;
+
+/** Karo kenarı (px). */
+export const TILE = 1024;
+/**
+ * Ayrıntı karoları (scripts/tarih/harita/tiles.py): dört altlık her düzeyde tek görüntüde birleşik.
+ * `d`: yoğunluk (px/birim), `r`: düzeyin bölgesi, `edge`: bölge kenarındaki saydam şerit (birim; altında alt
+ * düzey görünmeli). Dosya: public/tarih/harita/t/<düzey>/<sütun>-<satır>.avif
+ */
+export const TILE_LEVELS = [
+  { d: 0.25, r: [-4864, -6912, 12288, 12288], edge: 880 },
+  { d: 0.5, r: [-4864, -6912, 12288, 12288], edge: 880 },
+  { d: 1, r: [-768, -3840, 4096, 6144], edge: 280 },
+  { d: 2, r: [0, -1024, 2560, 2304], edge: 64 },
+  { d: 4, r: [0, -1024, 2560, 2304], edge: 64 },
+] as const;
+
+export interface MapTile {
+  key: string;
+  src: string;
+  level: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Gereken yoğunluğa (ekran pikseli / dünya birimi) yetecek en seyrek düzey; görüntü en çok ~1,35 kat büyür. */
+export function tileLevel(need: number): number {
+  const i = TILE_LEVELS.findIndex((l) => l.d * 1.35 >= need);
+  return i < 0 ? TILE_LEVELS.length - 1 : i;
+}
+
+type Box4 = [number, number, number, number]; // x0, y0, x1, y1
+
+/**
+ * Görünen dünya kutusu için yüklenecek karolar (alttan üste sırayla): seçilen düzeyin karoları, bu düzeyin
+ * bölgesi dışında kalan (ya da kenar şeridine düşen) yerler için de alt düzeylerinki.
+ */
+export function mapTiles(view: Box4, need: number): MapTile[] {
+  const top = tileLevel(need);
+  const out: MapTile[] = [];
+  const inner = (i: number): Box4 => {
+    const { r, edge } = TILE_LEVELS[i];
+    return [r[0] + edge, r[1] + edge, r[0] + r[2] - edge, r[1] + r[3] - edge];
+  };
+  for (let li = top; li >= 0; li--) {
+    const { d, r } = TILE_LEVELS[li];
+    const covers: Box4[] = [];
+    for (let k = li + 1; k <= top; k++) covers.push(inner(k));
+    const span = TILE / d;
+    const x0 = Math.max(view[0], r[0]);
+    const y0 = Math.max(view[1], r[1]);
+    const x1 = Math.min(view[2], r[0] + r[2]);
+    const y1 = Math.min(view[3], r[1] + r[3]);
+    if (x0 >= x1 || y0 >= y1) continue;
+    for (let c = Math.floor((x0 - r[0]) / span); c * span + r[0] < x1; c++) {
+      for (let row = Math.floor((y0 - r[1]) / span); row * span + r[1] < y1; row++) {
+        const tx = r[0] + c * span;
+        const ty = r[1] + row * span;
+        const w = Math.min(span, r[0] + r[2] - tx);
+        const h = Math.min(span, r[1] + r[3] - ty);
+        // Karonun görünen parçası üst düzeylerden birinin dolu iç bölgesindeyse gerek yok.
+        const v: Box4 = [Math.max(tx, view[0]), Math.max(ty, view[1]), Math.min(tx + w, view[2]), Math.min(ty + h, view[3])];
+        if (covers.some((k) => v[0] >= k[0] && v[1] >= k[1] && v[2] <= k[2] && v[3] <= k[3])) continue;
+        out.push({ key: `${li}/${c}-${row}`, src: `/tarih/harita/t/${li}/${c}-${row}.avif`, level: li, x: tx, y: ty, w, h });
+      }
+    }
+  }
+  return out.reverse();
+}

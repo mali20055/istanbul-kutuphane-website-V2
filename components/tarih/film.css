@@ -120,6 +120,22 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+/* Ayrıntı karoları yüklendikçe altlığın üstüne yumuşakça oturur (aynı görüntü, daha keskin). */
+.fm-world .fm-tile {
+  opacity: 0;
+  transition: opacity 0.45s ease-out;
+}
+.fm-world .fm-tile[data-ok] {
+  opacity: 1;
+}
+.fm-world .fm-tile[data-bad] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-world .fm-tile {
+    transition: none;
+  }
+}
 .fm-svg {
   position: absolute;
   inset: 0;

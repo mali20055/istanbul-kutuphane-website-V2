@@ -5,6 +5,10 @@ import { CHAPTERS, CLOSING, MARKS, OPENING, VIEWS, type ViewId } from '@/lib/tar
 import { IMAGES } from '@/lib/tarih/images';
 import {
   RASTERS,
+  TILE,
+  TILE_LEVELS,
+  mapTiles,
+  tileLevel,
   VIDEO_LEN,
   buildItems,
   camTransform,
@@ -84,12 +88,16 @@ describe('senaryo bütünlüğü', () => {
     }
   });
 
-  it('harita altlıkları yerinde', () => {
+  it('harita altlıkları ve bütün ayrıntı karoları yerinde', () => {
     for (const r of RASTERS) {
-      for (const w of [r.big, r.small]) {
-        for (const ext of ['avif', 'webp']) expect(existsSync(join(PUB, 'harita', `${r.id}-${w}.${ext}`)), `${r.id}-${w}.${ext}`).toBe(true);
-      }
+      for (const ext of ['avif', 'webp']) expect(existsSync(join(PUB, 'harita', `${r.id}-${r.px}.${ext}`)), `${r.id}-${r.px}.${ext}`).toBe(true);
     }
+    TILE_LEVELS.forEach((l, li) => {
+      const cols = Math.ceil((l.r[2] * l.d) / TILE);
+      const rows = Math.ceil((l.r[3] * l.d) / TILE);
+      for (let c = 0; c < cols; c++)
+        for (let r = 0; r < rows; r++) expect(existsSync(join(PUB, 'harita', 't', String(li), `${c}-${r}.avif`)), `${li}/${c}-${r}`).toBe(true);
+    });
   });
 });
 
@@ -253,5 +261,63 @@ describe('kamera', () => {
     expect(p.at(0.5).cx).toBe(10);
     expect(p.at(0.5).vw).toBeCloseTo(500, 6);
     expect(p.at(1).vw).toBeCloseTo(250, 6);
+  });
+});
+
+describe('mapTiles', () => {
+  it('tileLevel yetecek en seyrek düzeyi seçer', () => {
+    expect(tileLevel(0.1)).toBe(0);
+    expect(tileLevel(0.6)).toBe(1);
+    expect(tileLevel(1.3)).toBe(2);
+    expect(tileLevel(2.5)).toBe(3);
+    expect(tileLevel(5)).toBe(4);
+    expect(tileLevel(40)).toBe(TILE_LEVELS.length - 1);
+  });
+
+  it('her görünümde ekranı boşluksuz örter, keskin ve bellekte ölçülü kalır', () => {
+    const screens = [
+      { vw: 1440, vh: 900, safe: { x: 560, y: 96, w: 820, h: 720 }, dpr: [1, 2] },
+      { vw: 2000, vh: 1125, safe: { x: 760, y: 0, w: 1180, h: 1125 }, dpr: [1, 1.25] },
+      { vw: 390, vh: 844, safe: { x: 16, y: 80, w: 358, h: 420 }, dpr: [2.5] },
+    ];
+    for (const sc of screens) {
+      for (const dpr of sc.dpr) {
+        for (const id of Object.keys(VIEWS) as ViewId[]) {
+          const t = camTransform(fitCam(id, sc.safe, sc.vw, sc.vh), sc.safe);
+          const view: [number, number, number, number] = [-t.tx / t.s, -t.ty / t.s, (sc.vw - t.tx) / t.s, (sc.vh - t.ty) / t.s];
+          const need = t.s * dpr;
+          const tiles = mapTiles(view, need);
+          const top = tileLevel(need);
+          const tag = `${id} @${sc.vw}×${dpr}`;
+          // Alttan üste sıralı
+          for (let i = 1; i < tiles.length; i++) expect(tiles[i].level, tag).toBeGreaterThanOrEqual(tiles[i - 1].level);
+          // Ekranın her noktası bir karoyla örtülü; seçilen düzeyin iç bölgesindeyse o düzeyle
+          const L = TILE_LEVELS[top];
+          for (let gx = 0; gx <= 12; gx++) {
+            for (let gy = 0; gy <= 8; gy++) {
+              const x = view[0] + ((view[2] - view[0]) * gx) / 12;
+              const y = view[1] + ((view[3] - view[1]) * gy) / 8;
+              const inTile = (m: (typeof tiles)[number]) => x >= m.x && x <= m.x + m.w && y >= m.y && y <= m.y + m.h;
+              expect(tiles.some(inTile), `${tag} (${x | 0}, ${y | 0})`).toBe(true);
+              const e = L.edge;
+              if (x > L.r[0] + e && x < L.r[0] + L.r[2] - e && y > L.r[1] + e && y < L.r[1] + L.r[3] - e)
+                expect(tiles.some((m) => m.level === top && inTile(m)), `${tag} üst düzey`).toBe(true);
+            }
+          }
+          // Çözülmüş karoların belleği (RGBA) ölçülü
+          const bytes = tiles.reduce((n, m) => n + m.w * TILE_LEVELS[m.level].d * m.h * TILE_LEVELS[m.level].d * 4, 0);
+          expect(bytes, tag).toBeLessThan(dpr > 1.5 ? 200e6 : 120e6);
+        }
+      }
+    }
+  });
+
+  it('dar görünümde (Akropol) en ayrıntılı düzey seçilir', () => {
+    const safe = { x: 760, y: 0, w: 1180, h: 1125 };
+    const t = camTransform(fitCam('akropol', safe, 2000, 1125), safe);
+    expect(tileLevel(t.s)).toBe(TILE_LEVELS.length - 1);
+    const tiles = mapTiles([-t.tx / t.s, -t.ty / t.s, (2000 - t.tx) / t.s, (1125 - t.ty) / t.s], t.s);
+    expect(tiles.every((m) => m.level === TILE_LEVELS.length - 1)).toBe(true);
+    expect(tiles.length).toBeLessThanOrEqual(9);
   });
 });
