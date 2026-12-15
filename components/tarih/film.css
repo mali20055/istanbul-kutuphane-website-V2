@@ -314,14 +314,24 @@
   color: var(--f-muted);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
 }
-/* Resmin ya da videonun üstünde: parlak görüntüde de okunsun diye koyu, düz bir zemin */
+/* Resmin ya da videonun üstünde: en açık kâğıt tonunda bile ≥4,5:1 okunsun diye koyu, düz bir zemin */
 .film-credit[data-over] {
   padding: 5px 10px 6px;
   border-radius: 6px;
-  background: rgb(10 7 5 / 0.66);
+  background: rgb(10 7 5 / 0.84);
   text-shadow: none;
 }
 .film-credit b { color: var(--f-ink-2); font-weight: 500; }
+/* Telefonda künye akışta, notun altında */
+.film-credit-flow {
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--f-muted);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+.film-credit-flow b { color: var(--f-ink-2); font-weight: 500; }
 .film-credit em { display: block; font-family: var(--font-serif); font-size: 14px; color: var(--f-ink-2); margin-bottom: 2px; }
 
 /* --- Video --- */

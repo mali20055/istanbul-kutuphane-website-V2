@@ -68,7 +68,12 @@ describe('senaryo bütünlüğü', () => {
       expect(m.by.length, id).toBeGreaterThan(0);
       expect(m.lic.length, id).toBeGreaterThan(0);
       expect(m.alt.length, id).toBeGreaterThan(0);
-      for (const f of [`${id}-640.avif`, `${id}-1280.avif`, `${id}-960.webp`]) expect(existsSync(join(PUB, 'img', f)), f).toBe(true);
+      // Boylar artan sırada, özgünü aşmıyor (Commons'un büyüttüğü küçük resimden sahte büyük boy yok)
+      expect(m.sizes.length, id).toBeGreaterThan(0);
+      expect([...m.sizes].sort((a, b) => a - b), id).toEqual(m.sizes);
+      expect(m.w, id).toBe(m.sizes.at(-1));
+      expect(m.w, id).toBeLessThanOrEqual(m.ow);
+      for (const f of [...m.sizes.map((x) => `${id}-${x}.avif`), `${id}-960.webp`]) expect(existsSync(join(PUB, 'img', f)), f).toBe(true);
     }
   });
 

@@ -10,6 +10,7 @@ Belgesel sayfasının (`app/(app)/tarih`) bütün görsel varlıkları bu klasö
 | `public/tarih/geo.json` | `geo.py` | Sémhur’un Konstantinopolis haritası (Commons, CC BY-SA), Mapzen Terrarium yükselti karoları, araştırma §23 |
 | `public/tarih/harita/*.avif, *.webp`, `public/tarih/harita/t/` | `harita/mosaic.py` → `harita/colorize.py` → `harita/tiles.py` → `harita/tiles.mjs` | Mapzen Terrarium (AWS Open Data; SRTM, GMTED, ETOPO… kamu malı / açık) |
 | `public/tarih/img/*` + `lib/tarih/images.ts` | `images.mjs` | `images.src.json`: Wikimedia Commons dosyaları, künye ve lisanslarıyla |
+| `public/tarih/ses/*` | elle (ffmpeg, aşağıda) | *Hüseynî Saz Semâîsi*, Hafız Kemal Bey ve Hayriye Hanım, 20. yy başı taş plak (Gallica → Commons, kamu malı) |
 | `lib/tarih/siluet.ts` | `siluet.py` | Terrarium yükseltisinden Galata’dan bakış profili; yapı ölçüleri araştırma §24 |
 | `public/tarih/video/*` | `video/render.cjs` (+ `scene.html`), `video/lorichs.py` → `encode.mjs` | aynı yükselti verisi; Lorichs 1559 panoraması (Commons, kamu malı) |
 
@@ -19,8 +20,13 @@ Belgesel sayfasının (`app/(app)/tarih`) bütün görsel varlıkları bu klasö
 # Senaryo dosyası (film.ts değişince)
 node --experimental-strip-types scripts/tarih/senaryo.mjs
 
-# Görseller: Commons'tan indirilen dosyaların klasörü verilir (indirme elle / ayrı betikle)
-node scripts/tarih/images.mjs <indirilenler>
+# Görseller: Commons'tan indirilen dosyaların klasörleri verilir (indirme elle / ayrı betikle; bir dosya ilk
+# bulunduğu klasörden alınır, büyük indirmeleri öne yazın). images.src.json'da her görselin Commons'taki özgün
+# boyu (ow, oh) ve isteğe bağlı kırpması (crop: [x, y, genişlik, yükseklik] oran) durur; betik özgünü aşan boy
+# üretmez (Commons özgünden büyük istenen küçük resmi büyüterek verir). ONLY=id1,id2 yalnız onları yeniler.
+# İndirirken: upload.wikimedia.org'dan standart küçük resim boyu isteyin (1280, 1920). 3840 px ve özgün dosyalar
+# otomatik isteklere sık sık 429 veriyor (özgünde Retry-After 600 sn); istekler arasında en az bir dakika bırakın.
+node scripts/tarih/images.mjs <büyük indirilenler> <ötekiler>
 
 # Harita çizgileri
 python3 -I scripts/tarih/geo.py --semhur semhur_ll.json --ships ships_route_lcp.json \
@@ -101,3 +107,20 @@ yukarıdaki betiklerle yeniden üretilir.
 Kodlama: VP9 WebM (CRF 41, gravürde 47 + hafif gürültü süzgeci) ve H.264 MP4 (Safari için), sessiz;
 ilk ve son kare AVIF afiş (`<ad>-0.avif`, `<ad>-1.avif`). Sayfa videoları `preload="none"` ile yalnız sahneye
 yaklaşınca yükler; “Hareketi azalt” açıkken video oynamaz, son kare gösterilir.
+
+## Fon müziği
+
+Kaynak: Commons `File:Husseyni_Saz_Semayissi_.ogg` (Gallica bpt6k1310275k, Public Domain Mark 1.0). Commons'un
+MP3 dönüşümünden hazırlandı:
+
+```bash
+# E = 188.86 (sondaki boşluk atılır), FO = E - 0.1 - 2.4
+ffmpeg -i husseyni.mp3 -af "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=120:poles=2,highpass=f=120:poles=2,\
+  adeclick=t=3,afftdn=nr=8:nf=-72,lowpass=f=5500:poles=2,atrim=start=0.1:end=$E,asetpts=PTS-STARTPTS,\
+  afade=t=in:d=0.5,afade=t=out:st=$FO:d=2.4,apad=pad_dur=2.2,loudnorm=I=-20:TP=-2:…:linear=true" \
+  -ar 48000 final.wav      # loudnorm iki geçişli: önce ölçüm, sonra measured_* değerleriyle
+ffmpeg -i final.wav -c:a libopus -b:a 48k -vbr on -application audio -ac 1 public/tarih/ses/huseyni-saz-semaisi.webm
+ffmpeg -i final.wav -c:a aac -b:a 64k -ac 1 -movflags +faststart public/tarih/ses/huseyni-saz-semaisi.m4a
+```
+
+Sayfada düz `<audio loop>` (`components/tarih/music.ts`): İzle ile yükselerek girer, duraklatınca söner; M tuşu.

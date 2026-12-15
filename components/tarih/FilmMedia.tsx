@@ -30,6 +30,9 @@ function useOnCount(on: boolean) {
 
 type ImgStage = Extract<Stage, { k: 'gorsel' }>;
 
+/** Bir özgün pikselin en çok kaç CSS pikseline büyüyeceği (Ken Burns'ün 1,16 katı hariç) */
+const MAX_UP = 1.5;
+
 export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { stage: ImgStage; note?: string; on: boolean; rects: Rects }) {
   const meta = IMAGES[stage.img];
   const th = useMemo(() => (meta ? thumbUrl(meta.th) : ''), [meta]);
@@ -39,14 +42,17 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
   const { area, safe, desktop } = rects;
   const ia = meta.w / meta.h;
   const aa = area.w / area.h;
-  // Oranı alana yakınsa alanı kaplar (sinema), değilse güvenli alana sığar ve arkası kendi renginde bulanık
-  const cover = ia / aa > 0.78 && ia / aa < 1.5;
+  // Oranı alana yakınsa alanı kaplar (sinema), değilse güvenli alana sığar ve arkası kendi renginde bulanık.
+  // Özgünü küçük olan görsel (ör. 996 px'lik gravür) büyük ekranda kaplamaya yayılınca bulanıklaşır: bir
+  // özgün pikseli en çok MAX_UP CSS pikseline büyür, aşarsa görsel levha olur (çerçeveli, kendi boyuna yakın).
+  const coverW = Math.max(area.w, area.h * ia);
+  const cover = ia / aa > 0.78 && ia / aa < 1.5 && coverW / meta.w <= MAX_UP;
   let frame: { left: number; top: number; width: number; height: number };
   if (cover) frame = { left: area.x, top: area.y, width: area.w, height: area.h };
   else {
     // Masaüstünde altta künye için yer bırak (künye resmin üstüne binmesin)
     const capH = desktop ? (note ? 58 : 30) : 0;
-    const s = Math.min(safe.w / meta.w, (safe.h - capH) / meta.h);
+    const s = Math.min(safe.w / meta.w, (safe.h - capH) / meta.h, MAX_UP);
     const w = meta.w * s;
     const h = meta.h * s;
     frame = { left: safe.x + (safe.w - w) / 2, top: safe.y + (safe.h - capH - h) / 2, width: w, height: h };
@@ -59,7 +65,13 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
         <div key={n} className="fi-kb" data-kb={stage.kb ?? 'in'} style={{ transformOrigin: stage.pos ?? '50% 50%' }}>
           {th ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${th})`, filter: 'blur(6px)', transform: 'scale(1.04)' }} /> : null}
           <picture>
-            <source type="image/avif" srcSet={`/tarih/img/${meta.id}-640.avif 640w, /tarih/img/${meta.id}-1280.avif 1280w`} sizes={`${Math.round(frame.width)}px`} />
+            {/* Masaüstünde yavaş yakınlaşma (en çok 1,16×) için bir boy büyüğü seçilsin; tam ekranda özgünün en büyük
+                boyu. Telefonda payı eklemiyoruz: 3× ekranda bile 1280 yetiyor, 1920 boşuna veri harcar. */}
+            <source
+              type="image/avif"
+              srcSet={meta.sizes.map((x) => `/tarih/img/${meta.id}-${x}.avif ${x}w`).join(', ')}
+              sizes={`${Math.round(frame.width * (desktop ? 1.16 : 1))}px`}
+            />
             <img
               src={`/tarih/img/${meta.id}-960.webp`}
               alt=""
@@ -72,25 +84,26 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
           </picture>
         </div>
       </div>
-      <p
-        className="film-credit"
-        data-over={cover || !desktop ? '' : undefined}
-        style={
-          !desktop
-            ? { top: area.y + area.h - 8, transform: 'translateY(-100%)', right: 14 }
-            : cover
+      {/* Telefonda künye akıştaki metnin altında (Sections): görüntü alanının dibinde uzun metnin altında kalıyordu */}
+      {desktop ? (
+        <p
+          className="film-credit"
+          data-over={cover ? '' : undefined}
+          style={
+            cover
               ? { bottom: 26 + 84, right: 96 }
               : { top: frame.top + frame.height + 10, right: rects.vw - frame.left - frame.width, maxWidth: Math.max(320, frame.width) }
-        }
-      >
-        {note && desktop ? <em>{note}</em> : null}
-        <b>{meta.by}</b>, {meta.year} · {meta.lic} · Wikimedia Commons
-      </p>
+          }
+        >
+          {note ? <em>{note}</em> : null}
+          <b>{meta.by}</b>, {meta.year} · {meta.lic} · Wikimedia Commons
+        </p>
+      ) : null}
     </>
   );
 });
 
-const VIDEO_CREDIT: Record<VideoId, string> = {
+export const VIDEO_CREDIT: Record<VideoId, string> = {
   ucus: 'Canlandırma: gerçek yükselti verisi (Mapzen Terrarium), yükseklikler 3 kat abartılı; kıyılar bugünkü hâliyle.',
   bogaz: 'Canlandırma: gerçek yükselti verisi (Mapzen Terrarium), yükseklikler 3 kat abartılı.',
   gemiler: 'Canlandırma: yol şematik, yükseltiden en az eğimli güzergâh. Zincir: Sémhur’un haritasından.',
@@ -142,9 +155,11 @@ export const FilmVideo = memo(function FilmVideo({
           <source src={`/tarih/video/${v}.mp4`} type="video/mp4" />
         </video>
       )}
-      <p className="film-credit" data-over="" style={desktop ? { bottom: 26 + 84, right: 96 } : { bottom: 10, right: 14 }}>
-        {VIDEO_CREDIT[v]}
-      </p>
+      {desktop ? (
+        <p className="film-credit" data-over="" style={{ bottom: 26 + 84, right: 96 }}>
+          {VIDEO_CREDIT[v]}
+        </p>
+      ) : null}
     </div>
   );
 });

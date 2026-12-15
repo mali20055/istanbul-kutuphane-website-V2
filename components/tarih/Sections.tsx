@@ -6,6 +6,7 @@ import { Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
 import { IMAGES } from '@/lib/tarih/images';
 import { parseRuns, type Item } from '@/lib/tarih/timeline';
+import { VIDEO_CREDIT } from './FilmMedia';
 import { SplitText, gsap, setupGsap } from './gsap';
 
 const TAG_HINT: Record<Tag, string> = {
@@ -142,6 +143,14 @@ function Card({ b, label }: { b: Beat; label: string | null }) {
       ) : null}
       {b.note && !img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)]">{b.note}</p> : null}
       {b.note && img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)] lg:hidden">{b.note}</p> : null}
+      {/* Telefonda künye: görselin üstünde değil, burada (masaüstünde sahnede, görselin yanında) */}
+      {img ? (
+        <p className="film-credit-flow lg:hidden" aria-hidden="true">
+          <b>{img.by}</b>, {img.year} · {img.lic} · Wikimedia Commons
+        </p>
+      ) : b.stage.k === 'video' ? (
+        <p className="film-credit-flow lg:hidden">{VIDEO_CREDIT[b.stage.v]}</p>
+      ) : null}
       {b.card ? (
         <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
