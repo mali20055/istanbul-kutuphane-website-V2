@@ -1,6 +1,6 @@
 // Belgesel sayfasının saf mantığı: senaryoyu düz bir "an" dizisine çevirir, izleme süresini hesaplar,
 // harita izdüşümünü ve kamera geçişini (yakınlaş–kaydır–uzaklaş) verir. DOM'a dokunmaz; birim testli.
-import { CHAPTERS, CLOSING, OPENING, VIEWS, type Beat, type Chapter, type LatLon, type Stage, type VideoId, type ViewId } from './film';
+import { CHAPTERS, CLOSING, OPENING, VIEWS, type Beat, type Chapter, type LatLon, type MapView, type Stage, type VideoId, type ViewId } from './film';
 
 export type Item =
   | { kind: 'beat'; id: string; beat: Beat; chapter: Chapter | null; ci: number }
@@ -45,8 +45,8 @@ export function sceneKey(s: Stage): string {
     case 'acilis':
     case 'epigraf':
       return 'opening';
-    case 'kunye':
-      return 'names:hepsi';
+    case 'atlas':
+      return 'map';
     default:
       return s.k;
   }
@@ -123,9 +123,11 @@ export interface Cam {
   vw: number;
 }
 
-/** Görünümü güvenli alana sığdır (içine al). */
-export function fitView(id: ViewId, safe: Rect): Cam {
-  const v = VIEWS[id];
+const viewOf = (id: ViewId | MapView): MapView => (typeof id === 'string' ? VIEWS[id] : id);
+
+/** Görünümü güvenli alana sığdır (içine al). Adı bilinen görünüm ya da doğrudan bir çerçeve (kapanış haritası). */
+export function fitView(id: ViewId | MapView, safe: Rect): Cam {
+  const v = viewOf(id);
   const [cx, cy] = project(v.c);
   const mpu = metersPerUnit(v.c[0]);
   const w = v.w / mpu;
@@ -155,9 +157,9 @@ const MAP_BOUNDS = { x0: -4864 + 900, x1: -4864 + 12288 - 900, y0: -6912 + 900, 
  * kaydırılır. Kaydırma, sığdırılan alanı (görünümün kendi en-boyuyla) ekrandan çıkarmayacak kadarla sınırlıdır;
  * harita ekrandan küçükse dokunulmaz.
  */
-export function fitCam(id: ViewId, safe: Rect, vw: number, vh: number): Cam {
+export function fitCam(id: ViewId | MapView, safe: Rect, vw: number, vh: number): Cam {
   const c = fitView(id, safe);
-  const v = VIEWS[id];
+  const v = viewOf(id);
   const mpu = metersPerUnit(v.c[0]);
   const s = safe.w / c.vw;
   const axis = (center: number, size: number, sCenter: number, boxPx: number, bLo: number, bHi: number) => {

@@ -2,6 +2,7 @@
 // Çalıştır: node --experimental-strip-types scripts/tarih/senaryo.mjs
 import { writeFileSync } from 'node:fs';
 import { CHAPTERS, OPENING, CLOSING, VIEWS, MARKS, FILM_TITLE } from '../../lib/tarih/film.ts';
+import { ERAS, placesOf } from '../../lib/tarih/atlas.ts';
 
 const stageText = (s) => {
   switch (s.k) {
@@ -23,7 +24,7 @@ const stageText = (s) => {
     case 'hipodrom': return 'Hipodrom planı: pist, spina, Dikilitaş, Yılanlı Sütun, Örme Dikilitaş';
     case 'grafik': return `Grafik: **${s.g}** (yalnız kaynaklı noktalar)`;
     case 'adlar': return `Adlar sahnesi: **${s.set}**`;
-    case 'kunye': return 'Künye: kaynaklar, görseller, veri';
+    case 'atlas': return 'Şehrin haritası: dönem seçilir, yerlere dokunulur (aşağıda “Şehrin haritası”); altında katlanır künye';
   }
 };
 
@@ -79,6 +80,12 @@ for (const c of CHAPTERS) {
 }
 
 md += `\n## Kapanış\n\n${CLOSING.map((b, i) => beat(b, i + 1)).join('\n\n')}\n`;
+md += `\n## Şehrin haritası\n\nKapanıştaki etkileşimli harita (\`lib/tarih/atlas.ts\`). Her dönemde o çağın yerleri; bir yere dokununca kamera
+oraya iner ve aşağıdaki metin açılır. “Belgeselde izle”, yeri anlatan ana götürür.\n`;
+for (const e of ERAS) {
+  md += `\n### ${e.name} · ${e.span}\n\n${e.text}\n\n_Katmanlar: ${e.layers.join(', ')}_\n`;
+  for (const p of placesOf(e.id)) md += `\n**${p.name}** (${p.sub})${p.beat ? ` · an: \`${p.beat}\`` : ''}  \n${p.text}\n`;
+}
 md += `\n---\n\nToplam: ${CHAPTERS.length} bölüm, ${CHAPTERS.reduce((n, c) => n + c.beats.length, 0) + OPENING.length + CLOSING.length} an, ${[...OPENING, ...CHAPTERS.flatMap((c) => c.beats), ...CLOSING].filter((b) => b.card).length} kart.\n`;
 
 writeFileSync(new URL('../../docs/arastirma/tarih-senaryo.md', import.meta.url), md);

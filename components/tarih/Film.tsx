@@ -1,19 +1,20 @@
 'use client';
 // Belgesel sayfası: sahne (arkada, sabit) + perdeler (akışta) + seyir araçları.
-// Etkin perde ScrollTrigger ile belirlenir; "İzle" kipinde sayfa kendi kendine perde perde ilerler.
+// Etkin perde tek bir IntersectionObserver ile belirlenir (ekranın %55'indeki çizgiyi kesen perde); "İzle" kipinde sayfa kendi kendine perde perde ilerler.
 // Klavye: boşluk oynat/duraklat, ← → (↑ ↓) önceki/sonraki, F tam ekran, M müzik, Esc çıkış. Telefonda yana kaydırma da sahne değiştirir.
 // Fon müziği (music.ts) izlerken çalar; durdurulunca kısılır. Elle gezerken de düğmeyle açılabilir.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CHAPTERS } from '@/lib/tarih/film';
 import { buildItems, dwell, totalMinutes } from '@/lib/tarih/timeline';
 import { useReducedMotion } from '@/lib/motion';
-import { Observer, ScrollTrigger, gsap, setupGsap } from './gsap';
+import { Observer, gsap, setupGsap } from './gsap';
 import { measure, type Rects } from './rects';
-import { Stage } from './Stage';
+import { OpeningBackdrop, Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
 import { FilmMusic, readMusicPref, writeMusicPref } from './music';
+import { filmRead, warmFilmFont } from './fonts';
 import './film.css';
 
 function typingTarget(t: EventTarget | null) {
@@ -26,6 +27,24 @@ export function Film() {
   const starts = useMemo(() => chapterStarts(items), [items]);
   const closing = useMemo(() => items.findIndex((it) => it.id === 'adlar'), [items]);
   const minutes = useMemo(() => totalMinutes(items), [items]);
+  // Bölüm bölüm gruplar. Sunucu ve ilk kare yalnız açılışı ve ilk bölümü çizer; kalan perdeler hemen ardından
+  // bölünebilir bir geçişle (startTransition) gelir: 125 perde tek uzun görevde canlanıp ilk animasyonları
+  // takılatmaz, sayfanın ilk HTML'i de küçük kalır (K-39). Bağlantıyla gelindiyse goTo önce hepsini çizer.
+  const [allSecs, setAllSecs] = useState(false);
+  const allRef = useRef(allSecs);
+  useEffect(() => {
+    allRef.current = allSecs;
+    if (!allSecs) startTransition(() => setAllSecs(true));
+  }, [allSecs]);
+  const groups = useMemo(() => {
+    const out: { key: string; at: number[] }[] = [];
+    items.forEach((it, i) => {
+      const last = out[out.length - 1];
+      if (last && items[last.at[0]!]!.ci === it.ci) last.at.push(i);
+      else out.push({ key: `g${it.ci}`, at: [i] });
+    });
+    return out;
+  }, [items]);
   const reduced = useReducedMotion();
 
   const [active, setActive] = useState(0);
@@ -35,11 +54,20 @@ export function Film() {
   const [rects, setRects] = useState<Rects | null>(null);
   const [idle, setIdle] = useState(false);
   const [sheet, setSheet] = useState(false);
-  const [saveData] = useState(() => typeof navigator !== 'undefined' && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
-  const [musicOn, setMusicOn] = useState(() => typeof window !== 'undefined' && readMusicPref());
+  // Sayfa sunucuda çizilir (K-39): tarayıcıya özgü değerler ilk çizimden sonra okunur (uyuşmazlık olmasın)
+  const [saveData, setSaveData] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
+  useEffect(() => {
+    /* eslint-disable react-hooks/set-state-in-effect -- tarayıcı ayarları ilk çizimden sonra okunur */
+    setSaveData(!!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    setMusicOn(readMusicPref());
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
   const [musicForced, setMusicForced] = useState(false); // izlemeden, düğmeyle açıldı
 
   const secs = useRef<(HTMLElement | null)[]>([]);
+  const secIndex = useRef(new Map<Element, number>());
+  const observer = useRef<IntersectionObserver | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const railFill = useRef<HTMLDivElement>(null);
   const barFill = useRef<HTMLElement>(null);
@@ -48,6 +76,7 @@ export function Film() {
   const nativeFs = useRef(false);
   const auto = useRef(false); // programla kaydırılıyor
   const want = useRef<number | null>(null); // süren yumuşak kaydırmanın hedefi (art arda basışlar birikir)
+  const jumpGen = useRef(0); // son atlamanın sırası: yenisi gelince eskisinin yeniden oturtması durur
   const hold = useRef<number | null>(null); // ekran boyu değişirken etkin perde (yanlış perde seçilmesin)
   const holdTimer = useRef(0);
   const lastToggle = useRef(0); // son tam ekran / sinema geçişi
@@ -56,6 +85,13 @@ export function Film() {
   useEffect(() => {
     activeRef.current = active;
   }, [active]);
+  // Etkin perdenin işareti doğrudan DOM'da: perdeler yeniden çizilmez (Sections.tsx firstOn)
+  useLayoutEffect(() => {
+    const flow = rootRef.current?.querySelector('.film-flow');
+    const el = secs.current[active] ?? document.getElementById(items[active]?.id ?? '');
+    flow?.querySelectorAll(':scope > [data-on]').forEach((x) => x !== el && x.removeAttribute('data-on'));
+    el?.setAttribute('data-on', '');
+  }, [active, items]);
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
@@ -79,20 +115,26 @@ export function Film() {
   }, [sinema]);
 
   const targetTop = useCallback((i: number) => {
-    const el = secs.current[i];
+    // Henüz canlanmamış (hydrate edilmemiş) bölümün ref'i boş olabilir: sunucudan gelen öğe aynı kimlikle orada
+    const el = secs.current[i] ?? document.getElementById(items[i]?.id ?? '');
     if (!el) return 0;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const h = el.offsetHeight;
     const vh = window.innerHeight;
-    // Ekrana sığmayan perde (künye) baştan okunur; sığanlar ortalanır
+    // Ekrana sığmayan perde (kapanış haritası) baştan okunur; sığanlar ortalanır
     return Math.max(0, h > vh + 4 ? top : top + (h - vh) / 2);
-  }, []);
+  }, [items]);
 
   /** Perdeye git: yakınsa yumuşak kaydırma, uzaksa (ya da hareket azaltılmışsa) görünüm geçişiyle atla. */
   const goTo = useCallback(
     (i: number, how: 'auto' | 'smooth' | 'jump' = 'auto') => {
       setupGsap();
       const n = Math.min(Math.max(i, 0), items.length - 1);
+      // Perdelerin hepsi henüz çizilmediyse (ilk saniye) önce çiz: hedefin yeri bilinsin
+      if (!allRef.current && !secs.current[n]) {
+        flushSync(() => setAllSecs(true));
+        allRef.current = true;
+      }
       const far = Math.abs(n - activeRef.current) > 2;
       const top = targetTop(n);
       gsap.killTweensOf(window);
@@ -102,8 +144,36 @@ export function Film() {
           flushSync(() => setActive(n));
           activeRef.current = n;
           auto.current = true;
+          // Atlanan yerin çevresindeki perdeler ilk kez çizilince (content-visibility) gerçek boylarına kavuşur ve
+          // hedef kayar; birkaç kare boyunca yeniden otur, bu arada gözlemci komşu perdeyi seçmesin.
+          // Kullanıcı bu arada kaydırır, tuşa basar ya da başka bir bağlantıya giderse (yeni atlama dahil) bırakılır.
+          hold.current = n;
+          const gen = ++jumpGen.current;
           window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
-          requestAnimationFrame(() => (auto.current = false));
+          let k = 0;
+          let quit = false;
+          const href = location.href;
+          const stop = () => (quit = true);
+          const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange'] as const;
+          evs.forEach((e) => window.addEventListener(e, stop, { passive: true, capture: true }));
+          const settle = () => {
+            if (location.href !== href) quit = true; // bağlantıyla başka bir perdeye gidildi
+            const last = quit || gen !== jumpGen.current || ++k >= 6;
+            if (!quit && gen === jumpGen.current) {
+              const t = targetTop(n);
+              if (Math.abs(window.scrollY - t) > 1) window.scrollTo({ top: t, behavior: 'instant' as ScrollBehavior });
+            }
+            if (!last) {
+              requestAnimationFrame(settle);
+              return;
+            }
+            evs.forEach((e) => window.removeEventListener(e, stop, { capture: true }));
+            if (gen === jumpGen.current) {
+              hold.current = null;
+              auto.current = false;
+            }
+          };
+          requestAnimationFrame(settle);
         };
         const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void>; ready: Promise<void> } };
         if (!reduced && far && doc.startViewTransition) {
@@ -140,38 +210,76 @@ export function Film() {
   /** Bir sahne ileri/geri: kaydırma sürerken basılırsa hedeften sayar. */
   const step = useCallback((d: number) => goTo((want.current ?? activeRef.current) + d, 'smooth'), [goTo]);
 
-  // Etkin perde ve ilerleme
+  // Etkin perde ve ilerleme.
+  // Eskiden her perdeye bir ScrollTrigger kuruluyordu (125 tane): açılışta her biri ölçüm yaptırıyor, yazı tipi
+  // gelince hepsi yeniden ölçülüyordu (K-39). Şimdi tek gözlemci: ekranın %55'inde sıfır yükseklikte bir çizgi;
+  // o çizgiyi kesen perde etkindir. Ölçüm tarayıcının kendi işi, ana iş parçacığını bekletmez.
   useEffect(() => {
-    setupGsap();
-    const trs = secs.current.map((el, i) =>
-      el
-        ? ScrollTrigger.create({
-            trigger: el,
-            start: 'top 55%',
-            end: 'bottom 55%',
-            onToggle: (s) => {
-              if (s.isActive && hold.current === null) setActive(i);
-            },
-          })
-        : null,
-    );
-    const prog = ScrollTrigger.create({
-      trigger: rootRef.current,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (s) => {
-        if (railFill.current) railFill.current.style.transform = `scaleY(${s.progress.toFixed(4)})`;
-        if (barFill.current) barFill.current.style.transform = `scaleX(${s.progress.toFixed(4)})`;
+    const crossing = new Set<number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        // Sınırda iki perde birden değebilir: çizgi hangisinin içindeyse o (yalnız bu turun taze ölçüleriyle)
+        let pick = -1;
+        for (const e of entries) {
+          const i = secIndex.current.get(e.target);
+          if (i === undefined) continue;
+          if (!e.isIntersecting) {
+            crossing.delete(i);
+            continue;
+          }
+          crossing.add(i);
+          const r = e.boundingClientRect;
+          const line = e.rootBounds?.top ?? 0;
+          if (pick < 0 || (r.top <= line && r.bottom > line)) pick = i;
+        }
+        if (pick < 0) pick = [...crossing].pop() ?? -1;
+        if (hold.current !== null || pick < 0) return;
+        if (pick !== activeRef.current) setActive(pick);
       },
+      { rootMargin: '-55% 0px -45% 0px', threshold: 0 },
+    );
+    observer.current = io;
+    // Perdeler parça parça çizilir: sonradan gelenleri ref geri çağrısı ekler
+    secIndex.current.forEach((_, el) => io.observe(el));
+
+    // İlerleme çubukları: kaydırmada, karede bir kez, yalnız transform
+    const root = rootRef.current;
+    let top = 0;
+    let span = 1;
+    const measureRoot = () => {
+      if (!root) return;
+      top = root.getBoundingClientRect().top + window.scrollY;
+      span = Math.max(1, root.offsetHeight - window.innerHeight);
+    };
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const p = Math.min(1, Math.max(0, (window.scrollY - top) / span)).toFixed(4);
+      if (railFill.current) railFill.current.style.transform = `scaleY(${p})`;
+      if (barFill.current) barFill.current.style.transform = `scaleX(${p})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    const ro = new ResizeObserver(() => {
+      measureRoot();
+      onScroll();
     });
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    if (root) ro.observe(root);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measureRoot);
+
     // Bağlantıyla gelindiyse (#bolum-...) oraya atla
     const id = decodeURIComponent(location.hash.slice(1));
     const at = id ? items.findIndex((it) => it.id === id) : -1;
     if (at > 0) requestAnimationFrame(() => goTo(at, 'jump'));
     return () => {
-      trs.forEach((t) => t?.kill());
-      prog.kill();
+      io.disconnect();
+      observer.current = null;
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measureRoot);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
@@ -179,14 +287,13 @@ export function Film() {
   /**
    * Ekranın boyu değişince (tam ekran, sinema kipi, pencere, telefonu çevirme) her perde 100svh olduğu için
    * hepsi uzar/kısalır ve aynı kaydırma konumunda başka bir perde görünür. Etkin perdeyi yerinde tut:
-   * boyut otururken ScrollTrigger'ın seçtiği perde yok sayılır, sonra etkin perdeye dönülür.
+   * boyut otururken gözlemcinin seçtiği perde yok sayılır, sonra etkin perdeye dönülür.
    */
   const keepInPlace = useCallback(() => {
     if (hold.current === null) hold.current = want.current ?? activeRef.current;
     window.clearTimeout(holdTimer.current);
     holdTimer.current = window.setTimeout(() => {
       const i = hold.current ?? activeRef.current;
-      ScrollTrigger.refresh();
       gsap.killTweensOf(window);
       want.current = null;
       auto.current = true;
@@ -254,8 +361,36 @@ export function Film() {
       if (activeRef.current >= items.length - 1) setMode('manual');
       else goTo(activeRef.current + 1, 'smooth');
     }, dwellMs);
-    return () => window.clearTimeout(t);
-  }, [mode, active, dwellMs, goTo, items.length]);
+    // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kartı) baştan gösterilir; okuma
+    // süresinin ortasına doğru kalan kısmına yavaşça inilir, yoksa kart izleme boyunca çubuğun altında kalırdı.
+    const el = secs.current[active];
+    const extra = el && items[active]?.kind === 'beat' ? el.offsetHeight - window.innerHeight : 0;
+    let down = 0;
+    let tw: gsap.core.Tween | undefined;
+    if (extra > 4) {
+      down = window.setTimeout(() => {
+        if (want.current !== null) return; // hâlâ bu perdeye kayılıyor
+        const y = el!.getBoundingClientRect().top + window.scrollY + extra;
+        if (reduced) {
+          window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+          return;
+        }
+        auto.current = true;
+        tw = gsap.to(window, {
+          scrollTo: { y, autoKill: true },
+          duration: Math.min(5, Math.max(2.2, extra / 70)),
+          ease: 'sine.inOut',
+          onComplete: () => void (auto.current = false),
+          onInterrupt: () => void (auto.current = false),
+        });
+      }, dwellMs * 0.45);
+    }
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(down);
+      if (tw?.isActive()) tw.kill();
+    };
+  }, [mode, active, dwellMs, goTo, items, reduced]);
 
   // Elle kaydırma izlemeyi duraklatır
   useEffect(() => {
@@ -398,6 +533,17 @@ export function Film() {
     return () => window.removeEventListener('keydown', onKey);
   }, [goTo, step, togglePlay, toggleSinema, toggleMusic, exitSinema, sinema, items.length]);
 
+  // Okuma harfi önceden yüklenmez; açılış çizildikten sonra boşta indirilir
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warmFilmFont, { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(warmFilmFont, 800);
+    return () => window.clearTimeout(t);
+  }, []);
+
   // Telefonda yana kaydırma: sonraki / önceki sahne (dikey kaydırma olduğu gibi kalır)
   useEffect(() => {
     setupGsap();
@@ -406,6 +552,8 @@ export function Film() {
       type: 'touch',
       tolerance: 48,
       lockAxis: true,
+      // Kapanış haritasındaki yer listesi yana kaydırılır; orada kaydırma sahne değiştirmesin
+      ignore: '.atlas-list',
       onLeft: () => step(1),
       onRight: () => step(-1),
     });
@@ -433,7 +581,21 @@ export function Film() {
     };
   }, [mode, sinema]);
 
-  const setRef = useCallback((i: number) => (el: HTMLElement | null) => void (secs.current[i] = el), []);
+  const setRef = useCallback(
+    (i: number) => (el: HTMLElement | null) => {
+      const old = secs.current[i];
+      if (old && old !== el) {
+        observer.current?.unobserve(old);
+        secIndex.current.delete(old);
+      }
+      secs.current[i] = el;
+      if (el) {
+        secIndex.current.set(el, i);
+        observer.current?.observe(el);
+      }
+    },
+    [],
+  );
   const refs = useMemo(() => items.map((_, i) => setRef(i)), [items, setRef]);
   const play = useCallback(() => {
     primeMusic();
@@ -443,18 +605,43 @@ export function Film() {
     // Odak açılıştaki düğmede kalırsa boşluk onu yeniden "tıklar"; odağı oynat/duraklat düğmesine taşı
     requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.film-ctl .play')?.focus({ preventScroll: true }));
   }, [goTo, primeMusic]);
+  // Perdelere sabit bir işlev gider (değişen `play` perdeleri yeniden çizdirmesin)
+  const playRef = useRef(play);
+  useEffect(() => {
+    playRef.current = play;
+  }, [play]);
+  const onPlay = useCallback(() => playRef.current(), []);
+  // Kapanış haritasından belgeseldeki ana dön ("Belgeselde izle")
+  const goToRef = useRef(goTo);
+  useEffect(() => {
+    goToRef.current = goTo;
+  }, [goTo]);
+  const onJump = useCallback(
+    (id: string) => {
+      const i = items.findIndex((it) => it.id === id);
+      if (i >= 0) goToRef.current(i);
+    },
+    [items],
+  );
+
+  // Perdeler bir kez çizilir; etkin perde değişince React onlara dokunmaz
+  const flow = useMemo(
+    () =>
+      (allSecs ? groups : groups.slice(0, 2)).flatMap((g) =>
+        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} minutes={minutes} />),
+      ),
+    [allSecs, groups, items, refs, onPlay, onJump, minutes],
+  );
 
   const hideChrome = idle && (mode === 'playing' || sinema);
   return (
     <div
       ref={rootRef}
-      className={`film${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
+      className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
     >
-      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : null}
+      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
       <div className="film-flow">
-        {items.map((it, i) => (
-          <FilmSection key={it.id} item={it} on={i === active} reduced={reduced} setRef={refs[i]} onPlay={play} minutes={minutes} />
-        ))}
+        {flow}
       </div>
       <div className="film-progress" aria-hidden>
         <i ref={barFill} style={{ transform: 'scaleX(0)' }} />

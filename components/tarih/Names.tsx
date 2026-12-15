@@ -4,7 +4,7 @@
 // Arapça ve Çince adlar harf harf bölünmez (bitişik yazı bozulur): her ad bütün olarak belirir.
 import { Fragment, memo, useEffect, useRef } from 'react';
 import { ALL_NAMES, OUTER_NAMES } from '@/lib/tarih/film';
-import { Flip, gsap, setupGsap } from './gsap';
+import { Flip, gsap, setupGsap, setupGsapMatrix } from './gsap';
 import type { Rects } from './rects';
 
 const box = (r: Rects) => ({ left: r.safe.x, top: r.safe.y, width: r.safe.w, height: r.safe.h });
@@ -18,10 +18,10 @@ export const OuterNames = memo(function OuterNames({ on, rects, reduced }: { on:
     setupGsap();
     const items = el.querySelectorAll('.film-name');
     if (reduced) {
-      gsap.set(items, { opacity: 1, y: 0, filter: 'none' });
+      gsap.set(items, { opacity: 1, y: 0 });
       return;
     }
-    const tw = gsap.fromTo(items, { opacity: 0, y: 18, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.1, stagger: 0.55, ease: 'power2.out', delay: 0.5 });
+    const tw = gsap.fromTo(items, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.55, ease: 'power2.out', delay: 0.5 });
     return () => {
       tw.kill();
     };
@@ -54,20 +54,20 @@ export const AllNames = memo(function AllNames({ on, rects, reduced }: { on: boo
   useEffect(() => {
     const el = ref.current;
     if (!el || !on) return;
-    setupGsap();
+    setupGsapMatrix();
     el.classList.remove('final');
     const items = [...el.querySelectorAll<HTMLElement>('.film-name')];
     if (reduced) {
       el.classList.add('final');
       // Satır içi opaklık kalmasın: son hâlde öteki adlar CSS ile soluklaşır
-      gsap.set(items, { clearProps: 'opacity,transform,filter' });
+      gsap.set(items, { clearProps: 'opacity,transform' });
       return;
     }
     const tl = gsap.timeline({ delay: 0.4 });
-    tl.fromTo(items, { opacity: 0, scale: 0.9, filter: 'blur(6px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.8, stagger: 0.24, ease: 'power2.out' });
+    tl.fromTo(items, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.8, stagger: 0.24, ease: 'power2.out' });
     tl.add(() => {
       const state = Flip.getState(items, { props: 'opacity,color' });
-      gsap.set(items, { clearProps: 'opacity,filter' });
+      gsap.set(items, { clearProps: 'opacity' });
       el.classList.add('final');
       Flip.from(state, { duration: 1.8, ease: 'perde', scale: true, absolute: true, nested: true });
     }, '+=1.2');
@@ -107,7 +107,7 @@ export const IstanbulName = memo(function IstanbulName({ on, rects, reduced }: {
     tl.fromTo([a, b], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.5 })
       .fromTo(strikes, { scaleX: 0 }, { scaleX: 1, duration: 0.9, stagger: 0.3, ease: 'perde' }, '+=0.5')
       .to([a, b], { opacity: 0.4, duration: 0.8 }, '<0.4')
-      .fromTo(c, { opacity: 0, scale: 0.94, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.6, ease: 'power2.out' }, '-=0.2');
+      .fromTo(c, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, '-=0.2');
     return () => {
       tl.kill();
     };
