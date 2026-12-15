@@ -104,8 +104,8 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
 });
 
 export const VIDEO_CREDIT: Record<VideoId, string> = {
-  ucus: 'Canlandırma: gerçek yükselti verisi (Mapzen Terrarium), yükseklikler 3 kat abartılı; kıyılar bugünkü hâliyle.',
-  bogaz: 'Canlandırma: gerçek yükselti verisi (Mapzen Terrarium), yükseklikler 3 kat abartılı.',
+  ucus: 'Canlandırma: gerçek yükselti verisi (Copernicus DEM, 30 m), yükseklikler 1,5 kat abartılı; kıyılar bugünkü hâliyle.',
+  bogaz: 'Canlandırma: gerçek yükselti verisi (Copernicus DEM, 30 m), yükseklikler 1,5 kat abartılı.',
   gemiler: 'Canlandırma: yol şematik, yükseltiden en az eğimli güzergâh. Zincir: Sémhur’un haritasından.',
   lorichs: 'Melchior Lorichs, 1559 · Leiden Üniversitesi Kütüphanesi · Kamu malı · Wikimedia Commons',
 };

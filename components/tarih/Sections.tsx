@@ -269,8 +269,13 @@ function Credits() {
         <div>
           <h3 className="film-eyebrow mb-2">Harita ve videolar</h3>
           <p>
-            Kabartma ve uçuşlar gerçek yükselti verisinden: Mapzen Terrarium karoları (AWS Açık Veri; SRTM, GMTED2010, ETOPO1). Videolar three.js ile bu
-            veriden çizildi; yükseklikler abartılıdır.
+            Kabartma ve uçuşlar gerçek yükselti verisinden: Copernicus DEM GLO-30 (30 m, AWS Açık Veri). Şehir dokusunun pürüzü yumuşatıldı; videolar
+            three.js ile bu veriden çizildi, yükseklikler 1,5 kat abartılıdır. Lisans notu:{' '}
+            <i lang="en">
+              produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
+              European Union and ESA; all rights reserved
+            </i>
+            . Salacak’tan yarımada silueti Mapzen Terrarium karolarından (AWS Açık Veri).
           </p>
           <p className="mt-3">
             Kıyı çizgisi, kara ve deniz surları, Haliç zinciri: Sémhur (Ivan d’Hostingue), <i>Siege of Constantinople 1453</i>, Wikimedia Commons, CC BY-SA 4.0;
