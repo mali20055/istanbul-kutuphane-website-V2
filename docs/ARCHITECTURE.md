@@ -30,6 +30,7 @@ Kurulumda **güncel kararlı sürümler** alınır (Aralık 2026: Next.js 16.x).
 | URL durumu | `nuqs` | Katalog filtreleri URL'de |
 | Sanal liste | `@tanstack/react-virtual` | |
 | Görsel | `react-easy-crop`, `heic2any` (dinamik), `idb` | `ADD_BOOK.md` |
+| Belgesel (`/tarih`) | `gsap` eklentileri (ScrollTrigger, ScrollTo, DrawSVG, SplitText, CustomEase, Observer, Flip, MotionPath), `thumbhash` | K-37. Eklentiler `components/tarih/gsap.ts`'te bir kez kaydedilir; yalnız `/tarih` yükler. three.js sayfada çalışmaz (videolar önceden çizildi) |
 | 3D plan | `three` (+ `@types/three`, dev) | K-30. Düz three.js, React sarmalayıcısı yok (fiber/drei eklenmedi); yalnız 3D görünüm açılınca dinamik yüklenir. K-33: three'nin kendi `examples/jsm` eklentileri (RoomEnvironment, EffectComposer, GTAO, bokeh; bloom K-34 ile kaldırıldı); kod `components/plan/three/` |
 | PWA | `serwist`, `@serwist/turbopack` (veya Serwist "configurator" modu) | `PWA.md`. Turbopack ile uyum Faz 7'de doğrulanır, olmazsa `next build --webpack` |
 | Sunucu | `@google/genai` (mevcut), `jose` | Kâtip API'si, Firebase ID belirteci doğrulama |
@@ -59,6 +60,7 @@ app/
   (app)/katip/page.tsx
   (app)/mekan/page.tsx
   (app)/ayarlar/page.tsx
+  (app)/tarih/page.tsx       # Şehrin Hikâyesi: belgesel (K-37)
   api/katip/genislet/route.ts
   api/katip/sec/route.ts
 components/
@@ -72,6 +74,8 @@ components/
   form/        # BookForm, CoverPicker, DropOverlay, CropDialog, AuthorInput, PublisherInput, DuplicateHint
   katip/       # KatipChat, KatipAnswer, InkIndicator
   mekan/       # HallGrid, ShelfCard, HallEditor, ShelfEditor
+  tarih/       # Film (izleme modu, klavye), Stage (sabit sahne), Sections (perdeler), FilmMap, FilmMedia,
+               # Silhouette, Drawings (Ayasofya, Hipodrom), Charts, Names, Chrome (çizelge, denetimler)
 lib/
   firebase/    # client.ts (tekil başlatma), auth.ts, firestore.ts, storage.ts
   books/       # schema.ts (okuma, zod), formSchema.ts, store.ts (useBooks), mutations.ts, derive.ts
@@ -82,6 +86,7 @@ lib/
   motion/      # tokens, gsap (eklentileri tembel kaydet), useReducedMotion
   pwa/         # register, update akışı, kurulum ipucu (iOS)
   katip/       # client.ts (iki adımlı akış)
+  tarih/       # film.ts (senaryo), timeline.ts (saf mantık: anlar, süre, izdüşüm, kamera), images.ts, siluet.ts
 scripts/       # backup, profile, export-fixture, migrate-*, thumbs, export-missing-covers (Node, firebase-admin)
 tests/
   unit/  search/  rules/  e2e/

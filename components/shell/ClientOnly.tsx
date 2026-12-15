@@ -16,9 +16,15 @@ export function ClientOnly({ children }: { children: ReactNode }) {
   if (!mounted) {
     return (
       <div className="grid min-h-dvh place-items-center bg-bg" role="status" aria-live="polite">
-        <div className="flex flex-col items-center gap-4 text-ink-2">
+        <div className="flex flex-col items-center gap-5 text-ink-2">
           <Semse className="h-10 w-10 animate-spin text-gold [animation-duration:2.4s] motion-reduce:animate-none" />
-          <span className="font-serif text-[15px]">Kitaplık açılıyor…</span>
+          {/* Ana sayfa açılışının kaşıyla aynı: iki ince varak çizgisi arasında Roma harfleri */}
+          <span className="flex items-center gap-3 font-caps text-[12px] font-semibold tracking-[.3em] text-gold">
+            <span className="h-px w-8 bg-gold/50" aria-hidden />
+            <span aria-hidden>KİTAPLIK AÇILIYOR</span>
+            <span className="sr-only">Kitaplık açılıyor…</span>
+            <span className="h-px w-8 bg-gold/50" aria-hidden />
+          </span>
         </div>
       </div>
     );

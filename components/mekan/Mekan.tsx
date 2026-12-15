@@ -26,6 +26,7 @@ import { DisplayText } from '@/components/ui/DisplayText';
 import { spineColor } from '@/lib/books/color';
 import type { CSSProperties } from 'react';
 import dynamic from 'next/dynamic';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 import { normCode, parsePlan, planCells } from '@/lib/plan/model';
 import { usePlanFills } from '@/lib/plan/fills';
 import type { Selection } from '@/components/plan/Plan3D';
@@ -368,12 +369,16 @@ export function Mekan() {
     );
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-3 md:px-6 lg:pt-8">
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="mr-auto">
-          <h1 className="t-display-l sr-only text-ink lg:not-sr-only"><DisplayText text="Kütüphane" /></h1>
-          {shelves.length ? (
-            <p className="mt-1 text-[15px] text-ink-2">
+    <>
+    <PageHead
+      id="kutuphane"
+      title="Kütüphane"
+      word={WORDS.kutuphane}
+      plate="suleymaniye"
+      inner="max-w-[1200px] px-4 md:px-6"
+      lede={
+          shelves.length ? (
+            <span>
               {single ? '' : `${formatNumber(halls.length)} salon · `}
               {formatNumber(shelves.length)} raf ·{' '}
               {!owner ? (
@@ -386,9 +391,13 @@ export function Mekan() {
               ) : (
                 'tüm kitaplar rafta'
               )}
-            </p>
-          ) : null}
-        </div>
+            </span>
+          ) : (
+            'Salonlar, dolaplar, raflar: her kitabın yeri burada görünür.'
+          )
+      }
+      actions={
+        owner ? <>
         {owner && shelves.length ? (
           <ButtonLink href="/panel/sayim" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
             Raf sayımı
@@ -405,7 +414,10 @@ export function Mekan() {
             Salon ekle
           </Button>
         ) : null}
-      </div>
+        </> : undefined
+      }
+    />
+    <div className="mx-auto max-w-[1200px] px-4 md:px-6">
 
       {halls.filter((h) => h.plan).map((h) => (
         <PlanSection key={h.id} hall={h} title={halls.length > 1 ? h.name : null} focusShelf={focusShelf} owner={owner} onShelf={setPanel} />
@@ -550,5 +562,6 @@ export function Mekan() {
         }}
       />
     </div>
+    </>
   );
 }

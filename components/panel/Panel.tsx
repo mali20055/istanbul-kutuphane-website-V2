@@ -14,12 +14,13 @@ import { formatDateTime, formatNumber } from '@/lib/format/number';
 import { Button } from '@/components/ui/Button';
 import { PasswordForm, Section, Trash } from '@/components/settings/Settings';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 function Row({ href, icon, title, desc, tone }: { href: string; icon: ReactNode; title: string; desc?: ReactNode; tone?: 'amber' }) {
   return (
     <li>
-      <Link href={href} className="group flex min-h-16 items-center gap-4 px-1 py-3 hover:bg-card/60">
-        <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-m border', tone === 'amber' ? 'border-amber/50 text-amber' : 'border-line-strong text-gold')}>{icon}</span>
+      <Link href={href} className="group flex min-h-16 items-center gap-4 px-1 py-3 transition-colors hover:bg-card/60 active:bg-card">
+        <span className={cn('grid h-11 w-11 shrink-0 place-items-center rounded-m border transition-colors group-hover:border-gold/60', tone === 'amber' ? 'border-amber/50 text-amber' : 'border-line-strong text-gold')}>{icon}</span>
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-[17px] font-medium text-ink group-hover:text-gold-bright">{title}</span>
           {desc ? <span className="block t-ui-s text-ink-2">{desc}</span> : null}
@@ -91,10 +92,16 @@ export function Panel() {
   );
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-3 md:px-6 lg:pt-8">
-      <p className="t-eyebrow text-gold">Yönetim</p>
-      <h1 className="mt-1 font-display text-[38px] font-bold leading-tight text-ink md:text-[48px]">Panel</h1>
-      <p className="mt-1 max-w-[52ch] text-[15px] text-ink-2">Bu sayfaları yalnız parolayla girenler görür. Ziyaretçiler kataloğu, kitap sayfalarını, raf planını ve Kâtibi kullanabilir; hiçbir şeyi değiştiremez.</p>
+    <>
+    <PageHead
+      id="panel"
+      title="Yönetim paneli"
+      word={WORDS.panel}
+      plate="sarayburnu"
+      inner="max-w-2xl px-4 md:px-6"
+      lede="Bu sayfaları yalnız parolayla girenler görür. Ziyaretçiler kataloğu, kitap sayfalarını, raf planını ve Kâtibi kullanabilir; hiçbir şeyi değiştiremez."
+    />
+    <div className="mx-auto max-w-2xl px-4 md:px-6">
 
       <ul className="mt-6 divide-y divide-line border-y border-line">
         <Row href="/panel/ekle" icon={<BookPlus className="h-5 w-5" aria-hidden />} title="Kitap ekle" desc="Kapak fotoğrafı, künye, raf" />
@@ -153,5 +160,6 @@ export function Panel() {
         <p className="mt-2 t-ui-s text-muted">Çıkınca site bu cihazda ziyaretçi görünümüne döner; fiyatlı katalog önbelleği silinir.</p>
       </Section>
     </div>
+    </>
   );
 }

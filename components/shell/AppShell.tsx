@@ -13,6 +13,7 @@ import { useSettingsEffect } from './useSettingsEffect';
 import { Finder } from '@/components/search/Finder';
 import { GateReveal } from '@/components/gate/GateReveal';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
+import { Colophon } from './Colophon';
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl+K', 'Bul: her yerden anlık arama'],
@@ -22,6 +23,14 @@ const SHORTCUTS: [string, string][] = [
   ['← / →', 'Detayda önceki / sonraki kitap'],
   ['Esc', 'Kapat'],
   ['?', 'Bu listeyi aç'],
+];
+
+const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih');
+
+const FILM_KEYS: [string, string][] = [
+  ['Boşluk', 'Belgeseli oynat / duraklat'],
+  ['← / →', 'Önceki / sonraki sahne'],
+  ['F', 'Tam ekran'],
 ];
 
 function typingTarget(t: EventTarget | null) {
@@ -38,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const shortcuts: [string, string][] = owner
     ? [...SHORTCUTS.slice(0, 2), ['N', 'Yeni kitap ekle'], ...SHORTCUTS.slice(2, 5), ['E', 'Detayda düzenle'], ['Ctrl+Enter', 'Formu kaydet'], ...SHORTCUTS.slice(5)]
     : SHORTCUTS;
+  const helpKeys = pathname.startsWith('/tarih') ? [...FILM_KEYS, ...shortcuts] : shortcuts;
   useSettingsEffect();
 
   useEffect(() => {
@@ -88,13 +98,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SyncErrorBanner />
       <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
         {children}
+        {/* Künye: araç ekranlarında (Kâtip sohbeti, raf sayımı, 3D plan) değil, okunan sayfalarda */}
+        {quiet(pathname) ? null : <Colophon />}
       </main>
       <BottomTabs />
       <Finder />
       <GateReveal />
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
-          {shortcuts.map(([k, v]) => (
+          {helpKeys.map(([k, v]) => (
             <div key={k} className="contents">
               <dt>
                 <kbd className="rounded-xs border border-line-strong bg-card px-2 py-0.5 font-sans text-sm text-ink">{k}</kbd>

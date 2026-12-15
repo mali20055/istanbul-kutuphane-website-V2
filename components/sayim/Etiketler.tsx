@@ -1,10 +1,9 @@
 'use client';
 // Raf etiketleri: A4'e 3×7 (70×42 mm) karekodlu etiket. Karekod rafın KİMLİĞİNİ taşır (`kitaplik:raf:<id>`):
 // raf kodu sonradan değişse bile etiket geçerli kalır. Yazdırırken yalnız etiket sayfası basılır.
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { encode } from 'uqr';
-import { ArrowLeft, Printer } from 'lucide-react';
+import { Printer } from 'lucide-react';
 import { useHalls, useShelves } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { SHELF_QR_PREFIX } from '@/lib/sayim/scanner';
@@ -12,6 +11,7 @@ import { formatNumber } from '@/lib/format/number';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 function Qr({ value }: { value: string }) {
   const { data, size } = useMemo(() => encode(value, { ecc: 'M', border: 0 }), [value]);
@@ -51,19 +51,9 @@ export function Etiketler() {
   const hallName = (id: string) => (halls.length > 1 ? halls.find((h) => h.id === id)?.name ?? '' : '');
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 pt-4 pb-12">
-      <header className="etiket-gizle flex items-start gap-2">
-        <Link href="/panel/sayim" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Raf sayımına dön">
-          <ArrowLeft className="h-5 w-5" aria-hidden />
-        </Link>
-        <div className="flex-1">
-          <p className="t-ui-s tracking-[.16em] text-gold uppercase">Raf sayımı</p>
-          <h1 className="mt-1 font-display text-[32px] leading-tight text-ink">Raf etiketleri</h1>
-          <p className="mt-1 max-w-[60ch] t-ui text-ink-2">
-            Her rafın kenarına bir etiket yapıştır. Sayımda raf seçmek yerine karekodu okutursun; telefon o rafa geçer. A4 kâğıda 21 etiket (3×7, 70×42 mm) basılır.
-          </p>
-        </div>
-      </header>
+    <>
+    <PageHead id="etiketler" title="Raf etiketleri" word={WORDS.sayim} plate="fatih" back={{ href: '/panel/sayim', label: 'Raf sayımı' }} inner="max-w-4xl px-4" className="etiket-gizle" lede="Her rafın kenarına bir etiket yapıştır. Sayımda raf seçmek yerine karekodu okutursun; telefon o rafa geçer. A4 kâğıda 21 etiket (3×7, 70×42 mm) basılır." />
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-4 pb-12">
 
       {shelves.length === 0 ? (
         <EmptyState title="Henüz raf yok">Önce Mekân sayfasında rafları ekle.</EmptyState>
@@ -96,5 +86,6 @@ export function Etiketler() {
         </>
       )}
     </div>
+    </>
   );
 }

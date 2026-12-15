@@ -1,0 +1,42 @@
+# Colorize DEM mosaic as a dark engraved map (2x supersampled, smooth coast).
+# usage: python3 -I colorize.py prefix mpp scale out.png
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+pre, mpp, sc, out = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+E=np.load(pre+'_elev.npy').astype(np.float32)
+E=ndi.zoom(E,sc,order=3); mpp=mpp/sc
+Es=ndi.gaussian_filter(E,1.2*sc)
+Em=ndi.gaussian_filter(np.clip(E,-2,6),2.6*sc)
+# soft land mask (antialiased): smoothstep around 0.6 m
+t=np.clip((Em-0.35)/0.7,0,1); soft=t*t*(3-2*t)
+land=soft>0.5
+# hillshade (two lights, exaggerated)
+gy,gx=np.gradient(ndi.gaussian_filter(np.maximum(E,0),0.9*sc),mpp)
+def hs(az,alt,ex):
+    slope=np.arctan(np.hypot(gx,gy)*ex); aspect=np.arctan2(-gx,gy)
+    return np.sin(alt)*np.cos(slope)+np.cos(alt)*np.sin(slope)*np.cos(az-aspect)
+H=0.65*hs(np.radians(315),np.radians(40),2.2)+0.35*hs(np.radians(250),np.radians(55),2.2)
+flat=np.sin(np.radians(40))*0.65+np.sin(np.radians(55))*0.35
+shade=np.clip(H/flat,0.35,1.5)
+def ramp(e):
+    stops=[(0,(58,41,25)),(25,(72,52,32)),(70,(92,68,41)),(140,(112,85,52)),(260,(132,103,66)),(450,(150,121,80))]
+    e=np.clip(e,0,450); r=np.zeros(e.shape+(3,),np.float32)
+    for (a,ca),(b,cb) in zip(stops,stops[1:]):
+        m=(e>=a)&(e<=b); tt=((e-a)/(b-a))[m][:,None]
+        r[m]=np.array(ca)*(1-tt)+np.array(cb)*tt
+    return r
+col=ramp(Es)*shade[...,None]
+sea=np.array([12,19,23],np.float32)
+img=col*soft[...,None]+sea*(1-soft[...,None])
+dist=ndi.distance_transform_edt(~land)*mpp
+gold=np.array([217,174,72],np.float32)
+for d,a in [(55,0.26),(140,0.17),(255,0.11),(400,0.07)]:
+    w=0.9*mpp*sc
+    k=np.clip(1-np.abs(dist-d)/w,0,1)*a*(~land)
+    img=img*(1-k[...,None])+gold*k[...,None]
+# coastline: thin antialiased gold
+cl=np.clip(1-np.abs(soft-0.5)/0.5,0,1)**2*0.8
+img=img*(1-cl[...,None])+gold*cl[...,None]
+Image.fromarray(np.clip(img,0,255).astype(np.uint8)).save(out)
+print('ok',out,img.shape)

@@ -22,6 +22,7 @@ import { Cover } from '@/components/book/Cover';
 import { useDisplay } from '@/components/book/Text';
 import { InstallCard } from '@/components/pwa/InstallCard';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 export function Section({ id, title, children, desc }: { id?: string; title: string; desc?: ReactNode; children: ReactNode }) {
   return (
@@ -190,8 +191,9 @@ export function Settings() {
   ];
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pt-2 md:px-6 lg:pt-8">
-      <h1 className="t-display-l sr-only text-ink lg:not-sr-only">Ayarlar</h1>
+    <>
+    <PageHead id="ayarlar" title="Ayarlar" word={WORDS.ayarlar} plate="kasimpasa" inner="max-w-2xl px-4 md:px-6" lede="Görünüm ve hareket tercihlerin yalnız bu cihazda saklanır." />
+    <div className="mx-auto max-w-2xl px-4 md:px-6">
 
       <Section title="Görünüm">
         <div role="radiogroup" aria-label="Tema" className="grid grid-cols-3 gap-2">
@@ -281,5 +283,6 @@ export function Settings() {
         )}
       </p>
     </div>
+    </>
   );
 }

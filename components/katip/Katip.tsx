@@ -17,6 +17,7 @@ import { AuthorText, TitleText, useDisplay } from '@/components/book/Text';
 import { formatNumber } from '@/lib/format/number';
 import { isCollective } from '@/lib/format/title';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 type Phase = 'genisletiyor' | 'seciyor' | 'bitti' | 'hata';
 type Turn = {
@@ -258,23 +259,29 @@ export function Katip() {
   useEffect(() => () => abort.current?.abort(), []);
 
   return (
-    <div className="relative mx-auto flex min-h-[calc(100dvh-180px)] max-w-[820px] flex-col px-4 pt-4 md:px-6 lg:pt-10">
+    <>
+    {!turns.length ? (
+      <PageHead
+        id="katip"
+        size="tall"
+        title="Kütüphane Kâtibi"
+        word={WORDS.katip}
+        plate="ayasofya"
+        inner="max-w-[820px] px-4 md:px-6"
+      >
+        <p className="mt-5 font-display text-[34px] font-semibold leading-[1] text-ink md:text-[48px]">
+          Ne arıyorsan <em className="font-medium text-gold">sor</em>,
+          <br className="hidden sm:block" /> raflardan bulayım.
+        </p>
+      </PageHead>
+    ) : null}
+    <div className={cn('relative mx-auto flex max-w-[820px] flex-col px-4 md:px-6', turns.length ? 'min-h-[calc(100dvh-180px)] pt-4 lg:pt-10' : 'min-h-[calc(100dvh-420px)]')}>
       {!turns.length ? (
-        <div className="flex flex-1 flex-col justify-center pb-8">
-          <div className="katip-hero">
-            <p className="flex items-center gap-3 font-caps text-[12px] tracking-[0.22em] text-gold">
-              <Feather className="h-4 w-4" strokeWidth={1.5} aria-hidden />
-              KÜTÜPHANE KÂTİBİ
-            </p>
-            <h1 className="mt-4 font-display text-[44px] font-semibold leading-[0.95] text-ink md:text-[64px]">
-              Ne arıyorsan <em className="font-medium text-gold">sor</em>,
-              <br className="hidden sm:block" /> raflardan bulayım.
-            </h1>
-            <p className="mt-5 max-w-[56ch] text-[16px] leading-relaxed text-ink-2 md:text-[17px]">
-              Bir konu, semt, dönem ya da kişi yaz. Kâtip yalnızca bu kitaplıktaki {books.length ? <strong className="font-semibold text-ink tabular">{formatNumber(books.length)}</strong> : null} kitabın arasından önerir ve her önerinin
-              gerekçesini söyler. Künyelere (ad, yazar, yayınevi, yıl) ve varsa açıklamaya bakar; kitabı okumuş gibi davranmaz.
-            </p>
-          </div>
+        <div className="flex flex-1 flex-col pb-8">
+          <p className="max-w-[56ch] text-[16px] leading-relaxed text-ink-2 md:text-[17px]">
+            Bir konu, semt, dönem ya da kişi yaz. Kâtip yalnızca bu kitaplıktaki {books.length ? <strong className="font-semibold text-ink tabular">{formatNumber(books.length)}</strong> : null} kitabın arasından önerir ve her önerinin
+            gerekçesini söyler. Künyelere (ad, yazar, yayınevi, yıl) ve varsa açıklamaya bakar; kitabı okumuş gibi davranmaz.
+          </p>
 
           {examples.length ? (
             <div className="mt-9">
@@ -426,5 +433,6 @@ export function Katip() {
         </div>
       </form>
     </div>
+    </>
   );
 }

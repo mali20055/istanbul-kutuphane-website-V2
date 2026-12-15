@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0c1317;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+const Q=new URLSearchParams(location.search);
+const W=+Q.get('w')||1280, H=+Q.get('h')||720, SCENE=Q.get('scene')||'ucus';
+
+// Veri kümeleri: z13 (bütün Boğaz) ve z14 (tarihî yarımada + Galata)
+const DS={
+  z13:{h:'z13_h512.f32',f:'fade512.f32',tex:'z13_tex.jpg',GW:512,GH:768,cell:4,px:0.0144,z:13,x0:4752*256,y0:3062*256,cw:1024,ch:1536,ex:3.0},
+  z14:{h:'z14_h.f32',f:'fade14.f32',tex:'z14_tex.jpg',GW:768,GH:640,cell:2,px:0.00721,z:14,x0:9507*256,y0:6139*256,cw:768,ch:640,ex:2.0},
+};
+// Kamera anahtar kareleri: [enlem, boylam, yükseklik km, bakış enlem, bakış boylam]
+const SC={
+  ucus:{ds:'z13',fog:0.04,K:[[41.30,29.16,4.2,41.20,29.10],[41.215,29.125,3.0,41.12,29.07],[41.115,29.075,2.4,41.045,29.02],[41.06,29.03,3.2,41.015,28.975],[41.022,28.97,11.0,41.022,28.9699]],top:0.72},
+  bogaz:{ds:'z13',fog:0.045,K:[[40.975,29.0,2.4,41.03,29.03],[41.02,29.02,1.5,41.06,29.045],[41.055,29.035,1.3,41.085,29.06],[41.072,29.052,2.4,41.0868,29.0618],[41.0868,29.0618,8.6,41.0868,29.06179]],top:0.68},
+  gemiler:{ds:'z14',fog:0.06,K:[[41.024,29.018,1.3,41.038,29.0],[41.02,29.004,1.5,41.033,28.99],[41.017,28.99,1.8,41.031,28.976],[41.019,28.982,2.4,41.031,28.975],[41.0325,28.981,5.4,41.0325,28.98089]],top:0.74,route:true},
+};
+const S=SC[SCENE], D=DS[S.ds], EX=D.ex;
+function ll2km(lat,lon){const n=2**D.z*256;const px=(lon+180)/360*n-D.x0;const r=lat*Math.PI/180;const py=(1-Math.asinh(Math.tan(r))/Math.PI)/2*n-D.y0;return [(px-D.cw)*D.px,(py-D.ch)*D.px];}
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H);renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0c1317);
+scene.fog=new THREE.FogExp2(0x0c1317,S.fog);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.02,200);
+const hm=new Float32Array(await (await fetch(D.h)).arrayBuffer());const fm=new Float32Array(await (await fetch(D.f)).arrayBuffer());
+const sizeX=D.GW*D.cell*D.px, sizeZ=D.GH*D.cell*D.px;
+const geo=new THREE.PlaneGeometry(sizeX,sizeZ,D.GW-1,D.GH-1);geo.rotateX(-Math.PI/2);
+const pos=geo.attributes.position;for(let i=0;i<pos.count;i++){const ff=fm[i];pos.setY(i,Math.max(hm[i],0)/1000*EX*ff-0.004*(1-ff));}
+geo.computeVertexNormals();
+const tex=await new THREE.TextureLoader().loadAsync(D.tex);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+scene.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex})));
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshBasicMaterial({color:0x0c1317}));sea.rotation.x=-Math.PI/2;sea.position.y=-0.002;scene.add(sea);
+// arazi yüksekliği (km, abartılı) bir noktada
+function hAt(x,z){const gx=(x+sizeX/2)/sizeX*(D.GW-1), gz=(z+sizeZ/2)/sizeZ*(D.GH-1);const ix=Math.max(0,Math.min(D.GW-2,Math.floor(gx))), iz=Math.max(0,Math.min(D.GH-2,Math.floor(gz)));const fx=gx-ix, fz=gz-iz;const v=(a,b)=>Math.max(hm[b*D.GW+a],0);const h=v(ix,iz)*(1-fx)*(1-fz)+v(ix+1,iz)*fx*(1-fz)+v(ix,iz+1)*(1-fx)*fz+v(ix+1,iz+1)*fx*fz;return h/1000*EX;}
+let tube=null, head=null, total=0;
+if(S.route){
+  const pts=await (await fetch('route.json')).json();
+  // yumuşat (Chaikin) ve araziye yatır
+  let P=pts.map(([la,lo])=>ll2km(la,lo));
+  for(let k=0;k<3;k++){const o=[P[0]];for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75]);}o.push(P[P.length-1]);P=o;}
+  const V=P.map(([x,z])=>new THREE.Vector3(x,hAt(x,z)+0.012,z));
+  const curve=new THREE.CatmullRomCurve3(V);
+  const tg=new THREE.TubeGeometry(curve,900,0.0065,8,false);
+  total=tg.index.count;tg.setDrawRange(0,0);
+  tube=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:0xe3b85a,fog:true}));scene.add(tube);
+  head=new THREE.Mesh(new THREE.SphereGeometry(0.018,16,12),new THREE.MeshBasicMaterial({color:0xfff1c8}));scene.add(head);
+  head.userData.curve=curve;
+  // Haliç zinciri (Sémhur, ~750 m)
+  const c1=ll2km(41.021966,28.977826),c2=ll2km(41.016956,28.983796);
+  const ch=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(c1[0],0.004,c1[1]),new THREE.Vector3(c2[0],0.004,c2[1])),20,0.004,6,false),new THREE.MeshBasicMaterial({color:0xb9933f}));scene.add(ch);
+}
+const P=S.K.map(k=>{const [x,z]=ll2km(k[0],k[1]);return new THREE.Vector3(x,k[2],z);});
+const L=S.K.map(k=>{const [x,z]=ll2km(k[3],k[4]);return new THREE.Vector3(x,0,z);});
+const cp=new THREE.CatmullRomCurve3(P,false,'centripetal'),cl=new THREE.CatmullRomCurve3(L,false,'centripetal');
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const smooth=(a,b,t)=>{const x=Math.min(Math.max((t-a)/(b-a),0),1);return x*x*(3-2*x);};
+window.frame=(t)=>{const u=ease(Math.min(Math.max(t,0),1));
+  const p=cp.getPoint(u),l=cl.getPoint(u);cam.position.copy(p);
+  const k=smooth(S.top,1,u);cam.up.set(0,1-k,-k).normalize();
+  cam.lookAt(l);scene.fog.density=S.fog*(1-k*0.92);
+  if(tube){const g=smooth(0.06,0.7,t);tube.geometry.setDrawRange(0,Math.floor(total*g/6)*6);const hp=head.userData.curve.getPoint(Math.max(0.001,g));head.position.copy(hp);head.visible=g>0.001&&g<0.999;head.scale.setScalar(1+0.25*Math.sin(t*40));}
+  renderer.render(scene,cam);return true;};
+window.ready=true;
+</script></body></html>

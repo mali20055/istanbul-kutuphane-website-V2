@@ -29,6 +29,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { BookRow } from '@/components/book/BookRow';
 import { useDisplay } from '@/components/book/Text';
 import { cn } from '@/lib/utils';
+import { PageHead, WORDS } from '@/components/shell/PageHead';
 
 const VIEW_META: Record<View, { label: string; icon: typeof List }> = {
   izgara: { label: 'Kapak ızgarası', icon: LayoutGrid },
@@ -158,8 +159,15 @@ export function Catalog() {
   const filterPanel = <FilterPanel facets={c.facets} filters={filters} onChange={setFilters} />;
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-3 md:px-6 lg:pt-6 xl:px-10">
-      <h1 className="sr-only">Envanter</h1>
+    <>
+    <PageHead
+      id="envanter"
+      title="Envanter"
+      word={WORDS.envanter}
+      plate="halic"
+      lede={<span className="hidden md:inline">Kitaplıktaki her cilt, künyesiyle. Ad, yazar, yayınevi, yıl ya da semtle ara; filtrele, sırala.</span>}
+    />
+    <div className="mx-auto max-w-[1440px] px-4 md:px-6 xl:px-10">
       <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         {desktop ? (
           <aside aria-label="Filtreler" className="sticky top-[88px] hidden max-h-[calc(100dvh-104px)] self-start overflow-y-auto pr-2 lg:block">
@@ -403,6 +411,7 @@ export function Catalog() {
         </ResponsiveDialog>
       ) : null}
     </div>
+    </>
   );
 }
 
