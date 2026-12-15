@@ -114,3 +114,25 @@ telefonda kitap ekleme formu başlıksız (hız); ana sayfanın hero altı böl�
 sırayla iniyor (şimdilik 29/50). Bazı ayrıntılar doğrulanamadı ve sayfada ya kullanılmayacak ya yumuşak dille
 anılacak (liste dosyanın §28'inde).
 
+
+### G2.2 Senaryo, görseller, videolar (00:26 – 00:58 UTC) ✅
+**Çıktı:** `lib/tarih/film.ts` (senaryo verisi), `docs/arastirma/tarih-senaryo.md` (okunur hâli: 17 bölüm, 81 an,
+21 “Biliyor muydunuz?” kartı), `public/tarih/` (harita, görseller, videolar), `scripts/tarih/` (hepsini üreten betikler).
+
+**Yapılan:**
+- **Kurgu:** açılış (başlık, Herodotos epigrafı, Boğaz uçuşu), on yedi bölüm, kapanış (adlar, künye). Her bölüm
+  künyeyle açılır: numara, dönem, tarih, şehrin o zamanki adı. Sahne türleri: video, harita (tek harita, kamera
+  dolaşır, çizgiler çizilerek gelir), görsel (Ken Burns), silüet, Ayasofya kesiti, Hipodrom planı, grafik, adlar.
+- **Harita:** gerçek yükseltiden üç katman (bütün Boğaz, tarihî yarımada, en dar geçit; AVIF 40–140 KB);
+  surlar, kıyı, Mese, Galata, zincir Sémhur haritasından; gemi yolu, köprüler, Herodotos'un ölçüsü hesaptan.
+- **Düzeltme:** Herodotos'un “yarı yol”u su yolu boyunca yeniden ölçüldü: Boğaz 24,2 km, yarısı Baltalimanı–
+  Kanlıca açığı (en dar yerin ~1,5 km kuzeyi). Araştırmadaki eski “~21 km, Bebek–Rumelihisarı” yanlıştı; düzeltildi.
+- **Görseller:** 27 Commons görseli (kamu malı / CC), her birinin sanatçısı, yılı, lisansı ve Türkçe alt metni;
+  AVIF 640/1280 + WebP yedeği + thumbhash ön izleme (toplam 8,2 MB, sayfada yalnız yakındakiler yüklenir).
+- **Videolar (4):** three.js ile gerçek yükseltiden üç uçuş (Boğaz'a giriş, Dareios'un geçidi, 1453 gemi yolu)
+  + Lorichs 1559 panoramasından gravür kaydırması. WebM 260–430 KB (Lorichs ~2 MB), MP4 yedek, AVIF afişler.
+  Her videonun son karesi bir sonraki harita görünümüyle aynı yerde biter; harita oradan devralır.
+- **Silüet:** Salacak'tan gerçek arazi profili + 12 yapı (Ayasofya'dan Yeni Cami'ye), minareleri dönemine göre.
+
+**Kalan:** sayfanın kendisi (G2.3). Commons'tan inmeyen birkaç görsel (Bellini'nin II. Mehmed portresi, San Marco
+atları vb.) yerine eldeki görseller kullanıldı; senaryo bunlara göre yazıldı.

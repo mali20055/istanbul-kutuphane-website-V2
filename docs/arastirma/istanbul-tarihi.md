@@ -203,10 +203,14 @@ alır. [K24][K25][belgeli]
 
 **Herodotos'un orta noktası haritada** (animasyon için hesap, bu dosyada): Byzantion'un akropolü (Sarayburnu, 41,0128 /
 28,9848) ile Boğaz'ın Karadeniz ağzındaki Zeus Urios tapınağı (Hieron; Yoros Kalesi yakını, 41,179 / 29,094) arasındaki
-düz çizginin ortası 41,096 / 29,039; **Rumelihisarı'na ~1,9 km**. Boğaz'ın kıvrımını izleyen yol boyunca ölçülünce
-(toplam ~21 km) yarı yol ~10,5 km'ye, yani **Bebek–Rumelihisarı** arasına düşer; Boğaz'ın en dar yeri de burası.
-Herodotos "hesabım doğruysa" der; animasyon da öyle demeli: iki uç noktası parlar, aralarındaki yol çizilir, orta nokta
-yanıp söner ve gemiler orada yan yana dizilir. [K120][hesap: Herodotos'un tarifi + modern koordinatlar]
+düz çizginin (~20,6 km) ortası 41,096 / 29,039; **Rumelihisarı'na ~1,9 km**. Boğaz'ın su yolunu izleyerek ölçülünce
+(yükselti verisinin deniz maskesinden, her satırda su şeridinin ortası, yumuşatılmış; toplam **~24,2 km**) yarı yol
+41,097 / 29,060'a, yani **Baltalimanı–Kanlıca açığına** düşer: en dar geçidin **~1,5–2 km kuzeyi**. (Gece ilk kaba
+ölçümde ~21 km ve "Bebek–Rumelihisarı arası" yazılmıştı; su yolu üzerinden yapılan bu ölçüm onun yerine geçer.) İki ölçüm
+de aynı dar boğaza işaret eder; Polybios ise köprünün **en dar yerde** (Hermaion burnu) kurulduğunu söyler.
+Herodotos "hesabım doğruysa" der; animasyon da öyle demeli: iki uç noktası parlar, aralarındaki su yolu çizilir, orta
+nokta yanıp söner, ardından kamera en dar geçide iner ve gemiler orada yan yana dizilir. [K120][K121][hesap: Herodotos'un
+tarifi + modern yükselti verisi]
 
 **Gündelik hayat**: Bu kısa dönem için kaynak yok; Herodotos yalnız sefer ve kuşatmaları anlatır. Sayfada uydurulmaz.
 
