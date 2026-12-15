@@ -90,7 +90,7 @@ export const Controls = memo(function Controls(p: CtlProps) {
   const ch = p.ci >= 0 && p.ci < CHAPTERS.length ? CHAPTERS[p.ci] : null;
   return (
     <div className="film-ctl" data-hide={p.hidden ? '' : undefined} role="toolbar" aria-label="Oynatma">
-      <button type="button" onClick={p.onChapters} className="lg:!hidden" aria-label="Bölümler">
+      <button type="button" onClick={p.onChapters} className="lg:!hidden" aria-label={ch ? `Bölümler: ${ch.num}` : 'Bölümler'}>
         <span className="flex items-center gap-1.5">
           <ListOrdered className="h-5 w-5" aria-hidden />
           <span className="font-caps text-[12px] font-bold tracking-[.1em]">{ch ? ch.num : '·'}</span>

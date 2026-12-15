@@ -29,14 +29,17 @@ export function Rich({ s }: { s: string }) {
   );
 }
 
-/** Harf harf beliren başlık (SplitText). Hareket azaltılmışsa doğrudan görünür. */
-function useSplitReveal(on: boolean, reduced: boolean, sel = '.split') {
+/**
+ * Harf harf beliren başlık (SplitText). Hareket azaltılmışsa doğrudan görünür.
+ * `afterAt`: alt satırların gelişi (sn). Açılışta erken: sayfanın ilk büyük metni (LCP) beklemesin.
+ */
+function useSplitReveal(on: boolean, reduced: boolean, afterAt = 0.6) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
     if (!root || !on || reduced) return;
     setupGsap();
-    const el = root.querySelector<HTMLElement>(sel);
+    const el = root.querySelector<HTMLElement>('.split');
     if (!el) return;
     const split = SplitText.create(el, { type: 'chars,words', charsClass: 'ch' });
     const tl = gsap.timeline();
@@ -47,12 +50,12 @@ function useSplitReveal(on: boolean, reduced: boolean, sel = '.split') {
     );
     const orn = root.querySelectorAll<SVGPathElement>('.film-orn path');
     if (orn.length) tl.fromTo(orn, { drawSVG: '50% 50%' }, { drawSVG: '0% 100%', duration: 1.4, ease: 'perde' }, 0.3);
-    tl.fromTo(root.querySelectorAll('.after'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.18, ease: 'power2.out' }, 0.6);
+    tl.fromTo(root.querySelectorAll('.after'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.18, ease: 'power2.out' }, afterAt);
     return () => {
       tl.kill();
       split.revert();
     };
-  }, [on, reduced, sel]);
+  }, [on, reduced, afterAt]);
   return ref;
 }
 
@@ -140,7 +143,7 @@ function Card({ b, label }: { b: Beat; label: string | null }) {
       {b.note && !img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)]">{b.note}</p> : null}
       {b.note && img ? <p className="mt-3 font-serif text-[15px] italic text-[var(--f-ink-2)] lg:hidden">{b.note}</p> : null}
       {b.card ? (
-        <aside className="film-fact" aria-label="Biliyor muydunuz?">
+        <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
           <div>
             <Rich s={b.card.t} />
@@ -155,7 +158,7 @@ function Card({ b, label }: { b: Beat; label: string | null }) {
 }
 
 const OpeningSection = memo(function OpeningSection({ item, on, reduced, setRef, onPlay, minutes }: SecProps & { onPlay: () => void; minutes: number }) {
-  const ref = useSplitReveal(on, reduced);
+  const ref = useSplitReveal(on, reduced, 0.12);
   return (
     <section ref={setRef} id={item.id} className="film-title-sec" data-on={on ? '' : undefined} aria-labelledby="film-baslik">
       <div ref={ref} className="t-inner">
