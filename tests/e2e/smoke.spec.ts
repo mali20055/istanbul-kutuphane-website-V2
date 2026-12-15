@@ -1,5 +1,5 @@
 // Duman testi (K-26): ana sayfa herkese açık ve düzenleme öğesi göstermez; yönetim paneli parola ister;
-// /tarih belgeseli açılır ve izleme modu çalışır (K-37).
+// /tarih belgeseli açılır, izleme modu ve fon müziği çalışır (K-37, K-38).
 // Konsol hatası ve yatay taşma yok. E2E üretim derlemesine karşı koşar; üretimde veri kaynağı daima `live`.
 // .env.local yoksa katalog boş kalır ve giriş ekranı "yapılandırma eksik" uyarısını gösterir: beklenen durum.
 import { expect, test } from '@playwright/test';
@@ -83,6 +83,20 @@ test('noindex ve güvenlik başlıkları', async ({ request }) => {
 
 test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
+  // Fon müziği (K-38): çalan ses öğesini yakala
+  await page.addInitScript(() => {
+    const w = window as unknown as { __audio?: HTMLAudioElement };
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      if (this instanceof HTMLAudioElement) w.__audio = this;
+      return play.call(this);
+    };
+  });
+  const audio = () =>
+    page.evaluate(() => {
+      const a = (window as unknown as { __audio?: HTMLAudioElement }).__audio;
+      return a ? { paused: a.paused, loop: a.loop, src: a.currentSrc } : null;
+    });
   await page.goto('/tarih');
   await expect(page.getByRole('heading', { level: 1, name: 'Şehrin Hikâyesi' })).toBeVisible();
   const bar = page.getByRole('toolbar', { name: 'Oynatma' });
@@ -97,8 +111,22 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
 
   await page.locator('.film-bigplay').click();
   await expect(bar.getByRole('button', { name: 'Duraklat (boşluk)' })).toBeVisible();
+  // İzlerken müzik döngüde çalar, duraklatınca durur
+  await expect.poll(audio, { timeout: 10_000 }).toMatchObject({ paused: false, loop: true, src: expect.stringContaining('huseyni-saz-semaisi') });
   await page.keyboard.press('Space');
   await expect(bar.getByRole('button', { name: 'İzle (boşluk)' })).toContainText('Devam');
+  await expect.poll(audio, { timeout: 5_000 }).toMatchObject({ paused: true });
+  // Müzik düğmesi: kapatılınca tercih saklanır
+  const music = bar.getByRole('button', { name: 'Fon müziği (M)' });
+  await expect(music).toHaveAttribute('aria-pressed', 'true');
+  await music.click();
+  await expect(music).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => localStorage.getItem('tarih-muzik'))).toBe('0');
+  await page.keyboard.press('m');
+  await expect(music).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(audio, { timeout: 5_000 }).toMatchObject({ paused: false });
+  await page.keyboard.press('m');
+  await expect.poll(audio, { timeout: 5_000 }).toMatchObject({ paused: true });
 
   // Oklar sahne sahne ilerler; bölüme girilince adres çubuğu o bölümü gösterir
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');

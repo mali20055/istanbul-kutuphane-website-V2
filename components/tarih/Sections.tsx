@@ -180,7 +180,7 @@ const OpeningSection = memo(function OpeningSection({ item, on, reduced, setRef,
             ya da kendiniz kaydırın
             <span className="hidden lg:inline">
               {' '}
-              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran
+              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran · <kbd>M</kbd> müzik
             </span>
           </p>
         </div>
@@ -264,6 +264,19 @@ const CreditsSection = memo(function CreditsSection({ item, on, setRef }: SecPro
               bu çizgiler ondan uyarlandı ve aynı lisansla paylaşılır. Byzas, Severus ve Konstantin surları şematiktir.
             </p>
             <p className="mt-3">Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı.</p>
+            <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
+            <p>
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Husseyni_Saz_Semayissi_.ogg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
+              >
+                Hüseynî Saz Semâîsi
+              </a>
+              : Hafız Kemal Bey (kemençe) ve Hayriye Hanım (ud), 20. yüzyıl başı taş plak kaydı. Gallica (Fransa Millî Kütüphanesi) aracılığıyla Wikimedia
+              Commons, kamu malı. Uğultu ve cızırtı hafifçe azaltıldı.
+            </p>
           </div>
         </div>
         <h3 className="film-eyebrow mb-3 mt-10">Görseller (Wikimedia Commons)</h3>

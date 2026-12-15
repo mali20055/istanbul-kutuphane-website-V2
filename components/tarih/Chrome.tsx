@@ -2,7 +2,7 @@
 // Seyir araçları: kenar çizelgesi (masaüstü), ilerleme çizgisi ve bölüm listesi (telefon), oynatma çubuğu.
 import { memo, type RefObject } from 'react';
 import { motion } from 'motion/react';
-import { ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+import { ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { CHAPTERS } from '@/lib/tarih/film';
 import type { Item } from '@/lib/tarih/timeline';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
@@ -83,6 +83,8 @@ interface CtlProps {
   onSpeed: (n: number) => void;
   onSinema: () => void;
   onChapters: () => void;
+  music: boolean;
+  onMusic: () => void;
 }
 
 export const Controls = memo(function Controls(p: CtlProps) {
@@ -116,9 +118,12 @@ export const Controls = memo(function Controls(p: CtlProps) {
         type="button"
         onClick={() => p.onSpeed(SPEEDS[(SPEEDS.indexOf(p.speed) + 1) % SPEEDS.length])}
         aria-label={`Hız: ${sp(p.speed)}. Değiştir`}
-        className="tabular !min-w-[52px]"
+        className="speed tabular"
       >
         {sp(p.speed)}
+      </button>
+      <button type="button" onClick={p.onMusic} aria-label="Fon müziği (M)" aria-pressed={p.music}>
+        {p.music ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5" aria-hidden />}
       </button>
       <button type="button" onClick={p.onSinema} aria-label={p.sinema ? 'Tam ekrandan çık (Esc)' : 'Tam ekran (F)'} aria-pressed={p.sinema}>
         {p.sinema ? <Minimize2 className="h-5 w-5" aria-hidden /> : <Maximize2 className="h-5 w-5" aria-hidden />}

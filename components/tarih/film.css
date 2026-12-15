@@ -636,6 +636,18 @@
   transition: background 0.15s, color 0.15s, transform 0.12s;
 }
 .film-ctl button:active { transform: scale(0.94); }
+/* Dar telefonda çubuk sığsın: oynat düğmesi yalnız simge (adı aria-label'da), ayraç yok; çok darda hız da yok */
+.film-ctl > * { flex: none; }
+.film-ctl .speed { min-width: 52px; }
+@media (max-width: 419px) {
+  .film-ctl .sep,
+  .film-ctl .play > span:not(.bar) { display: none; }
+  .film-ctl .play { padding: 0 16px; }
+  .film-ctl .speed { min-width: 44px; padding: 0 6px; }
+}
+@media (max-width: 374px) {
+  .film-ctl .speed { display: none; }
+}
 @media (hover: hover) {
   .film-ctl button:hover { background: rgb(217 174 72 / 0.12); color: var(--f-ink); }
 }

@@ -31,6 +31,7 @@ const FILM_KEYS: [string, string][] = [
   ['Boşluk', 'Belgeseli oynat / duraklat'],
   ['← / →', 'Önceki / sonraki sahne'],
   ['F', 'Tam ekran'],
+  ['M', 'Fon müziği aç / kapat'],
 ];
 
 function typingTarget(t: EventTarget | null) {
