@@ -112,7 +112,7 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
   await page.locator('.film-bigplay').click();
   await expect(bar.getByRole('button', { name: 'Duraklat (boşluk)' })).toBeVisible();
   // İzlerken müzik döngüde çalar, duraklatınca durur
-  await expect.poll(audio, { timeout: 10_000 }).toMatchObject({ paused: false, loop: true, src: expect.stringContaining('huseyni-saz-semaisi') });
+  await expect.poll(audio, { timeout: 10_000 }).toMatchObject({ paused: false, loop: true, src: expect.stringContaining('fon-muzigi') });
   await page.keyboard.press('Space');
   await expect(bar.getByRole('button', { name: 'İzle (boşluk)' })).toContainText('Devam');
   await expect.poll(audio, { timeout: 5_000 }).toMatchObject({ paused: true });

@@ -10,7 +10,7 @@ Belgesel sayfasının (`app/(app)/tarih`) bütün görsel varlıkları bu klasö
 | `public/tarih/geo.json` | `geo.py` | Sémhur’un Konstantinopolis haritası (Commons, CC BY-SA), Copernicus GLO-30 yükseltisi (K-40), araştırma §23 |
 | `public/tarih/harita/*.avif, *.webp`, `public/tarih/harita/t/` | `harita/glo30.py` → `harita/colorize.py` → `harita/tiles.py` → `harita/tiles.mjs` | Copernicus DEM GLO-30 (AWS Open Data, ücretsiz lisans, atıf gerekir; K-40). K-40'tan önce Mapzen Terrarium (`harita/mosaic.py`) |
 | `public/tarih/img/*` + `lib/tarih/images.ts` | `images.mjs` | `images.src.json`: Wikimedia Commons dosyaları, künye ve lisanslarıyla |
-| `public/tarih/ses/*` | elle (ffmpeg, aşağıda) | *Hüseynî Saz Semâîsi*, Hafız Kemal Bey ve Hayriye Hanım, 20. yy başı taş plak (Gallica → Commons, kamu malı) |
+| `public/tarih/ses/*` | elle (ffmpeg, aşağıda) | Beş parça (K-41): dördü kullanıcının verdiği kayıtlar (kayıt sahibinin izniyle), *Anadolu Kavağı* Turku, CC BY 4.0. K-41'den önce *Hüseynî Saz Semâîsi* (kamu malı taş plak) |
 | `lib/tarih/siluet.ts` | `siluet.py` | Terrarium yükseltisinden Salacak’tan bakış profili; yapı ölçüleri araştırma §24 (K-40'ta değişmedi) |
 | `public/tarih/video/*` | `video/prep.py` → `video/render.cjs` (+ `scene.html`), `video/lorichs.py` → `encode.mjs` | aynı yükselti verisi ve harita dokusu; Lorichs 1559 panoraması (Commons, kamu malı) |
 
@@ -145,17 +145,24 @@ son kare gösterilir.
 
 ## Fon müziği
 
-Kaynak: Commons `File:Husseyni_Saz_Semayissi_.ogg` (Gallica bpt6k1310275k, Public Domain Mark 1.0). Commons'un
-MP3 dönüşümünden hazırlandı:
+K-41: beş parça tek dosyada, ~17 dk 50 sn, döngüde. Sıra: *Kâtibim* (Üsküdar'a Gider İken) → *Anadolu Kavağı* →
+*Nihavent Longa* → *Beyoğlu'nda Gezersin* → *Şehnaz Longa*. *Anadolu Kavağı*: Turku, Nomads of the Silk Road,
+*Alleys of Istanbul* (2016, Free Music Archive), CC BY 4.0: künyede atıf zorunlu. Diğer dördü kullanıcının verdiği
+kayıtlar (kayıt sahibi izin verdi; kullanıcı künyede anılmasını istemedi). Kaynak dosyalar depoda değil.
+
+Her parçanın sonundaki sessizlik kırpıldı, ses düzeyi parça başına sabit kazançla eşitlendi (dördü −8,6/−10,3
+LUFS ile aşırı yüksek geliyordu), 4 sn üçgen geçiş, başta 1,5 sn açılış, sonda 3 sn kapanış:
 
 ```bash
-# E = 188.86 (sondaki boşluk atılır), FO = E - 0.1 - 2.4
-ffmpeg -i husseyni.mp3 -af "pan=mono|c0=0.5*c0+0.5*c1,highpass=f=120:poles=2,highpass=f=120:poles=2,\
-  adeclick=t=3,afftdn=nr=8:nf=-72,lowpass=f=5500:poles=2,atrim=start=0.1:end=$E,asetpts=PTS-STARTPTS,\
-  afade=t=in:d=0.5,afade=t=out:st=$FO:d=2.4,apad=pad_dur=2.2,loudnorm=I=-20:TP=-2:…:linear=true" \
-  -ar 48000 final.wav      # loudnorm iki geçişli: önce ölçüm, sonra measured_* değerleriyle
-ffmpeg -i final.wav -c:a libopus -b:a 48k -vbr on -application audio -ac 1 public/tarih/ses/huseyni-saz-semaisi.webm
-ffmpeg -i final.wav -c:a aac -b:a 64k -ac 1 -movflags +faststart public/tarih/ses/huseyni-saz-semaisi.m4a
+ffmpeg -i katibim.mp3 -i anadolu_kavagi.ogg -i nihavent_long.mp3 -i beyoglunda_gezersin.mp3 -i sehnaz_longa.mp3 \
+  -filter_complex "[0]atrim=0.6:204,asetpts=N/SR/TB,volume=-9.7dB[a0];[1]atrim=0:296,asetpts=N/SR/TB,volume=-6.4dB[a1];\
+  [2]atrim=0:129.5,asetpts=N/SR/TB,volume=-11.3dB[a2];[3]atrim=0:214.6,asetpts=N/SR/TB,volume=-11.4dB[a3];\
+  [4]atrim=0:242,asetpts=N/SR/TB,volume=-11.4dB[a4];[a0][a1]acrossfade=d=4:c1=tri:c2=tri[x1];\
+  [x1][a2]acrossfade=d=4:c1=tri:c2=tri[x2];[x2][a3]acrossfade=d=4:c1=tri:c2=tri[x3];\
+  [x3][a4]acrossfade=d=4:c1=tri:c2=tri,afade=t=in:d=1.5,areverse,afade=t=in:d=3,areverse,alimiter=limit=0.89:level=false" \
+  -c:a pcm_s16le mix.wav        # sonuç: −20,0 LUFS, tepe −6 dBFS
+ffmpeg -i mix.wav -c:a libopus -b:a 48k public/tarih/ses/fon-muzigi.webm                  # 7,3 MB
+ffmpeg -i mix.wav -c:a aac -b:a 64k -movflags +faststart public/tarih/ses/fon-muzigi.m4a  # 8,8 MB (Safari)
 ```
 
 Sayfada düz `<audio loop>` (`components/tarih/music.ts`): İzle ile yükselerek girer, duraklatınca söner; M tuşu.
