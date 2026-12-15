@@ -25,7 +25,13 @@ const SHORTCUTS: [string, string][] = [
   ['?', 'Bu listeyi aç'],
 ];
 
-const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan');
+const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih');
+
+const FILM_KEYS: [string, string][] = [
+  ['Boşluk', 'Belgeseli oynat / duraklat'],
+  ['← / →', 'Önceki / sonraki sahne'],
+  ['F', 'Tam ekran'],
+];
 
 function typingTarget(t: EventTarget | null) {
   const el = t as HTMLElement | null;
@@ -41,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const shortcuts: [string, string][] = owner
     ? [...SHORTCUTS.slice(0, 2), ['N', 'Yeni kitap ekle'], ...SHORTCUTS.slice(2, 5), ['E', 'Detayda düzenle'], ['Ctrl+Enter', 'Formu kaydet'], ...SHORTCUTS.slice(5)]
     : SHORTCUTS;
+  const helpKeys = pathname.startsWith('/tarih') ? [...FILM_KEYS, ...shortcuts] : shortcuts;
   useSettingsEffect();
 
   useEffect(() => {
@@ -99,7 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GateReveal />
       <ResponsiveDialog open={help} onOpenChange={setHelp} title="Klavye kısayolları">
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 pb-2">
-          {shortcuts.map(([k, v]) => (
+          {helpKeys.map(([k, v]) => (
             <div key={k} className="contents">
               <dt>
                 <kbd className="rounded-xs border border-line-strong bg-card px-2 py-0.5 font-sans text-sm text-ink">{k}</kbd>

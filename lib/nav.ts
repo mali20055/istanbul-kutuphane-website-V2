@@ -1,11 +1,12 @@
 // Navigasyon öğeleri (PRODUCT.md §4).
-import { BookOpen, Feather, Home, Map } from 'lucide-react';
+import { BookOpen, Feather, Home, Landmark, Map } from 'lucide-react';
 
 export const NAV = [
   { href: '/', label: 'Ana sayfa', icon: Home },
   { href: '/katalog', label: 'Envanter', icon: BookOpen },
   { href: '/katip', label: 'Kâtip', icon: Feather },
   { href: '/mekan', label: 'Kütüphane', icon: Map },
+  { href: '/tarih', label: 'Tarih', icon: Landmark },
 ] as const;
 
 export function isActive(pathname: string, href: string) {
@@ -28,6 +29,7 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/panel/plan')) return 'Kütüphane planı';
   if (pathname.startsWith('/panel')) return 'Yönetim paneli';
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';
+  if (pathname.startsWith('/tarih')) return 'Şehrin Hikâyesi';
   return 'İstanbul Kitaplığı';
 }
 

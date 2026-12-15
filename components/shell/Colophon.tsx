@@ -13,6 +13,7 @@ const LINKS = [
   { href: '/katalog', label: 'Envanter' },
   { href: '/katip', label: 'Kâtip' },
   { href: '/mekan', label: 'Kütüphane' },
+  { href: '/tarih', label: 'Şehrin Hikâyesi' },
   { href: '/ayarlar', label: 'Ayarlar' },
 ] as const;
 

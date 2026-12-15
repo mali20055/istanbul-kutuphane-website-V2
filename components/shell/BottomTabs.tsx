@@ -13,8 +13,8 @@ export function BottomTabs() {
   const owner = useIsOwner();
   const items = owner ? [NAV[0], NAV[1], null, NAV[2], NAV[3]] : [...NAV];
   return (
-    <nav aria-label="Ana gezinti" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/97 backdrop-blur-sm lg:hidden">
-      <ul className={cn('mx-auto grid h-16 max-w-lg', owner ? 'grid-cols-5' : 'grid-cols-4')}>
+    <nav data-chrome="tabs" aria-label="Ana gezinti" className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/97 backdrop-blur-sm lg:hidden">
+      <ul className="mx-auto grid h-16 max-w-lg grid-cols-5">
         {items.map((n) =>
           n ? (
             <li key={n.href}>

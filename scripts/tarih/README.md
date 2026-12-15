@@ -30,6 +30,30 @@ python3 -I scripts/tarih/geo.py --semhur semhur_ll.json --ships ships_route_lcp.
 python3 -I scripts/tarih/siluet.py pano.json lib/tarih/siluet.ts
 ```
 
+## Harita altlıkları
+
+Dört katman üst üste biner; kenarları `rasters.py` ile saydamlaşır, sayfa en ayrıntılısını üste koyar
+(`lib/tarih/timeline.ts` → `RASTERS`, dünya birimi = z14 pikseli ≈ 7,2 m):
+
+| Katman | Karolar (Terrarium) | Dünya kutusu [x, y, en, boy] | Dosyalar |
+|---|---|---|---|
+| `z11` | z11, x 1186–1191, y 764–769 | [-4864, -6912, 12288, 12288] | `z11-2048`, `z11-1024` |
+| `z13` | z13, bütün Boğaz | [-768, -3840, 4096, 6144] | `z13-2048`, `z13-1024` |
+| `z14` | z14, tarihî yarımada | [0, 0, 1536, 1280] | `z14-3072`, `z14-1536` |
+| `dar` | z14, Boğaz'ın en dar yeri | [1280, -1024, 1280, 1280] | `dar-2560`, `dar-1280` |
+
+`z11`, geniş görünümlerde (Boğaz, Herodotos) ve geniş ekranlarda ekranın kenarına kadar haritayı doldurur;
+kamera (`fitCam`) ekranı bu katmanın içinde tutar.
+
+```bash
+# Karolar DEM_DIR'e (ör. dem11/) {z}_{x}_{y}.png adıyla indirilir:
+#   https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
+DEM_DIR=dem11/ python3 -I scripts/tarih/harita/mosaic.py 11 1186 1191 764 769 geo11/z11
+python3 -I scripts/tarih/harita/colorize.py geo11/z11 57.59 2 geo11/z11_dark.png
+python3 -I scripts/tarih/rasters.py z13_dark.png z14_dark.png dar_dark.png rast/ geo11/z11_dark.png
+# sonra sharp ile: AVIF (kalite 50) + WebP (kalite 70), 2048 ve 1024 genişlik → public/tarih/harita/
+```
+
 ## Videolar
 
 Üç video three.js ile **gerçek yükselti verisinden** çizildi (başsız Chromium, yazılım WebGL), sonra ffmpeg ile

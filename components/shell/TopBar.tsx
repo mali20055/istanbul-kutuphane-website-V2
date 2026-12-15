@@ -16,7 +16,7 @@ export function TopBar() {
   const pathname = usePathname();
   const owner = useIsOwner();
   return (
-    <header className="sticky top-0 z-40 hidden bg-raised/95 backdrop-blur-sm lg:block">
+    <header data-chrome="top" className="sticky top-0 z-40 hidden bg-raised/95 backdrop-blur-sm lg:block">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-8 px-6 xl:px-10">
         <Link href="/" className="flex items-center gap-2.5 text-ink">
           <Semse className="h-7 w-7 text-gold" />

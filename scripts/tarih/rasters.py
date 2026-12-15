@@ -1,8 +1,10 @@
 # Harita altlıklarının kenarını saydamlaştırır (sayfada iki ölçek dikişsiz üst üste biner).
-# usage: python3 -I scripts/tarih/rasters.py z13_dark.png z14_dark.png dar_dark.png outdir
+# usage: python3 -I scripts/tarih/rasters.py z13_dark.png z14_dark.png dar_dark.png outdir [z11_dark.png]
+# z11: en alttaki geniş katman (z11 karoları 1186–1191 × 764–769), geniş görünümlerde ekranın kenarını doldurur.
 import sys, numpy as np
 from PIL import Image
 src13, src14, srcdar, out = sys.argv[1:5]
+src11 = sys.argv[5] if len(sys.argv) > 5 else None
 
 def feather(path, px, name):
     im = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
@@ -18,3 +20,5 @@ def feather(path, px, name):
 feather(src13, 140, 'z13')
 feather(src14, 120, 'z14')
 feather(srcdar, 160, 'dar')
+if src11:
+    feather(src11, 220, 'z11')

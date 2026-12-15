@@ -187,6 +187,37 @@ export function Home() {
           </section>
         ) : null}
 
+        {/* ---------- Belgesel: Şehrin Hikâyesi (/tarih) ---------- */}
+        <section aria-labelledby="sehrin-hikayesi" className="mt-16">
+          <Link
+            href="/tarih"
+            className="group relative block overflow-hidden rounded-l border border-line bg-[#0d0a07] focus-visible:outline-offset-4"
+          >
+            {/* Videonun son karesi: gerçek yükseltiden tarihî yarımada (K-37) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/tarih/video/ucus-1.avif"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-[1.6s] ease-[var(--ease-silk)] group-hover:scale-[1.03] motion-reduce:transition-none"
+            />
+            <span className="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_7_5/.92)_0%,rgb(10_7_5/.7)_45%,transparent_85%)]" aria-hidden />
+            <span className="relative flex min-h-[220px] flex-col justify-center px-6 py-8 md:min-h-[280px] md:px-10">
+              <span className="t-eyebrow text-[#d9ae48]">Belgesel · on yedi bölüm</span>
+              <span id="sehrin-hikayesi" className="mt-2 font-display text-[32px] font-semibold leading-none text-[#f3e6cc] md:text-[44px]">
+                Şehrin Hikâyesi
+              </span>
+              <span className="mt-3 max-w-md font-serif text-[17px] leading-relaxed text-[#e4d3b4]">
+                Bir mağaradaki çakmaktaşından on beş milyonluk metropole: aynı burun, yirmi yedi yüzyıl, onlarca ad.
+              </span>
+              <span className="mt-5 inline-flex min-h-11 items-center gap-2 font-sans text-[15px] font-bold text-[#f1d27a]">
+                İzle <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </span>
+            </span>
+          </Link>
+        </section>
+
         <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           {halls.length || owner ? (
           <section>

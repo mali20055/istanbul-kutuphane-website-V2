@@ -136,3 +136,51 @@ anılacak (liste dosyanın §28'inde).
 
 **Kalan:** sayfanın kendisi (G2.3). Commons'tan inmeyen birkaç görsel (Bellini'nin II. Mehmed portresi, San Marco
 atları vb.) yerine eldeki görseller kullanıldı; senaryo bunlara göre yazıldı.
+
+### G2.3–G2.6 Sayfa, animasyonlar, izleme modu, kontrol (00:58 – 02:05 UTC) ✅
+**Çıktı:** `app/(app)/tarih/page.tsx`, `components/tarih/*` (13 dosya), `lib/tarih/timeline.ts` (saf mantık, birim testli),
+`tests/unit/tarih-timeline.test.ts` (21 test). Menüde **Tarih** (masaüstü üst menü, telefonda alt sekme), ana sayfada
+“Şehrin Hikâyesi” bandı, künyede bağlantı.
+
+**Yapı:** sabit, hep koyu bir **sahne** + üstünden kayan **perdeler** (her an bir ekran). Elle kaydırma her zaman çalışır;
+ScrollTrigger hangi anın etkin olduğunu söyler, sahne katmanları birbirine geçer. 98 an (açılış, 17 bölüm künyesi + 79 perde,
+kapanış), izleme modunda ~16 dk.
+
+**Sahneler:**
+- **Harita** (tek harita, kamera dolaşır): dört altlık (z11 / z13 / z14 / dar, gerçek yükselti), kamera van Wijk
+  yakınlaş–kaydır–yaklaş yoluyla gider (GSAP + CustomEase “kamera”). Surlar, kıyı, Mese, Pers köprüsü, Haliç zinciri,
+  1453 gemi yolu, Galata köprüleri **DrawSVG** ile çizilerek gelir; Konstantin → Theodosius surlarının genişlemesi
+  katman katman. Yer adları çakışmasın diye sağ/sol/üst/alt yerleşimi kendisi seçer. Video bitince harita videonun son
+  karesiyle aynı yerden devralır. Yangın (1204) ve gece (Hekate) için kızıl/mavi ışık.
+- **Görseller:** Ken Burns (yön senaryoda), thumbhash ön izleme, AVIF/WebP, yalnız yakındakiler yüklenir; her görselin
+  altında sanatçı · yıl · lisans.
+- **Videolar** (4, gerçek veriden): yalnız sahneye yaklaşınca yüklenir (`preload="none"`), hareketi azaltta son kare.
+- **Ayasofya kesiti** (kemer → pandantif → kırk pencere → kubbe, sırayla çizilir), **Hipodrom planı** (spina, dikilitaş,
+  Yılanlı Sütun; MotionPath ile bir araba pistte döner). Telefonda ayrı, okunur düzen (numaralı lejant).
+- **Silüet:** Salacak'tan gerçek sırt profili; adım adım kubbeler ve minareler yükselir (Bizans → Fatih → Bayezid →
+  Sinan → Sultanahmet → Yeni Cami), 1660 yangını. Sırtın arkasında kalan yapı etiketlenmez; telefonda yeni gelenlere odaklanır.
+- **Grafikler:** nüfus (MÖ 667 → 2024, telefonda satır düzeni, log ölçek) ve 1477 tahriri hane dağılımı.
+- **Adlar:** dışarıdan verilen adlar (Mikligarðr, Tsarigrad, Rūmiyyat al-kubrā…), finalde bütün adlar **Flip** ile
+  dağılıp “İstanbul”da toplanır. Künye: kaynaklar, harita/video verisi, görsel lisansları.
+
+**İzleme modu:** “İzle” → her an kendi süresi kadar (metin uzunluğu + sahne süresi) kalır, kendiliğinden ilerler.
+Oynat/duraklat, önceki/sonraki, hız (0,75 / 1 / 1,25 / 1,5×), tam ekran (sinema: menüler gizlenir). Klavye: **Boşluk**,
+**← →**, **↑ ↓**, **Home/End**, **F**, **Esc**. Telefonda sağa/sola kaydırma (GSAP Observer), bölüm listesi alttan açılır.
+Masaüstünde solda bölüm çizelgesi (tıkla-atla, etkin bölüm işaretçisi motion `layoutId` ile kayar). Uzak atlamalarda
+View Transitions ile yumuşak kararma. Adres çubuğu `#bolum-…` / `#an-kimligi` ile güncellenir; bağlantı doğrudan o ana açılır.
+
+**Kontrol:** 1440 / 820 / 390 px'te bütün bölümlerin hemen her anı ekran görüntüsüyle gözden geçirildi; bulunan sorunlar
+düzeltildi (harita kenarında boşluk → z11 katmanı + kamera sınırı; künyede yer adları; görsel altyazısının görselin üstüne
+binmesi; parlak görselde okunmayan çizelge ve künye; yer adı çakışmaları; silüette GSAP `smoothOrigin` kaynaklı yüzen
+gövdeler ve etiketlerin su hizasına düşmesi; telefonda 6 px'lik çizim yazıları; grafiklerin küçük kalması; künyenin
+arkasındaki büyük “İstanbul”; Boşluk tuşunun İzle düğmesini yeniden tetiklemesi; View Transition atlanma hatası).
+Etkileşim testi (İzle, boşta denetimlerin gizlenmesi, Boşluk, oklar, hız, F + Esc, End/Home, çizelgeden atlama, telefonda
+bölüm listesi) 1440 ve 390'da geçti; hareketi azalt açıkken de geçti (video isteği 0, çizimler tam, adlar son hâlinde).
+Konsol hatası/uyarısı yok. İlk yükleme (390): yalnız 14 KB'lık açılış afişi; LCP bir metin öğesi (geliştirme sunucusunda 1,1 sn).
+
+**Bilinçli tercihler:** Three.js sayfada çalışmıyor; Boğaz uçuşları onunla **önceden** çizilip video yapıldı (telefonda pil
+ve 60 fps için). @use-gesture yerine GSAP Observer (zaten yüklü), Rive yerine SVG + GSAP (yeni bağımlılık ve el yapımı
+çizim dosyası gerekmesin). Bağımlılık eklendi: `gsap`, `@gsap/react`, `thumbhash` (K-37).
+
+**Kalan:** gerçek telefonda (iOS Safari, Android Chrome) deneme; iOS'ta tam ekran yalnız sinema modu (Safari `requestFullscreen`
+vermiyor).
