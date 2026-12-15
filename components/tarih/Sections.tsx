@@ -284,16 +284,25 @@ function Credits() {
           <p className="mt-3">Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı.</p>
           <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
           <p>
+            <i>Anadolu Kavağı</i>: Turku (Nomads of the Silk Road),{' '}
             <a
-              href="https://commons.wikimedia.org/wiki/File:Husseyni_Saz_Semayissi_.ogg"
+              href="https://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/Alleys_of_Istanbul/04_-Anadolu_Kavagi"
               target="_blank"
               rel="noopener noreferrer"
               className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
             >
-              Hüseynî Saz Semâîsi
+              <i lang="en">Alleys of Istanbul</i>
+            </a>{' '}
+            (2016),{' '}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/deed.tr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
+            >
+              CC BY 4.0
             </a>
-            : Hafız Kemal Bey (kemençe) ve Hayriye Hanım (ud), 20. yüzyıl başı taş plak kaydı. Gallica (Fransa Millî Kütüphanesi) aracılığıyla Wikimedia
-            Commons, kamu malı. Uğultu ve cızırtı hafifçe azaltıldı.
+            . Ses düzeyi diğer parçalarla eşitlendi.
           </p>
         </div>
       </div>

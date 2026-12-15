@@ -1,8 +1,8 @@
-// Belgeselin fon müziği: tek bir kayıt, döngüde. Yalnız izlerken (ya da kullanıcı açınca) çalar, yumuşakça açılıp
+// Belgeselin fon müziği: beş parçadan yumuşak geçişlerle birleştirilmiş tek dosya (~18 dk), döngüde. Yalnız izlerken (ya da kullanıcı açınca) çalar, yumuşakça açılıp
 // kısılır. Dosya ilk istekte yüklenir. iPhone'da ses düzeyi koddan değiştirilemez: orada açılış ve kapanış ani olur.
 export const MUSIC = {
-  webm: '/tarih/ses/huseyni-saz-semaisi.webm',
-  m4a: '/tarih/ses/huseyni-saz-semaisi.m4a',
+  webm: '/tarih/ses/fon-muzigi.webm',
+  m4a: '/tarih/ses/fon-muzigi.m4a',
 } as const;
 
 const PREF = 'tarih-muzik';
