@@ -552,8 +552,12 @@ export function Mekan() {
         open={!!delHall}
         onOpenChange={(o) => !o && setDelHall(null)}
         title={`“${delHall?.name}” silinsin mi?`}
-        description="Salon boş; içinde raf yok."
-        confirmLabel="Salonu sil"
+        description={
+          delHall?.plan
+            ? 'Salon boş; içinde raf yok. Bu salon için çizdiğin 3B plan (dolaplar, gözler) da silinecek ve geri getirilemez.'
+            : 'Salon boş; içinde raf yok.'
+        }
+        confirmLabel={delHall?.plan ? 'Salonu ve planını sil' : 'Salonu sil'}
         danger
         onConfirm={async () => {
           const h = delHall!;

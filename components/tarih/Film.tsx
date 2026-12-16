@@ -422,6 +422,8 @@ export function Film() {
   useEffect(() => {
     const onVis = () => {
       if (document.hidden) {
+        // Sesi hemen kes: React'in yeniden çizimini beklemeden (telefon kilitlenince de)
+        musicRef.current?.set(false);
         setMusicForced(false);
         if (modeRef.current === 'playing') setMode('paused');
       }
@@ -547,6 +549,7 @@ export function Film() {
   // Telefonda yana kaydırma: sonraki / önceki sahne (dikey kaydırma olduğu gibi kalır)
   useEffect(() => {
     setupGsap();
+    let swiped = false;
     const obs = Observer.create({
       target: window,
       type: 'touch',
@@ -554,8 +557,24 @@ export function Film() {
       lockAxis: true,
       // Kapanış haritasındaki yer listesi yana kaydırılır; orada kaydırma sahne değiştirmesin
       ignore: '.atlas-list',
-      onLeft: () => step(1),
-      onRight: () => step(-1),
+      // Bir dokunuşta en çok bir sahne (H12): Observer her 48 px'te yeniden tetiklenir, 300 px'lik bir
+      // kaydırma 7 sahne atlatıyordu. Parmak kalkana dek ikinci adım yok.
+      onPress: () => {
+        swiped = false;
+      },
+      onRelease: () => {
+        swiped = false;
+      },
+      onLeft: () => {
+        if (swiped) return;
+        swiped = true;
+        step(1);
+      },
+      onRight: () => {
+        if (swiped) return;
+        swiped = true;
+        step(-1);
+      },
     });
     return () => obs.kill();
   }, [step]);

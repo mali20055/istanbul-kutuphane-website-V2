@@ -45,6 +45,12 @@ export class FilmMusic {
     const el = this.el;
     if (!el) return;
     cancelAnimationFrame(this.raf);
+    // Gizli sayfada requestAnimationFrame çalışmaz: söndürme hiç bitmez, pause() çağrılmazdı (H13).
+    if (typeof document !== 'undefined' && document.hidden) {
+      el.volume = Math.max(0, Math.min(1, to));
+      done?.();
+      return;
+    }
     const from = el.volume;
     const t0 = performance.now();
     const tick = (t: number) => {
