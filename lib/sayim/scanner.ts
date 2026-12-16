@@ -5,7 +5,10 @@
 
 export type Code = { format: string; value: string };
 
-type DetectorLike = { detect(source: HTMLVideoElement): Promise<{ format: string; rawValue: string }[]> };
+/** Canlı görüntü ya da çekilmiş fotoğraf (ImageBitmap, tuval). */
+export type DetectSource = HTMLVideoElement | ImageBitmap | HTMLCanvasElement;
+
+type DetectorLike = { detect(source: DetectSource): Promise<{ format: string; rawValue: string }[]> };
 type NativeCtor = {
   new (opts: { formats: string[] }): DetectorLike;
   getSupportedFormats(): Promise<string[]>;
@@ -14,7 +17,7 @@ type NativeCtor = {
 /** Kitap arkası (EAN-13/8, UPC-A) ve raf etiketi (QR). */
 const FORMATS = ['ean_13', 'ean_8', 'upc_a', 'qr_code'];
 
-export type Detector = { detect(v: HTMLVideoElement): Promise<Code[]>; native: boolean };
+export type Detector = { detect(v: DetectSource): Promise<Code[]>; native: boolean };
 
 let cached: Promise<Detector> | null = null;
 
@@ -26,7 +29,7 @@ export function createDetector(): Promise<Detector> {
         const supported = await Native.getSupportedFormats();
         if (supported.includes('ean_13')) {
           const d = new Native({ formats: FORMATS.filter((f) => supported.includes(f)) });
-          return { native: true, detect: async (v: HTMLVideoElement) => (await d.detect(v)).map((c) => ({ format: c.format, value: c.rawValue })) };
+          return { native: true, detect: async (v: DetectSource) => (await d.detect(v)).map((c) => ({ format: c.format, value: c.rawValue })) };
         }
       } catch {
         // desteklenmiyor: WASM'a düş
@@ -39,7 +42,7 @@ export function createDetector(): Promise<Detector> {
       },
     });
     const d = new m.BarcodeDetector({ formats: FORMATS as never });
-    return { native: false, detect: async (v: HTMLVideoElement) => (await d.detect(v)).map((c) => ({ format: c.format, value: c.rawValue })) };
+    return { native: false, detect: async (v: DetectSource) => (await d.detect(v as never)).map((c) => ({ format: c.format, value: c.rawValue })) };
   })().catch((e) => {
     cached = null;
     throw e;
@@ -57,20 +60,31 @@ export function cameraErrorKind(e: unknown): CameraErrorKind {
   return 'other';
 }
 
-/** Arka kamerayı açar; sürekli odak destekleniyorsa ister. */
-export async function openCamera(): Promise<MediaStream> {
-  if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('getUserMedia yok'), { name: 'NotFoundError' });
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: false,
-    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-  });
-  const track = stream.getVideoTracks()[0];
+// Kamerayı açmak: lib/camera/open.ts (doğru lens, K-54).
+
+/**
+ * Telefonun kendi kamerasıyla çekilmiş fotoğraftaki barkod (web kamerası netlemeyince yedek yol, K-54).
+ * Fotoğraf yan çekildiyse çizgiler dikey kalır: bulunamazsa 90° döndürülmüş hâli de denenir. ISBN önce gelir.
+ */
+export async function decodeImage(detector: Detector, file: Blob): Promise<Code[]> {
+  const bmp = await createImageBitmap(file);
   try {
-    await track?.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] });
-  } catch {
-    // odak ayarı desteklenmiyor: sorun değil
+    let codes = await detector.detect(bmp).catch(() => [] as Code[]);
+    if (!codes.length) {
+      const c = document.createElement('canvas');
+      c.width = bmp.height;
+      c.height = bmp.width;
+      const g = c.getContext('2d')!;
+      g.translate(c.width / 2, c.height / 2);
+      g.rotate(Math.PI / 2);
+      g.drawImage(bmp, -bmp.width / 2, -bmp.height / 2);
+      codes = await detector.detect(c).catch(() => [] as Code[]);
+    }
+    const isbnFirst = (c: Code) => (/^97[89]\d{10}$/.test(c.value) ? 0 : 1);
+    return [...codes].sort((a, b) => isbnFirst(a) - isbnFirst(b));
+  } finally {
+    bmp.close();
   }
-  return stream;
 }
 
 /** Fener (yalnız bazı Android telefonlarda). */

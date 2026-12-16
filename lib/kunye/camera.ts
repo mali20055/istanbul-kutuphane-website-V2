@@ -1,26 +1,10 @@
 'use client';
-// Künye fotoğrafı için kamera: barkoddan farklı olarak yüksek çözünürlük ister (küçük puntolu yazı okunacak).
-// Çekim: Chrome/Android'de ImageCapture.takePhoto (tam çözünürlük, flaş kapalı); olmazsa görüntü karesi.
+// Künye fotoğrafı çekimi: Chrome/Android'de ImageCapture.takePhoto (tam çözünürlük, flaş kapalı); olmazsa görüntü
+// karesi. Kamerayı açmak `lib/camera/open.ts`te (`openRearCamera('photo')`: doğru lens, 4K'ya dek; K-54).
 
 type PhotoCaps = { fillLightMode?: string[] };
 type ImageCaptureLike = { takePhoto(settings?: { fillLightMode?: string }): Promise<Blob>; getPhotoCapabilities?(): Promise<PhotoCaps> };
 type ImageCaptureCtor = new (track: MediaStreamTrack) => ImageCaptureLike;
-
-/** Arka kamera, olabilen en yüksek çözünürlükte (4K'ya dek); sürekli odak destekleniyorsa açılır. */
-export async function openPhotoCamera(): Promise<MediaStream> {
-  if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('getUserMedia yok'), { name: 'NotFoundError' });
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: false,
-    video: { facingMode: { ideal: 'environment' }, width: { ideal: 3840 }, height: { ideal: 2160 } },
-  });
-  const track = stream.getVideoTracks()[0];
-  try {
-    await track?.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] });
-  } catch {
-    // odak ayarı desteklenmiyor: sorun değil
-  }
-  return stream;
-}
 
 function grabFrame(video: HTMLVideoElement): HTMLCanvasElement {
   const c = document.createElement('canvas');
