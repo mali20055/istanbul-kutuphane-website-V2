@@ -25,6 +25,9 @@
   --color-line-strong: var(--line-strong);
   --color-input: var(--border-input);
   --color-focus: var(--focus);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-hi: var(--chart-hi);
 
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-serif: var(--font-eb-garamond), Georgia, serif;

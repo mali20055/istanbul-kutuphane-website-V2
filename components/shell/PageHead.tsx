@@ -25,6 +25,10 @@ export const WORDS = {
   duzenle: { text: 'تصحيح', lang: 'ota', translit: 'tashîh', gloss: 'düzeltme' },
   plan: { text: 'نقشه', lang: 'ota', translit: 'nakşe', gloss: 'çizim, plan, harita' },
   ayarlar: { text: 'تنظيمات', lang: 'ota', translit: 'tanzîmât', gloss: 'düzenlemeler' },
+  sahaf: { text: 'صحاف', lang: 'ota', translit: 'sahhâf', gloss: 'eski kitap satan' },
+  aranan: { text: 'مطلوب', lang: 'ota', translit: 'matlûb', gloss: 'istenen, aranan' },
+  veri: { text: 'تفتيش', lang: 'ota', translit: 'teftîş', gloss: 'denetleme, yoklama' },
+  istatistik: { text: 'احصائيات', lang: 'ota', translit: 'ihsâiyyât', gloss: 'sayımlar; istatistik' },
 } as const satisfies Record<string, OldWord>;
 
 /** Levhalar: Lorichs 1559 parçaları (scripts/make-plate.mjs) ve Vavassore planı. pos: mask-position. */
@@ -95,7 +99,8 @@ export function PageHead({ id, title, word, plate, lede, actions, back, size = '
           </Link>
         ) : null}
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-          <div className="min-w-0 flex-1">
+          {/* Taban 24rem: metin bundan daralacaksa düğmeler alt satıra iner (telefonda başlık harf harf kırılmasın) */}
+          <div className="min-w-0 flex-[1_1_24rem]">
             {word ? (
               <p className="page-head-word">
                 <span lang={word.lang} dir={word.lang === 'ota' ? 'rtl' : undefined} className="page-head-script">

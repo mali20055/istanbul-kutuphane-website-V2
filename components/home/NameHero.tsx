@@ -35,7 +35,10 @@ export function NameHero({ eyebrow, children }: { eyebrow: ReactNode; children?:
   const reduce = useReducedMotion();
   const fine = useFinePointer();
   const play = ceremony && !reduce;
-  const [phase, setPhase] = useState<Phase>(play ? 'greek' : 'done');
+  // Tören yoksa son hâl. Sunucuda çizilen sayfada karar hidrasyondan hemen sonra gelir (useCeremony, H16):
+  // evre bu yüzden play'den türetilir, ilk çizimde verilen bir başlangıç değerine bağlı kalmaz.
+  const [run, setPhase] = useState<Phase>('greek');
+  const phase: Phase = play ? run : 'done';
   const [story, setStory] = useState(false);
   const root = useRef<HTMLElement>(null);
   const latin = useRef<(HTMLSpanElement | null)[]>([]);

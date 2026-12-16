@@ -4,13 +4,15 @@
 import * as RD from '@radix-ui/react-dialog';
 import { useRouter } from 'next/navigation';
 import { needLibrary, useIsOwner } from '@/lib/auth/AuthProvider';
-import { useEffect, useRef, useState } from 'react';
-import { BookPlus, CornerDownLeft, Feather, History, Search, Shuffle, X } from 'lucide-react';
+import { useMemo, useEffect, useRef, useState } from 'react';
+import { BookmarkCheck, BookPlus, CornerDownLeft, Feather, History, ScanBarcode, Search, Shuffle, X } from 'lucide-react';
 import { booksStore } from '@/lib/books/store';
 import { useQuickSearch } from '@/lib/search/useQuickSearch';
 import { FinderResults, resultRowId } from './FinderResults';
 import { Semse } from '@/components/ornament/Semse';
 import { cn } from '@/lib/utils';
+import { useWishes } from '@/lib/wishlist/store';
+import { searchWishes } from '@/lib/wishlist/match';
 
 export const OPEN_FINDER_EVENT = 'kitaplik:bul';
 const RECENT_KEY = 'kitaplik:son-aramalar';
@@ -62,6 +64,9 @@ export function Finder() {
   const rows = r.empty ? 0 : r.total ? r.hits.length + 1 : r.descriptionOnly.length;
 
   const owner = useIsOwner();
+  // Sahip: aranan listesinde de bakılır (pencere açıkken dinlenir)
+  const wishes = useWishes(owner && open);
+  const wishMatches = useMemo(() => (owner ? searchWishes(wishes, q) : []), [owner, wishes, q]);
   const pick = (href: string) => {
     rememberSearch(q);
     setOpen(false);
@@ -70,6 +75,7 @@ export function Finder() {
 
   const actions = [
     ...(owner ? [{ icon: BookPlus, label: 'Yeni kitap ekle', hint: 'N', href: '/panel/ekle' }] : []),
+    { icon: ScanBarcode, label: 'Sahaf modu: barkodla bak', hint: '', href: '/sahaf' },
     { icon: Feather, label: 'Kâtibe bir konu sor', hint: 'G K', href: '/katip' },
     {
       icon: Shuffle,
@@ -184,7 +190,33 @@ export function Finder() {
                 </p>
               </div>
             ) : (
-              <FinderResults r={r} active={active} onHover={setActive} onPick={pick} prefix="bul" />
+              <>
+                {wishMatches.length > 0 && (
+                  <section aria-labelledby="bul-aranan" className="border-b border-line px-4 py-3 md:px-5">
+                    <h3 id="bul-aranan" className="t-eyebrow mb-1 flex items-center gap-2 text-gold">
+                      <BookmarkCheck className="h-3.5 w-3.5" aria-hidden /> Aranan listende
+                    </h3>
+                    <ul>
+                      {wishMatches.map((w) => (
+                        <li key={w.id} className="flex items-center gap-3 py-1">
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-serif text-[16px] text-ink">{w.title}</span>
+                            {w.author ? <span className="block truncate t-ui-s text-ink-2">{w.author}</span> : null}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => pick(`/panel/ekle?${new URLSearchParams(w.isbn ? { aranan: w.id, isbn: w.isbn } : { aranan: w.id })}`)}
+                            className="min-h-11 shrink-0 rounded-m border border-gold/60 px-3 font-sans text-[14px] font-bold text-gold hover:bg-gold/10"
+                          >
+                            Aldım
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                <FinderResults r={r} active={active} onHover={setActive} onPick={pick} prefix="bul" />
+              </>
             )}
           </div>
 

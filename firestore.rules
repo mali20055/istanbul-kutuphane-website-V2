@@ -20,6 +20,10 @@ service cloud.firestore {
       let d = request.resource.data;
       return d.title is string && d.title.size() > 0 && d.title.size() <= 500;
     }
+    function validWish() {
+      let d = request.resource.data;
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 500;
+    }
 
     match /books/{bookId} {
       allow read: if isOwner();
@@ -34,6 +38,10 @@ service cloud.firestore {
     match /halls/{id}          { allow read: if true; allow write: if isOwner(); }
     match /shelves/{id}        { allow read: if true; allow write: if isOwner(); }
     match /book_vectors/{id}   { allow read: if true; allow write: if isOwner(); }   // K-21: Kâtip vektörleri
+    match /wishlist/{id} {                                              // Ö2: aranan kitaplar, yalnız sahip
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && validWish();
+    }
 
     // Geri kalan her şey kapalı (debug_logs dahil).
     match /{document=**} { allow read, write: if false; }

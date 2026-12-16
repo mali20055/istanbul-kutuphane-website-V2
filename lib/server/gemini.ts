@@ -3,11 +3,13 @@ import { GoogleGenAI } from '@google/genai';
 import { HttpError } from './auth';
 
 let client: GoogleGenAI | null = null;
+const GEMINI_TIMEOUT_MS = 45_000;
 
 export function gemini() {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new HttpError(503, 'Kâtip yapılandırılmadı');
-  client ??= new GoogleGenAI({ apiKey });
+  // Zaman aşımı (H14): asılı kalan bir model çağrısı sunucu işlevini dakikalarca tutmasın.
+  client ??= new GoogleGenAI({ apiKey, httpOptions: { timeout: GEMINI_TIMEOUT_MS } });
   return client;
 }
 

@@ -3,12 +3,13 @@
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useMemo, useState } from 'react';
-import { ArrowRight, Clock, Printer, QrCode, ScanBarcode, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Camera, Clock, FlaskConical, Printer, QrCode, ScanBarcode, X } from 'lucide-react';
 import { useBooks, useHalls, useShelves, useShelvesMap, useSyncStatus } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { formatNumber } from '@/lib/format/number';
 import { shelfFromQr } from '@/lib/sayim/scanner';
+import { shelvesWithPhotos } from '@/lib/sayim/photo-session';
 import { useScanner } from './useScanner';
 import { ScanSession } from './ScanSession';
 import { Button, ButtonLink } from '@/components/ui/Button';
@@ -45,13 +46,23 @@ function QrScan({ onShelf, onClose }: { onShelf: (id: string) => void; onClose: 
   );
 }
 
-function Picker({ onPick }: { onPick: (id: string) => void }) {
+/** Raf seçimi. `photo`: fotoğrafla sayımın girişi (aynı liste, farklı yönlendirme ve açıklama). */
+export function Picker({ onPick, photo = false }: { onPick: (id: string) => void; photo?: boolean }) {
   const halls = useHalls();
   const shelves = useShelves();
   const books = useBooks();
   const status = useSyncStatus();
   const [qr, setQr] = useState(false);
   const [last] = useState(() => (typeof window === 'undefined' ? null : localStorage.getItem(LAST_KEY)));
+  // Bitmemiş fotoğraf oturumları (bu cihazda): rafın yanında "N fotoğraf" diye görünür
+  const [photos, setPhotos] = useState<Map<string, number>>(() => new Map());
+  useEffect(() => {
+    let alive = true;
+    void shelvesWithPhotos().then((m) => alive && setPhotos(m));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const stats = useMemo(() => {
     const m = new Map<string, { total: number; counted: number }>();
@@ -73,14 +84,31 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
   if (status.phase === 'ready' && shelves.length === 0) {
     return (
       <>
-      <PageHead id="sayim" title="Raf sayımı" word={WORDS.sayim} plate="fatih" inner="max-w-xl px-4" lede="Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır." />
+      <PageHead
+        id="sayim"
+        title={photo ? 'Fotoğrafla sayım' : 'Raf sayımı'}
+        word={WORDS.sayim}
+        plate="fatih"
+        inner="max-w-xl px-4"
+        lede={photo ? 'Rafı seç, kitapların künye sayfasını sırayla çek. Yapay zekâ okur, katalogla eşleştirir; sen onaylayınca yazılır.' : 'Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır.'}
+      />
       <div className="mx-auto max-w-xl px-4 pb-10">
         <EmptyState
           title="Önce rafları tanımla"
-          glyph={<ScanBarcode className="h-12 w-12" aria-hidden />}
-          action={<ButtonLink href="/mekan">Salon ve raf ekle</ButtonLink>}
+          glyph={photo ? <Camera className="h-12 w-12" aria-hidden /> : <ScanBarcode className="h-12 w-12" aria-hidden />}
+          action={
+            <>
+              <ButtonLink href="/mekan">Salon ve raf ekle</ButtonLink>
+              {photo && (
+                <ButtonLink href="/panel/sayim/fotograf/demo" variant="secondary" icon={<FlaskConical className="h-4 w-4" aria-hidden />}>
+                  Önce evdeki kitaplarla dene
+                </ButtonLink>
+              )}
+            </>
+          }
         >
           Sayım raf raf yapılır. Mekân sayfasında salonları ve rafları kodlarıyla (A-01, A-02…) ekle, sonra buraya dön.
+          {photo && ' Raf gerekmeyen bir deneme de yapabilirsin: evdeki kitaplarınla, kütüphaneye hiçbir şey yazmadan.'}
         </EmptyState>
       </div>
       </>
@@ -100,6 +128,7 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
           <span className="min-w-0 flex-1 truncate t-ui-s text-ink-2">
             {st?.counted ? `${formatNumber(st.counted)} sayıldı` : 'Henüz sayılmadı'}
             {s.pending.length > 0 && <span className="text-gold"> · {formatNumber(s.pending.length)} bekliyor</span>}
+            {(photos.get(s.id) ?? 0) > 0 && <span className="text-gold"> · {formatNumber(photos.get(s.id)!)} fotoğraf</span>}
             {s.label && <span className="text-muted"> · {s.label}</span>}
           </span>
           <ArrowRight className="h-4 w-4 shrink-0 text-muted" aria-hidden />
@@ -110,7 +139,18 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
 
   return (
     <>
-    <PageHead id="sayim" title="Raf sayımı" word={WORDS.sayim} plate="fatih" inner="max-w-xl px-4" lede="Hangi raftasın? Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır." />
+    <PageHead
+      id="sayim"
+      title={photo ? 'Fotoğrafla sayım' : 'Raf sayımı'}
+      word={WORDS.sayim}
+      plate="fatih"
+      inner="max-w-xl px-4"
+      lede={
+        photo
+          ? 'Barkodu olmayan ya da kaydında ISBN eksik kitaplar için: rafı seç, kitapların künye sayfasını sırayla çek. Yapay zekâ okur, katalogla eşleştirir; sen onaylayınca raf, sıra ve ISBN yazılır.'
+          : 'Hangi raftasın? Rafı seç, sonra kitapları soldan sağa okut. Raf ve sıra her kitaba kendiliğinden yazılır.'
+      }
+    />
     <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 pb-10">
 
       <div className="rounded-l border border-line bg-raised p-4">
@@ -147,6 +187,20 @@ function Picker({ onPick }: { onPick: (id: string) => void }) {
       )}
 
       <div className="flex flex-wrap gap-2">
+        {photo ? (
+          <>
+            <ButtonLink href="/panel/sayim/fotograf/demo" variant="secondary" size="s" icon={<FlaskConical className="h-4 w-4" aria-hidden />}>
+              Önce evdeki kitaplarla dene
+            </ButtonLink>
+            <ButtonLink href="/panel/sayim" variant="ghost" size="s" icon={<ScanBarcode className="h-4 w-4" aria-hidden />}>
+              Barkodla say
+            </ButtonLink>
+          </>
+        ) : (
+          <ButtonLink href="/panel/sayim/fotograf" variant="ghost" size="s" icon={<Camera className="h-4 w-4" aria-hidden />}>
+            Fotoğrafla say (barkodsuz kitaplar)
+          </ButtonLink>
+        )}
         <ButtonLink href="/panel/sayim/bekleyenler" variant="ghost" size="s" icon={<Clock className="h-4 w-4" aria-hidden />}>
           Eşleşme bekleyenler{pendingTotal > 0 && ` (${formatNumber(pendingTotal)})`}
         </ButtonLink>

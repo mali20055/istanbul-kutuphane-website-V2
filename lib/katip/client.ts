@@ -1,7 +1,7 @@
 'use client';
 // Kâtip istemcisi (ARCHITECTURE.md §9): genişlet → yerel aday seçimi → sunucuda seçim (akış).
 import { getBackend } from '@/lib/backend';
-import { booksStore } from '@/lib/books/store';
+import { booksStore, libraryMode } from '@/lib/books/store';
 import { ensureIndexed, getEngine } from '@/lib/search/index-store';
 import { tokenize } from '@/lib/search/tokenize';
 import type { Book } from '@/lib/books/schema';
@@ -11,7 +11,7 @@ import { cleanDescription, rrfMerge } from './vectors';
 
 export class KatipError extends Error {
   constructor(
-    public kind: 'offline' | 'unavailable' | 'auth' | 'limit' | 'other',
+    public kind: 'offline' | 'unavailable' | 'auth' | 'limit' | 'closed' | 'stale' | 'other',
     message: string,
   ) {
     super(message);
@@ -37,7 +37,9 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  */
 async function call(path: string, body: unknown, signal: AbortSignal | undefined, timeoutMs: number) {
   if (!navigator.onLine) throw new KatipError('offline', 'Çevrimdışısın');
-  const token = await (await getBackend()).idToken();
+  // Ziyaretçi belirteçsiz sorar (günlük sınırla, K-26): ziyaretçi kipinde arka uç (Firebase SDK) yüklenmez (Paket C).
+  // Kip henüz belli değilse (oturum açılıyor) eski yol: belirteç sorulur.
+  const token = libraryMode() === 'public' ? null : await (await getBackend()).idToken();
   for (let attempt = 0; ; attempt++) {
     const t = withTimeout(signal, timeoutMs);
     let res: Response;
@@ -55,7 +57,18 @@ async function call(path: string, body: unknown, signal: AbortSignal | undefined
       throw new KatipError('unavailable', 'Sunucuya ulaşılamadı');
     }
     if (!res.ok) t.done();
-    if (res.status === 401 || res.status === 403) throw new KatipError('auth', 'Oturum doğrulanamadı');
+    if (res.status === 403) {
+      // 403'ün üç anlamı var: Kâtip ziyaretçilere kapalı, soru bileti geçersiz (eski sayfa), başka siteden istek.
+      // Hepsine "oturum" demek yanlıştı (ziyaretçinin oturumu yok).
+      const msg = await res
+        .json()
+        .then((j: { error?: unknown }) => String(j?.error ?? ''))
+        .catch(() => '');
+      if (/kapal/i.test(msg)) throw new KatipError('closed', msg);
+      if (/bilet/i.test(msg)) throw new KatipError('stale', msg);
+      throw new KatipError('auth', 'Oturum doğrulanamadı');
+    }
+    if (res.status === 401) throw new KatipError('auth', 'Oturum doğrulanamadı');
     if (res.status === 429) throw new KatipError('limit', 'Çok fazla soru');
     if (res.status >= 500) {
       if (attempt === 0 && res.status !== 503) {
@@ -125,8 +138,8 @@ const ozet = (d: string) => {
 
 export const toCandidate = (b: Book): Candidate => ({ id: b.id, ad: b.title, yazar: b.author, yayinevi: b.publisher, yil: b.year, ozet: ozet(b.description) });
 
-export async function* pick(soru: string, books: Book[], signal?: AbortSignal, onceki?: string): AsyncGenerator<PickEvent> {
-  const { res, done } = await call('/api/katip/sec', { soru, onceki, adaylar: books.map(toCandidate) }, signal, 70_000);
+export async function* pick(soru: string, books: Book[], signal?: AbortSignal, onceki?: string, bilet?: string): AsyncGenerator<PickEvent> {
+  const { res, done } = await call('/api/katip/sec', { soru, onceki, bilet, adaylar: books.map(toCandidate) }, signal, 70_000);
   const parse = (line: string): PickEvent | null => {
     try {
       return JSON.parse(line) as PickEvent;

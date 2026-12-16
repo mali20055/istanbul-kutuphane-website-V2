@@ -7,17 +7,12 @@ import { spineColor } from '@/lib/books/color';
 import type { Book } from '@/lib/books/schema';
 import type { Shelf } from '@/lib/shelves/schema';
 import { normCode } from './model';
+import { spineWidth } from './spine';
+
+export { spineWidth };
 
 export type SpineInfo = { color: string; /** sırt kalınlığı, cm */ w: number; /** 3D'de yakından sırtta yazar (K-33) */ title?: string; author?: string };
 export type CellFill = { count: number; books: SpineInfo[] };
-
-/** Sırt kalınlığı: sayfa sayısından (≈ 0,006 cm/sayfa + kapak); bilinmiyorsa kimlikten sabit bir tahmin. */
-export function spineWidth(b: Pick<Book, 'id' | 'pages'>): number {
-  if (b.pages && b.pages > 0) return Math.min(7, Math.max(0.8, 0.5 + b.pages * 0.0062));
-  let h = 0;
-  for (const c of b.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return 1.8 + (h % 15) / 10;
-}
 
 export function usePlanFills() {
   const books = useBooks();

@@ -8,10 +8,21 @@ import {
   vector,
   writeBatch,
 } from 'firebase/firestore';
-import { deleteObject, getDownloadURL, getStorage, ref, uploadBytesResumable } from 'firebase/storage';
+// Storage SDK yalnız kapak yüklerken/silerken iner: ziyaretçi hiç indirmez (H25)
+const storageSdk = () => import('firebase/storage');
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { firebaseApp, firebaseAuth, firestore } from '@/lib/firebase/client';
-import { DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type WriteOp } from './types';
+import { CommitError, DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type CommitResult, type WriteOp } from './types';
+import { settleWithin, trackWrite } from './pending';
+
+/** Toplu yazma parça boyu (Firestore sınırı 500). */
+const BATCH = 450;
+/** Sunucu onayını en fazla bu kadar bekle; sonra yazma cihazda kuyrukta sayılır (H3). */
+const ACK_MS = 8000;
+/** Yükleme bu kadar süre hiç ilerlemezse takılmış sayılır ve yeniden denenir (H6). */
+const STALL_MS = 30_000;
+/** SDK'nın kendi iç yeniden deneme süresi (varsayılan 10 dk): bizim üç denememiz yeterli. */
+const SDK_RETRY_MS = 60_000;
 
 // İç içe düz nesnelerde de yer tutucular çevrilir (ör. raf belgesindeki `pending.{anahtar}` haritası;
 // merge ile Firestore iç içe haritaları alan alan birleştirir). Timestamp gibi sınıf örneklerine dokunulmaz.
@@ -26,7 +37,9 @@ function prepare(data: Record<string, unknown>): Record<string, unknown> {
 }
 
 async function uploadWithRetry(path: string, blob: Blob, contentType: string, onProgress?: (f: number) => void, signal?: AbortSignal) {
+  const { getDownloadURL, getStorage, ref, uploadBytesResumable } = await storageSdk();
   const storage = getStorage(firebaseApp());
+  storage.maxUploadRetryTime = SDK_RETRY_MS;
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     if (signal?.aborted) throw new DOMException('İptal edildi', 'AbortError');
@@ -34,10 +47,33 @@ async function uploadWithRetry(path: string, blob: Blob, contentType: string, on
       const task = uploadBytesResumable(ref(storage, path), blob, { contentType, cacheControl: 'public,max-age=31536000' });
       const onAbort = () => task.cancel();
       signal?.addEventListener('abort', onAbort, { once: true });
-      await new Promise<void>((resolve, reject) => {
-        task.on('state_changed', (s) => onProgress?.(s.bytesTransferred / Math.max(1, s.totalBytes)), reject, () => resolve());
-      });
-      signal?.removeEventListener('abort', onAbort);
+      // Bekçi: ilerleme durursa (lie-fi) görev iptal edilir, deneme hata sayılır. Yoksa söz dakikalarca asılı kalır.
+      let stalled = false;
+      let watchdog: ReturnType<typeof setTimeout> | undefined;
+      const arm = () => {
+        clearTimeout(watchdog);
+        watchdog = setTimeout(() => {
+          stalled = true;
+          task.cancel();
+        }, STALL_MS);
+      };
+      arm();
+      try {
+        await new Promise<void>((resolve, reject) => {
+          task.on(
+            'state_changed',
+            (s) => {
+              arm();
+              onProgress?.(s.bytesTransferred / Math.max(1, s.totalBytes));
+            },
+            (e) => reject(stalled ? Object.assign(new Error('Yükleme ilerlemiyor'), { code: 'storage/stalled' }) : e),
+            () => resolve(),
+          );
+        });
+      } finally {
+        clearTimeout(watchdog);
+        signal?.removeEventListener('abort', onAbort);
+      }
       return await getDownloadURL(task.snapshot.ref);
     } catch (e) {
       lastErr = e;
@@ -66,21 +102,40 @@ export const firestoreBackend: Backend = {
   newId(col) {
     return doc(collection(firestore(), col)).id;
   },
-  async commit(ops: WriteOp[]) {
-    // Firestore toplu yazma sınırı 500. Daha büyük işler parçalanır.
-    for (let i = 0; i < ops.length; i += 450) {
+  async commit(ops: WriteOp[]): Promise<CommitResult> {
+    // Firestore toplu yazma sınırı 500. Daha büyük işler 450'lik parçalara bölünür; her parça kendi içinde
+    // ya hep ya hiç yazılır.
+    let synced = true;
+    for (let i = 0; i < ops.length; i += BATCH) {
       const batch = writeBatch(firestore());
-      for (const op of ops.slice(i, i + 450)) {
+      for (const op of ops.slice(i, i + BATCH)) {
         const r = doc(firestore(), op.col, op.id);
         if (op.kind === 'delete') batch.delete(r);
         else batch.set(r, prepare(op.data), { merge: op.merge ?? true });
       }
-      // Çevrimdışıyken söz (promise) ancak sunucuya ulaşınca çözülür; yazma yerelde hemen görünür ve
-      // Firestore kuyruğa alır (PRODUCT.md §6). Bu yüzden çevrimdışıyken beklemeyiz.
+      // Söz (promise) ancak sunucu onaylayınca çözülür; yazma yerelde hemen görünür ve Firestore kuyruğa alır
+      // (PRODUCT.md §6). Çevrimdışıyken hiç, sinyal var ama veri gitmiyorsa (lie-fi) en fazla ACK_MS beklenir:
+      // sonra arayüz "cihaza kaydedildi" der ve devam eder (H3). Onay arkadan gelir, pending.ts sayar.
       const p = batch.commit();
-      if (typeof navigator === 'undefined' || navigator.onLine) await p;
-      else p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+      trackWrite(p);
+      const online = typeof navigator === 'undefined' || navigator.onLine;
+      if (!online || !synced) {
+        synced = false;
+        p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+        continue;
+      }
+      try {
+        if (!(await settleWithin(p, ACK_MS))) {
+          synced = false;
+          p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+        }
+      } catch (e) {
+        const code = (e as { code?: string }).code;
+        // Önceki parçalar yazıldı; bu ve sonrakiler yazılmadı (H24). Tek parçalı işte committed = 0.
+        throw new CommitError(e instanceof Error ? e.message : String(e), i, ops.length, code);
+      }
     }
+    return { synced };
   },
   async uploadCover(id, full, thumb, onProgress, signal) {
     let a = 0;
@@ -93,6 +148,7 @@ export const firestoreBackend: Backend = {
     return { imageUrl, thumbUrl, coverPath: `kapak_gorselleri/${id}.jpg` };
   },
   async deleteCover(id) {
+    const { deleteObject, getStorage, ref } = await storageSdk();
     const storage = getStorage(firebaseApp());
     await Promise.allSettled([
       deleteObject(ref(storage, `kapak_gorselleri/${id}.jpg`)),

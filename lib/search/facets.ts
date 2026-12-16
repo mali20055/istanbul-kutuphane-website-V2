@@ -2,16 +2,20 @@
 import type { Book, SizeClass } from '@/lib/books/schema';
 import { fold } from './fold';
 import { collator } from './sort';
+import { QUALITY_CHECKS, qualityMatch, type QualityKey } from '@/lib/quality/checks';
+
+const QUALITY_LABELS = Object.fromEntries(QUALITY_CHECKS.map((c) => [c.key, c.label])) as Record<QualityKey, string>;
 
 export const SMART = {
   'kapak-eksik': 'Kapak eksik',
   'raf-yok': 'Raf atanmamış',
   aciklamali: 'Açıklaması olan',
   'son-30': 'Son 30 günde eklenen',
+  ...QUALITY_LABELS,
 } as const;
 export type SmartKey = keyof typeof SMART;
-/** Bakım süzgeçleri: yalnız sahibe gösterilir (K-26). */
-export const OWNER_SMART: SmartKey[] = ['kapak-eksik', 'raf-yok'];
+/** Bakım süzgeçleri: yalnız sahibe gösterilir (K-26). Veri kalitesi denetimleri de burada (Ö6). */
+export const OWNER_SMART: SmartKey[] = ['kapak-eksik', 'raf-yok', ...QUALITY_CHECKS.map((c) => c.key)];
 
 /** Dönem kısayolları (yıl aralığı). 1928: harf devrimi; öncesi eski harfli baskılar. 1400 altı veri hatasıdır. */
 export const ERAS = [
@@ -71,6 +75,7 @@ export function smartMatch(b: Book, s: SmartKey, ctx: FilterContext) {
     case 'raf-yok': return !ctx.shelfIds.has(b.location);
     case 'aciklamali': return !!b.description;
     case 'son-30': return b.createdAt != null && ctx.now - b.createdAt <= 30 * 864e5;
+    default: return qualityMatch(b, s, ctx);
   }
 }
 

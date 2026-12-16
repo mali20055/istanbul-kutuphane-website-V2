@@ -2,6 +2,7 @@
 import { Type } from '@google/genai';
 import { bearerToken, HttpError, identify, isLiveToken, jsonError, limitQuestion } from '@/lib/server/auth';
 import { gemini, model, withRetry } from '@/lib/server/gemini';
+import { issueTicket, sameOrigin } from '@/lib/server/limits';
 import { embed, embedConfig, nearestBooks } from '@/lib/server/vectors';
 import type { Expansion } from '@/lib/katip/protocol';
 
@@ -29,8 +30,9 @@ Terimler kısa olsun; cümle yazma. Uydurma kitap adı yazma.`;
 export async function POST(req: Request) {
   try {
     // Herkese açık (K-26): ziyaretçi de sorar; sınırları ayrıdır.
+    if (!sameOrigin(req)) throw new HttpError(403, 'Başka siteden istek');
     const caller = await identify(req);
-    limitQuestion(caller);
+    await limitQuestion(caller);
     const body = (await req.json().catch(() => null)) as { soru?: unknown; onceki?: unknown } | null;
     const soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
     const onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';
@@ -74,6 +76,8 @@ export async function POST(req: Request) {
       yilAraligi: yilMin != null || yilMax != null ? { min: yilMin, max: yilMax } : null,
       genisletme: ok ? 'tamam' : 'hata',
       ...vec,
+      // Seçim adımı için bilet (ziyaretçide şart; H14)
+      bilet: issueTicket(soru),
     };
     return Response.json(out);
   } catch (e) {

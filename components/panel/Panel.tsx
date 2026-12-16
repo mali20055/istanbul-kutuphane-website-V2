@@ -4,17 +4,23 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookPlus, Box, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
+import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
-import { signOut } from '@/lib/auth/session';
+import { PendingWritesError, signOut } from '@/lib/auth/session';
+import { ConfirmDialog } from '@/components/ui/Dialog';
+import { toast } from 'sonner';
 import { download, stamp, toCsv, toJson } from '@/lib/export';
 import { catalogHref } from '@/lib/catalog/url-state';
+import { useFilterContext } from '@/lib/catalog/useCatalog';
 import { formatDateTime, formatNumber } from '@/lib/format/number';
 import { Button } from '@/components/ui/Button';
 import { PasswordForm, Section, Trash } from '@/components/settings/Settings';
 import { cn } from '@/lib/utils';
 import { PageHead, WORDS } from '@/components/shell/PageHead';
+import { BackupSection, useBackupDue } from './Backup';
+import { QUALITY_CHECKS, type QualityCheck } from '@/lib/quality/checks';
 
 function Row({ href, icon, title, desc, tone }: { href: string; icon: ReactNode; title: string; desc?: ReactNode; tone?: 'amber' }) {
   return (
@@ -83,13 +89,36 @@ export function Panel() {
   const shelves = useShelves();
   const shelvesMap = useShelvesMap();
   const [leaving, setLeaving] = useState(false);
-  const stats = useMemo(
-    () => ({
+  const [unsynced, setUnsynced] = useState(false);
+  const leave = async (force = false) => {
+    setLeaving(true);
+    try {
+      await signOut({ force });
+      router.replace('/');
+    } catch (e) {
+      setLeaving(false);
+      if (e instanceof PendingWritesError) setUnsynced(true);
+      else toast.error('Çıkış yapılamadı. Tekrar dene.');
+    }
+  };
+  const wishes = useWishes(true);
+  const wishStatus = useWishStatus();
+  const wishDesc =
+    wishStatus.phase === 'error'
+      ? 'Liste okunamadı (kurallar yayınlanmamış olabilir)'
+      : wishes.length
+        ? `${formatNumber(wishes.length)} kitap aranıyor · sahafta okutunca tanınır`
+        : 'Almak istediğin kitaplar; sahafta okutunca tanınır';
+  const backupDue = useBackupDue();
+  const ctx = useFilterContext();
+  const stats = useMemo(() => {
+    const suspect = QUALITY_CHECKS.filter((c) => c.kind === 'supheli');
+    return {
       missing: books.filter((b) => b.coverStatus === 'missing').length,
       noShelf: books.filter((b) => !shelvesMap.has(b.location)).length,
-    }),
-    [books, shelvesMap],
-  );
+      suspect: books.filter((b) => suspect.some((c) => (c.test as QualityCheck['test'])(b, ctx))).length,
+    };
+  }, [books, shelvesMap, ctx]);
 
   return (
     <>
@@ -104,12 +133,31 @@ export function Panel() {
     <div className="mx-auto max-w-2xl px-4 md:px-6">
 
       <ul className="mt-6 divide-y divide-line border-y border-line">
+        {backupDue?.due ? (
+          <Row
+            href="#yedek"
+            tone="amber"
+            icon={<DatabaseBackup className="h-5 w-5" aria-hidden />}
+            title={backupDue.days == null ? 'Tam yedek al' : `Son yedeğin üstünden ${formatNumber(backupDue.days)} gün geçti`}
+            desc="Kitapların tek bir JSON dosyası olarak bu cihaza iner"
+          />
+        ) : null}
         <Row href="/panel/ekle" icon={<BookPlus className="h-5 w-5" aria-hidden />} title="Kitap ekle" desc="Kapak fotoğrafı, künye, raf" />
+        <Row href="/panel/aranan" icon={<BookmarkPlus className="h-5 w-5" aria-hidden />} title="Aranan kitaplar" desc={wishDesc} />
+        <Row href="/sahaf" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Sahaf modu" desc="Barkodu okut: kitaplıkta var mı, aranan listende mi" />
         <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
+        <Row href="/panel/sayim/fotograf/demo" icon={<FlaskConical className="h-5 w-5" aria-hidden />} title="Fotoğrafla sayım (deneme)" desc="Evdeki kitaplarınla dene: künyeler gerçekten okunur, kütüphaneye hiçbir şey yazılmaz" />
         <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
         <Row href="/panel/plan/demo" icon={<PlayCircle className="h-5 w-5" aria-hidden />} title="Yerleştirme animasyonu (demo)" desc="Rastgele bir kitabı bir göze yerleştir, 3D'de nasıl canlandığını gör; hiçbir şey kaydedilmez" />
         <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
+        <Row
+          href="/panel/veri"
+          icon={<ClipboardCheck className="h-5 w-5" aria-hidden />}
+          title="Veri bakımı"
+          desc={stats.suspect ? `${formatNumber(stats.suspect)} şüpheli kayıt · eksikler, farklı yazımlar, çift kayıtlar` : 'Eksikler, farklı yazımlar, çift kayıtlar'}
+        />
+        <Row href="/istatistik#deger" icon={<ChartColumn className="h-5 w-5" aria-hidden />} title="İstatistik ve değer" desc="Konular, yıllar, raflar; alış toplamı ve güncel değer yalnız sana görünür" />
         {stats.missing ? (
           <Row href={catalogHref({ koleksiyon: 'tumu', akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
         ) : null}
@@ -129,7 +177,11 @@ export function Panel() {
         <Trash />
       </Section>
 
-      <Section title="Dışa aktar" desc="Tüm katalog, fiyatlar dahil. CSV Excel’de Türkçe karakterler bozulmadan açılır.">
+      <Section id="yedek" title="Yedek" desc="Firebase’deki kitapların sigortası: tek tıkla tam kopya.">
+        <BackupSection />
+      </Section>
+
+      <Section title="Dışa aktar" desc="Katalog listesi, fiyatlar dahil: tabloda okumak ya da başka yere aktarmak için. CSV Excel’de Türkçe karakterler bozulmadan açılır.">
         <div className="flex flex-wrap gap-3">
           <Button variant="secondary" icon={<Download className="h-4.5 w-4.5" aria-hidden />} onClick={() => download(`kitaplik-${stamp()}.csv`, toCsv(booksStore.all(), shelvesMap), 'text/csv;charset=utf-8')}>
             CSV indir
@@ -149,14 +201,22 @@ export function Panel() {
           variant="danger"
           loading={leaving}
           icon={<LogOut className="h-4.5 w-4.5" aria-hidden />}
-          onClick={async () => {
-            setLeaving(true);
-            await signOut();
-            router.replace('/');
-          }}
+          onClick={() => void leave()}
         >
           Çıkış yap
         </Button>
+        <ConfirmDialog
+          open={unsynced}
+          onOpenChange={setUnsynced}
+          title="Gönderilmemiş değişiklikler var"
+          description="Bu cihazda henüz kitaplığa ulaşmamış değişiklikler var. Şimdi çıkarsan bunlar kaybolur. Bağlantı gelince kendiliğinden gönderilirler; çıkmadan önce bağlantının gelmesini bekle."
+          confirmLabel="Yine de çık, değişiklikler silinsin"
+          danger
+          onConfirm={async () => {
+            setUnsynced(false);
+            await leave(true);
+          }}
+        />
         <p className="mt-2 t-ui-s text-muted">Çıkınca site bu cihazda ziyaretçi görünümüne döner; fiyatlı katalog önbelleği silinir.</p>
       </Section>
     </div>

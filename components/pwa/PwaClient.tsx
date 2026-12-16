@@ -70,6 +70,18 @@ export function PwaClient() {
     };
   }, []);
 
+  // Kalıcı depolama (H15): yoksa tarayıcı yer daralınca çevrimdışı kataloğu (IndexedDB) ve kapakları
+  // silebilir. Firefox bunu bir izin penceresiyle sorar; ziyaretçiyi rahatsız etmemek için yalnız sahip
+  // oturumunda ya da ana ekrana kurulmuş uygulamada istenir. Chrome/Safari sessizce karar verir.
+  useEffect(() => {
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches;
+    if (!(signedIn || standalone) || !navigator.storage?.persist) return;
+    void navigator.storage
+      .persisted()
+      .then((p) => (p ? true : navigator.storage.persist()))
+      .catch(() => {});
+  }, [signedIn]);
+
   useEffect(() => {
     if (!signedIn) return;
     const run = () => void processQueue();

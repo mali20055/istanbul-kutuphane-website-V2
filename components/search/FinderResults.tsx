@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpenText, Feather } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import type { QuickResult } from '@/lib/search/useQuickSearch';
-import { useShelvesMap } from '@/lib/books/store';
+import { booksStore, useShelvesMap } from '@/lib/books/store';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
 import { DEFAULT_COLLECTION, collectionName } from '@/lib/books/collections';
@@ -32,9 +32,29 @@ export function FinderResults({
   compact?: boolean;
 }) {
   const shelves = useShelvesMap();
+  const status = booksStore.useStatus();
+  const loaded = booksStore.useList().length > 0;
   const q = r.query.trim();
   const more = r.total - r.hits.length;
   const allIndex = r.hits.length;
+
+  // Katalog henüz gelmediyse ya da alınamadıysa "bulamadım" yanlış olur (H10): durum dürüstçe söylenir.
+  if (!r.total && !loaded && status.phase !== 'ready') {
+    const failed = status.phase === 'error';
+    return (
+      <div className="px-4 py-6 text-center md:px-6" role="status">
+        <p className="font-display text-[22px] font-semibold leading-tight text-ink">{failed ? 'Katalog yüklenemedi.' : 'Katalog hazırlanıyor…'}</p>
+        <p className="mx-auto mt-1.5 max-w-sm text-[15px] text-ink-2">
+          {failed ? 'Bu bir arama sonucu değil. Bağlantını kontrol edip tekrar dene.' : 'Kitaplar yükleniyor; arama birazdan sonuç verecek.'}
+        </p>
+        {failed ? (
+          <button type="button" onClick={() => booksStore.restart()} className="mt-4 inline-flex min-h-11 items-center rounded-m border border-gold/60 px-4 font-sans font-bold text-gold hover:bg-gold/10">
+            Tekrar dene
+          </button>
+        ) : null}
+      </div>
+    );
+  }
 
   if (!r.total) {
     return (

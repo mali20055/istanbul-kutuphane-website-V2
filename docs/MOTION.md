@@ -147,4 +147,11 @@ Uygulama içi ayar: Ayarlar → "Animasyonları azalt" (sistem ayarından bağı
 - Düşük güçlü cihaz sezgisi (`navigator.hardwareConcurrency <= 4` veya `deviceMemory <= 4`) → shader statik,
   3D eğim kapalı, Flip eşiği 20 karta düşer.
 - Sekme görünmezken (`visibilitychange`) döngüsel animasyonlar durur.
+- **Motion `LazyMotion` ile** (K-42): bileşenler `m.*`, özellik paketi (`domAnimation`; düzen animasyonu gereken
+  `/tarih` için `domMax`) ilk çizimden sonra ayrı parça olarak iner. Ana sayfanın sayacı kitaplıksız küçük bir kare döngüsü.
+- **Tören boyamadan önce karar verir** (K-50, H16): kabuk sunucuda çizildiği için başlık töreni hidrasyonu beklerse
+  yazı önce görünür, sonra silinip yeniden belirirdi. Bunun yerine `<head>`'deki satır içi betik ilk oturum açılışında
+  `<html data-intro="…">` koyar (`lib/motion/intro.ts`); CSS animasyonu `:root[data-intro^='baslik:']` seçicisiyle
+  boyamadan başlar, hidrasyon onu yeniden başlatmaz. Azaltılmış hareket (sistem ya da ayar) varsa betik işareti hiç
+  koymaz: son hâl doğrudan çizilir. Yeni bir tören eklerken aynı kalıp kullanılır; `useCeremony` `hydrated && play` döner.
 - Her imza an Chrome DevTools Performance'ta 4× CPU yavaşlatmada 60 fps'e yakın kalmalı. Faz 10'da ölçülür.

@@ -10,6 +10,7 @@ import type { Book } from '@/lib/books/schema';
 import type { Hall, Shelf } from '@/lib/shelves/schema';
 import { deleteHall, deleteShelf, reorder } from '@/lib/shelves/mutations';
 import { assignShelf } from '@/lib/books/mutations';
+import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { getEngine } from '@/lib/search/index-store';
 import { formatNumber } from '@/lib/format/number';
 import { catalogHref } from '@/lib/catalog/url-state';
@@ -69,13 +70,13 @@ function AddBooksDialog({ shelf, open, onOpenChange }: { shelf: Shelf; open: boo
           onClick={async () => {
             setBusy(true);
             try {
-              await assignShelf([...picked], shelf.id);
-              toast.success(`${formatNumber(picked.size)} kitap ${shelf.code} rafına atandı.`);
+              const r = await assignShelf([...picked], shelf.id);
+              toast.success(`${formatNumber(picked.size)} kitap ${shelf.code} rafına atandı.${syncNote(r)}`);
               setPicked(new Set());
               setQ('');
               onOpenChange(false);
-            } catch {
-              toast.error('Kaydedilemedi.');
+            } catch (e) {
+              toast.error(writeErrorMessage(e));
             } finally {
               setBusy(false);
             }
@@ -309,7 +310,7 @@ export function Mekan() {
     const j = i + dir;
     if (j < 0 || j >= ids.length) return;
     [ids[i], ids[j]] = [ids[j], ids[i]];
-    void reorder(col, ids);
+    reorder(col, ids).catch((e: unknown) => toast.error(writeErrorMessage(e)));
   };
 
   const shelfGrid = (h: Hall, hs: Shelf[], cls = 'p-4') => (
@@ -551,8 +552,12 @@ export function Mekan() {
         open={!!delHall}
         onOpenChange={(o) => !o && setDelHall(null)}
         title={`“${delHall?.name}” silinsin mi?`}
-        description="Salon boş; içinde raf yok."
-        confirmLabel="Salonu sil"
+        description={
+          delHall?.plan
+            ? 'Salon boş; içinde raf yok. Bu salon için çizdiğin 3B plan (dolaplar, gözler) da silinecek ve geri getirilemez.'
+            : 'Salon boş; içinde raf yok.'
+        }
+        confirmLabel={delHall?.plan ? 'Salonu ve planını sil' : 'Salonu sil'}
         danger
         onConfirm={async () => {
           const h = delHall!;

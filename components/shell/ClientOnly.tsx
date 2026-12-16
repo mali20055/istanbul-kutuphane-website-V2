@@ -1,7 +1,7 @@
 'use client';
-// Uygulama kabuğu yalnız tarayıcıda çizilir (K-26). Sayfalar eskiden AuthGate arkasında olduğu için zaten
-// istemcide çiziliyordu; tören animasyonları (sessionStorage), ayarlar (localStorage) ve veri tarayıcıdan gelir.
-// Sunucu çizimiyle uyuşmazlık (hydration hatası) olmasın diye ilk karede sakin bir yükleme ekranı gösterilir.
+// Yalnız tarayıcıda anlamlı parçalar için (kamera aracı, bağlantı şeritleri, Bul penceresi). Kabuk ve sayfalar
+// sunucuda çizilir (H16); burası sunucu çizimiyle uyuşmazlık (hydration hatası) olmasın diye ilk karede
+// verilen yedeği (fallback) gösterir.
 import { useSyncExternalStore, type ReactNode } from 'react';
 import { Semse } from '@/components/ornament/Semse';
 

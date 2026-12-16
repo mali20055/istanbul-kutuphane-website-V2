@@ -1,7 +1,7 @@
 // Veri arka ucu soyutlaması: canlı Firestore/Storage ile geliştirme fixture'ı aynı arayüzü sunar.
 // Bileşenler doğrudan Firebase'e değil, bu arayüze (lib/books/mutations.ts üzerinden) konuşur.
 
-export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves' | 'book_vectors' | 'books_public';
+export type CollectionName = 'books' | 'books_trash' | 'halls' | 'shelves' | 'book_vectors' | 'books_public' | 'wishlist';
 
 export type RawChange = { type: 'added' | 'modified' | 'removed'; id: string; data?: Record<string, unknown> };
 
@@ -36,11 +36,31 @@ export type UploadProgress = (fraction: number) => void;
 
 export type UploadedCover = { imageUrl: string; thumbUrl: string; coverPath: string };
 
+/**
+ * Yazmanın sonucu. `synced: false`: yazma cihazda kuyrukta (çevrimdışı ya da sunucu onayı süresinde gelmedi);
+ * Firestore bağlantı gelince kendisi gönderir. Arayüz bunu "kaydedildi" diye değil, dürüstçe bildirir (H3, H4).
+ */
+export type CommitResult = { synced: boolean };
+
+/** Çok parçalı yazmada bir parça reddedildi: önceki parçalar yazıldı, sonrakiler denenmedi (H24). */
+export class CommitError extends Error {
+  constructor(
+    message: string,
+    /** Yazılan (onaylanan) işlem sayısı. */
+    readonly committed: number,
+    readonly total: number,
+    readonly code?: string,
+  ) {
+    super(message);
+    this.name = 'CommitError';
+  }
+}
+
 export interface Backend {
   readonly kind: 'live' | 'emulator' | 'fixture';
   subscribe(col: CollectionName, onSnap: (s: RawSnapshot) => void, onError: (e: Error) => void): () => void;
   newId(col: CollectionName): string;
-  commit(ops: WriteOp[]): Promise<void>;
+  commit(ops: WriteOp[]): Promise<CommitResult>;
   uploadCover(id: string, full: Blob, thumb: Blob, onProgress?: UploadProgress, signal?: AbortSignal): Promise<UploadedCover>;
   deleteCover(id: string): Promise<void>;
   changePassword(oldPassword: string, newPassword: string): Promise<void>;

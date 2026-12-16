@@ -7,6 +7,7 @@ import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
 import { useHalls, useShelves } from '@/lib/books/store';
 import { assignShelf } from '@/lib/books/mutations';
+import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { formatNumber } from '@/lib/format/number';
 import { cn } from '@/lib/utils';
 
@@ -30,13 +31,13 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
   async function save() {
     setBusy(true);
     try {
-      await assignShelf(ids, picked);
+      const r = await assignShelf(ids, picked);
       const code = shelves.find((s) => s.id === picked)?.code;
-      toast.success(picked ? `${formatNumber(ids.length)} kitap ${code} rafına atandı.` : 'Raf bağı kaldırıldı.');
+      toast.success((picked ? `${formatNumber(ids.length)} kitap ${code} rafına atandı.` : 'Raf bağı kaldırıldı.') + syncNote(r));
       onOpenChange(false);
       onDone?.();
-    } catch {
-      toast.error('Kaydedilemedi. Bağlantını kontrol edip tekrar dene.');
+    } catch (e) {
+      toast.error(writeErrorMessage(e));
     } finally {
       setBusy(false);
     }

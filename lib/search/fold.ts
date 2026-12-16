@@ -4,11 +4,18 @@ const MAP: Record<string, string> = {
   Â: 'a', â: 'a', Î: 'i', î: 'i', Û: 'u', û: 'u',
 };
 
+// Harf → katlanmış biçim önbelleği. Dizin kurulurken en pahalı iş buydu (her harfte NFD + Unicode düzenli
+// ifadesi; telefonda ~565 ms, H19). Katalogdaki farklı harf sayısı birkaç yüzü geçmez.
+const CACHE = new Map<string, string>(Object.entries(MAP));
+const ASCII = /^[\x20-\x7e]$/;
+
 /** Tek karakteri katlar (sonuç boş veya birden fazla karakter olabilir: konum haritası için). */
 export function foldChar(ch: string): string {
-  const m = MAP[ch];
-  if (m) return m;
-  return ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const hit = CACHE.get(ch);
+  if (hit !== undefined) return hit;
+  const out = ASCII.test(ch) ? ch.toLowerCase() : ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  if (CACHE.size < 4096) CACHE.set(ch, out);
+  return out;
 }
 
 export function fold(s: string | null | undefined): string {

@@ -116,6 +116,7 @@ eklemede `createdAt: serverTimestamp()` ve `id`.
 | `isbn` | string | (Mevcut alan, hepsi boş.) Raf sayımında barkoddan doldurulur: yalnız rakam, 13 hane (ISBN-10 okunursa 13'e çevrilir), denetim hanesi doğrulanmış |
 | `shelfPos` | number | Raftaki sıra (soldan sağa, 1'den). Raf sayımı yazar; `location` değişince silinir (eski raftaki sıra anlamsız kalır) |
 | `collection` | string | **Koleksiyon anahtarı** (K-28): `istanbul`, `boyut`, `hasan-ali-yucel`, `ataturk`, `imaj` (adları `lib/books/collections.ts`). Her kitap tek koleksiyonda. Alan yoksa okuyucu `istanbul` sayar; mevcut kitaplara `scripts:set-collection` (M7) yazar. Etiketten (`tags`) ve konudan (`categories`) ayrıdır |
+| `notDuplicateOf` | string[] | **“Ayrı kitaplar” işareti** (K-48, Ö5): veri bakımında “bunlar çift değil” denen kayıtların kimlikleri, iki kayda da karşılıklı yazılır (merge). Olası çiftler listesi bu çiftleri bir daha önermez. Herkese açık kopyaya (`books_public`) girmez |
 
 ### Yeni koleksiyonlar
 ```
@@ -123,9 +124,12 @@ halls/{hallId}       { name, floor?, description?, color?, order, plan?, created
                      // plan: K-30 3D planı, JSON metni (lib/plan/model.ts); yoksa alan yok
 shelves/{shelfId}    { code: "A-03", hallId, label?, order, note?, createdAt, updatedAt,
                        pending?: { [anahtar]: { isbn, pos, at } } }   // sayımda okunup kitaba bağlanmamış barkodlar
-books_trash/{bookId} { ...silinen kitabın tam kopyası, deletedAt }
+books_trash/{bookId} { ...silinen kitabın tam kopyası, deletedAt, mergedInto? }
+                     // mergedInto: çift kayıt birleştirmesinde tutulan kaydın kimliği (K-48); geri yüklenince silinir
 books_public/p00…p15 { items: { [bookId]: herkese açık kayıt }, count }   // K-26: fiyatsız kopya
+wishlist/{id}        { title, author, publisher, year, isbn, note, createdAt, updatedAt }   // K-47: aranan kitaplar, yalnız sahip
 ```
+- `wishlist` (K-47, Ö2): almak istenen kitaplar. **Yalnız sahip** okur ve yazar (`firestore.rules`); ziyaretçi ve herkese açık kopya görmez. `isbn` 13 haneli tiresiz ya da boş. “Aldım” → kitap formu dolu açılır, kitap kaydedilince belge silinir (kitap verisine dokunmaz). Okuyucu `lib/wishlist/schema.ts`.
 - `books_public` (K-26): ziyaretçinin okuduğu kopya. Kayıtta yalnız `lib/books/public.ts` `PUBLIC_FIELDS` alanları (ad, yazar, yayınevi, yıl, sayfa, ebat, açıklama, ISBN, kapak alanları, `location`, `shelfPos`, konular, etiketler, tarihler milisaniye) ve vektörü varsa `hasEmbedding: true` bulunur. `purchase_price`, `current_value` ve bilinmeyen alanlar **asla** girmez. Kopyayı sahibin tarayıcısı `books`'tan üretir (`lib/books/public-sync.ts`); `books`'a yazmaz, parçayı `merge` olmadan bütün yazar (kendi ürettiği belge).
 - Silme = `books/{id}` → `books_trash/{id}` taşıma, tek `writeBatch` içinde. Geri yükleme tersi.
 - Raf silinirse: o raftaki kitapların `location`'ı boşaltılır (toplu, onaylı), raf silme engellenmez.
@@ -173,6 +177,38 @@ M1 ve M3 BÜYÜK HARF'i **değiştirmez**. Görüntüleme düzeni `formatTitle()
 
 - `scripts/backup.mjs`: tüm `books`, `halls`, `shelves`, `books_trash` → `.data/backups/firestore-<zaman>.json`.
   (Eski repodaki `backup-firestore.js` uyarlanır.)
-- Proje Blaze planında (`FIREBASE.md` §2), Firestore **zamanlanmış yedekleri** (günlük, 7 gün saklama)
-  açılması önerilir. Maliyeti çok düşüktür ama kullanıcı onayı gerekir.
+- **Panelden tam yedek** (K-45, Ö7): Panel → *Tam yedek* tek JSON indirir (`istanbul-kitapligi-yedek-<zaman>.json`,
+  `lib/backup/serialize.ts`). Biçim:
+  ```
+  { generatedAt, source: 'panel', format: 1,
+    collections: ['books','books_trash','halls','shelves','wishlist'], totalDocs, counts: {…},
+    missing: { [koleksiyon]: neden },   // okunamayan (ör. wishlist kuralı yayınlanmamışsa)
+    fromCache: [ … ],                   // sunucudan doğrulanamayıp cihaz önbelleğinden alınanlar
+    notes: [ … ], data: { [koleksiyon]: { [belgeId]: belge } } }
+  ```
+  Kitaplar **ham haliyle** (fiyatlar ve Android'den kalan bilinmeyen alanlar dahil). Firestore türleri
+  `{ __type: 'timestamp' | 'geopoint' | 'reference', … }` olarak yazılır; Kâtip vektörleri yedeğe girmez, yerine
+  `{ __type: 'vector', dimensions, omitted: true }` (yeniden üretilebilir, `book_vectors`'ta da duruyor). Son yedeğin
+  zamanı bu cihazda (`localStorage` `yedek:son`); 30 gün geçince panel hatırlatır.
+- Proje Blaze planında (`FIREBASE.md` §2), Firestore **zamanlanmış yedekleri** (günlük 7 gün, haftalık 14 haftaya dek
+  saklanır) açılması önerilir. Maliyeti çok düşüktür ama kullanıcı onayı gerekir (A-05). Adım adım tarif panelde
+  ve `FIREBASE.md`'de.
 - Kapaklar Storage'da. İsteğe bağlı: `scripts/backup-covers.mjs` ile yerel kopya.
+
+## 9. Ziyaretçi kataloğu yükü (`/api/katalog`, K-51)
+
+Ziyaretçi Firestore SDK'sı yüklemez; kataloğu bu uç noktadan tek JSON olarak alır.
+
+```
+GET /api/katalog  →  { v: 1, at: <ms>, books: { [id]: kayıt }, halls: { [id]: belge }, shelves: { [id]: belge } }
+Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=600, stale-if-error=86400
+```
+- `books`: `books_public` parçalarının (`p00…p15`) `items` alanları birleşmiş hali; kayıt biçimi aynen `books_public`
+  kaydı (fiyat yok, `PUBLIC_FIELDS`). `halls` ve `shelves` belgelerin tamamı (Firestore kurallarında zaten herkese açık).
+- Sunucu Firestore REST'i **kimliksiz** okur (`lib/server/public-catalog.ts`); kural değişikliği gerekmez. Zaman
+  damgaları ISO metne çevrilir (istemci okuyucuları zaten kabul ediyor), `bytes` alanları atlanır.
+- Önbellek: Vercel CDN'i 60 sn taze, 10 dk bayat sunar; Firestore hata verirse bir gün eski kopya. İstemci son
+  kopyayı Cache Storage'da (`kitaplik-katalog`) tutar, çevrimdışı açılışta onu gösterir (`lib/books/cdn-source.ts`).
+- Boyut (2.480 kitap, demo verisi): 1,6 MB ham, ~120 KB gzip. Sürüm (`v`) değişirse istemci eski kopyayı yok sayar.
+- Hata: kaynak yapılandırılmamışsa 503, Firestore okunamazsa 502 (ikisi de `no-store`). İstemci çevrim içiyken bu
+  yanıtı alır ve cihazda kopya yoksa o sayfa oturumu için Firebase SDK ile `books_public`'i okumaya döner (yedek yol).

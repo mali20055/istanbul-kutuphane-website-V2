@@ -55,6 +55,21 @@ export function CoverPicker({
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   const [src, setSrc] = useState<{ url: string; bmp: ImageBitmap } | null>(null);
+  // Form kırpma penceresi açıkken kapanırsa (geri tuşu) açılan görüntü bırakılır
+  const srcRef = useRef(src);
+  useEffect(() => {
+    srcRef.current = src;
+  }, [src]);
+  useEffect(
+    () => () => {
+      const s = srcRef.current;
+      if (s) {
+        URL.revokeObjectURL(s.url);
+        s.bmp.close();
+      }
+    },
+    [],
+  );
   const [busy, setBusy] = useState(false);
   const depth = useRef(0);
 
@@ -64,7 +79,14 @@ export function CoverPicker({
     try {
       const norm = await normalize(blob as File);
       const bmp = await decode(norm);
-      setSrc({ url: URL.createObjectURL(norm), bmp });
+      // Önceki (kırpılmamış) görüntü varsa bırakılır
+      setSrc((old) => {
+        if (old) {
+          URL.revokeObjectURL(old.url);
+          old.bmp.close();
+        }
+        return { url: URL.createObjectURL(norm), bmp };
+      });
     } catch (e) {
       toast.error(e instanceof ImageError ? e.message : 'Görsel açılamadı. Başka bir dosya dene.');
     } finally {

@@ -44,6 +44,8 @@ export function usePlate(ref: RefObject<HTMLElement | null>, files: PlateFiles |
     const start = async () => {
       const url = await pickPlate(files, el.clientWidth || window.innerWidth);
       const img = new Image();
+      // CSS maskesi dosyayı CORS kipinde ister; burada da öyle istenmezse aynı dosya iki kez iner (H17)
+      img.crossOrigin = 'anonymous';
       img.decoding = 'async';
       img.src = url;
       await img.decode().catch(() => {});

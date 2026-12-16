@@ -24,6 +24,7 @@ export default function manifest(): MetadataRoute.Manifest {
     shortcuts: [
       { name: 'Kitap Ekle', short_name: 'Ekle', url: '/panel/ekle?kaynak=kisayol', icons: [{ src: '/icons/sc-ekle.png', sizes: '96x96', type: 'image/png' }] },
       { name: 'Ara', short_name: 'Ara', url: '/katalog?ara=1', icons: [{ src: '/icons/sc-ara.png', sizes: '96x96', type: 'image/png' }] },
+      { name: 'Sahaf modu', short_name: 'Sahaf', url: '/sahaf', icons: [{ src: '/icons/sc-sahaf.png', sizes: '96x96', type: 'image/png' }] },
     ],
   };
 }

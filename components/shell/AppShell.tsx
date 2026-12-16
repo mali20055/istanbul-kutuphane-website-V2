@@ -1,6 +1,6 @@
 'use client';
 // Uygulama kabuğu: masaüstü üst çubuk / mobil başlık + alt sekmeler, çevrimdışı şeridi, kısayollar.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { TopBar } from './TopBar';
 import { MobileHeader } from './MobileHeader';
@@ -26,7 +26,7 @@ const SHORTCUTS: [string, string][] = [
   ['?', 'Bu listeyi aç'],
 ];
 
-const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih');
+const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih') || p.startsWith('/sahaf');
 
 const FILM_KEYS: [string, string][] = [
   ['Boşluk', 'Belgeseli oynat / duraklat'],
@@ -51,6 +51,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     : SHORTCUTS;
   const helpKeys = pathname.startsWith('/tarih') ? [...FILM_KEYS, ...shortcuts] : shortcuts;
   useSettingsEffect();
+
+  // İlk yüklemenin tören işareti (<html data-intro>, lib/motion/intro.ts) yalnız o sayfa için: başka sayfaya
+  // geçilince boyamadan önce kalkar, yeni sayfanın başlığı kendi kararını verir (useCeremony).
+  const firstPath = useRef(pathname);
+  useLayoutEffect(() => {
+    if (pathname !== firstPath.current) delete document.documentElement.dataset.intro;
+  }, [pathname]);
 
   useEffect(() => {
     const nav = (e: Event) => router.push((e as CustomEvent<string>).detail);
@@ -101,7 +108,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SyncErrorBanner />
       </ClientOnly>
       <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
-        {children}
+        {/* Sayfa en az bir ekran boyu: veri yüklenirken görünen altbilgi, içerik gelince aşağı itilmesin (CLS, H22) */}
+        {quiet(pathname) ? children : <div className="min-h-[100svh]">{children}</div>}
         {/* Künye: araç ekranlarında (Kâtip sohbeti, raf sayımı, 3D plan) değil, okunan sayfalarda */}
         {quiet(pathname) ? null : <Colophon />}
       </main>

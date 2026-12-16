@@ -12,7 +12,7 @@ export function MobileHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const owner = useIsOwner();
-  const deep = pathname.startsWith('/kitap/') || pathname.startsWith('/ayarlar') || pathname.startsWith('/panel/');
+  const deep = pathname.startsWith('/kitap/') || pathname.startsWith('/ayarlar') || pathname.startsWith('/panel/') || pathname.startsWith('/sahaf');
   const isHome = pathname === '/';
   return (
     <header data-chrome="mhead" className="safe-top sticky top-0 z-40 border-b border-line bg-raised lg:hidden">

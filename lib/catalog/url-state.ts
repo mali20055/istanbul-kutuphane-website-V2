@@ -17,8 +17,9 @@ export const catalogParsers = {
   q: parseAsString.withDefault('').withOptions({ history: 'replace' }),
   yazar: list,
   yayinevi: list,
-  yilmin: parseAsInteger,
-  yilmax: parseAsInteger,
+  // Yıl kutusuna yazılan her rakam tarayıcı geçmişine ayrı kayıt eklemesin (geri tuşu "1", "19", "198"… dolaşmasın)
+  yilmin: parseAsInteger.withOptions({ history: 'replace' }),
+  yilmax: parseAsInteger.withOptions({ history: 'replace' }),
   ebat: parseAsArrayOf(parseAsStringLiteral(SIZE_KEYS), ',').withDefault([]),
   raf: list,
   etiket: list,
@@ -60,7 +61,7 @@ export function useCatalogUrl() {
 }
 
 /** Başka sayfalardan kataloğa bağlantı üretir. */
-export function catalogHref(p: { koleksiyon?: string; q?: string; yazar?: string; yayinevi?: string; raf?: string; akilli?: SmartKey; etiket?: string; konu?: string; yilmin?: number; yilmax?: number; sira?: SortKey }) {
+export function catalogHref(p: { koleksiyon?: string; q?: string; yazar?: string; yayinevi?: string; raf?: string; akilli?: SmartKey; etiket?: string; konu?: string; ebat?: SizeClass; yilmin?: number; yilmax?: number; sira?: SortKey }) {
   const u = new URLSearchParams();
   for (const [k, v] of Object.entries(p)) if (v != null && v !== '') u.set(k, String(v));
   const s = u.toString();

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Download, Share, SquarePlus, X } from 'lucide-react';
 import { platform, useInstall } from '@/lib/pwa';
+import { useHydrated } from '@/lib/hooks/useHydrated';
 import { updateSettings, useSettings } from '@/lib/settings';
 import { Button } from '@/components/ui/Button';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
@@ -13,6 +14,9 @@ export function InstallCard({ always = false }: { always?: boolean }) {
   const s = useSettings();
   const [guide, setGuide] = useState(false);
   const [now] = useState(() => Date.now());
+  // Cihaz (iOS, Android, masaüstü) ve kurulum durumu yalnız tarayıcıda bilinir: sunucu çizimi boş (H16)
+  const hydrated = useHydrated();
+  if (!hydrated) return null;
   if (state === 'installed') return always ? <p className="text-[15px] text-ink-2">Uygulama bu cihaza kurulu.</p> : null;
   if (!always && s.installDismissedAt && now - s.installDismissedAt < 30 * 864e5) return null;
   const p = platform();

@@ -61,6 +61,8 @@ function OptionList({
 }) {
   const [q, setQ] = useState('');
   const [all, setAll] = useState(false);
+  // "Tümünü göster" 300'er açılır: 1.700 yazarı birden çizmek panelı ağırlaştırır, ama sessizce kesmek de yanlış.
+  const [cap, setCap] = useState(300);
   const fq = fold(q);
   const list = useMemo(() => {
     const sel = new Set(selected);
@@ -69,7 +71,8 @@ function OptionList({
     const chosen = selected.map((k) => filtered.find((o) => o.key === k) ?? { key: k, label: options.find((o) => o.key === k)?.label ?? k, count: 0 });
     return [...chosen.filter((o) => !fq || fold(o.label).includes(fq)), ...filtered.filter((o) => !sel.has(o.key))];
   }, [options, selected, fq]);
-  const shown = all || fq ? list.slice(0, 300) : list.slice(0, 8);
+  const shown = all || fq ? list.slice(0, cap) : list.slice(0, 8);
+  const rest = list.length - shown.length;
   if (!options.length && !selected.length) return <p className="px-1.5 t-ui-s text-muted">Bu sonuçlarda yok.</p>;
   return (
     <div>
@@ -88,12 +91,23 @@ function OptionList({
       {shown.map((o) => (
         <CheckRow key={o.key} label={format ? format(o.label) : o.label} count={o.count} checked={selected.includes(o.key)} onChange={() => onToggle(o.key)} />
       ))}
+      {(all || fq) && rest > 0 ? (
+        <button type="button" onClick={() => setCap((c) => c + 300)} className="mt-1 block min-h-10 px-1.5 t-ui-s font-bold text-gold">
+          {`${formatNumber(Math.min(300, rest))} tane daha göster (${formatNumber(rest)} kaldı)`}
+        </button>
+      ) : null}
       {!fq && list.length > 8 ? (
-        <button type="button" onClick={() => setAll((a) => !a)} className="mt-1 min-h-10 px-1.5 t-ui-s font-bold text-gold">
+        <button
+          type="button"
+          onClick={() => {
+            setAll((a) => !a);
+            setCap(300);
+          }}
+          className="mt-1 min-h-10 px-1.5 t-ui-s font-bold text-gold"
+        >
           {all ? 'Daha az göster' : `Tümünü göster (${formatNumber(list.length)})`}
         </button>
       ) : null}
-      {fq && list.length > 300 ? <p className="px-1.5 t-ui-s text-muted">İlk 300 gösteriliyor, aramayı daralt.</p> : null}
     </div>
   );
 }

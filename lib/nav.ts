@@ -11,7 +11,7 @@ export const NAV = [
 
 export function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
-  if (href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/kitap/');
+  if (href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/kitap/') || pathname.startsWith('/sahaf');
   if (href === '/mekan') return pathname.startsWith('/mekan') || pathname.startsWith('/panel/sayim');
   return pathname.startsWith(href);
 }
@@ -24,12 +24,17 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/panel/ekle')) return 'Kitap ekle';
   if (pathname.startsWith('/katip')) return 'Kütüphane Kâtibi';
   if (pathname.startsWith('/mekan')) return 'Kütüphane';
+  if (pathname.startsWith('/panel/sayim/fotograf/demo')) return 'Sayım denemesi';
   if (pathname.startsWith('/panel/sayim')) return 'Raf sayımı';
+  if (pathname.startsWith('/panel/aranan')) return 'Aranan kitaplar';
+  if (pathname.startsWith('/panel/veri')) return 'Veri bakımı';
   if (pathname.startsWith('/panel/plan/demo')) return 'Rafa yerleştirme';
   if (pathname.startsWith('/panel/plan')) return 'Kütüphane planı';
   if (pathname.startsWith('/panel')) return 'Yönetim paneli';
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';
   if (pathname.startsWith('/tarih')) return 'Şehrin Hikâyesi';
+  if (pathname.startsWith('/sahaf')) return 'Sahaf modu';
+  if (pathname.startsWith('/istatistik')) return 'İstatistik';
   return 'İstanbul Kitaplığı';
 }
 

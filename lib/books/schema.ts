@@ -131,10 +131,13 @@ function strArray(raw: Raw, key: string, coerced: BookField[], field: BookField)
  * Kısaltma noktaları ("M. ÂKİF") ve tek kelimelik "KOLLEKTİF" korunur.
  * Faz 5'te lib/format/splitAuthors ile genişletilecek; şimdilik arama ve filtre için yeterli.
  */
+/** Yazar ayraçları (virgül, tire, &, "ve"). Ad birleştirme aynı ayraçlarla böler, ayraçları korur. */
+export const AUTHOR_SEPARATOR = /\s*,\s*|\s+-\s+|\s*&\s*|\s+(?:ve|VE|Ve)\s+/;
+
 export function splitAuthors(author: string): string[] {
   if (!author) return [];
   return author
-    .split(/\s*,\s*|\s+-\s+|\s*&\s*|\s+(?:ve|VE|Ve)\s+/)
+    .split(AUTHOR_SEPARATOR)
     .map(cleanText)
     .filter(Boolean);
 }

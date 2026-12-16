@@ -23,6 +23,41 @@ export function tokenize(text: string): string[] {
 }
 
 /**
+ * İfade ve dışlama karşılaştırması için belirteç sırası: Roma rakamının karşılığı sona eklenmez, yerinde
+ * Arap rakamına çevrilir. Böylece "II. Abdülhamid" ile "2. Abdülhamid" aynı sırayı verir (H9).
+ */
+export function phraseTokens(text: string): string[] {
+  const out: string[] = [];
+  for (const w of words(text)) {
+    const parts = w.split(/['’-]+/).filter(Boolean);
+    out.push(...parts);
+    if (parts.length > 1) out.push(parts.join(''));
+  }
+  return out.map((t) => (ROMAN[t] ? String(ROMAN[t]) : t));
+}
+
+/** Raf kodunu karşılaştırma öbeklerine ayırır: harf ve rakam kümeleri, baştaki sıfırlar atılır.
+ * "A-03" → [a, 3], "A1-1" → [a, 1, 1], "a 3" → [a, 3]. */
+export function shelfGroups(code: string): string[] {
+  return (fold(code).match(/[a-z]+|\d+/g) ?? []).map((g) => (/^\d+$/.test(g) ? String(Number(g)) : g));
+}
+
+/** `raf:` süzgeci: sorgu öbekleri kodun başını tutmalı. Son öbek harfse önek olabilir; rakamsa tam olmalı
+ * ("raf:A-3" A-03'ü bulur, A-30'u bulmaz). */
+export function shelfMatches(code: string, query: string): boolean {
+  const c = shelfGroups(code);
+  const q = shelfGroups(query);
+  if (!q.length || q.length > c.length) return false;
+  for (let i = 0; i < q.length; i++) {
+    const last = i === q.length - 1;
+    if (c[i] === q[i]) continue;
+    if (last && /^[a-z]+$/.test(q[i]) && c[i].startsWith(q[i])) continue;
+    return false;
+  }
+  return true;
+}
+
+/**
  * Dizin belirteçleri: tokenize + bitişik kelime çiftlerinin birleşik hali ("Sultan Ahmet" → "sultanahmet",
  * "Boğaz İçi" → "bogazici"). Böylece kullanıcı bitişik yazınca ayrı yazılmış adı da bulur.
  */

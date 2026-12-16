@@ -71,7 +71,11 @@ korur.
 
 ## 5. Güvenlik kuralları (taslak; Faz 1'de `firestore.rules` ve `storage.rules` olarak repoya)
 
-> **12 Ara 2026, K-26:** Site herkese açık. Repodaki `firestore.rules` geçerli kaynaktır: `books_public`, `halls`, `shelves`, `book_vectors` herkese okunur (yazma sahibe), `books` ve `books_trash` yalnız sahibe. Aşağıdaki taslak tarihçe olarak duruyor. Yayın: `npm run rules:check` → `firebase deploy --only firestore:rules`.
+> **12 Ara 2026, K-26:** Site herkese açık. Repodaki `firestore.rules` geçerli kaynaktır: `books_public`, `halls`, `shelves`, `book_vectors` herkese okunur (yazma sahibe), `books` ve `books_trash` yalnız sahibe. Aşağıdaki taslak tarihçe olarak duruyor.
+>
+> **16 Ara 2026:** `wishlist` (aranan kitaplar, K-47) eklendi: **yalnız sahip** okur, yazar, siler; `validWish()` ad zorunlu, alan boyları sınırlı. Emülatör testi `tests/rules/` altında. **Yayın kullanıcıda**: kural yayınlanmadan panelde *Aranan kitaplar* “izin yok” der, tam yedekte `wishlist` “okunamadı” olarak işaretlenir; başka hiçbir şey etkilenmez.
+>
+> **Ziyaretçi kataloğu (K-51):** `/api/katalog` sunucusu `books_public`, `halls`, `shelves`'i Firestore REST ile **kimliksiz** okur. Bu, yukarıdaki “herkese okunur” kurallarının doğal sonucu; kural değişikliği gerekmez. Sunucuda servis hesabı yok. Yayın: `npm run rules:check` → `firebase deploy --only firestore:rules`.
 
 `OWNER_UID` Faz 1'de gerçek UID ile değiştirilir.
 
@@ -177,6 +181,8 @@ paket kayıtları konsolda kalabilir (zararsız).
 | `LIBRARY_OWNER_UID` | sunucu | Kâtip API'si belirteç doğrulamasında UID kontrolü |
 | `GEMINI_API_KEY` | **sadece sunucu** | Kâtip. Asla `NEXT_PUBLIC_` değil |
 | `GEMINI_MODEL` | sunucu | Güncel hızlı Gemini modeli, Faz 9'da Google'ın belgelerinden doğrulanır |
+| `GEMINI_KUNYE_MODEL` | sunucu | İsteğe bağlı. Fotoğrafla sayım ve “Künyeden doldur” için künye okuma modeli; boşsa `GEMINI_MODEL` (K-46, A-29) |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | **sadece sunucu** | İsteğe bağlı. Kâtip ziyaretçi sayacı sunucu örnekleri arasında paylaşılsın diye (K-44, A-27). Vercel KV adları (`KV_REST_API_URL`, `KV_REST_API_TOKEN`) da okunur. Boşsa bellekteki sayaç |
 | `GOOGLE_APPLICATION_CREDENTIALS` | sadece yerel scriptler | Servis hesabı JSON yolu |
 
 `.env.example` bu listeyle güncellenir (değerler boş).
@@ -192,4 +198,15 @@ paket kayıtları konsolda kalabilir (zararsız).
 - **Bütçe uyarısı:** Google Cloud Billing → Bütçeler → örn. aylık $5 uyarısı kurulması önerilir (kullanıcı yapar).
 - **Gemini:** Kâtip isteği başına birkaç bin token. Kişisel kullanımda aylık maliyet ihmal edilebilir,
   yine de API anahtarına kota sınırı konması önerilir.
-- **Zamanlanmış Firestore yedekleri:** depolama başına küçük ücret. Kullanıcı onayıyla açılır.
+- **Ziyaretçi kataloğu (K-51):** ziyaretçi artık Firestore'a bağlanmıyor; okumayı `/api/katalog` yapar. CDN'de
+  kopya tazeyken (60 sn) Firestore'a hiç gidilmez; süre dolunca gelen ilk istek arka planda bir kez okur:
+  16 `books_public` parçası + salon sayısı + raf sayısı kadar belge. Yani okuma sayısı ziyaretçi sayısına değil
+  dakikaya bağlı: bölge başına dakikada en çok bir yenileme. Önceden her ziyaretçi aynı belgeleri kendisi okuyordu.
+  Sahip değişmedi (gerçek zamanlı dinleyici, kalıcı önbellek).
+- **Künye okuma (K-46):** fotoğraf başına bir Gemini isteği (görsel + kısa yapılandırılmış çıktı). Saatte en çok
+  600 istek (yalnız sahip). Bir rafta 30–60 fotoğraf.
+- **Zamanlanmış Firestore yedekleri:** depolama başına küçük ücret. Kullanıcı onayıyla açılır (A-05).
+  Panel → *Tam yedek* altında adım adım tarif var; komut satırından:
+  `gcloud firestore backups schedules create --database='(default)' --recurrence=weekly --day-of-week=SUN --retention=14w`
+  (günlük yedek en çok 7 gün, haftalık en çok 14 hafta saklanır; kapakları kapsamaz.
+  Kaynak: https://firebase.google.com/docs/firestore/backups)

@@ -151,7 +151,7 @@ export function Katip() {
   const params = useSearchParams();
   const ex = useExamples(books);
   const [text, setText] = useState('');
-  // Bileşen useSearchParams yüzünden yalnız istemcide çizilir: depodan tembel okuma güvenli.
+  // Sayfa yalnız istemcide çizilir (app/(app)/katip/page.tsx, ClientOnly): depodan tembel okuma güvenli.
   const [turns, setTurns] = useState<Turn[]>(() => (typeof window === 'undefined' ? [] : loadTurns()));
   const [history, setHistory] = useState<string[]>(() => (typeof window === 'undefined' ? [] : loadHistory()));
   const abort = useRef<AbortController | null>(null);
@@ -215,7 +215,7 @@ export function Katip() {
       update({ phase: 'seciyor', terms: [...exp.anahtarKelimeler, ...exp.esAnlamlilar.slice(0, 4)], vektor: exp.vektor });
       const picks: { id: string; neden: string }[] = [];
       let failed = false;
-      for await (const ev of pick(q, cands, ac.signal, onceki)) {
+      for await (const ev of pick(q, cands, ac.signal, onceki, exp.bilet)) {
         if (ev.type === 'giris') update({ giris: ev.metin });
         else if (ev.type === 'oneri') {
           picks.push({ id: ev.id, neden: ev.neden });
@@ -233,9 +233,13 @@ export function Katip() {
           ? 'Çevrimdışısın. Kâtip çevrimiçi olunca yanıt verir; şimdilik yerel arama sonuçları:'
           : kind === 'limit'
             ? 'Kâtibin soru sınırı doldu (saatlik ya da günlük). Biraz sonra tekrar dene; bu arada yerel arama sonuçları:'
-            : kind === 'auth'
-              ? 'Oturum doğrulanamadı. Çıkış yapıp yeniden girmen gerekebilir. Yerel arama sonuçları:'
-              : 'Kâtibe şu an ulaşılamıyor. Yerel arama sonuçları gerekçesiz gösteriliyor.';
+            : kind === 'closed'
+              ? 'Kâtip şu an ziyaretçilere kapalı. Yerel arama sonuçları:'
+              : kind === 'stale'
+                ? 'Sayfa eski kalmış; yenileyip tekrar sor. Şimdilik yerel arama sonuçları:'
+                : kind === 'auth'
+                  ? 'Oturum doğrulanamadı. Çıkış yapıp yeniden girmen gerekebilir. Yerel arama sonuçları:'
+                  : 'Kâtibe şu an ulaşılamıyor. Yerel arama sonuçları gerekçesiz gösteriliyor.';
       setTurns((ts) => ts.map((t) => (t.id === id ? { ...t, phase: 'hata', note, local: t.picks.length ? [] : cands.slice(0, 24).map((b) => b.id) } : t)));
     }
   }

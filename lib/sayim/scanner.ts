@@ -87,6 +87,19 @@ export async function setTorch(stream: MediaStream | null, on: boolean) {
 
 /** Kısa onay sesi ve titreşim. `kind`: başarı (tiz), dikkat (pes, iki kez). */
 let audio: AudioContext | null = null;
+
+/**
+ * iPhone'da ses bağlamı ancak bir dokunuşun içinde açılır/sürdürülür; okutma bir dokunuş olmadığından bip
+ * hiç çalmıyordu. Sayım ekranındaki ilk dokunuşta çağrılır.
+ */
+export function primeAudio() {
+  try {
+    audio ??= new AudioContext();
+    if (audio.state === 'suspended') void audio.resume();
+  } catch {
+    // ses yok
+  }
+}
 export function feedback(kind: 'ok' | 'attention' | 'same', sound: boolean) {
   try {
     navigator.vibrate?.(kind === 'ok' ? 35 : kind === 'same' ? [20, 60, 20] : [60, 80, 60]);
@@ -96,6 +109,7 @@ export function feedback(kind: 'ok' | 'attention' | 'same', sound: boolean) {
   if (!sound) return;
   try {
     audio ??= new AudioContext();
+    if (audio.state === 'suspended') void audio.resume().catch(() => {});
     const tones = kind === 'ok' ? [1320] : kind === 'same' ? [990, 990] : [520, 390];
     tones.forEach((f, i) => {
       const o = audio!.createOscillator();

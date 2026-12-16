@@ -2,7 +2,7 @@
 // Raf sayımı yazmaları. Kitapta YALNIZCA isbn, location (raf kimliği), shelfPos ve updatedAt yazılır (merge);
 // diğer alanlara dokunulmaz. Her yerleştirme geri alınabilir: önceki ham değerler saklanır.
 import { getBackend } from '@/lib/backend';
-import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
+import { DELETE_FIELD, SERVER_TIME, type CommitResult, type WriteOp } from '@/lib/backend/types';
 import { booksStore, shelvesStore } from '@/lib/books/store';
 import { isbnKey } from '@/lib/isbn';
 
@@ -44,15 +44,25 @@ function placeOp(bookId: string, shelfId: string, pos: number, isbn: string | nu
 
 /**
  * Kitabı rafa (ve sıraya) yerleştirir; ISBN verilmişse onu da yazar.
- * Geri alma kaydı hemen döner; `saved` sunucu onayında çözülür. Sayım ekranı onu beklemez (zayıf sinyalde
- * okutma yavaşlamasın): yazma yerelde anında görünür, hata olursa satır "kaydedilemedi" olur.
+ * Geri alma kaydı hemen döner; `saved` sunucu onayında (ya da onay gecikirse "cihazda kuyrukta" sonucuyla)
+ * çözülür. Sayım ekranı onu beklemez (zayıf sinyalde okutma yavaşlamasın): yazma yerelde anında görünür,
+ * hata olursa satır "kaydedilemedi" olur.
  */
-export function placeBook(bookId: string, shelfId: string, pos: number, isbn: string | null, pendingKey?: string): { placement: Placement; saved: Promise<void> } {
+export function placeBook(bookId: string, shelfId: string, pos: number, isbn: string | null, pendingKey?: string): { placement: Placement; saved: Promise<CommitResult> } {
   const placement: Placement = { bookId, shelfId, pos, isbn, prev: snapshot(bookId) };
   const ops: WriteOp[] = [placeOp(bookId, shelfId, pos, isbn)];
   if (pendingKey) ops.push(pendingOp(shelfId, pendingKey, DELETE_FIELD));
   const saved = getBackend().then((b) => b.commit(ops));
   return { placement, saved };
+}
+
+/**
+ * Yerleştirme hâlâ kitabın son durumu mu? Kitap o zamandan beri başka rafa ya da sıraya konduysa geri alma
+ * o sonraki işlemi bozar (bayat geri alma): o zaman geri alınmaz.
+ */
+export function placementIsCurrent(p: Placement): boolean {
+  const b = booksStore.get(p.bookId);
+  return !!b && b.location === p.shelfId && b.shelfPos === p.pos;
 }
 
 /** Yerleştirmeyi geri alır: üç alan eski hâline döner (önceden yoksa silinir). */
@@ -69,7 +79,7 @@ function pendingOp(shelfId: string, key: string, value: unknown): WriteOp {
 const newKey = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** Eşleşmeyen okutmayı rafın bekleme listesine yazar (sırası ayrılır, kitap sonra eşleştirilir). */
-export function addPending(shelfId: string, isbn: string, pos: number | null): { key: string; saved: Promise<void> } {
+export function addPending(shelfId: string, isbn: string, pos: number | null): { key: string; saved: Promise<CommitResult> } {
   const key = newKey();
   const saved = getBackend().then((b) => b.commit([pendingOp(shelfId, key, { isbn, pos, at: SERVER_TIME })]));
   return { key, saved };
@@ -82,4 +92,34 @@ export async function dropPending(shelfId: string, key: string) {
 /** Bu ISBN'i (13 haneli kanonik) kayıtlı kitaplar: aynı kitabın birden çok nüshası olabilir. */
 export function findByIsbn(isbn: string) {
   return booksStore.all().filter((b) => b.isbn && isbnKey(b.isbn) === isbn);
+}
+
+export type PlaceItem = { bookId: string; pos: number; isbn: string | null };
+
+/**
+ * Fotoğrafla sayımın toplu kaydı: bütün kitaplar tek yazmada (≤450'lik parçalar) rafa ve sıraya konur.
+ * Her kitabın önceki alanları saklanır; `undoMany` hepsini birlikte geri alır.
+ */
+export function placeMany(shelfId: string, items: PlaceItem[]): { placements: Placement[]; saved: Promise<CommitResult> } {
+  const seen = new Set<string>();
+  for (const it of items) {
+    if (seen.has(it.bookId)) throw new Error('Aynı kitap iki kez seçilmiş');
+    seen.add(it.bookId);
+  }
+  const placements = items.map<Placement>((it) => ({ bookId: it.bookId, shelfId, pos: it.pos, isbn: it.isbn, prev: snapshot(it.bookId) }));
+  const ops = items.map((it) => placeOp(it.bookId, shelfId, it.pos, it.isbn));
+  const saved = getBackend().then((b) => b.commit(ops));
+  return { placements, saved };
+}
+
+/** Toplu geri alma: o zamandan beri başka yere konmuş kitaplar atlanır (bayat geri alma). */
+export async function undoMany(placements: Placement[]): Promise<{ undone: number; skipped: number }> {
+  const current = placements.filter(placementIsCurrent);
+  const ops: WriteOp[] = current.map((p) => {
+    const data: Record<string, unknown> = { updatedAt: SERVER_TIME };
+    for (const k of TRACKED) data[k] = p.prev.absent.includes(k) ? DELETE_FIELD : p.prev[k];
+    return { kind: 'set', col: 'books', id: p.bookId, data, merge: true };
+  });
+  if (ops.length) await (await getBackend()).commit(ops);
+  return { undone: current.length, skipped: placements.length - current.length };
 }

@@ -4,25 +4,25 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, BookX, Copy, Flashlight, Keyboard, RotateCcw, ScanBarcode, TriangleAlert, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, BookX, Camera, Copy, Flashlight, Keyboard, RotateCcw, ScanBarcode, TriangleAlert, Volume2, VolumeX } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { booksStore, useBooksMap, useHalls, useShelvesMap } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { checkIsbn, formatIsbn, isbnKey, ISBN_REASON } from '@/lib/isbn';
-import { addPending, dropPending, findByIsbn, nextPos, placeBook, undoPlacement, type Placement } from '@/lib/sayim/mutations';
-import { feedback, shelfFromQr, type Code } from '@/lib/sayim/scanner';
+import { addPending, dropPending, findByIsbn, nextPos, placeBook, placementIsCurrent, undoPlacement, type Placement } from '@/lib/sayim/mutations';
+import { feedback, primeAudio, shelfFromQr, type Code } from '@/lib/sayim/scanner';
 import { formatNumber } from '@/lib/format/number';
 import { useScanner } from './useScanner';
 import { MatchSheet, type MatchRequest } from './MatchSheet';
 import { IsbnClash } from './IsbnClash';
+import { ManualIsbn } from './ManualIsbn';
 import { CameraView } from './CameraView';
 import { Button, IconButton } from '@/components/ui/Button';
-import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { Cover } from '@/components/book/Cover';
 import { useDisplay } from '@/components/book/Text';
 import { cn } from '@/lib/utils';
 
-type Status = 'placed' | 'moved' | 'same' | 'pending' | 'undone' | 'error';
+type Status = 'placed' | 'moved' | 'same' | 'pending' | 'resolved' | 'undone' | 'error';
 export type LogItem = {
   id: string;
   at: number;
@@ -34,6 +34,8 @@ export type LogItem = {
   placement?: Placement;
   pendingKey?: string;
   saving?: boolean;
+  /** Yazma cihazda kuyrukta: sunucu onayı gelmedi, bağlantı gelince gönderilecek (H4). */
+  queued?: boolean;
 };
 
 const SOUND_KEY = 'sayim:ses';
@@ -64,6 +66,7 @@ function LogRow({ item, book, shelvesCode, onUndo, onOtherCopy, onResolve }: {
     moved: `${item.fromShelf ?? 'Başka raf'}’den taşındı`,
     same: 'Zaten bu rafta',
     pending: 'Eşleşme bekliyor',
+    resolved: 'Bekleyenlerde eşleştirildi',
     undone: 'Geri alındı',
     error: 'Kaydedilemedi',
   };
@@ -80,6 +83,7 @@ function LogRow({ item, book, shelvesCode, onUndo, onOtherCopy, onResolve }: {
         </p>
         <p className={cn('flex items-center gap-1 truncate t-ui-s', tone)}>
           {item.saving ? 'Kaydediliyor…' : label[item.status]}
+          {!item.saving && item.queued && item.status !== 'undone' && item.status !== 'error' ? <span className="text-amber"> · cihazda, gönderilecek</span> : null}
           {item.status !== 'pending' && item.status !== 'undone' && item.pos != null && <span className="text-muted"> · {shelvesCode} · {item.pos}</span>}
         </p>
       </div>
@@ -102,62 +106,6 @@ function LogRow({ item, book, shelvesCode, onUndo, onOtherCopy, onResolve }: {
   );
 }
 
-function ManualIsbn({ open, onClose, onSubmit }: { open: boolean; onClose: () => void; onSubmit: (isbn: string) => void }) {
-  const [v, setV] = useState('');
-  const [err, setErr] = useState<string | null>(null);
-  const submit = () => {
-    const c = checkIsbn(v);
-    if (!c.ok) {
-      setErr(ISBN_REASON[c.reason]);
-      return;
-    }
-    setV('');
-    setErr(null);
-    onSubmit(c.isbn);
-  };
-  return (
-    <ResponsiveDialog
-      open={open}
-      onOpenChange={(o) => !o && onClose()}
-      title="ISBN'i yaz"
-      description="Barkod okunmuyorsa kitabın arkasındaki ya da künye sayfasındaki numarayı gir."
-      footer={
-        <Button className="w-full" onClick={submit}>
-          Devam
-        </Button>
-      }
-    >
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-      >
-        <input
-          autoFocus
-          inputMode="numeric"
-          autoComplete="off"
-          aria-label="ISBN"
-          aria-invalid={!!err}
-          aria-describedby={err ? 'isbn-hata' : undefined}
-          value={v}
-          onChange={(e) => {
-            setV(e.target.value);
-            setErr(null);
-          }}
-          placeholder="978…"
-          className="h-12 w-full rounded-m border border-input bg-raised px-3 text-[18px] tracking-wider text-ink tabular-nums focus:border-gold focus:outline-none"
-        />
-        {err && (
-          <p id="isbn-hata" className="mt-2 t-ui-s text-coral">
-            {err}
-          </p>
-        )}
-      </form>
-    </ResponsiveDialog>
-  );
-}
-
 export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchShelf: (id: string) => void }) {
   const books = useBooksMap();
   const shelves = useShelvesMap();
@@ -165,6 +113,16 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
   const hall = halls.find((h) => h.id === shelf.hallId);
   const [log, setLog] = useState<LogItem[]>(() => (typeof window === 'undefined' ? [] : loadLog(shelf.id)));
   const [match, setMatch] = useState<MatchRequest | null>(null);
+  // iPhone: bip sesi için ses bağlamı ilk dokunuşta açılır
+  useEffect(() => {
+    const on = () => primeAudio();
+    window.addEventListener('pointerdown', on, { once: true });
+    window.addEventListener('keydown', on, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', on);
+      window.removeEventListener('keydown', on);
+    };
+  }, []);
   const [manual, setManual] = useState(false);
   const [clash, setClash] = useState<{ book: Book; req: MatchRequest } | null>(null);
   const [flash, setFlash] = useState<{ kind: 'ok' | 'attention' | 'same'; n: number } | null>(null);
@@ -209,7 +167,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     else push(item);
     signal('ok');
     saved.then(
-      () => patch(id, { saving: false }),
+      (r) => patch(id, { saving: false, queued: !r.synced }),
       () => {
         patch(id, { saving: false, status: 'error' });
         signal('attention');
@@ -258,7 +216,8 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     handleIsbn(check.isbn);
   };
 
-  const scanner = useScanner({ active: true, paused: !!match || manual, onCode });
+  // Pencere açıkken (eşleştirme, elle ISBN, ISBN çakışması) okutma durur: arkada başka kitap okunmasın
+  const scanner = useScanner({ active: true, paused: !!match || manual || !!clash, onCode });
 
   const onPick = (book: Book) => {
     const req = match;
@@ -280,12 +239,16 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     const id = uid();
     push({ id, at: Date.now(), status: 'pending', isbn: req.isbn, pos, pendingKey: key, saving: true });
     saved.then(
-      () => patch(id, { saving: false }),
+      (r) => patch(id, { saving: false, queued: !r.synced }),
       () => patch(id, { saving: false, status: 'error' }),
     );
   };
 
   const undo = async (item: LogItem) => {
+    if (item.placement && !placementIsCurrent(item.placement)) {
+      toast.error('Bu kitap o zamandan beri başka bir yere konmuş. Geri almak o işlemi bozar; gerekirse kitabın sayfasından düzelt.');
+      return;
+    }
     try {
       if (item.status === 'pending' && item.pendingKey) await dropPending(shelf.id, item.pendingKey);
       else if (item.placement) await undoPlacement(item.placement);
@@ -308,6 +271,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
         }[scanner.state.kind]
       : null;
 
+  const pendingNow = new Set((shelves.get(shelf.id) ?? shelf).pending.map((p) => p.key));
   const onShelf = [...books.values()].filter((b) => b.location === shelf.id);
   const counted = onShelf.filter((b) => b.shelfPos != null).length;
   // Yerel yazma anında depoya yansır; kayıttaki son sıra ise yazma yansımadan önceki anı kapatır.
@@ -328,6 +292,14 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
             <Flashlight className={cn('h-5 w-5', scanner.torch.on && 'text-gold')} aria-hidden />
           </IconButton>
         )}
+        <Link
+          href={`/panel/sayim/fotograf?raf=${encodeURIComponent(shelf.id)}`}
+          className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-card hover:text-ink"
+          aria-label="Fotoğrafla say (barkodsuz kitaplar)"
+          title="Fotoğrafla say (barkodsuz kitaplar)"
+        >
+          <Camera className="h-5 w-5" aria-hidden />
+        </Link>
         <IconButton
           label={sound ? 'Sesi kapat' : 'Sesi aç'}
           aria-pressed={sound}
@@ -376,7 +348,11 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
           </div>
         ) : (
           <ul className="divide-y divide-line">
-            {log.map((item) => (
+              {log.map((raw) => {
+              // Bekleyen okutma başka yerde (Bekleyenler ekranı, başka cihaz) eşleştirildiyse satır bayat kalmasın
+              const item: LogItem =
+                raw.status === 'pending' && !raw.saving && raw.pendingKey && !pendingNow.has(raw.pendingKey) ? { ...raw, status: 'resolved' } : raw;
+              return (
               <LogRow
                 key={item.id}
                 item={item}
@@ -389,7 +365,8 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
                   setMatch({ isbn: item.isbn, exclude: findByIsbn(item.isbn ?? '').map((b) => b.id), shelfId: shelf.id });
                 }}
               />
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>

@@ -8,6 +8,8 @@ import { useShelvesMap } from '@/lib/books/store';
 import { quickSearch } from '@/lib/search/useQuickSearch';
 import { useIndexVersion } from '@/lib/search/index-store';
 import { formatIsbn, isbnKey } from '@/lib/isbn';
+import { isDemoId } from '@/lib/sayim/photo-demo';
+import { phraseTokens } from '@/lib/search/tokenize';
 import { lookupIsbn, type IsbnInfo } from '@/lib/sayim/lookup';
 import { SOURCE_LABEL } from '@/lib/isbn-lookup/sources';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
@@ -26,11 +28,28 @@ export type MatchRequest = {
   /** Ayrılmış sıra (bekleyenden geliyorsa). */
   pos?: number | null;
   shelfId: string;
+  /** Arama kutusuna önceden yazılacak metin (ör. künyeden okunan ad). */
+  seed?: string;
+  /** "Kitaplıkta yok" bağlantısı (varsayılan: ISBN/raf/sıra ile ekleme formu). */
+  addHref?: string;
+  /** Başlık (varsayılan: "Bu kitap hangisi?" / "Barkodsuz kitap"). */
+  title?: string;
 };
+
+/** Deneme listesinde arama (K-53): sorgunun her sözcüğü bir sözcüğün başı olsun (küçük liste; dizin gerekmez). */
+function searchExtra(list: Book[], query: string): Book[] {
+  const q = phraseTokens(query);
+  if (!q.length) return [];
+  return list.filter((b) => {
+    const t = phraseTokens(`${b.title} ${b.author} ${b.publisher}`);
+    return q.every((w) => t.some((x) => x.startsWith(w)));
+  });
+}
 
 function MatchRow({ book, isbn, onPick, shelfCode, here }: { book: Book; isbn: string | null; onPick: () => void; shelfCode?: string; here: boolean }) {
   const d = useDisplay();
   const otherIsbn = !!isbn && !!book.isbn && isbnKey(book.isbn) !== isbn;
+  const demo = isDemoId(book.id);
   return (
     <li>
       <button
@@ -48,8 +67,9 @@ function MatchRow({ book, isbn, onPick, shelfCode, here }: { book: Book; isbn: s
             {book.publisher && <span className="text-muted"> · {d.name(book.publisher)}</span>}
             {book.year != null && <span className="text-muted"> · {book.year}</span>}
           </p>
-          {(shelfCode || otherIsbn) && (
+          {(shelfCode || otherIsbn || demo) && (
             <p className="mt-0.5 flex flex-wrap gap-1.5 t-ui-s">
+              {demo && <span className="rounded-xs bg-gold/15 px-1.5 py-px text-gold">Evdeki kitaplar listen</span>}
               {shelfCode && (
                 <span className={cn('rounded-xs px-1.5 py-px', here ? 'bg-gold/15 text-gold' : 'bg-card text-ink-2')}>
                   {here ? 'Bu rafta' : 'Rafı'} {shelfCode}
@@ -72,6 +92,9 @@ export function MatchSheet({
   onPick,
   onLater,
   onClose,
+  extra,
+  catalog = true,
+  onAdd,
 }: {
   request: MatchRequest | null;
   shelfCode: string;
@@ -79,6 +102,12 @@ export function MatchSheet({
   onPick: (book: Book) => void;
   onLater?: () => void;
   onClose: () => void;
+  /** Katalog dışında aranacak kitaplar (fotoğrafla sayım denemesinin listesi); önce gösterilir. */
+  extra?: Book[];
+  /** Katalogda da aransın mı (denemede kapatılabilir). */
+  catalog?: boolean;
+  /** "Kitaplıkta yok" bağlantısı yerine "Listede yok, ekle" düğmesi (denemede: deneme listesine ekleme). */
+  onAdd?: () => void;
 }) {
   const open = !!request;
   const isbn = request?.isbn ?? null;
@@ -90,12 +119,12 @@ export function MatchSheet({
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Her yeni istekte kutu temizlenir; ISBN dış kaynakta bulunursa ad önerilir.
-  const reqKey = request ? `${request.isbn}:${request.pendingKey ?? ''}:${(request.exclude ?? []).join(',')}` : '';
+  const reqKey = request ? `${request.isbn}:${request.pendingKey ?? ''}:${(request.exclude ?? []).join(',')}:${request.seed ?? ''}:${request.pos ?? ''}` : '';
   const [seenKey, setSeenKey] = useState('');
   if (reqKey !== seenKey) {
     setSeenKey(reqKey);
-    setQ('');
-    setTyped(false);
+    setQ(request?.seed ?? '');
+    setTyped(!!request?.seed);
     setInfo(null);
   }
   useEffect(() => {
@@ -115,13 +144,14 @@ export function MatchSheet({
     void version;
     if (!open || !query.trim()) return [] as Book[];
     const exclude = new Set(request?.exclude ?? []);
-    const hits = quickSearch(query, 30).hits.filter((b) => !exclude.has(b.id));
+    const own = extra ? searchExtra(extra, query) : [];
+    const hits = [...own, ...(catalog ? quickSearch(query, 30).hits : [])].filter((b) => !exclude.has(b.id));
     // Başka ISBN'i kayıtlı kitaplar büyük olasılıkla bu kitap değildir: sona.
     const clash = (b: Book) => !!isbn && !!b.isbn && isbnKey(b.isbn) !== isbn;
     return [...hits.filter((b) => !clash(b)), ...hits.filter(clash)].slice(0, 20);
-  }, [open, query, request?.exclude, isbn, version]);
+  }, [open, query, request?.exclude, isbn, version, extra, catalog]);
 
-  const addHref = `/panel/ekle?${new URLSearchParams({
+  const addHref = request?.addHref ?? `/panel/ekle?${new URLSearchParams({
     ...(isbn && { isbn }),
     ...(request && { raf: request.shelfId }),
     ...(pos != null && { sira: String(pos) }),
@@ -132,7 +162,7 @@ export function MatchSheet({
     <ResponsiveDialog
       open={open}
       onOpenChange={(o) => !o && onClose()}
-      title={isbn ? 'Bu kitap hangisi?' : 'Barkodsuz kitap'}
+      title={request?.title ?? (isbn ? 'Bu kitap hangisi?' : 'Barkodsuz kitap')}
       description={
         <span className="tabular-nums">
           {isbn ? `ISBN ${formatIsbn(isbn)}` : 'Adından birkaç harf yaz, listeden seç.'}
@@ -159,9 +189,15 @@ export function MatchSheet({
               Vazgeç
             </Button>
           )}
-          <ButtonLink href={addHref} variant="ghost" icon={<BookPlus className="h-4 w-4" aria-hidden />}>
-            Kitaplıkta yok
-          </ButtonLink>
+          {onAdd ? (
+            <Button variant="ghost" icon={<BookPlus className="h-4 w-4" aria-hidden />} onClick={onAdd}>
+              Listede yok, ekle
+            </Button>
+          ) : (
+            <ButtonLink href={addHref} variant="ghost" icon={<BookPlus className="h-4 w-4" aria-hidden />}>
+              Kitaplıkta yok
+            </ButtonLink>
+          )}
         </div>
       }
     >
@@ -203,7 +239,8 @@ export function MatchSheet({
         )}
         {!query.trim() && (
           <p className="px-1 t-ui text-ink-2">
-            Kitabın adından, yazarından ya da yayınevinden birkaç harf yaz. Seçince {isbn ? 'ISBN ve ' : ''}raf bilgisi kaydedilir.
+            Kitabın adından, yazarından ya da yayınevinden birkaç harf yaz.{' '}
+            {extra ? 'Seçtiğin kitap bu fotoğrafa bağlanır (deneme: kütüphaneye yazılmaz).' : `Seçince ${isbn ? 'ISBN ve ' : ''}raf bilgisi kaydedilir.`}
           </p>
         )}
         <ul className="-mx-2 flex flex-col">

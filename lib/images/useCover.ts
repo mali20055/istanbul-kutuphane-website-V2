@@ -41,6 +41,8 @@ export function useCover(id: string | null, mode: 'new' | 'edit') {
           setState((s) => (s.kind === 'ready' ? { ...s, status: 'done', progress: 1, result } : s));
         },
         () => {
+          // Reddedilmiş iş saklanmaz: yoksa Kaydet her seferinde aynı eski hatayı alırdı (H6).
+          if (job.current === p) job.current = null;
           if (ac.signal.aborted) return;
           setState((s) => (s.kind === 'ready' ? { ...s, status: 'failed' } : s));
         },
@@ -91,20 +93,28 @@ export function useCover(id: string | null, mode: 'new' | 'edit') {
     return { ...result, coverColor: s.enc.color };
   }, [id, start]);
 
-  /** Kayıt tamamlandı: yüklenen dosyalar artık belgeye bağlı. */
+  /** Belge yazması kuyruğa girmek üzere: yüklenen dosyalar artık belgeye bağlı, çıkışta silinmez (H5).
+   * Yazma reddedilirse `markUnsaved` ile geri alınır. */
   const markSaved = useCallback(() => {
+    const prev = uploadedUnsaved.current;
     uploadedUnsaved.current = null;
+    return prev;
+  }, []);
+  const markUnsaved = useCallback((prev: string | null) => {
+    if (prev) uploadedUnsaved.current = prev;
   }, []);
 
   // Yeni kitapta kaydetmeden çıkılırsa yalnızca bu oturumda yüklenen, belgeye bağlanmamış dosyalar silinir.
   useEffect(
     () => () => {
       abort.current?.abort();
+      const s = stateRef.current;
+      if (s.kind === 'ready') URL.revokeObjectURL(s.preview);
       const orphan = uploadedUnsaved.current;
       if (orphan && mode === 'new') void getBackend().then((b) => b.deleteCover(orphan));
     },
     [mode],
   );
 
-  return { state, set, clear, retry, finalize, markSaved };
+  return { state, set, clear, retry, finalize, markSaved, markUnsaved };
 }

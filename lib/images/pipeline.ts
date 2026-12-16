@@ -21,7 +21,8 @@ export async function normalize(file: Blob & { name?: string }): Promise<Blob> {
   if (!isHeic(file)) return file;
   // Safari HEIC'i kendisi çözebilir.
   try {
-    await createImageBitmap(file);
+    // Yalnız çözülebiliyor mu diye bakılır; açılan görüntü hemen bırakılır (bellek).
+    (await createImageBitmap(file)).close();
     return file;
   } catch {
     /* çeviriye düş */
@@ -41,6 +42,9 @@ export async function decode(blob: Blob): Promise<ImageBitmap> {
 
 export type CropArea = { x: number; y: number; width: number; height: number };
 
+/** Kırpma tuvalinin en uzun kenarı (3200² ≈ 10 MP, iOS tuval sınırının altında). */
+export const CROP_MAX_EDGE = 3200;
+
 /**
  * Döndürülmüş kaynaktan kırpılmış alanı çizer. `area` react-easy-crop'un döndürülmüş görüntü
  * koordinatlarındaki piksel alanıdır.
@@ -52,11 +56,15 @@ export function renderCrop(src: ImageBitmap, area: CropArea | null, rotation: nu
   const bw = src.width * cos + src.height * sin;
   const bh = src.width * sin + src.height * cos;
   const a = area ?? { x: 0, y: 0, width: bw, height: bh };
+  // iPhone'da tuval en çok ~16,7 MP olabilir; 24 MP fotoğrafta "Atla" tuvali aşıp boş görüntü verirdi.
+  // Çıktı zaten en çok 1600 px: kırpılan alan uzun kenarı 3200 px'i geçmeyecek biçimde küçültülerek çizilir.
+  const k = Math.min(1, CROP_MAX_EDGE / Math.max(a.width, a.height));
   const c = document.createElement('canvas');
-  c.width = Math.max(1, Math.round(a.width));
-  c.height = Math.max(1, Math.round(a.height));
+  c.width = Math.max(1, Math.round(a.width * k));
+  c.height = Math.max(1, Math.round(a.height * k));
   const ctx = c.getContext('2d')!;
   ctx.imageSmoothingQuality = 'high';
+  ctx.scale(k, k);
   ctx.translate(-a.x, -a.y);
   ctx.translate(bw / 2, bh / 2);
   ctx.rotate(rad);
@@ -64,7 +72,7 @@ export function renderCrop(src: ImageBitmap, area: CropArea | null, rotation: nu
   return c;
 }
 
-function scaled(src: HTMLCanvasElement, longEdge: number) {
+export function scaled(src: HTMLCanvasElement, longEdge: number) {
   const k = Math.min(1, longEdge / Math.max(src.width, src.height));
   if (k === 1) return src;
   // Adım adım küçültme: büyük oranlarda kenar tırtığı azalır.
@@ -93,7 +101,7 @@ function scaled(src: HTMLCanvasElement, longEdge: number) {
   return out;
 }
 
-function toBlob(c: HTMLCanvasElement, type: string, q: number): Promise<Blob | null> {
+export function toBlob(c: HTMLCanvasElement, type: string, q: number): Promise<Blob | null> {
   return new Promise((r) => c.toBlob(r, type, q));
 }
 

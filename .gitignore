@@ -35,3 +35,7 @@ storage-debug.log
 ui-debug.log
 database-debug.log
 pubsub-debug.log
+
+# Python bayt kodu önbelleği (skill script'leri çalışınca oluşur)
+__pycache__/
+*.pyc

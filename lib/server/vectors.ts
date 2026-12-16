@@ -91,7 +91,7 @@ export async function nearestBooks(idToken: string | null, vector: number[], sig
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
     body: JSON.stringify(nearestQueryBody(vector)),
-    signal,
+    signal: signal ?? AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
     // Ayrıntı sadece sunucu günlüğüne (dizin eksik / kural reddi teşhisi için); istemciye kısa durum gider.

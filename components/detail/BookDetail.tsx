@@ -129,6 +129,7 @@ function TrashedState({ id }: { id: string }) {
   if (!trashed)
     return (
       <EmptyState
+        page
         title="Bu kitap bulunamadı."
         action={<ButtonLink href="/katalog">Raflara dön</ButtonLink>}
       >
@@ -137,6 +138,7 @@ function TrashedState({ id }: { id: string }) {
     );
   return (
     <EmptyState
+      page
       title="Bu kitap çöp kutusunda."
       glyph={<Trash2 className="h-12 w-12" strokeWidth={1} aria-hidden />}
       action={
@@ -202,6 +204,7 @@ function Missing({ id }: { id: string }) {
   if (owner) return <TrashedState id={id} />;
   return (
     <EmptyState
+      page
       title="Bu kitap bulunamadı."
       action={<ButtonLink href="/katalog">Kataloğa dön</ButtonLink>}
     >

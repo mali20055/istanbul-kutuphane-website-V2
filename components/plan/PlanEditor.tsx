@@ -107,19 +107,21 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
   const json = plan ? serializePlan(plan) : '';
   const dirty = !!plan && json !== savedJson;
 
-  // Kaydedilmemiş taslak cihazda tutulur; kayıtla silinir.
+  // Kaydedilmemiş taslak cihazda tutulur; kayıtla ya da "At" ile silinir. Sayfa açılınca (henüz hiçbir şey
+  // değiştirilmemişken) silinmez: önceki taslak teklif ediliyorken sayfadan çıkılırsa kaybolmasın (H8).
+  const edited = !!hist?.past.length;
   useEffect(() => {
     if (!plan) return;
     const t = setTimeout(() => {
       try {
         if (dirty) localStorage.setItem(DRAFT_KEY(hall?.id ?? null), JSON.stringify({ plan: json, at: Date.now() }));
-        else localStorage.removeItem(DRAFT_KEY(hall?.id ?? null));
+        else if (edited && !draft) localStorage.removeItem(DRAFT_KEY(hall?.id ?? null));
       } catch {
         /* depolama dolu ya da kapalı: taslak tutulmaz */
       }
     }, 500);
     return () => clearTimeout(t);
-  }, [json, dirty, plan, hall?.id]);
+  }, [json, dirty, plan, hall?.id, edited, draft]);
 
   useEffect(() => {
     if (!dirty) return;
