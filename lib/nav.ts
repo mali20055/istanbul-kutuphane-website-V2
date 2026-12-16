@@ -26,6 +26,7 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/mekan')) return 'Kütüphane';
   if (pathname.startsWith('/panel/sayim')) return 'Raf sayımı';
   if (pathname.startsWith('/panel/aranan')) return 'Aranan kitaplar';
+  if (pathname.startsWith('/panel/veri')) return 'Veri bakımı';
   if (pathname.startsWith('/panel/plan/demo')) return 'Rafa yerleştirme';
   if (pathname.startsWith('/panel/plan')) return 'Kütüphane planı';
   if (pathname.startsWith('/panel')) return 'Yönetim paneli';

@@ -27,6 +27,7 @@ export const WORDS = {
   ayarlar: { text: 'تنظيمات', lang: 'ota', translit: 'tanzîmât', gloss: 'düzenlemeler' },
   sahaf: { text: 'صحاف', lang: 'ota', translit: 'sahhâf', gloss: 'eski kitap satan' },
   aranan: { text: 'مطلوب', lang: 'ota', translit: 'matlûb', gloss: 'istenen, aranan' },
+  veri: { text: 'تفتيش', lang: 'ota', translit: 'teftîş', gloss: 'denetleme, yoklama' },
 } as const satisfies Record<string, OldWord>;
 
 /** Levhalar: Lorichs 1559 parçaları (scripts/make-plate.mjs) ve Vavassore planı. pos: mask-position. */

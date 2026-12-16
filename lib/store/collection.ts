@@ -130,6 +130,26 @@ export function createCollectionStore<T>(
     if (removed.length) for (const l of changeListeners) l(removed, state.map);
   }
 
+  // Sayaç dinleyiciyi kendisi açtıysa kapatır; başka yerden açılmış (startLibrary) bir dinleyiciye dokunmaz.
+  let refStarted = false;
+  function retain() {
+    refs++;
+    if (!running) {
+      start();
+      refStarted = true;
+    }
+    let done = false;
+    return () => {
+      if (done) return;
+      done = true;
+      refs--;
+      if (refs === 0 && refStarted) {
+        refStarted = false;
+        stop();
+      }
+    };
+  }
+
   const subscribe = (l: () => void) => {
     listeners.add(l);
     return () => {
@@ -166,16 +186,16 @@ export function createCollectionStore<T>(
     useList: () => useSyncExternalStore(subscribe, getList, () => EMPTY),
     useMap: () => useSyncExternalStore(subscribe, getMap, () => EMPTY_MAP),
     useStatus: () => useSyncExternalStore(subscribe, getStatus, () => INITIAL_STATUS),
+    /** Ham belgeler (kimlik → veri). Yedek için. */
+    rawEntries: () => [...state.map.keys()].flatMap((id) => (raws.has(id) ? [[id, raws.get(id)!] as const] : [])),
+    /** Dinleyiciyi geçici olarak açık tutar (sayaçlı). Dönen işlev bırakır; son bırakan dinleyiciyi kapatır.
+     * useLive ile aynı sayacı kullanır: biri bırakınca öteki açık kalır. */
+    retain,
     /** Sadece bileşen açıkken dinler (ör. çöp kutusu). `enabled: false` iken dinlemez (ör. ziyaretçi). */
     useLive(enabled = true) {
       useEffect(() => {
         if (!enabled) return;
-        refs++;
-        if (refs === 1) start();
-        return () => {
-          refs--;
-          if (refs === 0) stop();
-        };
+        return retain();
       }, [enabled]);
     },
   };

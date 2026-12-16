@@ -158,6 +158,7 @@ export async function restoreBooks(ids: string[]) {
     if (!t) continue;
     const raw = { ...t.raw };
     delete raw.deletedAt;
+    delete raw.mergedInto; // çift kayıt birleştirmesinden gelen not (Ö5)
     ops.push({ kind: 'set', col: 'books', id, data: { ...raw, updatedAt: SERVER_TIME }, merge: false });
     ops.push({ kind: 'delete', col: 'books_trash', id });
   }
