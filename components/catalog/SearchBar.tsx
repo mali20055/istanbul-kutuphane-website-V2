@@ -1,7 +1,8 @@
 'use client';
 // Arama çubuğu (DESIGN.md §8.4): 52px, büyüteç, temizle, sorgu dili ipucu, son aramalar.
 import { forwardRef, useEffect, useState } from 'react';
-import { CircleHelp, History, Search, X } from 'lucide-react';
+import Link from 'next/link';
+import { CircleHelp, History, ScanBarcode, Search, X } from 'lucide-react';
 import { clearRecent, getRecent } from '@/lib/catalog/recent';
 import { cn } from '@/lib/utils';
 
@@ -69,6 +70,14 @@ export const SearchBar = forwardRef<HTMLInputElement, Props>(function SearchBar(
             <X className="h-5 w-5" aria-hidden />
           </button>
         ) : null}
+        <Link
+          href="/sahaf"
+          aria-label="Barkodla bak (Sahaf modu)"
+          title="Barkodla bak (Sahaf modu)"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-m text-muted hover:text-ink"
+        >
+          <ScanBarcode className="h-5 w-5" aria-hidden />
+        </Link>
         <button
           type="button"
           onClick={() => setHelp((h) => !h)}

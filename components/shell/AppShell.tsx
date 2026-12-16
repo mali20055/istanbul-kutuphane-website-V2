@@ -26,7 +26,7 @@ const SHORTCUTS: [string, string][] = [
   ['?', 'Bu listeyi aç'],
 ];
 
-const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih');
+const quiet = (p: string) => p.startsWith('/katip') || p.startsWith('/panel/sayim') || p.startsWith('/panel/plan') || p.startsWith('/tarih') || p.startsWith('/sahaf');
 
 const FILM_KEYS: [string, string][] = [
   ['Boşluk', 'Belgeseli oynat / duraklat'],

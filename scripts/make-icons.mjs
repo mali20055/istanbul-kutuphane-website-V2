@@ -36,6 +36,7 @@ const icons = [
   ['apple-touch-icon.png', svg({ size: 180, round: 0 }), 180, 180],
   ['sc-ekle.png', shortcut('<path d="M50 28v44M28 50h44"/>'), 96, 96],
   ['sc-ara.png', shortcut('<circle cx="45" cy="45" r="17"/><path d="M58 58l14 14"/>'), 96, 96],
+  ['sc-sahaf.png', shortcut('<path d="M28 31v38M40 31v38M50 31v38M60 31v38M72 31v38"/>'), 96, 96],
 ];
 
 // iOS açılış görselleri: [genişlik, yükseklik, cihaz css genişliği, yüksekliği, oran]

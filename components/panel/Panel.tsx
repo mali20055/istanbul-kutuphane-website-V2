@@ -4,8 +4,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookPlus, Box, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookmarkPlus, BookPlus, Box, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
+import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
 import { PendingWritesError, signOut } from '@/lib/auth/session';
 import { ConfirmDialog } from '@/components/ui/Dialog';
@@ -97,6 +98,14 @@ export function Panel() {
       else toast.error('Çıkış yapılamadı. Tekrar dene.');
     }
   };
+  const wishes = useWishes(true);
+  const wishStatus = useWishStatus();
+  const wishDesc =
+    wishStatus.phase === 'error'
+      ? 'Liste okunamadı (kurallar yayınlanmamış olabilir)'
+      : wishes.length
+        ? `${formatNumber(wishes.length)} kitap aranıyor · sahafta okutunca tanınır`
+        : 'Almak istediğin kitaplar; sahafta okutunca tanınır';
   const stats = useMemo(
     () => ({
       missing: books.filter((b) => b.coverStatus === 'missing').length,
@@ -119,6 +128,8 @@ export function Panel() {
 
       <ul className="mt-6 divide-y divide-line border-y border-line">
         <Row href="/panel/ekle" icon={<BookPlus className="h-5 w-5" aria-hidden />} title="Kitap ekle" desc="Kapak fotoğrafı, künye, raf" />
+        <Row href="/panel/aranan" icon={<BookmarkPlus className="h-5 w-5" aria-hidden />} title="Aranan kitaplar" desc={wishDesc} />
+        <Row href="/sahaf" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Sahaf modu" desc="Barkodu okut: kitaplıkta var mı, aranan listende mi" />
         <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
         <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
         <Row href="/panel/plan/demo" icon={<PlayCircle className="h-5 w-5" aria-hidden />} title="Yerleştirme animasyonu (demo)" desc="Rastgele bir kitabı bir göze yerleştir, 3D'de nasıl canlandığını gör; hiçbir şey kaydedilmez" />

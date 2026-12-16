@@ -36,6 +36,8 @@ import { fetchCoverBlob } from '@/lib/isbn-lookup/client';
 import type { IsbnCandidate } from '@/lib/isbn-lookup/sources';
 import { PageHead, WORDS } from '@/components/shell/PageHead';
 import { KunyeFill } from './KunyeFill';
+import { useWishes } from '@/lib/wishlist/store';
+import { wishDeleteOp } from '@/lib/wishlist/mutations';
 import { fullTitle, type KunyeRead } from '@/lib/kunye/read';
 
 const THIS_YEAR = new Date().getFullYear();
@@ -101,23 +103,30 @@ export function BookForm({ book }: { book?: Book }) {
   // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
   const [loaded] = useState(book);
   // Raf sayımından "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır (/ekle?isbn=&raf=&sira=&bekleyen=).
+  // Sahaf modundan (?isbn=&kaynak=sahaf) ya da aranan listesinden "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
   const params = useSearchParams();
   const [sayim, setSayim] = useState(() => {
     if (book) return null;
     const c = checkIsbn(params.get('isbn') ?? '');
-    const raf = params.get('raf') ?? '';
+    const aranan = params.get('aranan');
+    const kaynak: 'sayim' | 'sahaf' | 'aranan' = aranan ? 'aranan' : params.get('kaynak') === 'sahaf' ? 'sahaf' : 'sayim';
+    const raf = kaynak === 'sayim' ? (params.get('raf') ?? '') : '';
     const sira = Number(params.get('sira'));
-    if (!c.ok && !raf) return null;
+    if (!c.ok && !raf && !aranan) return null;
     return {
+      kaynak,
       isbn: c.ok ? c.isbn : null,
       raf,
-      sira: Number.isInteger(sira) && sira > 0 ? sira : null,
-      bekleyen: params.get('bekleyen'),
+      sira: kaynak === 'sayim' && Number.isInteger(sira) && sira > 0 ? sira : null,
+      bekleyen: kaynak === 'sayim' ? params.get('bekleyen') : null,
       // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür
-      kunye: params.get('kunye'),
-      foto: params.get('donus') === 'foto',
+      kunye: kaynak === 'sayim' ? params.get('kunye') : null,
+      foto: kaynak === 'sayim' && params.get('donus') === 'foto',
+      /** Aranan listesindeki kayıt: kitap kaydedilince aynı yazmada listeden düşer. */
+      aranan,
     };
   });
+  const wish = useWishes(!!sayim?.aranan).find((w) => w.id === sayim?.aranan);
   const [startCollection] = useState(() => initialCollection(params.get('koleksiyon')));
   const initial = useMemo(
     () => (loaded ? bookToForm(loaded) : { ...EMPTY_FORM, collection: startCollection, ...(sayim?.raf && { location: sayim.raf }), ...(sayim?.isbn && { isbn: sayim.isbn }) }),
@@ -201,10 +210,12 @@ export function BookForm({ book }: { book?: Book }) {
           fields: {
             ...(fromSayim?.sira != null && fromSayim.raf && { shelfPos: fromSayim.sira }),
           },
-          ops:
-            sayim?.bekleyen && sayim.raf
-              ? [{ kind: 'set', col: 'shelves', id: sayim.raf, data: { pending: { [sayim.bekleyen]: DELETE_FIELD } }, merge: true }]
-              : [],
+          ops: [
+            ...(sayim?.bekleyen && sayim.raf
+              ? [{ kind: 'set', col: 'shelves', id: sayim.raf, data: { pending: { [sayim.bekleyen]: DELETE_FIELD } }, merge: true } as const]
+              : []),
+            ...(sayim?.aranan ? [wishDeleteOp(sayim.aranan)] : []),
+          ],
         }));
       } else {
         const base = loaded ?? book!;
@@ -238,7 +249,11 @@ export function BookForm({ book }: { book?: Book }) {
     }
     const opened = { action: { label: 'Aç', onClick: () => router.push(`/kitap/${id}`) } };
     if (!synced) toast('Kitap bu cihaza kaydedildi. Bağlantı gelince kitaplığa gönderilecek.', { ...opened, duration: 7000 });
-    else toast.success(coverRes?.pending ? 'Kitaplığa eklendi. Kapak bağlantı gelince yüklenecek.' : 'Kitaplığa eklendi.', opened);
+    else
+      toast.success(
+        `${coverRes?.pending ? 'Kitaplığa eklendi. Kapak bağlantı gelince yüklenecek.' : 'Kitaplığa eklendi.'}${sayim?.aranan ? ' Aranan listesinden düştü.' : ''}`,
+        opened,
+      );
     if (again) {
       // Art arda ekleme: yayınevi, yıl, ebat, raf ve etiketler korunur (ADD_BOOK.md §8)
       const keep = getValues();
@@ -350,6 +365,26 @@ export function BookForm({ book }: { book?: Book }) {
     // applyKunye her çizimde yeniden kurulur; yalnız bir kez çalışması yeterli
   }, [kunyeId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Aranan listesinden "Aldım": kaydın bilgileri boş alanlara yazılır (bir kez; kayıt listede yüklenince)
+  const wishApplied = useRef(false);
+  useEffect(() => {
+    if (!wish || wishApplied.current || mode !== 'new') return;
+    wishApplied.current = true;
+    const cur = getValues();
+    const empty = (v: unknown) => v === '' || v == null || (Array.isArray(v) && !v.length);
+    const set = <K extends keyof BookFormValues>(k: K, v: BookFormValues[K]) => {
+      if (empty(v) || !empty(cur[k])) return;
+      setValue(k, v as never, { shouldDirty: true, shouldValidate: k === 'title' || k === 'year' });
+    };
+    const canon = (opts: Option[], v: string) => opts.find((x) => keyOf(x.label) === keyOf(v))?.label ?? v;
+    set('title', wish.title);
+    set('authors', wish.authors.map((a) => canon(options.authors, a)));
+    set('publisher', wish.publisher ? canon(options.publishers, wish.publisher) : '');
+    set('year', wish.year ? String(wish.year) : '');
+    if (wish.isbn && checkIsbn(wish.isbn).ok) set('isbn', wish.isbn);
+    // options her çizimde yeniden kurulur; yalnız ilk yüklenişte bir kez çalışması yeterli
+  }, [wish]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const yearN = Number(year);
   const yearWarn = year && /^\d+$/.test(year) && (yearN < 1400 || yearN > THIS_YEAR + 1);
   const { ref: titleReg, ...titleField } = register('title');
@@ -376,7 +411,24 @@ export function BookForm({ book }: { book?: Book }) {
       className="mx-auto max-w-[1200px] px-4 pb-28 pt-4 md:px-6 md:pt-8 lg:pb-10 lg:pt-2"
     >
       <h1 className="sr-only lg:hidden">{mode === 'new' ? 'Kitap ekle' : 'Kitabı düzenle'}</h1>
-      {sayim && (
+      {sayim && sayim.kaynak !== 'sayim' && (
+        <p className="mb-5 rounded-m border border-gold/40 bg-gold/8 px-4 py-3 t-ui text-ink-2">
+          {sayim.kaynak === 'aranan' ? (
+            <>
+              Aranan listesinden{wish ? <>: <strong className="text-ink">{wish.title}</strong></> : null}. Bilgileri forma yazıldı; kaydedince kitap listeden düşer.
+            </>
+          ) : (
+            'Sahaf modundan geldin.'
+          )}
+          {sayim.isbn && (
+            <>
+              {' '}
+              ISBN <strong className="text-ink tabular-nums">{formatIsbn(sayim.isbn)}</strong> forma yazıldı.
+            </>
+          )}
+        </p>
+      )}
+      {sayim && sayim.kaynak === 'sayim' && (
         <p className="mb-5 rounded-m border border-gold/40 bg-gold/8 px-4 py-3 t-ui text-ink-2">
           Raf sayımından geldin.
           {sayim.isbn && (

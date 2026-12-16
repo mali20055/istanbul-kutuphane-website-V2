@@ -2,6 +2,8 @@
 // Ana sayfa araması hero'nun altında (K-35): aşağı kaydırınca görünür alana girerken belirir.
 // Klavyeyle gelen (odak) ya da hareketi azaltan kullanıcı için hemen görünür. Üst çubuktaki arama her an duruyor.
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ScanBarcode } from 'lucide-react';
 import { useReducedMotion } from '@/lib/motion';
 import { HeroSearch } from './HeroSearch';
 
@@ -40,7 +42,14 @@ export function SearchReveal() {
         Kitaplıkta ara
       </h2>
       <HeroSearch className="mt-6 text-left" />
-      <p className="mt-2 t-ui-s text-muted">Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir.</p>
+      <p className="mt-2 t-ui-s text-muted">
+        Adından, yazarından ya da yayınevinden birkaç harf yeter; yazdıkça raflar cevap verir. Elinde kitap varsa{' '}
+        <Link href="/sahaf" className="inline-flex items-center gap-1 font-medium text-gold underline-offset-4 hover:underline">
+          <ScanBarcode className="h-4 w-4" aria-hidden />
+          barkodunu okut
+        </Link>
+        .
+      </p>
     </section>
   );
 }

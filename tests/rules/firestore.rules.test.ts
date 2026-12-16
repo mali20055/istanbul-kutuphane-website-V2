@@ -80,6 +80,22 @@ for (const variant of ['A', 'B'] as const) {
       await assertFails(setDoc(doc(stranger(), 'books_trash/a'), { title: 'x' }));
     });
 
+    it('Ö2: wishlist (aranan kitaplar) yalnız sahibe açık; adsız kayıt yazılamaz', async () => {
+      await assertSucceeds(setDoc(doc(owner(), 'wishlist/w1'), { title: 'ARANAN', author: 'X' }));
+      await assertSucceeds(getDoc(doc(owner(), 'wishlist/w1')));
+      await assertSucceeds(getDocs(collection(owner(), 'wishlist')));
+      await assertSucceeds(updateDoc(doc(owner(), 'wishlist/w1'), { note: 'sahafta sor' }));
+      await assertFails(setDoc(doc(owner(), 'wishlist/w2'), { title: '' }));
+      await assertFails(setDoc(doc(owner(), 'wishlist/w3'), { author: 'adsız' }));
+      for (const db of [anon(), stranger()]) {
+        await assertFails(getDoc(doc(db, 'wishlist/w1')));
+        await assertFails(getDocs(collection(db, 'wishlist')));
+        await assertFails(setDoc(doc(db, 'wishlist/w4'), { title: 'x' }));
+        await assertFails(deleteDoc(doc(db, 'wishlist/w1')));
+      }
+      await assertSucceeds(deleteDoc(doc(owner(), 'wishlist/w1')));
+    });
+
     it('K-26: halls, shelves, book_vectors herkese okunur, yalnız sahip yazar', async () => {
       for (const path of ['halls/a', 'shelves/a', 'book_vectors/a']) {
         await assertSucceeds(setDoc(doc(owner(), path), { title: 'x' }));

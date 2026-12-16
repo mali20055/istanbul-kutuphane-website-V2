@@ -166,16 +166,17 @@ export function createCollectionStore<T>(
     useList: () => useSyncExternalStore(subscribe, getList, () => EMPTY),
     useMap: () => useSyncExternalStore(subscribe, getMap, () => EMPTY_MAP),
     useStatus: () => useSyncExternalStore(subscribe, getStatus, () => INITIAL_STATUS),
-    /** Sadece bileşen açıkken dinler (ör. çöp kutusu). */
-    useLive() {
+    /** Sadece bileşen açıkken dinler (ör. çöp kutusu). `enabled: false` iken dinlemez (ör. ziyaretçi). */
+    useLive(enabled = true) {
       useEffect(() => {
+        if (!enabled) return;
         refs++;
         if (refs === 1) start();
         return () => {
           refs--;
           if (refs === 0) stop();
         };
-      }, []);
+      }, [enabled]);
     },
   };
 }

@@ -5,6 +5,7 @@ import { coercionReport, toBook, type Book, type ToBookResult } from './schema';
 import { toHall, toShelf, type Hall, type Shelf } from '@/lib/shelves/schema';
 import { toTrashed, type TrashedBook } from './trash';
 import { publicBooksSource, startPublisher, stopPublisher } from './public-sync';
+import { wishStore } from '@/lib/wishlist/store';
 
 export type { SyncStatus };
 
@@ -62,6 +63,7 @@ export function stopLibrary() {
   hallsStore.stop();
   shelvesStore.stop();
   trashStore.stop();
+  wishStore.stop();
   results.clear();
   reported = false;
 }
