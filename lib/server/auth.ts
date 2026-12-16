@@ -1,5 +1,6 @@
 // Kâtip API'si için kimlik doğrulama (ARCHITECTURE.md §9): Firebase ID belirteci, Google JWKS'ine karşı jose ile.
 import { createRemoteJWKSet, decodeJwt, jwtVerify } from 'jose';
+import { hashKey, sharedIncrement, verifyTicket } from './limits';
 
 const JWKS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
 
@@ -90,8 +91,8 @@ export async function identify(req: Request): Promise<Caller> {
   return { owner: false, key: `ip:${clientIp(req)}` };
 }
 
-// Ziyaretçi Kâtip sınırları (K-26). Sunucu örneği başına bellekte; Vercel birden çok örnek açabileceği için
-// gerçek tavan Gemini anahtarının kotasıdır (Google AI Studio / Cloud Console). Ortamdan ayarlanabilir.
+// Ziyaretçi Kâtip sınırları (K-26). Upstash Redis tanımlıysa sayaç paylaşılır (H14, lib/server/limits.ts);
+// değilse sunucu örneği başına bellekte. Son güvence yine Gemini anahtarının kotasıdır. Ortamdan ayarlanabilir.
 const num = (v: string | undefined, d: number) => {
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? n : d;
@@ -103,20 +104,35 @@ export const VISITOR_LIMITS = {
 };
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Kâtibe yeni bir soru (genişletme adımı) sayılır. Sahip için eski sınır, ziyaretçi için üç sınır. */
-export function limitQuestion(c: Caller) {
-  if (c.owner) return rateLimit(c.key);
-  if (VISITOR_LIMITS.siteDaily === 0) throw new HttpError(403, 'Kâtip ziyaretçilere kapalı');
-  // Önce kişisel sınırlar: tek bir ziyaretçi genel tavanı tüketemesin.
-  rateLimit(`${c.key}:saat`, VISITOR_LIMITS.perHour);
-  rateLimit(`${c.key}:gun`, VISITOR_LIMITS.perDay, DAY);
-  rateLimit('ziyaretci:genel', VISITOR_LIMITS.siteDaily, DAY);
+/** Önce paylaşılan sayaç (Upstash), yoksa bellekteki sayaç. */
+async function limit(key: string, max: number, windowMs = 60 * 60 * 1000) {
+  const n = await sharedIncrement(hashKey(key), windowMs);
+  if (n == null) return rateLimit(key, max, windowMs);
+  if (n > max) throw new HttpError(429, 'Çok fazla istek');
 }
 
-/** Seçim adımı: soru başına bir-iki çağrı; kötüye kullanıma karşı ayrı, geniş bir sınır. */
-export function limitPick(c: Caller) {
-  if (c.owner) return rateLimit(c.key);
-  rateLimit(`${c.key}:sec`, VISITOR_LIMITS.perHour * 3);
+/** Kâtibe yeni bir soru (genişletme adımı) sayılır. Sahip için eski sınır, ziyaretçi için üç sınır. */
+export async function limitQuestion(c: Caller) {
+  if (c.owner) return limit(c.key, 150);
+  if (VISITOR_LIMITS.siteDaily === 0) throw new HttpError(403, 'Kâtip ziyaretçilere kapalı');
+  // Önce kişisel sınırlar: tek bir ziyaretçi genel tavanı tüketemesin.
+  await limit(`${c.key}:saat`, VISITOR_LIMITS.perHour);
+  await limit(`${c.key}:gun`, VISITOR_LIMITS.perDay, DAY);
+  await limit('ziyaretci:genel', VISITOR_LIMITS.siteDaily, DAY);
+}
+
+/**
+ * Seçim adımı. Ziyaretçi için: Kâtip kapalıysa kapalı; genişletmenin verdiği bilet şart (aynı soru, 15 dk);
+ * bilet başına en çok 3 çağrı; ayrıca kişisel ve site geneli tavan (H14).
+ */
+export async function limitPick(c: Caller, soru = '', ticket?: unknown) {
+  if (c.owner) return limit(c.key, 150);
+  if (VISITOR_LIMITS.siteDaily === 0) throw new HttpError(403, 'Kâtip ziyaretçilere kapalı');
+  const sig = verifyTicket(ticket, soru);
+  if (!sig) throw new HttpError(403, 'Soru bileti geçersiz');
+  await limit(`bilet:${sig}`, 3, 20 * 60 * 1000);
+  await limit(`${c.key}:sec`, VISITOR_LIMITS.perHour * 3);
+  await limit('ziyaretci:genel:sec', VISITOR_LIMITS.siteDaily * 3, DAY);
 }
 
 export function jsonError(e: unknown) {

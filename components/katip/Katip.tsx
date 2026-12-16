@@ -215,7 +215,7 @@ export function Katip() {
       update({ phase: 'seciyor', terms: [...exp.anahtarKelimeler, ...exp.esAnlamlilar.slice(0, 4)], vektor: exp.vektor });
       const picks: { id: string; neden: string }[] = [];
       let failed = false;
-      for await (const ev of pick(q, cands, ac.signal, onceki)) {
+      for await (const ev of pick(q, cands, ac.signal, onceki, exp.bilet)) {
         if (ev.type === 'giris') update({ giris: ev.metin });
         else if (ev.type === 'oneri') {
           picks.push({ id: ev.id, neden: ev.neden });

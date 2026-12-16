@@ -10,6 +10,8 @@ export type Expansion = {
   vektor: 'tamam' | 'yok' | 'hata';
   /** Model genişletmesi: hata ise terimler boştur, Kâtip sorunun kendi kelimeleriyle devam eder. */
   genisletme?: 'tamam' | 'hata';
+  /** Seçim adımına giriş bileti (aynı soru, 15 dk). Ziyaretçide şart (H14). */
+  bilet?: string;
 };
 
 /** `ozet`: açıklamanın ilk birkaç yüz karakteri (yoksa boş). Fiyat/değer asla gönderilmez. */

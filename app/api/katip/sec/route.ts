@@ -1,5 +1,6 @@
 // Kâtip 2. adım: adaylar arasından seçer, gerekçesiyle akış olarak döner. Her id aday listesine karşı doğrulanır.
 import { HttpError, identify, jsonError, limitPick } from '@/lib/server/auth';
+import { sameOrigin } from '@/lib/server/limits';
 import { extractJsonObjects, gemini, isTransient, selectModel, withRetry } from '@/lib/server/gemini';
 import { MAX_CANDIDATES, MAX_PICKS, OZET_LEN, type Candidate, type PickEvent } from '@/lib/katip/protocol';
 
@@ -29,9 +30,11 @@ export async function POST(req: Request) {
   let adaylar: Candidate[];
   let onceki = '';
   try {
-    limitPick(await identify(req));
-    const body = (await req.json().catch(() => null)) as { soru?: unknown; adaylar?: unknown; onceki?: unknown } | null;
+    if (!sameOrigin(req)) throw new HttpError(403, 'Başka siteden istek');
+    const caller = await identify(req);
+    const body = (await req.json().catch(() => null)) as { soru?: unknown; adaylar?: unknown; onceki?: unknown; bilet?: unknown } | null;
     soru = typeof body?.soru === 'string' ? body.soru.trim().slice(0, 500) : '';
+    await limitPick(caller, soru, body?.bilet);
     onceki = typeof body?.onceki === 'string' ? body.onceki.trim().slice(0, 500) : '';
     adaylar = (Array.isArray(body?.adaylar) ? body.adaylar : []).map(clean).filter((c): c is Candidate => !!c).slice(0, MAX_CANDIDATES);
     if (!soru) throw new HttpError(400, 'Soru boş');

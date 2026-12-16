@@ -125,8 +125,8 @@ const ozet = (d: string) => {
 
 export const toCandidate = (b: Book): Candidate => ({ id: b.id, ad: b.title, yazar: b.author, yayinevi: b.publisher, yil: b.year, ozet: ozet(b.description) });
 
-export async function* pick(soru: string, books: Book[], signal?: AbortSignal, onceki?: string): AsyncGenerator<PickEvent> {
-  const { res, done } = await call('/api/katip/sec', { soru, onceki, adaylar: books.map(toCandidate) }, signal, 70_000);
+export async function* pick(soru: string, books: Book[], signal?: AbortSignal, onceki?: string, bilet?: string): AsyncGenerator<PickEvent> {
+  const { res, done } = await call('/api/katip/sec', { soru, onceki, bilet, adaylar: books.map(toCandidate) }, signal, 70_000);
   const parse = (line: string): PickEvent | null => {
     try {
       return JSON.parse(line) as PickEvent;

@@ -16,7 +16,9 @@ function sw(version: string, shell: string[]) {
   const STATIC = 'kitaplik-statik';
   const THUMBS = 'kitaplik-kapak-kucuk';
   const FULL = 'kitaplik-kapak';
-  const LIMITS: Record<string, number> = { [THUMBS]: 400, [FULL]: 80 };
+  // Kapaklar "opaque" saklanır (bucket'ta CORS yok, A-20): tarayıcı her birini kotada şişirilmiş sayar.
+  // Bu yüzden sayıyla sınırlanır; depolama %80'i aşarsa yarıya budanır. Statik dosyalar da budanır.
+  const LIMITS: Record<string, number> = { [THUMBS]: 400, [FULL]: 80, [STATIC]: 800 };
 
   const self_ = self as unknown as SwScope;
 
@@ -39,21 +41,47 @@ function sw(version: string, shell: string[]) {
     );
     await Promise.all(
       [...assets].map(async (a) => {
-        if (await statics.match(a)) return;
         try {
+          const old = await statics.match(a);
+          if (old) {
+            // Bu sürümde de kullanılıyor: sona taşı (budama en eskiden, yani önceki sürümlerden başlar)
+            await statics.delete(a);
+            await statics.put(a, old);
+            return;
+          }
           const r = await fetch(a);
           if (r.ok) await statics.put(a, r);
         } catch (e) {}
       }),
     );
+    await trim(STATIC);
   }
 
-  async function trim(name: string) {
-    const max = LIMITS[name];
+  async function trim(name: string, factor = 1) {
+    const max = Math.floor((LIMITS[name] || 0) * factor);
     if (!max) return;
-    const c = await caches.open(name);
-    const keys = await c.keys();
-    for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
+    try {
+      const c = await caches.open(name);
+      const keys = await c.keys();
+      for (let i = 0; i < keys.length - max; i++) await c.delete(keys[i]);
+    } catch (e) {}
+  }
+
+  // Depolama dolmaya yaklaşırsa kapak önbelleklerini yarıya indir (opaque yanıtlar kotayı hızla tüketir).
+  let checking = false;
+  async function guardQuota() {
+    if (checking || !(navigator.storage && navigator.storage.estimate)) return;
+    checking = true;
+    try {
+      const { usage = 0, quota = 0 } = await navigator.storage.estimate();
+      if (quota && usage / quota > 0.8) {
+        await trim(FULL, 0.5);
+        await trim(THUMBS, 0.5);
+      }
+    } catch (e) {
+    } finally {
+      checking = false;
+    }
   }
 
   self_.addEventListener('install', (e) => {
@@ -73,19 +101,30 @@ function sw(version: string, shell: string[]) {
     if (e.data === 'SKIP_WAITING') self_.skipWaiting();
   });
 
+  // Ağ önce. Ağ 3,5 sn'de yanıt vermezse önbellekteki AYNI sayfa verilir; yoksa ağ beklenmeye devam edilir
+  // (yavaş bağlantıda /kitap/<id> yerine katalog açılmasın). Ağ tamamen düşerse çağıran yedeğe geçer.
   async function networkFirst(req: Request, key: string, timeout = 3500) {
     const cache = await caches.open(PAGES);
-    try {
-      const res = await Promise.race([
-        fetch(req),
-        new Promise<Response>((_, rej) => setTimeout(() => rej(new Error('zaman aşımı')), timeout)),
-      ]);
-      if (res.ok && res.type === 'basic') cache.put(key, res.clone());
+    const net = fetch(req).then((res) => {
+      if (res.ok && res.type === 'basic') cache.put(key, res.clone()).catch(() => {});
       return res;
+    });
+    const cached = () => cache.match(key).then((h) => h || cache.match(key.split('?')[0]));
+    let timer = 0;
+    const slow = new Promise<'yavas'>((r) => {
+      timer = setTimeout(() => r('yavas'), timeout) as unknown as number;
+    });
+    try {
+      const first = await Promise.race([net, slow]);
+      if (first !== 'yavas') return first;
+      const hit = await cached();
+      return hit || (await net);
     } catch (e) {
-      const hit = (await cache.match(key)) || (await cache.match(key.split('?')[0]));
+      const hit = await cached();
       if (hit) return hit;
       throw e;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -99,22 +138,29 @@ function sw(version: string, shell: string[]) {
       const thumb = url.pathname.includes('kapak_kucuk');
       const full = url.pathname.includes('kapak_gorselleri') || url.pathname.includes('kapak_resimleri');
       if (!thumb && !full) return;
+      // Yalnız görüntünün kendisi (alt=media). Meta isteği (getDownloadURL) önbellekten verilirse kapak
+      // değişince eski belirteçli, artık geçersiz bağlantı kaydedilirdi. storage.googleapis.com yolları görüntüdür.
+      if (url.hostname === 'firebasestorage.googleapis.com' && url.searchParams.get('alt') !== 'media') return;
       const name = thumb ? THUMBS : FULL;
       e.respondWith(
         (async () => {
           const c = await caches.open(name);
           const hit = await c.match(req);
-          const net = fetch(req)
-            .then(async (r) => {
-              if (r.ok || r.type === 'opaque') {
-                await c.put(req, r.clone());
-                trim(name);
-              }
-              return r;
-            })
-            .catch(() => hit as Response);
-          // küçük: bayat-iken-yenile; tam: önce önbellek
-          return hit || net;
+          // Adres belirteç içerir: kapak değişince adres de değişir. Bu yüzden önbellekteki önce verilir.
+          if (hit) return hit;
+          try {
+            const r = await fetch(req);
+            if (r.ok || r.type === 'opaque') {
+              // Önbelleğe yazma hatası (kota) yanıtı bozmasın
+              c.put(req, r.clone())
+                .then(() => trim(name))
+                .then(guardQuota)
+                .catch(() => {});
+            }
+            return r;
+          } catch (err) {
+            return Response.error();
+          }
         })(),
       );
       return;
@@ -131,7 +177,7 @@ function sw(version: string, shell: string[]) {
           const hit = await c.match(req);
           if (hit) return hit;
           const r = await fetch(req);
-          if (r.ok) c.put(req, r.clone());
+          if (r.ok) c.put(req, r.clone()).catch(() => {});
           return r;
         }),
       );

@@ -55,12 +55,18 @@ Mağaza yok, ücret yok.
 | İstek | Strateji | Not |
 |---|---|---|
 | Uygulama kabuğu (HTML rotaları, JS, CSS, fontlar) | Önbelleğe alma (precache) + yeni sürümde güncelleme | Tüm `(app)` rotaları çevrimdışı açılır |
-| `kapak_kucuk/*` (küçük kapaklar) | Stale-while-revalidate, en fazla 3.000 giriş, 60 gün | Katalog çevrimdışı kapaklı görünür (~2.300 × 30 KB ≈ 70 MB: tarayıcı kotası içinde, gerekirse en çok görülenlerle sınırla) |
-| `kapak_gorselleri/*` (tam kapaklar) | Cache-first, en fazla 300 giriş, 30 gün | Sadece açılan detaylar |
+| `kapak_kucuk/*` (küçük kapaklar) | Cache-first (adres belirteç içerir, kapak değişince adres değişir), **en fazla 400 giriş** | Bucket'ta CORS yok (A-20): yanıtlar "opaque" saklanır ve tarayıcı her birini kotada şişirilmiş sayar. Bu yüzden 3.000 değil 400. Depolama %80'i aşarsa kapak önbellekleri yarıya budanır (16 Ara 2026) |
+| `kapak_gorselleri/*` (tam kapaklar) | Cache-first, **en fazla 80 giriş** | Sadece açılan detaylar |
+| Storage meta isteği (`getDownloadURL`, `alt=media` olmayan) | **Önbelleğe alınmaz** | Önbellekten verilirse kapak değişince eski, geçersiz bağlantı kaydedilirdi (16 Ara 2026) |
+| `/_next/static/*` | Cache-first, en fazla 800 giriş | Yeni sürümde kullanılanlar sona taşınır, budama eski sürümlerden başlar |
 | Firestore / Auth / Storage API çağrıları | **Önbelleğe alınmaz** (SW dokunmaz) | Firestore'un kendi kalıcı önbelleği var |
 | `/api/katip/*` | Ağ (önbellek yok) | Çevrimdışıyken Kâtip "çevrimiçi olunca" mesajı verir |
 
-- Navigasyon yedeği: önbellekte olmayan rota çevrimdışıyken `/` kabuğuna düşer.
+- Navigasyon: ağ önce. Ağ 3,5 sn'de yanıt vermezse önbellekteki **aynı** sayfa verilir; o yoksa ağ beklenir
+  (yavaş bağlantıda `/kitap/<id>` yerine katalog açılmaz). Ağ tamamen düşerse bölümün kabuğuna, o da yoksa
+  `/katalog` ya da `/` kabuğuna düşer.
+- Kalıcı depolama: sahip oturumunda ya da ana ekrana kurulmuş uygulamada `navigator.storage.persist()`
+  istenir (H15). Ziyaretçiye istenmez: Firefox izin penceresi açar.
 
 ## 4. Çevrimdışı davranış
 
@@ -68,6 +74,10 @@ Mağaza yok, ücret yok.
 - Arama tamamen istemcide, çevrimdışı tam çalışır.
 - Yazmalar Firestore tarafından kuyruğa alınır. Kapak yüklemeleri `ADD_BOOK.md` §7 kuyruğuyla.
 - Arayüz: `OfflineBanner` (çevrimdışı), "Senkronize ediliyor…" rozeti (`hasPendingWrites`), son senkronizasyon zamanı Ayarlar'da.
+- Kuyruktaki yazmalar (16 Ara 2026, H2–H4): kayıt sunucu onayını en fazla 8 sn bekler, gelmezse "bu cihaza
+  kaydedildi, bağlantı gelince gönderilecek" der. Kuyruk 3 sn'den uzun sürerse şerit "N değişiklik
+  gönderilmeyi bekliyor" gösterir. Sayfa kapansa da kuyruk IndexedDB'de durur; yalnız **çıkış** kuyruğu
+  siler, bu yüzden Panel çıkışta gönderilmemiş değişiklik varsa sorar.
 - Giriş: kalıcı oturum çevrimdışıyken de geçerli (Firebase Auth önbelleği). İlk giriş çevrimiçi gerektirir.
 
 ## 5. Güncelleme akışı
