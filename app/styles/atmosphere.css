@@ -426,6 +426,9 @@
 .scan-flash-attention { box-shadow: inset 0 0 0 4px var(--coral); background: color-mix(in srgb, var(--coral) 18%, transparent); }
 .scan-flash-same { box-shadow: inset 0 0 0 4px var(--ink-2); background: color-mix(in srgb, var(--ink-2) 12%, transparent); }
 @keyframes scan-flash { from { opacity: 1; } to { opacity: 0; } }
+/* Fotoğrafla sayım: deklanşör ışığı (kısa, opaklık; hareket azaltılmışsa çok kısa) */
+.photo-flash { animation: scan-flash 260ms ease-out both; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .photo-flash { animation-duration: 120ms; } }
 @media (prefers-reduced-motion: reduce) { .scan-line { animation: none; opacity: .7; } }
 :root[data-motion='reduce'] .scan-line { animation: none; opacity: .7; }
 

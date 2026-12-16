@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { ArrowLeft, BookX, Copy, Flashlight, Keyboard, RotateCcw, ScanBarcode, TriangleAlert, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, BookX, Camera, Copy, Flashlight, Keyboard, RotateCcw, ScanBarcode, TriangleAlert, Volume2, VolumeX } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { booksStore, useBooksMap, useHalls, useShelvesMap } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
@@ -348,6 +348,14 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
             <Flashlight className={cn('h-5 w-5', scanner.torch.on && 'text-gold')} aria-hidden />
           </IconButton>
         )}
+        <Link
+          href={`/panel/sayim/fotograf?raf=${encodeURIComponent(shelf.id)}`}
+          className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-card hover:text-ink"
+          aria-label="Fotoğrafla say (barkodsuz kitaplar)"
+          title="Fotoğrafla say (barkodsuz kitaplar)"
+        >
+          <Camera className="h-5 w-5" aria-hidden />
+        </Link>
         <IconButton
           label={sound ? 'Sesi kapat' : 'Sesi aç'}
           aria-pressed={sound}

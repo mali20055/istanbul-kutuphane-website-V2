@@ -26,6 +26,12 @@ export type MatchRequest = {
   /** Ayrılmış sıra (bekleyenden geliyorsa). */
   pos?: number | null;
   shelfId: string;
+  /** Arama kutusuna önceden yazılacak metin (ör. künyeden okunan ad). */
+  seed?: string;
+  /** "Kitaplıkta yok" bağlantısı (varsayılan: ISBN/raf/sıra ile ekleme formu). */
+  addHref?: string;
+  /** Başlık (varsayılan: "Bu kitap hangisi?" / "Barkodsuz kitap"). */
+  title?: string;
 };
 
 function MatchRow({ book, isbn, onPick, shelfCode, here }: { book: Book; isbn: string | null; onPick: () => void; shelfCode?: string; here: boolean }) {
@@ -90,12 +96,12 @@ export function MatchSheet({
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Her yeni istekte kutu temizlenir; ISBN dış kaynakta bulunursa ad önerilir.
-  const reqKey = request ? `${request.isbn}:${request.pendingKey ?? ''}:${(request.exclude ?? []).join(',')}` : '';
+  const reqKey = request ? `${request.isbn}:${request.pendingKey ?? ''}:${(request.exclude ?? []).join(',')}:${request.seed ?? ''}:${request.pos ?? ''}` : '';
   const [seenKey, setSeenKey] = useState('');
   if (reqKey !== seenKey) {
     setSeenKey(reqKey);
-    setQ('');
-    setTyped(false);
+    setQ(request?.seed ?? '');
+    setTyped(!!request?.seed);
     setInfo(null);
   }
   useEffect(() => {
@@ -121,7 +127,7 @@ export function MatchSheet({
     return [...hits.filter((b) => !clash(b)), ...hits.filter(clash)].slice(0, 20);
   }, [open, query, request?.exclude, isbn, version]);
 
-  const addHref = `/panel/ekle?${new URLSearchParams({
+  const addHref = request?.addHref ?? `/panel/ekle?${new URLSearchParams({
     ...(isbn && { isbn }),
     ...(request && { raf: request.shelfId }),
     ...(pos != null && { sira: String(pos) }),
@@ -132,7 +138,7 @@ export function MatchSheet({
     <ResponsiveDialog
       open={open}
       onOpenChange={(o) => !o && onClose()}
-      title={isbn ? 'Bu kitap hangisi?' : 'Barkodsuz kitap'}
+      title={request?.title ?? (isbn ? 'Bu kitap hangisi?' : 'Barkodsuz kitap')}
       description={
         <span className="tabular-nums">
           {isbn ? `ISBN ${formatIsbn(isbn)}` : 'Adından birkaç harf yaz, listeden seç.'}

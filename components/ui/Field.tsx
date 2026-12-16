@@ -14,8 +14,11 @@ export function Field({
   children,
   className,
   htmlFor,
+  tag,
 }: {
   label: string;
+  /** Etiketin yanında küçük not (ör. "künyeden": alan fotoğraftan dolduruldu). */
+  tag?: string;
   hint?: ReactNode;
   error?: string;
   required?: boolean;
@@ -28,6 +31,7 @@ export function Field({
       <label htmlFor={htmlFor} className="t-ui-s text-ink-2">
         {label}
         {required ? <span className="text-gold"> *</span> : null}
+        {tag ? <span className="ml-2 rounded-xs bg-gold/12 px-1.5 py-px text-[12px] text-gold">{tag}</span> : null}
       </label>
       {children}
       {/* Kutu bu açıklamaya `aria-describedby={describedBy(htmlFor)}` ile bağlanır: ekran okuyucu hatayı okur. */}

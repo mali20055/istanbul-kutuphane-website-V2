@@ -12,7 +12,7 @@ vi.mock('@/lib/books/store', () => ({
   shelvesStore: { get: (id: string) => shelves.get(id) },
 }));
 
-const { addPending, nextPos, placeBook, placementIsCurrent, undoPlacement } = await import('@/lib/sayim/mutations');
+const { addPending, nextPos, placeBook, placeMany, placementIsCurrent, undoMany, undoPlacement } = await import('@/lib/sayim/mutations');
 
 beforeEach(() => {
   commits.length = 0;
@@ -86,5 +86,28 @@ describe('raf sayımı yazmaları', () => {
     expect(isPlainObject(new Ts())).toBe(false);
     expect(isPlainObject([1])).toBe(false);
     expect(isPlainObject(null)).toBe(false);
+  });
+
+  it('toplu yerleştirme tek yazma; toplu geri alma bayat olanları atlar', async () => {
+    raws.set('a', { title: 'A', isbn: '' });
+    raws.set('b', { title: 'B', isbn: '9780306406157', location: 'ESKI', shelfPos: 2 });
+    const { placements, saved } = placeMany('R1', [
+      { bookId: 'a', pos: 1, isbn: '9789750719387' },
+      { bookId: 'b', pos: 2, isbn: null },
+    ]);
+    await saved;
+    expect(commits).toHaveLength(1);
+    expect(commits[0]).toHaveLength(2);
+    expect(commits[0][0]).toMatchObject({ id: 'a', data: { location: 'R1', shelfPos: 1, isbn: '9789750719387' } });
+    expect((commits[0][1] as { data: object }).data).not.toHaveProperty('isbn');
+    // a hâlâ R1/1'de; b o zamandan beri başka rafa konmuş
+    books.push({ id: 'a', location: 'R1', shelfPos: 1, isbn: '9789750719387' }, { id: 'b', location: 'R9', shelfPos: 5, isbn: '9780306406157' });
+    const r = await undoMany(placements);
+    expect(r).toEqual({ undone: 1, skipped: 1 });
+    expect(commits[1]).toEqual([{ kind: 'set', col: 'books', id: 'a', data: { updatedAt: SERVER_TIME, isbn: '', location: DELETE_FIELD, shelfPos: DELETE_FIELD }, merge: true }]);
+  });
+
+  it('aynı kitap iki kez seçilemez', () => {
+    expect(() => placeMany('R1', [{ bookId: 'a', pos: 1, isbn: null }, { bookId: 'a', pos: 2, isbn: null }])).toThrow();
   });
 });

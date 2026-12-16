@@ -72,7 +72,7 @@ export function renderCrop(src: ImageBitmap, area: CropArea | null, rotation: nu
   return c;
 }
 
-function scaled(src: HTMLCanvasElement, longEdge: number) {
+export function scaled(src: HTMLCanvasElement, longEdge: number) {
   const k = Math.min(1, longEdge / Math.max(src.width, src.height));
   if (k === 1) return src;
   // Adım adım küçültme: büyük oranlarda kenar tırtığı azalır.
@@ -101,7 +101,7 @@ function scaled(src: HTMLCanvasElement, longEdge: number) {
   return out;
 }
 
-function toBlob(c: HTMLCanvasElement, type: string, q: number): Promise<Blob | null> {
+export function toBlob(c: HTMLCanvasElement, type: string, q: number): Promise<Blob | null> {
   return new Promise((r) => c.toBlob(r, type, q));
 }
 

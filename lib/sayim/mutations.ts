@@ -93,3 +93,33 @@ export async function dropPending(shelfId: string, key: string) {
 export function findByIsbn(isbn: string) {
   return booksStore.all().filter((b) => b.isbn && isbnKey(b.isbn) === isbn);
 }
+
+export type PlaceItem = { bookId: string; pos: number; isbn: string | null };
+
+/**
+ * Fotoğrafla sayımın toplu kaydı: bütün kitaplar tek yazmada (≤450'lik parçalar) rafa ve sıraya konur.
+ * Her kitabın önceki alanları saklanır; `undoMany` hepsini birlikte geri alır.
+ */
+export function placeMany(shelfId: string, items: PlaceItem[]): { placements: Placement[]; saved: Promise<CommitResult> } {
+  const seen = new Set<string>();
+  for (const it of items) {
+    if (seen.has(it.bookId)) throw new Error('Aynı kitap iki kez seçilmiş');
+    seen.add(it.bookId);
+  }
+  const placements = items.map<Placement>((it) => ({ bookId: it.bookId, shelfId, pos: it.pos, isbn: it.isbn, prev: snapshot(it.bookId) }));
+  const ops = items.map((it) => placeOp(it.bookId, shelfId, it.pos, it.isbn));
+  const saved = getBackend().then((b) => b.commit(ops));
+  return { placements, saved };
+}
+
+/** Toplu geri alma: o zamandan beri başka yere konmuş kitaplar atlanır (bayat geri alma). */
+export async function undoMany(placements: Placement[]): Promise<{ undone: number; skipped: number }> {
+  const current = placements.filter(placementIsCurrent);
+  const ops: WriteOp[] = current.map((p) => {
+    const data: Record<string, unknown> = { updatedAt: SERVER_TIME };
+    for (const k of TRACKED) data[k] = p.prev.absent.includes(k) ? DELETE_FIELD : p.prev[k];
+    return { kind: 'set', col: 'books', id: p.bookId, data, merge: true };
+  });
+  if (ops.length) await (await getBackend()).commit(ops);
+  return { undone: current.length, skipped: placements.length - current.length };
+}

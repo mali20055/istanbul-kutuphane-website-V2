@@ -35,6 +35,8 @@ import { IsbnLookup, type ApplyOptions } from './IsbnLookup';
 import { fetchCoverBlob } from '@/lib/isbn-lookup/client';
 import type { IsbnCandidate } from '@/lib/isbn-lookup/sources';
 import { PageHead, WORDS } from '@/components/shell/PageHead';
+import { KunyeFill } from './KunyeFill';
+import { fullTitle, type KunyeRead } from '@/lib/kunye/read';
 
 const THIS_YEAR = new Date().getFullYear();
 
@@ -106,7 +108,15 @@ export function BookForm({ book }: { book?: Book }) {
     const raf = params.get('raf') ?? '';
     const sira = Number(params.get('sira'));
     if (!c.ok && !raf) return null;
-    return { isbn: c.ok ? c.isbn : null, raf, sira: Number.isInteger(sira) && sira > 0 ? sira : null, bekleyen: params.get('bekleyen') };
+    return {
+      isbn: c.ok ? c.isbn : null,
+      raf,
+      sira: Number.isInteger(sira) && sira > 0 ? sira : null,
+      bekleyen: params.get('bekleyen'),
+      // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür
+      kunye: params.get('kunye'),
+      foto: params.get('donus') === 'foto',
+    };
   });
   const [startCollection] = useState(() => initialCollection(params.get('koleksiyon')));
   const initial = useMemo(
@@ -115,6 +125,9 @@ export function BookForm({ book }: { book?: Book }) {
   );
   const busy = useRef(false);
   const [incoming, setIncoming] = useState<{ blob: Blob; n: number } | null>(null);
+  /** Künyeden doldurulan alanlar (etikette "künyeden" yazar) ve son okuma. */
+  const [fromKunye, setFromKunye] = useState<Set<string>>(() => new Set());
+  const [kunyeRead, setKunyeRead] = useState<KunyeRead | null>(null);
 
   useEffect(() => {
     if (!id) void newBookId().then(setId);
@@ -240,8 +253,10 @@ export function BookForm({ book }: { book?: Book }) {
       return false;
     }
     reset(values);
-    // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam.
-    router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
+    // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam. Fotoğrafla sayımdan gelindiyse fotoğraf listesine.
+    if (sayim?.foto && sayim.kunye && sayim.raf)
+      router.push(`/panel/sayim/fotograf?${new URLSearchParams({ raf: sayim.raf, eklenen: id, oge: sayim.kunye })}`);
+    else router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
 
@@ -298,6 +313,43 @@ export function BookForm({ book }: { book?: Book }) {
     toast.error('Kapak indirilemedi; kapağı kendin ekleyebilirsin.');
   }
 
+  /** Künye okumasını forma yazar: yalnız boş alanlar (yazılanı ezmez). Doldurulan alanları döner. */
+  function applyKunye(r: KunyeRead): string[] {
+    const cur = getValues();
+    const filled: string[] = [];
+    const empty = (v: unknown) => v === '' || v == null || (Array.isArray(v) && !v.length);
+    const set = <K extends keyof BookFormValues>(k: K, v: BookFormValues[K]) => {
+      if (empty(v) || !empty(cur[k])) return;
+      setValue(k, v as never, { shouldDirty: true, shouldValidate: k === 'title' || k === 'year' || k === 'pages' });
+      filled.push(k);
+    };
+    const canon = (opts: Option[], v: string) => opts.find((x) => keyOf(x.label) === keyOf(v))?.label ?? v;
+    set('title', fullTitle(r));
+    set('authors', r.authors.map((a) => canon(options.authors, a)));
+    set('publisher', r.publisher ? canon(options.publishers, r.publisher) : '');
+    set('year', r.year ? String(r.year) : '');
+    set('pages', r.pages ? String(r.pages) : '');
+    if (r.isbns.length === 1) set('isbn', r.isbns[0]);
+    setKunyeRead(r);
+    setFromKunye((prev) => new Set([...prev, ...filled]));
+    return filled;
+  }
+
+  // Fotoğrafla sayımdan gelindiyse o fotoğrafın okuması forma yazılır (bu cihazdaki oturumdan)
+  const kunyeId = mode === 'new' ? sayim?.kunye : null;
+  const kunyeApplied = useRef(false);
+  useEffect(() => {
+    if (!kunyeId || kunyeApplied.current) return;
+    kunyeApplied.current = true;
+    void import('@/lib/sayim/photo-session')
+      .then((m) => m.getPhoto(kunyeId))
+      .then((it) => {
+        if (it?.read) applyKunye(it.read);
+      })
+      .catch(() => {});
+    // applyKunye her çizimde yeniden kurulur; yalnız bir kez çalışması yeterli
+  }, [kunyeId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const yearN = Number(year);
   const yearWarn = year && /^\d+$/.test(year) && (yearN < 1400 || yearN > THIS_YEAR + 1);
   const { ref: titleReg, ...titleField } = register('title');
@@ -340,7 +392,8 @@ export function BookForm({ book }: { book?: Book }) {
               {sayim.sira != null && `, ${sayim.sira}. sıra`}
             </>
           )}{' '}
-          kayda eklenecek; kaydedince sayıma dönersin.
+          kayda eklenecek; kaydedince {sayim.foto ? 'fotoğraf listesine' : 'sayıma'} dönersin.
+          {sayim.foto && ' Künyeden okunanlar forma yazıldı; göz at.'}
         </p>
       )}
 
@@ -353,7 +406,7 @@ export function BookForm({ book }: { book?: Book }) {
           <Field label="Koleksiyon" required error={errors.collection?.message} hint="Envanter koleksiyonları ayrı gösterir; İstanbul kitaplarıyla karışmaz.">
             <Controller control={control} name="collection" render={({ field }) => <CollectionPicker id="f-collection" value={field.value} onChange={field.onChange} />} />
           </Field>
-          <Field label="ISBN" htmlFor="f-isbn" hint="Yaz ya da barkodu okut; Google Books, Open Library, Crossref ve Internet Archive'da aranır. Hangi baskı olduğunu sen seçersin.">
+          <Field label="ISBN" tag={fromKunye.has('isbn') ? 'künyeden' : undefined} htmlFor="f-isbn" hint="Yaz ya da barkodu okut; Google Books, Open Library, Crossref ve Internet Archive'da aranır. Hangi baskı olduğunu sen seçersin.">
             <Controller
               control={control}
               name="isbn"
@@ -363,13 +416,22 @@ export function BookForm({ book }: { book?: Book }) {
                   onChange={field.onChange}
                   onApply={(c, isbn, o) => void applyCandidate(c, isbn, o)}
                   selfId={id}
-                  autoStart={mode === 'new' && !!sayim?.isbn}
+                  autoStart={mode === 'new' && !!sayim?.isbn && !sayim.kunye}
                   hasCover={cover.state.kind === 'ready' || !!(book && book.coverStatus !== 'missing' && book.imageUrl)}
                 />
               )}
             />
           </Field>
-          <Field label="Kitap adı" required error={errors.title?.message} htmlFor="f-title">
+          <KunyeFill
+            mode={mode}
+            read={kunyeRead}
+            onRead={applyKunye}
+            onIsbn={(i) => {
+              setValue('isbn', i, { shouldDirty: true });
+              setFromKunye((p) => new Set([...p, 'isbn']));
+            }}
+          />
+          <Field label="Kitap adı" tag={fromKunye.has('title') ? 'künyeden' : undefined} required error={errors.title?.message} htmlFor="f-title">
             <input
               id="f-title"
               {...titleField}
@@ -410,7 +472,7 @@ export function BookForm({ book }: { book?: Book }) {
             </div>
           ) : null}
 
-          <Field label="Yazar(lar)" hint="Enter ya da virgülle bir sonraki yazar." htmlFor="f-authors">
+          <Field label="Yazar(lar)" tag={fromKunye.has('authors') ? 'künyeden' : undefined} hint="Enter ya da virgülle bir sonraki yazar." htmlFor="f-authors">
             <Controller
               control={control}
               name="authors"
@@ -418,7 +480,7 @@ export function BookForm({ book }: { book?: Book }) {
             />
           </Field>
 
-          <Field label="Yayınevi" htmlFor="f-publisher">
+          <Field label="Yayınevi" tag={fromKunye.has('publisher') ? 'künyeden' : undefined} htmlFor="f-publisher">
             <Controller
               control={control}
               name="publisher"
@@ -427,10 +489,10 @@ export function BookForm({ book }: { book?: Book }) {
           </Field>
 
           <div className="grid grid-cols-2 gap-4">
-            <Field label="Yayın yılı" error={errors.year?.message} hint={yearWarn ? 'Bu yıl olağan dışı görünüyor; yine de kaydedebilirsin.' : undefined} htmlFor="f-year">
+            <Field label="Yayın yılı" tag={fromKunye.has('year') ? 'künyeden' : undefined} error={errors.year?.message} hint={yearWarn ? 'Bu yıl olağan dışı görünüyor; yine de kaydedebilirsin.' : undefined} htmlFor="f-year">
               <Input id="f-year" aria-describedby={errors.year ? describedBy('f-year') : undefined} {...register('year')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.year} />
             </Field>
-            <Field label="Sayfa" error={errors.pages?.message} htmlFor="f-pages">
+            <Field label="Sayfa" tag={fromKunye.has('pages') ? 'künyeden' : undefined} error={errors.pages?.message} htmlFor="f-pages">
               <Input id="f-pages" aria-describedby={errors.pages ? describedBy('f-pages') : undefined} {...register('pages')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.pages} />
             </Field>
           </div>
