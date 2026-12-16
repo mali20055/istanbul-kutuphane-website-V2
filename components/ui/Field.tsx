@@ -30,12 +30,15 @@ export function Field({
         {required ? <span className="text-gold"> *</span> : null}
       </label>
       {children}
+      {/* Kutu bu açıklamaya `aria-describedby={describedBy(htmlFor)}` ile bağlanır: ekran okuyucu hatayı okur. */}
       {error ? (
-        <p className="flex items-center gap-1.5 t-ui-s text-coral" role="alert">
+        <p id={htmlFor ? describedBy(htmlFor) : undefined} className="flex items-center gap-1.5 t-ui-s text-coral" role="alert">
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden /> {error}
         </p>
       ) : hint ? (
-        <p className="t-ui-s text-muted">{hint}</p>
+        <p id={htmlFor ? describedBy(htmlFor) : undefined} className="t-ui-s text-muted">
+          {hint}
+        </p>
       ) : null}
     </div>
   );
@@ -57,6 +60,9 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, ...rest }, ref) {
   return <textarea ref={ref} className={cn(inputClass, 'h-auto min-h-28 py-2.5 leading-relaxed [field-sizing:content]', className)} {...rest} />;
 });
+
+/** Field'ın ipucu/hata paragrafının kimliği. */
+export const describedBy = (inputId: string) => `${inputId}-not`;
 
 export function useFieldId(prefix: string) {
   const id = useId();

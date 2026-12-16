@@ -91,7 +91,9 @@ export function Film() {
     const el = secs.current[active] ?? document.getElementById(items[active]?.id ?? '');
     flow?.querySelectorAll(':scope > [data-on]').forEach((x) => x !== el && x.removeAttribute('data-on'));
     el?.setAttribute('data-on', '');
-  }, [active, items]);
+    // Kapanış haritası sona gelinene dek Tab sırasında olmasın: yoksa İzle'den Tab basınca sayfa sona atlar
+    flow?.querySelectorAll<HTMLElement>(':scope > .film-atlas').forEach((x) => (x.inert = x !== el));
+  }, [active, items, allSecs]);
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
@@ -208,7 +210,17 @@ export function Film() {
     [items.length, reduced, targetTop],
   );
   /** Bir sahne ileri/geri: kaydırma sürerken basılırsa hedeften sayar. */
-  const step = useCallback((d: number) => goTo((want.current ?? activeRef.current) + d, 'smooth'), [goTo]);
+  // Uçtaki perdede (ilk/son) aynı yöne adım, perdenin başına geri sarmasın: false döner, tarayıcı kendi kaydırsın
+  const step = useCallback(
+    (d: number) => {
+      const from = want.current ?? activeRef.current;
+      const to = Math.min(Math.max(from + d, 0), items.length - 1);
+      if (to === from) return false;
+      goTo(to, 'smooth');
+      return true;
+    },
+    [goTo, items.length],
+  );
 
   // Etkin perde ve ilerleme.
   // Eskiden her perdeye bir ScrollTrigger kuruluyordu (125 tane): açılışta her biri ölçüm yaptırıyor, yazı tipi
@@ -355,19 +367,25 @@ export function Film() {
 
   // İzle kipi: perdede bekle, sonra bir sonrakine geç
   const dwellMs = Math.round(dwell(items[active]) / speed);
+  // Duraklat → Devam: süre baştan başlamasın, çubuk nerede kaldıysa oradan sürsün (ikisi birlikte biter)
+  const spent = useRef({ key: '', ms: 0 });
   useEffect(() => {
+    const key = `${active}-${dwellMs}`;
+    if (mode === 'manual' || spent.current.key !== key) spent.current = { key, ms: 0 };
     if (mode !== 'playing') return;
+    const t0 = performance.now();
+    const done = spent.current.ms;
     const t = window.setTimeout(() => {
       if (activeRef.current >= items.length - 1) setMode('manual');
       else goTo(activeRef.current + 1, 'smooth');
-    }, dwellMs);
+    }, Math.max(0, dwellMs - done));
     // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kartı) baştan gösterilir; okuma
     // süresinin ortasına doğru kalan kısmına yavaşça inilir, yoksa kart izleme boyunca çubuğun altında kalırdı.
     const el = secs.current[active];
     const extra = el && items[active]?.kind === 'beat' ? el.offsetHeight - window.innerHeight : 0;
     let down = 0;
     let tw: gsap.core.Tween | undefined;
-    if (extra > 4) {
+    if (extra > 4 && done < dwellMs * 0.45) {
       down = window.setTimeout(() => {
         if (want.current !== null) return; // hâlâ bu perdeye kayılıyor
         const y = el!.getBoundingClientRect().top + window.scrollY + extra;
@@ -383,9 +401,10 @@ export function Film() {
           onComplete: () => void (auto.current = false),
           onInterrupt: () => void (auto.current = false),
         });
-      }, dwellMs * 0.45);
+      }, dwellMs * 0.45 - done);
     }
     return () => {
+      if (spent.current.key === key) spent.current.ms += performance.now() - t0;
       window.clearTimeout(t);
       window.clearTimeout(down);
       if (tw?.isActive()) tw.kill();
@@ -485,11 +504,15 @@ export function Film() {
   }, []);
 
   // Klavye
+  const lastG = useRef(0);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || typingTarget(e.target)) return;
       if (document.querySelector('[role="dialog"]')) return;
       const t = e.target as HTMLElement | null;
+      // "g" ardından gelen harf kabuğun gezinme kısayoludur (g+M → Mekân); müziği de açıp kapatmasın
+      const afterG = Date.now() - lastG.current < 1200;
+      lastG.current = e.key === 'g' || e.key === 'G' ? Date.now() : 0;
       switch (e.key) {
         case ' ':
         case 'Spacebar':
@@ -499,13 +522,11 @@ export function Film() {
           break;
         case 'ArrowRight':
         case 'ArrowDown':
-          e.preventDefault();
-          step(1);
+          if (step(1)) e.preventDefault();
           break;
         case 'ArrowLeft':
         case 'ArrowUp':
-          e.preventDefault();
-          step(-1);
+          if (step(-1)) e.preventDefault();
           break;
         case 'f':
         case 'F':
@@ -514,6 +535,7 @@ export function Film() {
           break;
         case 'm':
         case 'M':
+          if (afterG) return;
           e.preventDefault();
           toggleMusic();
           break;

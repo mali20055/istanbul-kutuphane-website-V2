@@ -255,10 +255,18 @@ export function Settings() {
             variant="ghost"
             icon={<RefreshCw className="h-4.5 w-4.5" aria-hidden />}
             onClick={async () => {
-              const regs = (await navigator.serviceWorker?.getRegistrations?.()) ?? [];
-              await Promise.all(regs.map((r) => r.update()));
-              if ('caches' in window) for (const k of await caches.keys()) if (k.startsWith('kitaplik-sayfa')) await caches.delete(k);
-              location.reload();
+              // Çevrimdışıyken sayfa önbelleği silinirse uygulama açılmaz: yalnız bağlantı varken.
+              if (!navigator.onLine) {
+                toast.error('Çevrimdışıyken önbellek yenilenmez; bağlantı gelince tekrar dene.');
+                return;
+              }
+              try {
+                const regs = (await navigator.serviceWorker?.getRegistrations?.()) ?? [];
+                await Promise.allSettled(regs.map((r) => r.update()));
+                if ('caches' in window) for (const k of await caches.keys()) if (k.startsWith('kitaplik-sayfa')) await caches.delete(k);
+              } finally {
+                location.reload();
+              }
             }}
           >
             Önbelleği yenile

@@ -17,8 +17,9 @@ export const catalogParsers = {
   q: parseAsString.withDefault('').withOptions({ history: 'replace' }),
   yazar: list,
   yayinevi: list,
-  yilmin: parseAsInteger,
-  yilmax: parseAsInteger,
+  // Yıl kutusuna yazılan her rakam tarayıcı geçmişine ayrı kayıt eklemesin (geri tuşu "1", "19", "198"… dolaşmasın)
+  yilmin: parseAsInteger.withOptions({ history: 'replace' }),
+  yilmax: parseAsInteger.withOptions({ history: 'replace' }),
   ebat: parseAsArrayOf(parseAsStringLiteral(SIZE_KEYS), ',').withDefault([]),
   raf: list,
   etiket: list,

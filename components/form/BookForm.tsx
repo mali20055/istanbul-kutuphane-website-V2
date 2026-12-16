@@ -20,7 +20,7 @@ import { collator } from '@/lib/search/sort';
 import { useCover } from '@/lib/images/useCover';
 import { useSettings } from '@/lib/settings';
 import { trashWithUndo } from '@/lib/books/trash-actions';
-import { Field, Input, Textarea, inputClass } from '@/components/ui/Field';
+import { Field, Input, Textarea, describedBy, inputClass } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
 import { ConfirmDialog } from '@/components/ui/Dialog';
 import { Cover } from '@/components/book/Cover';
@@ -381,6 +381,7 @@ export function BookForm({ book }: { book?: Book }) {
               enterKeyHint="next"
               autoComplete="off"
               aria-invalid={!!errors.title}
+              aria-describedby={errors.title ? describedBy('f-title') : undefined}
               className={cn(inputClass, 'h-13 font-serif text-[19px] md:h-13')}
             />
           </Field>
@@ -427,10 +428,10 @@ export function BookForm({ book }: { book?: Book }) {
 
           <div className="grid grid-cols-2 gap-4">
             <Field label="Yayın yılı" error={errors.year?.message} hint={yearWarn ? 'Bu yıl olağan dışı görünüyor; yine de kaydedebilirsin.' : undefined} htmlFor="f-year">
-              <Input id="f-year" {...register('year')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.year} />
+              <Input id="f-year" aria-describedby={errors.year ? describedBy('f-year') : undefined} {...register('year')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.year} />
             </Field>
             <Field label="Sayfa" error={errors.pages?.message} htmlFor="f-pages">
-              <Input id="f-pages" {...register('pages')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.pages} />
+              <Input id="f-pages" aria-describedby={errors.pages ? describedBy('f-pages') : undefined} {...register('pages')} inputMode="numeric" enterKeyHint="next" autoComplete="off" aria-invalid={!!errors.pages} />
             </Field>
           </div>
 
@@ -449,10 +450,10 @@ export function BookForm({ book }: { book?: Book }) {
 
           <div className="grid grid-cols-2 gap-4">
             <Field label="Alış fiyatı" error={errors.price?.message} htmlFor="f-price">
-              <Input id="f-price" {...register('price')} inputMode="decimal" enterKeyHint="next" autoComplete="off" suffix="₺" aria-invalid={!!errors.price} />
+              <Input id="f-price" aria-describedby={errors.price ? describedBy('f-price') : undefined} {...register('price')} inputMode="decimal" enterKeyHint="next" autoComplete="off" suffix="₺" aria-invalid={!!errors.price} />
             </Field>
             <Field label="Güncel değer" error={errors.currentValue?.message} htmlFor="f-value">
-              <Input id="f-value" {...register('currentValue')} inputMode="decimal" enterKeyHint="next" autoComplete="off" suffix="₺" aria-invalid={!!errors.currentValue} />
+              <Input id="f-value" aria-describedby={errors.currentValue ? describedBy('f-value') : undefined} {...register('currentValue')} inputMode="decimal" enterKeyHint="next" autoComplete="off" suffix="₺" aria-invalid={!!errors.currentValue} />
               {price && !currentValue ? (
                 <button type="button" onClick={() => setValue('currentValue', price, { shouldDirty: true })} className="inline-flex min-h-9 items-center gap-1.5 self-start t-ui-s font-bold text-gold">
                   <Copy className="h-3.5 w-3.5" aria-hidden /> Alış fiyatını kopyala
@@ -500,7 +501,7 @@ export function BookForm({ book }: { book?: Book }) {
           </Field>
 
           <Field label="Açıklama / Not" error={errors.description?.message} htmlFor="f-desc">
-            <Textarea id="f-desc" {...register('description')} rows={4} />
+            <Textarea id="f-desc" aria-describedby={errors.description ? describedBy('f-desc') : undefined} aria-invalid={!!errors.description} {...register('description')} rows={4} />
           </Field>
 
           {mode === 'new' && settings.uppercaseNew ? (

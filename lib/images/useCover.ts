@@ -108,6 +108,8 @@ export function useCover(id: string | null, mode: 'new' | 'edit') {
   useEffect(
     () => () => {
       abort.current?.abort();
+      const s = stateRef.current;
+      if (s.kind === 'ready') URL.revokeObjectURL(s.preview);
       const orphan = uploadedUnsaved.current;
       if (orphan && mode === 'new') void getBackend().then((b) => b.deleteCover(orphan));
     },

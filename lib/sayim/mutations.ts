@@ -56,6 +56,15 @@ export function placeBook(bookId: string, shelfId: string, pos: number, isbn: st
   return { placement, saved };
 }
 
+/**
+ * Yerleştirme hâlâ kitabın son durumu mu? Kitap o zamandan beri başka rafa ya da sıraya konduysa geri alma
+ * o sonraki işlemi bozar (bayat geri alma): o zaman geri alınmaz.
+ */
+export function placementIsCurrent(p: Placement): boolean {
+  const b = booksStore.get(p.bookId);
+  return !!b && b.location === p.shelfId && b.shelfPos === p.pos;
+}
+
 /** Yerleştirmeyi geri alır: üç alan eski hâline döner (önceden yoksa silinir). */
 export async function undoPlacement(p: Placement) {
   const data: Record<string, unknown> = { updatedAt: SERVER_TIME };

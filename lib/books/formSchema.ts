@@ -1,5 +1,8 @@
 // Kitap formu doğrulaması (ADD_BOOK.md §5): zod + react-hook-form. Mesajlar Türkçe, insan diliyle.
 import { z } from 'zod';
+
+// Özel mesajı olmayan kurallar için zod'un Türkçe yedek mesajları (İngilizce mesaj görünmesin).
+z.config(z.locales.tr());
 import { parseMoney } from '@/lib/format/number';
 import type { Book } from './schema';
 import type { BookInput } from './mutations';
@@ -22,13 +25,13 @@ export const bookFormSchema = z.object({
   isbn: z.string().max(40, 'ISBN çok uzun.'),
   title: z.string().trim().min(1, 'Kitap adını yaz.').max(500, 'Kitap adı en fazla 500 karakter olabilir.'),
   authors: z.array(z.string()),
-  publisher: z.string().max(300),
+  publisher: z.string().max(300, 'Yayınevi adı en fazla 300 karakter olabilir.'),
   year: intOrEmpty(1, 9999, 'Yılı dört haneli sayı olarak yaz (ör. 1998).').refine(
     (v) => v === '' || Number(v) <= new Date().getFullYear() + 1,
     'Yayın yılı gelecekte olamaz.',
   ),
   pages: intOrEmpty(1, 10000, 'Sayfa sayısı 1 ile 10.000 arasında olmalı.'),
-  size: z.string().max(60),
+  size: z.string().max(60, 'Ebat en fazla 60 karakter olabilir.'),
   price: money,
   currentValue: money,
   location: z.string(),

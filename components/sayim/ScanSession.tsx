@@ -9,8 +9,8 @@ import type { Book } from '@/lib/books/schema';
 import { booksStore, useBooksMap, useHalls, useShelvesMap } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { checkIsbn, formatIsbn, isbnKey, ISBN_REASON } from '@/lib/isbn';
-import { addPending, dropPending, findByIsbn, nextPos, placeBook, undoPlacement, type Placement } from '@/lib/sayim/mutations';
-import { feedback, shelfFromQr, type Code } from '@/lib/sayim/scanner';
+import { addPending, dropPending, findByIsbn, nextPos, placeBook, placementIsCurrent, undoPlacement, type Placement } from '@/lib/sayim/mutations';
+import { feedback, primeAudio, shelfFromQr, type Code } from '@/lib/sayim/scanner';
 import { formatNumber } from '@/lib/format/number';
 import { useScanner } from './useScanner';
 import { MatchSheet, type MatchRequest } from './MatchSheet';
@@ -22,7 +22,7 @@ import { Cover } from '@/components/book/Cover';
 import { useDisplay } from '@/components/book/Text';
 import { cn } from '@/lib/utils';
 
-type Status = 'placed' | 'moved' | 'same' | 'pending' | 'undone' | 'error';
+type Status = 'placed' | 'moved' | 'same' | 'pending' | 'resolved' | 'undone' | 'error';
 export type LogItem = {
   id: string;
   at: number;
@@ -66,6 +66,7 @@ function LogRow({ item, book, shelvesCode, onUndo, onOtherCopy, onResolve }: {
     moved: `${item.fromShelf ?? 'Başka raf'}’den taşındı`,
     same: 'Zaten bu rafta',
     pending: 'Eşleşme bekliyor',
+    resolved: 'Bekleyenlerde eşleştirildi',
     undone: 'Geri alındı',
     error: 'Kaydedilemedi',
   };
@@ -168,6 +169,16 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
   const hall = halls.find((h) => h.id === shelf.hallId);
   const [log, setLog] = useState<LogItem[]>(() => (typeof window === 'undefined' ? [] : loadLog(shelf.id)));
   const [match, setMatch] = useState<MatchRequest | null>(null);
+  // iPhone: bip sesi için ses bağlamı ilk dokunuşta açılır
+  useEffect(() => {
+    const on = () => primeAudio();
+    window.addEventListener('pointerdown', on, { once: true });
+    window.addEventListener('keydown', on, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', on);
+      window.removeEventListener('keydown', on);
+    };
+  }, []);
   const [manual, setManual] = useState(false);
   const [clash, setClash] = useState<{ book: Book; req: MatchRequest } | null>(null);
   const [flash, setFlash] = useState<{ kind: 'ok' | 'attention' | 'same'; n: number } | null>(null);
@@ -261,7 +272,8 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     handleIsbn(check.isbn);
   };
 
-  const scanner = useScanner({ active: true, paused: !!match || manual, onCode });
+  // Pencere açıkken (eşleştirme, elle ISBN, ISBN çakışması) okutma durur: arkada başka kitap okunmasın
+  const scanner = useScanner({ active: true, paused: !!match || manual || !!clash, onCode });
 
   const onPick = (book: Book) => {
     const req = match;
@@ -289,6 +301,10 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
   };
 
   const undo = async (item: LogItem) => {
+    if (item.placement && !placementIsCurrent(item.placement)) {
+      toast.error('Bu kitap o zamandan beri başka bir yere konmuş. Geri almak o işlemi bozar; gerekirse kitabın sayfasından düzelt.');
+      return;
+    }
     try {
       if (item.status === 'pending' && item.pendingKey) await dropPending(shelf.id, item.pendingKey);
       else if (item.placement) await undoPlacement(item.placement);
@@ -311,6 +327,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
         }[scanner.state.kind]
       : null;
 
+  const pendingNow = new Set((shelves.get(shelf.id) ?? shelf).pending.map((p) => p.key));
   const onShelf = [...books.values()].filter((b) => b.location === shelf.id);
   const counted = onShelf.filter((b) => b.shelfPos != null).length;
   // Yerel yazma anında depoya yansır; kayıttaki son sıra ise yazma yansımadan önceki anı kapatır.
@@ -379,7 +396,11 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
           </div>
         ) : (
           <ul className="divide-y divide-line">
-            {log.map((item) => (
+              {log.map((raw) => {
+              // Bekleyen okutma başka yerde (Bekleyenler ekranı, başka cihaz) eşleştirildiyse satır bayat kalmasın
+              const item: LogItem =
+                raw.status === 'pending' && !raw.saving && raw.pendingKey && !pendingNow.has(raw.pendingKey) ? { ...raw, status: 'resolved' } : raw;
+              return (
               <LogRow
                 key={item.id}
                 item={item}
@@ -392,7 +413,8 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
                   setMatch({ isbn: item.isbn, exclude: findByIsbn(item.isbn ?? '').map((b) => b.id), shelfId: shelf.id });
                 }}
               />
-            ))}
+              );
+            })}
           </ul>
         )}
       </section>

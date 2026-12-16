@@ -8,11 +8,11 @@ const shelves = new Map<string, { pending: { key: string; isbn: string; pos: num
 
 vi.mock('@/lib/backend', () => ({ getBackend: async () => ({ commit: async (ops: WriteOp[]) => void commits.push(ops) }) }));
 vi.mock('@/lib/books/store', () => ({
-  booksStore: { raw: (id: string) => raws.get(id), all: () => books },
+  booksStore: { raw: (id: string) => raws.get(id), all: () => books, get: (id: string) => books.find((b) => b.id === id) },
   shelvesStore: { get: (id: string) => shelves.get(id) },
 }));
 
-const { addPending, nextPos, placeBook, undoPlacement } = await import('@/lib/sayim/mutations');
+const { addPending, nextPos, placeBook, placementIsCurrent, undoPlacement } = await import('@/lib/sayim/mutations');
 
 beforeEach(() => {
   commits.length = 0;
@@ -56,6 +56,18 @@ describe('raf sayımı yazmaları', () => {
       data: { updatedAt: SERVER_TIME, isbn: '', location: 'ESKI', shelfPos: DELETE_FIELD },
       merge: true,
     });
+  });
+
+  it('bayat geri alma: kitap o zamandan beri başka yere konduysa yerleştirme güncel sayılmaz', () => {
+    raws.set('x', { title: 'GALATA', location: 'ESKI' });
+    const { placement } = placeBook('x', 'R1', 3, null);
+    books.push({ id: 'x', location: 'R1', shelfPos: 3, isbn: '' });
+    expect(placementIsCurrent(placement)).toBe(true);
+    books[0].location = 'R2';
+    expect(placementIsCurrent(placement)).toBe(false);
+    books[0].location = 'R1';
+    books[0].shelfPos = 7;
+    expect(placementIsCurrent(placement)).toBe(false);
   });
 
   it('bekleyen okutma raf belgesine iç içe harita olarak yazılır; eşleşince aynı işlemde silinir', async () => {

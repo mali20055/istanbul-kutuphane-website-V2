@@ -37,7 +37,17 @@ const STYLE: Record<LayerId, [string, string?]> = {
 const ORDER = Object.keys(STYLE) as LayerId[];
 
 let geoCache: Promise<Geo> | null = null;
-const loadGeo = () => (geoCache ??= fetch('/tarih/geo.json').then((r) => r.json() as Promise<Geo>));
+// Hata önbellekte kalmasın: bir sonraki perdede yeniden denensin
+const loadGeo = () =>
+  (geoCache ??= fetch('/tarih/geo.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`geo.json ${r.status}`);
+      return r.json() as Promise<Geo>;
+    })
+    .catch((e: unknown) => {
+      geoCache = null;
+      throw e;
+    }));
 
 type Label = { key: string; x: number; y: number; label: string; sub?: string; pick?: string };
 
@@ -68,9 +78,14 @@ const SHIFT: Record<string, string> = { r: '0, -50%', l: '-100%, -50%', up: '-50
  * Yer adlarını yerleştir: nokta yerinde kalır, ad sağa, sola, üste ya da alta konur; görünür adlar ve
  * noktalar birbirinin üstüne binmesin diye ilk çakışmayan yer seçilir (ekranın sağ yanında önce sol).
  */
+let markList: { root: HTMLDivElement | null; n: number; els: HTMLElement[] } = { root: null, n: -1, els: [] };
 function placeMarks(root: HTMLDivElement | null, tx: number, ty: number, s: number, flipAt: number, W: number, H: number) {
   if (!root) return;
-  const els = [...root.querySelectorAll<HTMLElement>('[data-x]')];
+  // Uçuşta her kare çağrılır: etiket listesi yalnız etiket sayısı değişince yeniden toplanır
+  if (markList.root !== root || markList.n !== root.childElementCount) {
+    markList = { root, n: root.childElementCount, els: [...root.querySelectorAll<HTMLElement>('[data-x]')] };
+  }
+  const els = markList.els;
   const pts = els.map((el) => [tx + Number(el.dataset.x) * s, ty + Number(el.dataset.y) * s] as const);
   const shown = els.map((el) => el.hasAttribute('data-on'));
   const dots: Box[] = pts.filter((_, i) => shown[i]).map(([X, Y]) => [X - 6, Y - 6, X + 6, Y + 6]);
@@ -123,6 +138,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
   const scaleRef = useRef<HTMLDivElement>(null);
   const camRef = useRef<Cam | null>(null);
   const wasOn = useRef(false);
+  const flightKey = useRef<string | null>(null);
   const tween = useRef<gsap.core.Tween | null>(null);
   const rectsRef = useRef(rects);
   const [geo, setGeo] = useState<Geo | null>(null);
@@ -142,7 +158,9 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
 
   useEffect(() => {
     let live = true;
-    loadGeo().then((g) => live && setGeo(g));
+    loadGeo()
+      .then((g) => live && setGeo(g))
+      .catch(() => {}); // çizgisiz harita da okunur; altlık ve etiketler yerinde
     return () => {
       live = false;
     };
@@ -202,13 +220,20 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
     setupGsap();
     const r = rectsRef.current;
     const target = fitCam(stage.frame ?? stage.view, r.safe, r.vw, r.vh);
-    stopFlight();
+    // Çizgi verisi (geo.json) uçuş sürerken gelirse uçuş baştan başlamasın: yalnız çizgiler ve etiketler eklenir
+    const geoOnly = wasOn.current && flightKey.current === stageKey;
+    flightKey.current = stageKey;
+    if (!geoOnly) stopFlight();
     let start = camRef.current;
     if (!wasOn.current && from) start = from;
     wasOn.current = true;
     let camDur = 0;
     const next = tilesAt(target);
-    if (!start || reduced) {
+    if (geoOnly) {
+      // Uçuş ve karolar olduğu gibi sürer; çizgiler kalan uçuş süresine göre gecikir
+      const tw = tween.current;
+      camDur = tw ? Math.max(0, tw.duration() - tw.time()) : 0;
+    } else if (!start || reduced) {
       camRef.current = target;
       apply(target);
     } else {
@@ -253,7 +278,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
       return add.length ? [...old, ...add] : old;
     });
     // Ayrıntı karoları: hedefinkiler hemen yüklenmeye başlar, eskiler uçuş bitene kadar kalır.
-    setTiles((old) => {
+    if (!geoOnly) setTiles((old) => {
       if (!camDur) return next;
       const keys = new Set(next.map((t) => t.key));
       return [...old.filter((t) => !keys.has(t.key)), ...next].sort((a, b) => a.level - b.level);

@@ -11,7 +11,7 @@ import { cleanDescription, rrfMerge } from './vectors';
 
 export class KatipError extends Error {
   constructor(
-    public kind: 'offline' | 'unavailable' | 'auth' | 'limit' | 'other',
+    public kind: 'offline' | 'unavailable' | 'auth' | 'limit' | 'closed' | 'stale' | 'other',
     message: string,
   ) {
     super(message);
@@ -55,7 +55,18 @@ async function call(path: string, body: unknown, signal: AbortSignal | undefined
       throw new KatipError('unavailable', 'Sunucuya ulaşılamadı');
     }
     if (!res.ok) t.done();
-    if (res.status === 401 || res.status === 403) throw new KatipError('auth', 'Oturum doğrulanamadı');
+    if (res.status === 403) {
+      // 403'ün üç anlamı var: Kâtip ziyaretçilere kapalı, soru bileti geçersiz (eski sayfa), başka siteden istek.
+      // Hepsine "oturum" demek yanlıştı (ziyaretçinin oturumu yok).
+      const msg = await res
+        .json()
+        .then((j: { error?: unknown }) => String(j?.error ?? ''))
+        .catch(() => '');
+      if (/kapal/i.test(msg)) throw new KatipError('closed', msg);
+      if (/bilet/i.test(msg)) throw new KatipError('stale', msg);
+      throw new KatipError('auth', 'Oturum doğrulanamadı');
+    }
+    if (res.status === 401) throw new KatipError('auth', 'Oturum doğrulanamadı');
     if (res.status === 429) throw new KatipError('limit', 'Çok fazla soru');
     if (res.status >= 500) {
       if (attempt === 0 && res.status !== 503) {

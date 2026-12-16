@@ -233,9 +233,13 @@ export function Katip() {
           ? 'Çevrimdışısın. Kâtip çevrimiçi olunca yanıt verir; şimdilik yerel arama sonuçları:'
           : kind === 'limit'
             ? 'Kâtibin soru sınırı doldu (saatlik ya da günlük). Biraz sonra tekrar dene; bu arada yerel arama sonuçları:'
-            : kind === 'auth'
-              ? 'Oturum doğrulanamadı. Çıkış yapıp yeniden girmen gerekebilir. Yerel arama sonuçları:'
-              : 'Kâtibe şu an ulaşılamıyor. Yerel arama sonuçları gerekçesiz gösteriliyor.';
+            : kind === 'closed'
+              ? 'Kâtip şu an ziyaretçilere kapalı. Yerel arama sonuçları:'
+              : kind === 'stale'
+                ? 'Sayfa eski kalmış; yenileyip tekrar sor. Şimdilik yerel arama sonuçları:'
+                : kind === 'auth'
+                  ? 'Oturum doğrulanamadı. Çıkış yapıp yeniden girmen gerekebilir. Yerel arama sonuçları:'
+                  : 'Kâtibe şu an ulaşılamıyor. Yerel arama sonuçları gerekçesiz gösteriliyor.';
       setTurns((ts) => ts.map((t) => (t.id === id ? { ...t, phase: 'hata', note, local: t.picks.length ? [] : cands.slice(0, 24).map((b) => b.id) } : t)));
     }
   }

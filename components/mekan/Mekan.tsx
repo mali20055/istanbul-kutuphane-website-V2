@@ -310,7 +310,7 @@ export function Mekan() {
     const j = i + dir;
     if (j < 0 || j >= ids.length) return;
     [ids[i], ids[j]] = [ids[j], ids[i]];
-    void reorder(col, ids);
+    reorder(col, ids).catch((e: unknown) => toast.error(writeErrorMessage(e)));
   };
 
   const shelfGrid = (h: Hall, hs: Shelf[], cls = 'p-4') => (

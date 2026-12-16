@@ -710,6 +710,8 @@
 }
 :root.film-sinema .film-ctl { bottom: calc(14px + env(safe-area-inset-bottom)); }
 .film-ctl[data-hide] { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+/* Klavyeyle odak içerideyse araçlar görünür kalsın */
+.film-ctl[data-hide]:focus-within { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
 .film-ctl button {
   position: relative;
   display: grid;
