@@ -210,6 +210,26 @@ describe('istemci kaynağı', () => {
     await vi.waitFor(() => expect(snaps.length).toBe(1));
   });
 
+  it('çevrimiçi, uç nokta bozuk, kopya yok: eski yola dönüş bildirilir; çevrimdışıyken bildirilmez', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('x', { status: 502 })));
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { cdnSource, onCatalogFailure } = await import('@/lib/books/cdn-source');
+    const failures: Error[] = [];
+    const off = onCatalogFailure((e) => failures.push(e));
+    const errors: Error[] = [];
+    const unsub = cdnSource('books').direct(() => {}, (e) => errors.push(e));
+    await vi.waitFor(() => expect(errors.length).toBe(1));
+    expect(failures.map((e) => e.message)).toEqual(['Katalog alınamadı (502)']);
+    unsub();
+    // Çevrimdışı: Firebase paketi de inemez, geçiş yok; yalnız hata (bağlantı gelince yeniden denenir)
+    vi.stubGlobal('navigator', { onLine: false });
+    const errors2: Error[] = [];
+    cdnSource('books').direct(() => {}, (e) => errors2.push(e));
+    await vi.waitFor(() => expect(errors2.length).toBe(1));
+    expect(failures.length).toBe(1);
+    off();
+  });
+
   it('ağ düşerse elde kopya kalır, hata verilmez', async () => {
     stored = new Response(JSON.stringify(payload('Önbellek')));
     vi.stubGlobal('navigator', { onLine: false });

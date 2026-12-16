@@ -20,6 +20,7 @@ const fake: Partial<Backend> = {
 vi.mock('@/lib/backend', () => ({ getBackend: () => Promise.resolve(fake) }));
 // Ziyaretçi kataloğu CDN'den (Paket C): kaynak sahte, her parça için anlık görüntü elle verilir
 const cdnPush: Record<string, (s: RawSnapshot) => void> = {};
+let cdnFail: ((e: Error) => void) | null = null;
 vi.mock('@/lib/books/cdn-source', () => ({
   cdnSource: (part: string) => ({
     direct: (onSnap: (s: RawSnapshot) => void) => {
@@ -27,6 +28,12 @@ vi.mock('@/lib/books/cdn-source', () => ({
       return () => delete cdnPush[part];
     },
   }),
+  onCatalogFailure: (cb: (e: Error) => void) => {
+    cdnFail = cb;
+    return () => {
+      if (cdnFail === cb) cdnFail = null;
+    };
+  },
 }));
 
 const { booksStore, hallsStore, getCoercionReport, startLibrary, stopLibrary } = await import('@/lib/books/store');
@@ -87,6 +94,31 @@ describe('kitap deposu', () => {
     await tick();
     expect(Object.keys(cdnPush)).toEqual([]);
     expect(subscribed.sort()).toEqual(['books', 'books_public', 'halls', 'shelves']);
+  });
+
+  it('CDN okunamazsa (cihazda kopya yok) ziyaretçi Firebase\'e döner: fiyatsız kopya, salon, raf; books hiç', async () => {
+    subscribed.length = 0;
+    startLibrary('public');
+    await tick();
+    expect(subscribed).toEqual([]);
+    expect(cdnFail).not.toBeNull();
+    cdnFail!(new Error('Katalog alınamadı (502)'));
+    await tick();
+    expect(Object.keys(cdnPush)).toEqual([]);
+    expect(subscribed.sort()).toEqual(['books_public', 'halls', 'shelves']);
+    expect(cdnFail).toBeNull(); // bir kez döner, dinleyici bırakılır
+    pushPublic({ changes: [{ type: 'added', id: 'p00', data: { items: { a: { title: 'A KİTAP' } } } }], fromCache: false, hasPendingWrites: false });
+    expect(booksStore.all().map((b) => b.title)).toEqual(['A KİTAP']);
+    // Sahip girişi yine tam veriye geçer
+    startLibrary('owner');
+    await tick();
+    expect(subscribed.filter((c) => c === 'books')).toEqual(['books']);
+  });
+
+  it('sahip modunda CDN dinleyicisi kurulmaz', async () => {
+    startLibrary('owner');
+    await tick();
+    expect(cdnFail).toBeNull();
   });
 
   it('örnek veri kipinin ziyaretçi kaynağı: herkese açık parçaları kitaplara açar, fiyat yok', async () => {

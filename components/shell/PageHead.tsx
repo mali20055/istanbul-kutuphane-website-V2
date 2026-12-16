@@ -99,7 +99,8 @@ export function PageHead({ id, title, word, plate, lede, actions, back, size = '
           </Link>
         ) : null}
         <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
-          <div className="min-w-0 flex-1">
+          {/* Taban 24rem: metin bundan daralacaksa düğmeler alt satıra iner (telefonda başlık harf harf kırılmasın) */}
+          <div className="min-w-0 flex-[1_1_24rem]">
             {word ? (
               <p className="page-head-word">
                 <span lang={word.lang} dir={word.lang === 'ota' ? 'rtl' : undefined} className="page-head-script">

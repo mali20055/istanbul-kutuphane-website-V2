@@ -20,10 +20,12 @@ Kurulumda **güncel kararlı sürümler** alınır (Aralık 2026: Next.js 16.x).
 | Alan | Paket | Not |
 |---|---|---|
 | Çatı | `next@16`, `react@19`, `react-dom@19`, `typescript@5` | App Router, Turbopack. 15 → 16 yükseltmesi: `npx @next/codemod@canary upgrade latest` |
-| Stil | `tailwindcss@4`, `@tailwindcss/postcss`, `clsx`, `tailwind-merge`, `class-variance-authority` | Mevcut |
-| Firebase | `firebase@12` | Auth, Firestore, Storage (modüler) |
+| Stil | `tailwindcss@4`, `@tailwindcss/postcss`, `clsx`, `tailwind-merge` | Mevcut. `class-variance-authority`, `tw-animate-css`, `@tailwindcss/typography`, `autoprefixer` kullanılmadığı için 16 Ara 2026'da kaldırıldı (H26) |
+| Firebase | `firebase@13` | Auth, Firestore, Storage (modüler). 16 Ara 2026: 13.5.1. Ziyaretçi hiç yüklemez (K-51); Storage yalnız kapak yüklerken |
 | Arama | `minisearch@7` | `SEARCH.md` |
-| Animasyon | `motion@12`, `gsap@3`, `@gsap/react` | `MOTION.md` |
+| Animasyon | `motion@12`, `gsap@3` | `MOTION.md`. Motion `LazyMotion` + `m` ile (K-42): özellik paketi ilk çizimden sonra iner. `@gsap/react` kullanılmıyordu, kaldırıldı (H26) |
+| Grafik | `echarts@6` | K-43. Yalnız `/istatistik`, dinamik içe aktarma; modüler kurulum `lib/stats/echarts-setup.ts` (çubuk, ızgara, ipucu, aria, SVG çizici) |
+| Ölçüm | `@vercel/speed-insights` | K-52. Yalnız Vercel'de ve panelden açılınca; sorgu dizgisi gönderilmez |
 | UI ilkelleri | `@radix-ui/react-{dialog,popover,dropdown-menu,tooltip,checkbox,slider,tabs,scroll-area,toggle-group}`, `vaul`, `sonner`, `cmdk` | Erişilebilirlik hazır gelir, görünüm bizim |
 | İkon | `lucide-react` | Mevcut |
 | Form | `react-hook-form`, `zod@4`, `@hookform/resolvers` | zod şu an yok, eklenecek |
@@ -100,6 +102,15 @@ docs/
 - `(app)` grubu istemci tarafında `AuthGate` ile korunur: auth durumu bilinene kadar şemse yükleme
   ekranı (kalıcı oturumda ~100 ms), oturum yoksa `/giris`'e yönlendirme.
 - Sayfa iskeletleri (shell) statik olarak önceden render edilir. PWA'da anında açılır, veri önbellekten gelir.
+- **16 Ara 2026, K-50 (H16):** `(app)` grubu artık `ClientOnly` ile sarılmıyor: üst çubuk, sekmeler, sayfa başlıkları
+  (`PageHead`) ve iskeletler derlemede HTML olarak çizilir, ilk ekran JavaScript beklemez. Kurallar:
+  - Tarayıcıya özgü değer (tarih, `localStorage`, kurulum durumu) çizimde okunmaz; `useHydrated()`
+    (`lib/hooks/useHydrated.ts`) ile hidrasyondan sonra gösterilir. Hidrasyon uyuşmazlığı sıfır olmalı (prod derlemede denetlendi).
+  - Açılış töreni boyamadan önce karar verir: `lib/settings-script.ts` içindeki satır içi betik ilk oturum açılışında
+    `<html data-intro="…">` koyar (`lib/motion/intro.ts`, `INTRO_ROUTES`), CSS animasyonu oradan başlatır; `useCeremony`
+    `hydrated && play` döner. Böylece sunucu HTML'i ile hidrasyon arasında yazı kaybolup yeniden belirmez.
+  - Katalog, istatistik, ayarlar başlıkları sunucuda; Kâtip, Sahaf ve Mekân araç ekranları istemcide (Suspense/ClientOnly).
+  - `experimental.inlineCss` **kullanılmaz** (her geçişte +65 KB; K-50).
 - `robots: { index: false }` ve `X-Robots-Tag: noindex`.
 - Güvenlik başlıkları (`next.config.ts` → `headers`): `X-Frame-Options: DENY`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(self), microphone=()`.
@@ -128,6 +139,28 @@ Firestore (persistentLocalCache + çoklu sekme)
   `restoreBook`, `purgeBook` (+ Storage temizliği), `assignShelf(ids[], shelfId)` (500'lük batch'ler), `addTags(ids[], tags[])`.
 - Firestore çevrimdışı yazmaları kuyruğa alır. Arayüz `hasPendingWrites` ile "senkronize ediliyor" rozeti gösterir.
 
+**Ziyaretçi yolu (K-51, 16 Ara 2026).** Yukarıdaki şema sahip içindir. Ziyaretçi Firebase SDK'sı yüklemez:
+
+```
+/api/katalog (Node, Firestore REST, kimliksiz; CDN: s-maxage=60, SWR=600, stale-if-error=86400)
+   └─▶ lib/books/cdn-source.ts  (tek fetch, Cache Storage 'kitaplik-katalog', STALE ise 4 sn sonra bir kez tazele,
+        │                         sekme 5 dk'dan uzun gizliyse ya da bağlantı dönünce tazele)
+        ├─▶ booksStore  (DirectSource 'books')   ─▶ aynı SearchIndex, aynı useBooks()
+        ├─▶ hallsStore  (DirectSource 'halls')
+        └─▶ shelvesStore(DirectSource 'shelves')
+```
+
+- `lib/store/collection.ts`: kaynak ya Firestore dinleyicisi (`Source`, `getBackend()` üzerinden) ya `DirectSource`
+  (`{ direct(onSnap, onError) }`; `getBackend()` hiç çağrılmaz, Firebase parçası inmez).
+- `lib/books/store.ts` `startLibrary('public')` CDN kaynaklarını, `startLibrary('owner')` Firestore dinleyicilerini bağlar.
+  Örnek veri (fixture) kipinde ziyaretçi eski SDK'sız `publicBooksSource`'u kullanır.
+- Yük biçimi `DATA.md` §9; ayrıştırma ve fark çıkarma `lib/books/catalog-payload.ts` (ilk yüklemede metin karşılaştırması yok).
+- Sunucu emülatöre yalnız `demo-` projesinde bağlanır (`lib/server/public-catalog.ts` `catalogSource`).
+- Yedek yol: `cdn-source` çevrim içiyken katalog alınamazsa ve kopya yoksa `onCatalogFailure` dinleyicilerine haber
+  verir; `store.ts` `fallBackToFirebase()` üç depoyu o sayfa oturumu için eski kaynaklara (`publicBooksSource`,
+  Firestore `halls`/`shelves` dinleyicileri) geçirir. Çevrimdışıyken geçilmez (Firebase de ulaşamaz). Konsolda
+  `[katalog] CDN kopyası alınamadı, Firebase ile okunuyor` uyarısı kalır.
+
 ## 6. Kimlik doğrulama
 
 `FIREBASE.md` §4. Uygulama tarafı:
@@ -135,6 +168,12 @@ Firestore (persistentLocalCache + çoklu sekme)
   Hata kodları Türkçe mesajlara eşlenir (`auth/invalid-credential`, `auth/too-many-requests`, `auth/network-request-failed`).
 - `setPersistence(auth, browserLocalPersistence)`.
 - Çıkışta: Firestore dinleyicileri kapatılır, `terminate` + `clearIndexedDbPersistence` (cihazda veri kalmasın), arama indeksi boşaltılır.
+- **Tembel oturum (K-51):** `AuthProvider` Firebase Auth'u yalnız `/giris` ve `/panel*` sayfalarında ya da bu cihazda
+  sahip girişi bilindiğinde açar. İşaret `localStorage` `kitaplik-sahip-cihaz` (`'1'` sahip, `'0'` bakıldı/yok); her oturum
+  bildiriminde güncellenir (`lib/auth/session.ts`). İşaret yoksa `lib/auth/owner-hint.ts` Firebase'in kendi kayıt
+  anahtarlarına bakar: önce `localStorage` `firebase:authUser:*`, sonra IndexedDB `firebaseLocalStorageDb`
+  (Firebase yeniden yüklemede oturumu oraya taşıyor). Veritabanı yoksa yoklama onu **oluşturmaz**; hata ya da 1,5 sn
+  zaman aşımında güvenli taraf: sahip sayılır. Kâtip ziyaretçide kimlik belirteci istemez.
 
 ## 7. Görseller
 

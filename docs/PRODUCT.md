@@ -54,8 +54,8 @@ Tasarımın çözmesi gereken **gerçek anlar**:
 - Ayarlar: parola değiştir, çıkış, tema (koyu/açık), çöp kutusu, dışa aktar (CSV/JSON)
 
 **v1.1 / sonra:**
-- İstatistik ekranı (Faz 11)
-- Barkod/ISBN ile ön doldurma (Google Books / Open Library)
+- ~~İstatistik ekranı (Faz 11)~~ → yapıldı, `/istatistik` (K-49, §5.9)
+- ~~Barkod/ISBN ile ön doldurma (Google Books / Open Library)~~ → yapıldı (K-29); künye fotoğrafından doldurma (K-46)
 - Android'den Web Share Target (galeriden "Paylaş → Kitaplık" ile kapak gönderme)
 
 **Kapsam dışı:** çoklu kullanıcı/rol, ödünç takibi, sosyal özellikler, e-ticaret.
@@ -83,6 +83,32 @@ Tasarımın çözmesi gereken **gerçek anlar**:
 
 Katalog durumu (arama sorgusu, filtreler, sıralama, görünüm, kaydırma konumu) **URL'de** tutulur.
 Geri tuşu her zaman beklenen yere döner. Detaydan geri gelince liste aynı kaydırma konumunda olur.
+
+### 4.1 Güncel rota haritası (16 Ara 2026)
+
+Yukarıdaki tablo ilk tasarım. K-26'dan beri site herkese açık, yazma işleri `/panel` altında:
+
+| Rota | Ekran | Kim |
+|---|---|---|
+| `/` | Ana sayfa (açılış: εἰς τὴν Πόλιν → İSTANBUL, K-35) | herkes |
+| `/katalog` | Envanter: arama, süzgeç, sıralama | herkes |
+| `/kitap/[id]` | Kitap sayfası (fiyat yalnız sahibe) | herkes |
+| `/katip` | Kütüphane Kâtibi (ziyaretçiye günlük sınır) | herkes |
+| `/mekan` | Mekân & 3D raf planı | herkes |
+| `/istatistik` | İstatistik (§5.9; değer bölümü yalnız sahibe) | herkes |
+| `/sahaf` | Sahaf modu: “bu kitap bende var mı?” (§5.10) | herkes; ISBN yazma sahipte |
+| `/tarih` | Şehrin Hikâyesi belgeseli (K-37…K-41) | herkes |
+| `/ayarlar` | Görünüm, önbellek, hakkında | herkes |
+| `/giris` | Parola ekranı (yalnız `/panel` için) | — |
+| `/panel` | Yönetim paneli: tam yedek, bağlantılar | sahip |
+| `/panel/ekle`, `/panel/duzenle/[id]` | Kitap formu (ISBN ile, künyeden doldur) | sahip |
+| `/panel/aranan` | Aranan kitaplar (§5.11) | sahip |
+| `/panel/veri` | Veri bakımı: eksikler, yazımlar, çiftler (§5.12) | sahip |
+| `/panel/sayim` (+ `/bekleyenler`, `/etiketler`) | Barkodla raf sayımı (K-25) | sahip |
+| `/panel/sayim/fotograf` | Fotoğrafla raf sayımı (§5.13) | sahip |
+| `/panel/plan` (+ `/demo`) | 3D kütüphane planı düzenleyici (K-30…K-34) | sahip |
+
+İstatistik ana menüde değil: ana sayfadaki “Bütün istatistikler”, altbilgi, panel ve künyeden açılır.
 
 ## 5. Ekranlar
 
@@ -218,6 +244,46 @@ Ayrıntı: `ADD_BOOK.md`. Özet:
 - Çöp kutusu: listele, geri yükle, kalıcı sil (ayrı onay).
 - Dışa aktar: tüm katalog CSV (Excel'de Türkçe karakterler bozulmadan, UTF-8 BOM) ve JSON.
 - Uygulama hakkında: sürüm, son senkronizasyon zamanı, önbelleği yenile.
+
+### 5.9 `/istatistik` — İstatistik (K-49, Ö3)
+
+- Herkese açık. **Değer bölümü** (alış toplamı, güncel değer, en değerliler) yalnız sahibe; ziyaretçi o bölümü hiç görmez.
+- Bölümler: genel bakış, konular ve birlikte görülen konular, on yıllar ve yıllar, yazarlar ve yayınevleri,
+  sayfa ve ebat, adda geçen semtler, raf doluluğu (3D plandan), alan kapsamı, eklenme, değer.
+- Her sayı kayıtlardan o an hesaplanır; bilinmeyen değer sayılmaz ve “şu kadar kayıt dışarıda” her grafikte yazılır.
+  Uydurma ya da tahmini sayı yok.
+- Grafikler ECharts (K-43), her birinin tablo ikizi ve aria açıklaması var. Çubuğa dokununca Envanter o süzgeçle açılır.
+- Koleksiyon seçici; varsayılan İstanbul.
+- **Kabul:** 390 ve 1440'ta taşma yok; açık ve koyu temada okunur; klavyeyle seçiciler kullanılır; ziyaretçide fiyat
+  hiçbir yerde görünmez.
+
+### 5.10 `/sahaf` — Sahaf modu (K-47, Ö1)
+
+- Barkod okut ya da ISBN yaz → “Bu kitap sende var” (rafı ve sırasıyla) / “benzer adlılar var” / “yok”.
+- Çoğu kitapta ISBN kayıtlı olmadığı için ISBN'le bulunamazsa künye kaynaklarından ad ve yazar alınıp kitaplıkta
+  aranır: kitap varken “yok” denmesin. Sahipse eşleşen kayda ISBN tek dokunuşla yazılır (geri alınabilir).
+- Sahipte aranan listesindeki bir kitap okutulursa “Aradığın kitap” uyarısı.
+- Zayıf sinyalde çalışır: katalog cihazda; ISBN kaynakları yoksa ad yazma kutusu.
+
+### 5.11 `/panel/aranan` — Aranan kitaplar (K-47, Ö2)
+
+- Almak istenen kitaplar: ad, yazar, yayınevi, yıl, ISBN, not. Yalnız sahip.
+- Sahaf modunda ve Bul'da “Aradığın kitap” olarak çıkar. “Aldım” → kitap formu dolu açılır; kaydedilince listeden düşer.
+
+### 5.12 `/panel/veri` — Veri bakımı (K-48, Ö5–Ö6)
+
+- **Eksikler:** yıl, ISBN, raf notu, yayınevi, sayfa, ebat, açıklama, konu, fiyat eksik ya da şüpheli kayıtların
+  sayısı; her biri katalogda *Bakım* süzgeciyle açılır.
+- **Yazımlar:** aynı yazarın/yayınevinin farklı yazımları. Önizleme, etkilenen kayıtların yedeği, birleştir, geri al.
+- **Çiftler:** aynı ad + yazar ya da aynı ISBN. Yan yana karşılaştırma; “bunu tut” boşları tamamlar, fazlasını
+  çöp kutusuna taşır; “ayrı kitaplar” bir daha önerilmez.
+
+### 5.13 `/panel/sayim/fotograf` — Fotoğrafla raf sayımı (K-46)
+
+- Raf seçilir; kitapların künye/iç kapak sayfası sırayla çekilir (uygulama içi kamera, galeri ya da sürükle-bırak).
+- Okuma arka planda; bağlantı gidince bekler, gelince sürer. Sayfa kapansa da oturum cihazda kalır.
+- Sonuçlar dört kümede: kesin eşleşme, “hangisi?” (adaylar), katalogda yok (formu künyeden dolu aç), okunamadı.
+- **Kontrol ekranından önce hiçbir şey yazılmaz.** “Kaydet” rafı, sırayı ve eksikse ISBN'i tek seferde yazar; toplu geri alınabilir.
 
 ## 6. Ortak davranışlar
 

@@ -4,6 +4,8 @@
 //
 // Sıra: tarayıcının Cache Storage'ında son kopya varsa önce o çizilir ("önbellekten"), ağdan gelen yenisi
 // değişenleri günceller. Ağ yoksa son kopya kalır; hiç kopya yoksa depo hata gösterir ("Tekrar dene").
+// Çevrimiçiyken uç nokta okunamazsa ve elde kopya yoksa `onCatalogFailure` dinleyicisi çağrılır: kitaplık deposu
+// ziyaretçiyi eski yola (Firebase SDK, herkese açık kopya) geçirir. Katalog hiçbir zaman yalnız CDN'e bağlı kalmaz.
 // Sekme uzun süre açık kalırsa görünür olduğunda (en çok 5 dakikada bir) yeniden sorulur.
 // Sahip bu kaynağı kullanmaz (canlı Firestore dinleyicisi, fiyatlı `books`).
 import type { RawSnapshot } from '@/lib/backend/types';
@@ -24,6 +26,15 @@ let fetchedAt = 0;
 let inflight: Promise<void> | null = null;
 let listening = false;
 let staleRetry: ReturnType<typeof setTimeout> | null = null;
+const failureListeners = new Set<(e: Error) => void>();
+
+/** Uç nokta çevrimiçiyken okunamadı ve elde hiç kopya yok: eski yola dönmek için. Aboneliği bırakan işlevi döner. */
+export function onCatalogFailure(cb: (e: Error) => void): () => void {
+  failureListeners.add(cb);
+  return () => {
+    failureListeners.delete(cb);
+  };
+}
 
 class CatalogError extends Error {
   constructor(
@@ -84,11 +95,15 @@ async function load() {
   } catch (e) {
     // Elde kopya varsa (önbellekten ya da önceki yükleme) o gösterilmeye devam eder.
     if (current) return;
-    const err =
-      e instanceof CatalogError
-        ? e
-        : new CatalogError(typeof navigator !== 'undefined' && !navigator.onLine ? 'Çevrimdışısın' : 'Katalog alınamadı', 'unavailable');
-    for (const s of subs) s.onError(err);
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+    const err = e instanceof CatalogError ? e : new CatalogError(offline ? 'Çevrimdışısın' : 'Katalog alınamadı', 'unavailable');
+    // Çevrimiçiyken sunucu tarafı sorun (ör. 5xx, biçim): eski yola geçilir, abonelikler kapanır, hata görünmez.
+    // Çevrimdışıyken geçilmez: Firebase paketi de inemez; bağlantı gelince ('online') yeniden denenir.
+    if (!offline && failureListeners.size) {
+      console.warn('[katalog] CDN kopyası alınamadı, Firebase ile okunuyor:', err.message);
+      for (const l of [...failureListeners]) l(err);
+    }
+    for (const s of [...subs]) s.onError(err);
   }
 }
 

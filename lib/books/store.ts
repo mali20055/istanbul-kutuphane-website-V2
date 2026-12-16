@@ -5,7 +5,7 @@ import { coercionReport, toBook, type Book, type ToBookResult } from './schema';
 import { toHall, toShelf, type Hall, type Shelf } from '@/lib/shelves/schema';
 import { toTrashed, type TrashedBook } from './trash';
 import { publicBooksSource, startPublisher, stopPublisher } from './public-sync';
-import { cdnSource } from './cdn-source';
+import { cdnSource, onCatalogFailure } from './cdn-source';
 import { DATA_SOURCE } from '@/lib/firebase/config';
 import { wishStore } from '@/lib/wishlist/store';
 
@@ -43,10 +43,29 @@ booksStore.onChanges(() => {
 
 export type LibraryMode = 'owner' | 'public';
 let mode: LibraryMode | null = null;
+let offCdnFailure: (() => void) | null = null;
+
+/** CDN'deki katalog okunamadı ve cihazda kopyası yok: ziyaretçi eski yoldan okur (Firebase SDK; fiyatsız
+ * herkese açık kopya, salon ve raflar). Yalnız bu sayfa oturumu için; bir sonraki açılış yine CDN'i dener. */
+function fallBackToFirebase() {
+  offCdnFailure?.();
+  offCdnFailure = null;
+  if (mode !== 'public') return;
+  booksStore.stop();
+  hallsStore.stop();
+  shelvesStore.stop();
+  booksStore.setSource(publicBooksSource);
+  hallsStore.setSource(null);
+  shelvesStore.setSource(null);
+  booksStore.start();
+  hallsStore.start();
+  shelvesStore.start();
+}
 
 /** Kitaplığı açar. Sahip: tam `books` (fiyatlar dahil) + herkese açık kopyanın yayımcısı, canlı Firestore.
  * Ziyaretçi: fiyatsız herkese açık kopya (K-26), salon ve raflarla birlikte CDN'den tek JSON (Paket C);
- * Firebase SDK'sı inmez. Geliştirmedeki örnek veri kipinde ziyaretçi kopyayı örnek arka uçtan okur. */
+ * Firebase SDK'sı inmez; CDN okunamazsa ve kopya yoksa Firebase'e döner. Geliştirmedeki örnek veri kipinde
+ * ziyaretçi kopyayı örnek arka uçtan okur. */
 export function startLibrary(next: LibraryMode) {
   if (mode === next) return;
   if (mode) stopLibrary();
@@ -55,6 +74,7 @@ export function startLibrary(next: LibraryMode) {
   booksStore.setSource(next === 'public' ? (cdn ? cdnSource('books') : publicBooksSource) : null);
   hallsStore.setSource(cdn ? cdnSource('halls') : null);
   shelvesStore.setSource(cdn ? cdnSource('shelves') : null);
+  if (cdn) offCdnFailure = onCatalogFailure(fallBackToFirebase);
   booksStore.start();
   hallsStore.start();
   shelvesStore.start();
@@ -64,6 +84,8 @@ export function startLibrary(next: LibraryMode) {
 /** Mod değişince ya da sayfa kapanırken: dinleyiciler kapanır, bellek boşalır (ARCHITECTURE.md §6). */
 export function stopLibrary() {
   if (mode === 'owner') stopPublisher();
+  offCdnFailure?.();
+  offCdnFailure = null;
   mode = null;
   booksStore.stop();
   hallsStore.stop();

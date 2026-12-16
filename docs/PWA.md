@@ -61,6 +61,7 @@ Mağaza yok, ücret yok.
 | `/_next/static/*` | Cache-first, en fazla 800 giriş | Yeni sürümde kullanılanlar sona taşınır, budama eski sürümlerden başlar |
 | Firestore / Auth / Storage API çağrıları | **Önbelleğe alınmaz** (SW dokunmaz) | Firestore'un kendi kalıcı önbelleği var |
 | `/api/katip/*` | Ağ (önbellek yok) | Çevrimdışıyken Kâtip "çevrimiçi olunca" mesajı verir |
+| `/api/katalog` (ziyaretçi kataloğu, K-51) | SW dokunmaz (`/api/` geçer); sayfa kendisi `kitaplik-katalog` önbelleğine son kopyayı yazar | Tek giriş, her başarılı indirmede üzerine yazılır. Sürümsüz ad: SW güncellemesinde silinmez. Yalnız herkese açık veri (fiyat yok), bu yüzden çıkışta silinmesi gerekmez |
 
 - Navigasyon: ağ önce. Ağ 3,5 sn'de yanıt vermezse önbellekteki **aynı** sayfa verilir; o yoksa ağ beklenir
   (yavaş bağlantıda `/kitap/<id>` yerine katalog açılmaz). Ağ tamamen düşerse bölümün kabuğuna, o da yoksa
@@ -71,6 +72,10 @@ Mağaza yok, ücret yok.
 ## 4. Çevrimdışı davranış
 
 - Firestore `persistentLocalCache`: son senkronize katalog IndexedDB'de. Çevrimdışı açılışta anında yüklenir.
+  (Bu sahip içindir.) **Ziyaretçi** (K-51) Firestore kullanmaz: `lib/books/cdn-source.ts` açılışta önce Cache Storage'daki
+  son kopyayı gösterir (`fromCache`), sonra ağdan geleni fark olarak uygular. Ağ yoksa kopya kalır; kopya da yoksa
+  katalog “şu an alınamıyor” der ve bağlantı dönünce (`online`) kendiliğinden tazelenir. Çevrim içiyken uç nokta
+  hata verirse (kopya yoksa) ziyaretçi o oturum için Firebase SDK ile okumaya döner (`ARCHITECTURE.md` §5).
 - Arama tamamen istemcide, çevrimdışı tam çalışır.
 - Yazmalar Firestore tarafından kuyruğa alınır. Kapak yüklemeleri `ADD_BOOK.md` §7 kuyruğuyla.
 - Arayüz: `OfflineBanner` (çevrimdışı), "Senkronize ediliyor…" rozeti (`hasPendingWrites`), son senkronizasyon zamanı Ayarlar'da.
