@@ -55,8 +55,8 @@ booksStore.onChanges((changes, map) => {
   bump();
 });
 shelvesStore.onChanges(() => {
-  engine.reindexShelves();
-  bump();
+  // Çoğu raf değişimi (sayımda bekleyen okutma, not) kodu değiştirmez: o zaman arama sonuçları da değişmez
+  if (engine.reindexShelves() > 0) bump();
 });
 
 export function getEngine() {

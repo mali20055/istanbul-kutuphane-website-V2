@@ -262,3 +262,20 @@ describe('arama düzeltmeleri (site analizi H9, H11 ve sınama testleri)', () =>
     expect(find('istanbul -19')).toEqual(['h3', 'h4', 'h5']);
   });
 });
+
+describe('raf değişiminde kısmi yeniden dizinleme', () => {
+  it('yalnız raf kodu değişen kitap yeniden dizinlenir; raf araması yeni kodu bulur', () => {
+    const codes = new Map([['r1', 'A-1'], ['r2', 'B-2']]);
+    const e = new SearchEngine((b) => codes.get(b.location) ?? '');
+    e.addAll([
+      mk('a', 'GALATA KULESİ', 'X', 'Y', { location: 'r1' }),
+      mk('b', 'PERA PALAS', 'X', 'Y', { location: 'r2' }),
+    ]);
+    expect(e.reindexShelves()).toBe(0);
+    codes.set('r1', 'C-9');
+    expect(e.reindexShelves()).toBe(1);
+    expect(e.search('raf:C-9').ids).toEqual(['a']);
+    expect(e.search('C-9').ids).toEqual(['a']);
+    expect(e.search('raf:A-1').ids).toHaveLength(0);
+  });
+});

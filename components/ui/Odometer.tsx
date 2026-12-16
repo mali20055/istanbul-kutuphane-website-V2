@@ -1,7 +1,6 @@
 'use client';
 // Sayaç (MOTION.md İmza 2): sayılar 0'dan değil, bu cihazda SON GÖRÜLEN değerden yenisine sayar.
 // Azaltılmış harekette doğrudan yeni sayı.
-import { animate } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { formatNumber } from '@/lib/format/number';
 import { useReducedMotion } from '@/lib/motion';
@@ -26,12 +25,19 @@ export function Odometer({ value, id, className = '' }: { value: number; id?: st
       node.textContent = formatNumber(value);
       return;
     }
-    const c = animate(from, value, {
-      duration: Math.min(1.1, 0.45 + Math.log10(Math.abs(value - from) + 1) * 0.18),
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => (node.textContent = formatNumber(Math.round(v))),
-    });
-    return () => c.stop();
+    // Küçük bir kare döngüsü yeter: ana sayfa bunun için animasyon kitaplığı indirmesin (LazyMotion kararı, K-42)
+    const ms = Math.min(1.1, 0.45 + Math.log10(Math.abs(value - from) + 1) * 0.18) * 1000;
+    const a = from;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / ms);
+      const e = 1 - (1 - k) ** 5; // easeOutQuint = cubic-bezier(.22, 1, .36, 1)
+      node.textContent = formatNumber(Math.round(a + (value - a) * e));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [value, id, reduced]);
 
   return (

@@ -3,6 +3,7 @@
 // Herkese açık (K-26): metinler ziyaretçiye göre; ekleme ve bakım yalnız sahibe görünür.
 // İmza an (K-35): adın kökeninden doğan açılış, NameHero. Oturumun ilk ziyaretinde oynar.
 import Link from 'next/link';
+import { LazyLink } from '@/components/ui/LazyLink';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Feather, ImageOff, Library, Plus, Shuffle } from 'lucide-react';
@@ -189,7 +190,7 @@ export function Home() {
 
         {/* ---------- Belgesel: Şehrin Hikâyesi (/tarih) ---------- */}
         <section aria-labelledby="sehrin-hikayesi" className="mt-16">
-          <Link
+          <LazyLink
             href="/tarih"
             className="group relative block overflow-hidden rounded-l border border-line bg-[#0d0a07] focus-visible:outline-offset-4"
           >
@@ -215,7 +216,7 @@ export function Home() {
                 İzle <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
             </span>
-          </Link>
+          </LazyLink>
         </section>
 
         <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">

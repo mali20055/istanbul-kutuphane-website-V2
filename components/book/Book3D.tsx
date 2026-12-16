@@ -3,13 +3,16 @@
 // Kalınlık sayfa sayısından, sırt rengi coverColor'dan gelir: her kitap kendi ağırlığında görünür.
 // Sürükleyerek çevrilir (fare ve dokunmatik), farede işaretçiye hafifçe yönelir. Bırakınca yaylı döner.
 // Azaltılmış harekette düz kapak + ince sırt gölgesi (MOTION.md §6).
-import { animate, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { animate, LazyMotion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import * as m from 'motion/react-m';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { Book } from '@/lib/books/schema';
 import { Cover } from './Cover';
 import { useDisplay } from './Text';
 import { useFinePointer, useReducedMotion } from '@/lib/motion';
 import { shade } from '@/lib/books/color';
+
+const loadFeatures = () => import('@/lib/motion/features').then((r) => r.default);
 
 const LEATHER = '#3b2617';
 
@@ -124,11 +127,12 @@ export function Book3D({ book, full, restY = 24, interactive = 'drag', className
         if (e.key === 'ArrowRight') rotY.set(Math.min(160, rotY.get() + 20));
       }}
     >
-      <motion.div className="book3d" style={{ rotateY: sy, rotateX: sx }}>
+      <LazyMotion features={loadFeatures}>
+      <m.div className="book3d" style={{ rotateY: sy, rotateX: sx }}>
         <div className="book3d-face book3d-front">
           {coverSlot ? coverSlot(cover) : cover}
           <span className="book3d-hinge" aria-hidden />
-          <motion.span className="book3d-glare" aria-hidden style={{ backgroundPositionX: glare }} />
+          <m.span className="book3d-glare" aria-hidden style={{ backgroundPositionX: glare }} />
         </div>
         <div className="book3d-face book3d-spine" aria-hidden>
           <span className="book3d-band" />
@@ -138,7 +142,8 @@ export function Book3D({ book, full, restY = 24, interactive = 'drag', className
         <div className="book3d-face book3d-pages" aria-hidden />
         <div className="book3d-face book3d-top" aria-hidden />
         <div className="book3d-face book3d-back" aria-hidden />
-      </motion.div>
+      </m.div>
+      </LazyMotion>
       <div className="book3d-shadow" aria-hidden />
     </div>
   );

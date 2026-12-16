@@ -2,6 +2,7 @@
 // Masaüstü üst çubuğu (DESIGN.md §8.11): 64px, logo, sekmeler, arama tetikleyici, ayarlar.
 // Kitap Ekle ve Panel yalnız sahibe (K-26).
 import Link from 'next/link';
+import { LazyLink, isHeavyRoute } from '@/components/ui/LazyLink';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Plus, Search, Settings } from 'lucide-react';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
@@ -25,8 +26,9 @@ export function TopBar() {
         <nav aria-label="Ana gezinti" className="flex h-full items-stretch gap-1">
           {NAV.map((n) => {
             const active = isActive(pathname, n.href);
+            const L = isHeavyRoute(n.href) ? LazyLink : Link;
             return (
-              <Link
+              <L
                 key={n.href}
                 href={n.href}
                 aria-current={active ? 'page' : undefined}
@@ -44,7 +46,7 @@ export function TopBar() {
                   )}
                   aria-hidden
                 />
-              </Link>
+              </L>
             );
           })}
         </nav>

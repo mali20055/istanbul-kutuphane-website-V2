@@ -91,6 +91,8 @@ export class SearchEngine {
   private shelfCode: (b: Book) => string;
   /** Dizindeki tüm belirteçler (sıralı): "bu kelime kitaplıkta önek olarak geçiyor mu?" için. */
   private docTokens = new Map<string, string[]>();
+  /** Kitabın dizindeki raf kodu: raf değişince yalnız değişenler yeniden dizinlensin. */
+  private shelfOf = new Map<string, string>();
   private vocab: string[] = [];
   private vocabDirty = true;
 
@@ -126,6 +128,7 @@ export class SearchEngine {
   }
 
   private trackTokens(doc: IndexedDoc) {
+    this.shelfOf.set(doc.id, doc.shelf);
     this.docTokens.set(doc.id, [doc.title, doc.author, doc.publisher, doc.shelf, doc.tags, doc.isbn].flatMap((f) => indexTokenize(f)));
     this.vocabDirty = true;
   }
@@ -258,16 +261,27 @@ export class SearchEngine {
     this.books.delete(id);
     this.norm.delete(id);
     this.docTokens.delete(id);
+    this.shelfOf.delete(id);
     this.vocabDirty = true;
   }
 
-  /** Raf kodları değişince (raf yeniden adlandırma) indeksi tazeler. */
+  /**
+   * Raf belgeleri değişince (yeniden adlandırma, sayımda bekleyen okutma) yalnız raf kodu gerçekten değişen
+   * kitaplar yeniden dizinlenir. Eskiden her raf değişiminde bütün dizin baştan kuruluyordu (sayımda her
+   * okutmada ~150 ms). Dönen sayı: yeniden dizinlenen kitap.
+   */
   reindexShelves() {
-    const all = [...this.books.values()];
-    this.ms.removeAll();
-    const docs = all.map((b) => this.toDoc(b));
-    for (const d of docs) this.trackTokens(d);
-    this.ms.addAll(docs);
+    let n = 0;
+    for (const b of this.books.values()) {
+      const code = this.shelfCode(b);
+      if (this.shelfOf.get(b.id) === code) continue;
+      const doc = this.toDoc(b);
+      this.ms.discard(b.id);
+      this.trackTokens(doc);
+      this.ms.add(doc);
+      n++;
+    }
+    return n;
   }
 
   /** Kuyruktaki açıklamaları dizine ekler; `budgetMs` verilirse süre dolunca durur. Kalan sayıyı döner. */

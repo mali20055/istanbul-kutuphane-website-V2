@@ -3,6 +3,7 @@
 // kaynağı ve bugünün tarihi iki takvimle. En sonda yazmaların bitiş sözü تمّت (temmet: "tamamlandı").
 // Tek imza anı sayfa başlığıdır; künye sakin durur (süs yalnız ince varak çizgisi).
 import Link from 'next/link';
+import { LazyLink, isHeavyRoute } from '@/components/ui/LazyLink';
 import { useMemo } from 'react';
 import { useBooks } from '@/lib/books/store';
 import { formatNumber } from '@/lib/format/number';
@@ -46,13 +47,16 @@ export function Colophon() {
         </p>
         <nav aria-label="Künye bağlantıları" className="mt-4">
           <ul className="flex flex-wrap justify-center gap-x-1 gap-y-0">
-            {LINKS.map((l) => (
+            {LINKS.map((l) => {
+              const L = isHeavyRoute(l.href) ? LazyLink : Link;
+              return (
               <li key={l.href}>
-                <Link href={l.href} className="colophon-link">
+                <L href={l.href} className="colophon-link">
                   {l.label}
-                </Link>
+                </L>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </nav>
         <p className="mt-5 max-w-[64ch] text-[13px] leading-relaxed text-muted">

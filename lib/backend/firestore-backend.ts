@@ -8,7 +8,8 @@ import {
   vector,
   writeBatch,
 } from 'firebase/firestore';
-import { deleteObject, getDownloadURL, getStorage, ref, uploadBytesResumable } from 'firebase/storage';
+// Storage SDK yalnız kapak yüklerken/silerken iner: ziyaretçi hiç indirmez (H25)
+const storageSdk = () => import('firebase/storage');
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { firebaseApp, firebaseAuth, firestore } from '@/lib/firebase/client';
 import { CommitError, DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type CommitResult, type WriteOp } from './types';
@@ -36,6 +37,7 @@ function prepare(data: Record<string, unknown>): Record<string, unknown> {
 }
 
 async function uploadWithRetry(path: string, blob: Blob, contentType: string, onProgress?: (f: number) => void, signal?: AbortSignal) {
+  const { getDownloadURL, getStorage, ref, uploadBytesResumable } = await storageSdk();
   const storage = getStorage(firebaseApp());
   storage.maxUploadRetryTime = SDK_RETRY_MS;
   let lastErr: unknown;
@@ -146,6 +148,7 @@ export const firestoreBackend: Backend = {
     return { imageUrl, thumbUrl, coverPath: `kapak_gorselleri/${id}.jpg` };
   },
   async deleteCover(id) {
+    const { deleteObject, getStorage, ref } = await storageSdk();
     const storage = getStorage(firebaseApp());
     await Promise.allSettled([
       deleteObject(ref(storage, `kapak_gorselleri/${id}.jpg`)),

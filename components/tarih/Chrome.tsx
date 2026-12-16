@@ -1,7 +1,8 @@
 'use client';
 // Seyir araçları: kenar çizelgesi (masaüstü), ilerleme çizgisi ve bölüm listesi (telefon), oynatma çubuğu.
 import { memo, type RefObject } from 'react';
-import { motion } from 'motion/react';
+import { LazyMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { CHAPTERS } from '@/lib/tarih/film';
 import type { Item } from '@/lib/tarih/timeline';
@@ -24,6 +25,8 @@ interface RailProps {
   reduced: boolean;
 }
 
+const loadMax = () => import('@/lib/motion/features-max').then((r) => r.default);
+
 export const Rail = memo(function Rail({ ci, starts, closing, fillRef, onJump, reduced }: RailProps) {
   const entries = [
     { key: 'acilis', num: '·', label: 'Açılış', dates: '', i: 0, c: -1 },
@@ -31,6 +34,7 @@ export const Rail = memo(function Rail({ ci, starts, closing, fillRef, onJump, r
     { key: 'son', num: '·', label: 'Adlar ve künye', dates: '', i: closing, c: CHAPTERS.length },
   ];
   return (
+    <LazyMotion features={loadMax}>
     <nav className="film-rail" aria-label="Bölümler">
       <ol>
         <span className="track" aria-hidden>
@@ -50,7 +54,7 @@ export const Rail = memo(function Rail({ ci, starts, closing, fillRef, onJump, r
                 </span>
                 <span className="dot" aria-hidden />
                 {cur ? (
-                  <motion.span layoutId="rail-pin" className="pin" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }} aria-hidden />
+                  <m.span layoutId="rail-pin" className="pin" transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 36 }} aria-hidden />
                 ) : null}
                 <span className="sr-only">
                   {e.c >= 0 && e.c < CHAPTERS.length ? `Bölüm ${e.num}: ` : ''}
@@ -63,6 +67,7 @@ export const Rail = memo(function Rail({ ci, starts, closing, fillRef, onJump, r
         })}
       </ol>
     </nav>
+    </LazyMotion>
   );
 });
 

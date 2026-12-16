@@ -101,7 +101,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <SyncErrorBanner />
       </ClientOnly>
       <main id="icerik" className="relative z-[1] flex-1 pb-[calc(88px+env(safe-area-inset-bottom))] lg:pb-16">
-        {children}
+        {/* Sayfa en az bir ekran boyu: veri yüklenirken görünen altbilgi, içerik gelince aşağı itilmesin (CLS, H22) */}
+        {quiet(pathname) ? children : <div className="min-h-[100svh]">{children}</div>}
         {/* Künye: araç ekranlarında (Kâtip sohbeti, raf sayımı, 3D plan) değil, okunan sayfalarda */}
         {quiet(pathname) ? null : <Colophon />}
       </main>
