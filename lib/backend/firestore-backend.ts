@@ -11,7 +11,13 @@ import {
 import { deleteObject, getDownloadURL, getStorage, ref, uploadBytesResumable } from 'firebase/storage';
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { firebaseApp, firebaseAuth, firestore } from '@/lib/firebase/client';
-import { DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type WriteOp } from './types';
+import { CommitError, DELETE_FIELD, SERVER_TIME, isPlainObject, vectorValues, type Backend, type CommitResult, type WriteOp } from './types';
+import { settleWithin, trackWrite } from './pending';
+
+/** Toplu yazma parça boyu (Firestore sınırı 500). */
+const BATCH = 450;
+/** Sunucu onayını en fazla bu kadar bekle; sonra yazma cihazda kuyrukta sayılır (H3). */
+const ACK_MS = 8000;
 
 // İç içe düz nesnelerde de yer tutucular çevrilir (ör. raf belgesindeki `pending.{anahtar}` haritası;
 // merge ile Firestore iç içe haritaları alan alan birleştirir). Timestamp gibi sınıf örneklerine dokunulmaz.
@@ -66,21 +72,40 @@ export const firestoreBackend: Backend = {
   newId(col) {
     return doc(collection(firestore(), col)).id;
   },
-  async commit(ops: WriteOp[]) {
-    // Firestore toplu yazma sınırı 500. Daha büyük işler parçalanır.
-    for (let i = 0; i < ops.length; i += 450) {
+  async commit(ops: WriteOp[]): Promise<CommitResult> {
+    // Firestore toplu yazma sınırı 500. Daha büyük işler 450'lik parçalara bölünür; her parça kendi içinde
+    // ya hep ya hiç yazılır.
+    let synced = true;
+    for (let i = 0; i < ops.length; i += BATCH) {
       const batch = writeBatch(firestore());
-      for (const op of ops.slice(i, i + 450)) {
+      for (const op of ops.slice(i, i + BATCH)) {
         const r = doc(firestore(), op.col, op.id);
         if (op.kind === 'delete') batch.delete(r);
         else batch.set(r, prepare(op.data), { merge: op.merge ?? true });
       }
-      // Çevrimdışıyken söz (promise) ancak sunucuya ulaşınca çözülür; yazma yerelde hemen görünür ve
-      // Firestore kuyruğa alır (PRODUCT.md §6). Bu yüzden çevrimdışıyken beklemeyiz.
+      // Söz (promise) ancak sunucu onaylayınca çözülür; yazma yerelde hemen görünür ve Firestore kuyruğa alır
+      // (PRODUCT.md §6). Çevrimdışıyken hiç, sinyal var ama veri gitmiyorsa (lie-fi) en fazla ACK_MS beklenir:
+      // sonra arayüz "cihaza kaydedildi" der ve devam eder (H3). Onay arkadan gelir, pending.ts sayar.
       const p = batch.commit();
-      if (typeof navigator === 'undefined' || navigator.onLine) await p;
-      else p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+      trackWrite(p);
+      const online = typeof navigator === 'undefined' || navigator.onLine;
+      if (!online || !synced) {
+        synced = false;
+        p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+        continue;
+      }
+      try {
+        if (!(await settleWithin(p, ACK_MS))) {
+          synced = false;
+          p.catch((e: unknown) => console.error('[commit] kuyruktaki yazma reddedildi', e));
+        }
+      } catch (e) {
+        const code = (e as { code?: string }).code;
+        // Önceki parçalar yazıldı; bu ve sonrakiler yazılmadı (H24). Tek parçalı işte committed = 0.
+        throw new CommitError(e instanceof Error ? e.message : String(e), i, ops.length, code);
+      }
     }
+    return { synced };
   },
   async uploadCover(id, full, thumb, onProgress, signal) {
     let a = 0;

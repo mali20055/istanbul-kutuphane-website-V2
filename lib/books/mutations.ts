@@ -104,20 +104,22 @@ export async function addBook(
   };
   if (cover?.coverColor) data.coverColor = cover.coverColor;
   Object.assign(data, extra.fields);
-  await backend.commit([{ kind: 'set', col: 'books', id, data, merge: true }, ...(extra.ops ?? [])]);
+  const res = await backend.commit([{ kind: 'set', col: 'books', id, data, merge: true }, ...(extra.ops ?? [])]);
   if (input.description.trim()) void refreshBookVector(id, input.title, input.description);
+  return res;
 }
 
+/** Değişen alanları yazar. `changed: false`: yazılacak bir şey yoktu. `synced: false`: yazma cihazda kuyrukta. */
 export async function updateBook(id: string, before: BookInput, after: BookInput, extra: Record<string, unknown> = {}) {
   const changed: Record<string, unknown> = { ...diffBook(before, after), ...extra };
-  if (!Object.keys(changed).length) return false;
+  if (!Object.keys(changed).length) return { changed: false, synced: true };
   // Raf değişti: sayımdaki raf içi sıra artık geçersiz.
   if ('location' in changed) changed.shelfPos = DELETE_FIELD;
   const backend = await getBackend();
-  await backend.commit([{ kind: 'set', col: 'books', id, data: { ...changed, updatedAt: SERVER_TIME }, merge: true }]);
+  const res = await backend.commit([{ kind: 'set', col: 'books', id, data: { ...changed, updatedAt: SERVER_TIME }, merge: true }]);
   // Vektör metni açıklamadan (ve ayara göre addan) kurulur: ikisinden biri değiştiyse yenile.
   if (before.description !== after.description || before.title !== after.title) void refreshBookVector(id, after.title, after.description);
-  return true;
+  return { changed: true, synced: res.synced };
 }
 
 export async function setCover(id: string, cover: { imageUrl: string; thumbUrl: string; coverPath: string; coverColor?: string | null }) {
@@ -145,7 +147,7 @@ export async function trashBooks(ids: string[]) {
     ops.push({ kind: 'delete', col: 'books', id });
   }
   if (!ops.length) throw new Error('Taşınacak kitap bulunamadı');
-  await backend.commit(ops);
+  return backend.commit(ops);
 }
 
 export async function restoreBooks(ids: string[]) {
@@ -161,7 +163,7 @@ export async function restoreBooks(ids: string[]) {
   }
   // Hiçbir kopya bulunamadıysa "geri yüklendi" demek yanlış olur: hatayı yukarı bildir.
   if (!ops.length) throw new Error('Geri yüklenecek kopya bulunamadı');
-  await backend.commit(ops);
+  return backend.commit(ops);
 }
 
 /** Kalıcı silme: sadece çöp kutusundan, ayrı onayla (CLAUDE.md §4). Kapak dosyaları da silinir. */
@@ -184,7 +186,7 @@ export async function purgeBooks(ids: string[]) {
 export async function assignShelf(ids: string[], shelfId: string) {
   const backend = await getBackend();
   // Raf içi sıra (sayım) yeni rafta geçersiz: silinir; sayım ekranı yeniden numaralar.
-  await backend.commit(
+  return backend.commit(
     ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { location: shelfId, shelfPos: DELETE_FIELD, updatedAt: SERVER_TIME }, merge: true })),
   );
 }
@@ -192,12 +194,12 @@ export async function assignShelf(ids: string[], shelfId: string) {
 /** Toplu koleksiyon değişikliği (K-28). Yalnız `collection` alanı yazılır. */
 export async function setCollection(ids: string[], collection: string) {
   const backend = await getBackend();
-  await backend.commit(ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { collection, updatedAt: SERVER_TIME }, merge: true })));
+  return backend.commit(ids.map((id) => ({ kind: 'set' as const, col: 'books' as const, id, data: { collection, updatedAt: SERVER_TIME }, merge: true })));
 }
 
 export async function setTags(changes: { id: string; tags: string[] }[]) {
   const backend = await getBackend();
-  await backend.commit(changes.map(({ id, tags }) => ({ kind: 'set' as const, col: 'books' as const, id, data: { tags, updatedAt: SERVER_TIME }, merge: true })));
+  return backend.commit(changes.map(({ id, tags }) => ({ kind: 'set' as const, col: 'books' as const, id, data: { tags, updatedAt: SERVER_TIME }, merge: true })));
 }
 
 // Geri al: çöp kutusu dinlenmiyorken de son taşınanların ham kopyası bellekte.

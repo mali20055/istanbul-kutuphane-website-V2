@@ -39,7 +39,7 @@ export function Bekleyenler() {
     if (pos == null || !req.pendingKey) return;
     const { saved } = placeBook(book.id, req.shelfId, pos, isbn && book.isbn !== isbn ? isbn : null, req.pendingKey);
     saved.then(
-      () => toast.success(`Eşleşti: ${current?.code ?? ''} · ${pos}`),
+      (r) => toast.success(r.synced ? `Eşleşti: ${current?.code ?? ''} · ${pos}` : `Eşleşti: ${current?.code ?? ''} · ${pos}. Cihaza kaydedildi, bağlantı gelince gönderilecek.`),
       () => toast.error('Kaydedilemedi. Bağlantını kontrol et.'),
     );
   };

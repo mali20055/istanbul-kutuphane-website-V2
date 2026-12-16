@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { setCollection } from '@/lib/books/mutations';
+import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { booksStore } from '@/lib/books/store';
 import { collectionName } from '@/lib/books/collections';
 import { formatNumber } from '@/lib/format/number';
@@ -22,13 +23,13 @@ export function CollectionDialog({ ids, open, onOpenChange, onDone }: { ids: str
   async function save() {
     setBusy(true);
     try {
-      await setCollection(moving, picked);
-      toast.success(`${formatNumber(moving.length)} kitap ${collectionName(picked)} koleksiyonuna taşındı.`);
+      const r = await setCollection(moving, picked);
+      toast.success(`${formatNumber(moving.length)} kitap ${collectionName(picked)} koleksiyonuna taşındı.${syncNote(r)}`);
       onOpenChange(false);
       setChoice(null);
       onDone?.();
-    } catch {
-      toast.error('Kaydedilemedi. Bağlantını kontrol edip tekrar dene.');
+    } catch (e) {
+      toast.error(writeErrorMessage(e));
     } finally {
       setBusy(false);
     }

@@ -175,12 +175,13 @@ export function BookForm({ book }: { book?: Book }) {
       toast.error('Kapak yüklenemedi. Kitabı kapaksız kaydetmek için kapağı kaldır ya da tekrar dene.', { duration: 8000 });
       return false;
     }
+    let synced = true;
     try {
       if (mode === 'new') {
         const input = formToInput(values, { upper: settings.uppercaseNew, topics: [] });
         const fromSayim = sayim && (!sayim.raf || values.location === sayim.raf) ? sayim : null;
         rememberCollection(input.collection);
-        await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null, {
+        ({ synced } = await addBook(id, input, coverRes ? { ...coverRes, pending: coverRes.pending ?? false } : null, {
           fields: {
             ...(fromSayim?.sira != null && fromSayim.raf && { shelfPos: fromSayim.sira }),
           },
@@ -188,7 +189,7 @@ export function BookForm({ book }: { book?: Book }) {
             sayim?.bekleyen && sayim.raf
               ? [{ kind: 'set', col: 'shelves', id: sayim.raf, data: { pending: { [sayim.bekleyen]: DELETE_FIELD } }, merge: true }]
               : [],
-        });
+        }));
       } else {
         const base = loaded ?? book!;
         const before = bookToInput(base);
@@ -197,25 +198,31 @@ export function BookForm({ book }: { book?: Book }) {
         const extra: Record<string, unknown> = {};
         if (coverRes && !coverRes.pending) Object.assign(extra, { imageUrl: coverRes.imageUrl, thumbUrl: coverRes.thumbUrl, coverPath: coverRes.coverPath, coverColor: coverRes.coverColor, coverSyncStatus: 'synced' });
         if (coverRes?.pending) Object.assign(extra, { coverSyncStatus: 'pending', coverColor: coverRes.coverColor });
-        await updateBook(book!.id, before, after, extra);
+        ({ synced } = await updateBook(book!.id, before, after, extra));
       }
       cover.markSaved();
-    } catch {
+    } catch (e) {
       setSaving(null);
-      toast.error('Kaydedilemedi. Bağlantını kontrol edip tekrar dene; yazdıkların duruyor.');
+      toast.error(
+        (e as { code?: string }).code === 'permission-denied'
+          ? 'Kaydetme izni yok: oturumun kapanmış olabilir. Yeniden giriş yapıp tekrar dene; yazdıkların duruyor.'
+          : 'Kaydedilemedi. Bağlantını kontrol edip tekrar dene; yazdıkların duruyor.',
+      );
       return false;
     }
     setSaving(null);
     navigator.vibrate?.(15);
     if (mode === 'edit') {
       reset(values);
-      toast.success('Değişiklikler kaydedildi.');
+      // Sunucu onayı gelmediyse dürüst ol: değişiklik bu cihazda, bağlantı gelince gönderilecek (H4).
+      if (synced) toast.success('Değişiklikler kaydedildi.');
+      else toast('Değişiklikler bu cihaza kaydedildi. Bağlantı gelince kitaplığa gönderilecek.', { duration: 7000 });
       router.push(`/kitap/${book!.id}`);
       return true;
     }
-    toast.success(coverRes?.pending ? 'Kitaplığa eklendi. Kapak bağlantı gelince yüklenecek.' : 'Kitaplığa eklendi.', {
-      action: { label: 'Aç', onClick: () => router.push(`/kitap/${id}`) },
-    });
+    const opened = { action: { label: 'Aç', onClick: () => router.push(`/kitap/${id}`) } };
+    if (!synced) toast('Kitap bu cihaza kaydedildi. Bağlantı gelince kitaplığa gönderilecek.', { ...opened, duration: 7000 });
+    else toast.success(coverRes?.pending ? 'Kitaplığa eklendi. Kapak bağlantı gelince yüklenecek.' : 'Kitaplığa eklendi.', opened);
     if (again) {
       // Art arda ekleme: yayınevi, yıl, ebat, raf ve etiketler korunur (ADD_BOOK.md §8)
       const keep = getValues();

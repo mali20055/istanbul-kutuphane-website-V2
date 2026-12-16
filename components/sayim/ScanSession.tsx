@@ -34,6 +34,8 @@ export type LogItem = {
   placement?: Placement;
   pendingKey?: string;
   saving?: boolean;
+  /** Yazma cihazda kuyrukta: sunucu onayı gelmedi, bağlantı gelince gönderilecek (H4). */
+  queued?: boolean;
 };
 
 const SOUND_KEY = 'sayim:ses';
@@ -80,6 +82,7 @@ function LogRow({ item, book, shelvesCode, onUndo, onOtherCopy, onResolve }: {
         </p>
         <p className={cn('flex items-center gap-1 truncate t-ui-s', tone)}>
           {item.saving ? 'Kaydediliyor…' : label[item.status]}
+          {!item.saving && item.queued && item.status !== 'undone' && item.status !== 'error' ? <span className="text-amber"> · cihazda, gönderilecek</span> : null}
           {item.status !== 'pending' && item.status !== 'undone' && item.pos != null && <span className="text-muted"> · {shelvesCode} · {item.pos}</span>}
         </p>
       </div>
@@ -209,7 +212,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     else push(item);
     signal('ok');
     saved.then(
-      () => patch(id, { saving: false }),
+      (r) => patch(id, { saving: false, queued: !r.synced }),
       () => {
         patch(id, { saving: false, status: 'error' });
         signal('attention');
@@ -280,7 +283,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
     const id = uid();
     push({ id, at: Date.now(), status: 'pending', isbn: req.isbn, pos, pendingKey: key, saving: true });
     saved.then(
-      () => patch(id, { saving: false }),
+      (r) => patch(id, { saving: false, queued: !r.synced }),
       () => patch(id, { saving: false, status: 'error' }),
     );
   };

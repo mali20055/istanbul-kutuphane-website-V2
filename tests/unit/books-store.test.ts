@@ -13,7 +13,7 @@ const fake: Partial<Backend> = {
       if (col === 'books_public') pushPublic = () => {};
     };
   },
-  commit: () => Promise.resolve(),
+  commit: () => Promise.resolve({ synced: true }),
 };
 vi.mock('@/lib/backend', () => ({ getBackend: () => Promise.resolve(fake) }));
 
@@ -79,5 +79,36 @@ describe('kitap deposu', () => {
     expect(booksStore.all().map((b) => b.title)).toEqual(['A YENİ', 'C KİTAP']);
     pushPublic({ changes: [{ type: 'removed', id: 'p01' }], fromCache: false, hasPendingWrites: false });
     expect(booksStore.all().map((b) => b.id)).toEqual(['a']);
+  });
+
+  it('restart: eldeki veri silinmez, ilk görüntü uzlaştırılır (H23)', async () => {
+    startLibrary('owner');
+    await tick();
+    push({
+      changes: [
+        { type: 'added', id: 'a', data: { title: 'A' } },
+        { type: 'added', id: 'b', data: { title: 'B' } },
+      ],
+      fromCache: false,
+      hasPendingWrites: false,
+    });
+    const seen: string[] = [];
+    const off = booksStore.onChanges((changes) => seen.push(...changes.map((c) => `${c.type}:${c.id}`)));
+    booksStore.restart();
+    // yeniden bağlanırken katalog boşalmaz
+    expect(booksStore.all().map((b) => b.id)).toEqual(['a', 'b']);
+    await tick();
+    // yeni dinleyicinin ilk görüntüsü: a duruyor, b silinmiş, c yeni
+    push({
+      changes: [
+        { type: 'added', id: 'a', data: { title: 'A2' } },
+        { type: 'added', id: 'c', data: { title: 'C' } },
+      ],
+      fromCache: false,
+      hasPendingWrites: false,
+    });
+    off();
+    expect(seen).toEqual(['removed:b', 'modified:a', 'added:c']);
+    expect(booksStore.all().map((b) => b.title)).toEqual(['A2', 'C']);
   });
 });

@@ -7,7 +7,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowRight, BookPlus, Box, CheckCircle2, CloudOff, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
-import { signOut } from '@/lib/auth/session';
+import { PendingWritesError, signOut } from '@/lib/auth/session';
+import { ConfirmDialog } from '@/components/ui/Dialog';
+import { toast } from 'sonner';
 import { download, stamp, toCsv, toJson } from '@/lib/export';
 import { catalogHref } from '@/lib/catalog/url-state';
 import { formatDateTime, formatNumber } from '@/lib/format/number';
@@ -83,6 +85,18 @@ export function Panel() {
   const shelves = useShelves();
   const shelvesMap = useShelvesMap();
   const [leaving, setLeaving] = useState(false);
+  const [unsynced, setUnsynced] = useState(false);
+  const leave = async (force = false) => {
+    setLeaving(true);
+    try {
+      await signOut({ force });
+      router.replace('/');
+    } catch (e) {
+      setLeaving(false);
+      if (e instanceof PendingWritesError) setUnsynced(true);
+      else toast.error('Çıkış yapılamadı. Tekrar dene.');
+    }
+  };
   const stats = useMemo(
     () => ({
       missing: books.filter((b) => b.coverStatus === 'missing').length,
@@ -149,14 +163,22 @@ export function Panel() {
           variant="danger"
           loading={leaving}
           icon={<LogOut className="h-4.5 w-4.5" aria-hidden />}
-          onClick={async () => {
-            setLeaving(true);
-            await signOut();
-            router.replace('/');
-          }}
+          onClick={() => void leave()}
         >
           Çıkış yap
         </Button>
+        <ConfirmDialog
+          open={unsynced}
+          onOpenChange={setUnsynced}
+          title="Gönderilmemiş değişiklikler var"
+          description="Bu cihazda henüz kitaplığa ulaşmamış değişiklikler var. Şimdi çıkarsan bunlar kaybolur. Bağlantı gelince kendiliğinden gönderilirler; çıkmadan önce bağlantının gelmesini bekle."
+          confirmLabel="Yine de çık, değişiklikler silinsin"
+          danger
+          onConfirm={async () => {
+            setUnsynced(false);
+            await leave(true);
+          }}
+        />
         <p className="mt-2 t-ui-s text-muted">Çıkınca site bu cihazda ziyaretçi görünümüne döner; fiyatlı katalog önbelleği silinir.</p>
       </Section>
     </div>

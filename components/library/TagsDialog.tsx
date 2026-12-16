@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Field';
 import { booksStore, useBooks } from '@/lib/books/store';
 import { setTags } from '@/lib/books/mutations';
+import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { collator } from '@/lib/search/sort';
 import { keyOf } from '@/lib/search/facets';
 import { formatNumber } from '@/lib/format/number';
@@ -63,14 +64,14 @@ export function TagsDialog({ ids, open, onOpenChange, onDone }: { ids: string[];
         const next = [...keep, ...extra];
         return JSON.stringify(next) === JSON.stringify(b.tags) ? [] : [{ id, tags: next }];
       });
-      if (changes.length) await setTags(changes);
-      toast.success(changes.length ? `${formatNumber(changes.length)} kitabın etiketleri güncellendi.` : 'Değişiklik yok.');
+      const r = changes.length ? await setTags(changes) : undefined;
+      toast.success(changes.length ? `${formatNumber(changes.length)} kitabın etiketleri güncellendi.${syncNote(r)}` : 'Değişiklik yok.');
       onOpenChange(false);
       setAdd([]);
       setRemove([]);
       onDone?.();
-    } catch {
-      toast.error('Kaydedilemedi. Bağlantını kontrol edip tekrar dene.');
+    } catch (e) {
+      toast.error(writeErrorMessage(e));
     } finally {
       setBusy(false);
     }

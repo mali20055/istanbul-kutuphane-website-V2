@@ -111,6 +111,7 @@ export const fixtureBackend: Backend = {
     persist();
     await new Promise((r) => setTimeout(r, 60));
     for (const [name, changes] of byCol) emit(name, changes);
+    return { synced: true };
   },
   async uploadCover(id, _full, thumb, onProgress) {
     // Fixture'da Storage yok: küçük görsel data URL olarak saklanır (tam görsel yerine de o kullanılır).

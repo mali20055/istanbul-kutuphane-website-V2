@@ -2,7 +2,7 @@
 // Raf sayımı yazmaları. Kitapta YALNIZCA isbn, location (raf kimliği), shelfPos ve updatedAt yazılır (merge);
 // diğer alanlara dokunulmaz. Her yerleştirme geri alınabilir: önceki ham değerler saklanır.
 import { getBackend } from '@/lib/backend';
-import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
+import { DELETE_FIELD, SERVER_TIME, type CommitResult, type WriteOp } from '@/lib/backend/types';
 import { booksStore, shelvesStore } from '@/lib/books/store';
 import { isbnKey } from '@/lib/isbn';
 
@@ -44,10 +44,11 @@ function placeOp(bookId: string, shelfId: string, pos: number, isbn: string | nu
 
 /**
  * Kitabı rafa (ve sıraya) yerleştirir; ISBN verilmişse onu da yazar.
- * Geri alma kaydı hemen döner; `saved` sunucu onayında çözülür. Sayım ekranı onu beklemez (zayıf sinyalde
- * okutma yavaşlamasın): yazma yerelde anında görünür, hata olursa satır "kaydedilemedi" olur.
+ * Geri alma kaydı hemen döner; `saved` sunucu onayında (ya da onay gecikirse "cihazda kuyrukta" sonucuyla)
+ * çözülür. Sayım ekranı onu beklemez (zayıf sinyalde okutma yavaşlamasın): yazma yerelde anında görünür,
+ * hata olursa satır "kaydedilemedi" olur.
  */
-export function placeBook(bookId: string, shelfId: string, pos: number, isbn: string | null, pendingKey?: string): { placement: Placement; saved: Promise<void> } {
+export function placeBook(bookId: string, shelfId: string, pos: number, isbn: string | null, pendingKey?: string): { placement: Placement; saved: Promise<CommitResult> } {
   const placement: Placement = { bookId, shelfId, pos, isbn, prev: snapshot(bookId) };
   const ops: WriteOp[] = [placeOp(bookId, shelfId, pos, isbn)];
   if (pendingKey) ops.push(pendingOp(shelfId, pendingKey, DELETE_FIELD));
@@ -69,7 +70,7 @@ function pendingOp(shelfId: string, key: string, value: unknown): WriteOp {
 const newKey = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** Eşleşmeyen okutmayı rafın bekleme listesine yazar (sırası ayrılır, kitap sonra eşleştirilir). */
-export function addPending(shelfId: string, isbn: string, pos: number | null): { key: string; saved: Promise<void> } {
+export function addPending(shelfId: string, isbn: string, pos: number | null): { key: string; saved: Promise<CommitResult> } {
   const key = newKey();
   const saved = getBackend().then((b) => b.commit([pendingOp(shelfId, key, { isbn, pos, at: SERVER_TIME })]));
   return { key, saved };

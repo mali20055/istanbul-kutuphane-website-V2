@@ -43,6 +43,8 @@ export function createCollectionStore<T>(
   let running = false;
   let refs = 0;
   let source: Source | null = null;
+  // restart() sonrası ilk anlık görüntü koleksiyonun tamamıdır: eldeki haritayla uzlaştırılır (H23).
+  let reconcile = false;
 
   const emit = (next: State<T>) => {
     state = next;
@@ -62,9 +64,20 @@ export function createCollectionStore<T>(
         (snap) => {
           if (gen !== generation) return;
           let map = state.map;
-          if (snap.changes.length) {
+          let changes = snap.changes;
+          if (reconcile) {
+            reconcile = false;
+            // Yeni dinleyicinin ilk görüntüsünde her belge 'added' gelir. Zaten bildiğimiz belgeler
+            // 'modified' sayılır (arama indeksi iki kez eklemesin), görüntüde olmayanlar 'removed'.
+            const seen = new Set(changes.map((c) => c.id));
+            changes = [
+              ...[...map.keys()].filter((id) => !seen.has(id)).map((id) => ({ type: 'removed' as const, id })),
+              ...changes.map((c) => (c.type === 'added' && map.has(c.id) ? { ...c, type: 'modified' as const } : c)),
+            ];
+          }
+          if (changes.length) {
             map = new Map(map);
-            for (const c of snap.changes) {
+            for (const c of changes) {
               if (c.type === 'removed') {
                 map.delete(c.id);
                 raws.delete(c.id);
@@ -73,7 +86,7 @@ export function createCollectionStore<T>(
                 if (c.data) raws.set(c.id, c.data);
               }
             }
-            for (const l of changeListeners) l(snap.changes, map);
+            for (const l of changeListeners) l(changes, map);
           }
           emit({
             map,
@@ -94,7 +107,19 @@ export function createCollectionStore<T>(
     });
   }
 
+  /** Dinleyiciyi yeniden kurar ama eldeki veriyi boşaltmaz: "Tekrar dene" katalogu bir an bile silmez (H23). */
+  function restart() {
+    if (!running) return start();
+    generation++;
+    unsub?.();
+    unsub = null;
+    running = false;
+    reconcile = state.map.size > 0;
+    start();
+  }
+
   function stop() {
+    reconcile = false;
     running = false;
     generation++;
     unsub?.();
@@ -120,6 +145,7 @@ export function createCollectionStore<T>(
   return {
     start,
     stop,
+    restart,
     /** Kaynağı değiştirir (durdurulmuşken çağrılır; bir sonraki start() bunu kullanır). */
     setSource(next: Source | null) {
       source = next;
