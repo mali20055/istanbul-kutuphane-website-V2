@@ -18,6 +18,10 @@ import { settleWithin, trackWrite } from './pending';
 const BATCH = 450;
 /** Sunucu onayını en fazla bu kadar bekle; sonra yazma cihazda kuyrukta sayılır (H3). */
 const ACK_MS = 8000;
+/** Yükleme bu kadar süre hiç ilerlemezse takılmış sayılır ve yeniden denenir (H6). */
+const STALL_MS = 30_000;
+/** SDK'nın kendi iç yeniden deneme süresi (varsayılan 10 dk): bizim üç denememiz yeterli. */
+const SDK_RETRY_MS = 60_000;
 
 // İç içe düz nesnelerde de yer tutucular çevrilir (ör. raf belgesindeki `pending.{anahtar}` haritası;
 // merge ile Firestore iç içe haritaları alan alan birleştirir). Timestamp gibi sınıf örneklerine dokunulmaz.
@@ -33,6 +37,7 @@ function prepare(data: Record<string, unknown>): Record<string, unknown> {
 
 async function uploadWithRetry(path: string, blob: Blob, contentType: string, onProgress?: (f: number) => void, signal?: AbortSignal) {
   const storage = getStorage(firebaseApp());
+  storage.maxUploadRetryTime = SDK_RETRY_MS;
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     if (signal?.aborted) throw new DOMException('İptal edildi', 'AbortError');
@@ -40,10 +45,33 @@ async function uploadWithRetry(path: string, blob: Blob, contentType: string, on
       const task = uploadBytesResumable(ref(storage, path), blob, { contentType, cacheControl: 'public,max-age=31536000' });
       const onAbort = () => task.cancel();
       signal?.addEventListener('abort', onAbort, { once: true });
-      await new Promise<void>((resolve, reject) => {
-        task.on('state_changed', (s) => onProgress?.(s.bytesTransferred / Math.max(1, s.totalBytes)), reject, () => resolve());
-      });
-      signal?.removeEventListener('abort', onAbort);
+      // Bekçi: ilerleme durursa (lie-fi) görev iptal edilir, deneme hata sayılır. Yoksa söz dakikalarca asılı kalır.
+      let stalled = false;
+      let watchdog: ReturnType<typeof setTimeout> | undefined;
+      const arm = () => {
+        clearTimeout(watchdog);
+        watchdog = setTimeout(() => {
+          stalled = true;
+          task.cancel();
+        }, STALL_MS);
+      };
+      arm();
+      try {
+        await new Promise<void>((resolve, reject) => {
+          task.on(
+            'state_changed',
+            (s) => {
+              arm();
+              onProgress?.(s.bytesTransferred / Math.max(1, s.totalBytes));
+            },
+            (e) => reject(stalled ? Object.assign(new Error('Yükleme ilerlemiyor'), { code: 'storage/stalled' }) : e),
+            () => resolve(),
+          );
+        });
+      } finally {
+        clearTimeout(watchdog);
+        signal?.removeEventListener('abort', onAbort);
+      }
       return await getDownloadURL(task.snapshot.ref);
     } catch (e) {
       lastErr = e;

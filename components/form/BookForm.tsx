@@ -176,6 +176,9 @@ export function BookForm({ book }: { book?: Book }) {
       return false;
     }
     let synced = true;
+    // Yazma kuyruğa girer girmez kapak belgeye bağlıdır: sunucu onayı beklenirken formdan çıkılsa da
+    // (geri tuşu, zayıf sinyal) yüklenen kapak silinmez (H5). Yazma reddedilirse işaret geri alınır.
+    const unsaved = cover.markSaved();
     try {
       if (mode === 'new') {
         const input = formToInput(values, { upper: settings.uppercaseNew, topics: [] });
@@ -200,8 +203,8 @@ export function BookForm({ book }: { book?: Book }) {
         if (coverRes?.pending) Object.assign(extra, { coverSyncStatus: 'pending', coverColor: coverRes.coverColor });
         ({ synced } = await updateBook(book!.id, before, after, extra));
       }
-      cover.markSaved();
     } catch (e) {
+      cover.markUnsaved(unsaved);
       setSaving(null);
       toast.error(
         (e as { code?: string }).code === 'permission-denied'
