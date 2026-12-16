@@ -40,7 +40,9 @@ export type MatchNote =
   /** Sağlama hanesi tutmayan ISBN okundu. */
   | 'isbnTutmadi'
   /** ISBN katalogda bulundu ama okunan ad o kaydın adına hiç benzemiyor: elle bakılmalı. */
-  | 'adFarkli';
+  | 'adFarkli'
+  /** Kitabın barkodu künyedeki ISBN'den farklı (K-55): hangisinin doğru olduğu sorulur. */
+  | 'barkodFarkli';
 export type MatchKind = 'kesin' | 'aday' | 'yok' | 'okunamadi';
 export type MatchResult = { kind: MatchKind; candidates: Candidate[]; notes: MatchNote[]; /** Kesin eşleşmede kitaba yazılacak ISBN (kitapta yoksa). */ isbn: string | null };
 

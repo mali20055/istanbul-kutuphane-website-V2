@@ -27,6 +27,7 @@ import {
   SkipForward,
   Trash2,
   WifiOff,
+  X,
 } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { useBooks, useBooksMap, useHalls, useShelvesMap } from '@/lib/books/store';
@@ -38,15 +39,17 @@ import { preparePhoto, prepareCanvas, type Prepared } from '@/lib/kunye/client';
 import { capture } from '@/lib/kunye/camera';
 import { cameraCaps, NO_CAMERA, openRearCamera, stopStream, useCameraApi, type CameraInfo } from '@/lib/camera/open';
 import { CameraControls, FocusHelp } from '@/components/camera/CameraControls';
-import { cameraErrorKind, setTorch, type CameraErrorKind } from '@/lib/sayim/scanner';
+import { cameraErrorKind, feedback, primeAudio, setTorch, type CameraErrorKind, type Code } from '@/lib/sayim/scanner';
 import { buildMatchIndex, type MatchNote, type Reason } from '@/lib/sayim/photo-match';
-import { countRows, review, toPlace, type Row } from '@/lib/sayim/photo-review';
+import { barcodeIsbn, barcodeState, chosenIsbn, countRows, effectiveRead, review, toPlace, type BarcodeState, type Row } from '@/lib/sayim/photo-review';
 import { nextPos, placeMany, undoMany, type PlaceItem } from '@/lib/sayim/mutations';
 import { demoNextPos, isDemoId, type DemoState } from '@/lib/sayim/photo-demo';
 import { loadLastSave, makeLastSave, storeLastSave, type LastSave, type PhotoItem } from '@/lib/sayim/photo-session';
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 import { usePhotoSession } from './usePhotoSession';
 import { MatchSheet, type MatchRequest } from './MatchSheet';
+import { IsbnScanDialog } from './IsbnScanDialog';
+import { useBarcodeWatch } from './useBarcodeWatch';
 import { Button, ButtonLink, IconButton } from '@/components/ui/Button';
 import { ConfirmDialog, ResponsiveDialog } from '@/components/ui/Dialog';
 import { Cover } from '@/components/book/Cover';
@@ -57,6 +60,12 @@ type Filter = 'hepsi' | 'karar' | 'hazir' | 'kayitli';
 type PRow = Row<PhotoItem>;
 
 const NEEDS_DECISION = new Set<PRow['kind']>(['aday', 'yok', 'okunamadi', 'hata']);
+
+/** Künye kamerasında barkod okuma (K-55): çekimden sonra bekleme süresi, sonucun şeritte kalma süresi, tercih. */
+const WATCH_MS = 30_000;
+const RESULT_MS = 20_000;
+const BARCODE_PREF = 'sayim:foto-barkod:v1';
+type Watch = { key: number; id: string | null; until: number; done: boolean; note: string | null };
 
 const REASON: Record<Reason, string> = { isbn: 'ISBN', ad: 'ad', yazar: 'yazar', yayinevi: 'yayınevi', yil: 'yıl', cilt: 'cilt' };
 
@@ -125,17 +134,80 @@ const CAMERA_ERROR: Record<CameraErrorKind, string> = {
   other: 'Kamera açılamadı. Sayfayı yenile ya da “Fotoğraf seç”i kullan.',
 };
 
+/** Barkodla doğrulamanın kısa sözü: kamera şeridinde ve bildirimde (K-55). */
+function barcodeMessage(st: BarcodeState): { ok: boolean; text: string } {
+  switch (st.kind) {
+    case 'ayni':
+      return { ok: true, text: 'barkod künyedeki ISBN ile aynı.' };
+    case 'farkli':
+      return { ok: false, text: 'barkod künyedeki ISBN’den farklı; aşağıdaki listede hangisi olduğunu seç.' };
+    case 'yalniz':
+      return { ok: true, text: 'künyede ISBN okunamadı; ISBN barkoddan alındı.' };
+    case 'bekliyor':
+      return { ok: true, text: 'barkod okundu; künye okununca karşılaştırılacak.' };
+  }
+}
+
+/** Kamera şeridinde gösterilen barkod okuması: hangi kitap, bekleniyor mu, sonuç. */
+type WatchView = { pos: number | null; scanning: boolean; note: string | null; state: BarcodeState | null };
+
+function BarcodeChip({ view }: { view: WatchView }) {
+  const msg = view.state ? barcodeMessage(view.state) : null;
+  const who = view.pos != null ? `${view.pos}. kitap` : 'Bu kitap';
+  const attention = !!view.note || (msg ? !msg.ok : false);
+  const Icon = msg?.ok ? Check : attention ? CircleAlert : ScanBarcode;
+  const text = view.note ?? msg?.text ?? 'kitabı çevir, arkadaki barkodu göster.';
+  return (
+    <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center" role="status" aria-live="polite">
+      <p className="flex max-w-full items-start gap-2 rounded-m bg-black/72 px-3 py-2 t-ui-s text-[#f3e9d6] shadow-book">
+        <Icon className={cn('mt-0.5 h-4 w-4 shrink-0 text-gold-bright', view.scanning && !view.note && 'animate-pulse')} aria-hidden />
+        <span>
+          <strong className="font-bold">{who}:</strong> {text}
+          {view.state && <span className="block text-[#f3e9d6]/80 tabular-nums">ISBN {formatIsbn(view.state.barcode)}</span>}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+/** Ayar anahtarı (Ayarlar'daki biçimde). */
+function Switch({ checked, onChange, label, desc, icon }: { checked: boolean; onChange: (v: boolean) => void; label: string; desc: string; icon: ReactNode }) {
+  return (
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-m border border-line bg-raised/60 px-3 py-2">
+      {icon}
+      <span className="min-w-0 flex-1">
+        <span className="block t-ui text-ink">{label}</span>
+        <span className="block t-ui-s text-ink-2">{desc}</span>
+      </span>
+      <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+      <span
+        aria-hidden
+        className={cn(
+          'relative h-7 w-12 shrink-0 rounded-full border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus)]',
+          checked ? 'border-gold bg-gold' : 'border-input bg-card',
+        )}
+      >
+        <span className={cn('absolute top-0.5 h-5.5 w-5.5 rounded-full transition-transform', checked ? 'translate-x-[22px] bg-on-gold' : 'translate-x-0.5 bg-ink-2')} />
+      </span>
+    </label>
+  );
+}
+
 /**
  * Uygulama içi kamera: tek dokunuşla çek, sayfadan çıkmadan sıradakine geç. Doğru lensle açılır; lens, 2× ve
  * dokunarak netleme düğmeleri, altında "Netlemiyor mu?" (telefonun kendi kamerasıyla çekme yolu) var (K-54).
+ * Barkod (K-55): açıksa çekimden sonra kitap çevrilince arkadaki barkod aynı kameradan okunur.
  */
-function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, galleryInput }: {
+function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, galleryInput, barcode, suspended }: {
   onShot: (r: { blob: Blob } | { canvas: HTMLCanvasElement }) => void;
   onFiles: (files: File[]) => void;
   extraLabel: string;
   onExtra: () => void;
   extraDisabled: boolean;
   galleryInput: ReactNode;
+  barcode: { on: boolean; setOn: (v: boolean) => void; watch: WatchView | null; onCodes: (codes: Code[]) => void };
+  /** Kamera başka pencerede (barkod okutma): bu görüntü açılmaz, yer tutulur. */
+  suspended?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -150,8 +222,10 @@ function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, gall
     setPhase('starting');
     setLensKey((k) => k + 1);
   });
+  useBarcodeWatch(videoRef, phase === 'on' && barcode.on && !!barcode.watch?.scanning, barcode.onCodes);
 
   useEffect(() => {
+    if (suspended) return;
     let stopped = false;
     let lock: WakeLockSentinel | null = null;
     const takeLock = async () => {
@@ -186,11 +260,13 @@ function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, gall
       stopStream(streamRef.current);
       streamRef.current = null;
     };
-  }, [lensKey]);
+  }, [lensKey, suspended]);
 
   const shoot = async () => {
     const v = videoRef.current;
     if (!v || busy || phase !== 'on') return;
+    // iPhone: barkod okununca bip çalabilsin diye ses bu dokunuşta açılır
+    if (barcode.on) primeAudio();
     setBusy(true);
     try {
       const r = await capture(v, streamRef.current);
@@ -216,10 +292,11 @@ function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, gall
           ))}
         </div>
         {phase === 'on' && <CameraControls camera={camera} videoRef={videoRef} />}
+        {phase === 'on' && barcode.on && barcode.watch && <BarcodeChip view={barcode.watch} />}
         {flash > 0 && <div key={flash} className="photo-flash pointer-events-none absolute inset-0 bg-white" aria-hidden />}
         {phase !== 'on' && (
           <div className="absolute inset-0 grid place-items-center bg-black/55 p-6 text-center">
-            <p className="max-w-[30ch] t-ui text-[#f3e9d6]">{error ?? 'Kamera açılıyor…'}</p>
+            <p className="max-w-[30ch] t-ui text-[#f3e9d6]">{suspended ? 'Kamera barkod penceresinde.' : (error ?? 'Kamera açılıyor…')}</p>
           </div>
         )}
         {torch.available && (
@@ -255,6 +332,13 @@ function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, gall
           {extraLabel}
         </Button>
       </div>
+      <Switch
+        checked={barcode.on}
+        onChange={barcode.setOn}
+        icon={<ScanBarcode className="h-5 w-5 shrink-0 text-gold" aria-hidden />}
+        label="Çektikten sonra barkodu da oku"
+        desc="Künyeyi çek, kitabı çevir, arkadaki barkodu göster: künyedeki ISBN doğrulanır."
+      />
       <FocusHelp purpose="photo" camera={phase === 'on' ? camera : null} onFiles={onFiles} />
     </div>
   );
@@ -370,7 +454,7 @@ function Notes({ notes, item, onPickIsbn }: { notes: MatchNote[]; item: PhotoIte
           {text[n]}
         </p>
       ))}
-      {notes.includes('cokluIsbn') && item.read && (
+      {notes.includes('cokluIsbn') && item.read && !item.barcode && (
         <div className="flex flex-wrap items-center gap-1.5 t-ui-s text-ink-2">
           <span>Künyede {item.read.isbns.length} ISBN var; hangisi bu kitabın?</span>
           {item.read.isbns.map((i) => (
@@ -382,6 +466,84 @@ function Notes({ notes, item, onPickIsbn }: { notes: MatchNote[]; item: PhotoIte
       )}
     </>
   );
+}
+
+/** Satırda barkodla doğrulamanın sonucu (K-55). Farkta ISBN, kullanıcı seçene kadar yazılmaz. */
+function BarcodeLine({ item, onPick }: { item: PhotoItem; onPick: (isbn: string) => void }) {
+  const st = barcodeState(item);
+  if (!st) return null;
+  const code = <span className="tabular-nums">{formatIsbn(st.barcode)}</span>;
+  switch (st.kind) {
+    case 'ayni':
+      return (
+        <p className="flex items-start gap-1.5 t-ui-s text-turquoise">
+          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span>Barkodla doğrulandı: künyedeki ISBN ile aynı ({code})</span>
+        </p>
+      );
+    case 'yalniz':
+      return (
+        <p className="flex items-start gap-1.5 t-ui-s text-ink-2">
+          <ScanBarcode className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden />
+          <span>
+            ISBN barkoddan: {code}
+            <span className="text-muted">{item.status === 'hata' ? ' · künye okunamadı' : ' · künyede ISBN okunamadı'}</span>
+          </span>
+        </p>
+      );
+    case 'bekliyor':
+      return (
+        <p className="flex items-start gap-1.5 t-ui-s text-ink-2">
+          <ScanBarcode className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" aria-hidden />
+          <span>
+            Barkod okundu: {code}
+            <span className="text-muted"> · künye okununca karşılaştırılacak</span>
+          </span>
+        </p>
+      );
+    case 'farkli': {
+      const options = [{ isbn: st.barcode, label: 'Barkoddaki' }, ...st.kunye.map((isbn) => ({ isbn, label: 'Künyedeki' }))];
+      return (
+        <div className={cn('flex flex-col gap-2 rounded-m border px-2.5 py-2 t-ui-s', st.use ? 'border-line bg-card/50' : 'border-gold/45 bg-gold/8')}>
+          <p className="flex items-start gap-1.5 text-gold">
+            <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span>
+              {st.use ? 'Barkod künyedeki ISBN’den farklıydı.' : 'Barkod künyedeki ISBN’den farklı. Hangisi bu kitabın?'}
+              <span className="block text-ink-2">
+                {st.use ? 'Seçtiğin ISBN yazılacak.' : 'Barkod yanlışlıkla başka kitaptan okunmuş olabilir. Sen seçene kadar ISBN yazılmaz.'}
+              </span>
+            </span>
+          </p>
+          <div className="grid gap-1.5 sm:grid-cols-2" role="radiogroup" aria-label={`${item.pos}. kitabın ISBN’i`}>
+            {options.map((o) => {
+              const on = st.use === o.isbn;
+              return (
+                <button
+                  key={o.isbn}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => !on && onPick(o.isbn)}
+                  className={cn(
+                    'flex min-h-11 items-center gap-2.5 rounded-m border px-3 py-1.5 text-left transition-colors',
+                    on ? 'border-gold bg-gold/12' : 'border-line-strong bg-raised hover:border-gold/70',
+                  )}
+                >
+                  <span aria-hidden className={cn('grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border-2', on ? 'border-gold' : 'border-ink-2/60')}>
+                    {on && <span className="h-2 w-2 rounded-full bg-gold" />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-muted">{o.label}</span>
+                    <span className="block text-ink tabular-nums">{formatIsbn(o.isbn)}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+  }
 }
 
 type RowActions = {
@@ -396,6 +558,8 @@ type RowActions = {
   extraShot: (it: PhotoItem) => void;
   pickIsbn: (it: PhotoItem, isbn: string) => void;
   add: (it: PhotoItem) => AddTarget;
+  verify: (it: PhotoItem) => void;
+  unbarcode: (it: PhotoItem) => void;
 };
 
 /** Denemede satırın ek bilgisi: kaydedilenin "gerçekte" ne olacağı, okuma ayrıntısı. */
@@ -565,8 +729,26 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last, demo }:
       break;
     }
   }
-  if (!saved && row.kind !== 'atla') {
+  const open = !saved && row.kind !== 'atla';
+  if (open && it.barcode && it.status === 'hata' && row.kind !== 'hata') {
+    // Künye okunamadı ama barkodla eşleşti: künyeyi yeniden okutmak da mümkün
     actions.push(
+      <Button key="r" size="s" variant="ghost" className="h-11" icon={<RotateCcw className="h-4 w-4" aria-hidden />} onClick={() => a.retry(it)}>
+        Künyeyi yeniden oku
+      </Button>,
+    );
+  }
+  if (open) {
+    actions.push(
+      it.barcode ? (
+        <Button key="b" size="s" variant="ghost" className="h-11" icon={<X className="h-4 w-4" aria-hidden />} onClick={() => a.unbarcode(it)}>
+          Barkodu kaldır
+        </Button>
+      ) : (
+        <Button key="b" size="s" variant="ghost" className="h-11" icon={<ScanBarcode className="h-4 w-4" aria-hidden />} onClick={() => a.verify(it)}>
+          {it.read?.isbns.length ? 'Barkodla doğrula' : 'Barkodu okut'}
+        </Button>
+      ),
       <Button key="k" size="s" variant="ghost" className="h-11" icon={<SkipForward className="h-4 w-4" aria-hidden />} onClick={() => a.skip(it)}>
         Atla
       </Button>,
@@ -584,6 +766,7 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last, demo }:
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className={cn('t-ui-s font-medium', tone)}>{status}</p>
         {body}
+        {open && <BarcodeLine item={it} onPick={(i) => a.pickIsbn(it, i)} />}
         {demo && it.read && <ReadDetail read={it.read} ms={it.readMs} />}
         {actions.length > 0 && <div className="-ml-2 flex flex-wrap items-center gap-x-1 gap-y-1">{actions}</div>}
       </div>
@@ -645,6 +828,26 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
   const fileRef = useRef<HTMLInputElement>(null);
   const chain = useRef<Promise<unknown>>(Promise.resolve());
   const [preparing, setPreparing] = useState(0);
+  // Barkodla doğrulama (K-55): künye kamerasında çekimden sonra; satırdan ayrı pencereyle
+  const [barcodeOn, setBarcodeOnState] = useState(() => {
+    try {
+      return typeof window === 'undefined' || window.localStorage.getItem(BARCODE_PREF) !== '0';
+    } catch {
+      return true;
+    }
+  });
+  const [watch, setWatch] = useState<Watch | null>(null);
+  const watchRef = useRef<Watch | null>(null);
+  useEffect(() => {
+    watchRef.current = watch;
+  });
+  // Bekleme (ya da sonucu gösterme) süresi dolunca şerit kalkar
+  useEffect(() => {
+    if (!watch) return;
+    const t = window.setTimeout(() => setWatch((w) => (w === watch ? null : w)), Math.max(0, watch.until - Date.now()));
+    return () => window.clearTimeout(t);
+  }, [watch]);
+  const [verifyId, setVerifyId] = useState<string | null>(null);
 
   // Kitap formundan dönüş: yeni eklenen kitap o fotoğrafa bağlanır (form rafı ve sırayı zaten yazdı)
   const eklenen = params.get('eklenen');
@@ -677,18 +880,26 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
   const firstPos = useMemo(() => (demoState ? demoNextPos(demoState) : nextPos(shelf.id)), [shelf.id, books, demoState]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Çekilen ya da seçilen fotoğrafları sırayla hazırla ve ekle (sıra çekim sırasıdır). */
+  /** Yeni fotoğrafın kimliğiyle sonuçlanır (var olana kare eklendiyse ya da hazırlanamadıysa null). */
   const enqueue = useCallback(
-    (work: () => Promise<Prepared>, into: string | null) => {
+    (work: () => Promise<Prepared>, into: string | null): Promise<string | null> => {
       setPreparing((n) => n + 1);
-      chain.current = chain.current
+      const done = chain.current
         .then(async () => {
           const p = await work();
           if (into) {
             if (!s.addShot(into, p)) toast.error('Bu fotoğrafa en çok 3 kare eklenebilir.');
-          } else s.add([p], demoState ? demoNextPos(demoState) : nextPos(shelf.id));
+            return null;
+          }
+          return s.add([p], demoState ? demoNextPos(demoState) : nextPos(shelf.id))[0] ?? null;
         })
-        .catch(() => toast.error('Fotoğraf hazırlanamadı. Başka bir fotoğraf dene.'))
+        .catch(() => {
+          toast.error('Fotoğraf hazırlanamadı. Başka bir fotoğraf dene.');
+          return null;
+        })
         .finally(() => setPreparing((n) => n - 1));
+      chain.current = done;
+      return done;
     },
     [s, shelf.id, demoState],
   );
@@ -696,8 +907,68 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
   const onShot = (r: { blob: Blob } | { canvas: HTMLCanvasElement }) => {
     const into = target;
     setTarget(null);
-    enqueue(() => ('blob' in r ? preparePhoto(r.blob) : prepareCanvas(r.canvas)), into);
-    if (into) toast('Kare eklendi; yeniden okunacak.');
+    const added = enqueue(() => ('blob' in r ? preparePhoto(r.blob) : prepareCanvas(r.canvas)), into);
+    if (into) {
+      toast('Kare eklendi; yeniden okunacak.');
+      return;
+    }
+    if (!barcodeOn) return setWatch(null);
+    // Yeni kitap: barkodu bu kitaba bağlanmak üzere beklenir (fotoğraf hazırlanınca okuma başlar)
+    const key = Date.now();
+    setWatch({ key, id: null, until: key + WATCH_MS, done: false, note: null });
+    void added.then((id) => setWatch((w) => (w?.key !== key ? w : id ? { ...w, id } : null)));
+  };
+
+  const setBarcodeOn = (on: boolean) => {
+    setBarcodeOnState(on);
+    if (!on) setWatch(null);
+    try {
+      window.localStorage.setItem(BARCODE_PREF, on ? '1' : '0');
+    } catch {
+      // gizli pencere: bu oturumluk
+    }
+  };
+
+  /** Künye kamerası barkod gördü: ISBN ise bekleyen kitaba bağlanır. */
+  const onCodes = (codes: Code[]) => {
+    const w = watchRef.current;
+    if (!w?.id || w.done) return;
+    const id = w.id;
+    const warn = (note: string) => {
+      feedback('attention', true);
+      setWatch((x) => (x?.key === w.key ? { ...x, note } : x));
+    };
+    const isbn = codes.map((c) => barcodeIsbn(c.value)).find((x): x is string => !!x);
+    if (!isbn) {
+      // Raf etiketi (QR) sessizce geçilir; fiyat, dergi ya da ürün barkodu söylenir
+      if (codes.some((c) => c.format !== 'qr_code')) warn('bu barkod ISBN değil (fiyat ya da dergi barkodu olabilir). Arkadaki 978 ile başlayan barkodu göster.');
+      return;
+    }
+    const other = s.current().find((x) => x.id !== id && x.barcode === isbn);
+    if (other) return warn(`bu barkod ${other.pos}. fotoğrafa bağlı. Bu kitabın kendi barkodunu göster.`);
+    if (!s.setBarcode(id, isbn)) return;
+    // Künye okunmuş ve ISBN farklıysa dikkat sesi (künye sonra okunursa şerit kendiliğinden güncellenir)
+    const it = s.current().find((x) => x.id === id);
+    feedback(it && barcodeState(it)?.kind === 'farkli' ? 'attention' : 'ok', true);
+    setWatch((x) => (x?.key === w.key ? { ...x, done: true, note: null, until: Date.now() + RESULT_MS } : x));
+  };
+
+  /** Satırdan "Barkodla doğrula": okunan barkod o fotoğrafa bağlanır, sonuç bildirilir. */
+  const onVerified = (raw: string) => {
+    const id = verifyId;
+    const isbn = barcodeIsbn(raw);
+    if (!id || !isbn) return;
+    setVerifyId(null);
+    const other = s.current().find((x) => x.id !== id && x.barcode === isbn);
+    if (!s.setBarcode(id, isbn)) return;
+    const it = s.current().find((x) => x.id === id);
+    const st = it ? barcodeState(it) : null;
+    if (!it || !st) return;
+    const msg = barcodeMessage(st);
+    const text = `${it.pos}. kitap: ${msg.text}`;
+    if (other) toast.warning(`${text} Aynı barkod ${other.pos}. fotoğrafta da var; biri yanlış olabilir.`, { duration: 8000 });
+    else if (msg.ok) toast.success(text);
+    else toast.warning(text, { duration: 8000 });
   };
 
   const onFiles = (files: FileList | File[] | null) => {
@@ -723,10 +994,10 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
     search: (it) =>
       setMatch({
         itemId: it.id,
-        isbn: it.read?.isbns.length === 1 ? it.read.isbns[0] : null,
+        isbn: chosenIsbn(it),
         shelfId: shelf.id,
         pos: it.pos,
-        seed: it.read?.title ?? '',
+        seed: effectiveRead(it)?.title ?? '',
         title: 'Bu fotoğraftaki kitap hangisi?',
         addHref: addHref(it),
       }),
@@ -738,6 +1009,8 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
     extraShot: extraFor,
     pickIsbn: (it, isbn) => s.update(it.id, { isbnPick: it.isbnPick === isbn ? null : isbn }),
     add: (it) => (demo ? { onClick: () => requestAdd(it) } : { href: addHref(it) }),
+    verify: (it) => setVerifyId(it.id),
+    unbarcode: (it) => s.setBarcode(it.id, null),
   };
 
   /** Denemede "Kitabı ekle": deneme listesine eklenir, fotoğraf "eklendi" olur (gerçekte form rafa ve sıraya yazar). */
@@ -747,7 +1020,8 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
 
   function addHref(it: PhotoItem) {
     const q = new URLSearchParams({ raf: shelf.id, sira: String(it.pos), kunye: it.id, donus: 'foto' });
-    if (it.read?.isbns.length === 1) q.set('isbn', it.read.isbns[0]);
+    const isbn = chosenIsbn(it);
+    if (isbn) q.set('isbn', isbn);
     return `/panel/ekle?${q}`;
   }
 
@@ -821,6 +1095,8 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
       setConfirmFinish(false);
       setFilter('hepsi');
       setTarget(null);
+      setWatch(null);
+      setVerifyId(null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       toast('Deneme sıfırlandı. Evdeki kitaplar listen duruyor.');
       return;
@@ -872,6 +1148,14 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
   const unsaved = rows.filter((r) => r.kind !== 'kayitli' && r.kind !== 'atla').length;
   const nextSlot = Math.max(firstPos, ...(s.items ?? []).map((x) => x.pos + 1));
   const targetItem = target ? s.items?.find((x) => x.id === target) : null;
+  const watchItem = watch?.id ? (s.items?.find((x) => x.id === watch.id) ?? null) : null;
+  const watchState = watch?.done && watchItem ? barcodeState(watchItem) : null;
+  // Fotoğraf silindiyse ya da barkodu kaldırıldıysa şerit kalkar
+  const watchView: WatchView | null =
+    watch && (!watch.id || watchItem) && (!watch.done || watchState)
+      ? { pos: watchItem?.pos ?? null, scanning: !watch.done && !!watch.id, note: watch.note, state: watchState }
+      : null;
+  const verifyItem = verifyId ? (s.items?.find((x) => x.id === verifyId) ?? null) : null;
 
   const gallery = (
     <>
@@ -985,6 +1269,9 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
 
       {camera ? (
         <PhotoCamera
+          key={verifyItem ? 'beklemede' : 'acik'}
+          suspended={!!verifyItem}
+          barcode={{ on: barcodeOn, setOn: setBarcodeOn, watch: watchView, onCodes }}
           onShot={onShot}
           onFiles={onFiles}
           galleryInput={gallery}
@@ -1145,6 +1432,13 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
       </p>
 
       <PhotoViewer item={viewer} onClose={() => setViewer(null)} />
+      <IsbnScanDialog
+        open={!!verifyItem}
+        onClose={() => setVerifyId(null)}
+        title={verifyItem ? `${verifyItem.pos}. kitabın barkodu` : 'Barkodu okut'}
+        description="Kitabın arka kapağındaki barkodu çerçeveye yatay tut. Künyeden okunan ISBN’le karşılaştırılır."
+        onIsbn={onVerified}
+      />
       <MatchSheet
         request={match}
         shelfCode={shelf.code}

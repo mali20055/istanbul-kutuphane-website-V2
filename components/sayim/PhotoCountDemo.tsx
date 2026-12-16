@@ -10,6 +10,7 @@ import { fullTitle } from '@/lib/kunye/read';
 import { formatIsbn } from '@/lib/isbn';
 import { formatNumber } from '@/lib/format/number';
 import type { PhotoItem } from '@/lib/sayim/photo-session';
+import { chosenIsbn } from '@/lib/sayim/photo-review';
 import {
   addDemoBook,
   DEMO_SHELF,
@@ -201,7 +202,8 @@ function AddForm({ item, onAdd, onCancel }: { item: PhotoItem; onAdd: (input: De
     author: r?.authors.join(', ') ?? '',
     publisher: r?.publisher ?? '',
     year: r?.year ? String(r.year) : '',
-    isbn: item.isbnPick ?? (r?.isbns.length === 1 ? r.isbns[0] : ''),
+    // Barkod okunduysa ondan (K-55); farkta seçilmediyse boş
+    isbn: chosenIsbn(item) ?? '',
   }));
   const [error, setError] = useState<string | null>(null);
   const set = (k: keyof Draft) => (e: { target: { value: string } }) => setDraft((x) => ({ ...x, [k]: e.target.value }));

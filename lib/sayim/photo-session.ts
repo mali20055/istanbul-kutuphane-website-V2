@@ -32,6 +32,8 @@ export type PhotoItem = {
   savedBook: string | null;
   /** Son başarılı okumanın süresi (ms); denemede gösterilir. */
   readMs?: number;
+  /** Kitabın barkodundan okunan ISBN (K-55): künyedeki ISBN'i doğrular, farklıysa esas alınır. */
+  barcode?: string | null;
 };
 
 const DB = 'kitaplik-sayim';
