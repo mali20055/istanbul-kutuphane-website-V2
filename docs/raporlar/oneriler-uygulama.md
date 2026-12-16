@@ -157,7 +157,7 @@ Kararlar: `DECISIONS.md` **K-42…K-52**; açık sorular **A-26…A-30**.
 5. **Speed Insights (A-28):** Vercel panelinden açılsın mı? Ücretsiz katman bilgisi doğrulanmadı.
 6. **Zamanlanmış yedek (A-05):** Blaze planında, küçük ücretli. Tarif panelde ve `FIREBASE.md` §8'de.
 7. **Künye modeli (A-29):** ilk gerçek raf denemesinden sonra flash-lite yetiyor mu, birlikte bakalım.
-8. **Gerçek cihazda deneme:** fotoğrafla sayım ve sahaf modu gerçek telefonda bir rafla denenmeli.
+8. **Gerçek cihazda deneme:** fotoğrafla sayım ve sahaf modu gerçek telefonda bir rafla denenmeli. Önce evdeki kitaplarla, kütüphaneye yazmadan denenebilir: `/panel/sayim/fotograf/demo` (aşağıdaki ek).
 9. **Sonraki tur (A-30):** Ö8–Ö19'dan hangileri? Telefon Android mi iPhone mu, kitap ödünç veriliyor mu?
 10. **Hatırlatma (A-22):** Kâtip “çok çok daha” geliştirilecekti. Sıradaki büyük işlerden biri olarak bekliyor.
 
@@ -257,4 +257,34 @@ Branch: `claude/admiring-euler-bkzlsx`, push edildi. Taban: `main` `60af51e` (PR
 | `4d0283b` | İstatistik (ECharts) |
 | `887c3d7` | H16 kabuk sunucuda |
 | `5a80bc8` | Ziyaretçi kataloğu CDN'den |
-| (bu commit) | CDN yedek yolu, başlık düzeltmesi, Amiri harfleri, belgeler, rapor, ekran görüntüleri |
+| `4a0c38e` | CDN yedek yolu, başlık düzeltmesi, Amiri harfleri, belgeler, rapor, ekran görüntüleri |
+| `a12278a` | `.gitignore`: Python önbelleği |
+| (bu commit) | Fotoğrafla sayımın denemesi (K-53, aşağıdaki ek) |
+
+---
+
+## Ek: fotoğrafla sayımın denemesi (K-53)
+
+Kullanıcı: “fotoğrafla raf sayımı için bir demo arayüzü hazırla. Test edebileyim. Yani direkt gerçek kütüphanede değil de evdeki kendi kitaplarım ile bi test edeyim.”
+
+**Ne yapıldı:** `/panel/sayim/fotograf/demo` (yalnız sahip). Gerçek sayımın ekranı, deneme kipinde:
+
+- **Evdeki kitapların:** ad, yazar, yayınevi, yıl yazılır (ISBN'siz, katalogdaki kayıtlar gibi). Liste bu cihazda (`localStorage` `sayim:deneme:v1`). Doluysa bölüm kapalı açılır, kamera öne gelir.
+- **Katalogla da eşleştir** (varsayılan açık): evdeki kitap katalogda da varsa onu bulur. Katalog **yalnız okunur**.
+- Künyeler **gerçekten** okunur (`/api/kunye`, Gemini). Eşleştirme gerçek sayımdaki kodla.
+- Her satırda **Yapay zekânın okuduğu:** bütün alanlar (ad, yazar, çeviren, yayınevi, yıl, baskı, ISBN, tutmayan ISBN, sayfa, cilt, dizi), yazının netliği, okuma süresi.
+- **Denemede kaydet:** sıra ve künyeden gelen ISBN yalnız deneme listesine yazılır. Katalog kitabı seçildiyse “Gerçek sayımda: N. sıra · ISBN … eklenecekti. Katalogdaki kayda dokunulmadı.”
+- **Kitabı ekle / Listede yok, ekle:** künyeden dolu pencere, deneme listesine ekler (gerçekte kitap formu açılır).
+- **Geri al**, **Baştan başla** (fotoğraflar ve deneme sıraları silinir, liste kalır), **Listeyi temizle**.
+- Giriş: Panel → “Fotoğrafla sayım (deneme)”; fotoğrafla sayımın raf seçimi → “Önce evdeki kitaplarla dene” (raf tanımlı değilse de).
+
+**Yazma olmadığının kanıtı:**
+
+- `lib/sayim/photo-demo.ts` veri katmanını içe aktarmaz. `tests/unit/photo-demo.test.ts` bunu denetler (7 test; eşleştirme, kayıt, geri al, sıfırlama da).
+- Örnek veri kipinde Playwright ile uçtan uca, 390 ve 1440, koyu ve açık. Akış: liste, 5 sahte künye (evdeki, katalogdaki, yok, okunamadı, yazarsız), ekle, katalogdan aday seç, kaydet, geri al, baştan başla, katalog anahtarı, arama penceresi, sayfa yenileme. **Her adımdan sonra kütüphane verisi baştakiyle aynıydı**, GET dışı istek gitmedi, konsol hatası yok.
+- Gerçek akış gerilemesi: aynı sahte künyelerle eski betik, değişiklikten önceki ve sonraki kodda birebir aynı sonucu verdi.
+
+**Denemede bulunup düzeltilenler:** “Baştan başla” onay penceresi açık kalıyordu (gerçek akış sayfadan çıktığı için görünmüyordu); raf tanımlı değilken denemeye bağlantı yoktu ve başlık “Raf sayımı” diyordu; telefonda liste bölümü kamerayı ekranın altına itiyordu (artık açılır kapanır).
+
+**Denenmedi:** gerçek Gemini ile (bu oturumda anahtar yok) ve gerçek telefonda. Deneme, canlıda ya da `GEMINI_API_KEY` tanımlı bir Vercel önizlemesinde sahip girişiyle çalışır.
+

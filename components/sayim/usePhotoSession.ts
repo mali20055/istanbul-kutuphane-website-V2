@@ -86,8 +86,9 @@ export function usePhotoSession(shelf: string) {
       const ac = new AbortController();
       inflight.current.set(it.id, ac);
       update(it.id, { status: 'okunuyor', error: null });
+      const t0 = performance.now();
       readPhotos(it.shots, { signal: ac.signal })
-        .then((read) => update(it.id, { status: 'okundu', read, error: null }))
+        .then((read) => update(it.id, { status: 'okundu', read, error: null, readMs: Math.round(performance.now() - t0) }))
         .catch((e: unknown) => {
           if (ac.signal.aborted) return;
           const re = e instanceof ReadError ? e : new ReadError('sunucu', READ_ERROR_TEXT.sunucu);

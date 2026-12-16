@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
@@ -146,6 +146,7 @@ export function Panel() {
         <Row href="/panel/aranan" icon={<BookmarkPlus className="h-5 w-5" aria-hidden />} title="Aranan kitaplar" desc={wishDesc} />
         <Row href="/sahaf" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Sahaf modu" desc="Barkodu okut: kitaplıkta var mı, aranan listende mi" />
         <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
+        <Row href="/panel/sayim/fotograf/demo" icon={<FlaskConical className="h-5 w-5" aria-hidden />} title="Fotoğrafla sayım (deneme)" desc="Evdeki kitaplarınla dene: künyeler gerçekten okunur, kütüphaneye hiçbir şey yazılmaz" />
         <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
         <Row href="/panel/plan/demo" icon={<PlayCircle className="h-5 w-5" aria-hidden />} title="Yerleştirme animasyonu (demo)" desc="Rastgele bir kitabı bir göze yerleştir, 3D'de nasıl canlandığını gör; hiçbir şey kaydedilmez" />
         <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />

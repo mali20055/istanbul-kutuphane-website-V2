@@ -3,6 +3,7 @@
 // Fotoğrafla raf sayımı: rafı seç → kitapların künye sayfasını sırayla çek → arka planda okunur ve katalogla
 // eşleştirilir → kontrol listesinde onayla → tek seferde kaydet (raf, sıra, eksikse ISBN). Hiçbir şey kendiliğinden
 // yazılmaz; her kayıt toplu olarak geri alınabilir. Fotoğraflar yalnız bu cihazda durur, "Bitir" ile silinir.
+// Deneme kipi (`demo`, K-53): aynı ekran, ama kütüphaneye hiçbir şey yazılmaz; kayıt bu cihazdaki deneme listesine.
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -15,6 +16,7 @@ import {
   Camera,
   Check,
   CircleAlert,
+  FlaskConical,
   Flashlight,
   ImagePlus,
   Images,
@@ -37,7 +39,8 @@ import { capture, openPhotoCamera } from '@/lib/kunye/camera';
 import { cameraErrorKind, setTorch, torchSupported, type CameraErrorKind } from '@/lib/sayim/scanner';
 import { buildMatchIndex, type MatchNote, type Reason } from '@/lib/sayim/photo-match';
 import { countRows, review, toPlace, type Row } from '@/lib/sayim/photo-review';
-import { nextPos, placeMany, undoMany } from '@/lib/sayim/mutations';
+import { nextPos, placeMany, undoMany, type PlaceItem } from '@/lib/sayim/mutations';
+import { demoNextPos, isDemoId, type DemoState } from '@/lib/sayim/photo-demo';
 import { loadLastSave, makeLastSave, storeLastSave, type LastSave, type PhotoItem } from '@/lib/sayim/photo-session';
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 import { usePhotoSession } from './usePhotoSession';
@@ -242,6 +245,64 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
 
 // ------------------------------------------------------------------ satırlar
 
+/** "Kitabı ekle": gerçek sayımda kitap formuna bağlantı, denemede deneme listesine ekleme penceresi. */
+type AddTarget = { href: string } | { onClick: () => void };
+
+function AddButton({ target, variant, children }: { target: AddTarget; variant: 'secondary' | 'ghost'; children: ReactNode }) {
+  const icon = <BookPlus className="h-4 w-4" aria-hidden />;
+  return 'href' in target ? (
+    <ButtonLink size="s" variant={variant} className="h-11" href={target.href} icon={icon}>
+      {children}
+    </ButtonLink>
+  ) : (
+    <Button size="s" variant={variant} className="h-11" onClick={target.onClick} icon={icon}>
+      {children}
+    </Button>
+  );
+}
+
+const CONFIDENCE: Record<KunyeRead['confidence'], string> = { yuksek: 'net', orta: 'yer yer zor', dusuk: 'çoğu okunamadı' };
+
+/** Denemede: yapay zekânın künyeden okuduğu her şey (okuma kalitesini değerlendirmek için). */
+function ReadDetail({ read, ms }: { read: KunyeRead; ms?: number }) {
+  const rows: [string, string | null][] = [
+    ['Ad', fullTitle(read) || null],
+    ['Yazar', read.authors.join(', ') || null],
+    ['Çeviren', read.translators.join(', ') || null],
+    ['Yayınevi', [read.publisher, read.place].filter(Boolean).join(', ') || null],
+    ['Yıl', read.year ? `${read.year}${read.firstYear && read.firstYear !== read.year ? ` (ilk basım ${read.firstYear})` : ''}` : null],
+    ['Baskı', read.edition],
+    ['ISBN', read.isbns.map(formatIsbn).join(', ') || null],
+    ['Tutmayan ISBN', read.badIsbns.join(', ') || null],
+    ['Sayfa', read.pages ? formatNumber(read.pages) : null],
+    ['Cilt', read.volume ? String(read.volume) : null],
+    ['Dizi', read.series],
+  ];
+  return (
+    <details className="group rounded-m border border-line bg-card/60 px-3 py-1.5">
+      <summary className="flex min-h-9 cursor-pointer list-none items-center justify-between gap-2 t-ui-s text-ink-2 [&::-webkit-details-marker]:hidden">
+        <span>
+          Yapay zekânın okuduğu
+          <span className="text-muted">
+            {' · '}yazı {CONFIDENCE[read.confidence]}
+            {ms ? ` · ${formatNumber(Math.round(ms / 100) / 10)} sn` : ''}
+          </span>
+        </span>
+        <span className="text-gold group-open:hidden">Göster</span>
+        <span className="hidden text-gold group-open:inline">Gizle</span>
+      </summary>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 pt-1 pb-1.5 t-ui-s">
+        {rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-muted">{k}</dt>
+            <dd className={cn('min-w-0 break-words', v ? 'text-ink' : 'text-muted')}>{v ?? 'okunmadı'}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
+
 function ReadSummary({ read }: { read: KunyeRead }) {
   const parts = [read.authors.join(', '), read.publisher, read.year ? String(read.year) : null].filter(Boolean);
   return (
@@ -253,7 +314,7 @@ function ReadSummary({ read }: { read: KunyeRead }) {
   );
 }
 
-function BookLine({ book, shelves, here }: { book: Book; shelves: Map<string, Shelf>; here: string }) {
+function BookLine({ book, shelves, here, origin }: { book: Book; shelves: Map<string, Shelf>; here: string; origin?: boolean }) {
   const d = useDisplay();
   const from = book.location && book.location !== here ? shelves.get(book.location)?.code ?? book.location : null;
   return (
@@ -269,6 +330,7 @@ function BookLine({ book, shelves, here }: { book: Book; shelves: Map<string, Sh
           {from && <span className="text-gold"> · şimdi {from} rafında</span>}
           {!from && book.location === here && book.shelfPos != null && <span className="text-muted"> · şimdi {book.shelfPos}. sırada</span>}
         </p>
+        {origin && <p className="t-ui-s text-muted">{isDemoId(book.id) ? 'Evdeki kitaplar listenden' : 'Katalogdaki kayıt (yalnız okunur)'}</p>}
       </div>
     </div>
   );
@@ -316,10 +378,13 @@ type RowActions = {
   retry: (it: PhotoItem) => void;
   extraShot: (it: PhotoItem) => void;
   pickIsbn: (it: PhotoItem, isbn: string) => void;
-  addHref: (it: PhotoItem) => string;
+  add: (it: PhotoItem) => AddTarget;
 };
 
-function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
+/** Denemede satırın ek bilgisi: kaydedilenin "gerçekte" ne olacağı, okuma ayrıntısı. */
+type DemoRow = { note: (bookId: string, added: boolean) => ReactNode };
+
+function ReviewRow({ row, books, shelves, shelf, online, a, first, last, demo }: {
   row: PRow;
   books: Map<string, Book>;
   shelves: Map<string, Shelf>;
@@ -328,6 +393,7 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
   a: RowActions;
   first: boolean;
   last: boolean;
+  demo?: DemoRow;
 }) {
   const d = useDisplay();
   const it = row.item;
@@ -376,7 +442,7 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
       );
       body = (
         <div className="flex flex-col gap-1.5">
-          {book ? <BookLine book={book} shelves={shelves} here={shelf.id} /> : <p className="t-ui text-coral">Kayıt bulunamadı (silinmiş olabilir).</p>}
+          {book ? <BookLine book={book} shelves={shelves} here={shelf.id} origin={!!demo} /> : <p className="t-ui text-coral">Kayıt bulunamadı (silinmiş olabilir).</p>}
           {row.isbn && <p className="t-ui-s text-gold tabular-nums">ISBN eklenecek: {formatIsbn(row.isbn)}</p>}
           {row.result && <Notes notes={row.result.notes} item={it} onPickIsbn={(i) => a.pickIsbn(it, i)} />}
         </div>
@@ -405,7 +471,7 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
                     onClick={() => a.choose(it, id)}
                     className="w-full rounded-m border border-line bg-raised px-2 py-1.5 text-left hover:border-gold focus-visible:border-gold active:bg-gold/10"
                   >
-                    <BookLine book={books.get(id)!} shelves={shelves} here={shelf.id} />
+                    <BookLine book={books.get(id)!} shelves={shelves} here={shelf.id} origin={!!demo} />
                   </button>
                 </li>
               ))}
@@ -417,9 +483,9 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
         <Button key="s" size="s" variant="ghost" className="h-11" icon={<Search className="h-4 w-4" aria-hidden />} onClick={() => a.search(it)}>
           Başka kitap ara
         </Button>,
-        <ButtonLink key="e" size="s" variant="ghost" className="h-11" href={a.addHref(it)} icon={<BookPlus className="h-4 w-4" aria-hidden />}>
+        <AddButton key="e" variant="ghost" target={a.add(it)}>
           Katalogda yok
-        </ButtonLink>,
+        </AddButton>,
       );
       break;
     }
@@ -428,9 +494,9 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
       status = 'Katalogda bulunamadı';
       body = it.read ? <ReadSummary read={it.read} /> : null;
       actions.push(
-        <ButtonLink key="e" size="s" variant="secondary" className="h-11" href={a.addHref(it)} icon={<BookPlus className="h-4 w-4" aria-hidden />}>
+        <AddButton key="e" variant="secondary" target={a.add(it)}>
           Kitabı ekle
-        </ButtonLink>,
+        </AddButton>,
         <Button key="s" size="s" variant="ghost" className="h-11" icon={<Search className="h-4 w-4" aria-hidden />} onClick={() => a.search(it)}>
           Katalogda ara
         </Button>,
@@ -470,13 +536,14 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
       const book = books.get(row.bookId);
       status = (
         <span className="inline-flex items-center gap-1">
-          <Check className="h-3.5 w-3.5" aria-hidden /> {row.added ? 'Eklendi ve rafa kondu' : 'Kaydedildi'}
+          <Check className="h-3.5 w-3.5" aria-hidden /> {demo ? (row.added ? 'Deneme listesine eklendi' : 'Denemede kaydedildi') : row.added ? 'Eklendi ve rafa kondu' : 'Kaydedildi'}
         </span>
       );
-      body = book ? (
-        <p className="line-clamp-1 font-serif text-[15px] text-ink">{d.title(book.title)}</p>
-      ) : (
-        <p className="t-ui-s text-muted">Kayıt</p>
+      body = (
+        <>
+          {book ? <p className="line-clamp-1 font-serif text-[15px] text-ink">{d.title(book.title)}</p> : <p className="t-ui-s text-muted">Kayıt</p>}
+          {demo?.note(row.bookId, row.added)}
+        </>
       );
       break;
     }
@@ -500,6 +567,7 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <p className={cn('t-ui-s font-medium', tone)}>{status}</p>
         {body}
+        {demo && it.read && <ReadDetail read={it.read} ms={it.readMs} />}
         {actions.length > 0 && <div className="-ml-2 flex flex-wrap items-center gap-x-1 gap-y-1">{actions}</div>}
       </div>
       {!saved && (
@@ -521,7 +589,22 @@ function ReviewRow({ row, books, shelves, shelf, online, a, first, last }: {
 
 // ------------------------------------------------------------------ ana bileşen
 
-export function PhotoCount({ shelf }: { shelf: Shelf }) {
+/** Deneme kipi (K-53): kütüphaneye hiçbir şey yazılmaz; eşleştirme deneme listesiyle (istenirse katalogla da). */
+export type PhotoDemo = {
+  state: DemoState;
+  /** Deneme listesindeki kitaplar, katalog kaydı biçiminde. */
+  books: Book[];
+  /** Denemede kaydet: yalnız deneme listesine (katalog kitapları için not). Aynı kitap iki kez seçildiyse hata. */
+  save: (plan: PlaceItem[], photoIds: string[]) => void;
+  undo: () => void;
+  reset: () => void;
+  /** "Kitabı ekle": deneme listesine ekleme penceresi; eklenince `done(kimlik)`. */
+  requestAdd: (it: PhotoItem, done: (id: string) => void) => void;
+  /** Evdeki kitaplar paneli. */
+  panel: ReactNode;
+};
+
+export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) {
   const router = useRouter();
   const params = useSearchParams();
   const books = useBooks();
@@ -539,7 +622,7 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
   const [viewer, setViewer] = useState<PhotoItem | null>(null);
   const [match, setMatch] = useState<(MatchRequest & { itemId: string }) | null>(null);
   const [saving, setSaving] = useState(false);
-  const [last, setLast] = useState<LastSave | null>(() => (typeof window === 'undefined' ? null : loadLastSave(shelf.id)));
+  const [last, setLast] = useState<LastSave | null>(() => (typeof window === 'undefined' || demo ? null : loadLastSave(shelf.id)));
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [dragging, setDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -559,11 +642,22 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
     router.replace(`/panel/sayim/fotograf?raf=${encodeURIComponent(shelf.id)}`, { scroll: false });
   }, [eklenen, oge, loaded, update, router, shelf.id]);
 
-  const index = useMemo(() => buildMatchIndex(books), [books]);
+  // Denemede eşleştirme: deneme listesi + (açıksa) katalog. Katalog yalnız okunur.
+  const demoState = demo?.state ?? null;
+  const demoList = demo?.books ?? null;
+  const withCatalog = demoState?.catalog ?? true;
+  const matchBooks = useMemo(() => (!demoList ? books : withCatalog ? [...books, ...demoList] : demoList), [books, demoList, withCatalog]);
+  const allBooks = useMemo(() => {
+    if (!demoList) return booksMap;
+    const m = new Map(booksMap);
+    for (const b of demoList) m.set(b.id, b);
+    return m;
+  }, [booksMap, demoList]);
+  const index = useMemo(() => buildMatchIndex(matchBooks), [matchBooks]);
   const rows = useMemo(() => (s.items ? review(s.items, index, shelf.id) : []), [s.items, index, shelf.id]);
   const counts = countRows(rows);
   const plan = toPlace(rows);
-  const firstPos = useMemo(() => nextPos(shelf.id), [shelf.id, books]); // eslint-disable-line react-hooks/exhaustive-deps
+  const firstPos = useMemo(() => (demoState ? demoNextPos(demoState) : nextPos(shelf.id)), [shelf.id, books, demoState]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Çekilen ya da seçilen fotoğrafları sırayla hazırla ve ekle (sıra çekim sırasıdır). */
   const enqueue = useCallback(
@@ -574,12 +668,12 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
           const p = await work();
           if (into) {
             if (!s.addShot(into, p)) toast.error('Bu fotoğrafa en çok 3 kare eklenebilir.');
-          } else s.add([p], nextPos(shelf.id));
+          } else s.add([p], demoState ? demoNextPos(demoState) : nextPos(shelf.id));
         })
         .catch(() => toast.error('Fotoğraf hazırlanamadı. Başka bir fotoğraf dene.'))
         .finally(() => setPreparing((n) => n - 1));
     },
-    [s, shelf.id],
+    [s, shelf.id, demoState],
   );
 
   const onShot = (r: { blob: Blob } | { canvas: HTMLCanvasElement }) => {
@@ -626,8 +720,13 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
     retry: (it) => s.retry(it.id),
     extraShot: extraFor,
     pickIsbn: (it, isbn) => s.update(it.id, { isbnPick: it.isbnPick === isbn ? null : isbn }),
-    addHref: (it) => addHref(it),
+    add: (it) => (demo ? { onClick: () => requestAdd(it) } : { href: addHref(it) }),
   };
+
+  /** Denemede "Kitabı ekle": deneme listesine eklenir, fotoğraf "eklendi" olur (gerçekte form rafa ve sıraya yazar). */
+  function requestAdd(it: PhotoItem) {
+    demo?.requestAdd(it, (id) => s.update(it.id, { choice: { kind: 'eklendi', id } }));
+  }
 
   function addHref(it: PhotoItem) {
     const q = new URLSearchParams({ raf: shelf.id, sira: String(it.pos), kunye: it.id, donus: 'foto' });
@@ -635,8 +734,23 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
     return `/panel/ekle?${q}`;
   }
 
+  /** Denemede kaydet: kütüphaneye yazılmaz, yalnız bu cihazdaki deneme listesine. */
+  const saveDemo = (d: PhotoDemo) => {
+    const ids = rows.filter((r) => r.kind === 'hazir').map((r) => r.item.id);
+    try {
+      d.save(plan, ids);
+    } catch {
+      toast.error('Aynı kitap iki fotoğrafa seçilmiş; birini değiştir.');
+      return;
+    }
+    for (const r of rows) if (r.kind === 'hazir') s.update(r.item.id, { savedBook: r.bookId });
+    navigator.vibrate?.(25);
+    toast.success(`Denemede ${formatNumber(plan.length)} kitap kaydedildi. Kütüphaneye hiçbir şey yazılmadı.`);
+  };
+
   const save = async () => {
     if (!plan.length || saving) return;
+    if (demo) return saveDemo(demo);
     setSaving(true);
     const ids = rows.filter((r) => r.kind === 'hazir').map((r) => r.item.id);
     try {
@@ -662,6 +776,13 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
   };
 
   const undoLast = async () => {
+    if (demo) {
+      const items = demo.state.last?.items ?? [];
+      demo.undo();
+      for (const id of items) s.update(id, { savedBook: null });
+      toast.success('Son deneme kaydı geri alındı.');
+      return;
+    }
     if (!last) return;
     try {
       const r = await undoMany(last.placements);
@@ -676,6 +797,17 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
   };
 
   const finish = async () => {
+    if (demo) {
+      // Gerçek akış sayfadan çıkar; denemede sayfada kalınır, onay penceresini kapat.
+      await s.clear();
+      demo.reset();
+      setConfirmFinish(false);
+      setFilter('hepsi');
+      setTarget(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('Deneme sıfırlandı. Evdeki kitaplar listen duruyor.');
+      return;
+    }
     await s.clear();
     storeLastSave(shelf.id, null);
     setLast(null);
@@ -692,6 +824,34 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
     return b?.location && b.location !== shelf.id;
   }).length;
   const isbnCount = plan.filter((p) => p.isbn).length;
+  const catalogInPlan = demo ? plan.filter((p) => !isDemoId(p.bookId)).length : 0;
+  const lastCount = demo ? (demo.state.last ? demo.state.last.items.length : null) : last ? last.placements.length : null;
+  const hasLast = lastCount != null;
+  const demoRow: DemoRow | undefined = demo
+    ? {
+        note: (bookId) => {
+          if (isDemoId(bookId)) {
+            const b = demo.state.books.find((x) => x.id === bookId);
+            if (!b) return null;
+            const isbn = b.isbn || b.savedIsbn;
+            return (
+              <p className="t-ui-s text-ink-2 tabular-nums">
+                Deneme listende: {b.pos != null ? `${b.pos}. sıra` : 'sırası yok'}
+                {isbn ? ` · ISBN ${formatIsbn(isbn)}` : ''}
+                {b.savedIsbn ? <span className="text-gold"> · künyeden yazıldı</span> : null}
+              </p>
+            );
+          }
+          const r = demo.state.results[bookId];
+          if (!r) return null;
+          return (
+            <p className="t-ui-s text-ink-2 tabular-nums">
+              Gerçek sayımda: {r.pos}. sıra{r.isbn ? ` · ISBN ${formatIsbn(r.isbn)} eklenecekti` : ''}. <span className="text-muted">Katalogdaki kayda dokunulmadı.</span>
+            </p>
+          );
+        },
+      }
+    : undefined;
   const unsaved = rows.filter((r) => r.kind !== 'kayitli' && r.kind !== 'atla').length;
   const nextSlot = Math.max(firstPos, ...(s.items ?? []).map((x) => x.pos + 1));
   const targetItem = target ? s.items?.find((x) => x.id === target) : null;
@@ -735,20 +895,55 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
         onFiles(e.dataTransfer.files);
       }}
     >
-      <header className="flex items-center gap-2">
-        <Link href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Barkodla sayıma dön">
-          <ArrowLeft className="h-5 w-5" aria-hidden />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">Fotoğrafla sayım{halls.length > 1 && hall ? ` · ${hall.name}` : ''}</p>
-          <h1 className="font-display text-[30px] leading-none text-ink lining-nums tabular-nums">{shelf.code}</h1>
-        </div>
-        <ButtonLink href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} variant="ghost" size="s" className="h-11" icon={<ScanBarcode className="h-4 w-4" aria-hidden />}>
-          Barkodla
-        </ButtonLink>
-      </header>
+      {demo ? (
+        <header className="flex items-center gap-2">
+          <Link href="/panel/sayim/fotograf" className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Fotoğrafla sayıma dön">
+            <ArrowLeft className="h-5 w-5" aria-hidden />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">Fotoğrafla sayım · deneme</p>
+            <h1 className="font-display text-[30px] leading-none text-ink">Deneme rafı</h1>
+          </div>
+        </header>
+      ) : (
+        <header className="flex items-center gap-2">
+          <Link href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Barkodla sayıma dön">
+            <ArrowLeft className="h-5 w-5" aria-hidden />
+          </Link>
+          <div className="min-w-0 flex-1">
+            <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">Fotoğrafla sayım{halls.length > 1 && hall ? ` · ${hall.name}` : ''}</p>
+            <h1 className="font-display text-[30px] leading-none text-ink lining-nums tabular-nums">{shelf.code}</h1>
+          </div>
+          <ButtonLink href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} variant="ghost" size="s" className="h-11" icon={<ScanBarcode className="h-4 w-4" aria-hidden />}>
+            Barkodla
+          </ButtonLink>
+        </header>
+      )}
 
-      {total === 0 && (
+      {demo && (
+        <div className="flex items-start gap-2.5 rounded-l border border-gold/45 bg-gold/8 px-4 py-3 t-ui-s text-ink-2">
+          <FlaskConical className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden />
+          <p>
+            <strong className="text-ink">Deneme: kütüphaneye hiçbir şey yazılmaz.</strong> Künyeler gerçekten okunur (yapay zekâ), eşleştirme gerçek sayımdakiyle aynı hesaplanır. Kaydettiklerin yalnız bu cihazdaki deneme listesine gider.
+          </p>
+        </div>
+      )}
+      {demo?.panel}
+
+      {total === 0 && demo && (
+        <ol className="grid gap-2 rounded-l border border-line bg-raised p-4 t-ui text-ink-2">
+          <li>
+            <strong className="text-ink">1.</strong> Evden 5–10 kitabı yan yana diz, bir rafmış gibi. İstersen önce birkaçının adını ve yazarını yukarıdaki listeye yaz: katalogdaki kayıtlar gibi, ISBN&apos;siz.
+          </li>
+          <li>
+            <strong className="text-ink">2.</strong> Soldan sağa, her kitabı <strong className="text-ink">künye sayfasından</strong> aç (iç kapağın arkası) ve çek. Sayfa çerçeveyi doldursun, yazı net olsun.
+          </li>
+          <li>
+            <strong className="text-ink">3.</strong> Aşağıdaki listede neyin okunduğuna ve hangi kayıtla eşleştiğine bak. “Denemede kaydet” de: gerçekte neyin yazılacağını görürsün.
+          </li>
+        </ol>
+      )}
+      {total === 0 && !demo && (
         <ol className="grid gap-2 rounded-l border border-line bg-raised p-4 t-ui text-ink-2">
           <li>
             <strong className="text-ink">1.</strong> Raftaki ilk kitaptan başla, soldan sağa. Kitabı <strong className="text-ink">künye sayfasından</strong> aç: iç kapağın arkası, ISBN ve basım yılının yazdığı sayfa.
@@ -861,11 +1056,12 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
                   <ReviewRow
                     key={r.item.id}
                     row={r}
-                    books={booksMap}
+                    books={allBooks}
                     shelves={shelves}
                     shelf={shelf}
                     online={s.online}
                     a={actions}
+                    demo={demoRow}
                     first={i === 0 || rows[i - 1]?.kind === 'kayitli'}
                     last={i === rows.length - 1 || rows[i + 1]?.kind === 'kayitli'}
                   />
@@ -876,47 +1072,58 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
         </section>
       )}
 
-      {(plan.length > 0 || last) && (
+      {(plan.length > 0 || hasLast) && (
         <div className="sticky bottom-[calc(76px+env(safe-area-inset-bottom))] z-10 flex flex-col gap-2 rounded-l border border-line-strong bg-raised/95 p-3 shadow-lift backdrop-blur-sm lg:bottom-4">
           {plan.length > 0 && (
             <>
-              <p className="t-ui-s text-ink-2">
-                <strong className="text-ink">{formatNumber(plan.length)} kitap</strong> {shelf.code} rafına sırasıyla yazılacak
-                {isbnCount > 0 && <> · {formatNumber(isbnCount)} ISBN eklenecek</>}
-                {moving > 0 && <> · {formatNumber(moving)} kitap başka raftan taşınacak</>}
-                {decide > 0 && <span className="text-gold"> · {formatNumber(decide)} fotoğraf karar bekliyor (sonra kaydedebilirsin)</span>}
-              </p>
+              {demo ? (
+                <p className="t-ui-s text-ink-2">
+                  <strong className="text-ink">{formatNumber(plan.length)} kitap</strong> deneme rafına sırasıyla konacak
+                  {isbnCount > 0 && <> · {formatNumber(isbnCount)} ISBN eklenecek</>}
+                  {catalogInPlan > 0 && <> · {formatNumber(catalogInPlan)} tanesi katalogdaki gerçek kayıt: ona dokunulmaz, yalnız ne yazılacağı gösterilir</>}
+                  {decide > 0 && <span className="text-gold"> · {formatNumber(decide)} fotoğraf karar bekliyor</span>}
+                </p>
+              ) : (
+                <p className="t-ui-s text-ink-2">
+                  <strong className="text-ink">{formatNumber(plan.length)} kitap</strong> {shelf.code} rafına sırasıyla yazılacak
+                  {isbnCount > 0 && <> · {formatNumber(isbnCount)} ISBN eklenecek</>}
+                  {moving > 0 && <> · {formatNumber(moving)} kitap başka raftan taşınacak</>}
+                  {decide > 0 && <span className="text-gold"> · {formatNumber(decide)} fotoğraf karar bekliyor (sonra kaydedebilirsin)</span>}
+                </p>
+              )}
               <Button size="l" onClick={() => void save()} loading={saving} icon={<Check className="h-5 w-5" aria-hidden />}>
-                Kaydet ({formatNumber(plan.length)} kitap)
+                {demo ? 'Denemede kaydet' : 'Kaydet'} ({formatNumber(plan.length)} kitap)
               </Button>
             </>
           )}
-          {last && plan.length === 0 && (
+          {hasLast && plan.length === 0 && (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="t-ui-s text-ink-2">
-                Son kayıt: <strong className="text-ink">{formatNumber(last.placements.length)} kitap</strong>
+                {demo ? 'Son deneme kaydı' : 'Son kayıt'}: <strong className="text-ink">{formatNumber(lastCount)} kitap</strong>
               </p>
               <div className="flex gap-1">
                 <Button size="s" variant="ghost" className="h-11" icon={<RotateCcw className="h-4 w-4" aria-hidden />} onClick={() => void undoLast()}>
                   Geri al
                 </Button>
                 <Button size="s" variant="secondary" className="h-11" onClick={() => setConfirmFinish(true)}>
-                  Bitir
+                  {demo ? 'Baştan başla' : 'Bitir'}
                 </Button>
               </div>
             </div>
           )}
         </div>
       )}
-      {total > 0 && !last && plan.length === 0 && (
+      {total > 0 && !hasLast && plan.length === 0 && (
         <Button variant="ghost" className="self-center" onClick={() => setConfirmFinish(true)} icon={<Trash2 className="h-4 w-4" aria-hidden />}>
-          Fotoğrafları sil ve bitir
+          {demo ? 'Fotoğrafları sil, baştan başla' : 'Fotoğrafları sil ve bitir'}
         </Button>
       )}
 
       <p className="flex items-start gap-2 t-ui-s text-muted">
         <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-        Fotoğraflar yalnız okunmak için gönderilir, sunucuda saklanmaz; bu cihazda da “Bitir” deyince silinir. Kitaplara yalnız raf, sıra ve (eksikse) ISBN yazılır.
+        {demo
+          ? 'Fotoğraflar yalnız okunmak için gönderilir, sunucuda saklanmaz. Deneme kütüphanedeki hiçbir kitaba yazmaz; deneme listesi yalnız bu cihazda durur.'
+          : 'Fotoğraflar yalnız okunmak için gönderilir, sunucuda saklanmaz; bu cihazda da “Bitir” deyince silinir. Kitaplara yalnız raf, sıra ve (eksikse) ISBN yazılır.'}
       </p>
 
       <PhotoViewer item={viewer} onClose={() => setViewer(null)} />
@@ -929,18 +1136,31 @@ export function PhotoCount({ shelf }: { shelf: Shelf }) {
           setMatch(null);
         }}
         onClose={() => setMatch(null)}
+        extra={demoList ?? undefined}
+        catalog={withCatalog}
+        onAdd={
+          demo
+            ? () => {
+                const it = match ? s.items?.find((x) => x.id === match.itemId) : null;
+                setMatch(null);
+                if (it) requestAdd(it);
+              }
+            : undefined
+        }
       />
       <ConfirmDialog
         open={confirmFinish}
         onOpenChange={setConfirmFinish}
-        title="Fotoğraflar silinsin mi?"
+        title={demo ? 'Deneme baştan başlasın mı?' : 'Fotoğraflar silinsin mi?'}
         description={
-          unsaved > 0
-            ? `Kaydedilen kitaplar etkilenmez. Henüz kaydedilmemiş ${formatNumber(unsaved)} fotoğraf da silinir.`
-            : 'Kaydedilen kitaplar etkilenmez; yalnız bu cihazdaki fotoğraflar silinir.'
+          demo
+            ? 'Fotoğraflar ve denemede yapılan kayıtlar (sıralar, künyeden yazılan ISBN’ler) silinir. Evdeki kitaplar listen kalır.'
+            : unsaved > 0
+              ? `Kaydedilen kitaplar etkilenmez. Henüz kaydedilmemiş ${formatNumber(unsaved)} fotoğraf da silinir.`
+              : 'Kaydedilen kitaplar etkilenmez; yalnız bu cihazdaki fotoğraflar silinir.'
         }
-        confirmLabel="Sil ve bitir"
-        danger={unsaved > 0}
+        confirmLabel={demo ? 'Baştan başla' : 'Sil ve bitir'}
+        danger={!demo && unsaved > 0}
         onConfirm={finish}
       />
     </div>

@@ -106,6 +106,7 @@ Yukarıdaki tablo ilk tasarım. K-26'dan beri site herkese açık, yazma işleri
 | `/panel/veri` | Veri bakımı: eksikler, yazımlar, çiftler (§5.12) | sahip |
 | `/panel/sayim` (+ `/bekleyenler`, `/etiketler`) | Barkodla raf sayımı (K-25) | sahip |
 | `/panel/sayim/fotograf` | Fotoğrafla raf sayımı (§5.13) | sahip |
+| `/panel/sayim/fotograf/demo` | Fotoğrafla sayımın denemesi: evdeki kitaplarla, yazmasız (§5.13, K-53) | sahip |
 | `/panel/plan` (+ `/demo`) | 3D kütüphane planı düzenleyici (K-30…K-34) | sahip |
 
 İstatistik ana menüde değil: ana sayfadaki “Bütün istatistikler”, altbilgi, panel ve künyeden açılır.
@@ -284,6 +285,7 @@ Ayrıntı: `ADD_BOOK.md`. Özet:
 - Okuma arka planda; bağlantı gidince bekler, gelince sürer. Sayfa kapansa da oturum cihazda kalır.
 - Sonuçlar dört kümede: kesin eşleşme, “hangisi?” (adaylar), katalogda yok (formu künyeden dolu aç), okunamadı.
 - **Kontrol ekranından önce hiçbir şey yazılmaz.** “Kaydet” rafı, sırayı ve eksikse ISBN'i tek seferde yazar; toplu geri alınabilir.
+- **Deneme (`/demo`, K-53):** aynı ekran, evdeki kitaplarla. “Evdeki kitapların” listesine ad ve yazar yazılır (ISBN'siz, katalog kaydı gibi); künyeler gerçekten okunur, eşleştirme bu listeyle ve istenirse katalogla (yalnız okunur) yapılır. “Denemede kaydet” yalnız bu cihazdaki listeye yazar; katalog kitabı için “gerçekte ne yazılacaktı” gösterilir. Her satırda yapay zekânın okuduğu bütün alanlar, yazının netliği ve okuma süresi. Panelden, ya da fotoğrafla sayımın raf seçiminden (“Önce evdeki kitaplarla dene”) açılır; raf tanımlı olmasa da çalışır.
 
 ## 6. Ortak davranışlar
 

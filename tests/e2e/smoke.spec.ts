@@ -43,6 +43,9 @@ test('yönetim paneli ve eski ekleme adresi parola ekranına yönlenir', async (
   const errors = collectErrors(page);
   await page.goto('/ekle');
   await page.waitForURL(/\/giris\?sonra=%2Fpanel%2Fekle/);
+  // Fotoğrafla sayımın denemesi de yalnız sahibin (K-53): künye okuma Gemini'ye gider.
+  await page.goto('/panel/sayim/fotograf/demo');
+  await page.waitForURL(/\/giris\?sonra=%2Fpanel%2Fsayim%2Ffotograf%2Fdemo/);
   await page.goto('/panel');
   await page.waitForURL(/\/giris/);
   await expect(page).toHaveTitle(/Yönetim girişi · İstanbul Kitaplığı/);

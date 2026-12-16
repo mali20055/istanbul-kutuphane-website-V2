@@ -30,6 +30,8 @@ export type PhotoItem = {
   isbnPick: string | null;
   /** Kaydedildiyse yazılan kitap. */
   savedBook: string | null;
+  /** Son başarılı okumanın süresi (ms); denemede gösterilir. */
+  readMs?: number;
 };
 
 const DB = 'kitaplik-sayim';
