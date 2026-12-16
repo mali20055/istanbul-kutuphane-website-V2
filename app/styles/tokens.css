@@ -25,6 +25,11 @@
   --shadow-rgb: 10 6 3;
   --wood-1: #3a2414;
   --wood-2: #2a190d;
+  /* Grafik dizileri (Ö3): dataviz denetleyicisiyle bu yüzeylerde doğrulandı (L bandı, renk körlüğü ΔE 24, ≥ 3:1).
+     1 = varak (tek dizi), 2 = lapis (ikinci dizi), hi = seçili/üstüne gelinen. */
+  --chart-1: #b88c26;
+  --chart-2: #5b95dc;
+  --chart-hi: #f1d27a;
 }
 
 :root[data-theme='light'] {
@@ -52,4 +57,7 @@
   --shadow-rgb: 60 40 20;
   --wood-1: #8a5a33;
   --wood-2: #6e4524;
+  --chart-1: #a57a17;
+  --chart-2: #2f6fb5;
+  --chart-hi: #6c4f0c;
 }

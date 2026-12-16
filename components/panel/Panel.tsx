@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, BookmarkPlus, BookPlus, Box, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
@@ -156,6 +156,7 @@ export function Panel() {
           title="Veri bakımı"
           desc={stats.suspect ? `${formatNumber(stats.suspect)} şüpheli kayıt · eksikler, farklı yazımlar, çift kayıtlar` : 'Eksikler, farklı yazımlar, çift kayıtlar'}
         />
+        <Row href="/istatistik#deger" icon={<ChartColumn className="h-5 w-5" aria-hidden />} title="İstatistik ve değer" desc="Konular, yıllar, raflar; alış toplamı ve güncel değer yalnız sana görünür" />
         {stats.missing ? (
           <Row href={catalogHref({ koleksiyon: 'tumu', akilli: 'kapak-eksik' })} tone="amber" icon={<ImageOff className="h-5 w-5" aria-hidden />} title={`${formatNumber(stats.missing)} kitabın kapağı eksik`} />
         ) : null}

@@ -33,6 +33,7 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';
   if (pathname.startsWith('/tarih')) return 'Şehrin Hikâyesi';
   if (pathname.startsWith('/sahaf')) return 'Sahaf modu';
+  if (pathname.startsWith('/istatistik')) return 'İstatistik';
   return 'İstanbul Kitaplığı';
 }
 

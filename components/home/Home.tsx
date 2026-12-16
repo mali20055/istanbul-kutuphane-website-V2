@@ -183,7 +183,7 @@ export function Home() {
         {/* ---------- Yüzyıllar boyunca ---------- */}
         {ready && books.length ? (
           <section className="mt-16">
-            <SectionHead eyebrow="Basım yılları" title="Yüzyıllar boyunca" />
+            <SectionHead eyebrow="Basım yılları" title="Yüzyıllar boyunca" more={{ href: '/istatistik', label: 'Bütün istatistikler' }} />
             <DecadeChart books={books} />
           </section>
         ) : null}
