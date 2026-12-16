@@ -11,6 +11,7 @@ import { formatNumber } from '@/lib/format/number';
 import { shelfFromQr } from '@/lib/sayim/scanner';
 import { shelvesWithPhotos } from '@/lib/sayim/photo-session';
 import { useScanner } from './useScanner';
+import { CameraControls } from '@/components/camera/CameraControls';
 import { ScanSession } from './ScanSession';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -21,7 +22,7 @@ const LAST_KEY = 'sayim:sonRaf';
 function QrScan({ onShelf, onClose }: { onShelf: (id: string) => void; onClose: () => void }) {
   const shelves = useShelvesMap();
   const [msg, setMsg] = useState<string | null>(null);
-  const { videoRef, state } = useScanner({
+  const { videoRef, state, camera } = useScanner({
     active: true,
     paused: false,
     onCode: (c) => {
@@ -36,6 +37,7 @@ function QrScan({ onShelf, onClose }: { onShelf: (id: string) => void; onClose: 
       <div className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden>
         <div className="h-[46%] w-[46%] rounded-m border-2 border-gold-bright/90" />
       </div>
+      {state.phase === 'on' && <CameraControls camera={camera} videoRef={videoRef} />}
       <p className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2 text-center t-ui-s text-[#f3e9d6]" aria-live="polite">
         {state.phase === 'error' ? 'Kamera açılamadı. Rafı listeden seç.' : (msg ?? 'Raf etiketindeki karekodu çerçeveye getir.')}
       </p>

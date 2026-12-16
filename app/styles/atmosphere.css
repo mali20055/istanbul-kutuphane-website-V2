@@ -431,6 +431,17 @@
 @media (prefers-reduced-motion: reduce) { .photo-flash { animation-duration: 120ms; } }
 @media (prefers-reduced-motion: reduce) { .scan-line { animation: none; opacity: .7; } }
 :root[data-motion='reduce'] .scan-line { animation: none; opacity: .7; }
+/* Kamera: dokunarak netleme halkası (K-54). Küçülerek oturur, biraz durur, söner; hareket azaltılmışsa yalnız söner. */
+.focus-ring { transform: translate(-50%, -50%); animation: focus-ring 1s var(--ease-quill) both; }
+@keyframes focus-ring {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
+  22% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes focus-ring-still { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .focus-ring { animation-name: focus-ring-still; } }
+:root[data-motion='reduce'] .focus-ring { animation-name: focus-ring-still; }
 
 /* Raf etiketleri: yazdırırken yalnız etiket sayfası, A4'e 3×7 (70×42 mm), kenar boşluğu 8 mm. */
 @media print {

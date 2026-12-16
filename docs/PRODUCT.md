@@ -287,6 +287,18 @@ Ayrıntı: `ADD_BOOK.md`. Özet:
 - **Kontrol ekranından önce hiçbir şey yazılmaz.** “Kaydet” rafı, sırayı ve eksikse ISBN'i tek seferde yazar; toplu geri alınabilir.
 - **Deneme (`/demo`, K-53):** aynı ekran, evdeki kitaplarla. “Evdeki kitapların” listesine ad ve yazar yazılır (ISBN'siz, katalog kaydı gibi); künyeler gerçekten okunur, eşleştirme bu listeyle ve istenirse katalogla (yalnız okunur) yapılır. “Denemede kaydet” yalnız bu cihazdaki listeye yazar; katalog kitabı için “gerçekte ne yazılacaktı” gösterilir. Her satırda yapay zekânın okuduğu bütün alanlar, yazının netliği ve okuma süresi. Panelden, ya da fotoğrafla sayımın raf seçiminden (“Önce evdeki kitaplarla dene”) açılır; raf tanımlı olmasa da çalışır.
 
+### 5.14 Kameralar: netleme (K-54)
+
+Barkod (raf sayımı, Sahaf, kitap formu), künye (fotoğrafla sayım) ve raf karekodu kameraları için ortak kural:
+
+- Kamera doğru lensle açılır: bu cihazda seçilmiş lens, yoksa Android'de ana lens, yoksa tarayıcının seçimi.
+- Görüntünün sol üstünde, telefon destekliyorsa: **lens düğmesi** (seçim bu cihazda hatırlanır), **2×**, ve
+  görüntüye **dokunarak netleme**. Desteklenmeyen düğme hiç görünmez.
+- Altında **“Netlemiyor mu?”** (kapalı başlar): o telefonda geçerli öğütler ve telefonun kendi kamerasına
+  çıkış. Barkodda fotoğraftaki barkod okunur; künyede fotoğraf sıraya eklenir. Kamera açılamasa da görünür.
+- **Kabul:** barkod okunmuyorsa kullanıcı sayfadan çıkmadan ya lensi değiştirebilir ya da telefonun
+  kamerasıyla çekip okutabilir.
+
 ## 6. Ortak davranışlar
 
 - **Bildirimler (toast):** alt ortada (mobil) / sağ altta (masaüstü). Geri alınabilir işlemlerde "Geri al" düğmesi.

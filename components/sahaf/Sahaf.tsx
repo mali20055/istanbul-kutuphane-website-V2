@@ -240,7 +240,7 @@ export function Sahaf() {
           </div>
 
           {camOn ? (
-            <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} />
+            <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} camera={scanner.camera} onPhoto={scanner.scanFile} />
           ) : (
             <div className="hidden rounded-l border border-dashed border-line px-5 py-6 text-center lg:block">
               <ScanBarcode className="mx-auto mb-2 h-7 w-7 text-gold" aria-hidden />

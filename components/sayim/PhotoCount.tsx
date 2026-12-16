@@ -35,8 +35,10 @@ import { formatIsbn } from '@/lib/isbn';
 import { formatNumber } from '@/lib/format/number';
 import { fullTitle, hasUsefulRead, type KunyeRead } from '@/lib/kunye/read';
 import { preparePhoto, prepareCanvas, type Prepared } from '@/lib/kunye/client';
-import { capture, openPhotoCamera } from '@/lib/kunye/camera';
-import { cameraErrorKind, setTorch, torchSupported, type CameraErrorKind } from '@/lib/sayim/scanner';
+import { capture } from '@/lib/kunye/camera';
+import { cameraCaps, NO_CAMERA, openRearCamera, stopStream, useCameraApi, type CameraInfo } from '@/lib/camera/open';
+import { CameraControls, FocusHelp } from '@/components/camera/CameraControls';
+import { cameraErrorKind, setTorch, type CameraErrorKind } from '@/lib/sayim/scanner';
 import { buildMatchIndex, type MatchNote, type Reason } from '@/lib/sayim/photo-match';
 import { countRows, review, toPlace, type Row } from '@/lib/sayim/photo-review';
 import { nextPos, placeMany, undoMany, type PlaceItem } from '@/lib/sayim/mutations';
@@ -123,9 +125,13 @@ const CAMERA_ERROR: Record<CameraErrorKind, string> = {
   other: 'Kamera açılamadı. Sayfayı yenile ya da “Fotoğraf seç”i kullan.',
 };
 
-/** Uygulama içi kamera: tek dokunuşla çek, sayfadan çıkmadan sıradakine geç. */
-function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput }: {
+/**
+ * Uygulama içi kamera: tek dokunuşla çek, sayfadan çıkmadan sıradakine geç. Doğru lensle açılır; lens, 2× ve
+ * dokunarak netleme düğmeleri, altında "Netlemiyor mu?" (telefonun kendi kamerasıyla çekme yolu) var (K-54).
+ */
+function PhotoCamera({ onShot, onFiles, extraLabel, onExtra, extraDisabled, galleryInput }: {
   onShot: (r: { blob: Blob } | { canvas: HTMLCanvasElement }) => void;
+  onFiles: (files: File[]) => void;
   extraLabel: string;
   onExtra: () => void;
   extraDisabled: boolean;
@@ -137,6 +143,13 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
   const [torch, setTorchState] = useState({ available: false, on: false });
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState(0);
+  const [info, setInfo] = useState<CameraInfo>(NO_CAMERA);
+  // Lens değişince kamera yeniden açılır
+  const [lensKey, setLensKey] = useState(0);
+  const camera = useCameraApi(streamRef, info, setInfo, () => {
+    setPhase('starting');
+    setLensKey((k) => k + 1);
+  });
 
   useEffect(() => {
     let stopped = false;
@@ -149,16 +162,18 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
       }
     };
     const onVisible = () => void (document.visibilityState === 'visible' && takeLock());
-    openPhotoCamera()
-      .then((s) => {
-        if (stopped) return s.getTracks().forEach((t) => t.stop());
+    openRearCamera('photo')
+      .then(({ stream: s, lenses, lensId }) => {
+        if (stopped) return stopStream(s);
         streamRef.current = s;
         const v = videoRef.current;
         if (v) {
           v.srcObject = s;
           void v.play().catch(() => {});
         }
-        setTorchState({ available: torchSupported(s), on: false });
+        const caps = cameraCaps(s);
+        setInfo({ lenses, lensId, caps, zoom: caps.zoom ? Math.max(1, caps.zoom.min) : 1 });
+        setTorchState({ available: caps.torch, on: false });
         setPhase('on');
         void takeLock();
         document.addEventListener('visibilitychange', onVisible);
@@ -168,10 +183,10 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
       stopped = true;
       document.removeEventListener('visibilitychange', onVisible);
       void lock?.release().catch(() => {});
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      stopStream(streamRef.current);
       streamRef.current = null;
     };
-  }, []);
+  }, [lensKey]);
 
   const shoot = async () => {
     const v = videoRef.current;
@@ -200,6 +215,7 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
             <span key={c} className={cn('absolute h-7 w-7 border-gold-bright/90', c)} />
           ))}
         </div>
+        {phase === 'on' && <CameraControls camera={camera} videoRef={videoRef} />}
         {flash > 0 && <div key={flash} className="photo-flash pointer-events-none absolute inset-0 bg-white" aria-hidden />}
         {phase !== 'on' && (
           <div className="absolute inset-0 grid place-items-center bg-black/55 p-6 text-center">
@@ -239,6 +255,7 @@ function PhotoCamera({ onShot, extraLabel, onExtra, extraDisabled, galleryInput 
           {extraLabel}
         </Button>
       </div>
+      <FocusHelp purpose="photo" camera={phase === 'on' ? camera : null} onFiles={onFiles} />
     </div>
   );
 }
@@ -969,6 +986,7 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
       {camera ? (
         <PhotoCamera
           onShot={onShot}
+          onFiles={onFiles}
           galleryInput={gallery}
           extraLabel="Aynı kitaba kare"
           extraDisabled={!lastItem || lastItem.shots.length >= 3 || !!lastItem.savedBook}

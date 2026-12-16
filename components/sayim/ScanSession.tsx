@@ -313,7 +313,7 @@ export function ScanSession({ shelf, onSwitchShelf }: { shelf: Shelf; onSwitchSh
         </IconButton>
       </header>
 
-      <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} />
+      <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} camera={scanner.camera} onPhoto={scanner.scanFile} />
 
       <p className="flex items-center justify-between t-ui-s text-ink-2" aria-live="polite">
         <span>

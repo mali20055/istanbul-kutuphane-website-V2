@@ -176,7 +176,7 @@ function ScanDialog({ open, onClose, onIsbn }: { open: boolean; onClose: () => v
       : null;
   return (
     <ResponsiveDialog open={open} onOpenChange={(o) => !o && onClose()} title="Barkodu okut" description="Kitabın arka kapağındaki barkodu çerçeveye yatay tut." width="max-w-lg">
-      <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} />
+      <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} camera={scanner.camera} onPhoto={scanner.scanFile} />
       <p className="mt-3 min-h-6 t-ui-s text-ink-2" aria-live="polite">
         {note}
       </p>

@@ -1,8 +1,11 @@
 'use client';
 // Kamera + sürekli barkod okuma. `paused` iken kamera açık kalır ama okuma durur (eşleştirme penceresi açıkken).
 // Aynı kod 2,5 sn içinde ikinci kez bildirilmez. Okuma sırasında ekran kararmaz (Wake Lock).
+// Kamera doğru lensle açılır; lens değiştirme, yakınlaştırma, dokunarak netleme ve telefonun kendi kamerasıyla
+// çekilmiş fotoğraftan okuma (`scanFile`) `camera` ile gelir (K-54).
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { cameraErrorKind, createDetector, openCamera, setTorch, torchSupported, type CameraErrorKind, type Code } from '@/lib/sayim/scanner';
+import { cameraErrorKind, createDetector, decodeImage, setTorch, type CameraErrorKind, type Code } from '@/lib/sayim/scanner';
+import { cameraCaps, useCameraApi, NO_CAMERA, openRearCamera, stopStream, type CameraInfo } from '@/lib/camera/open';
 
 export type ScannerState = { phase: 'off' | 'starting' | 'on' } | { phase: 'error'; kind: CameraErrorKind | 'detector' };
 
@@ -14,6 +17,9 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
   const streamRef = useRef<MediaStream | null>(null);
   const [state, setState] = useState<ScannerState>({ phase: 'off' });
   const [torch, setTorchState] = useState<{ available: boolean; on: boolean }>({ available: false, on: false });
+  const [info, setInfo] = useState<CameraInfo>(NO_CAMERA);
+  // Lens değişince kamera yeniden açılır (etkinin bağımlılığı).
+  const [lensKey, setLensKey] = useState(0);
   const live = useRef({ paused, onCode });
   useEffect(() => {
     live.current = { paused, onCode };
@@ -50,20 +56,25 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
       setState({ phase: 'starting' });
       let stream: MediaStream;
       try {
-        stream = await openCamera();
+        const opened = await openRearCamera('barcode');
+        stream = opened.stream;
+        if (!stopped) {
+          const caps = cameraCaps(stream);
+          setInfo({ lenses: opened.lenses, lensId: opened.lensId, caps, zoom: caps.zoom ? Math.max(1, caps.zoom.min) : 1 });
+        }
       } catch (e) {
         if (!stopped) setState({ phase: 'error', kind: cameraErrorKind(e) });
         return;
       }
       if (stopped) {
-        stream.getTracks().forEach((t) => t.stop());
+        stopStream(stream);
         return;
       }
       streamRef.current = stream;
       attach();
       // Okuyucu (WASM) yüklenirken de görüntü gelsin: kutu bağlanana dek kısa aralıkla dene.
       bindTimer = window.setInterval(() => (attach(), bound && window.clearInterval(bindTimer)), 100);
-      setTorchState({ available: torchSupported(stream), on: false });
+      setTorchState({ available: cameraCaps(stream).torch, on: false });
       let detector;
       try {
         detector = await createDetector();
@@ -108,12 +119,12 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
       window.clearInterval(bindTimer);
       document.removeEventListener('visibilitychange', onVisible);
       void lock?.release().catch(() => {});
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      stopStream(streamRef.current);
       streamRef.current = null;
       if (bound) bound.srcObject = null;
       setState({ phase: 'off' });
     };
-  }, [active]);
+  }, [active, lensKey]);
 
   const toggleTorch = useCallback(async () => {
     const next = !torch.on;
@@ -130,5 +141,20 @@ export function useScanner({ active, paused, onCode }: { active: boolean; paused
     last.current = { value: '', at: 0 };
   }, []);
 
-  return { videoRef, state, torch, toggleTorch, forget };
+  const camera = useCameraApi(streamRef, info, setInfo, () => setLensKey((k) => k + 1));
+
+  /**
+   * Telefonun kendi kamerasıyla çekilmiş fotoğraftaki barkodu okur ve canlı okumayla aynı yola verir.
+   * Bulunamazsa `false`.
+   */
+  const scanFile = useCallback(async (file: Blob) => {
+    const detector = await createDetector();
+    const codes = await decodeImage(detector, file);
+    if (!codes.length) return false;
+    last.current = { value: codes[0].value, at: Date.now() };
+    live.current.onCode(codes[0]);
+    return true;
+  }, []);
+
+  return { videoRef, state, torch, toggleTorch, forget, camera, scanFile };
 }
