@@ -35,7 +35,7 @@ export function Home() {
   const d = useDisplay();
   const owner = useIsOwner();
   const ready = status.phase === 'ready' || books.length > 0;
-  // (app) sayfaları yalnızca istemcide çizilir (AuthGate), rastgelelik hidrasyon sorunu yaratmaz.
+  // Rastgele kitap yalnız kitaplar gelince çizilir; sunucu çiziminde (H16) kitap yok, uyuşmazlık olmaz.
   const [seed, setSeed] = useState<number>(() => Math.random());
 
   const stats = useMemo(() => {

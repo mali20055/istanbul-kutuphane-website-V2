@@ -128,11 +128,13 @@
 @media (min-width: 768px) { .page-head-cap { right: 24px; bottom: 8px; font-size: 11px; } }
 @media (min-width: 1280px) { .page-head-cap { right: 40px; } }
 
-/* Tören (oturumda bir kez): söz mürekkep gibi belirir, başlık yükselir, üstünden varak ışığı geçer */
-.page-head[data-played] .page-head-word { animation: ph-ink 1000ms var(--ease-quill) both; }
-.page-head[data-played] .page-head-title { animation: rise-in 800ms var(--ease-quill) 140ms both; }
-.page-head[data-played] .page-head-sheen { animation: gilt 1700ms var(--ease-silk) 650ms 1 both; opacity: 1; }
-.page-head[data-played] .page-head-lede { animation: rise-in 800ms var(--ease-quill) 280ms both; }
+/* Tören (oturumda bir kez): söz mürekkep gibi belirir, başlık yükselir, üstünden varak ışığı geçer.
+   Sunucuda çizilen başlıkta ilk yüklemenin töreni <html data-intro> ile ilk boyamada başlar (lib/motion/intro.ts);
+   hidrasyondan sonra data-played aynı değeri taşır, animasyon yeniden başlamaz. */
+:is(.page-head[data-played], :root[data-intro^='baslik:'] .page-head) .page-head-word { animation: ph-ink 1000ms var(--ease-quill) both; }
+:is(.page-head[data-played], :root[data-intro^='baslik:'] .page-head) .page-head-title { animation: rise-in 800ms var(--ease-quill) 140ms both; }
+:is(.page-head[data-played], :root[data-intro^='baslik:'] .page-head) .page-head-sheen { animation: gilt 1700ms var(--ease-silk) 650ms 1 both; opacity: 1; }
+:is(.page-head[data-played], :root[data-intro^='baslik:'] .page-head) .page-head-lede { animation: rise-in 800ms var(--ease-quill) 280ms both; }
 @keyframes ph-ink { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) {
   .page-head[data-played] :is(.page-head-word, .page-head-title, .page-head-lede) { animation: none; }

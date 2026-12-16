@@ -27,6 +27,32 @@ import { ValueSection } from './ValueSection';
 const INNER = 'max-w-[1440px] px-4 md:px-6 xl:px-10';
 const meters = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
 
+/** Başlık Suspense sınırının dışında, sunucuda çizilir (H16); sayfanın geri kalanı adres parametresi okur. */
+export function StatisticsHead() {
+  return (
+    <PageHead
+      id="istatistik"
+      title="İstatistik"
+      word={WORDS.istatistik}
+      plate="ayasofya"
+      inner={INNER}
+      lede="Kitaplığın resmi: konular, dönemler, yazarlar, semtler ve raflar. Her sayı kayıtlardan o an hesaplanır; bilinmeyen değerler sayılmaz, kaç tanesinin dışarıda kaldığı yanında yazar."
+    />
+  );
+}
+
+/** Sayfa JavaScript ile açılana dek (Suspense yedeği, H16). */
+export function StatisticsFallback() {
+  return (
+    <div className={`mx-auto pb-20 ${INNER}`} aria-hidden>
+      <div className="mt-8 space-y-5">
+        <div className="skeleton h-40 rounded-l" />
+        <div className="skeleton h-96 rounded-l" />
+      </div>
+    </div>
+  );
+}
+
 export function Statistics() {
   const all = useBooks();
   const status = useSyncStatus();
@@ -75,14 +101,6 @@ export function Statistics() {
 
   return (
     <>
-      <PageHead
-        id="istatistik"
-        title="İstatistik"
-        word={WORDS.istatistik}
-        plate="ayasofya"
-        inner={INNER}
-        lede="Kitaplığın resmi: konular, dönemler, yazarlar, semtler ve raflar. Her sayı kayıtlardan o an hesaplanır; bilinmeyen değerler sayılmaz, kaç tanesinin dışarıda kaldığı yanında yazar."
-      />
       <div className={`mx-auto pb-20 ${INNER}`}>
         {loading ? (
           <div className="mt-8 space-y-5" aria-busy="true" aria-label="İstatistikler hazırlanıyor">

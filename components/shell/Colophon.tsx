@@ -9,6 +9,7 @@ import { useBooks } from '@/lib/books/store';
 import { formatNumber } from '@/lib/format/number';
 import { Semse } from '@/components/ornament/Semse';
 import { VarakLine } from '@/components/ornament/VarakLine';
+import { useHydrated } from '@/lib/hooks/useHydrated';
 
 const LINKS = [
   { href: '/katalog', label: 'Envanter' },
@@ -34,7 +35,9 @@ function twoCalendars(d: Date): { miladi: string; hicri: string } {
 
 export function Colophon() {
   const books = useBooks();
-  const { miladi, hicri } = useMemo(() => twoCalendars(new Date()), []);
+  // Bugünün tarihi sunucuda değil tarayıcıda: sayfa derleme anında çizilir, tarih ondan sonra gelir (H16)
+  const hydrated = useHydrated();
+  const today = useMemo(() => (hydrated ? twoCalendars(new Date()) : null), [hydrated]);
   return (
     <footer className="colophon" aria-labelledby="kunye-baslik">
       <VarakLine />
@@ -64,14 +67,14 @@ export function Colophon() {
           Levhalar: Giovanni Andrea Vavassore, <i className="font-serif">Byzantium sive Constantinopolis</i> (≈1535, Germanisches Nationalmuseum); Melchior Lorichs,
           İstanbul panoraması (1559, Leiden Üniversitesi Kütüphanesi; 1902 tıpkıbasımı). Kamu malı, Wikimedia Commons.
         </p>
-        <p className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 font-serif text-[15px] text-ink-2">
-          <span>{miladi}</span>
-          {hicri ? (
+        <p className="mt-4 flex min-h-[1.5em] flex-wrap items-baseline justify-center gap-x-3 gap-y-1 font-serif text-[15px] text-ink-2">
+          <span>{today?.miladi}</span>
+          {today?.hicri ? (
             <>
               <span aria-hidden className="text-gold/70">
                 ·
               </span>
-              <span title="Hicrî takvim (Ümmü'l-Kurâ hesabı); yere göre bir gün oynayabilir">{hicri}</span>
+              <span title="Hicrî takvim (Ümmü'l-Kurâ hesabı); yere göre bir gün oynayabilir">{today.hicri}</span>
             </>
           ) : null}
         </p>

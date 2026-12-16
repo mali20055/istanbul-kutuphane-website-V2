@@ -610,6 +610,12 @@
   color: var(--ink-2);
 }
 .name-hero:not([data-phase='done']) .name-sub, .name-hero:not([data-phase='done']) .name-story { opacity: 0; }
+/* İlk yüklemede tören bekleniyor (H16, lib/motion/intro.ts): sunucu son hâli çizer, tören JavaScript gelince başlar.
+   O ana dek yazılar gizli: görünüp silinip yeniden belirmesin. JavaScript hiç gelmezse 8 sn sonra son hâl görünür. */
+:root[data-intro='ad-kokeni'] .name-hero:not([data-played]) :is(.name-greek, .name-latin, .name-word, .name-sub, .name-story, .name-scroll) {
+  animation: intro-wait 8s steps(1, end) both;
+}
+@keyframes intro-wait { from { visibility: hidden; } to { visibility: visible; } }
 .name-hero[data-phase='done'][data-played] .name-sub { animation: rise-in 900ms var(--ease-quill) 500ms both; }
 .name-hero[data-phase='done'][data-played] .name-story { animation: rise-in 900ms var(--ease-quill) 750ms both; }
 

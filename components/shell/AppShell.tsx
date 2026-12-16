@@ -1,6 +1,6 @@
 'use client';
 // Uygulama kabuğu: masaüstü üst çubuk / mobil başlık + alt sekmeler, çevrimdışı şeridi, kısayollar.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { TopBar } from './TopBar';
 import { MobileHeader } from './MobileHeader';
@@ -51,6 +51,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     : SHORTCUTS;
   const helpKeys = pathname.startsWith('/tarih') ? [...FILM_KEYS, ...shortcuts] : shortcuts;
   useSettingsEffect();
+
+  // İlk yüklemenin tören işareti (<html data-intro>, lib/motion/intro.ts) yalnız o sayfa için: başka sayfaya
+  // geçilince boyamadan önce kalkar, yeni sayfanın başlığı kendi kararını verir (useCeremony).
+  const firstPath = useRef(pathname);
+  useLayoutEffect(() => {
+    if (pathname !== firstPath.current) delete document.documentElement.dataset.intro;
+  }, [pathname]);
 
   useEffect(() => {
     const nav = (e: Event) => router.push((e as CustomEvent<string>).detail);

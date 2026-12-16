@@ -51,6 +51,39 @@ function GridSkeleton() {
   );
 }
 
+/**
+ * Envanter başlığı sayfanın Suspense sınırının dışında, sunucuda çizilir (H16): adres parametresini okuyan
+ * katalog istemcide açılırken başlık ilk boyamada görünür.
+ */
+export function CatalogHead() {
+  return (
+    <PageHead
+      id="envanter"
+      title="Envanter"
+      word={WORDS.envanter}
+      plate="halic"
+      lede={<span className="hidden md:inline">Kitaplıktaki her cilt, künyesiyle. Ad, yazar, yayınevi, yıl ya da semtle ara; filtrele, sırala.</span>}
+    />
+  );
+}
+
+/** Katalog JavaScript ile açılana dek (Suspense yedeği, H16): arama kutusu ve kapak ızgarasının yeri. */
+export function CatalogFallback() {
+  return (
+    <div className="mx-auto max-w-[1440px] px-4 md:px-6 xl:px-10" aria-hidden>
+      <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
+        <div className="hidden lg:block">
+          <div className="skeleton h-64 rounded-l" />
+        </div>
+        <div>
+          <div className="skeleton mb-5 h-12 rounded-m" />
+          <GridSkeleton />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Catalog() {
   const { state, set, filters, setFilters, clearFilters } = useCatalogUrl();
   const settings = useSettings();
@@ -164,13 +197,6 @@ export function Catalog() {
 
   return (
     <>
-    <PageHead
-      id="envanter"
-      title="Envanter"
-      word={WORDS.envanter}
-      plate="halic"
-      lede={<span className="hidden md:inline">Kitaplıktaki her cilt, künyesiyle. Ad, yazar, yayınevi, yıl ya da semtle ara; filtrele, sırala.</span>}
-    />
     <div className="mx-auto max-w-[1440px] px-4 md:px-6 xl:px-10">
       <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
         {desktop ? (

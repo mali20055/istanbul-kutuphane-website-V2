@@ -151,7 +151,7 @@ export function Katip() {
   const params = useSearchParams();
   const ex = useExamples(books);
   const [text, setText] = useState('');
-  // Bileşen useSearchParams yüzünden yalnız istemcide çizilir: depodan tembel okuma güvenli.
+  // Sayfa yalnız istemcide çizilir (app/(app)/katip/page.tsx, ClientOnly): depodan tembel okuma güvenli.
   const [turns, setTurns] = useState<Turn[]>(() => (typeof window === 'undefined' ? [] : loadTurns()));
   const [history, setHistory] = useState<string[]>(() => (typeof window === 'undefined' ? [] : loadHistory()));
   const abort = useRef<AbortController | null>(null);

@@ -2,6 +2,8 @@
 // Hareket yardımcıları (MOTION.md §3, §6): token'lar, azaltılmış hareket, oturumda bir kez törenler.
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useSettings } from '@/lib/settings';
+import { useHydrated } from '@/lib/hooks/useHydrated';
+import { ceremonyFlag } from './intro';
 
 export const DUR = { instant: 0.08, fast: 0.14, base: 0.22, slow: 0.36, deliberate: 0.6, ceremony: 1.2 } as const;
 export const EASE = {
@@ -54,21 +56,28 @@ const consumed = new Set<string>();
 
 /**
  * Tören animasyonları oturum başına bir kez (MOTION.md §1.3). Bu oturumda ilk kez görülüyorsa true.
- * (app) sayfaları yalnız istemcide çizilir (AuthGate), sessionStorage ilk çizimde okunabilir.
- * StrictMode'daki çift çağrıda aynı karar döner; sonraki takmalarda (geri dönüşte) false.
+ * Sunucuda çizilen sayfada (H16) ilk yüklemenin kararını boyamadan önce satır içi betik verir
+ * (lib/motion/intro.ts, <html data-intro>); burada o karar okunur. Hidrasyon çiziminde daima false döner
+ * (sunucu çizimiyle aynı), hemen ardından asıl karar gelir. StrictMode'daki çift çağrıda aynı karar döner;
+ * sonraki takmalarda (geri dönüşte) false.
  */
 export function useCeremony(key: string): boolean {
+  const hydrated = useHydrated();
   const [play] = useState(() => {
     if (typeof window === 'undefined') return false;
     if (consumed.has(key)) return false;
     if (!decided.has(key)) {
-      const k = `tören:${key}`;
       let first = false;
-      try {
-        first = !sessionStorage.getItem(k);
-        sessionStorage.setItem(k, '1');
-      } catch {
-        first = false;
+      if (document.documentElement.dataset.intro === key) {
+        first = true; // betik karar verdi, oturum bayrağını da o yazdı
+      } else {
+        const k = ceremonyFlag(key);
+        try {
+          first = !sessionStorage.getItem(k);
+          sessionStorage.setItem(k, '1');
+        } catch {
+          first = false;
+        }
       }
       decided.set(key, first);
     }
@@ -77,5 +86,5 @@ export function useCeremony(key: string): boolean {
   useEffect(() => {
     consumed.add(key);
   }, [key]);
-  return play;
+  return hydrated && play;
 }
