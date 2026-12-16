@@ -4,6 +4,7 @@
 // üretimde bu dalları (ve dinamik içe aktarılan fixture modülünü) pakete hiç koymaz.
 import { DATA_SOURCE, LIBRARY_LOGIN_EMAIL, missingLiveConfig } from '@/lib/firebase/config';
 import { stopLibrary } from '@/lib/books/store';
+import { markOwnerDevice } from './owner-hint';
 
 export type SessionUser = { uid: string };
 
@@ -19,9 +20,14 @@ export function canSignIn(): { ok: true } | { ok: false; missing: string[] } {
   return missing.length ? { ok: false, missing } : { ok: true };
 }
 
-export function subscribeSession(cb: (u: SessionUser | null) => void): () => void {
+export function subscribeSession(listener: (u: SessionUser | null) => void): () => void {
   let unsub: (() => void) | null = null;
   let cancelled = false;
+  // Her bildirimde cihaz işareti güncellenir: bir sonraki açılışta ziyaretçiye Auth yüklenmez (owner-hint.ts).
+  const cb = (u: SessionUser | null) => {
+    markOwnerDevice(!!u);
+    listener(u);
+  };
   if (process.env.NODE_ENV !== 'production' && DATA_SOURCE === 'fixture') {
     void import('./fixture-session').then((m) => {
       if (!cancelled) unsub = m.subscribe(cb);

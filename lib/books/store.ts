@@ -5,6 +5,8 @@ import { coercionReport, toBook, type Book, type ToBookResult } from './schema';
 import { toHall, toShelf, type Hall, type Shelf } from '@/lib/shelves/schema';
 import { toTrashed, type TrashedBook } from './trash';
 import { publicBooksSource, startPublisher, stopPublisher } from './public-sync';
+import { cdnSource } from './cdn-source';
+import { DATA_SOURCE } from '@/lib/firebase/config';
 import { wishStore } from '@/lib/wishlist/store';
 
 export type { SyncStatus };
@@ -42,13 +44,17 @@ booksStore.onChanges(() => {
 export type LibraryMode = 'owner' | 'public';
 let mode: LibraryMode | null = null;
 
-/** Kitaplığı açar. Sahip: tam `books` (fiyatlar dahil) + herkese açık kopyanın yayımcısı.
- * Ziyaretçi: fiyatsız herkese açık kopya (K-26). Salon ve raflar ikisinde de okunur. */
+/** Kitaplığı açar. Sahip: tam `books` (fiyatlar dahil) + herkese açık kopyanın yayımcısı, canlı Firestore.
+ * Ziyaretçi: fiyatsız herkese açık kopya (K-26), salon ve raflarla birlikte CDN'den tek JSON (Paket C);
+ * Firebase SDK'sı inmez. Geliştirmedeki örnek veri kipinde ziyaretçi kopyayı örnek arka uçtan okur. */
 export function startLibrary(next: LibraryMode) {
   if (mode === next) return;
   if (mode) stopLibrary();
   mode = next;
-  booksStore.setSource(next === 'public' ? publicBooksSource : null);
+  const cdn = next === 'public' && DATA_SOURCE !== 'fixture';
+  booksStore.setSource(next === 'public' ? (cdn ? cdnSource('books') : publicBooksSource) : null);
+  hallsStore.setSource(cdn ? cdnSource('halls') : null);
+  shelvesStore.setSource(cdn ? cdnSource('shelves') : null);
   booksStore.start();
   hallsStore.start();
   shelvesStore.start();

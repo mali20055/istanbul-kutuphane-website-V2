@@ -3,9 +3,11 @@ import type { Backend, RawSnapshot } from '@/lib/backend/types';
 
 let push: (s: RawSnapshot) => void = () => {};
 let pushPublic: (s: RawSnapshot) => void = () => {};
+const subscribed: string[] = [];
 const fake: Partial<Backend> = {
   kind: 'fixture',
   subscribe(col, onSnap) {
+    subscribed.push(col);
     if (col === 'books') push = onSnap;
     if (col === 'books_public') pushPublic = onSnap;
     return () => {
@@ -16,8 +18,19 @@ const fake: Partial<Backend> = {
   commit: () => Promise.resolve({ synced: true }),
 };
 vi.mock('@/lib/backend', () => ({ getBackend: () => Promise.resolve(fake) }));
+// Ziyaretçi kataloğu CDN'den (Paket C): kaynak sahte, her parça için anlık görüntü elle verilir
+const cdnPush: Record<string, (s: RawSnapshot) => void> = {};
+vi.mock('@/lib/books/cdn-source', () => ({
+  cdnSource: (part: string) => ({
+    direct: (onSnap: (s: RawSnapshot) => void) => {
+      cdnPush[part] = onSnap;
+      return () => delete cdnPush[part];
+    },
+  }),
+}));
 
-const { booksStore, getCoercionReport, startLibrary, stopLibrary } = await import('@/lib/books/store');
+const { booksStore, hallsStore, getCoercionReport, startLibrary, stopLibrary } = await import('@/lib/books/store');
+const { publicBooksSource } = await import('@/lib/books/public-sync');
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 afterEach(() => stopLibrary());
@@ -58,8 +71,27 @@ describe('kitap deposu', () => {
     expect(booksStore.all()).toEqual([]);
   });
 
-  it('ziyaretçi modu: herkese açık parçaları kitaplara açar, fiyat yok', async () => {
+  it('ziyaretçi modu: kitap, salon ve raf CDN kaynağından; arka uç (Firebase) hiç dinlenmez', async () => {
+    subscribed.length = 0;
     startLibrary('public');
+    await tick();
+    expect(Object.keys(cdnPush).sort()).toEqual(['books', 'halls', 'shelves']);
+    expect(subscribed).toEqual([]);
+    cdnPush.books({ changes: [{ type: 'added', id: 'a', data: { title: 'A KİTAP' } }], fromCache: true, hasPendingWrites: false });
+    cdnPush.halls({ changes: [{ type: 'added', id: 'h1', data: { name: 'Salon' } }], fromCache: true, hasPendingWrites: false });
+    expect(booksStore.all().map((b) => b.title)).toEqual(['A KİTAP']);
+    expect(booksStore.status()).toMatchObject({ phase: 'ready', fromCache: true });
+    expect(hallsStore.all().map((h) => h.name)).toEqual(['Salon']);
+    // Sahip girişi: CDN kaynağı kapanır, salon ve raflar yeniden Firestore'dan
+    startLibrary('owner');
+    await tick();
+    expect(Object.keys(cdnPush)).toEqual([]);
+    expect(subscribed.sort()).toEqual(['books', 'books_public', 'halls', 'shelves']);
+  });
+
+  it('örnek veri kipinin ziyaretçi kaynağı: herkese açık parçaları kitaplara açar, fiyat yok', async () => {
+    booksStore.setSource(publicBooksSource);
+    booksStore.start();
     await tick();
     push({ changes: [{ type: 'added', id: 'gizli', data: { title: 'SAHİP', price: 9 } }], fromCache: false, hasPendingWrites: false });
     expect(booksStore.all()).toEqual([]); // books dinlenmiyor
@@ -79,6 +111,8 @@ describe('kitap deposu', () => {
     expect(booksStore.all().map((b) => b.title)).toEqual(['A YENİ', 'C KİTAP']);
     pushPublic({ changes: [{ type: 'removed', id: 'p01' }], fromCache: false, hasPendingWrites: false });
     expect(booksStore.all().map((b) => b.id)).toEqual(['a']);
+    booksStore.stop();
+    booksStore.setSource(null);
   });
 
   it('restart: eldeki veri silinmez, ilk görüntü uzlaştırılır (H23)', async () => {

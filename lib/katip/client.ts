@@ -1,7 +1,7 @@
 'use client';
 // Kâtip istemcisi (ARCHITECTURE.md §9): genişlet → yerel aday seçimi → sunucuda seçim (akış).
 import { getBackend } from '@/lib/backend';
-import { booksStore } from '@/lib/books/store';
+import { booksStore, libraryMode } from '@/lib/books/store';
 import { ensureIndexed, getEngine } from '@/lib/search/index-store';
 import { tokenize } from '@/lib/search/tokenize';
 import type { Book } from '@/lib/books/schema';
@@ -37,7 +37,9 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
  */
 async function call(path: string, body: unknown, signal: AbortSignal | undefined, timeoutMs: number) {
   if (!navigator.onLine) throw new KatipError('offline', 'Çevrimdışısın');
-  const token = await (await getBackend()).idToken();
+  // Ziyaretçi belirteçsiz sorar (günlük sınırla, K-26): ziyaretçi kipinde arka uç (Firebase SDK) yüklenmez (Paket C).
+  // Kip henüz belli değilse (oturum açılıyor) eski yol: belirteç sorulur.
+  const token = libraryMode() === 'public' ? null : await (await getBackend()).idToken();
   for (let attempt = 0; ; attempt++) {
     const t = withTimeout(signal, timeoutMs);
     let res: Response;

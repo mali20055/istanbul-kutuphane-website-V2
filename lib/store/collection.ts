@@ -8,6 +8,12 @@ import type { Backend, CollectionName, RawChange, RawSnapshot } from '@/lib/back
 /** Koleksiyonun okunduğu kaynak. Varsayılan: koleksiyonun kendisi. (Ziyaretçi kitapları: herkese açık kopya.) */
 export type Source = (backend: Backend, onSnap: (s: RawSnapshot) => void, onError: (e: Error) => void) => () => void;
 
+/**
+ * Arka uca (Firebase SDK'sına) gerek duymayan kaynak: ziyaretçi kataloğu CDN'den gelir (Paket C,
+ * lib/books/cdn-source.ts). Bu kaynakla açılan depo `getBackend()`'i hiç çağırmaz; SDK paketi inmez.
+ */
+export type DirectSource = { direct: (onSnap: (s: RawSnapshot) => void, onError: (e: Error) => void) => () => void };
+
 export type SyncStatus = {
   phase: 'idle' | 'loading' | 'ready' | 'error';
   fromCache: boolean;
@@ -42,7 +48,7 @@ export function createCollectionStore<T>(
   let generation = 0;
   let running = false;
   let refs = 0;
-  let source: Source | null = null;
+  let source: Source | DirectSource | null = null;
   // restart() sonrası ilk anlık görüntü koleksiyonun tamamıdır: eldeki haritayla uzlaştırılır (H23).
   let reconcile = false;
 
@@ -56,54 +62,58 @@ export function createCollectionStore<T>(
     running = true;
     const gen = ++generation;
     emit({ ...state, status: { ...state.status, phase: 'loading', error: null, errorCode: null } });
+    const onSnap = (snap: RawSnapshot) => {
+      if (gen !== generation) return;
+      let map = state.map;
+      let changes = snap.changes;
+      if (reconcile) {
+        reconcile = false;
+        // Yeni dinleyicinin ilk görüntüsünde her belge 'added' gelir. Zaten bildiğimiz belgeler
+        // 'modified' sayılır (arama indeksi iki kez eklemesin), görüntüde olmayanlar 'removed'.
+        const seen = new Set(changes.map((c) => c.id));
+        changes = [
+          ...[...map.keys()].filter((id) => !seen.has(id)).map((id) => ({ type: 'removed' as const, id })),
+          ...changes.map((c) => (c.type === 'added' && map.has(c.id) ? { ...c, type: 'modified' as const } : c)),
+        ];
+      }
+      if (changes.length) {
+        map = new Map(map);
+        for (const c of changes) {
+          if (c.type === 'removed') {
+            map.delete(c.id);
+            raws.delete(c.id);
+          } else {
+            map.set(c.id, convert(c.id, c.data));
+            if (c.data) raws.set(c.id, c.data);
+          }
+        }
+        for (const l of changeListeners) l(changes, map);
+      }
+      emit({
+        map,
+        list: map === state.map ? state.list : [...map.values()].sort(sort),
+        status: {
+          phase: 'ready',
+          fromCache: snap.fromCache,
+          hasPendingWrites: snap.hasPendingWrites,
+          lastSyncedAt: snap.fromCache ? state.status.lastSyncedAt : Date.now(),
+          error: null,
+          errorCode: null,
+        },
+      });
+    };
+    const onError = (err: Error) => {
+      if (gen !== generation) return;
+      emit({ ...state, status: { ...state.status, phase: 'error', error: err.message, errorCode: (err as { code?: string }).code ?? null } });
+    };
+    if (source && typeof source === 'object') {
+      unsub = source.direct(onSnap, onError);
+      return;
+    }
+    const subscribe: Source = source ?? ((b, snap, error) => b.subscribe(col, snap, error));
     void getBackend().then((backend) => {
       if (gen !== generation) return;
-      const subscribe: Source = source ?? ((b, onSnap, onError) => b.subscribe(col, onSnap, onError));
-      unsub = subscribe(
-        backend,
-        (snap) => {
-          if (gen !== generation) return;
-          let map = state.map;
-          let changes = snap.changes;
-          if (reconcile) {
-            reconcile = false;
-            // Yeni dinleyicinin ilk görüntüsünde her belge 'added' gelir. Zaten bildiğimiz belgeler
-            // 'modified' sayılır (arama indeksi iki kez eklemesin), görüntüde olmayanlar 'removed'.
-            const seen = new Set(changes.map((c) => c.id));
-            changes = [
-              ...[...map.keys()].filter((id) => !seen.has(id)).map((id) => ({ type: 'removed' as const, id })),
-              ...changes.map((c) => (c.type === 'added' && map.has(c.id) ? { ...c, type: 'modified' as const } : c)),
-            ];
-          }
-          if (changes.length) {
-            map = new Map(map);
-            for (const c of changes) {
-              if (c.type === 'removed') {
-                map.delete(c.id);
-                raws.delete(c.id);
-              } else {
-                map.set(c.id, convert(c.id, c.data));
-                if (c.data) raws.set(c.id, c.data);
-              }
-            }
-            for (const l of changeListeners) l(changes, map);
-          }
-          emit({
-            map,
-            list: map === state.map ? state.list : [...map.values()].sort(sort),
-            status: {
-              phase: 'ready',
-              fromCache: snap.fromCache,
-              hasPendingWrites: snap.hasPendingWrites,
-              lastSyncedAt: snap.fromCache ? state.status.lastSyncedAt : Date.now(),
-              error: null,
-              errorCode: null,
-            },
-          });
-        },
-        (err) =>
-          emit({ ...state, status: { ...state.status, phase: 'error', error: err.message, errorCode: (err as { code?: string }).code ?? null } }),
-      );
+      unsub = subscribe(backend, onSnap, onError);
     });
   }
 
@@ -167,7 +177,7 @@ export function createCollectionStore<T>(
     stop,
     restart,
     /** Kaynağı değiştirir (durdurulmuşken çağrılır; bir sonraki start() bunu kullanır). */
-    setSource(next: Source | null) {
+    setSource(next: Source | DirectSource | null) {
       source = next;
     },
     /** Her durum/veri değişiminde çağrılır. */
