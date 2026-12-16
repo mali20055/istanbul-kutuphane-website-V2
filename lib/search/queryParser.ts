@@ -1,6 +1,8 @@
 // Sorgu dili (SEARCH.md §5). Hataya dayanıklı: tanımsız önek düz metin, kapanmamış tırnak satır sonuna kadar.
 import { fold } from './fold';
 
+export type ExcludeField = 'author' | 'publisher' | 'title' | 'shelf' | 'tag';
+
 export type ParsedQuery = {
   terms: string[]; // serbest metin (ham, katlanmamış)
   phrases: string[];
@@ -8,6 +10,8 @@ export type ParsedQuery = {
   publisher: string[];
   title: string[];
   excludes: string[];
+  /** Alanlı dışlama: `-yazar:ortaylı`, `-raf:A1`, `-etiket:imzalı`. */
+  excludeBy: { field: ExcludeField; value: string }[];
   shelf: string | null;
   tag: string | null;
   year: { min: number | null; max: number | null } | null;
@@ -22,8 +26,10 @@ const PREFIX: Record<string, 'author' | 'publisher' | 'title' | 'year' | 'shelf'
   etiket: 'tag',
 };
 
+const YEARISH = /^(1\d|20)\d\d$/;
+
 function parseYear(v: string): ParsedQuery['year'] {
-  const s = v.trim();
+  const s = v.trim().replace(/[–—]/g, '-');
   let m = s.match(/^(\d{3,4})\s*-\s*(\d{3,4})$/);
   if (m) {
     const a = Number(m[1]);
@@ -40,7 +46,7 @@ function parseYear(v: string): ParsedQuery['year'] {
 }
 
 export function parseQuery(input: string): ParsedQuery {
-  const q: ParsedQuery = { terms: [], phrases: [], author: [], publisher: [], title: [], excludes: [], shelf: null, tag: null, year: null };
+  const q: ParsedQuery = { terms: [], phrases: [], author: [], publisher: [], title: [], excludes: [], excludeBy: [], shelf: null, tag: null, year: null };
   const re = /(-?)(?:([\p{L}]+):)?(?:"([^"]*)"?|(\S+))/gu;
   let m: RegExpExecArray | null;
   while ((m = re.exec(input))) {
@@ -59,6 +65,19 @@ export function parseQuery(input: string): ParsedQuery {
     if (neg && !key) {
       q.excludes.push(value);
       continue;
+    }
+    if (neg) {
+      // Alanlı dışlama. Önceden bu değer olumlu süzgeç sanılıyordu: "-yazar:x" tam tersini yapıyordu.
+      if (key !== 'year') q.excludeBy.push({ field: key!, value });
+      continue;
+    }
+    // Çıplak yıl aralığı: "1950-1970" (iki uç da yıla benziyorsa) yayın yılı süzgecidir.
+    if (!key && quoted === undefined) {
+      const r = value.replace(/[–—]/g, '-').match(/^(\d{4})-(\d{4})$/);
+      if (r && YEARISH.test(r[1]) && YEARISH.test(r[2])) {
+        q.year = parseYear(value);
+        continue;
+      }
     }
     switch (key) {
       case 'author': q.author.push(value); break;
@@ -81,5 +100,15 @@ export function parseQuery(input: string): ParsedQuery {
 }
 
 export function isEmptyQuery(q: ParsedQuery) {
-  return !q.terms.length && !q.phrases.length && !q.author.length && !q.publisher.length && !q.title.length && !q.excludes.length && !q.shelf && !q.tag;
+  return (
+    !q.terms.length &&
+    !q.phrases.length &&
+    !q.author.length &&
+    !q.publisher.length &&
+    !q.title.length &&
+    !q.excludes.length &&
+    !q.excludeBy.length &&
+    !q.shelf &&
+    !q.tag
+  );
 }

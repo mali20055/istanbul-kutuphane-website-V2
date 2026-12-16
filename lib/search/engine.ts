@@ -2,7 +2,8 @@
 // İlke: hiçbir şey gizlenmez — tüm terimleri içeren her kitap sonuçta, sınır yok.
 import MiniSearch, { type Query, type SearchResult } from 'minisearch';
 import type { Book } from '@/lib/books/schema';
-import { indexTokenize, ROMAN, tokenize, words } from './tokenize';
+import { indexTokenize, phraseTokens, ROMAN, shelfMatches, tokenize, words } from './tokenize';
+import { cleanIsbn, isbnKey } from '@/lib/isbn';
 import { stems } from './stem';
 import { expandTerm } from './synonyms';
 import { fold } from './fold';
@@ -23,11 +24,23 @@ export type SearchOutcome = {
 
 const BOOST = { title: 3, author: 2, publisher: 1, shelf: 1, tags: 1.5, isbn: 1, year: 0.6 };
 
+// Rakam içeren belirteçlerde bulanıklık yok: "1985" 1975'i, bir ISBN başka bir ISBN'i bulmamalı.
+// Yayın yılı belirteci (y1985) önek de almaz (H11 ve yıl bulanıklığı).
 function termOptions() {
   return {
-    prefix: (t: string) => t.length >= 2,
-    fuzzy: (t: string) => (t.length >= 5 ? 0.2 : t.length === 4 ? 1 : false),
+    prefix: (t: string) => t.length >= 2 && !/^y\d{4}$/.test(t),
+    fuzzy: (t: string) => (/\d/.test(t) ? false : t.length >= 5 ? 0.2 : t.length === 4 ? 1 : false),
   };
+}
+
+/** Sorgunun tamamı bir ISBN mi? Yalnız 10 ya da 13 hane (tire ve boşluk serbest); başka sayılar ISBN sayılmaz. */
+export function asIsbnQuery(raw: string): string[] | null {
+  const s = raw.trim();
+  if (!/^[\d\s-]+[xX]?$/.test(s)) return null;
+  const d = cleanIsbn(s);
+  if (d.length !== 10 && d.length !== 13) return null;
+  // Kanonik 13'lük biçim (geçerliyse) ve yazılan ham rakamlar: kayıttaki ISBN hatalıysa da birebir tutsun.
+  return [...new Set([isbnKey(d), d])];
 }
 
 /** Kelime grubu: alternatifler (VEYA), her alternatif belirteçlerin VE'si. */
@@ -72,7 +85,9 @@ export class SearchEngine {
   private books = new Map<string, Book>();
   /** Açıklama dizinine henüz eklenmemiş açıklamalar (açılışı hızlandırmak için arka planda eklenir). */
   private descQueue = new Map<string, string>();
-  private norm = new Map<string, { title: string; author: string; tokens: string[] }>();
+  private norm = new Map<string, { title: string; author: string; tokens: string[]; phrase: string; ptokens: string[] }>();
+  /** ISBN anahtarı (kanonik 13'lük ya da ham rakamlar) → kitaplar. ISBN araması tam eşleşmedir. */
+  private isbns = new Map<string, Set<string>>();
   private shelfCode: (b: Book) => string;
   /** Dizindeki tüm belirteçler (sıralı): "bu kelime kitaplıkta önek olarak geçiyor mu?" için. */
   private docTokens = new Map<string, string[]>();
@@ -190,11 +205,25 @@ export class SearchEngine {
 
   private remember(b: Book) {
     this.books.set(b.id, b);
+    const pt = [phraseTokens(b.title), phraseTokens(b.author), phraseTokens(b.publisher)];
     this.norm.set(b.id, {
       title: tokenize(b.title).join(' '),
       author: tokenize(b.author).join(' '),
       tokens: tokenize(`${b.title} ${b.author} ${b.publisher}`),
+      // alanlar arası ifade eşleşmesi olmasın diye ayraçlı
+      phrase: ` ${pt.map((t) => t.join(' ')).join(' | ')} `,
+      ptokens: pt.flat(),
     });
+    for (const k of this.isbnKeys(b)) {
+      let set = this.isbns.get(k);
+      if (!set) this.isbns.set(k, (set = new Set()));
+      set.add(b.id);
+    }
+  }
+
+  private isbnKeys(b: Book): string[] {
+    const d = b.isbn ? cleanIsbn(b.isbn) : '';
+    return d.length >= 10 ? [...new Set([isbnKey(d), d])] : [];
   }
 
   addAll(list: Book[]) {
@@ -220,6 +249,12 @@ export class SearchEngine {
     this.ms.discard(id);
     this.descQueue.delete(id);
     if (this.desc.has(id)) this.desc.discard(id);
+    const old = this.books.get(id)!;
+    for (const k of this.isbnKeys(old)) {
+      const set = this.isbns.get(k);
+      set?.delete(id);
+      if (set && !set.size) this.isbns.delete(k);
+    }
     this.books.delete(id);
     this.norm.delete(id);
     this.docTokens.delete(id);
@@ -267,6 +302,15 @@ export class SearchEngine {
       return { ids: [...this.books.keys()], scores: new Map(), relaxed: false, parsed, highlightTerms, descriptionOnly: [] };
     }
 
+    // ISBN: birebir (10↔13 çevrilerek). Bulanık ISBN eşleşmesi başka kitabı "var" gösterirdi (H11).
+    const onlyTerm = parsed.terms.length === 1 && Object.values(parsed).filter((v) => Array.isArray(v) && v.length).length === 1;
+    const isbnQ = onlyTerm && !parsed.shelf && !parsed.tag ? asIsbnQuery(parsed.terms[0]) : null;
+    if (isbnQ) {
+      const hit = new Set<string>();
+      for (const k of isbnQ) for (const id of this.isbns.get(k) ?? []) hit.add(id);
+      return { ids: [...hit], scores: new Map([...hit].map((id) => [id, 1])), relaxed: false, parsed, highlightTerms: [], descriptionOnly: [] };
+    }
+
     const groups: Query[] = [];
     // Serbest kelimeler tek metin olarak işlenir: yan yana kelimeler birleşik yazım olarak da denenir.
     const free = this.termQuery(parsed.terms.join(' '));
@@ -298,22 +342,30 @@ export class SearchEngine {
     }
 
     // İfade, hariç tutma, raf, etiket son süzgeçleri
-    const phraseToks = parsed.phrases.map((p) => tokenize(p).join(' ')).filter(Boolean);
-    const excl = parsed.excludes.flatMap((e) => tokenize(e));
-    const shelf = parsed.shelf ? fold(parsed.shelf) : null;
+    const phraseToks = parsed.phrases.map((p) => phraseTokens(p).join(' ')).filter(Boolean);
+    const excl = parsed.excludes.flatMap((e) => phraseTokens(e));
+    // Rakam dışlaması birebir ("-19" 1985'i dışlamasın), kelime dışlaması önekle.
+    const excluded = (toks: string[], e: string) => toks.some((t) => (/^\d+$/.test(e) ? t === e : t.startsWith(e)));
+    const exclBy = parsed.excludeBy.map((x) => ({ ...x, toks: phraseTokens(x.value) })).filter((x) => x.toks.length);
     const tag = parsed.tag ? fold(parsed.tag) : null;
     results = results.filter((r) => {
       const id = String(r.id);
       const n = this.norm.get(id);
       const b = this.books.get(id);
       if (!n || !b) return false;
-      if (phraseToks.length) {
-        const hay = ` ${n.tokens.join(' ')} `;
-        if (!phraseToks.every((p) => hay.includes(` ${p} `) || hay.includes(` ${p}`))) return false;
-      }
-      if (excl.length && excl.some((e) => n.tokens.some((t) => t.startsWith(e)))) return false;
-      if (shelf && fold(this.shelfCode(b)) !== shelf && !fold(this.shelfCode(b)).startsWith(shelf)) return false;
+      if (phraseToks.length && !phraseToks.every((p) => n.phrase.includes(` ${p} `) || n.phrase.includes(` ${p}`))) return false;
+      if (excl.length && excl.some((e) => excluded(n.ptokens, e))) return false;
+      if (parsed.shelf && !shelfMatches(this.shelfCode(b), parsed.shelf)) return false;
       if (tag && !b.tags.some((t) => fold(t).startsWith(tag))) return false;
+      for (const x of exclBy) {
+        if (x.field === 'shelf') {
+          if (shelfMatches(this.shelfCode(b), x.value)) return false;
+          continue;
+        }
+        const text = x.field === 'tag' ? b.tags.join(' ') : b[x.field];
+        const toks = phraseTokens(text);
+        if (x.toks.every((e) => excluded(toks, e))) return false;
+      }
       return true;
     });
 

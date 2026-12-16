@@ -13,7 +13,7 @@ import { OWNER_SORTS, SORTS, type SortKey } from '@/lib/search/sort';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { activeFilterCount } from '@/lib/search/facets';
 import { fold } from '@/lib/search/fold';
-import { useSyncStatus } from '@/lib/books/store';
+import { booksStore, useSyncStatus } from '@/lib/books/store';
 import { formatNumber } from '@/lib/format/number';
 import { FOCUS_SEARCH_EVENT } from '@/lib/nav';
 import { updateSettings, useSettings } from '@/lib/settings';
@@ -148,7 +148,11 @@ export function Catalog() {
   }, [state.q, facets, filters]);
 
   const chips = chipLabels(filters, c.facets, (id) => c.shelves.get(id)?.code ?? '?', d.name);
-  const loading = status.phase === 'loading' && c.total === 0;
+  // Kitaplar henüz gelmediyse (açılış, kitaplık geç başlatıldı) "bulamadım" denmez (H10).
+  const loading = (status.phase === 'loading' || status.phase === 'idle') && c.allBooks === 0;
+  const failed = status.phase === 'error' && c.allBooks === 0;
+  // Çevrimdışı ilk açılış: önbellek boş. "Kitaplık boş" demek yanlış olur.
+  const notYetHere = status.phase === 'ready' && status.fromCache && c.allBooks === 0;
   const scrollKey = useMemo(() => params.toString(), [params]);
 
   const setView = (v: View) => {
@@ -305,6 +309,21 @@ export function Catalog() {
           <div className="mt-4">
             {loading ? (
               <GridSkeleton />
+            ) : failed ? (
+              <EmptyState
+                title="Katalog yüklenemedi."
+                action={
+                  <Button variant="secondary" onClick={() => booksStore.restart()}>
+                    Tekrar dene
+                  </Button>
+                }
+              >
+                Bu bir arama sonucu değil: kitaplar sunucudan alınamadı. Bağlantını kontrol edip tekrar dene.
+              </EmptyState>
+            ) : notYetHere ? (
+              <EmptyState title="Katalog bu cihaza henüz inmedi.">
+                İnternete bağlanınca kitaplar gelir ve bundan sonra çevrimdışı da açılır.
+              </EmptyState>
             ) : c.books.length ? (
               <Results
                 books={c.books}

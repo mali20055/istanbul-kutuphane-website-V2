@@ -209,3 +209,56 @@ describe.skipIf(!hasFixture)('altın arama testleri (.data/fixtures/books.json)'
   });
 });
 if (!hasFixture) console.warn('⚠ Altın arama testleri atlandı: .data/fixtures/books.json yok (npm run scripts:fixture).');
+
+describe('arama düzeltmeleri (site analizi H9, H11 ve sınama testleri)', () => {
+  const shelves: Record<string, string> = { s1: 'A-03', s2: 'A-30', s3: 'A1-1', s4: 'A10-1' };
+  const e = new SearchEngine((b) => shelves[b.location] ?? '');
+  e.addAll([
+    mk('h1', 'II. ABDÜLHAMİD', 'İLBER ORTAYLI', 'TİMAŞ', { isbn: '978-975-08-0001-6', year: 1985, location: 's1' }),
+    mk('h2', 'XIX. YÜZYILDA İSTANBUL', 'ZEYNEP ÇELİK', 'TARİH VAKFI', { isbn: '9750800012', year: 1975, location: 's2' }),
+    mk('h3', 'ESKİ İSTANBUL', 'KOLLEKTİF', 'YKY', { year: 1984, location: 's3', tags: ['imzalı'] }),
+    mk('h4', 'İSTANBUL 1986', 'X', 'Y', { year: 1960, location: 's4' }),
+    mk('h5', 'İSTANBUL HATIRALARI', 'İLBER ORTAYLI', 'KRONİK', { year: 1995, location: 's3' }),
+  ]);
+  const find = (q: string) => e.search(q).ids.sort();
+
+  it('H9: tırnak içinde Roma rakamı', () => {
+    expect(find('"II. Abdülhamid"')).toEqual(['h1']);
+    expect(find('"2. Abdülhamid"')).toEqual(['h1']);
+    expect(find('"XIX. yüzyıl"')).toEqual(['h2']);
+  });
+  it('H11: ISBN birebir, 10↔13 çevrilir, bulanık değil', () => {
+    expect(find('9789750800016')).toEqual(['h1']);
+    expect(find('978-975-08-0001-6')).toEqual(['h1']);
+    // kayıtta ISBN-10, aranan ISBN-13
+    expect(find('9789750800012'.slice(0, 12) + '0')).toEqual([]); // kontrol hanesi yanlış, başka kitap çıkmaz
+    expect(find('975-08-0001-2')).toEqual(['h2']);
+    // kitaplıkta olmayan ISBN: hiçbir şey (eskiden 3 kitap geliyordu)
+    expect(find('9789750800036')).toEqual([]);
+  });
+  it('yıl bulanık değil', () => {
+    expect(find('1985')).toEqual(['h1']);
+    expect(find('istanbul 1986')).toEqual(['h4']);
+  });
+  it('çıplak yıl aralığı yayın yılı süzgecidir', () => {
+    expect(e.search('1950-1970').parsed.year).toEqual({ min: 1950, max: 1970 });
+    expect(e.search('1950–1970').parsed.year).toEqual({ min: 1950, max: 1970 });
+    expect(parseQuery('1950-1970').terms).toEqual([]);
+  });
+  it('alanlı dışlama: -yazar:, -raf:, -etiket:', () => {
+    expect(find('istanbul -yazar:ortaylı')).toEqual(['h2', 'h3', 'h4']);
+    expect(find('-yazar:ortaylı')).toEqual(['h2', 'h3', 'h4']);
+    expect(find('istanbul -etiket:imzalı')).toEqual(['h2', 'h4', 'h5']);
+    expect(find('istanbul -raf:A1-1')).toEqual(['h2', 'h4']);
+  });
+  it('raf kodu: A-3 = A-03, A-30 değil; A1 A10 değil', () => {
+    expect(find('raf:A-3')).toEqual(['h1']);
+    expect(find('raf:a3')).toEqual(['h1']);
+    expect(find('raf:A1')).toEqual(['h3', 'h5']);
+    expect(find('raf:A10')).toEqual(['h4']);
+    expect(find('raf:a')).toEqual(['h1', 'h2', 'h3', 'h4', 'h5']);
+  });
+  it('rakam dışlaması birebir', () => {
+    expect(find('istanbul -19')).toEqual(['h3', 'h4', 'h5']);
+  });
+});

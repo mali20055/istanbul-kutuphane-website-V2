@@ -115,10 +115,16 @@ Serbest metin her zaman çalışır. İleri kullanıcı için (arama kutusunun a
 | `yayınevi:iletişim` | Sadece yayınevi (`yayınevi:`, `yayinevi:`, `yay:`) |
 | `ad:bizans` | Sadece kitap adı (`ad:`, `başlık:`) |
 | `yıl:1990-2000`, `yıl:<1950`, `yıl:2010` | Yıl aralığı (filtreye dönüşür, çip olarak görünür) |
-| `raf:A-03` | Raf kodu |
+| `1950-1970` | Çıplak yıl aralığı: iki uç da yıla benziyorsa yayın yılı süzgeci (16 Ara 2026) |
+| `raf:A-03` | Raf kodu. Harf ve rakam öbekleriyle karşılaştırılır, baştaki sıfırlar önemsiz: `raf:A-3` A-03'ü bulur, A-30'u bulmaz; `raf:A1` A1-1'i bulur, A10-1'i bulmaz |
 | `etiket:mimari` | Etiket |
 | `-dergi` | Hariç tut |
+| `-yazar:ortaylı`, `-raf:A1`, `-etiket:imzalı` | Alanlı dışlama (16 Ara 2026; önceden olumlu süzgeç sanılıyordu) |
+| `9789750800016`, `975-08-0001-2` | ISBN: **birebir** eşleşme, ISBN-10 ↔ ISBN-13 çevrilir. Yalnız 10 ya da 13 hane ISBN sayılır |
 | `istanb*` | Açık önek (zaten varsayılan) |
+
+Tırnak içindeki ifadede Roma rakamı Arap karşılığına çevrilerek karşılaştırılır: `"II. Abdülhamid"` ile
+`"2. Abdülhamid"` aynı kitabı bulur. İfade alanlar arasında (addan yazara) taşmaz.
 
 Ayrıştırıcı hataya dayanıklıdır: tanımsız `xyz:` öneki düz metin sayılır. Tırnak kapanmamışsa satır sonuna kadar ifade.
 
@@ -128,7 +134,8 @@ Ayrıştırıcı hataya dayanıklıdır: tanımsız `xyz:` öneki düz metin say
 
 **Terim başına eşleşme:**
 - Önek: terim uzunluğu ≥ 2 ise
-- Bulanık: ≥ 5 harf → %20 düzenleme mesafesi, 4 harf → 1, ≤ 3 → yok
+- Bulanık: ≥ 5 harf → %20 düzenleme mesafesi, 4 harf → 1, ≤ 3 → yok. **Rakam içeren terimde bulanıklık yok**
+  (16 Ara 2026): `1985` 1975'i, bir ISBN başka bir ISBN'i bulmaz. Yayın yılı belirteci (`y1985`) önek de almaz.
 - MiniSearch ağırlıkları: kesin 1, önek 0,375, bulanık 0,45 (varsayılanlar, testle ayarlanabilir)
 
 **Birleştirme:** varsayılan VE. Sonuç sıfırsa otomatik VEYA'ya geçilir ve kullanıcıya söylenir
