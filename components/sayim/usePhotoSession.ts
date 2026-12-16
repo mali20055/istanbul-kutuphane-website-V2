@@ -149,6 +149,7 @@ export function usePhotoSession(shelf: string) {
         choice: null,
         isbnPick: null,
         savedBook: null,
+        barcode: null,
       }));
       commit([...ref.current, ...fresh]);
       fresh.forEach(persist);
@@ -194,6 +195,20 @@ export function usePhotoSession(shelf: string) {
     [commit, persist],
   );
 
+  /**
+   * Kitabın barkodundan okunan ISBN'i fotoğrafa bağlar (K-55); `null` kaldırır. Önceki ISBN seçimi sıfırlanır (barkod
+   * künyeyle farklıysa yeniden sorulur). Kaydedilmiş fotoğrafa bağlanmaz.
+   */
+  const setBarcode = useCallback(
+    (id: string, isbn: string | null) => {
+      const cur = ref.current.find((x) => x.id === id);
+      if (!cur || cur.savedBook) return false;
+      update(id, { barcode: isbn, isbnPick: null });
+      return true;
+    },
+    [update],
+  );
+
   const retry = useCallback((id: string) => update(id, { status: 'bekliyor', tries: 0, nextAt: 0, error: null }), [update]);
 
   const resume = useCallback(() => {
@@ -208,5 +223,5 @@ export function usePhotoSession(shelf: string) {
     await clearShelf(shelf).catch(() => {});
   }, [shelf, commit]);
 
-  return { items, online, halt, storeError, add, addShot, remove, move, retry, resume, update, clear, current: () => ref.current };
+  return { items, online, halt, storeError, add, addShot, remove, move, retry, resume, update, setBarcode, clear, current: () => ref.current };
 }

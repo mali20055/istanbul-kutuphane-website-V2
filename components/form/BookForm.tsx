@@ -356,10 +356,12 @@ export function BookForm({ book }: { book?: Book }) {
   useEffect(() => {
     if (!kunyeId || kunyeApplied.current) return;
     kunyeApplied.current = true;
-    void import('@/lib/sayim/photo-session')
-      .then((m) => m.getPhoto(kunyeId))
-      .then((it) => {
-        if (it?.read) applyKunye(it.read);
+    // Barkod okunduysa (K-55) ISBN barkoddan; künyeyle farklı ve seçilmemişse ISBN yazılmaz
+    void Promise.all([import('@/lib/sayim/photo-session'), import('@/lib/sayim/photo-review')])
+      .then(async ([m, rv]) => {
+        const it = await m.getPhoto(kunyeId);
+        const r = it?.read ? rv.effectiveRead(it) : null;
+        if (r) applyKunye(r);
       })
       .catch(() => {});
     // applyKunye her çizimde yeniden kurulur; yalnız bir kez çalışması yeterli

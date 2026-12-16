@@ -8,9 +8,7 @@ import { checkIsbn, formatIsbn, ISBN_REASON } from '@/lib/isbn';
 import { findByIsbn } from '@/lib/sayim/mutations';
 import { lookupIsbnAll, type LookupState } from '@/lib/isbn-lookup/client';
 import { SOURCE_LABEL, SOURCE_ORDER, type IsbnCandidate } from '@/lib/isbn-lookup/sources';
-import { feedback } from '@/lib/sayim/scanner';
-import { useScanner } from '@/components/sayim/useScanner';
-import { CameraView } from '@/components/sayim/CameraView';
+import { IsbnScanDialog } from '@/components/sayim/IsbnScanDialog';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
 import { inputClass } from '@/components/ui/Field';
@@ -119,7 +117,7 @@ export function IsbnLookup({
         ) : null}
       </div>
 
-      <ScanDialog
+      <IsbnScanDialog
         open={scanOpen}
         onClose={() => setScanOpen(false)}
         onIsbn={(isbn) => {
@@ -144,45 +142,6 @@ export function IsbnLookup({
 
 const cleanLen = (v: string) => v.replace(/[^0-9]/g, '').length;
 
-function ScanDialog({ open, onClose, onIsbn }: { open: boolean; onClose: () => void; onIsbn: (isbn: string) => void }) {
-  const [note, setNote] = useState<string | null>(null);
-  const [flash, setFlash] = useState<{ kind: 'ok' | 'attention' | 'same'; n: number } | null>(null);
-  const scanner = useScanner({
-    active: open,
-    paused: false,
-    onCode: (code) => {
-      const c = checkIsbn(code.value);
-      if (c.ok) {
-        feedback('ok', true);
-        setFlash({ kind: 'ok', n: Date.now() });
-        setNote(null);
-        onIsbn(c.isbn);
-      } else {
-        feedback('attention', true);
-        setFlash({ kind: 'attention', n: Date.now() });
-        setNote(c.reason === 'isbn-degil' ? 'Bu barkod ISBN değil (fiyat ya da dergi barkodu olabilir). Kitabın arkasındaki 978 ile başlayan barkodu göster.' : 'Barkod okunamadı, biraz yaklaştır.');
-      }
-    },
-  });
-  const errorText =
-    scanner.state.phase === 'error'
-      ? {
-          denied: 'Kamera izni verilmedi. Tarayıcı ayarlarından izin ver ya da ISBN’i elle yaz.',
-          missing: 'Bu cihazda kamera bulunamadı. ISBN’i elle yazabilirsin.',
-          insecure: 'Kamera yalnız güvenli bağlantıda (https) açılır.',
-          other: 'Kamera açılamadı. ISBN’i elle yazabilirsin.',
-          detector: 'Barkod okuyucu yüklenemedi. Bağlantını kontrol et ya da ISBN’i elle yaz.',
-        }[scanner.state.kind]
-      : null;
-  return (
-    <ResponsiveDialog open={open} onOpenChange={(o) => !o && onClose()} title="Barkodu okut" description="Kitabın arka kapağındaki barkodu çerçeveye yatay tut." width="max-w-lg">
-      <CameraView videoRef={scanner.videoRef} phase={scanner.state.phase} errorText={errorText} flash={flash} camera={scanner.camera} onPhoto={scanner.scanFile} />
-      <p className="mt-3 min-h-6 t-ui-s text-ink-2" aria-live="polite">
-        {note}
-      </p>
-    </ResponsiveDialog>
-  );
-}
 
 function CandidatesDialog({
   open,

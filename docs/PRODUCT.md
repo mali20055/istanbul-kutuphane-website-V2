@@ -285,6 +285,11 @@ Ayrıntı: `ADD_BOOK.md`. Özet:
 - Okuma arka planda; bağlantı gidince bekler, gelince sürer. Sayfa kapansa da oturum cihazda kalır.
 - Sonuçlar dört kümede: kesin eşleşme, “hangisi?” (adaylar), katalogda yok (formu künyeden dolu aç), okunamadı.
 - **Kontrol ekranından önce hiçbir şey yazılmaz.** “Kaydet” rafı, sırayı ve eksikse ISBN'i tek seferde yazar; toplu geri alınabilir.
+- **Barkodla doğrulama (K-55):** künye çekildikten sonra kitap çevrilip arka kapaktaki barkod gösterilir; aynı kamera okur,
+  görüntünün altındaki şerit künyedeki ISBN'le karşılaştırmayı söyler (“aynı”, “farklı”, “ISBN barkoddan alındı”). Kontrol
+  listesinde her satırda “Barkodla doğrula” (künyede ISBN yoksa “Barkodu okut”) ve “Barkodu kaldır”. Aynıysa ya da künyede
+  ISBN yoksa ISBN barkoddan yazılır; **farklıysa hiçbir ISBN kendiliğinden yazılmaz**, satır karar bekler (“Barkoddaki /
+  Künyedeki”). Kameranın altındaki “Çektikten sonra barkodu da oku” anahtarıyla kapatılır.
 - **Deneme (`/demo`, K-53):** aynı ekran, evdeki kitaplarla. “Evdeki kitapların” listesine ad ve yazar yazılır (ISBN'siz, katalog kaydı gibi); künyeler gerçekten okunur, eşleştirme bu listeyle ve istenirse katalogla (yalnız okunur) yapılır. “Denemede kaydet” yalnız bu cihazdaki listeye yazar; katalog kitabı için “gerçekte ne yazılacaktı” gösterilir. Her satırda yapay zekânın okuduğu bütün alanlar, yazının netliği ve okuma süresi. Panelden, ya da fotoğrafla sayımın raf seçiminden (“Önce evdeki kitaplarla dene”) açılır; raf tanımlı olmasa da çalışır.
 
 ### 5.14 Kameralar: netleme (K-54)
