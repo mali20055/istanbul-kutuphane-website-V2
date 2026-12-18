@@ -8,7 +8,7 @@ import { BookCheck, BookmarkCheck, BookPlus, CheckCircle2, CircleHelp, ListPlus,
 import type { Book } from '@/lib/books/schema';
 import type { Hall, Shelf } from '@/lib/shelves/schema';
 import type { Wish } from '@/lib/wishlist/schema';
-import type { NameResult, SahafInfo, WishHit } from '@/lib/sahaf/check';
+import type { NameResult, SahafInfo, Verdict, WishHit } from '@/lib/sahaf/check';
 import { SOURCE_LABEL, SOURCE_ORDER, type IsbnCandidate } from '@/lib/isbn-lookup/sources';
 import type { LookupState } from '@/lib/isbn-lookup/client';
 import { formatIsbn } from '@/lib/isbn';
@@ -21,7 +21,7 @@ import { useDisplay } from '@/components/book/Text';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 
-export type Verdict = 'yukleniyor' | 'var' | 'adiyla' | 'benzer' | 'eslesmedi' | 'bilinmiyor' | 'baglanti' | 'ulasilamadi' | 'bakiliyor';
+export type { Verdict };
 
 /** Sonucun kısa adı (geçmiş listesi ve ekran okuyucu). */
 export const VERDICT_SHORT: Record<Verdict, string> = {
@@ -45,7 +45,7 @@ export function placeOf(book: Pick<Book, 'location' | 'shelfPos'>, p: Places): s
   return [h?.name, `Raf ${s.code}`, book.shelfPos != null ? `${book.shelfPos}. sıra` : null].filter(Boolean).join(' · ');
 }
 
-function BookLine({ book, places, action }: { book: Book; places: Places; action?: ReactNode }) {
+export function BookLine({ book, places, action }: { book: Book; places: Places; action?: ReactNode }) {
   const d = useDisplay();
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
@@ -102,7 +102,7 @@ function WriteIsbnButton({ book, isbn, label }: { book: Book; isbn: string; labe
   );
 }
 
-function infoLine(c: SahafInfo | undefined): string | null {
+export function infoLine(c: SahafInfo | undefined): string | null {
   if (!c?.title) return null;
   const title = c.subtitle ? `${c.title}: ${c.subtitle}` : c.title;
   const rest = [c.authors.join(', '), [c.publisher, c.year].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
@@ -159,7 +159,7 @@ function NameSearch({ seed, places }: { seed: string; places: Places }) {
   );
 }
 
-function Sources({ look }: { look: LookupState }) {
+export function Sources({ look }: { look: LookupState }) {
   return (
     <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Künye kaynakları">
       {SOURCE_ORDER.map((s) => {

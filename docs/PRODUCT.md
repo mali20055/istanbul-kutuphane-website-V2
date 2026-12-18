@@ -104,6 +104,7 @@ Yukarıdaki tablo ilk tasarım. K-26'dan beri site herkese açık, yazma işleri
 | `/panel/ekle`, `/panel/duzenle/[id]` | Kitap formu (ISBN ile, künyeden doldur) | sahip |
 | `/panel/aranan` | Aranan kitaplar (§5.11) | sahip |
 | `/panel/veri` | Veri bakımı: eksikler, yazımlar, çiftler (§5.12) | sahip |
+| `/panel/isbn` | Rafsız ISBN girişi: barkodu okut ya da künyeyi çek, kitabı seç, yalnız ISBN yazılır (§5.15) | sahip |
 | `/panel/sayim` (+ `/bekleyenler`, `/etiketler`) | Barkodla raf sayımı (K-25) | sahip |
 | `/panel/sayim/fotograf` | Fotoğrafla raf sayımı (§5.13) | sahip |
 | `/panel/sayim/fotograf/demo` | Fotoğrafla sayımın denemesi: evdeki kitaplarla, yazmasız (§5.13, K-53) | sahip |
@@ -303,6 +304,37 @@ Barkod (raf sayımı, Sahaf, kitap formu), künye (fotoğrafla sayım) ve raf ka
   çıkış. Barkodda fotoğraftaki barkod okunur; künyede fotoğraf sıraya eklenir. Kamera açılamasa da görünür.
 - **Kabul:** barkod okunmuyorsa kullanıcı sayfadan çıkmadan ya lensi değiştirebilir ya da telefonun
   kamerasıyla çekip okutabilir.
+
+### 5.15 `/panel/isbn` — Rafsız ISBN girişi (K-56, K-57)
+
+Raflar henüz belli değilken kitaplara ISBN yazmak için. Panelde “ISBN girişi”; raf sayımında “Raf olmadan ISBN gir”.
+
+- Barkod okutulur (telefonda kamera açık başlar; masaüstünde “Kamerayla okut”) ya da ISBN yazılır. Bilgisayara takılı
+  barkod okuyucu kutuya yazıp Enter'a bastığı için o da çalışır.
+- Kitap Sahaf'taki yolla bulunur: ISBN kayıtlıysa “Bu ISBN zaten kayıtlı”; değilse künye kaynaklarından ad ve yazar alınıp
+  kitaplıkta aranır (“Bu kitap mı?”, “Adı benzeyen kitaplar var”); kaynaklarda yoksa ya da ulaşılamazsa adından birkaç harf
+  yazılır. Her satırın tamamı “Bu kitap” düğmesidir.
+- **Yalnız ISBN yazılır** (merge, `updatedAt` ile); raf, sıra, fiyat ve öteki alanlar değişmez. Kayıtta başka bir ISBN varsa
+  önce sorulur. “Geri al” önceki hâline döndürür.
+- Okutulanlar bu cihazda liste olarak kalır (yeniden yüklemede de): Yazıldı / Zaten kayıtlı / Geri alındı / Yazılamadı /
+  Kitap seçilmedi. “Kitap seçilmeyenler” süzgeciyle sonra dönülür; “Listeyi temizle” onay ister, kayıtlara dokunmaz.
+- “Başka bir nüshası da var mı?” aynı ISBN'i öteki nüshaya da yazar. “Kitaplıkta yok: ekle” formu ISBN'le açar; kaydedince
+  bu ekrana dönülür.
+- Üstte ilerleme: “ISBN’i kayıtlı: X / Y kitap”.
+- **Künye fotoğrafı (K-57):** barkod kamerasının altında “Künyeyi çek” (canlı kameradan; barkod okuması sürer),
+  yanında “Telefonun kamerasıyla”; masaüstünde “Künye fotoğrafı seç” (en çok 3). Kitap bulunamayan kartta “Künyesini çek”.
+  Yapay zekâ künyede adı, yazarı, yayınevini, yılı ve ISBN'i okur; kitap künyedeki adla bulunur (“Künyeye göre bu
+  kitap”, “Künyeye göre hangisi?”, “Künyedeki adla kayıt çıkmadı”). Kartta “Künyede okunan” kutusu: okunanlar,
+  ISBN'in barkodla uyumu, “Künyeyi yeniden çek”.
+- Sıra serbest: barkod önce okutulduysa künye o kitaba bağlanır; künye önce çekildiyse kart “Şimdi barkodu okut”
+  der ve künyeye göre kitaplıktaki olası kaydı gösterir, okutulan barkod künyeye bağlanır. Künyede tek ISBN varsa
+  barkodsuz da olur (listede “künyeden”); birden çok ISBN varsa (takım + cilt) seçilir. Künyedeki ISBN az önce
+  okutulan barkoddan farklıysa künye ayrı kitap sayılır.
+- Künyeden de yine yalnız ISBN yazılır ve yine kullanıcı seçer (“Evet, bu”); kendiliğinden yazılmaz. “Kitaplıkta yok:
+  ekle” formu künyedeki bilgilerle dolu açılır.
+- **Kabul:** raf tanımlı olmasa da çalışır; yazma kitabın rafını ve sırasını değiştirmez; aynı barkod kamerada kaldıkça
+  tekrar sayılmaz; künye ile barkod hangi sırayla gelirse gelsin aynı kitapta buluşur; künyedeki ISBN başka bir
+  kitabınsa yanlış okutmaya bağlanmaz; 390 ve 1440'ta taşma yok.
 
 ## 6. Ortak davranışlar
 

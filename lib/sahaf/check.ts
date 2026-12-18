@@ -69,6 +69,29 @@ export function byName(isbn: string, infos: SahafInfo[], idx: MatchIndex): NameR
   return { kind: 'eslesmedi', info };
 }
 
+// ---- Sonuç (Sahaf modu ve rafsız ISBN girişi ortak kullanır) ----
+
+export type Verdict = 'yukleniyor' | 'var' | 'adiyla' | 'benzer' | 'eslesmedi' | 'bilinmiyor' | 'baglanti' | 'ulasilamadi' | 'bakiliyor';
+
+/** Kaynak sorgusunun sonuç için gereken kısmı (`LookupState` + çevrimdışı mıydı). */
+export type LookView = { done: boolean; status: Record<string, string>; offline: boolean };
+
+/**
+ * Okutulan ISBN'in sonucu. Kesin sonuç (ISBN kayıtlı ya da ad tuttu) kaynakların hepsini beklemez;
+ * zayıf olan (benzer, eşleşmedi) son yanıtı bekler. Kaynakların hepsi hata verdiyse bağlantı/ulaşılamadı.
+ */
+export function verdictOf({ catalogReady, exact, name, look }: { catalogReady: boolean; exact: number; name: NameResult | null; look: LookView | null }): Verdict {
+  if (!catalogReady) return 'yukleniyor';
+  if (exact > 0) return 'var';
+  if (name?.kind === 'adiyla') return 'adiyla';
+  if (!look?.done) return 'bakiliyor';
+  if (name?.kind === 'benzer') return 'benzer';
+  if (name?.kind === 'eslesmedi') return 'eslesmedi';
+  const unreachable = Object.values(look.status).every((s) => s === 'failed');
+  if (unreachable) return look.offline ? 'baglanti' : 'ulasilamadi';
+  return 'bilinmiyor';
+}
+
 // ---- Aranan kitaplar (Ö2) ----
 
 export function wishAsBook(w: Wish): MatchBook {

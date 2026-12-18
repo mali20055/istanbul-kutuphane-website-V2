@@ -103,13 +103,15 @@ export function BookForm({ book }: { book?: Book }) {
   // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
   const [loaded] = useState(book);
   // Raf sayımından "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır (/ekle?isbn=&raf=&sira=&bekleyen=).
-  // Sahaf modundan (?isbn=&kaynak=sahaf) ya da aranan listesinden "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
+  // Sahaf modundan (?isbn=&kaynak=sahaf), rafsız ISBN girişinden (?isbn=&kaynak=isbn, K-56) ya da aranan listesinden
+  // "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
   const params = useSearchParams();
   const [sayim, setSayim] = useState(() => {
     if (book) return null;
     const c = checkIsbn(params.get('isbn') ?? '');
     const aranan = params.get('aranan');
-    const kaynak: 'sayim' | 'sahaf' | 'aranan' = aranan ? 'aranan' : params.get('kaynak') === 'sahaf' ? 'sahaf' : 'sayim';
+    const k = params.get('kaynak');
+    const kaynak: 'sayim' | 'sahaf' | 'isbn' | 'aranan' = aranan ? 'aranan' : k === 'sahaf' ? 'sahaf' : k === 'isbn' ? 'isbn' : 'sayim';
     const raf = kaynak === 'sayim' ? (params.get('raf') ?? '') : '';
     const sira = Number(params.get('sira'));
     if (!c.ok && !raf && !aranan) return null;
@@ -119,8 +121,9 @@ export function BookForm({ book }: { book?: Book }) {
       raf,
       sira: kaynak === 'sayim' && Number.isInteger(sira) && sira > 0 ? sira : null,
       bekleyen: kaynak === 'sayim' ? params.get('bekleyen') : null,
-      // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür
-      kunye: kaynak === 'sayim' ? params.get('kunye') : null,
+      // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür.
+      // Rafsız ISBN girişinden (K-57): o okutmanın künye okuması (bu cihazdaki listeden).
+      kunye: kaynak === 'sayim' || kaynak === 'isbn' ? params.get('kunye') : null,
       foto: kaynak === 'sayim' && params.get('donus') === 'foto',
       /** Aranan listesindeki kayıt: kitap kaydedilince aynı yazmada listeden düşer. */
       aranan,
@@ -271,6 +274,7 @@ export function BookForm({ book }: { book?: Book }) {
     // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam. Fotoğrafla sayımdan gelindiyse fotoğraf listesine.
     if (sayim?.foto && sayim.kunye && sayim.raf)
       router.push(`/panel/sayim/fotograf?${new URLSearchParams({ raf: sayim.raf, eklenen: id, oge: sayim.kunye })}`);
+    else if (sayim?.kaynak === 'isbn') router.push('/panel/isbn');
     else router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
@@ -356,6 +360,15 @@ export function BookForm({ book }: { book?: Book }) {
   useEffect(() => {
     if (!kunyeId || kunyeApplied.current) return;
     kunyeApplied.current = true;
+    if (sayim?.kaynak === 'isbn') {
+      void import('@/lib/isbn-entry/log')
+        .then((m) => {
+          const r = m.kunyeFromLog(localStorage.getItem(m.LOG_KEY), kunyeId);
+          if (r) applyKunye(r);
+        })
+        .catch(() => {});
+      return;
+    }
     // Barkod okunduysa (K-55) ISBN barkoddan; künyeyle farklı ve seçilmemişse ISBN yazılmaz
     void Promise.all([import('@/lib/sayim/photo-session'), import('@/lib/sayim/photo-review')])
       .then(async ([m, rv]) => {
@@ -419,6 +432,8 @@ export function BookForm({ book }: { book?: Book }) {
             <>
               Aranan listesinden{wish ? <>: <strong className="text-ink">{wish.title}</strong></> : null}. Bilgileri forma yazıldı; kaydedince kitap listeden düşer.
             </>
+          ) : sayim.kaynak === 'isbn' ? (
+            'ISBN girişinden geldin; kaydedince oraya dönersin.'
           ) : (
             'Sahaf modundan geldin.'
           )}
