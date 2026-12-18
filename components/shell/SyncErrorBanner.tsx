@@ -20,7 +20,7 @@ export function SyncErrorBanner() {
       ? 'Firestore kuralları okumaya izin vermiyor. Repodaki firestore.rules yayımlanmış mı?'
       : 'Katalog şu an herkese açık değil. Biraz sonra yeniden dene.'
     : booksOk
-      ? 'Salon ve raf bilgisi sunucudan alınamadı. Bağlantını kontrol edip tekrar dene.'
+      ? 'Raf bilgisi sunucudan alınamadı. Bağlantını kontrol edip tekrar dene.'
       : 'Katalog sunucudan alınamadı. Bağlantını kontrol edip tekrar dene.';
   return (
     <div role="alert" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-coral/40 bg-coral/10 px-4 py-2 text-center t-ui-s text-ink">

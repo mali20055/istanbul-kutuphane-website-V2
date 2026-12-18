@@ -29,7 +29,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
-import { useBooks, useBooksMap, useHalls, useShelvesMap } from '@/lib/books/store';
+import { useBooks, useBooksMap, useShelvesMap } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { formatIsbn } from '@/lib/isbn';
 import { formatNumber } from '@/lib/format/number';
@@ -799,8 +799,6 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
   const books = useBooks();
   const booksMap = useBooksMap();
   const shelves = useShelvesMap();
-  const halls = useHalls();
-  const hall = halls.find((h) => h.id === shelf.hallId);
   const s = usePhotoSession(shelf.id);
   // Dokunmatik cihazda kamera açık başlar; masaüstünde dosya seçimi öne çıkar
   const coarse = useMediaQuery('(pointer: coarse)');
@@ -1093,7 +1091,7 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
     await s.clear();
     storeLastSave(shelf.id, null);
     setLast(null);
-    router.push(`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`);
+    router.push(`/panel/isbn?raf=${encodeURIComponent(shelf.id)}`);
   };
 
   const visible = rows.filter((r) =>
@@ -1197,14 +1195,14 @@ export function PhotoCount({ shelf, demo }: { shelf: Shelf; demo?: PhotoDemo }) 
         </header>
       ) : (
         <header className="flex items-center gap-2">
-          <Link href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Barkodla sayıma dön">
+          <Link href={`/panel/isbn?raf=${encodeURIComponent(shelf.id)}`} className="-ml-2 grid h-11 w-11 shrink-0 place-items-center rounded-m text-ink-2 hover:bg-card" aria-label="Barkodla sayıma dön">
             <ArrowLeft className="h-5 w-5" aria-hidden />
           </Link>
           <div className="min-w-0 flex-1">
-            <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">Fotoğrafla sayım{halls.length > 1 && hall ? ` · ${hall.name}` : ''}</p>
+            <p className="truncate t-ui-s tracking-[.14em] text-gold uppercase">Fotoğrafla sayım</p>
             <h1 className="font-display text-[30px] leading-none text-ink lining-nums tabular-nums">{shelf.code}</h1>
           </div>
-          <ButtonLink href={`/panel/sayim?raf=${encodeURIComponent(shelf.id)}`} variant="ghost" size="s" className="h-11" icon={<ScanBarcode className="h-4 w-4" aria-hidden />}>
+          <ButtonLink href={`/panel/isbn?raf=${encodeURIComponent(shelf.id)}`} variant="ghost" size="s" className="h-11" icon={<ScanBarcode className="h-4 w-4" aria-hidden />}>
             Barkodla
           </ButtonLink>
         </header>

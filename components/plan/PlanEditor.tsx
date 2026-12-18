@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Copy, Layers, PlayCircle, Plus, Redo2, RotateCw, Save, SquareDashed, Trash2, Undo2, ZoomIn, ZoomOut } from 'lucide-react';
 import { useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
 import type { Hall } from '@/lib/shelves/schema';
+import { mainHall } from '@/lib/shelves/single';
 import { addShelves } from '@/lib/shelves/mutations';
 import { useIsDesktop } from '@/lib/hooks/useMediaQuery';
 import { formatNumber } from '@/lib/format/number';
@@ -62,22 +63,24 @@ function readDraft(hallId: string | null): { plan: Plan; at: number } | null {
   }
 }
 
-/** Salonu seçer, veri gelince düzenleyiciyi açar. Salon değişince düzenleyici baştan kurulur. */
+/**
+ * Kütüphanenin planını açar (tek salon, K-58: planı olan salon, yoksa ilk salon; hiç yoksa ilk kayıtta "Kütüphane"
+ * açılır). Veri gelince düzenleyici kurulur; salon ilk kayıtta oluşunca baştan kurulur.
+ */
 export function PlanEditor() {
   const halls = useHalls();
   const status = useSyncStatus();
-  const [hallId, setHallId] = useState<string | null>(null);
-  const hall = halls.find((h) => h.id === hallId) ?? halls.find((h) => h.plan) ?? halls[0] ?? null;
+  const hall = mainHall(halls);
   if (status.phase !== 'ready' && !halls.length)
     return (
       <div className="mx-auto max-w-[1400px] px-4 pt-8" aria-hidden>
         <div className="skeleton h-[60vh] rounded-l" />
       </div>
     );
-  return <Editor key={hall?.id ?? 'yeni'} hall={hall} halls={halls} onHall={setHallId} />;
+  return <Editor key={hall?.id ?? 'yeni'} hall={hall} />;
 }
 
-function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onHall: (id: string) => void }) {
+function Editor({ hall }: { hall: Hall | null }) {
   const saved0 = useMemo(() => {
     const p = parsePlan(hall?.plan);
     return p ? serializePlan(p) : '';
@@ -243,7 +246,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
     if (!plan) return;
     setSaving(true);
     try {
-      const id = await savePlan(hall?.id ?? null, plan);
+      await savePlan(hall?.id ?? null, plan);
       setSavedJson(serializePlan(plan));
       try {
         localStorage.removeItem(DRAFT_KEY(hall?.id ?? null));
@@ -257,7 +260,6 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
           duration: 10000,
         });
       else toast.success('Plan kaydedildi.');
-      if (!hall) onHall(id);
     } catch {
       toast.error('Plan kaydedilemedi. Bağlantını kontrol edip yeniden dene.');
     } finally {
@@ -270,7 +272,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
     setCreating(true);
     try {
       await addShelves(hall.id, missingShelves);
-      toast.success(`${formatNumber(missingShelves.length)} raf oluşturuldu. Kitapları Raf sayımıyla yerleştirebilirsin.`);
+      toast.success(`${formatNumber(missingShelves.length)} raf oluşturuldu. Kitapları ISBN ve raf girişinde rafına okutabilirsin.`);
     } catch {
       toast.error('Raflar oluşturulamadı.');
     } finally {
@@ -332,7 +334,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
 
   if (!plan)
     return (
-      <Shell hall={hall} halls={halls} onHall={onHall} dirty={false}>
+      <Shell dirty={false}>
         <div className="mt-6 grid gap-6 rounded-l border border-line bg-raised/70 p-5 md:grid-cols-[1.2fr_1fr] md:p-8">
           <div>
             <h2 className="font-display text-[28px] font-bold leading-tight text-ink">Kütüphaneyi çizelim</h2>
@@ -384,9 +386,6 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
 
   return (
     <Shell
-      hall={hall}
-      halls={halls}
-      onHall={onHall}
       dirty={dirty}
       actions={
         <>
@@ -588,7 +587,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
         open={confirmShelves}
         onOpenChange={setConfirmShelves}
         title={`${formatNumber(missingShelves.length)} raf oluşturulsun mu?`}
-        description={`Plandaki ${missingShelves.slice(0, 4).join(', ')}${missingShelves.length > 4 ? '…' : ''} kodları “${hall?.name ?? ''}” salonuna raf olarak eklenir. Kitaplara dokunulmaz; raflar sonra tek tek silinebilir.`}
+        description={`Plandaki ${missingShelves.slice(0, 4).join(', ')}${missingShelves.length > 4 ? '…' : ''} kodları kütüphaneye raf olarak eklenir. Kitaplara dokunulmaz; raflar sonra tek tek silinebilir.`}
         confirmLabel="Rafları oluştur"
         busy={creating}
         onConfirm={createShelves}
@@ -597,7 +596,7 @@ function Editor({ hall, halls, onHall }: { hall: Hall | null; halls: Hall[]; onH
   );
 }
 
-function Shell({ hall, halls, onHall, dirty, actions, children }: { hall: Hall | null; halls: Hall[]; onHall: (id: string) => void; dirty: boolean; actions?: ReactNode; children: ReactNode }) {
+function Shell({ dirty, actions, children }: { dirty: boolean; actions?: ReactNode; children: ReactNode }) {
   return (
     <>
       <PageHead
@@ -619,25 +618,6 @@ function Shell({ hall, halls, onHall, dirty, actions, children }: { hall: Hall |
           </div>
         }
       >
-          {halls.length > 1 ? (
-            <label className="mt-1 flex items-center gap-2 t-ui text-ink-2">
-              Salon
-              <select
-                value={hall?.id ?? ''}
-                disabled={dirty}
-                title={dirty ? 'Önce kaydet' : undefined}
-                onChange={(e) => onHall(e.target.value)}
-                className="min-h-11 rounded-s border border-input bg-card px-2 text-ink"
-              >
-                {halls.map((h) => (
-                  <option key={h.id} value={h.id}>
-                    {h.name}
-                    {h.plan ? '' : ' (plansız)'}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
       </PageHead>
       <div className="mx-auto max-w-[1400px] px-4 md:px-6">{children}</div>
     </>

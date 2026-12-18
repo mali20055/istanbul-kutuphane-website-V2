@@ -32,7 +32,7 @@ type Row = { key: SmartKey; label: string; why: string; count: number };
 
 const EXTRA: { key: SmartKey; label: string; why: string }[] = [
   { key: 'kapak-eksik', label: 'Kapağı yok', why: 'Kapak fotoğrafı yüklenmemiş ya da eşitlenememiş. Kitap sayfasından çekilip eklenir.' },
-  { key: 'raf-yok', label: 'Rafa atanmamış', why: 'Raf sayımı ilerledikçe azalır. Sahaf modu ve Kâtip bu kitapların yerini söyleyemez.' },
+  { key: 'raf-yok', label: 'Rafa atanmamış', why: 'Kitaplar ISBN ve raf girişinde rafına okutuldukça azalır. Sahaf modu ve Kâtip bu kitapların yerini söyleyemez.' },
 ];
 
 function useRows(): { supheli: Row[]; eksik: Row[]; total: number } {

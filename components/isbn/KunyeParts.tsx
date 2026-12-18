@@ -2,7 +2,7 @@
 // Rafsız ISBN girişinde künye fotoğrafının parçaları (K-57): künyede okunanlar, okuma durumu, "Künyesini çek"
 // çağrısı ve barkod bekleyen künye kartı (künye önce çekildi, ISBN'i yok ya da birden çok).
 import type { ReactNode } from 'react';
-import { Check, FileText, Loader2, RotateCcw, ScanBarcode, SearchX, TriangleAlert, X } from 'lucide-react';
+import { BookX, Check, FileText, Library, Loader2, RotateCcw, ScanBarcode, SearchX, TriangleAlert, X } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import { formatIsbn } from '@/lib/isbn';
 import { fullTitle, type KunyeRead } from '@/lib/kunye/read';
@@ -135,7 +135,7 @@ export function KunyeCta({ onKunye }: { onKunye: () => void }) {
   );
 }
 
-function PreviewRow({ book, places }: { book: Book; places: Places }) {
+function PreviewRow({ book, places, onPlace }: { book: Book; places: Places; onPlace?: () => void }) {
   const d = useDisplay();
   return (
     <li className="flex items-center gap-3 py-1.5">
@@ -148,6 +148,11 @@ function PreviewRow({ book, places }: { book: Book; places: Places }) {
           {book.author ? d.name(book.author) : 'Yazarı yok'} · {placeOf(book, places)}
         </p>
       </div>
+      {onPlace && (
+        <Button variant="secondary" size="m" className="shrink-0" icon={<Library className="h-4 w-4" aria-hidden />} onClick={onPlace}>
+          Rafa koy
+        </Button>
+      )}
     </li>
   );
 }
@@ -155,7 +160,8 @@ function PreviewRow({ book, places }: { book: Book; places: Places }) {
 /**
  * Künye önce çekildi ve ISBN'i belli değil: okunuyor, okunamadı ya da barkod bekleniyor. Barkod okutulunca (ya da
  * ISBN yazılınca) künye o okutmaya bağlanır ve kitap künyedeki adla eşleştirilir. Künyede birden çok ISBN varsa
- * biri seçilebilir. Önizlemedeki kitaplar seçilemez: önce ISBN gerekir.
+ * biri seçilebilir. Önizlemedeki kitaplar seçilemez: önce ISBN gerekir. Raflı girişte (K-58) künyede ISBN yoksa
+ * (eski baskı, barkodsuz kitap) önizlemedeki kitap ISBN'siz rafa konabilir (`onPlace`) ya da adıyla aranır (`onBare`).
  */
 export function PendingKunyeCard({
   p,
@@ -165,7 +171,16 @@ export function PendingKunyeCard({
   onCancel,
   onRetake,
   onRetry,
+  shelfCode,
+  onPlace,
+  onBare,
 }: {
+  /** Raflı giriş: rafın kodu. */
+  shelfCode?: string;
+  /** Barkodsuz kitabı (künyede ISBN yok) bu rafa koy. */
+  onPlace?: (b: Book) => void;
+  /** Barkodsuz kitabı adıyla bul. */
+  onBare?: () => void;
   p: PendingKunye;
   /** Künyeye göre kitaplıktaki olası kayıtlar (seçilemez). */
   preview: Book[] | null;
@@ -246,6 +261,7 @@ export function PendingKunyeCard({
             <p className="mt-3 t-ui text-ink-2">
               Künyede ISBN okunmadı. Kitabın arkasında barkod varsa okut (ya da ISBN’i yaz): bu kitaba yazılır. Barkod da yoksa bu baskının ISBN’i olmayabilir;
               eski baskılarda çoğu zaman yoktur.
+              {onPlace && shelfCode && ` O zaman kitabı aşağıdan seç: ISBN yazılmadan ${shelfCode} rafına konur.`}
             </p>
           )}
           {preview && (
@@ -255,7 +271,7 @@ export function PendingKunyeCard({
                   <p className="t-ui-s text-muted">Künyeye göre kitaplıkta:</p>
                   <ul className="mt-1">
                     {preview.map((b) => (
-                      <PreviewRow key={b.id} book={b} places={places} />
+                      <PreviewRow key={b.id} book={b} places={places} onPlace={onPlace && isbns.length === 0 ? () => onPlace(b) : undefined} />
                     ))}
                   </ul>
                 </>
@@ -263,6 +279,11 @@ export function PendingKunyeCard({
                 <p className="t-ui-s text-muted">Künyedeki adla kitaplıkta kayıt çıkmadı; barkodu okutunca adıyla da arayabilirsin.</p>
               )}
             </div>
+          )}
+          {onBare && isbns.length === 0 && (
+            <Button variant="ghost" size="m" className="mt-2" icon={<BookX className="h-4 w-4" aria-hidden />} onClick={onBare}>
+              Barkodsuz kitap: adıyla bul
+            </Button>
           )}
         </>
       )}

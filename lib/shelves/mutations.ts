@@ -1,22 +1,12 @@
 'use client';
-// Salon ve raf yazmaları (PRODUCT.md §5.7, DATA.md §5). Kitaplar rafa kimlikle bağlıdır: kod değişse de bağ bozulmaz.
+// Raf yazmaları (PRODUCT.md §5.7, DATA.md §5). Kitaplar rafa kimlikle bağlıdır: kod değişse de bağ bozulmaz.
+// Tek salon (K-58): salon belgesi 3D planla açılır (lib/plan/mutations.ts); arayüzden salon eklenmez, silinmez.
 import { getBackend } from '@/lib/backend';
 import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
-import { booksStore, hallsStore, shelvesStore } from '@/lib/books/store';
-import type { Hall, Shelf } from './schema';
+import { booksStore, shelvesStore } from '@/lib/books/store';
+import type { Shelf } from './schema';
 
-export type HallInput = Pick<Hall, 'name' | 'floor' | 'description' | 'color'>;
 export type ShelfInput = Pick<Shelf, 'code' | 'hallId' | 'label' | 'note'>;
-
-export async function saveHall(id: string | null, input: HallInput) {
-  const backend = await getBackend();
-  const hid = id ?? backend.newId('halls');
-  const order = id ? undefined : hallsStore.all().length;
-  await backend.commit([
-    { kind: 'set', col: 'halls', id: hid, data: { ...input, ...(order != null && { order }), updatedAt: SERVER_TIME }, merge: true },
-  ]);
-  return hid;
-}
 
 export async function saveShelf(id: string | null, input: ShelfInput) {
   const backend = await getBackend();
@@ -58,11 +48,4 @@ export async function deleteShelf(id: string) {
     .map((b) => ({ kind: 'set', col: 'books', id: b.id, data: { location: '', shelfPos: DELETE_FIELD, updatedAt: SERVER_TIME }, merge: true }));
   ops.push({ kind: 'delete', col: 'shelves', id });
   await backend.commit(ops);
-}
-
-/** Salonu siler: sadece boşsa (rafı kalmamışsa). */
-export async function deleteHall(id: string) {
-  if (shelvesStore.all().some((s) => s.hallId === id)) throw new Error('Salonda raf var');
-  const backend = await getBackend();
-  await backend.commit([{ kind: 'delete', col: 'halls', id }]);
 }
