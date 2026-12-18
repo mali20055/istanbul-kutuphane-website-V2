@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
 import { verdictOf, type NameResult } from '@/lib/sahaf/check';
-import { MAX_ENTRIES, openEntries, parseLog, serializeLog, touch, type Entry } from '@/lib/isbn-entry/log';
+import { kunyeFromLog, MAX_ENTRIES, openEntries, parseLog, serializeLog, touch, type Entry } from '@/lib/isbn-entry/log';
+import { ATTACH_MS, isbnAgreement, kunyeTarget, routeRead } from '@/lib/isbn-entry/kunye';
+import { EMPTY_READ, type KunyeRead } from '@/lib/kunye/read';
 
 const commits: WriteOp[][] = [];
 const raws = new Map<string, Record<string, unknown>>();
@@ -208,5 +210,85 @@ describe('okutulan ISBN’in sonucu (Sahaf ile ortak)', () => {
     expect(verdictOf({ catalogReady: true, exact: 0, name: null, look: look(true, 'empty') })).toBe('bilinmiyor');
     expect(verdictOf({ catalogReady: true, exact: 0, name: null, look: look(true, 'failed') })).toBe('ulasilamadi');
     expect(verdictOf({ catalogReady: true, exact: 0, name: null, look: look(true, 'failed', true) })).toBe('baglanti');
+  });
+});
+
+describe('künye fotoğrafı (K-57)', () => {
+  const read = (p: Partial<KunyeRead> = {}): KunyeRead => ({ ...EMPTY_READ, isKunye: true, confidence: 'yuksek', title: 'Galata Kulesi', authors: ['Ali Veli'], ...p });
+  const entry = (p: Partial<Entry> = {}): Entry => ({ id: 'e', isbn: ISBN, at: 1_000, status: 'acik', ...p });
+  const none = () => false;
+
+  it('künye az önce okutulan, kitap seçilmemiş karta bağlanır', () => {
+    expect(kunyeTarget(entry(), 1_000 + ATTACH_MS, none)).toBe('e');
+    expect(kunyeTarget(entry({ status: 'geri' }), 2_000, none)).toBe('e');
+    expect(kunyeTarget(entry({ status: 'hata' }), 2_000, none)).toBe('e');
+  });
+
+  it('yeni kitap sayılır: kart yok, yazılmış, ISBN kayıtlı, süre geçmiş ya da künyesi zaten var', () => {
+    expect(kunyeTarget(null, 2_000, none)).toBeNull();
+    expect(kunyeTarget(entry({ status: 'yazildi', bookId: 'a', prev: { absent: true } }), 2_000, none)).toBeNull();
+    expect(kunyeTarget(entry(), 2_000, (i) => i === ISBN)).toBeNull();
+    expect(kunyeTarget(entry(), 1_001 + ATTACH_MS, none)).toBeNull();
+    expect(kunyeTarget(entry({ kunye: read() }), 2_000, none)).toBeNull();
+  });
+
+  it('kartın kendi düğmesiyle istenince süre ve önceki künye bakılmaz (yeniden çekim); yazılmış kart yine olmaz', () => {
+    expect(kunyeTarget(entry({ kunye: read() }), 1_000 + 10 * ATTACH_MS, none, 'e')).toBe('e');
+    expect(kunyeTarget(entry({ status: 'yazildi', bookId: 'a', prev: { absent: true } }), 2_000, none, 'e')).toBeNull();
+    expect(kunyeTarget(entry({ kunye: read() }), 2_000, none, 'baska')).toBeNull();
+  });
+
+  it('okunamayan künye hiçbir yere bağlanmaz', () => {
+    expect(routeRead(entry(), { ...EMPTY_READ, isKunye: true })).toEqual({ kind: 'okunamadi' });
+    expect(routeRead(null, { ...EMPTY_READ, badIsbns: ['9789750000000'] })).toEqual({ kind: 'okunamadi' });
+  });
+
+  it('künyede ISBN yoksa ya da okutulanla aynıysa karta bağlanır', () => {
+    expect(routeRead(entry(), read())).toEqual({ kind: 'bagla', id: 'e' });
+    expect(routeRead(entry(), read({ isbns: [OTHER, ISBN] }))).toEqual({ kind: 'bagla', id: 'e' });
+  });
+
+  it('künyedeki ISBN okutulandan farklıysa künye başka kitabındır: bağlanmaz, ayrı açılır', () => {
+    expect(routeRead(entry(), read({ isbns: [OTHER] }))).toEqual({ kind: 'yeni', isbn: OTHER, ayri: ISBN });
+    expect(routeRead(entry(), read({ isbns: [OTHER, '9789754587470'] }))).toEqual({ kind: 'bekle', isbns: [OTHER, '9789754587470'], ayri: ISBN });
+  });
+
+  it('künye çekilip barkod sonra okutulduysa (bekleyen künye) ISBN farklı olsa da bağlanır', () => {
+    expect(routeRead(entry(), read({ isbns: [OTHER] }), { bound: true })).toEqual({ kind: 'bagla', id: 'e' });
+  });
+
+  it('hedefsiz künye: tek ISBN’le okutma açılır; ISBN yoksa ya da birden çoksa barkod beklenir', () => {
+    expect(routeRead(null, read({ isbns: [ISBN] }))).toEqual({ kind: 'yeni', isbn: ISBN });
+    expect(routeRead(null, read())).toEqual({ kind: 'bekle', isbns: [] });
+    expect(routeRead(null, read({ isbns: [ISBN, OTHER] }))).toEqual({ kind: 'bekle', isbns: [ISBN, OTHER] });
+    // Ad okunmadı ama ISBN okundu: yine işe yarar
+    expect(routeRead(null, read({ title: null, isbns: [ISBN] }))).toEqual({ kind: 'yeni', isbn: ISBN });
+  });
+
+  it('künyedeki ISBN ile okutulanın uyumu', () => {
+    expect(isbnAgreement(entry())).toBeNull();
+    expect(isbnAgreement(entry({ kunye: read({ isbns: [ISBN] }), fromKunye: true }))).toBe('kunyeden');
+    expect(isbnAgreement(entry({ kunye: read({ isbns: [ISBN] }) }))).toBe('ayni');
+    expect(isbnAgreement(entry({ kunye: read() }))).toBe('yok');
+    expect(isbnAgreement(entry({ kunye: read({ isbns: [OTHER] }) }))).toBe('farkli');
+  });
+
+  it('künye listeyle saklanır; bozuk ya da boş künye atlanır; form okutmanın künyesini bulur', () => {
+    const list: Entry[] = [entry({ kunye: read({ isbns: [ISBN] }), fromKunye: true }), entry({ id: 'f', isbn: OTHER })];
+    const raw = serializeLog(list);
+    const back = parseLog(raw);
+    expect(back[0].kunye).toEqual(read({ isbns: [ISBN] }));
+    expect(back[0].fromKunye).toBe(true);
+    expect(back[1].kunye).toBeUndefined();
+    expect(kunyeFromLog(raw, 'e')?.title).toBe('Galata Kulesi');
+    expect(kunyeFromLog(raw, 'f')).toBeNull();
+    expect(kunyeFromLog(null, 'e')).toBeNull();
+    const bad = parseLog(JSON.stringify([{ id: 'x', isbn: ISBN, kunye: { title: '', isbns: ['123'] } }, { id: 'y', isbn: ISBN, kunye: 'metin' }]));
+    expect(bad.map((e) => e.kunye)).toEqual([undefined, undefined]);
+  });
+
+  it('yeniden okutulan satır künyesini korur', () => {
+    const list: Entry[] = [entry({ status: 'geri', bookId: 'a', prev: { absent: true }, kunye: read() })];
+    expect(touch(list, ISBN, 5, () => 'n').list[0].kunye?.title).toBe('Galata Kulesi');
   });
 });

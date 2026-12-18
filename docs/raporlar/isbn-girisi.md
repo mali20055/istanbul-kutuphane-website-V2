@@ -4,7 +4,7 @@ Kullanıcı: “Panelde bir ton sekme var ama şu yok. Raf harici, raf bilgisi g
 barkod numarasını girme seçeneği yok. İlla raf girmem lazım. … Raf girmeme gerek kalmadan ben ISBN numarasını
 girebileyim. … Çünkü daha raflar belli değil.”
 
-Karar kaydı: DECISIONS **K-56**, açık soru **A-33**, PRODUCT **§5.15**. Yeni bağımlılık yok, kural değişikliği yok.
+Karar kaydı: DECISIONS **K-56** ve **K-57** (künye fotoğrafı, §6), açık soru **A-33**, PRODUCT **§5.15**. Yeni bağımlılık yok, kural değişikliği yok.
 
 ## 1. Önceki durum
 
@@ -78,7 +78,8 @@ boş durumda ve raf seçiminde “Raf olmadan ISBN gir”.
 
 - **Gerçek telefonda denenmedi.** Barkod okuyucu raf sayımı ve Sahaf'la aynı (K-25, K-54); gerçek ışıkta okuma
   hızı orada nasılsa burada da öyle.
-- Barkodu olmayan eski baskılarda ISBN ancak künyeden elle yazılır; künye fotoğrafından okuma bu ekranda yok (A-33).
+- ~~Barkodu olmayan eski baskılarda ISBN ancak künyeden elle yazılır; künye fotoğrafından okuma bu ekranda yok (A-33).~~
+  Aynı gün K-57 ile geldi (§6).
 - Liste yalnız bu cihazda; telefonla başlayıp bilgisayarda sürdürülmez (yazılan ISBN'ler elbette kayıtta).
 - Kitabı adla bulmak kitaplıktaki kaydın adına bağlı: adı çok farklı yazılmışsa birkaç harfle aramak gerekir.
 
@@ -87,3 +88,95 @@ boş durumda ve raf seçiminde “Raf olmadan ISBN gir”.
 Telefonda Panel → **ISBN girişi**. Kitabı al, arkasındaki barkodu okut, kart “Bu kitap mı?” diye sorarsa doğru
 satıra dokun; sıradaki kitaba geç. Bulunamayanlar listede “Kitap seçilmedi” olarak kalır, sonra dönersin. Raflar
 belli olunca raf sayımı bu ISBN'lerle kitapları doğrudan tanır.
+
+## 6. Künye fotoğrafı (K-57, aynı gün)
+
+Kullanıcı: “Şey de istiyorum künyeyi çekiyoruz ya. Oradan işte kitabın adını arasın ve eşleştirsin sonra barkodu yazsın.”
+
+### Akış
+
+1. **Çek.** Barkod kamerasının altında **“Künyeyi çek”**: aynı canlı kameradan fotoğraf alınır, barkod okuması
+   durmaz (Android'de kameranın tam çözünürlüklü fotoğrafı, iPhone'da görüntü karesi; K-55'in `capture`'ı). Yanında
+   **“Telefonun kamerasıyla”**: telefonun kendi kamera uygulaması (netlemeyen telefonlar için, K-54). Masaüstünde
+   **“Künye fotoğrafı seç”** (en çok 3 fotoğraf birlikte okunur). Kitap ISBN'le ya da kaynaklarla bulunamayınca kart
+   da **“Künyesini çek”** der (telefonda kameraya kaydırır, masaüstünde dosya seçtirir).
+2. **Oku.** Fotoğrafla sayımın okuyucusu (`/api/kunye`, Gemini, yalnız sahip; K-46): ad, alt ad, yazar, yayınevi,
+   yıl, cilt, ISBN. Okunurken kartta küçük görüntüsüyle “Künye okunuyor…”.
+3. **Eşleştir.** Kitap fotoğrafla sayımın eşleştiricisiyle (`matchRead`) künyedeki adla, yazarla, yılla bulunur:
+   - **“Künyeye göre bu kitap”**: tek ve güçlü aday, altın “Evet, bu”.
+   - **“Künyeye göre hangisi?”**: birkaç aday.
+   - **“Künyedeki adla kayıt çıkmadı”**: uzak benzerler, künyedeki adla dolu arama kutusu, “Kitaplıkta yok: ekle”.
+   Kartta **“Künyede okunan”** kutusu: okunan ad ve künye bilgileri, ISBN'in barkodla uyumu, “Künyeyi yeniden çek”.
+4. **Yaz.** Yine kullanıcı seçer, yine **yalnız ISBN** yazılır (K-56'nın `setIsbn`'i, geri alınabilir). Kendiliğinden
+   yazma yok: yanlış eşleşme yanlış kayda ISBN yazmasın (A-33'te soruldu).
+
+### Sıra serbest (`lib/isbn-entry/kunye.ts`)
+
+| Durum | Ne olur |
+|---|---|
+| Barkod okutuldu, kitap bulunamadı, sonra künye çekildi (3 dk içinde) | Künye o okutmaya bağlanır |
+| Künye çekildi, künyede ISBN yok | “Şimdi barkodu okut” + künyeye göre kitaplıktaki olası kayıt (seçilemez); okutulan ya da yazılan barkod künyeye bağlanır |
+| Künye okunurken barkod okutuldu | Okuma bitince o okutmaya bağlanır |
+| Künyede tek ISBN var | Barkodsuz da olur: okutma o ISBN'le açılır, listede “künyeden”; aynı barkod okutulursa “Barkod künyedeki ISBN’le aynı” |
+| Künyede birden çok ISBN (takım + cilt) | Kart ISBN'leri düğme olarak sorar; barkod okutmak da olur |
+| Künyedeki ISBN az önce okutulan barkoddan farklı | Künye **ayrı kitap** sayılır (bildirimle); okutulan kitaba bağlanmaz |
+| Künye önce çekilmiş, sonra okutulan barkod künyedekinden farklı | Barkoddaki yazılır, kartta “barkoddakinden farklı” uyarısı (başka baskı ya da takım olabilir) |
+| Okutmanın künyesi zaten var, yeni künye çekildi | Yeni kitap sayılır; aynı kitabın künyesini değiştirmek için “Künyeyi yeniden çek” |
+
+Künyede ad okunduysa ücretsiz kaynaklara hiç bakılmaz (ad elde). Künye okuması okutmayla birlikte listede saklanır
+(`isbn-giris:v1`), yeniden yüklemede kart künyeyle açılır. “Kitaplıkta yok: ekle” formu (`&kunye=<okutma>`) künyedeki
+ad, yazar, yayınevi, yıl gibi boş alanları doldurur (K-46'nın künyeden doldurması; alanlarda “künyeden” etiketi).
+
+Hatalar kartta: künye okunamadı (yeniden çek), okuma kurulu değil (yapay zekâ anahtarı yok), okuma sınırı / ağ /
+sunucu (“Yeniden dene” aynı fotoğrafı yeniden gönderir). Bu ekranda kuyruk olmadığı için iletiler “yeniden
+denenecek” demez, “yeniden dene” der.
+
+### Kod
+
+- `lib/isbn-entry/kunye.ts` (yeni, saf): `kunyeTarget` (çekilen künye hangi okutmanın), `routeRead` (okunan künye
+  nereye: bağla / yeni okutma / barkod bekle / okunamadı), `isbnAgreement` (künyedeki ISBN'le uyum).
+- `lib/isbn-entry/log.ts`: okutmada `kunye` (normalize edilir, boşsa atılır) ve `fromKunye`; `kunyeFromLog` (form için).
+- `components/isbn/KunyeParts.tsx` (yeni): “Künyede okunan” kutusu, okuma durumu, “Künyesini çek” çağrısı,
+  bekleyen künye kartı.
+- `components/isbn/IsbnEntry.tsx`, `IsbnEntryCard.tsx`: çekim, okuma işleri (vazgeçilebilir, sayfadan çıkınca
+  durur), künyeyle eşleşme kartı.
+- `components/ui/BlobImg.tsx`: fotoğrafla sayımdaki yerel önizleme bileşeni ortak yere taşındı (davranış aynı).
+- `components/form/BookForm.tsx`: `kaynak=isbn` ile gelen `kunye` okuması ISBN girişinin listesinden alınır.
+
+### Denetim
+
+- Birim testleri: `tests/unit/isbn-entry.test.ts` 17 → 28: künye hedefi (az önce okutulan, süresi geçmiş, yazılmış,
+  kayıtlı, künyesi olan, kartın düğmesiyle zorlanan); yönlendirme (okunamadı, ISBN'siz bağlanır, aynı ISBN bağlanır,
+  farklı ISBN ayrı kitap, tek ISBN yeni okutma, birden çok ISBN bekler, künye önce çekildiyse bağlanır); ISBN uyumu;
+  listede künyenin saklanması, boş künyenin atılması, `kunyeFromLog`; yeniden okutulan satırın künyesini koruması.
+- Tarayıcıda, örnek veri kipinde (2.480 kitap), sahte kamera (Chromium'un sahte video aygıtı), sahte barkod okuyucu,
+  sahte künye okuması (`/api/kunye` yerine) ve boş kaynaklarla, **390 ve 1440, 46 kontrol, hepsi geçti**:
+  (a) barkod → kaynaklar bilmiyor → “Künyesini çek” → “Künyeye göre bu kitap” → “Evet, bu” → ISBN yazıldı, **raf (s0)
+  ve sıra (7) değişmedi**, sunucuya 1 fotoğraf; (b) künye önce, künyede tek ISBN → okutma “künyeden” → aynı barkod
+  doğruladı, yeni satır açılmadı → yazıldı; (c) künye önce, ISBN yok → “Şimdi barkodu okut” + önizleme (seçilemez) →
+  barkod → bağlandı → yazıldı; masaüstünde 2 fotoğraf birlikte gitti; (c2) okuma sürerken barkod → okuma o okutmaya
+  bağlandı, künyedeki farklı ISBN uyarısı, **barkoddaki ISBN yazıldı**; (d) iki ISBN → seçim düğmeleri, cilt
+  görünüyor; telefonda “Telefonun kamerasıyla” dosya seçiciyi açıyor; (e) künyedeki ISBN farklı → ayrı kitap
+  bildirimi, ilk okutma künyesiz kaldı; (f) okunamayan künye → “Yeniden çek”, “Vazgeç”; (g) okunamadı → 503 “kurulu
+  değil” (yeniden dene yok) → 429 “sınır” → “Yeniden dene” aynı fotoğrafı gönderdi → “kayıt çıkmadı”; (i) “Kitaplıkta
+  yok: ekle” → formda ad ve ISBN künyeden, “künyeden” etiketi; (j) yeniden yüklemede künye kartta. Konsol hatası yok.
+- Gerileme: K-56 akışı (390/1440) geçti; fotoğrafla sayım ve deneme sayfası (390/1440) geçti (önizleme bileşeni
+  taşındığı ve form değiştiği için).
+- Görsel kontrolde düzeltilen: künyenin küçük görüntüsü kutunun boyuna uzuyordu (3:4'te sabitlendi); listede
+  künyeden gelen ad büyük harfle kalıyordu (öteki satırlar gibi düzenlenir); künye başka kitaba gidince küçük görüntü
+  ilk kartta kalıyordu; kameraya yönlendiren ipucu çekimden sonra da duruyordu (çekince kapanır).
+
+### Denenmedi / bilinen sınırlar
+
+- **Gerçek telefonda ve gerçek Gemini ile denenmedi.** Okuyucu ve eşleştirici fotoğrafla sayımdakiyle aynı; orada
+  nasıl okuyorsa burada da öyle (A-29: küçük puntolu ya da eski harfli künyelerde daha güçlü model gerekebilir).
+- iPhone'da fotoğraf barkod kamerasının görüntü karesinden (1920×1080) alınır; künye sayfası çerçeveyi doldurmazsa
+  küçük yazı okunmayabilir. O zaman “Telefonun kamerasıyla” tam çözünürlüklü çeker.
+- Her çekim bir Gemini okumasıdır (fotoğrafla sayımla aynı maliyet); okuma yalnız çekince yapılır.
+- Barkodu ve künyesinde ISBN'i olmayan kitapta yazılacak ISBN yoktur: kart bunu söyler (eski baskılarda çoğu zaman yoktur).
+
+### Kullanıcıdan beklenen
+
+Panel → **ISBN girişi**. Barkodu okut; kitap bulunamazsa kitabı aç, künye sayfasını (iç kapağın arkası) kameraya
+tut, **“Künyeyi çek”**. Kart “Künyeye göre bu kitap” derse **“Evet, bu”**. Barkodu olmayan kitapta önce künyeyi çek:
+künyede ISBN yazıyorsa o kullanılır; yazmıyorsa kart barkodu ister.

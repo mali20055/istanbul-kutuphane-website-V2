@@ -121,8 +121,9 @@ export function BookForm({ book }: { book?: Book }) {
       raf,
       sira: kaynak === 'sayim' && Number.isInteger(sira) && sira > 0 ? sira : null,
       bekleyen: kaynak === 'sayim' ? params.get('bekleyen') : null,
-      // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür
-      kunye: kaynak === 'sayim' ? params.get('kunye') : null,
+      // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür.
+      // Rafsız ISBN girişinden (K-57): o okutmanın künye okuması (bu cihazdaki listeden).
+      kunye: kaynak === 'sayim' || kaynak === 'isbn' ? params.get('kunye') : null,
       foto: kaynak === 'sayim' && params.get('donus') === 'foto',
       /** Aranan listesindeki kayıt: kitap kaydedilince aynı yazmada listeden düşer. */
       aranan,
@@ -359,6 +360,15 @@ export function BookForm({ book }: { book?: Book }) {
   useEffect(() => {
     if (!kunyeId || kunyeApplied.current) return;
     kunyeApplied.current = true;
+    if (sayim?.kaynak === 'isbn') {
+      void import('@/lib/isbn-entry/log')
+        .then((m) => {
+          const r = m.kunyeFromLog(localStorage.getItem(m.LOG_KEY), kunyeId);
+          if (r) applyKunye(r);
+        })
+        .catch(() => {});
+      return;
+    }
     // Barkod okunduysa (K-55) ISBN barkoddan; künyeyle farklı ve seçilmemişse ISBN yazılmaz
     void Promise.all([import('@/lib/sayim/photo-session'), import('@/lib/sayim/photo-review')])
       .then(async ([m, rv]) => {

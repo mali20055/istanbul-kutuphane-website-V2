@@ -150,7 +150,7 @@ export function Panel() {
           href="/panel/isbn"
           icon={<Barcode className="h-5 w-5" aria-hidden />}
           title="ISBN girişi"
-          desc={`Raf gerekmez: barkodu okut, kitabı seç; yalnız ISBN yazılır${stats.noIsbn ? ` · ${formatNumber(stats.noIsbn)} kitapta ISBN yok` : ''}`}
+          desc={`Raf gerekmez: barkodu okut ya da künyeyi çek, kitabı seç; yalnız ISBN yazılır${stats.noIsbn ? ` · ${formatNumber(stats.noIsbn)} kitapta ISBN yok` : ''}`}
         />
         <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
         <Row href="/panel/sayim/fotograf/demo" icon={<FlaskConical className="h-5 w-5" aria-hidden />} title="Fotoğrafla sayım (deneme)" desc="Evdeki kitaplarınla dene: künyeler gerçekten okunur, kütüphaneye hiçbir şey yazılmaz" />

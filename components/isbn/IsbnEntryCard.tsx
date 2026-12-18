@@ -2,12 +2,16 @@
 // Rafsız ISBN girişinin sonuç kartı (K-56): okutulan ISBN hangi kitabın? Sahaf moduyla aynı sonuç (ISBN kayıtlı,
 // adıyla tutuyor, benzerler, eşleşmedi), ama her kitapta "Bu kitap" düğmesi var: seçince kayda yalnız ISBN yazılır.
 // Ekran hiçbir zaman "yok" demez: kaynaklar bilmiyorsa adı yazıp kitaplıkta aranır (CLAUDE.md §1).
+// Künye fotoğrafı (K-57): künyesi okunmuş okutmada kitap künyedeki adla eşleştirilir (fotoğrafla sayımın eşleştiricisi);
+// bulunamayan kitapta "Künyesini çek" çağrısı çıkar.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BookCheck, BookPlus, Check, CheckCircle2, ChevronDown, CircleHelp, CloudUpload, Copy, Loader2, RotateCcw, Search, SearchX, TriangleAlert, WifiOff } from 'lucide-react';
 import type { Book } from '@/lib/books/schema';
 import type { NameResult, Verdict } from '@/lib/sahaf/check';
 import type { LookupState } from '@/lib/isbn-lookup/client';
 import type { Entry } from '@/lib/isbn-entry/log';
+import { isbnAgreement, usableKunye } from '@/lib/isbn-entry/kunye';
+import type { MatchKind, MatchResult } from '@/lib/sayim/photo-match';
 import { checkIsbn, formatIsbn, isbnKey } from '@/lib/isbn';
 import { formatNumber } from '@/lib/format/number';
 import { useQuickSearch } from '@/lib/search/useQuickSearch';
@@ -15,6 +19,7 @@ import { Cover } from '@/components/book/Cover';
 import { useDisplay } from '@/components/book/Text';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import { infoLine, placeOf, Sources, type Places } from '@/components/sahaf/SahafResult';
+import { KunyeBox, KunyeCta, KunyeStatus, type KunyeUi } from './KunyeParts';
 import { cn } from '@/lib/utils';
 
 /** Seçilecek kitap satırı: satırın tamamı düğme (tek dokunuş). Kayıtta başka ISBN varsa işaretlenir. */
@@ -182,9 +187,30 @@ const TONE: Record<Verdict, { icon: ReactNode; title: string; cls: string }> = {
   bakiliyor: { icon: <Loader2 className="h-7 w-7 animate-spin motion-reduce:animate-none" aria-hidden />, title: 'Künyesine bakılıyor…', cls: 'text-ink-2' },
 };
 
+/** Künyesi okunmuş okutmanın başlığı: künyedeki adla eşleştirmenin sonucu. */
+const KTONE: Record<Exclude<MatchKind, 'okunamadi'>, { icon: ReactNode; title: string; cls: string; text: string }> = {
+  kesin: {
+    icon: <BookCheck className="h-7 w-7" aria-hidden />,
+    title: 'Künyeye göre bu kitap',
+    cls: 'text-turquoise',
+    text: 'Künyedeki ad ve yazar bu kayıtla tutuyor. Doğruysa seç, ISBN yazılsın.',
+  },
+  aday: { icon: <CircleHelp className="h-7 w-7" aria-hidden />, title: 'Künyeye göre hangisi?', cls: 'text-amber', text: 'Künyedeki ada benzeyen kayıtlar var. Doğrusunu seç.' },
+  yok: {
+    icon: <SearchX className="h-7 w-7" aria-hidden />,
+    title: 'Künyedeki adla kayıt çıkmadı',
+    cls: 'text-ink',
+    text: 'Kitap kayıtta başka bir adla yazılmış olabilir: birkaç harf yazıp ara. Kitaplıkta yoksa ekle; form künyedeki bilgilerle dolu açılır.',
+  },
+};
+
+const kunyeKind = (km: MatchResult | null): Exclude<MatchKind, 'okunamadi'> | null => (km && km.kind !== 'okunamadi' ? km.kind : null);
+
 /** Kartın başlığı (ekran okuyucu duyurusu için de). */
-export function cardTitle(entry: Entry, verdict: Verdict): string {
+export function cardTitle(entry: Entry, verdict: Verdict, km: MatchResult | null = null): string {
   if (entry.status === 'yazildi') return 'ISBN yazıldı';
+  const k = kunyeKind(km);
+  if (verdict !== 'var' && verdict !== 'yukleniyor' && usableKunye(entry.kunye) && entry.kunye.title && k) return KTONE[k].title;
   return TONE[verdict].title;
 }
 
@@ -201,6 +227,11 @@ export function IsbnEntryCard({
   onRetry,
   onIsbn,
   onSearchFocus,
+  km,
+  kunyeUi,
+  thumb,
+  onKunye,
+  onKunyeRetry,
 }: {
   entry: Entry;
   verdict: Verdict;
@@ -215,6 +246,15 @@ export function IsbnEntryCard({
   onRetry: () => void;
   onIsbn: (isbn: string) => void;
   onSearchFocus: (on: boolean) => void;
+  /** Künyedeki adla eşleştirme (künyesi okunmuşsa). */
+  km: MatchResult | null;
+  /** Künye okunuyor ya da okunamadı. */
+  kunyeUi?: KunyeUi;
+  /** Bu okutma için çekilen künyenin küçük görüntüsü (bu oturumda). */
+  thumb?: Blob;
+  /** Bu kitabın künyesini çek. */
+  onKunye: () => void;
+  onKunyeRetry: () => void;
 }) {
   const isbn = entry.isbn;
   const written = entry.status === 'yazildi' ? books.get(entry.bookId ?? '') : undefined;
@@ -287,18 +327,70 @@ export function IsbnEntryCard({
     );
   }
 
-  // 3) Kitap seçilecek
-  const shown = name?.kind === 'adiyla' ? list(name.ids) : name?.kind === 'benzer' ? list(name.candidates.map((c) => c.id)) : [];
-  const shownIds = new Set(shown.map((b) => b.id));
-  return (
-    <article className="rounded-l border border-line bg-raised/80 p-4 shadow-book md:p-5" aria-labelledby="isbn-sonuc">
-      <p className="t-ui-s tabular-nums text-muted">ISBN {formatIsbn(isbn)}</p>
+  const footer = (
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
+      <ButtonLink
+        href={`/panel/ekle?${new URLSearchParams({ isbn, kaynak: 'isbn', ...(usableKunye(entry.kunye) && { kunye: entry.id }) })}`}
+        variant="ghost"
+        icon={<BookPlus className="h-4 w-4" aria-hidden />}
+      >
+        Kitaplıkta yok: ekle
+      </ButtonLink>
+      <p className="t-ui-s text-muted">Seçmeden geçersen bu okutma listede “kitap seçilmedi” diye kalır; sonra dönebilirsin.</p>
+    </div>
+  );
+  const status = (
+    <>
       {entry.status === 'geri' && <p className="mt-2 t-ui-s text-ink-2">Yazma geri alındı. Doğru kitabı seçebilirsin.</p>}
       {entry.status === 'hata' && (
         <p className="mt-2 flex items-center gap-1.5 t-ui-s text-coral">
           <TriangleAlert className="h-4 w-4" aria-hidden /> Yazılamadı. Bağlantını kontrol edip kitabı yeniden seç.
         </p>
       )}
+    </>
+  );
+  const kunyeLine = kunyeUi ? <KunyeStatus ui={kunyeUi} thumb={thumb} onRetake={onKunye} onRetry={onKunyeRetry} /> : null;
+
+  // 3) Künyesi okundu: kitap künyedeki adla eşleştirildi
+  const kread = usableKunye(entry.kunye) && entry.kunye.title ? entry.kunye : null;
+  const kk = kunyeKind(km);
+  if (kread && km && kk) {
+    const kt = KTONE[kk];
+    const kbooks = list(km.candidates.map((c) => c.id));
+    const kids = new Set(kbooks.map((b) => b.id));
+    return (
+      <article className="rounded-l border border-line bg-raised/80 p-4 shadow-book md:p-5" aria-labelledby="isbn-sonuc">
+        <p className="t-ui-s tabular-nums text-muted">ISBN {formatIsbn(isbn)}</p>
+        {status}
+        <h2 id="isbn-sonuc" className={cn('mt-2 flex items-center gap-2.5 t-title', kt.cls)}>
+          {kt.icon}
+          <span>{kt.title}</span>
+        </h2>
+        <p className="mt-1 t-ui text-ink-2">{kt.text}</p>
+        {kunyeLine ?? <KunyeBox read={kread} thumb={thumb} agreement={isbnAgreement(entry)} isbn={isbn} onRetake={onKunye} />}
+        {kbooks.length > 0 && (
+          <>
+            {kk === 'yok' && <p className="mt-3 t-ui-s text-muted">Uzak benzerler:</p>}
+            <ul className={cn('flex flex-col', kk === 'yok' ? 'mt-1' : 'mt-2')}>
+              {kbooks.map((b, i) => (
+                <PickRow key={b.id} book={b} isbn={isbn} places={places} onPick={() => onPick(b)} primary={kk === 'kesin' && i === 0} />
+              ))}
+            </ul>
+          </>
+        )}
+        {search('ara', { seed: kread.title ?? '', exclude: kids, label: kbooks.length ? 'Bunlar değilse adıyla ara' : 'Kitaplıkta adıyla ara' })}
+        {footer}
+      </article>
+    );
+  }
+
+  // 4) Kitap seçilecek (ISBN'le ya da kaynaklardaki adla)
+  const shown = name?.kind === 'adiyla' ? list(name.ids) : name?.kind === 'benzer' ? list(name.candidates.map((c) => c.id)) : [];
+  const shownIds = new Set(shown.map((b) => b.id));
+  return (
+    <article className="rounded-l border border-line bg-raised/80 p-4 shadow-book md:p-5" aria-labelledby="isbn-sonuc">
+      <p className="t-ui-s tabular-nums text-muted">ISBN {formatIsbn(isbn)}</p>
+      {status}
       <h2 id="isbn-sonuc" className={cn('mt-2 flex items-center gap-2.5 t-title', tone.cls)}>
         {tone.icon}
         <span>{tone.title}</span>
@@ -341,14 +433,11 @@ export function IsbnEntryCard({
         </ul>
       )}
 
+      {kunyeLine ?? (verdict !== 'adiyla' && verdict !== 'yukleniyor' && <KunyeCta onKunye={onKunye} />)}
+
       {verdict !== 'yukleniyor' && search('ara', { seed, exclude: shownIds, label: shown.length ? 'Bunlar değilse adıyla ara' : 'Kitaplıkta adıyla ara' })}
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
-        <ButtonLink href={`/panel/ekle?${new URLSearchParams({ isbn, kaynak: 'isbn' })}`} variant="ghost" icon={<BookPlus className="h-4 w-4" aria-hidden />}>
-          Kitaplıkta yok: ekle
-        </ButtonLink>
-        <p className="t-ui-s text-muted">Seçmeden geçersen bu okutma listede “kitap seçilmedi” diye kalır; sonra dönebilirsin.</p>
-      </div>
+      {footer}
     </article>
   );
 }

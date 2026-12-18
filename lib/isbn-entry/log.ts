@@ -1,6 +1,7 @@
 // Rafsız ISBN girişinin oturum listesi (K-56). Bu cihazda (localStorage) durur, sunucuya gitmez:
 // sekme kapansa da kitap seçilmeden kalan okutmalara sonra dönülebilir, yazılanlar geri alınabilir.
 // Saf yardımcılar; testli (tests/unit/isbn-entry.test.ts).
+import { hasUsefulRead, normalizeRead, type KunyeRead } from '@/lib/kunye/read';
 import type { IsbnPrev } from './mutations';
 
 /**
@@ -22,6 +23,10 @@ export type Entry = {
   queued?: boolean;
   /** Yazma sürüyor (saklanmaz). */
   saving?: boolean;
+  /** Bu kitabın künyesinde okunan (K-57): kitap künyedeki adla eşleştirilir; "Kitaplıkta yok" formu bununla dolar. */
+  kunye?: KunyeRead;
+  /** ISBN künyeden okundu, barkod okutulmadı (barkod okutulup aynı çıkınca kalkar). */
+  fromKunye?: boolean;
 };
 
 export const LOG_KEY = 'isbn-giris:v1';
@@ -50,6 +55,11 @@ export function parseLog(raw: string | null): Entry[] {
     if (p && typeof p === 'object' && typeof p.absent === 'boolean') e.prev = p;
     if (o.replaced === true) e.replaced = true;
     if (o.queued === true) e.queued = true;
+    if (o.kunye && typeof o.kunye === 'object') {
+      const r = normalizeRead(o.kunye);
+      if (hasUsefulRead(r)) e.kunye = r;
+    }
+    if (o.fromKunye === true) e.fromKunye = true;
     // Yazılmış ama kitabı ya da önceki değeri bilinmeyen kayıt geri alınamaz: açık sayılır
     if ((e.status === 'yazildi' || e.status === 'geri') && (!e.bookId || !e.prev)) e.status = 'acik';
     out.push(e);
@@ -85,4 +95,9 @@ export function touch(list: Entry[], isbn: string, now: number, newId: () => str
 /** Kitap seçilmeden kalan okutmalar (ISBN'i katalogda kayıtlı olanlar hariç: onlar için yapılacak bir şey yok). */
 export function openEntries(list: Entry[], registered: (isbn: string) => boolean): Entry[] {
   return list.filter((e) => e.status !== 'yazildi' && !registered(e.isbn));
+}
+
+/** Kitap formu için: listedeki bir okutmanın künye okuması (yoksa null). */
+export function kunyeFromLog(raw: string | null, id: string): KunyeRead | null {
+  return parseLog(raw).find((e) => e.id === id)?.kunye ?? null;
 }

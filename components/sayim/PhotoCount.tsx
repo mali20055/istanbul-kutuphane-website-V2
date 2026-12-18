@@ -1,5 +1,4 @@
 'use client';
-/* eslint-disable @next/next/no-img-element -- yerel önizleme (object URL), sunucuya gitmez */
 // Fotoğrafla raf sayımı: rafı seç → kitapların künye sayfasını sırayla çek → arka planda okunur ve katalogla
 // eşleştirilir → kontrol listesinde onayla → tek seferde kaydet (raf, sıra, eksikse ISBN). Hiçbir şey kendiliğinden
 // yazılmaz; her kayıt toplu olarak geri alınabilir. Fotoğraflar yalnız bu cihazda durur, "Bitir" ile silinir.
@@ -39,6 +38,7 @@ import { preparePhoto, prepareCanvas, type Prepared } from '@/lib/kunye/client';
 import { capture } from '@/lib/kunye/camera';
 import { cameraCaps, NO_CAMERA, openRearCamera, stopStream, useCameraApi, type CameraInfo } from '@/lib/camera/open';
 import { CameraControls, FocusHelp } from '@/components/camera/CameraControls';
+import { BlobImg } from '@/components/ui/BlobImg';
 import { cameraErrorKind, feedback, primeAudio, setTorch, type CameraErrorKind, type Code } from '@/lib/sayim/scanner';
 import { buildMatchIndex, type MatchNote, type Reason } from '@/lib/sayim/photo-match';
 import { barcodeIsbn, barcodeState, chosenIsbn, countRows, effectiveRead, review, toPlace, type BarcodeState, type Row } from '@/lib/sayim/photo-review';
@@ -70,17 +70,6 @@ type Watch = { key: number; id: string | null; until: number; done: boolean; not
 const REASON: Record<Reason, string> = { isbn: 'ISBN', ad: 'ad', yazar: 'yazar', yayinevi: 'yayınevi', yil: 'yıl', cilt: 'cilt' };
 
 // ------------------------------------------------------------------ küçük parçalar
-
-/** Blob görüntüsü: adres efektte kurulur ve bırakılır (bellek sızmaz, durum güncellemesi yok). */
-function BlobImg({ blob, alt, className }: { blob: Blob; alt: string; className?: string }) {
-  const ref = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    const u = URL.createObjectURL(blob);
-    if (ref.current) ref.current.src = u;
-    return () => URL.revokeObjectURL(u);
-  }, [blob]);
-  return <img ref={ref} alt={alt} className={className} decoding="async" />;
-}
 
 function Thumb({ blob, onOpen, label }: { blob: Blob; onOpen?: () => void; label: string }) {
   const img = <BlobImg blob={blob} alt="" className="h-full w-full object-cover" />;
