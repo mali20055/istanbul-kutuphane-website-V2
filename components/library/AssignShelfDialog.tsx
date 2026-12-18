@@ -1,5 +1,5 @@
 'use client';
-// Rafa ata (tek kitap veya toplu). Raf tanımlı değilse Mekân sayfasına davet.
+// Rafa ata (tek kitap veya toplu). Raflar tek liste (tek salon, K-58); raf tanımlı değilse 3D plana davet.
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -9,6 +9,7 @@ import { useHalls, useShelves } from '@/lib/books/store';
 import { assignShelf } from '@/lib/books/mutations';
 import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { formatNumber } from '@/lib/format/number';
+import { flatShelves } from '@/lib/shelves/single';
 import { cn } from '@/lib/utils';
 
 export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: { ids: string[]; open: boolean; onOpenChange: (o: boolean) => void; current?: string; onDone?: () => void }) {
@@ -18,14 +19,11 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
   const [busy, setBusy] = useState(false);
   const [q, setQ] = useState('');
   const picked = choice ?? current ?? '';
-  const grouped = useMemo(() => {
-    const out = halls.map((h) => ({ hall: h, shelves: shelves.filter((s) => s.hallId === h.id) }));
-    const orphan = shelves.filter((s) => !halls.some((h) => h.id === s.hallId));
-    if (orphan.length) out.push({ hall: { id: '_', name: 'Salonsuz raflar', floor: '', description: '', color: null, order: 1e9, updatedAt: null, plan: '' }, shelves: orphan });
-    // Çok raf varsa kodla süz: "a1" → A1-1, A1-2 …; "a1-1" → A1-1 ve A1-1/2.
+  // Çok raf varsa kodla süz: "a1" → A1-1, A1-2 …; "a1-1" → A1-1 ve A1-1/2.
+  const list = useMemo(() => {
     const needle = q.replace(/\s+/g, '').toLocaleUpperCase('tr-TR');
     const match = (code: string) => !needle || code.replace(/\s+/g, '').toLocaleUpperCase('tr-TR').startsWith(needle);
-    return out.map((g) => ({ ...g, shelves: g.shelves.filter((s) => match(s.code) || s.id === picked) })).filter((g) => g.shelves.length);
+    return flatShelves(halls, shelves).filter((s) => match(s.code) || s.id === picked);
   }, [halls, shelves, q, picked]);
 
   async function save() {
@@ -69,9 +67,9 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
     >
       {!shelves.length ? (
         <div className="pb-4 text-[15px] text-ink-2">
-          <p>Henüz salon ve raf tanımlamadın.</p>
-          <Link href="/mekan" className="mt-3 inline-flex min-h-11 items-center font-bold text-gold">
-            Salon ve rafları tanımla →
+          <p>Henüz raf tanımlamadın. Raflar 3D kütüphane planında oluşturulur.</p>
+          <Link href="/panel/plan" className="mt-3 inline-flex min-h-11 items-center font-bold text-gold">
+            Raf ekle →
           </Link>
         </div>
       ) : (
@@ -89,29 +87,24 @@ export function AssignShelfDialog({ ids, open, onOpenChange, current, onDone }: 
               />
             </label>
           ) : null}
-          {q && !grouped.length ? <p className="py-3 text-center text-[15px] text-ink-2">“{q}” ile başlayan raf yok.</p> : null}
-          {grouped.map((g) => (
-            <div key={g.hall.id}>
-              <p className="t-eyebrow mb-2 text-muted">{g.hall.name}</p>
-              <div className="flex flex-wrap gap-2">
-                {g.shelves.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-pressed={picked === s.id}
-                    onClick={() => setChoice(s.id)}
-                    className={cn(
-                      'min-h-11 min-w-16 rounded-s border px-3 font-sans font-bold tabular',
-                      picked === s.id ? 'border-gold bg-gold text-on-gold' : 'border-line-strong text-ink hover:border-gold',
-                    )}
-                  >
-                    {s.code}
-                    {s.label ? <span className="ml-1.5 font-normal opacity-75">{s.label}</span> : null}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
+          {q && !list.length ? <p className="py-3 text-center text-[15px] text-ink-2">“{q}” ile başlayan raf yok.</p> : null}
+          <div className="flex flex-wrap gap-2">
+            {list.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={picked === s.id}
+                onClick={() => setChoice(s.id)}
+                className={cn(
+                  'min-h-11 min-w-16 rounded-s border px-3 font-sans font-bold tabular',
+                  picked === s.id ? 'border-gold bg-gold text-on-gold' : 'border-line-strong text-ink hover:border-gold',
+                )}
+              >
+                {s.code}
+                {s.label ? <span className="ml-1.5 font-normal opacity-75">{s.label}</span> : null}
+              </button>
+            ))}
+          </div>
           {current || ids.length > 1 ? (
             <button type="button" aria-pressed={picked === ''} onClick={() => setChoice('')} className={cn('min-h-11 rounded-s px-2 t-ui-s', picked === '' ? 'font-bold text-coral' : 'text-ink-2')}>
               Raf bağını kaldır
