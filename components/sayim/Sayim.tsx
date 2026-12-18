@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Camera, Clock, FlaskConical, Printer, QrCode, ScanBarcode, X } from 'lucide-react';
+import { ArrowRight, Barcode, Camera, Clock, FlaskConical, Printer, QrCode, ScanBarcode, X } from 'lucide-react';
 import { useBooks, useHalls, useShelves, useShelvesMap, useSyncStatus } from '@/lib/books/store';
 import type { Shelf } from '@/lib/shelves/schema';
 import { formatNumber } from '@/lib/format/number';
@@ -101,6 +101,9 @@ export function Picker({ onPick, photo = false }: { onPick: (id: string) => void
           action={
             <>
               <ButtonLink href="/mekan">Salon ve raf ekle</ButtonLink>
+              <ButtonLink href="/panel/isbn" variant="secondary" icon={<Barcode className="h-4 w-4" aria-hidden />}>
+                Raf olmadan ISBN gir
+              </ButtonLink>
               {photo && (
                 <ButtonLink href="/panel/sayim/fotograf/demo" variant="secondary" icon={<FlaskConical className="h-4 w-4" aria-hidden />}>
                   Önce evdeki kitaplarla dene
@@ -109,7 +112,8 @@ export function Picker({ onPick, photo = false }: { onPick: (id: string) => void
             </>
           }
         >
-          Sayım raf raf yapılır. Mekân sayfasında salonları ve rafları kodlarıyla (A-01, A-02…) ekle, sonra buraya dön.
+          Sayım raf raf yapılır. Mekân sayfasında salonları ve rafları kodlarıyla (A-01, A-02…) ekle, sonra buraya dön. Raflar henüz belli
+          değilse kitapların ISBN’lerini raf olmadan da girebilirsin.
           {photo && ' Raf gerekmeyen bir deneme de yapabilirsin: evdeki kitaplarınla, kütüphaneye hiçbir şey yazmadan.'}
         </EmptyState>
       </div>
@@ -203,6 +207,9 @@ export function Picker({ onPick, photo = false }: { onPick: (id: string) => void
             Fotoğrafla say (barkodsuz kitaplar)
           </ButtonLink>
         )}
+        <ButtonLink href="/panel/isbn" variant="ghost" size="s" icon={<Barcode className="h-4 w-4" aria-hidden />}>
+          Raf olmadan ISBN gir
+        </ButtonLink>
         <ButtonLink href="/panel/sayim/bekleyenler" variant="ghost" size="s" icon={<Clock className="h-4 w-4" aria-hidden />}>
           Eşleşme bekleyenler{pendingTotal > 0 && ` (${formatNumber(pendingTotal)})`}
         </ButtonLink>

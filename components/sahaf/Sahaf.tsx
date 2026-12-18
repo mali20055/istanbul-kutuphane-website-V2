@@ -9,7 +9,7 @@ import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { useBooks, useBooksMap, useHalls, useShelvesMap, useSyncStatus } from '@/lib/books/store';
 import { useWishes } from '@/lib/wishlist/store';
 import { buildMatchIndex } from '@/lib/sayim/photo-match';
-import { buildWishIndex, byIsbn, byName, wishHits } from '@/lib/sahaf/check';
+import { buildWishIndex, byIsbn, byName, verdictOf, wishHits } from '@/lib/sahaf/check';
 import { lookupIsbnAll, type LookupState } from '@/lib/isbn-lookup/client';
 import type { IsbnCandidate } from '@/lib/isbn-lookup/sources';
 import { checkIsbn, formatIsbn, ISBN_REASON } from '@/lib/isbn';
@@ -127,25 +127,7 @@ export function Sahaf() {
   const wishMap = useMemo(() => new Map(wishes.map((w) => [w.id, w])), [wishes]);
   const wishHit = useMemo(() => (current && wishIdx ? wishHits(current.isbn, look?.candidates ?? [], wishIdx) : []), [current, wishIdx, look]);
 
-  const unreachable = !!look?.done && Object.values(look.status).every((s) => s === 'failed');
-  const verdict: Verdict = !catalogReady
-    ? 'yukleniyor'
-    : exact.length
-      ? 'var'
-      : name?.kind === 'adiyla'
-        ? 'adiyla'
-        : !look?.done
-          ? // Kaynaklar yanıtlarken bulunan güçlü sonuç beklemez; zayıf olan son yanıtı bekler
-            'bakiliyor'
-          : name?.kind === 'benzer'
-            ? 'benzer'
-            : name?.kind === 'eslesmedi'
-              ? 'eslesmedi'
-              : unreachable
-                ? look.offline
-                  ? 'baglanti'
-                  : 'ulasilamadi'
-                : 'bilinmiyor';
+  const verdict: Verdict = verdictOf({ catalogReady, exact: exact.length, name, look });
 
   // Sonuç belli olunca bir kez ses ve titreşim: var → tek ince ses; eşleşmedi → iki pes ses.
   const announced = useRef<string | null>(null);

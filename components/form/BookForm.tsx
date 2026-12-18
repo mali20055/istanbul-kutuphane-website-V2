@@ -103,13 +103,15 @@ export function BookForm({ book }: { book?: Book }) {
   // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
   const [loaded] = useState(book);
   // Raf sayımından "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır (/ekle?isbn=&raf=&sira=&bekleyen=).
-  // Sahaf modundan (?isbn=&kaynak=sahaf) ya da aranan listesinden "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
+  // Sahaf modundan (?isbn=&kaynak=sahaf), rafsız ISBN girişinden (?isbn=&kaynak=isbn, K-56) ya da aranan listesinden
+  // "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
   const params = useSearchParams();
   const [sayim, setSayim] = useState(() => {
     if (book) return null;
     const c = checkIsbn(params.get('isbn') ?? '');
     const aranan = params.get('aranan');
-    const kaynak: 'sayim' | 'sahaf' | 'aranan' = aranan ? 'aranan' : params.get('kaynak') === 'sahaf' ? 'sahaf' : 'sayim';
+    const k = params.get('kaynak');
+    const kaynak: 'sayim' | 'sahaf' | 'isbn' | 'aranan' = aranan ? 'aranan' : k === 'sahaf' ? 'sahaf' : k === 'isbn' ? 'isbn' : 'sayim';
     const raf = kaynak === 'sayim' ? (params.get('raf') ?? '') : '';
     const sira = Number(params.get('sira'));
     if (!c.ok && !raf && !aranan) return null;
@@ -271,6 +273,7 @@ export function BookForm({ book }: { book?: Book }) {
     // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam. Fotoğrafla sayımdan gelindiyse fotoğraf listesine.
     if (sayim?.foto && sayim.kunye && sayim.raf)
       router.push(`/panel/sayim/fotograf?${new URLSearchParams({ raf: sayim.raf, eklenen: id, oge: sayim.kunye })}`);
+    else if (sayim?.kaynak === 'isbn') router.push('/panel/isbn');
     else router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
@@ -419,6 +422,8 @@ export function BookForm({ book }: { book?: Book }) {
             <>
               Aranan listesinden{wish ? <>: <strong className="text-ink">{wish.title}</strong></> : null}. Bilgileri forma yazıldı; kaydedince kitap listeden düşer.
             </>
+          ) : sayim.kaynak === 'isbn' ? (
+            'ISBN girişinden geldin; kaydedince oraya dönersin.'
           ) : (
             'Sahaf modundan geldin.'
           )}
