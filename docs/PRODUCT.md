@@ -47,8 +47,8 @@ Tasarımın çözmesi gereken **gerçek anlar**:
 - Katalog: arama, filtre, sıralama, 3 görünüm (kapak ızgarası, liste, ahşap raf)
 - Kitap detay, düzenleme, çöp kutusu
 - Kitap ekleme (PC sürükle-bırak/yapıştır/dosya seç, telefon kamera/galeri, kırpma, sıkıştırma, mükerrer uyarısı)
-- Raf konumu ve etiketler (isteğe bağlı alanlar), salon/raf tanımlama, toplu atama
-- Mekân & Raf Planı (kullanıcının tanımladığı salon ve raflarla)
+- Raf konumu ve etiketler (isteğe bağlı alanlar), raf tanımlama, toplu atama
+- Mekân & Raf Planı (tek salon: 3D kütüphane planında oluşturulan raflarla, K-58)
 - Kütüphane Kâtibi (yapay zekâ ile konu araması, sadece koleksiyondaki kitaplardan öneri)
 - PWA: kurulum, çevrimdışı katalog, güncelleme bildirimi
 - Ayarlar: parola değiştir, çıkış, tema (koyu/açık), çöp kutusu, dışa aktar (CSV/JSON)
@@ -104,8 +104,9 @@ Yukarıdaki tablo ilk tasarım. K-26'dan beri site herkese açık, yazma işleri
 | `/panel/ekle`, `/panel/duzenle/[id]` | Kitap formu (ISBN ile, künyeden doldur) | sahip |
 | `/panel/aranan` | Aranan kitaplar (§5.11) | sahip |
 | `/panel/veri` | Veri bakımı: eksikler, yazımlar, çiftler (§5.12) | sahip |
-| `/panel/isbn` | Rafsız ISBN girişi: barkodu okut ya da künyeyi çek, kitabı seç, yalnız ISBN yazılır (§5.15) | sahip |
-| `/panel/sayim` (+ `/bekleyenler`, `/etiketler`) | Barkodla raf sayımı (K-25) | sahip |
+| `/panel/isbn` | ISBN ve raf girişi: önce “Raf bilgisi var mı?”; barkodu okut ya da künyeyi çek, kitabı seç; raf seçildiyse raf ve sıra da yazılır (§5.15, K-56…K-58) | sahip |
+| `/panel/sayim` | Eski adres: `/panel/isbn`'e yönlendirir (`?raf=` korunur) (K-58) | sahip |
+| `/panel/sayim/bekleyenler`, `/panel/sayim/etiketler` | Eski raf sayımından kalan eşleşme bekleyenler; raf etiketleri (karekod) (K-25) | sahip |
 | `/panel/sayim/fotograf` | Fotoğrafla raf sayımı (§5.13) | sahip |
 | `/panel/sayim/fotograf/demo` | Fotoğrafla sayımın denemesi: evdeki kitaplarla, yazmasız (§5.13, K-53) | sahip |
 | `/panel/plan` (+ `/demo`) | 3D kütüphane planı düzenleyici (K-30…K-34) | sahip |
@@ -136,8 +137,8 @@ Amaç: hızlı başlangıç noktası. Pazarlama sayfası değil, kitaplığın k
 2. **Koleksiyon özeti:** canlı sayılar (toplam kitap, bu ay eklenen, kapağı eksik). Uydurma rakam yok.
 3. **Son eklenenler** şeridi (yatay, kapaklarla). Eski kayıtlarda tarih olmadığı için sadece tarihi olanlar.
 4. **Raftan bir kitap:** her açılışta rastgele bir kitap. Keşif hissi verir.
-5. **Salonlar:** kullanıcı salon tanımladıysa salon kartları. Tanımlamadıysa tek satırlık davet:
-   "Salon ve rafları tanımla →".
+5. **Raf planı:** raflar varsa “Kütüphane · N raf · M kitap rafında” bağlantısı (/mekan). Raf yoksa sahibe tek satırlık
+   davet: “Raf ekle” → 3D kütüphane planı (`/panel/plan`). Tek salon vardır; salon adı gösterilmez (K-58).
 6. **Bakım kartı:** "141 kitabın kapağı eksik" gibi. Tıklayınca ilgili akıllı filtreyle katalog açılır.
 
 Hızlı eylemler: "Kitap Ekle", "Kâtibe sor".
@@ -157,7 +158,7 @@ içeren kitap yok, en yakın sonuçlar gösteriliyor".
 - Yayınevi (aranabilir çoklu seçim, sayılarla)
 - Yayın yılı (aralık kaydırıcı + on yıl histogramı)
 - Ebat (gruplu: cep < 20 cm, orta 20–24 cm, büyük 24–30 cm, albüm > 30 cm, ham değerler alt seçenek)
-- Raf / Salon (tanımlıysa)
+- Raf (tanımlıysa)
 - Etiketler (tanımlıysa)
 - Akıllı filtreler: **Kapak eksik**, **Raf atanmamış**, **Açıklaması olan**, **Son 30 günde eklenen**
 - Sayfa sayısı aralığı, fiyat/değer aralığı (açılır "Diğer" bölümünde)
@@ -192,7 +193,7 @@ yükleme sırasında ve kapak eksikse görünür.
 
 - Büyük kapak (dokununca tam ekran, yakınlaştırılabilir). Kapak yoksa kapak sanatı + "Kapak ekle" düğmesi.
 - Ad (büyük, display font), yazar(lar) (her biri tıklanabilir → katalogda o yazar), yayınevi (tıklanabilir), yıl.
-- **Raf konumu**: büyük ve net ("Salon A · Raf A-03"). Tıklayınca planda gösterir. Yoksa "Raf ata".
+- **Raf konumu**: büyük ve net ("Raf A-03 · 5. sıra"). Tıklayınca planda gösterir. Yoksa "Raf ata".
 - Künye tablosu: sayfa, ebat, alış fiyatı, güncel değer (değer artışı yüzdesiyle), eklenme tarihi, kayıt no.
 - Açıklama/not (yoksa bölüm hiç görünmez; "AÇIKLAMA YOK" metni asla gösterilmez).
 - Etiketler.
@@ -229,14 +230,20 @@ Ayrıntı: `ADD_BOOK.md`. Özet:
 
 ### 5.7 `/mekan` — Mekân & Raf Planı
 
-- Kullanıcı **salonları** (ad, kat, açıklama, renk) ve **rafları** (kod: "A-03", salon, sıra, not) tanımlar.
-- Plan görünümü: salonlar şematik kartlar/bloklar halinde (gerçek kat planı çizimi v1'de yok; şematik,
-  sürükle-bırakla sıralanabilir ızgara). Her rafta kitap sayısı ve doluluk.
+- **Tek salon (K-58):** kütüphane tek salondur, 3D planı çizilen salon. Arayüzde salon sözcüğü, salon ekleme, seçme
+  ya da silme yoktur. Eski veride birden çok salon kaydı varsa raflar yine tek listede gösterilir (planı olan salonun
+  rafları önce); salon kayıtları silinmez.
+- **Raflar 3D kütüphane planında oluşturulur** (`/panel/plan`, K-30…K-34): plan kaydedilince planın raf kodları raf
+  olur. /mekan'da raf **eklenmez**; “Raf ekle” düğmesi ve boş ızgaradaki ekleme kutusu 3D plana gider. /mekan'da rafın
+  adı, notu ve sırası düzenlenir, raf silinir (kitaplar rafsız kalır, onaylı).
+- Plan görünümü: planı varsa 3D kütüphane planı, altında rafların ızgarası (sürükle-bırakla sıralanabilir). Her rafta
+  kitap sayısı ve doluluk.
 - Bir rafa tıklayınca: o raftaki kitaplar (katalog filtresiyle). Kitap detayından gelince ilgili raf vurgulu.
-- Boş durum (hiç tanım yokken): açıklayıcı illüstrasyon + "İlk salonu ekle".
-- Toplu atama: katalogda çoklu seçim → "Rafa ata", ayrıca raf sayfasında "Bu rafa kitap ekle"
-  (arama ile seç).
-- **Kabul:** raf kodu değişince kitaplardaki referans bozulmaz (ID ile bağlı, `DATA.md` §5).
+- Boş durum (hiç raf yokken): sahibe “Henüz raf yok.” + “Raf ekle” (3D plan); ziyaretçiye “Raf planı henüz hazır değil.”
+- Toplu atama: katalogda çoklu seçim → “Rafa ata”, ayrıca raf penceresinde “Kitap ekle” (arama ile seç). Raflara kitap
+  yerleştirmenin hızlı yolu ISBN ve raf girişi (§5.15).
+- **Kabul:** raf kodu değişince kitaplardaki referans bozulmaz (ID ile bağlı, `DATA.md` §5). Hiçbir ekranda “salon”
+  sözcüğü görünmez.
 
 ### 5.8 `/ayarlar`
 
@@ -305,22 +312,30 @@ Barkod (raf sayımı, Sahaf, kitap formu), künye (fotoğrafla sayım) ve raf ka
 - **Kabul:** barkod okunmuyorsa kullanıcı sayfadan çıkmadan ya lensi değiştirebilir ya da telefonun
   kamerasıyla çekip okutabilir.
 
-### 5.15 `/panel/isbn` — Rafsız ISBN girişi (K-56, K-57)
+### 5.15 `/panel/isbn` — ISBN ve raf girişi (K-56, K-57, K-58)
 
-Raflar henüz belli değilken kitaplara ISBN yazmak için. Panelde “ISBN girişi”; raf sayımında “Raf olmadan ISBN gir”.
+Kitaplara ISBN yazmak ve istenirse aynı okutmayla onları rafa yerleştirmek için. Rafsız ISBN girişi (K-56, K-57) ile
+barkodla raf sayımı (K-25) bu ekranda birleşti (K-58). Panelde tek satır: “ISBN ve raf girişi”. Eski `/panel/sayim`
+adresi buraya yönlendirir.
 
+**Önce soru: “Raf bilgisi var mı?”** (`/panel/isbn`)
+- **Yok, yalnız ISBN** (`?raf=yok`): rafsız giriş; aşağıdaki ISBN kuralları aynen.
+- **Var, rafı seçeceğim** (`?raf=sec`): raf seçimi. Rafların ızgarası (kod, ad, kitap sayısı), raf etiketini (karekod)
+  okutma, “Kaldığın yer” (son raf). Raf yoksa “Sistemde henüz raf yok” + **“Raf ekle”** → 3D kütüphane planı
+  (`/panel/plan`), yanında “Rafsız devam et”. Raf seçilince raflı giriş (`?raf=<id>`).
+- Sorunun altında “Kaldığın yerden: …” (son seçim bu cihazda hatırlanır) ve ilerleme (ISBN'i kayıtlı, rafı belli).
+
+**ISBN kuralları (iki kipte de):**
 - Barkod okutulur (telefonda kamera açık başlar; masaüstünde “Kamerayla okut”) ya da ISBN yazılır. Bilgisayara takılı
   barkod okuyucu kutuya yazıp Enter'a bastığı için o da çalışır.
-- Kitap Sahaf'taki yolla bulunur: ISBN kayıtlıysa “Bu ISBN zaten kayıtlı”; değilse künye kaynaklarından ad ve yazar alınıp
+- Kitap Sahaf'taki yolla bulunur: ISBN kayıtlıysa “Bu ISBN kayıtlı”; değilse künye kaynaklarından ad ve yazar alınıp
   kitaplıkta aranır (“Bu kitap mı?”, “Adı benzeyen kitaplar var”); kaynaklarda yoksa ya da ulaşılamazsa adından birkaç harf
   yazılır. Her satırın tamamı “Bu kitap” düğmesidir.
-- **Yalnız ISBN yazılır** (merge, `updatedAt` ile); raf, sıra, fiyat ve öteki alanlar değişmez. Kayıtta başka bir ISBN varsa
-  önce sorulur. “Geri al” önceki hâline döndürür.
-- Okutulanlar bu cihazda liste olarak kalır (yeniden yüklemede de): Yazıldı / Zaten kayıtlı / Geri alındı / Yazılamadı /
-  Kitap seçilmedi. “Kitap seçilmeyenler” süzgeciyle sonra dönülür; “Listeyi temizle” onay ister, kayıtlara dokunmaz.
-- “Başka bir nüshası da var mı?” aynı ISBN'i öteki nüshaya da yazar. “Kitaplıkta yok: ekle” formu ISBN'le açar; kaydedince
-  bu ekrana dönülür.
-- Üstte ilerleme: “ISBN’i kayıtlı: X / Y kitap”.
+- Yazma merge ile, `updatedAt` ile; fiyat ve öteki alanlar değişmez. Kayıtta başka bir ISBN varsa önce sorulur.
+- Okutulanlar bu cihazda liste olarak kalır (yeniden yüklemede de). “Kitap seçilmeyenler” süzgeciyle sonra dönülür;
+  “Listeyi temizle” onay ister, kayıtlara dokunmaz.
+- “Başka bir nüshası da var mı?” öteki nüshaya da yazar. “Kitaplıkta yok: ekle” formu ISBN'le (raflı girişte raf ve
+  sırayla) açar; kaydedince bu ekrana dönülür.
 - **Künye fotoğrafı (K-57):** barkod kamerasının altında “Künyeyi çek” (canlı kameradan; barkod okuması sürer),
   yanında “Telefonun kamerasıyla”; masaüstünde “Künye fotoğrafı seç” (en çok 3). Kitap bulunamayan kartta “Künyesini çek”.
   Yapay zekâ künyede adı, yazarı, yayınevini, yılı ve ISBN'i okur; kitap künyedeki adla bulunur (“Künyeye göre bu
@@ -330,11 +345,28 @@ Raflar henüz belli değilken kitaplara ISBN yazmak için. Panelde “ISBN giri�
   der ve künyeye göre kitaplıktaki olası kaydı gösterir, okutulan barkod künyeye bağlanır. Künyede tek ISBN varsa
   barkodsuz da olur (listede “künyeden”); birden çok ISBN varsa (takım + cilt) seçilir. Künyedeki ISBN az önce
   okutulan barkoddan farklıysa künye ayrı kitap sayılır.
-- Künyeden de yine yalnız ISBN yazılır ve yine kullanıcı seçer (“Evet, bu”); kendiliğinden yazılmaz. “Kitaplıkta yok:
-  ekle” formu künyedeki bilgilerle dolu açılır.
-- **Kabul:** raf tanımlı olmasa da çalışır; yazma kitabın rafını ve sırasını değiştirmez; aynı barkod kamerada kaldıkça
-  tekrar sayılmaz; künye ile barkod hangi sırayla gelirse gelsin aynı kitapta buluşur; künyedeki ISBN başka bir
-  kitabınsa yanlış okutmaya bağlanmaz; 390 ve 1440'ta taşma yok.
+- Kitap yine kullanıcı seçer (“Evet, bu”); ISBN kendiliğinden yazılmaz.
+
+**Rafsız giriş:** yalnız ISBN yazılır; raf ve sıra değişmez. Liste: Yazıldı / Zaten kayıtlı / Geri alındı / Yazılamadı /
+Kitap seçilmedi. Üstte ilerleme: “ISBN’i kayıtlı: X / Y kitap”. Rafın karekodu okutulursa raflı girişe geçilir.
+
+**Raflı giriş:**
+- Üstte raf kartı: raf kodu, adı, “Bu rafta N kitap · Sıradaki: M. sıra”, “Rafı değiştir”. Başka rafın karekodu
+  okutulunca kamera kapanmadan o rafa geçilir. Kitaplar raftaki dizilişle (soldan sağa) okutulur.
+- **ISBN'i kayıtlı kitap** okutulunca hemen bu rafa, sıradaki numaraya konur (raf, sıra, `updatedAt`). Başka raftaysa
+  taşınır (“Taşındı”, “Önceki yeri: …”). Zaten bu raftaysa yeri değişmez (“Zaten bu rafta”, yeni satır açılmaz).
+- **ISBN'i kayıtlı olmayan kitap:** kart açılır; “Evet, bu” deyince ISBN, raf ve sıra birlikte yazılır. Kayıtta başka ISBN
+  varsa: “Yeni ISBN’i yaz ve rafa koy” ya da “Eski ISBN kalsın, yalnız rafa koy”.
+- **Sıra okutulduğu anda ayrılır:** kitap sonra seçilse de okutulduğu sıraya konur; araya giren okutmalar sonraki
+  numaraları alır.
+- **Barkodsuz kitap:** “Barkodsuz kitap: adıyla bul” → kitap adıyla bulunur, ISBN yazılmadan sıradaki numarayla rafa
+  konur. Künyede ISBN yoksa künyeye göre bulunan kitap “Rafa koy”. Barkodsuz kitap çoksa fotoğrafla sayıma bağlantı.
+- Liste satırında sıra numarası ve raf kodu: Rafa kondu / Taşındı / Zaten bu rafta / Yazıldı / Geri alındı / Yazılamadı /
+  Kitap seçilmedi. “Geri al” ISBN'i, rafı ve sırayı eski hâline döndürür (kitap o arada başka yere konduysa geri alınmaz).
+- **Kabul:** raf tanımlı olmasa da (rafsız) çalışır; rafsız girişte raf ve sıra değişmez; raflı girişte sıra numaraları
+  okutma sırasıyla, boşluksuz ve çakışmasız verilir; aynı barkod kamerada kaldıkça tekrar sayılmaz; künye ile barkod
+  hangi sırayla gelirse gelsin aynı kitapta buluşur; künyedeki ISBN başka bir kitabınsa yanlış okutmaya bağlanmaz;
+  hiç raf yoksa “Raf ekle” 3D plana götürür; 390 ve 1440'ta taşma yok.
 
 ## 6. Ortak davranışlar
 

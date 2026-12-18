@@ -88,7 +88,7 @@ Android'deki "atomik yazma" fikri korunur, web'e uyarlanır:
 | Ebat | metin + hızlı çipler | Çipler: koleksiyonda en sık 8 ebat (13,5x19,5 · 13,5x21 · 16,5x24 · 14x21 · 17x24 · 16x24 · 13x19,5 · 14x20). Biçim "GxY cm" önerilir, zorlanmaz |
 | Alış fiyatı (₺) | para girişi | tr-TR biçim: "1.250,50". `inputmode="decimal"` |
 | Güncel değer (₺) | para girişi | Boşsa alış fiyatı önerilir (tek dokunuşla kopyala) |
-| Raf | aranabilir seçim | Tanımlı raflar: "Salon A · A-03". "Yeni raf…" ile yerinde oluşturma |
+| Raf | aranabilir seçim | Tanımlı raflar: "A-03 · adı" (tek salon, K-58). Raf yoksa "Raf ekle" → 3D kütüphane planı (`/panel/plan`); raflar yalnız orada oluşturulur |
 | Etiketler | çip girişi + öneri | Mevcut etiketlerden öneri, yeni etiket oluşturma |
 | Açıklama / Not | çok satırlı, otomatik büyüyen | Serbest |
 

@@ -104,7 +104,7 @@ Her biri için azaltılmış hareket karşılığı §6'da.
 - Önerilen kitap kartları sırayla (80 ms kademe) "raftan çekilir": soldan 16px kayarak ve dönerek gelir.
 
 ### İmza 9: Mekân & Raf (`/mekan`)
-- Salon seçilince rafları sırayla **kandil ışığıyla** aydınlanır (radyal altın parıltı, 40 ms kademe).
+- ~~Salon seçilince rafları sırayla kandil ışığıyla aydınlanır.~~ Uygulanmadı; K-58 ile tek salon, salon seçimi yok.
 - Rafa tıklayınca o raftaki kitap sırtları soldan sağa dizilir (24 ms kademe, en fazla 30).
 - Kitap detayından "Rafta göster" ile gelince ilgili raf 2 kez yumuşakça nabız atar.
 

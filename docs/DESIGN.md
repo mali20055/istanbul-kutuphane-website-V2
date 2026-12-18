@@ -213,7 +213,7 @@ sonner, özel tema: `--bg-raised`, solda küçük mühür/şemse ikonu (başarı
 Ortalanmış: tek çizgi glif/illüstrasyon (Skyline parçası, şemse, raf), `display-m` başlık, bir cümle
 açıklama, bir eylem. Örnekler:
 - Arama sonucu yok: "Bu raflarda bulamadım." + öneriler (yazımı kontrol et, filtreleri temizle, Kâtibe sor).
-- Raf tanımlı değil: "Henüz salon ve raf tanımlamadın." + "İlk salonu ekle".
+- Raf tanımlı değil: "Henüz raf yok." + "Raf ekle" (3D kütüphane planına götürür; tek salon, K-58).
 - Çöp kutusu boş: "Çöp kutusu boş."
 
 ### 8.10 İskeletler

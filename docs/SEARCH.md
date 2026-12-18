@@ -164,7 +164,7 @@ faset mantığı). 2.300 kayıtta bu hesap < 5 ms.
 | Yayınevi | `publisher` (trim) | Aranabilir. Varyantlar (sondaki boşluk) birleşik |
 | Yıl | `year` | Aralık kaydırıcı + on yıl histogramı |
 | Ebat | `sizeClass` | Cep / Orta / Büyük / Albüm, altında ham değerler |
-| Raf / Salon | `shelfId` → raf/salon | Tanım varsa |
+| Raf | `shelfId` → raf (tek salon, K-58) | Tanım varsa |
 | Etiket | `tags[]` | Tanım varsa |
 | Akıllı | türetilmiş | Kapak eksik · Raf atanmamış · Açıklaması olan · Son 30 gün |
 
