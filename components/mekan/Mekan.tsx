@@ -1,5 +1,5 @@
 'use client';
-// Mekân & Raf Planı (PRODUCT.md §5.7): şematik salon blokları, her rafta kitap sayısı.
+// Mekân & Raf Planı (PRODUCT.md §5.7): 3D plan ve raflar (tek salon, K-58), her rafta kitap sayısı.
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useMemo, useState } from 'react';
@@ -8,7 +8,8 @@ import { ArrowDown, ArrowRight, ArrowUp, Pencil, Plus, ScanBarcode, Search, Tras
 import { useBooks, useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
 import type { Book } from '@/lib/books/schema';
 import type { Hall, Shelf } from '@/lib/shelves/schema';
-import { deleteHall, deleteShelf, reorder } from '@/lib/shelves/mutations';
+import { deleteShelf, reorder } from '@/lib/shelves/mutations';
+import { flatShelves, mainHall } from '@/lib/shelves/single';
 import { assignShelf } from '@/lib/books/mutations';
 import { syncNote, writeErrorMessage } from '@/lib/books/write-feedback';
 import { getEngine } from '@/lib/search/index-store';
@@ -20,10 +21,9 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { BookRow } from '@/components/book/BookRow';
 import { useDisplay } from '@/components/book/Text';
 import { Cover } from '@/components/book/Cover';
-import { BulkShelfDialog, HallDialog, ShelfDialog } from './Dialogs';
+import { ShelfDialog } from './Dialogs';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
 import { cn } from '@/lib/utils';
-import { DisplayText } from '@/components/ui/DisplayText';
 import { spineColor } from '@/lib/books/color';
 import type { CSSProperties } from 'react';
 import dynamic from 'next/dynamic';
@@ -236,8 +236,8 @@ function findCell(cells: ReturnType<typeof planCells> | null, code: string | nul
   return null;
 }
 
-/** Salonun 3D planı (K-30): göze dokununca o rafın kitapları açılır. */
-function PlanSection({ hall, title, focusShelf, owner, onShelf }: { hall: Hall; title: string | null; focusShelf: string | null; owner: boolean; onShelf: (id: string) => void }) {
+/** Kütüphanenin 3D planı (K-30): göze dokununca o rafın kitapları açılır. */
+function PlanSection({ hall, focusShelf, owner, onShelf }: { hall: Hall; focusShelf: string | null; owner: boolean; onShelf: (id: string) => void }) {
   const plan = useMemo(() => parsePlan(hall.plan), [hall.plan]);
   const { fills, shelfByCode } = usePlanFills();
   const shelves = useShelves();
@@ -248,15 +248,12 @@ function PlanSection({ hall, title, focusShelf, owner, onShelf }: { hall: Hall; 
   const focused = useMemo(() => findCell(cells, focusCode), [cells, focusCode]);
   if (!plan || !plan.pieces.length) return null;
   return (
-    <section className="mt-6" aria-label={title ? `${title} planı` : 'Kütüphane planı'}>
-      {title || owner ? (
-        <div className="mb-2 flex items-center gap-3">
-          {title ? <h2 className="mr-auto font-display text-[22px] font-bold text-ink">{title}</h2> : <span className="mr-auto" />}
-          {owner ? (
-            <Link href="/panel/plan" className="inline-flex min-h-11 items-center gap-1.5 t-ui-s font-bold text-gold">
-              <Pencil className="h-4 w-4" aria-hidden /> Planı düzenle
-            </Link>
-          ) : null}
+    <section className="mt-6" aria-label="Kütüphane planı">
+      {owner ? (
+        <div className="mb-2 flex justify-end">
+          <Link href="/panel/plan" className="inline-flex min-h-11 items-center gap-1.5 t-ui-s font-bold text-gold">
+            <Pencil className="h-4 w-4" aria-hidden /> Planı düzenle
+          </Link>
         </div>
       ) : null}
       <Plan3D
@@ -284,38 +281,34 @@ export function Mekan() {
   const status = useSyncStatus();
   const params = useSearchParams();
   const focusShelf = params.get('raf');
-  const [hallDlg, setHallDlg] = useState<{ hall: Hall | null; n: number } | null>(null);
-  const [shelfDlg, setShelfDlg] = useState<{ shelf: Shelf | null; hallId: string; n: number } | null>(null);
+  const [shelfDlg, setShelfDlg] = useState<{ shelf: Shelf; n: number } | null>(null);
   const [panel, setPanel] = useState<string | null>(focusShelf);
-  const [delHall, setDelHall] = useState<Hall | null>(null);
-  const [bulk, setBulk] = useState<{ hallId: string; n: number } | null>(null);
   const owner = useIsOwner();
-  // Tek salonlu kitaplıkta salon katmanı gizlenir: raflar doğrudan gösterilir.
-  const single = halls.length === 1 ? halls[0] : null;
-  const singleShelves = single ? shelves.filter((s) => s.hallId === single.id) : [];
+  // Tek salon (K-58): kitaplığın tek mekânı 3D planı çizilen kütüphane. Raflar tek listede, salon adı yok.
+  const hall = mainHall(halls);
+  const list = useMemo(() => flatShelves(halls, shelves), [halls, shelves]);
 
   const byShelf = useMemo(() => {
     const m = new Map<string, Book[]>();
     for (const b of books) if (b.location) m.set(b.location, [...(m.get(b.location) ?? []), b]);
     // Sayılmış kitaplar raftaki sırasıyla (soldan sağa), sayılmamışlar sonda.
-    for (const list of m.values()) list.sort((a, b) => (a.shelfPos ?? 1e9) - (b.shelfPos ?? 1e9));
+    for (const l of m.values()) l.sort((a, b) => (a.shelfPos ?? 1e9) - (b.shelfPos ?? 1e9));
     return m;
   }, [books]);
   const unassigned = books.filter((b) => !shelves.some((s) => s.id === b.location)).length;
-  const orphanShelves = shelves.filter((s) => !halls.some((h) => h.id === s.hallId));
   const panelShelf = shelves.find((s) => s.id === panel) ?? null;
 
-  const move = (list: { id: string }[], i: number, dir: -1 | 1, col: 'halls' | 'shelves') => {
+  const move = (i: number, dir: -1 | 1) => {
     const ids = list.map((x) => x.id);
     const j = i + dir;
     if (j < 0 || j >= ids.length) return;
     [ids[i], ids[j]] = [ids[j], ids[i]];
-    reorder(col, ids).catch((e: unknown) => toast.error(writeErrorMessage(e)));
+    reorder('shelves', ids).catch((e: unknown) => toast.error(writeErrorMessage(e)));
   };
 
-  const shelfGrid = (h: Hall, hs: Shelf[], cls = 'p-4') => (
-    <ul className={cn('grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3', cls)}>
-      {hs.map((s, si) => {
+  const shelfGrid = (
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3 p-4">
+      {list.map((s, si) => {
         const n = byShelf.get(s.id)?.length ?? 0;
         return (
           <li key={s.id} className="group relative" style={{ '--i': si } as CSSProperties}>
@@ -336,10 +329,10 @@ export function Mekan() {
             </button>
             {owner ? (
             <div className="absolute right-1 top-1 hidden gap-0.5 group-hover:flex">
-              <button type="button" aria-label="Öne al" disabled={si === 0} onClick={() => move(hs, si, -1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
+              <button type="button" aria-label="Öne al" disabled={si === 0} onClick={() => move(si, -1)} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
                 <ArrowUp className="h-3.5 w-3.5 -rotate-90" aria-hidden />
               </button>
-              <button type="button" aria-label="Arkaya al" disabled={si === hs.length - 1} onClick={() => move(hs, si, 1, 'shelves')} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
+              <button type="button" aria-label="Arkaya al" disabled={si === list.length - 1} onClick={() => move(si, 1)} className="grid h-8 w-8 place-items-center rounded-s bg-raised text-ink-2 disabled:opacity-30">
                 <ArrowDown className="h-3.5 w-3.5 -rotate-90" aria-hidden />
               </button>
             </div>
@@ -349,21 +342,21 @@ export function Mekan() {
       })}
       {owner ? (
       <li>
-        <button
-          type="button"
-          onClick={() => setShelfDlg({ shelf: null, hallId: h.id, n: Date.now() })}
-          className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-1 rounded-m border border-dashed border-line-strong text-ink-2 hover:border-gold hover:text-ink"
+        <Link
+          href="/panel/plan"
+          className="flex h-full min-h-32 w-full flex-col items-center justify-center gap-1 rounded-m border border-dashed border-line-strong px-3 text-center text-ink-2 hover:border-gold hover:text-ink"
         >
           <Plus className="h-5 w-5" aria-hidden />
           <span className="t-ui-s">Raf ekle</span>
-        </button>
+          <span className="t-ui-s text-muted">3D planda</span>
+        </Link>
       </li>
       ) : null}
     </ul>
   );
 
   // Yüklenirken de başlık yerinde: sayfanın adı (h1) hemen okunur, veri gelince yerleşim kaymaz
-  if (status.phase !== 'ready' && !halls.length)
+  if (status.phase !== 'ready' && !halls.length && !shelves.length)
     return (
       <>
         <PageHead id="kutuphane" title="Kütüphane" word={WORDS.kutuphane} plate="suleymaniye" inner="max-w-[1200px] px-4 md:px-6" />
@@ -384,7 +377,6 @@ export function Mekan() {
       lede={
           shelves.length ? (
             <span>
-              {single ? '' : `${formatNumber(halls.length)} salon · `}
               {formatNumber(shelves.length)} raf ·{' '}
               {!owner ? (
                 // Ziyaretçiye bakım işi değil, yerleşmiş olan gösterilir (K-26).
@@ -398,177 +390,56 @@ export function Mekan() {
               )}
             </span>
           ) : (
-            'Salonlar, dolaplar, raflar: her kitabın yeri burada görünür.'
+            'Dolaplar ve raflar: her kitabın yeri burada görünür.'
           )
       }
       actions={
-        owner ? <>
-        {owner && shelves.length ? (
-          <ButtonLink href="/panel/sayim" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
-            Raf sayımı
-          </ButtonLink>
-        ) : null}
-        {!owner ? null : single ? (
-          singleShelves.length ? (
-            <Button onClick={() => setBulk({ hallId: single.id, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-              Rafları ekle
-            </Button>
-          ) : null
-        ) : halls.length ? (
-          <Button onClick={() => setHallDlg({ hall: null, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-            Salon ekle
-          </Button>
-        ) : null}
-        </> : undefined
+        owner ? (
+          <>
+            {shelves.length ? (
+              <ButtonLink href="/panel/isbn?raf=sec" variant="secondary" icon={<ScanBarcode className="h-4.5 w-4.5" aria-hidden />}>
+                ISBN ve raf girişi
+              </ButtonLink>
+            ) : null}
+            <ButtonLink href="/panel/plan" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+              Raf ekle
+            </ButtonLink>
+          </>
+        ) : undefined
       }
     />
     <div className="mx-auto max-w-[1200px] px-4 md:px-6">
 
-      {halls.filter((h) => h.plan).map((h) => (
-        <PlanSection key={h.id} hall={h} title={halls.length > 1 ? h.name : null} focusShelf={focusShelf} owner={owner} onShelf={setPanel} />
-      ))}
+      {hall?.plan ? <PlanSection hall={hall} focusShelf={focusShelf} owner={owner} onShelf={setPanel} /> : null}
 
-      {!halls.length && !owner ? (
+      {list.length ? (
+        <div className="mt-6 rounded-l border border-line bg-raised">{shelfGrid}</div>
+      ) : !owner ? (
         <EmptyState title="Raf planı henüz hazır değil." glyph={<ShelfGlyph />}>
           Kitapların hangi rafta durduğu burada görünecek.
         </EmptyState>
-      ) : !halls.length ? (
+      ) : (
         <EmptyState
-          title="Henüz salon ve raf tanımlamadın."
+          title="Henüz raf yok."
           glyph={<ShelfGlyph />}
           action={
-            <Button onClick={() => setHallDlg({ hall: null, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-              İlk salonu ekle
-            </Button>
+            <ButtonLink href="/panel/plan" icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
+              Raf ekle
+            </ButtonLink>
           }
         >
-          Önce kitapların durduğu odaları (salon), sonra her odadaki rafları kodlarıyla ekle. Kitapları tek tek ya da katalogda toplu seçerek raflara atayabilirsin.
+          Raflar 3D kütüphane planında oluşturulur: dolapları yerleştir, gözlerini böl, sonra “rafları plandan oluştur” de. Ardından ISBN ve raf
+          girişinde kitapları raf raf okutursun.
         </EmptyState>
-      ) : single && !orphanShelves.length ? (
-        <>
-          {singleShelves.length ? (
-            <div className="mt-6 rounded-l border border-line bg-raised">{shelfGrid(single, singleShelves)}</div>
-          ) : !owner ? (
-            <EmptyState title="Raf planı henüz hazır değil." glyph={<ShelfGlyph />}>
-              Kitapların hangi rafta durduğu burada görünecek.
-            </EmptyState>
-          ) : (
-            <EmptyState
-              title="Henüz raf yok."
-              glyph={<ShelfGlyph />}
-              action={
-                <div className="flex flex-wrap justify-center gap-2">
-                  <Button onClick={() => setBulk({ hallId: single.id, n: Date.now() })} icon={<Plus className="h-4.5 w-4.5" aria-hidden />}>
-                    Rafları ekle
-                  </Button>
-                  <Button variant="secondary" onClick={() => setShelfDlg({ shelf: null, hallId: single.id, n: Date.now() })}>
-                    Tek raf ekle
-                  </Button>
-                </div>
-              }
-            >
-              Raflara verdiğin numaraları (A-01, A-02… ya da 1, 2, 3…) tek seferde ekle. Sonra Raf sayımında her rafın kitaplarını telefonla okutursun.
-            </EmptyState>
-          )}
-          {owner ? (
-          <div className="mt-6 flex flex-wrap items-center gap-x-4 px-1 t-ui-s text-muted">
-            <p className="w-full sm:w-auto">
-              Bütün raflar <strong className="font-bold text-ink-2">{single.name}</strong> salonunda.
-            </p>
-            <button type="button" onClick={() => setHallDlg({ hall: single, n: Date.now() })} className="min-h-11 text-gold underline-offset-4 hover:underline">
-              Salonun adını değiştir
-            </button>
-            <button type="button" onClick={() => setHallDlg({ hall: null, n: Date.now() })} className="min-h-11 text-gold underline-offset-4 hover:underline">
-              Başka salon ekle
-            </button>
-          </div>
-          ) : null}
-        </>
-      ) : (
-        <div className="mt-6 space-y-6">
-          {halls.map((h, hi) => {
-            const hs = shelves.filter((s) => s.hallId === h.id);
-            const count = hs.reduce((n, s) => n + (byShelf.get(s.id)?.length ?? 0), 0);
-            return (
-              <section key={h.id} id={`salon-${h.id}`} className="scroll-mt-24 overflow-hidden rounded-l border border-line bg-raised">
-                <div className="flex items-center gap-3 border-b border-line px-4 py-3" style={{ boxShadow: `inset 4px 0 0 ${h.color ?? 'var(--gold)'}` }}>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="truncate font-display text-[24px] font-bold text-ink"><DisplayText text={h.name} /></h2>
-                    <p className="t-ui-s text-muted">
-                      {h.floor ? `${h.floor} · ` : ''}
-                      {formatNumber(hs.length)} raf · {formatNumber(count)} kitap
-                    </p>
-                  </div>
-                  {owner ? (
-                  <div className="flex shrink-0 items-center">
-                    <button type="button" aria-label="Yukarı taşı" disabled={hi === 0} onClick={() => move(halls, hi, -1, 'halls')} className="grid h-11 w-9 place-items-center text-ink-2 disabled:opacity-30">
-                      <ArrowUp className="h-4 w-4" aria-hidden />
-                    </button>
-                    <button type="button" aria-label="Aşağı taşı" disabled={hi === halls.length - 1} onClick={() => move(halls, hi, 1, 'halls')} className="grid h-11 w-9 place-items-center text-ink-2 disabled:opacity-30">
-                      <ArrowDown className="h-4 w-4" aria-hidden />
-                    </button>
-                    <button type="button" aria-label="Salonu düzenle" onClick={() => setHallDlg({ hall: h, n: Date.now() })} className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-card">
-                      <Pencil className="h-4.5 w-4.5" aria-hidden />
-                    </button>
-                    {!hs.length ? (
-                      <button type="button" aria-label="Salonu sil" onClick={() => setDelHall(h)} className="grid h-11 w-11 place-items-center rounded-m text-ink-2 hover:bg-coral/10 hover:text-coral">
-                        <Trash2 className="h-4.5 w-4.5" aria-hidden />
-                      </button>
-                    ) : null}
-                  </div>
-                  ) : null}
-                </div>
-                {h.description ? <p className="px-4 pt-3 text-[15px] text-ink-2">{h.description}</p> : null}
-                {shelfGrid(h, hs)}
-              </section>
-            );
-          })}
-          {orphanShelves.length ? (
-            <section className="rounded-l border border-dashed border-line-strong p-4">
-              <h2 className="t-title text-ink-2">Salonu silinmiş raflar</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {orphanShelves.map((s) => (
-                  <button key={s.id} type="button" onClick={() => setPanel(s.id)} className="min-h-11 rounded-s border border-line-strong px-3 font-bold tabular text-ink">
-                    {s.code}
-                  </button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </div>
       )}
 
-      {hallDlg ? <HallDialog key={hallDlg.n} hall={hallDlg.hall} open onOpenChange={(o) => !o && setHallDlg(null)} /> : null}
-      {bulk ? <BulkShelfDialog key={bulk.n} hallId={bulk.hallId} open onOpenChange={(o) => !o && setBulk(null)} /> : null}
-      {shelfDlg ? <ShelfDialog key={shelfDlg.n} shelf={shelfDlg.shelf} hallId={shelfDlg.hallId} open onOpenChange={(o) => !o && setShelfDlg(null)} /> : null}
+      {shelfDlg ? <ShelfDialog key={shelfDlg.n} shelf={shelfDlg.shelf} open onOpenChange={(o) => !o && setShelfDlg(null)} /> : null}
       <ShelfPanel
         shelf={panelShelf}
         books={panelShelf ? byShelf.get(panelShelf.id) ?? [] : []}
         open={!!panelShelf && !shelfDlg}
         onOpenChange={(o) => !o && setPanel(null)}
-        onEdit={() => panelShelf && setShelfDlg({ shelf: panelShelf, hallId: panelShelf.hallId, n: Date.now() })}
-      />
-      <ConfirmDialog
-        open={!!delHall}
-        onOpenChange={(o) => !o && setDelHall(null)}
-        title={`“${delHall?.name}” silinsin mi?`}
-        description={
-          delHall?.plan
-            ? 'Salon boş; içinde raf yok. Bu salon için çizdiğin 3B plan (dolaplar, gözler) da silinecek ve geri getirilemez.'
-            : 'Salon boş; içinde raf yok.'
-        }
-        confirmLabel={delHall?.plan ? 'Salonu ve planını sil' : 'Salonu sil'}
-        danger
-        onConfirm={async () => {
-          const h = delHall!;
-          setDelHall(null);
-          try {
-            await deleteHall(h.id);
-            toast.success('Salon silindi.');
-          } catch {
-            toast.error('Silinemedi.');
-          }
-        }}
+        onEdit={() => panelShelf && setShelfDlg({ shelf: panelShelf, n: Date.now() })}
       />
     </div>
     </>

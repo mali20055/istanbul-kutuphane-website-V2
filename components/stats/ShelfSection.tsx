@@ -1,5 +1,5 @@
 'use client';
-// Raflar: kitapların ne kadarının rafı belli, salonlara dağılım ve gözlerin doluluğu. Doluluk tahmindir:
+// Raflar: kitapların ne kadarının rafı belli ve gözlerin doluluğu (tek salon, K-58). Doluluk tahmindir:
 // kitap kalınlığı sayfa sayısından, gözün genişliği kütüphane planından (K-30). Plan yoksa yalnız sayılar.
 import Link from 'next/link';
 import { useCallback, useMemo } from 'react';
@@ -15,7 +15,7 @@ import type { HrefFn } from './shared';
 
 const TOP = 15;
 const cm = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
-const shelfName = (r: ShelfRow) => (r.hall ? `${r.shelf.code} · ${r.hall.name}` : r.shelf.code);
+const shelfName = (r: ShelfRow) => r.shelf.code;
 
 export function ShelfSection({ books, shelves, halls, owner, href }: { books: readonly Book[]; shelves: readonly Shelf[]; halls: readonly Hall[]; owner: boolean; href: HrefFn }) {
   const router = useRouter();
@@ -66,28 +66,24 @@ export function ShelfSection({ books, shelves, halls, owner, href }: { books: re
           href={owner && s.placed < s.total ? href({ akilli: 'raf-yok' }) : undefined}
           hint={owner && s.placed < s.total ? 'Rafı olmayanları gör' : undefined}
         />
-        {s.halls.length ? (
-          <ul className="mt-4 divide-y divide-line border-t border-line">
-            {s.halls.map((h) => (
-              <li key={h.hall.id} className="flex items-baseline justify-between gap-3 py-2.5">
-                <Link href={`/mekan#salon-${h.hall.id}`} className="min-w-0 font-serif text-[17px] text-ink hover:text-gold">
-                  {h.hall.name}
-                </Link>
-                <span className="shrink-0 t-ui-s tabular text-ink-2">
-                  <b className="text-ink">{nf.format(h.n)}</b> kitap · {nf.format(h.shelves)} raf
-                </span>
-              </li>
-            ))}
-          </ul>
+        {s.shelves ? (
+          <p className="mt-4 flex items-baseline justify-between gap-3 border-t border-line pt-3">
+            <Link href="/mekan" className="min-w-0 font-serif text-[17px] text-ink hover:text-gold">
+              Kütüphane planı
+            </Link>
+            <span className="shrink-0 t-ui-s tabular text-ink-2">
+              <b className="text-ink">{nf.format(s.placed)}</b> kitap · {nf.format(s.shelves)} raf
+            </span>
+          </p>
         ) : (
           <p className="mt-4 text-[15px] text-ink-2">
-            Henüz salon ya da raf tanımlanmamış.{' '}
-            <Link href="/mekan" className="font-bold text-gold hover:text-gold-bright">
-              Kütüphane planına git
+            Henüz raf tanımlanmamış.{' '}
+            <Link href={owner ? '/panel/plan' : '/mekan'} className="font-bold text-gold hover:text-gold-bright">
+              {owner ? 'Raf ekle' : 'Kütüphane planına git'}
             </Link>
           </p>
         )}
-        {s.shelves && s.placed < s.total ? <p className="mt-3 t-ui-s text-muted">Raf sayımı ilerledikçe bu sayılar dolacak.</p> : null}
+        {s.shelves && s.placed < s.total ? <p className="mt-3 t-ui-s text-muted">Kitaplar ISBN ve raf girişinde rafına okutuldukça bu sayılar dolacak.</p> : null}
       </div>
 
       {top.length ? (

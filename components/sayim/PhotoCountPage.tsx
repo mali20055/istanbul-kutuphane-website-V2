@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useShelvesMap, useSyncStatus } from '@/lib/books/store';
 import { ButtonLink } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Picker } from './Sayim';
+import { ShelfPicker } from './ShelfPicker';
 import { PhotoCount } from './PhotoCount';
 
 export function PhotoCountPage() {
@@ -26,5 +26,5 @@ export function PhotoCountPage() {
     );
   }
   if (shelf) return <PhotoCount key={shelf.id} shelf={shelf} />;
-  return <Picker photo onPick={(id) => router.push(`/panel/sayim/fotograf?raf=${encodeURIComponent(id)}`)} />;
+  return <ShelfPicker mode="photo" onPick={(id) => router.push(`/panel/sayim/fotograf?raf=${encodeURIComponent(id)}`)} />;
 }

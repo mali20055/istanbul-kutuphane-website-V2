@@ -149,14 +149,13 @@ export function Panel() {
         <Row
           href="/panel/isbn"
           icon={<Barcode className="h-5 w-5" aria-hidden />}
-          title="ISBN girişi"
-          desc={`Raf gerekmez: barkodu okut ya da künyeyi çek, kitabı seç; yalnız ISBN yazılır${stats.noIsbn ? ` · ${formatNumber(stats.noIsbn)} kitapta ISBN yok` : ''}`}
+          title="ISBN ve raf girişi"
+          desc={`Barkodu okut ya da künyeyi çek, kitabı seç: raf bilgisi varsa raf ve sıra da yazılır${stats.noIsbn ? ` · ${formatNumber(stats.noIsbn)} kitapta ISBN yok` : ''}`}
         />
-        <Row href="/panel/sayim" icon={<ScanBarcode className="h-5 w-5" aria-hidden />} title="Raf sayımı" desc="Telefonla barkod okutarak ISBN, raf ve sıra kaydı" />
         <Row href="/panel/sayim/fotograf/demo" icon={<FlaskConical className="h-5 w-5" aria-hidden />} title="Fotoğrafla sayım (deneme)" desc="Evdeki kitaplarınla dene: künyeler gerçekten okunur, kütüphaneye hiçbir şey yazılmaz" />
         <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
         <Row href="/panel/plan/demo" icon={<PlayCircle className="h-5 w-5" aria-hidden />} title="Yerleştirme animasyonu (demo)" desc="Rastgele bir kitabı bir göze yerleştir, 3D'de nasıl canlandığını gör; hiçbir şey kaydedilmez" />
-        <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={`${formatNumber(shelves.length)} raf · salon ve raf ekle, sırala`} />
+        <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={shelves.length ? `${formatNumber(shelves.length)} raf · adı, notu, sırası; yeni raf 3D planda eklenir` : 'Raflar 3D kütüphane planında oluşturulur'} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
         <Row
           href="/panel/veri"

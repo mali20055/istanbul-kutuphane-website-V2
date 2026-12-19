@@ -24,7 +24,6 @@ import {
   trashStore,
   useBook,
   useBooks,
-  useHalls,
   useShelvesMap,
   useSyncStatus,
 } from "@/lib/books/store";
@@ -218,14 +217,12 @@ function DetailView({ book }: { book: Book }) {
   const d = useDisplay();
   const all = useBooks();
   const shelves = useShelvesMap();
-  const halls = useHalls();
   const [viewer, setViewer] = useState(false);
   const owner = useIsOwner();
   const [dlg, setDlg] = useState<"shelf" | "tags" | "trash" | null>(null);
   const [expanded, setExpanded] = useState(false);
 
   const shelf = shelves.get(book.location);
-  const hall = shelf ? halls.find((h) => h.id === shelf.hallId) : undefined;
   const locationNote = !shelf && book.location ? book.location : "";
   // Bağlantılar ve "aynı yazardan" rafları kitabın kendi koleksiyonunda kalır (K-28).
   const inColl = book.collection === DEFAULT_COLLECTION ? {} : { koleksiyon: book.collection };
@@ -299,7 +296,7 @@ function DetailView({ book }: { book: Book }) {
       [book.publisher ? d.name(book.publisher) : "", book.year ?? ""]
         .filter(Boolean)
         .join(", "),
-      shelf ? `Raf ${shelf.code}${hall ? ` (${hall.name})` : ""}` : "",
+      shelf ? `Raf ${shelf.code}` : "",
     ].filter(Boolean);
     const text = lines.join("\n");
     try {
@@ -447,7 +444,7 @@ function DetailView({ book }: { book: Book }) {
                   <span className="min-w-0 flex-1">
                     <span className="block t-eyebrow text-muted">Yer fişi</span>
                     <span className="block font-display text-[30px] font-bold leading-tight text-ink lining-nums">
-                      {hall ? `${hall.name} · ` : ""}Raf {shelf.code}
+                      Raf {shelf.code}
                     </span>
                     {book.shelfPos != null && (
                       <span className="block t-ui text-ink-2">

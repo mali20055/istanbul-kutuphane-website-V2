@@ -12,6 +12,7 @@ import { addBook, bookToInput, newBookId, updateBook } from '@/lib/books/mutatio
 import { checkIsbn, formatIsbn } from '@/lib/isbn';
 import { DELETE_FIELD } from '@/lib/backend/types';
 import { booksStore, useBooks, useHalls, useShelves } from '@/lib/books/store';
+import { flatShelves } from '@/lib/shelves/single';
 import type { Book } from '@/lib/books/schema';
 import { getEngine } from '@/lib/search/index-store';
 import { fold } from '@/lib/search/fold';
@@ -102,9 +103,10 @@ export function BookForm({ book }: { book?: Book }) {
   // Form, açıldığı andaki kayda göre kurulur ve fark ona göre hesaplanır. Başka cihazdan gelen
   // canlı güncelleme formu sıfırlamaz; kullanıcının dokunmadığı alanlar asla eski değerle ezilmez.
   const [loaded] = useState(book);
-  // Raf sayımından "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır (/ekle?isbn=&raf=&sira=&bekleyen=).
-  // Sahaf modundan (?isbn=&kaynak=sahaf), rafsız ISBN girişinden (?isbn=&kaynak=isbn, K-56) ya da aranan listesinden
-  // "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
+  // Eşleşme bekleyenlerden ya da fotoğrafla sayımdan "Kitaplıkta yok" ile gelindiyse: ISBN, raf ve sıra hazır
+  // (/ekle?isbn=&raf=&sira=&bekleyen= | &kunye=&donus=foto).
+  // Sahaf modundan (?isbn=&kaynak=sahaf), ISBN ve raf girişinden (?isbn=&kaynak=isbn[&raf=&sira=], K-56, K-58) ya da
+  // aranan listesinden "Aldım" ile (?aranan=<id>[&isbn=]) de gelinir.
   const params = useSearchParams();
   const [sayim, setSayim] = useState(() => {
     if (book) return null;
@@ -112,14 +114,16 @@ export function BookForm({ book }: { book?: Book }) {
     const aranan = params.get('aranan');
     const k = params.get('kaynak');
     const kaynak: 'sayim' | 'sahaf' | 'isbn' | 'aranan' = aranan ? 'aranan' : k === 'sahaf' ? 'sahaf' : k === 'isbn' ? 'isbn' : 'sayim';
-    const raf = kaynak === 'sayim' ? (params.get('raf') ?? '') : '';
+    // ISBN ve raf girişinin raflı kipinden (K-58) de raf ve sıra gelir
+    const shelfAware = kaynak === 'sayim' || kaynak === 'isbn';
+    const raf = shelfAware ? (params.get('raf') ?? '') : '';
     const sira = Number(params.get('sira'));
     if (!c.ok && !raf && !aranan) return null;
     return {
       kaynak,
       isbn: c.ok ? c.isbn : null,
       raf,
-      sira: kaynak === 'sayim' && Number.isInteger(sira) && sira > 0 ? sira : null,
+      sira: shelfAware && raf && Number.isInteger(sira) && sira > 0 ? sira : null,
       bekleyen: kaynak === 'sayim' ? params.get('bekleyen') : null,
       // Fotoğrafla sayımdan: künye okuması o fotoğraftan alınır, kaydedince fotoğraf listesine dönülür.
       // Rafsız ISBN girişinden (K-57): o okutmanın künye okuması (bu cihazdaki listeden).
@@ -271,11 +275,13 @@ export function BookForm({ book }: { book?: Book }) {
       return false;
     }
     reset(values);
-    // Sayımdan gelindiyse rafın başına dönülür: okutmaya devam. Fotoğrafla sayımdan gelindiyse fotoğraf listesine.
+    // Fotoğrafla sayımdan gelindiyse fotoğraf listesine; eşleşme bekleyenlerden gelindiyse oraya; ISBN ve raf
+    // girişinden gelindiyse aynı kipe (rafa ya da rafsız) dönülür: okutmaya devam.
     if (sayim?.foto && sayim.kunye && sayim.raf)
       router.push(`/panel/sayim/fotograf?${new URLSearchParams({ raf: sayim.raf, eklenen: id, oge: sayim.kunye })}`);
-    else if (sayim?.kaynak === 'isbn') router.push('/panel/isbn');
-    else router.push(sayim?.raf ? `/panel/sayim?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
+    else if (sayim?.bekleyen) router.push('/panel/sayim/bekleyenler');
+    else if (sayim?.kaynak === 'isbn') router.push(`/panel/isbn?raf=${sayim.raf ? encodeURIComponent(sayim.raf) : 'yok'}`);
+    else router.push(sayim?.raf ? `/panel/isbn?raf=${encodeURIComponent(sayim.raf)}` : `/kitap/${id}`);
     return true;
   }
 
@@ -293,13 +299,8 @@ export function BookForm({ book }: { book?: Book }) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const shelfGroups = useMemo(
-    () =>
-      [...halls.map((h) => ({ name: h.name, shelves: shelves.filter((s) => s.hallId === h.id) })), { name: 'Salonsuz', shelves: shelves.filter((s) => !halls.some((h) => h.id === s.hallId)) }].filter(
-        (g) => g.shelves.length,
-      ),
-    [halls, shelves],
-  );
+  // Tek salon (K-58): raflar tek liste
+  const shelfList = useMemo(() => flatShelves(halls, shelves), [halls, shelves]);
   /** Seçilen baskıyı forma yazar. Yeni kitapta kaynağın değerleri yazılır; düzenlemede yalnız boş alanlar doldurulur. */
   async function applyCandidate(c: IsbnCandidate, isbn: string, o: ApplyOptions) {
     const cur = getValues();
@@ -433,7 +434,16 @@ export function BookForm({ book }: { book?: Book }) {
               Aranan listesinden{wish ? <>: <strong className="text-ink">{wish.title}</strong></> : null}. Bilgileri forma yazıldı; kaydedince kitap listeden düşer.
             </>
           ) : sayim.kaynak === 'isbn' ? (
-            'ISBN girişinden geldin; kaydedince oraya dönersin.'
+            <>
+              ISBN ve raf girişinden geldin; kaydedince oraya dönersin.
+              {sayim.raf && shelves.some((s) => s.id === sayim.raf) && (
+                <>
+                  {' '}
+                  Kitap <strong className="text-ink">{shelves.find((s) => s.id === sayim.raf)?.code}</strong> rafına
+                  {sayim.sira != null && `, ${sayim.sira}. sıraya`} konacak.
+                </>
+              )}
+            </>
           ) : (
             'Sahaf modundan geldin.'
           )}
@@ -447,7 +457,7 @@ export function BookForm({ book }: { book?: Book }) {
       )}
       {sayim && sayim.kaynak === 'sayim' && (
         <p className="mb-5 rounded-m border border-gold/40 bg-gold/8 px-4 py-3 t-ui text-ink-2">
-          Raf sayımından geldin.
+          {sayim.foto ? 'Fotoğrafla sayımdan geldin.' : sayim.bekleyen ? 'Eşleşme bekleyenlerden geldin.' : 'Raf bilgisi hazır.'}
           {sayim.isbn && (
             <>
               {' '}
@@ -461,7 +471,7 @@ export function BookForm({ book }: { book?: Book }) {
               {sayim.sira != null && `, ${sayim.sira}. sıra`}
             </>
           )}{' '}
-          kayda eklenecek; kaydedince {sayim.foto ? 'fotoğraf listesine' : 'sayıma'} dönersin.
+          kayda eklenecek; kaydedince {sayim.foto ? 'fotoğraf listesine' : sayim.bekleyen ? 'bekleyenlere' : 'ISBN ve raf girişine'} dönersin.
           {sayim.foto && ' Künyeden okunanlar forma yazıldı; göz at.'}
         </p>
       )}
@@ -600,8 +610,8 @@ export function BookForm({ book }: { book?: Book }) {
               shelves.length ? undefined : (
                 <>
                   Henüz raf yok.{' '}
-                  <Link href="/mekan" className="font-bold text-gold">
-                    Salon ve rafları tanımla
+                  <Link href="/panel/plan" className="font-bold text-gold">
+                    Raf ekle
                   </Link>
                 </>
               )
@@ -609,15 +619,11 @@ export function BookForm({ book }: { book?: Book }) {
           >
             <select id="f-shelf" {...register('location')} className={cn(inputClass, 'appearance-none')} disabled={!shelves.length}>
               <option value="">Rafa atanmamış</option>
-              {shelfGroups.map((g) => (
-                <optgroup key={g.name} label={g.name}>
-                  {g.shelves.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {g.name} · {s.code}
-                      {s.label ? ` (${s.label})` : ''}
-                    </option>
-                  ))}
-                </optgroup>
+              {shelfList.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.code}
+                  {s.label ? ` (${s.label})` : ''}
+                </option>
               ))}
               {book && book.location && !shelves.some((s) => s.id === book.location) ? <option value={book.location}>Not: {book.location}</option> : null}
             </select>

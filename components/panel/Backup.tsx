@@ -12,7 +12,7 @@ import { formatDateTime, formatNumber } from '@/lib/format/number';
 const LABEL: Record<BackupCollection, string> = {
   books: 'kitap',
   books_trash: 'çöp kutusunda kitap',
-  halls: 'salon',
+  halls: 'kütüphane planı',
   shelves: 'raf',
   wishlist: 'aranan kitap',
 };
@@ -20,7 +20,7 @@ const LABEL: Record<BackupCollection, string> = {
 const MISSING_LABEL: Record<BackupCollection, string> = {
   books: 'Kitaplar',
   books_trash: 'Çöp kutusu',
-  halls: 'Salonlar',
+  halls: 'Kütüphane planı',
   shelves: 'Raflar',
   wishlist: 'Aranan listesi',
 };
@@ -103,7 +103,7 @@ export function BackupSection() {
                 ? 'Bu cihazdan henüz tam yedek alınmadı.'
                 : `Son yedek ${days === 0 ? 'bugün' : `${formatNumber(days ?? 0)} gün önce`} alındı (${formatDateTime(Date.parse(last.at))}, ${formatNumber(last.books)} kitap).`}
             <span className="mt-1 block t-ui-s text-muted">
-              Kitaplar olduğu gibi (fiyatlar ve eski alanlar dahil), çöp kutusu, salonlar, raflar ve aranan listesi tek bir JSON dosyasına iner. Kapak fotoğrafları ve Kâtip vektörleri dosyada yok. Ayda bir almak yeterli; {REMIND_AFTER_DAYS} gün geçince panel hatırlatır. Tarih yalnız bu cihazda tutulur.
+              Kitaplar olduğu gibi (fiyatlar ve eski alanlar dahil), çöp kutusu, kütüphane planı, raflar ve aranan listesi tek bir JSON dosyasına iner. Kapak fotoğrafları ve Kâtip vektörleri dosyada yok. Ayda bir almak yeterli; {REMIND_AFTER_DAYS} gün geçince panel hatırlatır. Tarih yalnız bu cihazda tutulur.
             </span>
           </span>
         </p>

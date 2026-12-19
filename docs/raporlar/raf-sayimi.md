@@ -3,6 +3,11 @@
 Amaç: 2.500 kitabın ISBN'ini, rafını ve raftaki sırasını tek tek düzenleme ekranı açmadan,
 telefonla barkod okutarak kaydetmek. Karar: `DECISIONS.md` K-25.
 
+> **18 Aralık 2026 (K-58):** Raf sayımı ayrı ekran olarak kalmadı; rafsız ISBN girişiyle birleşti:
+> **Panel → ISBN ve raf girişi** (`/panel/isbn`), “Raf bilgisi var mı?” → “Var, rafı seçeceğim”. Tek salon var;
+> raflar 3D kütüphane planında oluşturulur. `/panel/sayim` oraya yönlendirir. Ayrıntı: `docs/raporlar/isbn-raf-girisi.md`.
+> Aşağısı ilk sürümün kaydıdır.
+
 ## Nasıl çalışır
 
 1. **Hazırlık (bir kez).** Mekân'da salonları ve rafları tanımla. `Mekân → Raf sayımı → Raf etiketlerini yazdır`

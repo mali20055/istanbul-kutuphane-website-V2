@@ -41,8 +41,8 @@ export type Places = { shelves: Map<string, Shelf>; halls: Map<string, Hall> };
 export function placeOf(book: Pick<Book, 'location' | 'shelfPos'>, p: Places): string {
   const s = p.shelves.get(book.location);
   if (!s) return book.location ? `Yer: ${book.location}` : 'Rafı henüz girilmemiş';
-  const h = p.halls.get(s.hallId);
-  return [h?.name, `Raf ${s.code}`, book.shelfPos != null ? `${book.shelfPos}. sıra` : null].filter(Boolean).join(' · ');
+  // Tek salon (K-58): salon adı yazılmaz
+  return [`Raf ${s.code}`, book.shelfPos != null ? `${book.shelfPos}. sıra` : null].filter(Boolean).join(' · ');
 }
 
 export function BookLine({ book, places, action }: { book: Book; places: Places; action?: ReactNode }) {

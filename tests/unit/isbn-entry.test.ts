@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DELETE_FIELD, SERVER_TIME, type WriteOp } from '@/lib/backend/types';
 import { verdictOf, type NameResult } from '@/lib/sahaf/check';
-import { kunyeFromLog, MAX_ENTRIES, openEntries, parseLog, serializeLog, touch, type Entry } from '@/lib/isbn-entry/log';
+import { kunyeFromLog, MAX_ENTRIES, nextShelfPos, openEntries, parseLog, serializeLog, touch, touchShelf, type Entry } from '@/lib/isbn-entry/log';
+import type { Placement } from '@/lib/sayim/mutations';
 import { ATTACH_MS, isbnAgreement, kunyeTarget, routeRead } from '@/lib/isbn-entry/kunye';
 import { EMPTY_READ, type KunyeRead } from '@/lib/kunye/read';
 
@@ -290,5 +291,94 @@ describe('künye fotoğrafı (K-57)', () => {
   it('yeniden okutulan satır künyesini korur', () => {
     const list: Entry[] = [entry({ status: 'geri', bookId: 'a', prev: { absent: true }, kunye: read() })];
     expect(touch(list, ISBN, 5, () => 'n').list[0].kunye?.title).toBe('Galata Kulesi');
+  });
+});
+
+describe('raflı okutma (K-58)', () => {
+  let n = 0;
+  const id = () => `r${++n}`;
+  beforeEach(() => {
+    n = 0;
+  });
+  const placement = (bookId: string, shelfId: string, pos: number): Placement => ({ bookId, shelfId, pos, isbn: null, prev: { absent: ['location', 'shelfPos'] } });
+
+  it('yeni ISBN rafın satırı olur, sıra alır', () => {
+    const r = touchShelf([], ISBN, 1, id, 'A1', () => 7);
+    expect(r.list[0]).toEqual({ id: 'r1', isbn: ISBN, at: 1, status: 'acik', shelfId: 'A1', pos: 7 });
+  });
+
+  it('kitap seçilmemiş satır aynı rafta yeniden okutulunca sırası korunur; başka rafta yeni sıra alır', () => {
+    let list = touchShelf([], ISBN, 1, id, 'A1', () => 3).list;
+    list = touchShelf(list, OTHER, 2, id, 'A1', () => 4).list;
+    const same = touchShelf(list, ISBN, 3, id, 'A1', () => 99);
+    expect(same.list[0]).toMatchObject({ id: 'r1', shelfId: 'A1', pos: 3, at: 3, status: 'acik' });
+    const moved = touchShelf(list, ISBN, 3, id, 'B2', () => 1);
+    expect(moved.list[0]).toMatchObject({ id: 'r1', shelfId: 'B2', pos: 1 });
+    expect(moved.list).toHaveLength(2);
+  });
+
+  it('bu rafa konmuş satır yeniden okutulunca başa gelir; başka rafa konmuş satır yeniden kullanılmaz', () => {
+    const placed: Entry = { id: 'p', isbn: ISBN, at: 1, status: 'yazildi', bookId: 'a', shelfId: 'A1', pos: 2, placement: placement('a', 'A1', 2) };
+    const again = touchShelf([placed], ISBN, 5, id, 'A1', () => 9);
+    expect(again.id).toBe('p');
+    expect(again.list).toHaveLength(1);
+    expect(again.list[0]).toMatchObject({ status: 'yazildi', pos: 2, at: 5 });
+    const other = touchShelf([placed], ISBN, 5, id, 'B2', () => 9);
+    expect(other.id).toBe('r1');
+    expect(other.list[0]).toEqual({ id: 'r1', isbn: ISBN, at: 5, status: 'acik', shelfId: 'B2', pos: 9 });
+    expect(other.list[1]).toBe(placed);
+  });
+
+  it('geri alınmış raflı satır yeniden açılınca geri alma kaydı ve eski raf bilgisi temizlenir', () => {
+    const undone: Entry = { id: 'u', isbn: ISBN, at: 1, status: 'geri', bookId: 'a', shelfId: 'A1', pos: 2, placement: placement('a', 'A1', 2), from: 'C3' };
+    const r = touchShelf([undone], ISBN, 4, id, 'A1', () => 9);
+    expect(r.list[0]).toEqual({ id: 'u', isbn: ISBN, at: 4, status: 'acik', shelfId: 'A1', pos: 2, saving: false, queued: false });
+  });
+
+  it('rafsız okutma raflı satırı yeniden açarsa satır rafsız olur', () => {
+    const list = touchShelf([], ISBN, 1, id, 'A1', () => 3).list;
+    const r = touch(list, ISBN, 2, id);
+    expect(r.list[0]).toEqual({ id: 'r1', isbn: ISBN, at: 2, status: 'acik', saving: false, queued: false });
+  });
+
+  it('sıradaki numara: kayıtlardaki ve bu cihazda ayrılmış sıraların en büyüğünden sonra', () => {
+    const list: Entry[] = [
+      { id: '1', isbn: ISBN, at: 1, status: 'acik', shelfId: 'A1', pos: 6 },
+      { id: '2', isbn: OTHER, at: 1, status: 'geri', bookId: 'b', shelfId: 'A1', pos: 8, placement: placement('b', 'A1', 8) },
+      { id: '3', isbn: '9789754587470', at: 1, status: 'acik', shelfId: 'B2', pos: 40 },
+      { id: '4', isbn: '9789750719387', at: 1, status: 'acik' },
+    ];
+    expect(nextShelfPos(list, 'A1', 3)).toBe(9);
+    expect(nextShelfPos(list, 'A1', 12)).toBe(12);
+    expect(nextShelfPos(list, 'C9', 1)).toBe(1);
+    expect(nextShelfPos([], 'A1', 5)).toBe(5);
+  });
+
+  it('raflı satırlar saklanıp okunur; barkodsuz satır yalnız rafa konmuşsa kalır', () => {
+    const list: Entry[] = [
+      { id: 'a', isbn: ISBN, at: 3, status: 'yazildi', bookId: 'k1', shelfId: 'A1', pos: 4, placement: placement('k1', 'A1', 4), from: 'C3' },
+      { id: 'b', isbn: '', at: 2, status: 'yazildi', bookId: 'k2', shelfId: 'A1', pos: 5, placement: placement('k2', 'A1', 5) },
+      { id: 'c', isbn: OTHER, at: 1, status: 'acik', shelfId: 'A1', pos: 6 },
+    ];
+    expect(parseLog(serializeLog(list))).toEqual(list);
+    const bad = [
+      { id: 'd', isbn: '', status: 'acik', shelfId: 'A1', pos: 1 },
+      { id: 'e', isbn: '', status: 'yazildi', bookId: 'k', pos: 1 },
+      { id: 'f', isbn: ISBN, status: 'yazildi', bookId: 'k', shelfId: 'A1', pos: 2, prev: { absent: true } },
+      { id: 'g', isbn: ISBN, status: 'acik', shelfId: 'A1', pos: -3, placement: { bookId: 'k' } },
+    ];
+    expect(parseLog(JSON.stringify(bad))).toEqual([
+      // Raflı satırın geri alma kaydı yok: açık sayılır
+      { id: 'f', isbn: ISBN, at: 0, status: 'acik', bookId: 'k', prev: { absent: true }, shelfId: 'A1', pos: 2 },
+      { id: 'g', isbn: ISBN, at: 0, status: 'acik', shelfId: 'A1' },
+    ]);
+  });
+
+  it('barkodsuz satırlar "kitap seçilmedi" sayılmaz', () => {
+    const list: Entry[] = [
+      { id: 'b', isbn: '', at: 2, status: 'geri', bookId: 'k2', shelfId: 'A1', pos: 5, placement: placement('k2', 'A1', 5) },
+      { id: 'c', isbn: OTHER, at: 1, status: 'acik', shelfId: 'A1', pos: 6 },
+    ];
+    expect(openEntries(list, () => false).map((e) => e.id)).toEqual(['c']);
   });
 });

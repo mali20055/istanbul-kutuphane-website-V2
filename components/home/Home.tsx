@@ -8,7 +8,7 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, Feather, ImageOff, Library, Plus, Shuffle } from 'lucide-react';
 import { DEFAULT_COLLECTION } from '@/lib/books/collections';
-import { useBooks, useHalls, useShelves, useSyncStatus } from '@/lib/books/store';
+import { useBooks, useShelves, useSyncStatus } from '@/lib/books/store';
 import { useIsOwner } from '@/lib/auth/AuthProvider';
 import type { Book } from '@/lib/books/schema';
 import { formatNumber } from '@/lib/format/number';
@@ -28,7 +28,6 @@ export function Home() {
   const allBooks = useBooks();
   // Ana sayfa İstanbul koleksiyonunu anlatır (K-28); bakım sayıları bütün kitaplıktan.
   const books = useMemo(() => allBooks.filter((b) => b.collection === DEFAULT_COLLECTION), [allBooks]);
-  const halls = useHalls();
   const shelves = useShelves();
   const status = useSyncStatus();
   const router = useRouter();
@@ -69,7 +68,6 @@ export function Home() {
     return pool[Math.floor(seed * pool.length)] ?? null;
   }, [books, seed]);
 
-  const shelfCount = (hallId: string) => shelves.filter((s) => s.hallId === hallId).length;
 
   return (
     <div className="relative">
@@ -220,33 +218,27 @@ export function Home() {
         </section>
 
         <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          {halls.length || owner ? (
+          {shelves.length || owner ? (
           <section>
-            <SectionHead eyebrow="Mekân" title={halls.length === 1 ? 'Raf planı' : 'Salonlar'} />
-            {halls.length ? (
-              <ul className="mt-1 grid gap-3 sm:grid-cols-2">
-                {halls.map((h) => (
-                  <li key={h.id}>
-                    <Link href={`/mekan#salon-${h.id}`} className="lamp-hover flex min-h-16 items-center gap-3 rounded-m border border-line bg-raised/80 px-4 py-3 hover:border-gold/60">
-                      <span className="h-8 w-1.5 shrink-0 rounded-full" style={{ background: h.color ?? 'var(--gold)' }} aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate font-serif text-[17px] font-medium text-ink">{h.name}</span>
-                        <span className="block t-ui-s text-muted">
-                          {h.floor ? `${h.floor} · ` : ''}
-                          {formatNumber(shelfCount(h.id))} raf
-                        </span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 text-muted" aria-hidden />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <SectionHead eyebrow="Mekân" title="Raf planı" />
+            {shelves.length ? (
+              <Link href="/mekan" className="lamp-hover mt-1 flex min-h-16 items-center gap-3 rounded-m border border-line bg-raised/80 px-4 py-3 hover:border-gold/60">
+                <span className="h-8 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-serif text-[17px] font-medium text-ink">Kütüphane</span>
+                  <span className="block t-ui-s text-muted">
+                    {formatNumber(shelves.length)} raf
+                    {ready ? ` · ${formatNumber(allBooks.length - stats.noShelf)} kitap rafında` : ''}
+                  </span>
+                </span>
+                <ArrowRight className="h-4 w-4 text-muted" aria-hidden />
+              </Link>
             ) : (
               <div className="mt-1 flex items-center gap-4 rounded-m border border-dashed border-line-strong px-5 py-4">
                 <Library className="h-8 w-8 shrink-0 text-gold/70" strokeWidth={1.2} aria-hidden />
-                <p className="flex-1 text-[15px] text-ink-2">Henüz salon ve raf tanımlamadın. Tanımlayınca her kitabın yeri burada görünür.</p>
-                <Link href="/mekan" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-sans text-[15px] font-bold text-gold">
-                  Tanımla <ArrowRight className="h-4 w-4" aria-hidden />
+                <p className="flex-1 text-[15px] text-ink-2">Henüz raf tanımlamadın. Raflar 3D kütüphane planında oluşturulur; sonra her kitabın yeri burada görünür.</p>
+                <Link href="/panel/plan" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-sans text-[15px] font-bold text-gold">
+                  Raf ekle <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>
             )}

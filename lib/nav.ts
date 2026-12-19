@@ -12,7 +12,7 @@ export const NAV = [
 export function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
   if (href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/kitap/') || pathname.startsWith('/sahaf');
-  if (href === '/mekan') return pathname.startsWith('/mekan') || pathname.startsWith('/panel/sayim');
+  if (href === '/mekan') return pathname.startsWith('/mekan') || pathname.startsWith('/panel/sayim') || pathname.startsWith('/panel/isbn');
   return pathname.startsWith(href);
 }
 
@@ -25,8 +25,10 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/katip')) return 'Kütüphane Kâtibi';
   if (pathname.startsWith('/mekan')) return 'Kütüphane';
   if (pathname.startsWith('/panel/sayim/fotograf/demo')) return 'Sayım denemesi';
-  if (pathname.startsWith('/panel/sayim')) return 'Raf sayımı';
-  if (pathname.startsWith('/panel/isbn')) return 'ISBN girişi';
+  if (pathname.startsWith('/panel/sayim/fotograf')) return 'Fotoğrafla sayım';
+  if (pathname.startsWith('/panel/sayim/bekleyenler')) return 'Eşleşme bekleyenler';
+  if (pathname.startsWith('/panel/sayim/etiketler')) return 'Raf etiketleri';
+  if (pathname.startsWith('/panel/sayim') || pathname.startsWith('/panel/isbn')) return 'ISBN ve raf girişi';
   if (pathname.startsWith('/panel/aranan')) return 'Aranan kitaplar';
   if (pathname.startsWith('/panel/veri')) return 'Veri bakımı';
   if (pathname.startsWith('/panel/plan/demo')) return 'Rafa yerleştirme';
