@@ -3,9 +3,10 @@
 // yıldaki hâlini gösterir, her hâlin kaynak kartı var. Yakın / uzak ayrıntı düğmesi kiti iki ayrıntıda gösterir.
 // 3B açılmazsa hâller ve kartları yine okunur.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Image as ImageIcon, Info, X } from 'lucide-react';
 import { lookOf, overall } from '@/lib/tarih3d/kanit';
 import { HAL_KAYNAKLARI, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { commonsSayfasi, levhalar, type Levha } from '@/lib/tarih3d/levhalar';
 import type { VitrinBilgi, VitrinMotor } from './vitrinMotor';
 import { KaynakKarti, LOOK_ADI } from './parcalar';
 import './tarih3d.css';
@@ -36,6 +37,8 @@ export function Vitrin() {
   const [uzak, setUzak] = useState(ilk.uzak);
   const [kart, setKart] = useState(false);
   const [bilgi, setBilgi] = useState<VitrinBilgi | null>(null);
+  const [levha, setLevha] = useState<Levha | null>(null);
+  const levhaRef = useRef<HTMLElement>(null);
   // dokunulan kütle: yapının kendisiyse kartı aç; eşlik eden yapıysa (forumdaki sütun) o yapıya geç, aynı yılda kalarak
   const secRef = useRef<(id: string) => void>(() => {});
 
@@ -84,7 +87,7 @@ export function Vitrin() {
   useEffect(() => {
     const m = motor.current;
     if (durum.phase !== 'hazir' || !m || !card || !look) return;
-    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi) });
+    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi), kamera: yapi.kamera });
     setBilgi(m.bilgi());
   }, [durum.phase, yapi, yil, uzak, card, look]);
 
@@ -98,15 +101,20 @@ export function Vitrin() {
       const s = st.getBoundingClientRect();
       const p = panel.current!.getBoundingClientRect();
       const k = kunye.current!.getBoundingClientRect();
+      const l = levhaRef.current?.getBoundingClientRect();
       const genis = p.width > s.width * 0.6;
-      m.bosluk(genis ? k.bottom - s.top + 8 : 0, genis ? s.bottom - p.top + 8 : 0);
+      // Telefonda levha üstte (künyenin yerinde). Geniş ekranda levha sağda: yapı levhanın solunda ve sol alttaki
+      // panelin üstünde kalan alana kurulur (yoksa panelin arkasına düşer).
+      const ust = genis ? Math.max(k.bottom, l?.bottom ?? 0) - s.top + 8 : 0;
+      m.bosluk(ust, genis || l ? s.bottom - p.top + 8 : 0, l && !genis ? s.right - l.left + 8 : 0);
     };
     olc();
     const ro = new ResizeObserver(olc);
     ro.observe(st);
     ro.observe(panel.current);
+    if (levhaRef.current) ro.observe(levhaRef.current);
     return () => ro.disconnect();
-  }, [durum.phase]);
+  }, [durum.phase, levha]);
 
   // adres: paylaşılabilir görünüm (Safari replaceState sınırı için gecikmeli)
   useEffect(() => {
@@ -146,14 +154,29 @@ export function Vitrin() {
     const y = yapiAl(id);
     if (!y) return;
     setYapi(y);
+    setLevha(null);
     // aynı yılda ayaktaysa yıl kalsın: yapılar aynı yılda karşılaştırılabilsin
     if (halAt(y, yil) < 0) setYil(y.haller[y.haller.length - 1].yil);
   };
 
+  // Kaynak kartı ile levha aynı yeri kullanır: biri açılınca öteki kapanır
+  const kartAc = () => {
+    setLevha(null);
+    setKart(true);
+  };
+  const levhaAc = (l: Levha) => {
+    setKart(false);
+    setLevha(l);
+    if (halAt(yapi, l.yil) >= 0) setYil(l.yil);
+    motor.current?.bak(l.bakis, l.egim);
+  };
+  const yapiLevhalari = levhalar(yapi.id);
+  const acikLevha = levha && levha.yapi === yapi.id ? yapiLevhalari.find((l) => l.img === levha.img) ?? null : null;
+
   useEffect(() => {
     secRef.current = (id: string) => {
       if (id !== yapi.id) yapiSec(id);
-      setKart(true);
+      kartAc();
     };
   });
 
@@ -201,7 +224,7 @@ export function Vitrin() {
                 </option>
               ))}
             </select>
-            <button type="button" className="t3-btn" disabled={!card} aria-expanded={kart} onClick={() => setKart((v) => !v)}>
+            <button type="button" className="t3-btn" disabled={!card} aria-expanded={kart} onClick={() => (kart ? setKart(false) : kartAc())}>
               <Info aria-hidden className="h-4 w-4" />
               <span>Kaynak kartı</span>
             </button>
@@ -256,6 +279,15 @@ export function Vitrin() {
               </button>
             ) : null;
           })}
+          {yapiLevhalari.map((l) => {
+            const acik = acikLevha?.img === l.img;
+            return (
+              <button key={l.img} type="button" className="t3v-eslik" aria-pressed={acik} onClick={() => (acik ? setLevha(null) : levhaAc(l))}>
+                <ImageIcon aria-hidden className="h-4 w-4" />
+                {acik ? 'Fotoğrafı kapat' : `Fotoğrafla karşılaştır (${l.gorsel.year})`}
+              </button>
+            );
+          })}
           {bilgi ? (
             <p className="t3v-not">
               {bilgi.triangles.toLocaleString('tr-TR')} üçgen · {uzak ? 'uzak' : 'yakın'} ayrıntı · {bilgi.backend}
@@ -263,6 +295,28 @@ export function Vitrin() {
           ) : null}
         </section>
 
+        {acikLevha ? (
+          <figure ref={levhaRef} className="t3v-levha" aria-label="Karşılaştırma fotoğrafı">
+            <button type="button" className="t3-close" aria-label="Fotoğrafı kapat" onClick={() => setLevha(null)}>
+              <X aria-hidden className="h-5 w-5" />
+            </button>
+            <picture>
+              <source type="image/avif" srcSet={acikLevha.gorsel.sizes.map((x) => `/tarih/img/${acikLevha.img}-${x}.avif ${x}w`).join(', ')} sizes="(min-width: 768px) 460px, 100vw" />
+              <img src={`/tarih/img/${acikLevha.img}-960.webp`} alt={acikLevha.gorsel.alt} width={acikLevha.gorsel.w} height={acikLevha.gorsel.h} decoding="async" />
+            </picture>
+            <figcaption>
+              <span>{acikLevha.not}</span>
+              <small>
+                {acikLevha.gorsel.by}, {acikLevha.gorsel.year} · {acikLevha.gorsel.lic} ·{' '}
+                <a href={commonsSayfasi(acikLevha.gorsel.file)} target="_blank" rel="noreferrer">
+                  Commons
+                  <ExternalLink aria-hidden className="ml-0.5 inline h-3 w-3" />
+                </a>
+              </small>
+              <small>Model aynı yıla ve fotoğrafçının baktığı yöne çevrildi; çevirip yakından bakabilirsiniz.</small>
+            </figcaption>
+          </figure>
+        ) : null}
         {kart && card ? <KaynakKarti card={card} sources={HAL_KAYNAKLARI} onClose={() => setKart(false)} odakla={false} /> : null}
       </div>
 
@@ -280,7 +334,7 @@ export function Vitrin() {
                     onClick={() => {
                       setYapi(y);
                       setYil(h.yil);
-                      setKart(true);
+                      kartAc();
                       stage.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
                     }}
                   >

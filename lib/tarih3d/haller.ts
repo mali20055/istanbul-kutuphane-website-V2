@@ -102,6 +102,8 @@ export type YapiTanim = {
    * yapıdır; şehir sahnesinde iki kez çizilmesin diye forumun kütlesine katılmaz).
    */
   eslik?: string[];
+  /** Vitrin kamerasının yapıya baktığı yön (derece, kuzeyden saat yönünde); verilmezse 205. Uzun yapılar yandan görünsün. */
+  kamera?: number;
 };
 
 const BUGUN = 2026;
@@ -666,6 +668,7 @@ const HIPODROM: YapiTanim = {
 
 const RUMELI: YapiTanim = {
   id: 'rumelihisari',
+  kamera: 140, // denizden
   ad: 'Rumeli Hisarı',
   lat: 41.08513,
   lon: 29.05628,
@@ -761,6 +764,7 @@ const topkapiBoy: Claim = { aspect: 'yükseklik', level: 'temsilî', sources: ['
 
 const TOPKAPI: YapiTanim = {
   id: 'topkapi',
+  kamera: 150, // Marmara yanından, ekseni yandan
   ad: 'Topkapı Sarayı',
   // yerel köken Bab-ı Hümayun; eksen Sarayburnu'na doğru
   lat: 41.0093,
@@ -809,6 +813,7 @@ const TOPKAPI: YapiTanim = {
 
 const DOLMABAHCE: YapiTanim = {
   id: 'dolmabahce',
+  kamera: 150, // denizden
   ad: 'Dolmabahçe Sarayı',
   lat: 41.0391,
   lon: 29.0005,
