@@ -1,5 +1,5 @@
 # Araştırma durumu
-Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 07:20
+Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 07:25
 
 Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 
@@ -26,12 +26,12 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 18 | araclar-matrisi | ✅ | sentez 01–19; 10 tablo, A/B/C araç setleri |
 | 19 | yeni-kesifler | ✅ | 62 kaynak, 36 keşif; Pervititch renk deneyi; adaylar doğrulandı (arXiv, repo, npm) |
 | 20 | riskler-sorular | ✅ | iç kaynaklar 01–19; T1–T12, H1–H7, L1–L10, M1–M5; kararlar S1–S12 |
-| 00 | OZET | ⬜ | |
-| — | PLAN-TASLAGI | 🟡 ilk sürüm (13, 19 gelince gözden geçirilecek) | 20 faz, pilot 1453 |
+| 00 | OZET | ✅ | 10 bulgu, yol, kararlar |
+| — | PLAN-TASLAGI | ✅ | 20 faz (A 1–15, B 16–18, C 19–20), pilot 1453; 13, 19 ve derinlik turu işlendi |
 | — | PLANLAMA-PROMPTU | ✅ ilk sürüm | yalnız Faz 1, karar listesi S1–S12 |
 
 ## Şu an ne yapıyorum
-Tur 2: 08, 09, 10, 11, 12 alt ajanlarla; 01 bende. (Tur 1 sırasında arama kotası doldu ve bazı arşiv siteleri ağ kısıtına takıldı; ağ 20 Ara gece sınırsıza açıldı, tur 1 belgeleri sonra derinlik turunda tamamlanacak.)
+**Bitti** (20 Ara 07:25 UTC; toplam ~8 saat 45 dk). 20 belge + plan taslağı + planlama promptu; tur 1 belgeleri (02, 03, 04, 06, 07) derinlik turundan geçti. Sabah: kullanıcı kararları (S1–S12) ve `PLANLAMA-PROMPTU.md`.
 
 ## Ham notlar
 - Mevcut /tarih ölçümü (yerel üretim sunucusu, 19 Ara): 1440 px yük 1,34 MB, kaydırmayla 7,5 MB (video 3,6 MB, görsel 2,4 MB), ort. ~39 fps, p95 50 ms; 390 px (4× CPU yavaşlatma) yük 1,23 MB, 5,7 MB, ~49 fps, p95 33 ms; LCP ~0,3 s; konsol hatası yok.
