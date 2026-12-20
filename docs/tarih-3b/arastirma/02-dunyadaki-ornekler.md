@@ -83,7 +83,7 @@ gösterdiği. Köşeli parantez = kaynak numarası. “?” = kaynakta yok / do�
 | 24 | **Model of Babylon** · Uppsala Ü. | Babil, çeşitli evreler | Arkeoloji + çivi yazılı metinler | Geliştirmede · ? | ? | ? | Evrelere ayırma | [42] |
 | 25 | **Babylon Reloaded** · Berlin Vorderasiatisches Museum | İştar Kapısı, Tören Yolu | Müze içi 3B tarama turu | Web (2024) · tarayıcı | Kayıt 2023 | Yüksek (tarama) | Bugünkü hâl, canlandırma değil | [43] |
 | 26 | **Virtually Rebuilding Çatalhöyük** · UC Merced/UCSD | Neolitik evler (Bina 24, 17) | Elle modelleme, Unity paketleri ve FBX | İndirilebilir model, VR · ? | Akademik | Orta | Yeniden yapılan evlerin katmanlı dizisi | [44] |
-| 27 | **Ancient Athens 3D** · Dimitris Tsalkanis | Atina MÖ 1600 – MS 1834 (7 dönem) | Elle 3B, ön-render | Web görseller + YouTube videoları · telefonda görüntü | Tek kişi, 2008'den beri; bazı yapılarda Prof. C. Kanellopoulos | Yüksek, tutarlı | “%100 bilinemez” notu; **“yapay zekâ ile üretilmedi”** beyanı | [45][46] |
+| 27 | **Ancient Athens 3D** · Dimitris Tsalkanis | Atina MÖ 1600 – MS 1834 (8 dönem) (20 Ara derinlik turunda düzeltildi: About sayfası doğrudan okundu; dönem listesi 8: Miken, Arkaik, Klasik, Helenistik, Roma, Geç Roma, Orta Çağ 529–1458, Osmanlı 1458–1833; “MÖ 1600 – MS 1834” aralığı sayfanın kendi cümlesi) | Elle 3B, ön-render | Web görseller + YouTube videoları · telefonda görüntü | Tek kişi, 2008'den beri; bazı yapılarda Prof. C. Kanellopoulos | Yüksek, tutarlı | “%100 bilinemez” notu; **“yapay zekâ ile üretilmedi”** beyanı | [45][46] |
 | 28 | **Troya 4D** · İstanbul Bilgi Ü. (Ahmet Denker danışman) | Troya'nın 9 katmanı, MÖ 3000 – MS 500 | **Unreal Engine 5**, Quest 2; dönemler arası geçiş; yapay zekâ karakterler | VR · yok | Öğrenci ekibi; Virtual Archaeology Review'e kabul (yıl çelişiyor) | Orta-yüksek | Karakterler araştırmacıların seçtiği bilgiyle sınırlı | [47][48] |
 | 29 | **Pergamon As It Once Was** · Bilgi Ü. (Denker, Mengilli, Gökdere) | Hellenistik Bergama | AutoCAD, 3ds Max, Blender → Unreal; Character Creator/iClone; Convai ile yapay zekâ rehber | VR · yok | CIPA 2025 | Orta | ? | [49][50] |
 | 30 | **Pudding Lane** · De Montfort Ü. öğrencileri | Londra 1666 (yangın öncesi) | Oyun motoru (motor bu aramada doğrulanmadı) | 3 dk video · video | 6 öğrenci; Off the Map 2013 birincisi | Yüksek (öğrenci işi için) | ? | [66] |
@@ -203,7 +203,7 @@ Mansiyon: **Ubisoft Mirage Bağdat Web uygulaması** (oyun varlığından ücret
 
 | Proje | Kim | Elinde ne var | Lisans / izin durumu | İşbirliği olasılığı ve yolu |
 |---|---|---|---|---|
-| **Byzantium 1200** | Gönüllü proje; metinler © Albrecht Berger; görsellerin sahibi kaynakta açık değil (Tayfun Öner adı aramada eşleşmedi, **doğrulanmadı**) | 1994'ten beri Bizans anıtlarının ön-render görselleri ve videoları; Hipodrom modeli J. Bardill ile | Sitede “COPYRIGHT” sayfası var, içeriği okunamadı (site bu ortamdan erişilemedi). Varsayılan: **telifli, izinsiz kullanılamaz**. Bağlantı vermek serbest | Orta. Fonsuz, gönüllü proje; görsel kullanım izni veya **referans olarak danışmanlık** istenebilir. Önce copyright sayfası okunmalı, sonra hangi görsel ve ne amaçla diye net bir e-posta |
+| **Byzantium 1200** | Gönüllü proje; metinler © Albrecht Berger; görsellerin sahibi “© Byzantium 1200”; projeyi yürüten A. Tayfun Öner (20 Ara derinlik turunda düzeltildi: sitenin giriş metni birinci tekil şahısla yazılmış ve ad vermiyor; APAN arşivindeki *Walking thru Byzantium: Great Palace Region* kaydı Kostenec & Öner, İstanbul 2007, ISBN 978-9944-0994-0-0 olarak yazar adını veriyor) | 1994'ten beri Bizans anıtlarının ön-render görselleri ve videoları; Hipodrom modeli J. Bardill ile | Sitede “COPYRIGHT” sayfası var, içeriği okunamadı (site bu ortamdan erişilemedi). Varsayılan: **telifli, izinsiz kullanılamaz**. Bağlantı vermek serbest (20 Ara derinlik turunda düzeltildi: telif sayfası okundu: “All pictures on this site are © Byzantium 1200”; eğitim amaçlı kullanım, nasıl kullanılacağını anlatan bir e-postayla istenebiliyor; diğer amaçlar için “Services” sayfası (ücretli 4K/Full HD animasyon); izinsiz kullanım mahkemeye taşınıyor; ayrıca malzemenin hiçbir ülke, millet ya da azınlık aleyhine kullanılamayacağı yazıyor) | Orta. Fonsuz, gönüllü proje; görsel kullanım izni veya **referans olarak danışmanlık** istenebilir. Önce copyright sayfası okunmalı, sonra hangi görsel ve ne amaçla diye net bir e-posta |
 | **İstanbul Zaman Makinesi** | Marmara Ü. NSAE, Humanities DataLab; Dr. Fatma Aladağ | Osmanlı gazetelerinden olay verisi (yangın, kaza, ticaret), haritalardan CBS; Eminönü 3B başlangıcı; %93 doğrulukla matbu Osmanlıca okuma | Çıktılar henüz kamuya açık değil; lisans bilinmiyor | **Yüksek ilgi alanı örtüşmesi** (1880–1920 Kostantiniyye dönemi). Kurum bilim/kamu hedefli, belediye ve müzelerle çalışmak istiyor. Yol: humanitiesdatalab.com üzerinden iletişim; veri (bina izleri, yangın kayıtları) için açık lisans sorulmalı |
 | **Constantinople · 1150** | Hugo Sant'Anna, Maurício Mota (GitHub) | Unreal mahalle, three.js tarayıcı oyunu, yarımada çalışması, A–E kanıt notları, Python mimari üreteçleri | **Kök dizinde lisans yok → telif saklı.** Üçüncü taraf varlıklar (Poly Haven, MakeHuman, Freesound) CC0 ve tek tek kayıtlı | Orta-yüksek: aktif, açık depoda, aynı yığın. GitHub üzerinden iletişim; kanıt notlarını bağlantıyla göstermek serbest, kod/varlık için açık izin ya da lisans istenmeli |
 | **Panorama 1453** | İBB (müze); H. Vatandaş ve ekip | Dev panorama resmi, maketler | Telifli sanat eseri | Düşük; görsel kullanımı için müze izni. Sayfada yalnız bağlantı |
@@ -255,6 +255,52 @@ modelimizi kurmak zorundayız. En değerli dış katkı **veri** (Marmara Zaman 
 
 ---
 
+## Derinlik turu (20 Ara 2026)
+
+Dün gece ağ kapalıyken “(*)” kalan İstanbul projeleri ve birkaç önemli örnek bu turda doğrudan sayfa, kaynak kodu
+ya da forumun makine okunur kaydı (Discourse `.json`) üzerinden kontrol edildi. Erişim tarihi hepsi için 2026-12-20.
+
+### Doğrulananlar
+
+| Konu | Ne doğrulandı | Kaynak |
+|---|---|---|
+| Byzantium 1200 | Giriş: “fonsuz proje”, 1994'te Hipodrom'la başlandı, CAD programıyla modellendi, metinler © Albrecht Berger. Ana sayfa: “her anıt 1200'e kadar yapıldığı/değiştirildiği hâliyle, **düzgün bakılmış gibi**”; şehir Altın Kapı'dan Büyük Saray'a **10 karo** hâlinde modellenmiş; Hipodrom Bardill ile 2008–10, Pera Müzesi sergisi (2010) için, “bugüne dek en ayrıntılı Roma sirki”. Telif sayfası okundu (yukarıdaki satırda düzeltildi). İletişim yalnız e-postayla; doğru adres byzantium1200.com. | 7, 8, 86, 87 |
+| Istanbul Time Machine | TMO proje sayfası ve ağa katılım haberi okundu (başlıkta 1880–1920). Projenin kendi sitesi istanbultimemachine.org: “Marmara Üniversitesi tarafından desteklenir”, kapsam “yaklaşık 1880–1940”, ekip Dr. Öğr. Üyesi Fatma Aladağ (yürütücü), Prof. Nicole Kançal-Ferrari, Arif Yasin Kavdır, Reyta Akdeniz, Elif Derin, Mahmut Enes Akten. Hürriyet Daily News: İkdam, Sabah, Tanin, Tercüman-ı Hakikat (1880–1940), matbu Osmanlıcada %93 doğruluk, modelleme Eminönü'nden başlıyor, VR ve oyunlaştırılmış odalar planlı. Habertürk: Eminönü ve Aladağ doğru. Humanities DataLab ana sayfası ITM'yi “Marmara Üniversitesi fonlu” diye listeliyor; sayfada METU, İTÜ, Boğaziçi adları geçiyor. **Yayımlanmış 3B model, veri ya da lisans yok.** | 10–14, 88 |
+| Tenochtitlan görüntüleyicisi | Kod incelendi (retratodetenochtitlan.mx): **three.js r174dev** (`three.core.js`), WebGLRenderer; GLTFLoader + DRACOLoader + KTX2Loader, ayrıntı düzeyli (LOD) karolar, MapControls, CSS2DRenderer etiketleri, güneş konumu için `suncalc`. Örnek dosyalar: arazi `terrain.glb` 229.768 bayt, `metro.glb` 51.600 bayt. Sayfa kendini “sanatçının yorumu” diye niteliyor ve dosyaların “açıkça erişilebilir, indirilebilir” olduğunu söylüyor. Ana sitede görseller CC BY 4.0 (Thomas Kole 2023–2025) ve “1,5 yıllık araştırma” ifadesi doğru. Böylece “three.js yalnız yapımcının etiketine dayanıyor” açık noktası kapandı. | 16, 89 |
+| Ancient Athens 3D | About sayfası okundu: Tsalkanis, 2008'den beri; “%100 doğruluk pratikte imkânsız”; “**hiçbir yeniden yapım yapay zekâyla üretilmedi**”. Dönem sayısı 8 (satırda düzeltildi). | 45 |
+| Yasak Şehir (three.js) | Forum gönderisi (watson_chan, 24 Ekim 2026): three.js r162, 332 bina, 41 girilebilir salon, Blender betikleriyle üretilmiş 6 iç mekân GLB'si (15 m'de yüklenir, 40 m'de boşaltılır), 108 karakter, 24 tur rotası, MIT. | 83 |
+| Selanik Yahudi mirası | Forum gönderisi (DimitriosGkegkas, 3 Nisan 2026): three.js, el çizimi görünüm veren son işlem (post-processing), üç duvarlı projeksiyon, proje adı “Ιώσηπος” (Iosipos), canlı adres map.jct.gr. JNS'deki ~4 milyon € bilgisi bu turda da bakılmadı. | 55, 91 |
+| Palaces Through Time | Forum gönderisi (Glen_Gao, 12 Aralık 2026) ve GitHub deposu okundu: lisans **MIT**; README yapıları “arkeolojik olarak konumu belli”, “metinden çıkarılmış” ve “sanatsal” diye **ayrı ayrı işaretliyor**. Bizim “bilinen / tahmin / temsilî” katmanına doğrudan benzer yeni bir örnek. | 85, 90 |
+
+### Düzeltilenler
+
+- **Ancient Athens 3D** (tablo, satır 27): 7 değil **8 dönem** (Miken … Osmanlı 1458–1833).
+- **Byzantium 1200** (İstanbul projeleri tablosu): görsellerin sahibi “© Byzantium 1200”, projeyi yürüten
+  **A. Tayfun Öner**; telif sayfası okundu, eğitim amaçlı kullanım e-postayla istenebiliyor, ötesi ücretli hizmet.
+
+### Yeni bulunanlar
+
+| Kaynak | Ne işe yarar | Lisans |
+|---|---|---|
+| istanbultimemachine.org | ITM'nin resmî sitesi ve ekip listesi; iletişim için doğru adres | Site; veri yok |
+| retratodetenochtitlan.mx (görüntüleyici) | Hedef mimarimize en yakın çalışan örnek: three.js + Draco/KTX2 sıkıştırma + LOD karoları + güneş konumu; kod okunarak ders çıkarılabilir | Görseller CC BY 4.0; görüntüleyici kodunun lisansı yazılı değil |
+| glengao1222/gongque-millennium-community | Kanıt düzeyini yapı yapı işaretleyen açık kaynaklı three.js saray atlası | MIT |
+| City of Constantine (cityofconstantine.com) | 91 Bizans kalıntısı, her biri bugünkü durumuyla (iyi / zayıf / iz / kayıp) etiketli; ayrıntı belge 03'ün derinlik turunda | Lisans yok |
+| Myles Zhang, *Time-Lapse Evolution of Istanbul's Urban Form* (2025) | Üç dönemli 2B kentsel biçim filmi; yöntem (Archnet planları + QGIS georeferans) belge 03'ün derinlik turunda | Lisans yazılı değil; dosyalar e-postayla |
+
+### Hâlâ açık kalanlar
+
+- `istanbultimemachine.com` bu ortamdan açılmadı; Marmara projesiyle ilişkisi hâlâ doğrulanmadı (resmî site `.org`).
+- ITM'nin motoru, 3B modelin biçimi ve lisansı: sitede yok; ekibe sorulmalı. Dönem çelişkisi sürüyor: TMO 1880–1920,
+  kendi sitesi 1880–1940.
+- **Isometric Istanbul**'un yöntemi, **Yorescape**'in altyapısı, **Virtual Angkor**'un motoru, **Pudding Lane**: bu turda
+  bakılamadı.
+- Esri ve worldhistory.org sayfaları bu ortamdan 403 verdi.
+- Tenochtitlan görüntüleyici kodunun kendi lisansı yazılı değil; kod örnek olarak okunabilir, kopyalanmamalı.
+- Selanik projesi için JNS'deki fon tutarı tek kaynaklı kalıyor.
+
+---
+
 ## Kaynaklar
 
 Hepsine erişim: 2026-12-19. (*) = arama özeti üzerinden; sayfa doğrudan açılamadı ya da açılmadı.
@@ -265,16 +311,16 @@ Hepsine erişim: 2026-12-19. (*) = arama özeti üzerinden; sayfa doğrudan aç�
 4. Smithsonian, 7.000 Roma binası VR. https://www.smithsonianmag.com/smart-news/vr-experience-restores-7000-roman-buildings-monuments-their-former-glory-180970901/ (*)
 5. MakeUseOf, Yorescape kullanımı. https://www.makeuseof.com/how-to-explore-ancient-landmarks-with-yorescape/ (*) — tarayıcıya akış, uygulamalar.
 6. Analysys Mason, Flyover Zone vaka çalışması. https://www.analysysmason.com/research/content/case-studies/flyover-zone-edge-rma04 (*) — bulut altyapısı.
-7. Byzantium 1200, giriş. https://byzantium1200.com/introduction.html (*) — 1994, fonsuz, “bakımlı olsaydı” notu.
-8. Byzantium 1200, Hipodrom. https://byzantium1200.com/hipodrom.html (*) — Bardill ile 2008–10.
+7. Byzantium 1200, giriş. https://byzantium1200.com/introduction.html (doğrulandı 20 Ara) — 1994, fonsuz, “bakımlı olsaydı” notu.
+8. Byzantium 1200, Hipodrom. https://byzantium1200.com/hipodrom.html (doğrulandı 20 Ara) — Bardill ile 2008–10.
 9. Cambridge Elements, The Great Palace. https://www.cambridge.org/core/elements/great-palace/C0312B828AF9296A7BDC99D2ACBCD7C9 (*) — Byzantium1200'ü anıyor.
-10. Time Machine Org., Istanbul Time Machine proje sayfası. https://www.timemachine.eu/ltm-projects/istanbul-time-machine-socio-spatial-and-3d-reconstruction-of-historic-peninsula-neighborhoods-1880-1920/ (*)
-11. Time Machine Org., ağa katılım haberi. https://www.timemachine.eu/istanbul-time-machine-joins-the-tmo-network/ (*)
-12. Hürriyet Daily News, AI reconstructs Ottoman Istanbul. https://www.hurriyetdailynews.com/ai-reconstructs-ottoman-istanbul-through-newspaper-archives-229314 (*) — %93 doğruluk, gazeteler.
-13. Habertürk, Osmanlı İstanbulu'na yapay zekâ dokunuşu. https://www.haberturk.com/gundem/osmanli-istanbulu-na-yapay-zeka-dokunusu-3926540 (*) — Eminönü, Dr. Fatma Aladağ.
-14. Humanities DataLab. https://humanitiesdatalab.com/tr (*) — ODTÜ, İTÜ, Boğaziçi katkısı.
+10. Time Machine Org., Istanbul Time Machine proje sayfası. https://www.timemachine.eu/ltm-projects/istanbul-time-machine-socio-spatial-and-3d-reconstruction-of-historic-peninsula-neighborhoods-1880-1920/ (doğrulandı 20 Ara)
+11. Time Machine Org., ağa katılım haberi. https://www.timemachine.eu/istanbul-time-machine-joins-the-tmo-network/ (doğrulandı 20 Ara)
+12. Hürriyet Daily News, AI reconstructs Ottoman Istanbul. https://www.hurriyetdailynews.com/ai-reconstructs-ottoman-istanbul-through-newspaper-archives-229314 (doğrulandı 20 Ara) — %93 doğruluk, gazeteler.
+13. Habertürk, Osmanlı İstanbulu'na yapay zekâ dokunuşu. https://www.haberturk.com/gundem/osmanli-istanbulu-na-yapay-zeka-dokunusu-3926540 (doğrulandı 20 Ara) — Eminönü, Dr. Fatma Aladağ.
+14. Humanities DataLab. https://humanitiesdatalab.com/tr (doğrulandı 20 Ara) — ODTÜ, İTÜ, Boğaziçi katkısı.
 15. hugosantanna/constantinople (GitHub). https://github.com/hugosantanna/constantinople — **birinci elden okundu**: README, PROJECT_SCOPE, CREDITS, HISTORICAL_SOURCES, Chronicle/package.json.
-16. A Portrait of Tenochtitlan. https://tenochtitlan.thomaskole.nl/ (*)
+16. A Portrait of Tenochtitlan. https://tenochtitlan.thomaskole.nl/ (doğrulandı 20 Ara)
 17. Blender Conference 2024, Kole konuşması. https://conference.blender.org/2024/presentations/1970 (*)
 18. BlenderNation, ücretsiz indirme (Kas 2025). https://www.blendernation.com/2025/11/11/free-download-a-portrait-of-tenochtitlan/ (*)
 19. CGWorld, Tenochtitlan .blend CC BY 4.0. https://cgworld.jp/flashnews/01-202511-Tenochtitlan.html (*)
@@ -303,7 +349,7 @@ Hepsine erişim: 2026-12-19. (*) = arama özeti üzerinden; sayfa doğrudan aç�
 42. Uppsala Ü., Model of Babylon. https://www.uu.se/en/department/archaeology-ancient-history-and-conservation/research/research-projects/model-of-babylon (*)
 43. SMB, Babylon Reloaded (2024). https://www.smb.museum/en/whats-new/detail/babylon-reloaded-3d-virtual-tour-of-the-vorderasiatisches-museum-at-the-pergamonmuseum/ (*)
 44. UCSD Library, Çatalhöyük Bina 24 modeli. https://library.ucsd.edu/dc/object/bb5636413v (*)
-45. Ancient Athens 3D, About. https://ancientathens3d.com/about/ (*)
+45. Ancient Athens 3D, About. https://ancientathens3d.com/about/ (doğrulandı 20 Ara)
 46. Hyperallergic, Ancient Athens 3D. https://hyperallergic.com/542093/ancient-athens-3d/ (*)
 47. GreekReporter (1 Ara 2026), Troy VR. https://greekreporter.com/2026/12/01/virtual-reality-visitors-walk-nine-eras-ancient-troy/ (*) — UE5, Quest 2.
 48. Bilgi Açık Erişim, Intelligent Reality in Cultural Heritage. https://openaccess.bilgi.edu.tr/items/1fad8950-8096-4c8a-a1f8-335832115a23/full (*)
@@ -312,7 +358,7 @@ Hepsine erişim: 2026-12-19. (*) = arama özeti üzerinden; sayfa doğrudan aç�
 52. Panorama 1453, Construction Phase. https://www.panoramikmuze.com/en/construction-phase (*) — 8 sanatçı, 3 yıl, ekip rolleri.
 53. Panorama 1453 History Museum — Wikipedia. https://en.wikipedia.org/wiki/Panorama_1453_History_Museum (*) — açılış 2009, ~10.000 figür.
 54. Habertürk, Ayasofya Tarih ve Deneyim Müzesi (DEM Müzecilik, 58 sanatçı). https://www.haberturk.com/vay-canina-dedirten-yeni-bir-donem-3878659 (*)
-55. three.js forumu, Thessaloniki Jewish Heritage. https://discourse.threejs.org/t/thessaloniki-jewish-heritage-a-3d-interactive-experience/90774 (*) — ve JNS: https://www.jns.org/news/world/eu-backed-josephus-archive-opens-digital-access-to-centuries-of-greek-jewish-history (*)
+55. three.js forumu, Thessaloniki Jewish Heritage. https://discourse.threejs.org/t/thessaloniki-jewish-heritage-a-3d-interactive-experience/90774 (doğrulandı 20 Ara) — ve JNS: https://www.jns.org/news/world/eu-backed-josephus-archive-opens-digital-access-to-centuries-of-greek-jewish-history (*)
 56. Hellenic Cosmos, Hagia Sophia: 1500 Years of History. https://www.hellenic-cosmos.gr/en/tholos-hagia-sophia (*)
 57. 24 Saat, İstanbul'un yapay zekâ destekli dijital maket haritası. https://www.24saatgazetesi.com/istanbulun-yapay-zeka-destekli-dijital-maket-haritasi-yayinlandi (*)
 58. Gazete Oksijen (30 Eki 2026), İstanbul dijital maket. https://gazeteoksijen.com/turkiye/istanbulu-hic-boyle-gormediniz-sehrin-tamami-dijital-bir-makete-donustu-294444 (*)
@@ -340,6 +386,14 @@ Hepsine erişim: 2026-12-19. (*) = arama özeti üzerinden; sayfa doğrudan aç�
 80. Google Arts & Culture, Open Heritage. https://artsandculture.google.com/project/cyark (*)
 81. PC Gamer, Isometric NYC. https://www.pcgamer.com/software/ai/software-engineer-creates-classic-simcity-style-map-of-nyc-and-argues-that-ai-is-good-for-creatives-actually/ (*) — yöntem: Claude Code, Gemini CLI, Qwen-Image-Edit ince ayarı.
 82. Google Research, Kartta Labs. https://research.google/blog/recreating-historical-streetscapes-using-deep-learning-and-crowdsourcing/ (*)
-83. three.js forumu, Procedurally generated Forbidden City. https://discourse.threejs.org/t/procedurally-generated-forbidden-city-full-first-person-walkthrough-zero-external-3d-models/95838 (*)
+83. three.js forumu, Procedurally generated Forbidden City. https://discourse.threejs.org/t/procedurally-generated-forbidden-city-full-first-person-walkthrough-zero-external-3d-models/95838 (doğrulandı 20 Ara)
 84. watsonbkeel/forbidden-city-3d (GitHub). https://github.com/watsonbkeel/forbidden-city-3d — **birinci elden okundu**: LICENSE (MIT), README, package.json.
-85. three.js forumu, Palaces Through Time. https://discourse.threejs.org/t/palaces-through-time-reconstructing-lost-chinese-palaces-with-three-js/98996 (*)
+85. three.js forumu, Palaces Through Time. https://discourse.threejs.org/t/palaces-through-time-reconstructing-lost-chinese-palaces-with-three-js/98996 (doğrulandı 20 Ara)
+
+**Derinlik turu kaynakları (erişim 2026-12-20)**
+86. Byzantium 1200, telif sayfası. https://byzantium1200.com/copyright.html — okundu; ayrıca ana sayfa https://byzantium1200.com/ ve Services sayfası https://byzantium1200.com/services.html
+87. APAN arşivi, Kostenec & Öner, *Walking thru Byzantium: Great Palace Region* (İstanbul 2007). https://archive.apan.gr/en/data/accompanying-item/6991 — okundu; yazar adı.
+88. Istanbul Time Machine resmî sitesi. https://www.istanbultimemachine.org/ ve https://www.istanbultimemachine.org/project — okundu; ayrıca Humanities DataLab ana sayfası https://humanitiesdatalab.com/ — okundu.
+89. A Portrait of Tenochtitlan, etkileşimli görüntüleyici. https://retratodetenochtitlan.mx/ — sayfa ve JavaScript dosyaları okundu (three.js r174dev).
+90. GitHub `glengao1222/gongque-millennium-community`. https://github.com/glengao1222/gongque-millennium-community — LICENSE (MIT) ve README okundu; canlı atlas: https://glengao1222.github.io/gongque-millennium-community/atlas.html
+91. Thessaloniki Jewish Heritage, canlı harita. https://map.jct.gr/ — adres forum gönderisinden; sayfa içeriği bu turda incelenmedi.

@@ -187,7 +187,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
   kıyı durumları K0–K5 GeoJSON [15]; Cplakidas/Sémhur katmanlarının hizalaması (BY-SA, atıf) [03 §Kısaca 2];
   1923– için OSM izleri (ODbL notuyla) ve GEM-15 yükseklikleri [05]. **Hazır olan:** Allmaps'te tarihî yarımadayı kapsayan en az 60 georeferanslı harita var (Necip Bey 1918 1:5.000,
   Guédik-Pacha 1922 1:10.000, Stolpe 1882 1:15.000; çoğu Rumsey koleksiyonundan; görüntü lisansı doğrulanacak);
-  Kauffer, Alman Mavileri ve Pervititch yok [07 derinlik turu]. **İlk iş:** Goad'un Harvard'da hazır
+  Kauffer, Alman Mavileri ve Pervititch yok [07 derinlik turu]. Harvard GeoTIFF'lerinin şartı “yalnız eğitim, ticari değil”: kullanmadan önce
+  şart kullanıcıyla tartılır. Alman Mavileri bina izi vermiyor (evler çizilmemiş, adanın çevresinde gri bant); ev
+  dokusu için Goad ve Pervititch [04 derinlik turu]. **İlk iş:** Goad'un Harvard'da hazır
   georeferanslı sürümü var mı (19'da yalnız arama özeti); yoksa **mapsnap** (Apache-2.0: sokak adı OCR + OSM kavşağı
   + RANSAC) ile yarı otomatik oturtma; Osmanlıca etiketler için Azra-1-Mini (Apache-2.0) denemesi [19 §Kısaca 2–3]. Hepsi `scripts/tarih3d/` altında,
   yeniden üretilebilir; kaynak taramaları depoya girmez, yalnız bizim çıkardığımız vektör.

@@ -7,9 +7,9 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | No | Belge | Durum | Kaynak |
 |---|---|---|---|
 | 01 | mevcut-durum | ✅ | 12 iç + 3 dış kaynak, ölçümlü |
-| 02 | dunyadaki-ornekler | ✅ tur 1 | 89 bağlantı |
-| 03 | kaynaklar-bizans | ✅ tur 1 | 78 bağlantı |
-| 04 | kaynaklar-osmanli | ✅ tur 1 | 77 bağlantı |
+| 02 | dunyadaki-ornekler | ✅ + derinlik | 89 + 6 kaynak; 12 doğrulandı |
+| 03 | kaynaklar-bizans | ✅ + derinlik | 78 + 16 kaynak; 14 doğrulandı, 2 düzeltme |
+| 04 | kaynaklar-osmanli | ✅ + derinlik | 77 + 8 kaynak; 9 doğrulandı, 8 düzeltme notu |
 | 05 | kaynaklar-cumhuriyet | ✅ | 46 kaynak, 4 deney (Overpass, GEM-15, EMODnet, paketleme) |
 | 06 | web-3b-motorlari | ✅ + derinlik | 44 + 7 kaynak; r188 (dev) geçiş notu, WebGPU desteği düzeltildi |
 | 07 | prosedurel-sehir | ✅ + derinlik | 51 + 12 kaynak; Allmaps 60 harita, METU JFA 2018 ölçüleri |

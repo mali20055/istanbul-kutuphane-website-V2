@@ -12,9 +12,11 @@
 
 ## Kısaca
 
-1. **Bina bina doku ancak 1900 civarı için gerçekten kurulabilir.** Goad sigorta planları (1904–06, 1:600),
-   Alman Mavileri (1913–14, 1:1000/1:500) ve Pervititch paftaları (1922–45) parsel ve bina izini, malzemeyi
-   (ahşap/kâgir), kat sayısını, çatıyı, çıkmaları (cumba) gösteriyor. Goad'un Stamboul paftaları ve
+1. **Bina bina doku ancak 1900 civarı için gerçekten kurulabilir.** Goad sigorta planları (1904–06, 1:600) ve
+   Pervititch paftaları (1922–45) parsel ve bina izini, malzemeyi (ahşap/kâgir), kat sayısını, çatıyı, çıkmaları
+   (cumba) gösteriyor; Alman Mavileri (1913–14, 1:1000/1:500) ise sokakları ve kamu/anıt yapılarını ölçülü çiziyor
+   ama evleri tek tek çizmiyor ve malzeme vermiyor (20 Ara derinlik turunda düzeltildi: Dağdelen'in
+   istanbultarihi.ist maddesine göre Mavilerde konutlar adanın çevresinde koyu gri bir bantla gösterilir). Goad'un Stamboul paftaları ve
    Pervititch'in ~175 paftası **kamu malı** olarak Commons'ta, yüksek çözünürlükte (6.000–8.000 px) duruyor.
 2. **18. yüzyıl için iskelet var, ev yok.** Kauffer–Lechevalier planı (1776, düzeltilmiş 1786) şehrin ilk
    ölçümlü planı; ana yollar, mahalle adaları, simge yapılar güvenilir. Tek tek evler yok. BnF taraması
@@ -23,7 +25,7 @@
    Lorichs panoraması (1559, 11,4 m, 21 levha) Galata'dan bakan gerçek bir gözlem; Matrakçı'nın 1537 minyatürü
    “topolojik olarak doğru, ölçek olarak bozuk” (akademik ölçüm). Ölçülü plan yok.
 4. **Hazır georeferanslı (haritaya oturtulmuş) katmanlar var ama azdır:** Harvard Harita Koleksiyonu 1821, 1853,
-   1882 (Stolpe) ve 1922 planlarını GeoTIFF olarak yayımlıyor; Istanbul Urban Database Pervititch ve hava
+   1882 (Stolpe) ve 1922 planlarını GeoTIFF olarak yayımlıyor, ama kullanım şartı “yalnız eğitim amaçlı, ticari olmayan” (20 Ara derinlik turunda düzeltildi: Harvard'ın OpenGeoMetadata kayıtları okundu; dosyalar bu ortamdan indirilemedi, 403); Istanbul Urban Database Pervititch ve hava
    fotoğraflarını üst üste koyuyor (lisansı belirsiz). Goad ve Pervititch'i biz kendimiz oturtmalıyız
    (Allmaps/QGIS; birkaç gün iş).
 5. **Fotoğraflar 1850'lerden itibaren 3B için altın değerinde:** LoC'deki II. Abdülhamid albümleri
@@ -62,7 +64,7 @@ sürüm var mı).
 | “Constantinople = Stambol” (Davies/Hellert) | 1853 | şehir | — | Kırım Savaşı dönemi turist/askerî plan. | Harvard GeoTIFF | erişim “Public” (özet) | **✔ Harvard, ED50 UTM 35N** |
 | **Stolpe**, *Plan von Constantinopel mit den Vorstädten…* | 1863 (1:10.000?), 1866, 1880, **1882 (1:15.000)** | Suriçi, Galata–Pera, Üsküdar, Haliç | 1:15.000 (1882) | Osmanlı makamlarının katkısıyla hazırlanmış ayrıntılı sokak planı; **etnik yerleşim alanlarını** gösteriyor (Harvard metaverisi). Sokak ağı güvenilir, bina yok. | UWM taraması Commons **8.654 × 7.008 px** ✔ölçüldü; BnF 1880 baskısı **8.901 × 7.429 px** ✔ölçüldü; SALT; Columbia MCID | kamu malı | **✔ Harvard GeoTIFF (1882)** |
 | **Goad**, *Plan d'assurance de Constantinople* | Vol. I Stamboul Eylül 1904; Vol. II Pera & Galata Aralık 1905; Vol. III Kadıköy Nisan 1906 | Suriçi'nin ticari çekirdeği (Eminönü–Mahmutpaşa–Beyazıt–Sultanahmet; paftalar 1–20), Pera–Galata (24–30, 35–45), Kadıköy (51–64) | **1:600** paftalar, 1:3.600 anahtar planlar (Kadıköy için 1:1.200 diyen kaynak da var) | **Bina bina:** sigorta planı; malzeme renkle, kat sayısı rakamla, parsel/kapı numarası, yangın duvarları (Goad standardı; İstanbul paftalarında bu oturumda görsel kontrol yapılamadı, Commons 429 hatası). Yalnız sigortalanan ticari/yoğun alanlar; Suriçi'nin batısı ve mahalle içleri **yok**. | Commons'ta BnF taramaları, ör. pafta 11 **6.366 × 7.664 px** ✔ölçüldü, Stamboul anahtar planı 6.380 × 7.689 ✔ölçüldü; Archnet'te tam takım; MIT Dome; IFEA envanteri | eser kamu malı (Goad ö. 1910); **MIT Dome taramaları “All rights reserved”**, BnF/Commons taramaları PD | yok (bulunamadı) |
-| **Alman Mavileri** (Deutsches Syndikat für städtebauliche Arbeiten) | 1913–14 | Suriçi'nin tamamı + Eyüp, Beyoğlu, Beşiktaş, Kadıköy, Üsküdar | **1:1000 ve 1:500**, renkli, 66 × 100 cm paftalar | Üçgenleme ağına oturan, **o güne dek en doğru** büyük ölçekli harita; 1925'te kadastronun temeli oldu (istanbultarihi.ist, özet). Bina izi düzeyinde olduğu yaygın biliniyor; bu oturumda pafta görülemedi. | Atatürk Kitaplığı (14.808 harita, 6.000+ dijital; Mavilerin çevrimiçi olup olmadığı **doğrulanamadı**); Dağdelen 2006 İBB kitabı; Bilgi Ü. Silahtarağa Arşivi | Osmanlı devlet eseri, 100 yılı aşkın → kamu malı olması beklenir; **kurumun tarama kullanım koşulu bilinmiyor** | Springer 2024 çalışması georeferans yapmış, veri paylaşımı belirsiz |
+| **Alman Mavileri** (Deutsches Syndikat für städtebauliche Arbeiten) | 1913–14 | Suriçi'nin tamamı + Eyüp, Beyoğlu, Beşiktaş, Kadıköy, Üsküdar | **1:1000 ve 1:500**, renkli, 66 × 100 cm paftalar | Üçgenleme ağına oturan, **o güne dek en doğru** büyük ölçekli harita; 1925'te kadastronun temeli oldu (istanbultarihi.ist). 1:500 paftalarda kamu yapıları, saraylar, camiler, kiliseler, karakollar vb. bütün dış hatları ve ölçüleriyle çizili; **malzeme türü yok, hamamlar ve evler çizilmemiş, konutlar adanın çevresinde 0,5 cm koyu gri bantla gösterilmiş**; 100 m × 100 m koordinat ızgarası var; 1918–21 paftaları 1:2.000 “şehir rehberi” niteliğinde (20 Ara derinlik turunda düzeltildi: önceki metin “bina izi düzeyinde olduğu yaygın biliniyor” diyordu; Dağdelen'in maddesi doğrudan okundu). | Atatürk Kitaplığı (14.808 harita, 6.000+ dijital; Mavilerin çevrimiçi olup olmadığı **doğrulanamadı**); Dağdelen 2006 İBB kitabı; Bilgi Ü. Silahtarağa Arşivi | Osmanlı devlet eseri, 100 yılı aşkın → kamu malı olması beklenir; **kurumun tarama kullanım koşulu bilinmiyor** | Springer 2024 çalışması georeferans yapmış, veri paylaşımı belirsiz |
 | **Necip Bey** haritaları (*İstanbul Rehberi*, Şehremaneti Harita Şubesi) | çizim 1914–18, Viyana Hölzel baskısı 1918 | şehir + Boğaz köyleri (paftalar) | 1:5000 (bir pafta); 1:2000 iddiası **doğrulanmadı** | Osmanlıca adlı, mahalle adlarıyla; sokak/mahalle düzeyi. | SALT'ta pafta pafta (ör. Anadolu sayfiye 1:5000), IRCICA Açık Erişim | kamu malı (beklenir) | yok |
 | **Pervititch**, *Plan cadastral d'assurances* | 1922–45 (243 pafta); Nirven ile 1946–50 devamı | Stamboul (Suriçi'nin büyük kısmı), Beyoğlu, Beşiktaş, Şişli, Kadıköy, Üsküdar | 1:600 büyük plan, 1:2.400 indirgenmiş (dosya adından) | **En zengin bina verisi:** lejandı (aşağıda) yapım türü, kat yüksekliği, duvar/açıklık, çatı ve çıkma (cumba) gösteriyor. 1918 sonrası dokuyu verir (Osmanlı'nın son yılları ve erken Cumhuriyet). | Commons'ta ~175 dosya (Fatih 81, Beyoğlu 26, Beşiktaş 21, Kadıköy 19, Şişli 16, Üsküdar 7) ✔sayıldı; lejand 3.000 × 3.672 px ✔ölçüldü; SALT Pervititch arşivi; Atatürk Kitaplığı kataloğu; 2000 Tarih Vakfı–Axa Oyak kitabı | Pervititch ö. 1945 → kamu malı; **SALT bazı kayıtlarda CC BY-NC-ND 4.0 yazıyor** (taramanın lisansı) | Istanbul Urban Database'de katman olarak var (indirme/lisans belirsiz); Şen 2020 Eminönü'nün dört mahallesini elle CBS'ye aktardı |
 | **Ayverdi**, *19. Asırda İstanbul Haritası* | 1958 (İstanbul Enstitüsü) | Suriçi, mahalle mahalle | paftalar 1:20.000 (bir katalog) | **Bir yeniden kurma** (tarihçinin derlemesi): 19. yy mahalle, cami, mescit, tekke konumları. Birincil kaynak değil ama mahalle adlarını yerine koymak için eşsiz. | IRCICA Açık Erişim (1978 baskısı), SALT pafta çizimleri | **telifli olabilir** (Ayverdi ö. 1984 → 2054'e dek); yalnız başvuru kaynağı | yok |
@@ -119,7 +121,7 @@ noktadan farklı yıllarda çekildiği için **dönem karşılaştırması** iç
 | **Çarşı, bedesten, han** | Kapalı çarşılar ve bedestenler Kapalıçarşı'ya dönüştü; 1660 yangını sonrası Mısır Çarşısı ve Yeni Cami. Goad'un Stamboul paftaları tam bu ticaret bölgesini (Mahmutpaşa, Tahtakale, Çakmakçılar) kapsıyor. | Hanlar (avlulu kâgir bloklar) Goad'dan birebir. |
 | **Yangınlar** | 1633–1698 arası mahalleler 21 kez yandı; **1633 Cibali** (şehrin ~1/5'i, Kâtip Çelebi); **1660** (şehrin ~2/3'ü, 49 saat; sonrası taş saray yapıları, Yeni Cami); 1682–83 (2 ayda 6 büyük yangın, 3.000+ ev); **1756** ve **1782** Cibali (Tarihî Yarımada'nın ~2/3'ü); **1856 Aksaray**; **1865 Hocapaşa** (İBB tablosu: 1.007 bina; yanık alanda ahşap yasaklandı, kâgir teşvik, düz geniş sokaklar); **1870 Pera**; **1912 Sultanahmet**. 1626 ve sonraki fermanlar kâgir istedi ama uygulanmadı. 1918 Fatih–Cibali yangını büyük boşluklar bıraktı (bu oturumda kaynakla **doğrulanmadı**). | Dönüşüm animasyonu: yangın → boşluk → ızgara sokak + kâgir. 1900 kipi ile 1925 Pervititch arasındaki farkın bir kısmı 1918 yangınıdır: Pervititch'i 1900'e taşırken dikkat. |
 | **Nüfus** | 1453: ~45.000; 1477/78 sayımı İstanbul + Galata ~80.000 (16.324 hane); 16. yy ortası ~500.000 (100.000+ hane, ~%60 Müslüman); 18. yy gezgin tahminleri 300.000–700.000; 1885 ~850.000 (Çelik 1986); 1900 ~943.000 (Chandler); 1927 sayımı 794.444. 1477'den sonra tam sayım yok; rakamlar tahmin. | Ev sayısı ≈ hane sayısı / (1–2 hane/ev): 16. yy ortası için **~50–100 bin konut** mertebesi (kaba tahmin, bizim). Telefon bütçesi için bu sayı belirleyici (bkz. 14). |
-| **Renkler** | Kurşun kaplı kubbeler (gri), kiremit çatılar (kızıl), ahşap cephe (boyasız/koyu ya da boya) yaygın anlatı. Gayrimüslim evlerinin koyu renge boyanması kuralı **doğrulanamadı** (yalnız kıyafet renk kuralları belgeli); 18. yy yapı kuralları vaka vaka çıkarıldı (İTÜ JFA 2016). | Renkleri tek kaynağa dayandırmayalım: Preziosi/Allom renkli baskıları + erken renkli fotoğraf (fotokrom) ile kalibre; “temsilî” etiketi. |
+| **Renkler** | Kurşun kaplı kubbeler (gri), kiremit çatılar (kızıl), ahşap cephe (boyasız/koyu ya da boya) yaygın anlatı. Gayrimüslim evlerinin koyu renge boyanması kuralı **ikincil kaynakta belgeli**: III. Selim gayrimüslimlere evlerini siyaha boyamalarını, Müslümanlara siyaha boyamamalarını emretmiş (Çokuğraş & Gençer 2016, Bozkurt 1989 s. 19'a dayanarak; D'Ohsson da anıyor); aynı makale bu kuralların **sık çiğnendiğini** ve emirlerin tekrarlandığını yazıyor; birincil ferman metni görülmedi (20 Ara derinlik turunda düzeltildi: önceki metin “doğrulanamadı” diyordu; İTÜ A|Z makalesi tam metin okundu). 18. yy yapı kuralları vaka vaka çıkarıldı (İTÜ JFA 2016). | Renkleri tek kaynağa dayandırmayalım: Preziosi/Allom renkli baskıları + erken renkli fotoğraf (fotokrom) ile kalibre; “temsilî” etiketi. |
 | **Galata, Tersane, Üsküdar, Eyüp** | Galata surları Fetih sonrası yıkıldı, Frenk topluluğu; Kasımpaşa Tersanesi (Lorichs'te görünür), yılda 40–50 kadırga; Üsküdar'da Sinan'ın Mihrimah (1548) ve Şemsi Paşa (1581) camileri; Eyüp Sultan (1458) ilk cami. Galata Köprüsü: 1845 ahşap dubalı, 1875 demir dubalı (480 m), 1912 iki katlı çelik. | Her dönemin “imza nesnesi”: 1559 tersane + kadırgalar; 1900 köprü + vapurlar + tramvay (atlı 1871, elektrikli 1914). |
 
 ### 5. Sayısallaştırma, CBS ve 3B çalışmaları
@@ -128,7 +130,7 @@ noktadan farklı yıllarda çekildiği için **dönem karşılaştırması** iç
 |---|---|---|---|---|
 | **Istanbul Time Machine** | Marmara Ü. Nüfus ve Sosyal Araştırmalar Enst., Humanities DataLab; 2025–2028; Time Machine ağına katıldı | Tarihî Yarımada mahalleleri 1880–1920, gazeteler (1880–1940) yapay zekâyla işlenip kişiler/yerler/binalar 3B modele bağlanıyor; **ilk alan Eminönü, 1900'ler başı**; VR ve oyunlaştırma planı | Aynı dönem ve aynı alan! İş birliği ya da veri paylaşımı adayı. 3B model henüz yayımlanmadı. | proje sayfası; model kamuya açık değil |
 | **Istanbul Urban Database** | Nil Tuzcu (MIT) vd.; Harvard Mellon Urban Initiative | Pervititch, Osmanlı haritaları (Harvard), hava fotoğrafları; saydamlıkla üst üste bindirme; API olarak dışa aktarım “geliştiriliyor” (özet) | Georeferanslı Pervititch'i görmek; bizim georeferansımızı doğrulamak | istanbulurbandatabase.com; lisans belirsiz |
-| **Harvard Map Collection georasterleri** | Harvard (MIT GeoData üzerinden) | 1821, 1853, 1882 Stolpe, 1922, ~1900 Boğaz: GeoTIFF | **Hemen kullanılabilir** sokak altlığı (1853/1882) | GeoTIFF indirme (özet) |
+| **Harvard Map Collection georasterleri** | Harvard (MIT GeoData üzerinden) | 1821, 1853, 1882 Stolpe, 1922, ~1900 Boğaz: GeoTIFF | **Hemen kullanılabilir** sokak altlığı (1853/1882), ama yalnız eğitim amaçlı ve ticari olmayan kullanım şartıyla | Erişim “Public”, kullanım şartı **“For educational, non-commercial use only”**; indirme adresi hgl.harvard.edu (bu ortamdan 403) (20 Ara derinlik turunda düzeltildi: önceki metinde kullanım şartı yoktu; Harvard'ın OpenGeoMetadata kayıtları okundu) |
 | Şen 2020, *e-Perimetron* 15(3) | — | Eminönü'nün dört mahallesi Pervititch'ten elle CBS'ye; geçmiş–bugün karşılaştırması | Yöntem örneği, malzeme bölütleme | açık erişim |
 | Pervititch + CycleGAN / bölütleme (Estoa dergisi) | — | Pervititch paftalarını “uydu görüntüsü benzeri”ne çeviren karşılıklı dönüşüm, anlamsal bölütleme | Otomatik bina izi çıkarma fikri | açık erişim |
 | Moltke 1836 ↔ Alman Mavisi 1914 doğruluk çalışması (Springer, *Arab. J. Sci. Eng.* 2024) | — | 29 ortak noktayla Helmert/afin, MapAnalyst; Galata Kulesi merkezli üçgenleme (Fransız, 1911) | İki haritanın konum hatası hakkında fikir; hata değerleri bu oturumda okunamadı | yayıncı sitesi |
@@ -240,10 +242,91 @@ Dosyalar: `/tmp/claude-0/s/154294549642/scratchpad/arastirma/a04/` (depoya konma
   açık erişim politikasına bakılmalı.
 - **Istanbul Urban Database** verilerinin indirilebilirliği ve lisansı.
 - **Istanbul Time Machine**'in 3B modelinin biçimi, lisansı, yayın tarihi; iletişim kurmaya değer.
-- **Renkler:** gayrimüslim evlerinin koyu boyanması kuralı (yaygın anlatı) doğrulanamadı → kullanılmamalı.
+- **Renkler:** gayrimüslim evlerinin koyu boyanması kuralı (yaygın anlatı) doğrulanamadı → kullanılmamalı. (20 Ara derinlik turunda düzeltildi: kural ikincil kaynakta belgeli, III. Selim'in siyah boya emri; ama sık çiğnendiği de belgeli. Kullanılacaksa “kural böyleydi, uygulama karışıktı” notuyla ve yalnız 18. yy sonu sahnesinde.)
 - **1918 Fatih–Cibali yangınının** kapsamı bu oturumda kaynakla doğrulanmadı (Cezar 1963 standart kaynak).
 - Arama kotası doldu; SALT'taki Kauffer 1786 kaydının gerçek çözünürlüğü, Harvard GeoTIFF'lerinin indirme
   koşulları ve Archnet Goad takımının lisansı açık kaldı.
+
+---
+
+## Derinlik turu (20 Ara 2026)
+
+Dün geceki oturumda arama kotası dolduğu ve bazı siteler açılmadığı için “(özet)” kalan noktalar bu turda
+doğrudan sayfa, PDF ya da makine okunur kayıt (API, IIIF, OpenGeoMetadata) üzerinden kontrol edildi.
+Erişim tarihi hepsi için 2026-12-20.
+
+### Doğrulananlar
+
+| Konu | Ne doğrulandı | Kaynak |
+|---|---|---|
+| Kauffer planının ölçeği ve ölçümü | Pedley 2012 tam metin okundu: ölçek **yaklaşık 1:17.200**; 1776 ölçümü (Foucherot ile) “yüzeysel olmalı”, Choiseul-Gouffier şehirde bir aydan az kaldı; 1786 ölçümü Aralık 1785 – bahar 1786 (~6 ay), Lechevalier ile, Okmeydanı'nda 800 kulaçlık (toise) taban hattı ve 20 ana istasyon; planda enlem-boylam ağı ve manyetik kuzey yok; 1822'de Choiseul-Gouffier yeniden bastı; BnF Ge A 1212. Böylece Kauffer satırındaki “kesin değer bulunamadı” ve açık kalan “kâğıt ölçeği” sorusu yanıtlandı. | 4, 74 |
+| Goad takımının içeriği | IFEA envanteri okundu: Vol. I Stamboul Eylül 1904, 1/600 (lejant + dizin + 20 pafta, dizin planı 1/3600); Vol. II Péra & Galata Aralık 1905 (24–30 ve 35–45, 18 pafta); Vol. III Kadıköy Nisan 1906 (51–64, 14 pafta); ayrıca Smyrne Haziran 1905 (10 pafta). Belgedeki tarihler ve pafta numaraları doğru. | 25 |
+| Goad'un hak durumu (MIT) | MIT Dome kaydı “All rights reserved”; örnek dosya `258941_sv.jpg` 4,69 MB (Vol. II pafta 25). Commons'taki BnF taramaları kamu malı kalmaya devam ediyor. | 26 |
+| Goad lejandının kapsamı | Dağdelen'in maddesi: Goad lejandı yapım tekniği, duvar türü, renk, çatı, bina yüksekliği gibi bilgileri veriyor; dört cilt (biri İzmir), Stamboul 20, Pera–Galata 19, Kadıköy 15 pafta. Lejandın kendisi görsel olarak hâlâ görülmedi. | 28 |
+| Alman Mavileri | Fransızların Galata Kulesi merkezli üçgenlemesi 1911'de bitti; 1913 Deutsches Syndikat; 1:1000 ve 1:500, 66 × 100 cm renkli; Fransızca yer adları; 100 m ızgara; 1925 kadastro temeli. Evler ve hamamlar çizilmemiş (aşağıda “Düzeltilenler”). | 28 |
+| 1477 sayımı | Mehmet Öz'ün maddesi okundu: İstanbul + Galata **16.324 hane** doğru; 3.667 + 260 = 3.927 dükkân; daha önceki sayım 1455; 262 mahalle. | 59 |
+| 18. yy yapı kuralları | Çokuğraş & Gençer 2016 tam metin okundu: 1719'da gayrimüslim evleri en çok iki kat; 1726'da Müslüman evleri 12 zira (~9 m), gayrimüslim 9 zira; 1817'de 14 / 12 zira; Tanzimat'tan sonra terk edildi; dükkân yüksekliği standart 4 arşın (~3 m), 1761'de ahır 6 zira, fırın 8 zira, değirmenli fırın 10 zira; 1696/1718 kâgir emirleri, 1726/1743 ahşap taraça yasağı, 1795 dükkânlar kâgir olacak, 1796 sur dibine yapı yok (3 m yol). III. Selim'in siyah boya emri (aşağıda). | 63, 75 |
+| Moltke haritası | Kew kaydı okundu: **1:25.000**, 79,5 × 71 cm, II. Mahmud'un emriyle 1836–37, oyma W. Bembe, Berlin, Simon Schropp 1842. 1:100.000 iddiası bu turda hiçbir kaynakta görülmedi. | 14 |
+| Walters Piri Reis | Digital Walters W.658 açıklaması okundu: lisans **CC BY-NC-SA 3.0**. | 10 |
+| Harvard georasterleri | OpenGeoMetadata kayıtları okundu (ayrıntı aşağıdaki tabloda): erişim “Public”, **kullanım şartı “For educational, non-commercial use only.”** | 73 |
+| Pervititch Commons çözünürlüğü | Commons API ile “Pervititch's maps of Istanbul-Fatih” alt kategorisi: **81 dosya**, hepsi BnF Gallica taraması; genişlik medyanı 6.874 px (en büyük 7.532; en küçükler 1.063 px kırpıntı), yükseklik medyanı 7.498 px (en çok 7.645); dosya başına ~9–11 MB. “6.000–8.000 px” ifadesi doğru. | 35, 76 |
+| Istanbul Time Machine | TMO sayfası: süre 2025–2028, kapsam 1880–1920, ağa katılış 4 Mayıs 2026. Projenin kendi sitesi (istanbultimemachine.org) “Marmara Üniversitesi tarafından desteklenir” diyor, kapsamı “yaklaşık 1880–1940” yazıyor; ekip: Dr. Öğr. Üyesi Fatma Aladağ (yürütücü, CBS), Prof. Nicole Kançal-Ferrari (danışman), Arif Yasin Kavdır, Reyta Akdeniz, Elif Derin, Mahmut Enes Akten. Hürriyet Daily News (13 Kasım 2026): İkdam, Sabah, Tanin, Tercüman-ı Hakikat 1880–1940; matbu Osmanlıcada %93 doğruluk; rik'a/nesih modelleri geliştiriliyor; modelleme 1900'lerin başındaki Eminönü'nden başlıyor. Habertürk Eminönü'yü ve Aladağ'ı doğruluyor. **Yayımlanmış 3B model ya da veri yok;** sitede “açık erişim ortamı” deniyor ama indirme bağlantısı yok. | 65, 77, 78 |
+
+Harvard georasterlerinin künyesi (OpenGeoMetadata, `edu.harvard`):
+
+| Kimlik | Harita | Ölçek | Boyut (px) | Not |
+|---|---|---|---|---|
+| `G7434_I8_1882_S86` | Stolpe, Lorentz & Keil, İstanbul 1882 | 1:15.000 | 8.614 × 7.054 | Kapsam 28,9049–29,0539 D, 40,9711–41,0698 K; ED50 UTM 35N |
+| `G7434_I8_1853_D3` | Davies / Hellert, SDUK, İstanbul 1853 | kayıtta “22500000” yazıyor, tutarsız | 5.308 × 4.522 | |
+| `G7434_I8_1922_S6` | Société anonyme ottomane d'études et d'entreprises urbaines / Guédik-Pacha, 1922 | 1:17.500 | 10.979 × 7.559 | |
+| `G7432_B6_1821_F7` | Fried / Artaria, *Plan de Constantinople du Bosphore…* 1821 | 1:50.000 | 7.068 × 9.300 | |
+
+İndirme adresleri `https://hgl.harvard.edu/data/public/<kimlik>.tif` (COG) ve
+`https://mps.lib.harvard.edu/assets/file/hgl:<kimlik>`; ikisi de bu ortamdan **403** verdi, dosya boyutu ve
+gerçek indirme koşulu (oturum açma gerekip gerekmediği) denenemedi.
+
+### Düzeltilenler
+
+- **Alman Mavileri** (Kısaca 1 ve harita tablosu): “bina izi düzeyinde” değil. Kamu ve anıt yapıları dış
+  hatlarıyla çizili, ama **evler ve hamamlar çizilmemiş, malzeme türü yok**; konutlar adanın çevresinde 0,5 cm
+  koyu gri bantla gösterilmiş. Bina bina doku için Goad ve Pervititch kalıyor; Maviler sokak ve ada geometrisi
+  için kontrol haritası.
+- **Renk kuralı** (Renkler satırı ve açık kalanlar): “doğrulanamadı” değil. III. Selim'in gayrimüslim evlerini
+  siyaha boyatma, Müslümanlara siyahı yasaklama emri ikincil kaynakta belgeli (Bozkurt 1989'a dayanarak), ama
+  aynı kaynak bu kuralların sık çiğnendiğini yazıyor. Birincil ferman metni görülmedi.
+- **Harvard georasterleri** (Kısaca 4 ve tablo): kullanım şartı “yalnız eğitim, ticari değil”; önceki metinde
+  bu şart yoktu. Sitemiz ticari değilse kullanılabilir görünüyor, yine de Harvard'a sormak doğru olur.
+- **Kaynak 16 ve 18**: MIT GeoData adresleri “Record not found” veriyor; doğru kimlikler yukarıdaki tabloda.
+
+### Yeni bulunanlar
+
+| Kaynak | Ne işe yarar | Lisans / erişim |
+|---|---|---|
+| *Byzantium in the Sixteenth Century* (Propylaeum 2025, DOI 10.11588/propylaeum.1609) | 1559 kipi için doğrudan: Asutay-Effenberger'in surlar bölümü, Melvani “Approaching Constantinople and Wandering through Ottoman Istanbul”, Niewöhner (Galata Saint-Benoît), de Obaldía (Galata Dominikenleri), Turquois (Hipodrom) | CC BY-SA 4.0 (DataCite kaydı) |
+| Effenberger, “Constantinople / İstanbul: The Early Pictorial Sources” (DOI 10.11588/propylaeum.911.c12064) | Kaynak 12'nin doğrulanabilir adresi; Vavassore/Buondelmonti tarihlemesi bu bölümde | CC BY-SA 4.0 |
+| Harvard OpenGeoMetadata kayıtları | Harvard georasterlerinin kalıcı künyesi; MIT adresleri bozulsa da çalışıyor | Üst veri açık; harita kullanımı eğitim/ticari değil |
+| Çokuğraş & Gençer 2016 (DOI 10.5505/itujfa.2016.54154) | Kat yüksekliği, kâgir zorunluluğu, renk kuralı: 1700–1800 kipinin “kurallar” katmanı | Dergi açık erişim |
+| istanbultimemachine.org ve Humanities DataLab | ITM'nin güncel durumu ve ekip; iletişim için doğru adres | Site; veri yok |
+
+### Hâlâ açık kalanlar
+
+- **SALT'taki Kauffer 1786 ve Pervititch kayıtlarının gerçek çözünürlüğü ve IIIF desteği**: archives.saltresearch.org
+  Cloudflare doğrulaması istiyor; tarayıcı kimliği taklit ederek geçme denemesi bu ortamın güvenlik denetimince
+  engellendi ve yapılmadı. Tarayıcıdan elle bakılmalı ya da alan adına izin verilmeli.
+- **Harvard GeoTIFF'lerinin fiilen indirilmesi** (403); dosya boyutu ve oturum gerekip gerekmediği.
+- **Goad ölçeği**: IFEA 1/600 diyor, Dağdelen'in maddesi “1:3,600 and 1:800” yazıyor; 1/3600 dizin planı olduğu
+  kesin, paftaların 1/600 mü 1/800 mü olduğu için lejant görülmeli.
+- **Alman Mavileri'nin çevrimiçi erişimi**: ataturkkitapligi.ibb.gov.tr ve silahtaragaarsiv.bilgi.edu.tr bu
+  ortamdan açılmadı.
+- **Istanbul Urban Database** (istanbulurbandatabase.com) açılmadı; lisans hâlâ belirsiz.
+- **Leiden Lorck hak beyanı** (“Access Blocked”), **Archnet Goad lisansı** (429 / DNS), **Gallica IIIF** (403),
+  **LoC Abdülhamid sayfası** (403), **BnF Patrimoines partagés** sayfası (404), **İBB İtfaiye** sayfası (açılmadı).
+- **Kaynak 12**'nin adresi (Heidelberg katalog sayfası) bot duvarı yüzünden açılamadı; içerik yukarıdaki DOI'den
+  doğrulanabilir.
+- **1918 Fatih–Cibali yangınının** kapsamı, **Necip Bey 1:2000**, **“Hüseyin Ekrem”** ve **“Pertev”** adları: bu turda
+  da bakılamadı.
+- **ITM kapsamı**: TMO sayfası 1880–1920, projenin kendi sitesi 1880–1940 diyor (gazete taraması 1880–1940, 3B
+  modelleme dönemi belirsiz). Ekiple iletişim önerisi geçerli.
 
 ---
 
@@ -256,31 +339,31 @@ Erişim tarihi hepsi için 2026-12-19. “(özet)” = sayfa bu oturumda açıla
 1. SALT Araştırma, Kauffer *Plan de la ville de Constantinople* 1776/1786 kaydı — https://archives.saltresearch.org/handle/123456789/116051 — (özet) 1776 ölçüm, 1786 düzeltme; SALT görselleri CC lisansıyla.
 2. Commons, Kauffer 1786, BnF btv1b53027654c — https://commons.wikimedia.org/wiki/File:Plan_de_la_ville_de_Constantinople_et_de_ses_faubourgs,_tant_en_Europe_qu%27en_Asie_-_lev%C3%A9_g%C3%A9om%C3%A9triquement_en_1776_par_Fr._Kauffer_;_v%C3%A9rifi%C3%A9_et_augment%C3%A9_en_1786_par_le_m%C3%AAme_Fr._Kauffer_et_par_M._Le_Chevalier_-_btv1b53027654c.jpg — (API) 8.475 × 6.004 px, PD.
 3. Commons, Kauffer–Lechevalier *Carte de Constantinople*, NLI Eran Laor — https://commons.wikimedia.org/wiki/File:Franz_Kauffer,_Carte_de_Constantinople_(FL33127510_2370302).tif — (API) 15.925 × 11.193 px TIFF, PD.
-4. Pedley, M. (2012) “Enlightenment Cartography at the Sublime Porte: François Kauffer and the Survey of Constantinople”, *Osmanlı Araştırmaları* 39 — https://osmanliarastirmalari.isam.org.tr/dergi/article/view/433 — (özet) ilk “bilimsel” plan, 1776 ölçümünün aceleliği.
+4. Pedley, M. (2012) “Enlightenment Cartography at the Sublime Porte: François Kauffer and the Survey of Constantinople”, *Osmanlı Araştırmaları* 39 — https://osmanliarastirmalari.isam.org.tr/dergi/article/view/433 — (doğrulandı 20 Ara) ilk “bilimsel” plan, 1776 ölçümünün aceleliği.
 5. Columbia MCID, Kauffer & Lechevalier planı — https://mcid.mcah.columbia.edu/historical-images-and-maps/1617_istanbul2016_mapkaufferandlechevalier_hist_001 — (özet) ders görsel koleksiyonu.
 6. TDV İslâm Ansiklopedisi, “Beyân-ı Menâzil-i Sefer-i Irâkeyn” — https://islamansiklopedisi.org.tr/beyan-i-menazil-i-sefer-i-irakeyn — (özet) tek nüsha İ.Ü. TY 5964.
 7. Commons, *Matrakçı Nasuh – İstanbul.jpg* — https://commons.wikimedia.org/wiki/File:Matrak%C3%A7%C4%B1_Nasuh_-_%C4%B0stanbul.jpg — (API) 1.454 × 2.098 px, PD, kaynak zayıf.
 8. Facsimile Finder, Menazilname tıpkıbasımı (İ.Ü. T5964) — https://www.facsimilefinder.com/facsimiles/menazilname-facsimile — (özet) MASA 2015 baskısı.
 9. “A Cartographic Analysis of Matrakci Nasuh's Miniatures” (Erbakan Ü. açık arşiv) — https://acikerisim.erbakan.edu.tr/items/a3385ad8-8c17-46ca-ba19-15c44825ed56 — (özet) topolojik doğruluk iyi, planimetrik zayıf; Google Earth karşılaştırması.
-10. Digital Walters, W.658 *Kitâb-ı Bahriye* açıklaması — https://thedigitalwalters.org/Data/WaltersManuscripts/html/W658/description.html — (özet) 17. yy nüsha, CC BY-NC-SA 3.0.
+10. Digital Walters, W.658 *Kitâb-ı Bahriye* açıklaması — https://thedigitalwalters.org/Data/WaltersManuscripts/html/W658/description.html — (doğrulandı 20 Ara) 17. yy nüsha, CC BY-NC-SA 3.0.
 11. Commons, Piri Reis İstanbul haritası (Walters W658370B) — https://commons.wikimedia.org/wiki/File:Piri_Reis_-_Map_of_the_City_of_Constantinople_-_Walters_W658370B_-_Full_Page.jpg — (API) 1.235 × 1.800 px.
 12. Effenberger, Vavassore/Buondelmonti incelemesi (Heidelberg Propylaeum) — https://books.ub.uni-heidelberg.de/propylaeum/catalog/view/910/1530/97518 — (özet) ~1530 tarihleme, 1478–81 özgün.
 13. Commons, Braun–Hogenberg *Byzantium nunc Constantinopolis* TIFF (Princeton) — https://commons.wikimedia.org/wiki/File:Byzantium,_nunc_Constantinopolis.tif — (API) 8.000 × 5.875 px, PD.
-14. The National Archives (Kew), Moltke haritası kaydı C3819563 — https://beta.nationalarchives.gov.uk/catalogue/id/C3819563 — (özet) 1836–37, 1:25.000, Berlin 1842.
+14. The National Archives (Kew), Moltke haritası kaydı C3819563 — https://beta.nationalarchives.gov.uk/catalogue/id/C3819563 — (doğrulandı 20 Ara) 1836–37, 1:25.000, Berlin 1842.
 15. “Landmark Base Point Approach… 1836 Moltke and 1914 German Blue”, *Arabian J. Sci. Eng.* 2024 — https://link.springer.com/article/10.1007/s13369-024-09074-7 — (özet) 29 ortak nokta, Helmert/afin.
-16. Harvard georaster, Stolpe 1882 (MIT GeoData) — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:d1358c61c706 — (özet) 1:15.000, etnik yerleşim alanları.
+16. Harvard georaster, Stolpe 1882 (MIT GeoData) — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:d1358c61c706 — (özet) 1:15.000, etnik yerleşim alanları. (20 Ara derinlik turunda düzeltildi: bu MIT adresi “Record not found” veriyor; geçerli kayıt Harvard OpenGeoMetadata `G7434_I8_1882_S86`, bkz. kaynak 73.)
 17. Harvard georaster, İstanbul 1853 — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:b2c0d3a55507 — (özet) ED50 UTM 35N.
-18. Harvard georaster, İstanbul 1922 — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:b7ff6362abc4 — (özet) Plan d'ensemble.
+18. Harvard georaster, İstanbul 1922 — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:b7ff6362abc4 — (özet) Plan d'ensemble. (20 Ara derinlik turunda düzeltildi: bu MIT adresi “Record not found” veriyor; geçerli kayıt Harvard OpenGeoMetadata `G7434_I8_1922_S6`, bkz. kaynak 73.)
 19. Harvard georaster, İstanbul ve Boğaz 1821 — https://geodata.libraries.mit.edu/record/gisogm:edu.harvard:1f3420922813 — (özet) ~1:50.000.
 20. Commons, Stolpe 1880 (BnF) — https://commons.wikimedia.org/wiki/File:Plan_de_Constantinople,_avec_ses_faubourgs,_le_port_et_une_partie_du_Bosphore_-_lev%C3%A9_et_dessin%C3%A9_par_C._Stolpe,_v%C3%A9rifi%C3%A9..._jusqu%27en_1880_-_btv1b530208572.jpg — (API) 8.901 × 7.429 px, PD.
 21. Commons, Stolpe *Plan von Constantinopel* (UWM AGS) — https://commons.wikimedia.org/wiki/File:Plan_von_Constantinopel_mit_den_Vorst%C3%A4dten,_dem_Hafen,_und_einem_Theile_des_Bosporus.jpg — (API) 8.654 × 7.008 px, PD.
 22. Old Maps Online, Stolpe 1863 — https://oldmapsonline.org/en/webs/9141f61d-0de5-4f10-82fa-baf1e8af3e1b — (özet) 1:10.000.
 23. Archnet, Goad *Plan d'Assurance de Constantinople* (tam takım) — https://www.archnet.org/publications/10288 — (özet) 1:600 / 1:3.600; cilt tarihleri ve pafta numaraları.
 24. BnF Patrimoines partagés, “The fire insurance maps of Istanbul by Ch. E. Goad and J. Pervititch” — https://heritage.bnf.fr/bibliothequesorient/en/node/2079 — (özet) Pera–Galata 18 levha.
-25. IFEA, Goad envanteri (PDF) — https://ifea-istanbul.net/wp-content/uploads/2025/04/inventaireGoad.pdf — (özet) Vol. I Eylül 1904, 1/600; Kadıköy 51–64.
-26. MIT Dome, Goad paftaları — https://dome.mit.edu/handle/1721.3/174248 — (özet) “All rights reserved”.
+25. IFEA, Goad envanteri (PDF) — https://ifea-istanbul.net/wp-content/uploads/2025/04/inventaireGoad.pdf — (doğrulandı 20 Ara) Vol. I Eylül 1904, 1/600; Kadıköy 51–64.
+26. MIT Dome, Goad paftaları — https://dome.mit.edu/handle/1721.3/174248 — (doğrulandı 20 Ara) “All rights reserved”.
 27. Commons, Goad Vol. I pafta 11 (Mahmud Paşa) — https://commons.wikimedia.org/wiki/File:11_-_Constantinople_vol._I_Stamboul_-_Quartiers_Mahmoud_Pacha_-_Chas._E._Goad_-_btv1b10100619n.jpg — (API) 6.366 × 7.664 px, PD.
-28. istanbultarihi.ist, “Istanbul in Ottoman Maps” — https://istanbultarihi.ist/398-istanbul-in-ottoman-maps — (özet) Alman Mavileri 1:1000/1:500, 66 × 100 cm, 1925 kadastro temeli.
+28. istanbultarihi.ist, “Istanbul in Ottoman Maps” — https://istanbultarihi.ist/398-istanbul-in-ottoman-maps — (doğrulandı 20 Ara) Alman Mavileri 1:1000/1:500, 66 × 100 cm, 1925 kadastro temeli.
 29. Atatürk Kitaplığı, Harita koleksiyonu — https://ataturkkitapligi.ibb.gov.tr/en/Kitaplik/Koleksiyonlar/Maps/7 — (özet) 14.808 harita, 6.000+ dijital; 1913 Alman şirketi üçgenlemesi.
 30. Dağdelen, İ. (haz.) *Alman Mavileri 1913–1914*, İBB 2006 (DAI Zenon kaydı) — https://zenon.dainst.org/Record/000715831 — kitap kaydı.
 31. Bilgi Ü. Silahtarağa Arşivi, Haritalar — https://silahtaragaarsiv.bilgi.edu.tr/en/maps — (özet) Mavilerin tanımı, BnF iş birliği.
@@ -315,13 +398,13 @@ Erişim tarihi hepsi için 2026-12-19. “(özet)” = sayfa bu oturumda açıla
 56. Wikipedia, “Istanbul during the Ottoman Empire” — https://en.wikipedia.org/wiki/Istanbul_during_the_Ottoman_Empire — nüfus, mahalle, Tersane, yangınlar (1633–1698, 1660, 1782, 1856, 1865, 1870, 1912), Galata Köprüsü, tramvay; Çelik 1986'ya dayanır.
 57. Wikipedia, “Great Fire of 1660” ve “Demographics of Istanbul” — https://en.wikipedia.org/wiki/Great_Fire_of_1660 , https://en.wikipedia.org/wiki/Demographics_of_Istanbul — 1660 yangını; Chandler nüfus tahminleri.
 58. İBB İtfaiyesi, “Fires in Istanbul” — https://itfaiye.ibb.gov.tr/en/fires-in-istanbul.html — (özet) 1865 Hocapaşa 1.007 bina.
-59. istanbultarihi.ist, “The Population of Istanbul from the Conquest to the End of the 18th Century” — https://istanbultarihi.ist/461-the-population-of-istanbul-from-the-conquest-to-the-end-of-the-18th-century — (özet) 1477 sayımı, sonrası tahmin.
+59. istanbultarihi.ist, “The Population of Istanbul from the Conquest to the End of the 18th Century” — https://istanbultarihi.ist/461-the-population-of-istanbul-from-the-conquest-to-the-end-of-the-18th-century — (doğrulandı 20 Ara) 1477 sayımı, sonrası tahmin.
 60. 1865 Hocapaşa yangını ve etkileri (İstanbul 29 Mayıs Ü. tezi) — https://openaccess.29mayis.edu.tr/xmlui/handle/20.500.12723/4547 — (özet) ahşap yasağı, kâgir teşviki; ayrıca Güçlü (CEU 2018) https://www.etd.ceu.edu/2018/guclu_eda.pdf
 61. Wikipedia, “Ottoman architecture” (Houses bölümü) — https://en.wikipedia.org/wiki/Ottoman_architecture — konut tipolojisi (Kuban 2010, Goodwin 1971).
 62. Google Arts & Culture, “Ahşap İstanbul / Wooden İstanbul” — https://artsandculture.google.com/story/4AXh5XGLtMnTKw — (özet) ahşap siluet 20. yy'a dek.
-63. İTÜ A|Z, 18. yy İstanbul yapı düzenlemeleri (Vol. 13 No. 1, 2016) — https://www.az.itu.edu.tr/jfa/article/view/25 — (özet) Müslim/gayrimüslim ayrı kurallar, vaka bazlı.
+63. İTÜ A|Z, 18. yy İstanbul yapı düzenlemeleri (Vol. 13 No. 1, 2016) — https://www.az.itu.edu.tr/jfa/article/view/25 — (doğrulandı 20 Ara) Müslim/gayrimüslim ayrı kurallar, vaka bazlı.
 64. Bekman (2023) “18. Yüzyıl Suriçi Mahallelerinin Tespiti ve Haritalanması (1730–1787)”, *Kadim* — https://dergipark.org.tr/en/pub/kadim/article/1170445 — (özet).
-65. Time Machine Organisation, Istanbul Time Machine projesi — https://www.timemachine.eu/ltm-projects/istanbul-time-machine-socio-spatial-and-3d-reconstruction-of-historic-peninsula-neighborhoods-1880-1920/ — (özet) Marmara Ü., 1880–1920; Hürriyet Daily News haberi: https://www.hurriyetdailynews.com/ai-reconstructs-ottoman-istanbul-through-newspaper-archives-229314
+65. Time Machine Organisation, Istanbul Time Machine projesi — https://www.timemachine.eu/ltm-projects/istanbul-time-machine-socio-spatial-and-3d-reconstruction-of-historic-peninsula-neighborhoods-1880-1920/ — (doğrulandı 20 Ara) Marmara Ü., 1880–1920; Hürriyet Daily News haberi: https://www.hurriyetdailynews.com/ai-reconstructs-ottoman-istanbul-through-newspaper-archives-229314
 66. Istanbul Urban Database — http://www.istanbulurbandatabase.com/ — (özet) Pervititch + Harvard haritaları + hava fotoğrafı katmanları; ayrıca https://www.menalib.de/en/2017/01/istanbul-urban-layers
 67. ISPRS 2019, Süleymaniye külliyesi lazer tarama + VR — https://isprs-archives.copernicus.org/articles/XLII-2-W11/645/2019/ — (özet).
 68. GitHub `1lker/hums-project` — https://github.com/1lker/hums-project — klonlandı ve ölçüldü; MIT lisansı; Pervititch Block 147 → LOD3 glTF/IFC.
@@ -329,3 +412,13 @@ Erişim tarihi hepsi için 2026-12-19. “(özet)” = sayfa bu oturumda açıla
 70. GitHub `allmaps/allmaps` — https://github.com/allmaps/allmaps — IIIF harita georeferans aracı.
 71. GitHub `moravianlibrary/MapAnchor` — https://github.com/moravianlibrary/MapAnchor — klonlandı; etiketten georeferans, Apache-2.0.
 72. SALT hak bilgisi sayfası — https://saltresearch.org/discovery/custom/90GARANTI_INST-90SALT_VU1/html/salt/info_rights_en.html — (özet) her kullanımda kayıttaki künye.
+
+**Derinlik turu kaynakları (erişim 2026-12-20)**
+73. Harvard OpenGeoMetadata, `edu.harvard` Aardvark kayıtları — https://raw.githubusercontent.com/OpenGeoMetadata/edu.harvard/main/ogm-aardvark/G/G7434_I8_1882_S86.json (aynı yolda `G7434_I8_1853_D3`, `G7434_I8_1922_S6`, `G7432_B6_1821_F7`); FGDC: https://raw.githubusercontent.com/harvard-library/harvard-geodata/main/fgdc/G7434_I8_1882_S86.xml — okundu; erişim “Public”, “For educational, non-commercial use only.”
+74. Pedley (2012) tam metin PDF — https://osmanliarastirmalari.isam.org.tr/dergi/tr/article/download/433/437 — okundu; Kauffer ölçeği ~1:17.200, ölçüm ayrıntıları.
+75. Çokuğraş, I., Gençer, C. İ. (2016) “Urban regulations in 18th century Istanbul: Natural disasters and public dispute”, *ITU A|Z* 13(1) 183–193, doi:10.5505/itujfa.2016.54154 — okundu (tam metin PDF).
+76. Commons API, “Jacques Pervititch's maps of Istanbul-Fatih” kategorisi — https://commons.wikimedia.org/wiki/Category:Jacques_Pervititch%27s_maps_of_Istanbul-Fatih — (API) 81 dosya, boyutlar.
+77. Istanbul Time Machine resmî sitesi — https://www.istanbultimemachine.org/ ve https://www.istanbultimemachine.org/project — okundu; Marmara Ü. desteği, ekip, kapsam “c. 1880–1940”. Ayrıca Humanities DataLab: https://humanitiesdatalab.com/
+78. Hürriyet Daily News, “AI reconstructs Ottoman Istanbul through newspaper archives” — https://www.hurriyetdailynews.com/ai-reconstructs-ottoman-istanbul-through-newspaper-archives-229314 — okundu; Habertürk, “Osmanlı İstanbulu'na yapay zeka dokunuşu” — https://www.haberturk.com/gundem/osmanli-istanbulu-na-yapay-zeka-dokunusu-3926540 — okundu.
+79. *Byzantium in the Sixteenth Century*, Propylaeum 2025 — https://doi.org/10.11588/propylaeum.1609 — DataCite kaydı okundu; CC BY-SA 4.0; bölümler: 10.11588/propylaeum.1609.c23174 (Asutay-Effenberger, surlar), .c23183 (Melvani), .c23181 (Niewöhner), .c23182 (de Obaldía), .c23179 (Turquois).
+80. Effenberger, “Constantinople / İstanbul: The Early Pictorial Sources” — https://doi.org/10.11588/propylaeum.911.c12064 — DataCite kaydı; CC BY-SA 4.0.
