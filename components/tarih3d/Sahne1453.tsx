@@ -3,6 +3,7 @@
 // sabit kamera, dokununca kaynak kartı, kalite seviyeleri, ölçüm ve bellek denemesi. 3B açılmazsa (ya da GPU
 // bağlamı kaybolursa) düz harita ve yapı listesi.
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Gauge } from 'lucide-react';
 import { lookOf } from '@/lib/tarih3d/kanit';
 import { sahneAl } from '@/lib/tarih3d/sahneler';
@@ -292,6 +293,12 @@ export function Sahne1453() {
       <details className="t3-list">
         <summary>Sahnedeki yapılar ve kaynakları</summary>
         <p>Maketteki her şeyin bir kaynak kartı var. Maketin üstünde bir yapıya dokunmak da kartını açar.</p>
+        <p>
+          Simge yapıların dönem dönem hâlleri:{' '}
+          <Link href="/panel/tarih-3b/vitrin" className="underline underline-offset-4">
+            Yapı vitrini
+          </Link>
+        </p>
         <ul>
           {LISTE.map((id) => (
             <li key={id}>

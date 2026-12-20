@@ -1,0 +1,281 @@
+'use client';
+// /panel/tarih-3b/vitrin: yapı vitrini (Faz 4, K-64). Simge yapılar tek tek, kaide üstünde; yıl kaydırıcısı yapının o
+// yıldaki hâlini gösterir, her hâlin kaynak kartı var. Yakın / uzak ayrıntı düğmesi kiti iki ayrıntıda gösterir.
+// 3B açılmazsa hâller ve kartları yine okunur.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { lookOf, overall } from '@/lib/tarih3d/kanit';
+import { HAL_KAYNAKLARI, YAPILAR, halAt, halKarti, halKutlesi, yapiAl, yapiKutusu, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import type { VitrinBilgi, VitrinMotor } from './vitrinMotor';
+import { KaynakKarti, LOOK_ADI } from './parcalar';
+import './tarih3d.css';
+
+type Durum = { phase: 'yukleniyor' } | { phase: 'hazir' } | { phase: 'hata'; why: string };
+
+const BUGUN = 2026;
+const sonYil = (y: YapiTanim) => y.son ?? BUGUN;
+
+function ilkDurum(): { yapi: YapiTanim; yil: number; uzak: boolean; gl: boolean } {
+  const p = new URLSearchParams(window.location.search);
+  const yapi = yapiAl(p.get('yapi') ?? '') ?? YAPILAR[0];
+  const y = Number(p.get('yil'));
+  const yil = Number.isFinite(y) && p.get('yil') && halAt(yapi, y) >= 0 ? y : yapi.haller[yapi.haller.length - 1].yil;
+  return { yapi, yil, uzak: p.get('uzak') === '1', gl: p.get('gl') === '1' };
+}
+
+export function Vitrin() {
+  const ilk = useMemo(() => ilkDurum(), []);
+  const host = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const kunye = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const motor = useRef<VitrinMotor | null>(null);
+  const [durum, setDurum] = useState<Durum>({ phase: 'yukleniyor' });
+  const [yapi, setYapi] = useState<YapiTanim>(ilk.yapi);
+  const [yil, setYil] = useState(ilk.yil);
+  const [uzak, setUzak] = useState(ilk.uzak);
+  const [kart, setKart] = useState(false);
+  const [bilgi, setBilgi] = useState<VitrinBilgi | null>(null);
+
+  const i = halAt(yapi, yil);
+  const hal = i >= 0 ? yapi.haller[i] : null;
+  const card = useMemo(() => (i >= 0 ? halKarti(yapi, i) : null), [yapi, i]);
+  const look = card ? lookOf(card) : null;
+  const ilkYil = yapi.haller[0].yil;
+  const son = sonYil(yapi);
+
+  // motor bir kez kurulur
+  useEffect(() => {
+    if (!host.current) return;
+    let alive = true;
+    let m: VitrinMotor | null = null;
+    const el = host.current;
+    (async () => {
+      try {
+        const { VitrinMotor } = await import('./vitrinMotor');
+        m = await VitrinMotor.create({
+          host: el,
+          forceWebGL: ilk.gl,
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onPick: () => setKart(true),
+          onLost: () => alive && setDurum({ phase: 'hata', why: 'GPU bağlamı kayboldu' }),
+        });
+        if (!alive) {
+          m.dispose();
+          return;
+        }
+        motor.current = m;
+        setDurum({ phase: 'hazir' });
+      } catch (e) {
+        console.warn('Yapı vitrini açılamadı:', e);
+        if (alive) setDurum({ phase: 'hata', why: e instanceof Error ? e.message : String(e) });
+      }
+    })();
+    return () => {
+      alive = false;
+      motor.current = null;
+      m?.dispose();
+    };
+  }, [ilk.gl]);
+
+  // hâl, yapı ya da ayrıntı değişince kütleyi yeniden kur
+  useEffect(() => {
+    const m = motor.current;
+    if (durum.phase !== 'hazir' || !m || !card || !look) return;
+    m.goster({ yapiId: yapi.id, bearing: yapi.bearing, geo: halKutlesi(yapi, i, uzak ? 'uzak' : 'yakin'), look, kutu: yapiKutusu(yapi) });
+    setBilgi(m.bilgi());
+  }, [durum.phase, yapi, i, uzak, card, look]);
+
+  // Telefonda başlık üstte, panel altta sahnenin bir kısmını kaplar: kamera aradaki boşluğa kurulur. Geniş ekranda
+  // panel sol altta durur, yapı ortada kalır.
+  useEffect(() => {
+    const m = motor.current;
+    const st = stage.current;
+    if (durum.phase !== 'hazir' || !m || !st || !panel.current || !kunye.current) return;
+    const olc = () => {
+      const s = st.getBoundingClientRect();
+      const p = panel.current!.getBoundingClientRect();
+      const k = kunye.current!.getBoundingClientRect();
+      const genis = p.width > s.width * 0.6;
+      m.bosluk(genis ? k.bottom - s.top + 8 : 0, genis ? s.bottom - p.top + 8 : 0);
+    };
+    olc();
+    const ro = new ResizeObserver(olc);
+    ro.observe(st);
+    ro.observe(panel.current);
+    return () => ro.disconnect();
+  }, [durum.phase]);
+
+  // adres: paylaşılabilir görünüm (Safari replaceState sınırı için gecikmeli)
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const p = new URLSearchParams(window.location.search);
+      p.set('yapi', yapi.id);
+      p.set('yil', String(yil));
+      if (uzak) p.set('uzak', '1');
+      else p.delete('uzak');
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p}`);
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [yapi, yil, uzak]);
+
+  const adim = useCallback(
+    (d: -1 | 1) => {
+      const j = Math.min(yapi.haller.length - 1, Math.max(0, i + d));
+      setYil(yapi.haller[j].yil);
+    },
+    [yapi, i],
+  );
+
+  // ← → hâlden hâle (kaydırıcı ya da seçim kutusu odaktayken onların kendi davranışı geçerli); Escape kartı kapatır
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') return setKart(false);
+      const t = e.target as HTMLElement;
+      if (t.closest('input, select, textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowLeft') adim(-1);
+      else if (e.key === 'ArrowRight') adim(1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [adim]);
+
+  const yapiSec = (id: string) => {
+    const y = yapiAl(id);
+    if (!y) return;
+    setYapi(y);
+    // aynı yılda ayaktaysa yıl kalsın: yapılar aynı yılda karşılaştırılabilsin
+    if (halAt(y, yil) < 0) setYil(y.haller[y.haller.length - 1].yil);
+  };
+
+  const hazir = durum.phase === 'hazir';
+  const pct = (v: number) => ((v - ilkYil) / Math.max(1, son - ilkYil)) * 100;
+
+  return (
+    <div className="t3">
+      <div ref={stage} className="t3-stage" data-ready={hazir || undefined}>
+        <div ref={host} className="t3-canvas" />
+        {durum.phase === 'yukleniyor' ? (
+          <div className="t3-loading" role="status">
+            <span className="t3-spinner" aria-hidden />
+            Vitrin hazırlanıyor…
+          </div>
+        ) : null}
+        {durum.phase === 'hata' ? (
+          <div className="t3v-hata" role="alert">
+            <b>Bu cihaz 3B vitrini açamadı.</b> Hâllerin yılları ve kaynak kartları yine okunabilir.
+            <small>{durum.why}</small>
+          </div>
+        ) : null}
+
+        <header ref={kunye} className="t3-kunye">
+          <p className="t3-eyebrow">Deneme · Yapı vitrini</p>
+          <h1>{yapi.ad}</h1>
+          <p className="t3-line">{hal ? `${yilYaz(hal.yil, hal.yaklasik)} · ${hal.ad}` : 'Bu yılda ayakta değil'}</p>
+        </header>
+
+        <div className="t3-tools">
+          <button type="button" className="t3-btn" aria-pressed={uzak} onClick={() => setUzak((v) => !v)} title="Şehir görünümünde uzaktaki yapılar bu ayrıntıyla çizilir">
+            Uzak ayrıntı
+          </button>
+        </div>
+
+        <section ref={panel} className="t3v-zaman" aria-label="Yapı ve yıl">
+          <div className="t3v-sira">
+            <label className="sr-only" htmlFor="t3v-yapi">
+              Yapı
+            </label>
+            <select id="t3v-yapi" className="t3v-select" value={yapi.id} onChange={(e) => yapiSec(e.target.value)}>
+              {YAPILAR.map((y) => (
+                <option key={y.id} value={y.id}>
+                  {y.ad} ({y.haller.length} hâl)
+                </option>
+              ))}
+            </select>
+            <button type="button" className="t3-btn" disabled={!card} aria-expanded={kart} onClick={() => setKart((v) => !v)}>
+              <Info aria-hidden className="h-4 w-4" />
+              <span>Kaynak kartı</span>
+            </button>
+          </div>
+
+          <div className="t3v-sira">
+            <button type="button" className="t3v-ok" aria-label="Önceki hâl" disabled={i <= 0} onClick={() => adim(-1)}>
+              <ChevronLeft aria-hidden className="h-5 w-5" />
+            </button>
+            <p className="t3v-oku" aria-live="polite">
+              <b>{hal ? yilYaz(hal.yil, hal.yaklasik) : yilYaz(yil)}</b> {hal?.ad ?? 'Yapı yok'}
+              {card && look ? (
+                <small>
+                  <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: {overall(card)} · hâl {i + 1}/{yapi.haller.length}
+                </small>
+              ) : null}
+            </p>
+            <button type="button" className="t3v-ok" aria-label="Sonraki hâl" disabled={i >= yapi.haller.length - 1} onClick={() => adim(1)}>
+              <ChevronRight aria-hidden className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div className="t3v-cetvel">
+            <label className="sr-only" htmlFor="t3v-yil">
+              Yıl
+            </label>
+            <input
+              id="t3v-yil"
+              type="range"
+              min={ilkYil}
+              max={son}
+              step={1}
+              value={Math.min(son, Math.max(ilkYil, yil))}
+              aria-valuetext={hal ? `${yil}: ${hal.ad}` : String(yil)}
+              onChange={(e) => setYil(Number(e.target.value))}
+            />
+            <div className="t3v-isaret" aria-hidden>
+              {yapi.haller.map((h, k) => (
+                <span key={h.yil} style={{ left: `${pct(h.yil)}%` }} data-on={k === i || undefined} />
+              ))}
+            </div>
+            <div className="t3v-uc" aria-hidden>
+              <span>{yilYaz(ilkYil)}</span>
+              <span>{son === BUGUN ? 'günümüz' : son}</span>
+            </div>
+          </div>
+          {bilgi ? (
+            <p className="t3v-not">
+              {bilgi.triangles.toLocaleString('tr-TR')} üçgen · {uzak ? 'uzak' : 'yakın'} ayrıntı · {bilgi.backend}
+            </p>
+          ) : null}
+        </section>
+
+        {kart && card ? <KaynakKarti card={card} sources={HAL_KAYNAKLARI} onClose={() => setKart(false)} odakla={false} /> : null}
+      </div>
+
+      <details className="t3-list">
+        <summary>Bütün yapılar ve hâlleri</summary>
+        <p>Her hâlin bir kaynak kartı var. Ölçüsü bilinmeyen ayrıntılar kartta “güçlü tahmin”, “temsilî” ya da “bilinmiyor” diye yazılı.</p>
+        {YAPILAR.map((y) => (
+          <section key={y.id} className="t3v-liste">
+            <h2>{y.ad}</h2>
+            <ul>
+              {y.haller.map((h, k) => (
+                <li key={h.yil}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYapi(y);
+                      setYil(h.yil);
+                      setKart(true);
+                      stage.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                    }}
+                  >
+                    {yilYaz(h.yil, h.yaklasik)} · {h.ad}
+                  </button>{' '}
+                  <span>· {LOOK_ADI[lookOf(halKarti(y, k))]}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </details>
+    </div>
+  );
+}

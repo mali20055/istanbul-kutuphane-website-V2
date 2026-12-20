@@ -22,6 +22,35 @@ export const M = {
 } as const;
 export type Mat = (typeof M)[keyof typeof M];
 
+// ---------------------------------------------------------------- ayrıntı düzeyi (Faz 4)
+// Uzak plan: kubbe ve silindirlerin dilim sayısı düşer, küçük süsler (pencere payandası, korkuluk) atlanır.
+// Varsayılan 1 (yakın); 1453 sahnesi bu değerle üretilir, değişmez.
+let AYRINTI = 1;
+
+export type Lod = 'yakin' | 'uzak';
+
+/** `f`'yi verilen ayrıntı düzeyinde çalıştırır (iç içe çağrılar güvenli). */
+export function ayrintiyla<T>(lod: Lod, f: () => T): T {
+  const eski = AYRINTI;
+  AYRINTI = lod === 'uzak' ? 0.4 : 1;
+  try {
+    return f();
+  } finally {
+    AYRINTI = eski;
+  }
+}
+
+/** Uzak planda mı (küçük parçaları atlamak için). */
+export function uzakta(): boolean {
+  return AYRINTI < 1;
+}
+
+/** Dilim sayısı: yakında olduğu gibi, uzakta azaltılır ama `min`'in altına inmez (küçük sayılar korunur). */
+export function dilim(n: number, min = 6): number {
+  if (AYRINTI >= 1 || n <= min) return n;
+  return Math.max(min, Math.round(n * AYRINTI));
+}
+
 export function part(g: BufferGeometry, mat: Mat): BufferGeometry {
   let out = g.index ? g.toNonIndexed() : g;
   if (out !== g) g.dispose();
@@ -51,20 +80,22 @@ export function box(w: number, h: number, d: number, mat: Mat): BufferGeometry {
 }
 
 export function prism(r: number, h: number, sides: number, mat: Mat, rTop = r, open = false): BufferGeometry {
-  const g = new CylinderGeometry(rTop, r, h, sides, 1, open);
+  const g = new CylinderGeometry(rTop, r, h, dilim(sides, 8), 1, open);
   g.translate(0, h / 2, 0);
   return part(g, mat);
 }
 
 export function cone(r: number, h: number, sides: number, mat: Mat): BufferGeometry {
-  const g = new ConeGeometry(r, h, sides);
+  const g = new ConeGeometry(r, h, dilim(sides, 8));
   g.translate(0, h / 2, 0);
   return part(g, mat);
 }
 
 /** Kubbe: rise/r oranıyla basık (Ayasofya) ya da yarım küre; isteğe bağlı kasnak; phi < 2π yarım kubbe. */
 export function dome(o: { r: number; rise?: number; seg?: number; rings?: number; phi?: number; phiStart?: number; mat?: Mat; drumH?: number; drumMat?: Mat }): BufferGeometry {
-  const { r, seg = 20, rings = 6, phi = Math.PI * 2, phiStart = 0, mat = M.kursun, drumH = 0, drumMat = M.tugla } = o;
+  const { r, phi = Math.PI * 2, phiStart = 0, mat = M.kursun, drumH = 0, drumMat = M.tugla } = o;
+  const seg = dilim(o.seg ?? 20, phi < Math.PI * 2 ? 5 : 8);
+  const rings = dilim(o.rings ?? 6, 3);
   const rise = o.rise ?? r;
   const pts: Vector2[] = [];
   for (let i = 0; i <= rings; i++) {
