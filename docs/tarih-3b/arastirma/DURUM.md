@@ -27,7 +27,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 19 | yeni-kesifler | ⬜ | |
 | 20 | riskler-sorular | 🟡 ilk taslak (13, 05, 19 gelince güncellenecek) | iç kaynaklar 01–17 |
 | 00 | OZET | ⬜ | |
-| — | PLAN-TASLAGI | ⬜ | |
+| — | PLAN-TASLAGI | 🟡 ilk sürüm (13, 19 gelince gözden geçirilecek) | 20 faz, pilot 1453 |
 | — | PLANLAMA-PROMPTU | ⬜ | |
 
 ## Şu an ne yapıyorum
