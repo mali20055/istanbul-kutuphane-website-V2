@@ -7,12 +7,12 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | No | Belge | Durum | Kaynak |
 |---|---|---|---|
 | 01 | mevcut-durum | ⬜ | |
-| 02 | dunyadaki-ornekler | 🟡 tur 1 | |
-| 03 | kaynaklar-bizans | 🟡 tur 1 | |
-| 04 | kaynaklar-osmanli | 🟡 tur 1 | |
+| 02 | dunyadaki-ornekler | ✅ tur 1 | 89 bağlantı |
+| 03 | kaynaklar-bizans | ✅ tur 1 | 78 bağlantı |
+| 04 | kaynaklar-osmanli | ✅ tur 1 | 77 bağlantı |
 | 05 | kaynaklar-cumhuriyet | ⬜ | |
-| 06 | web-3b-motorlari | 🟡 tur 1 | |
-| 07 | prosedurel-sehir | 🟡 tur 1 | |
+| 06 | web-3b-motorlari | ✅ tur 1 | 44 bağlantı |
+| 07 | prosedurel-sehir | ✅ tur 1 | 51 bağlantı |
 | 08 | simge-yapilar | ⬜ | |
 | 09 | yapay-zeka-3b-uretim | ⬜ | |
 | 10 | noral-gorsellestirme | ⬜ | |
@@ -31,8 +31,10 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | — | PLANLAMA-PROMPTU | ⬜ | |
 
 ## Şu an ne yapıyorum
-Tur 1: 02, 03, 04, 06, 07 alt ajanlarla paralel.
+Tur 2: 08, 09, 10, 11, 12 alt ajanlarla; 01 bende. (Tur 1 sırasında arama kotası doldu ve bazı arşiv siteleri ağ kısıtına takıldı; ağ 20 Ara gece sınırsıza açıldı, tur 1 belgeleri sonra derinlik turunda tamamlanacak.)
 
 ## Ham notlar
+- Mevcut /tarih ölçümü (yerel üretim sunucusu, 19 Ara): 1440 px yük 1,34 MB, kaydırmayla 7,5 MB (video 3,6 MB, görsel 2,4 MB), ort. ~39 fps, p95 50 ms; 390 px (4× CPU yavaşlatma) yük 1,23 MB, 5,7 MB, ~49 fps, p95 33 ms; LCP ~0,3 s; konsol hatası yok.
+- Harita canlı 3B değil: CSS dönüşümlü raster altlık + SVG çizgiler; three.js yalnız ön-render videolarda (scripts/tarih/video).
 
 ## Denemeler
