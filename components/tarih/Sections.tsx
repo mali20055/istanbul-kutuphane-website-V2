@@ -290,6 +290,11 @@ function Credits() {
             Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı. Görsellerin bir kısmı sahneye sığsın diye kırpıldı (Dareios gravürü,
             Yılanlı Sütun çizimi, Sinan minyatürü); özgünleri künyedeki Commons sayfalarında.
           </p>
+          <p className="mt-3">
+            XI. bölümdeki üç boyutlu maket (1453) bir canlandırmadır: arazi aynı Copernicus yükseltisinden, kıyı ve sur çizgileri Sémhur haritasından; anıtlar
+            ve sur içindeki ev dokusu kaynaklara dayanarak kuralla kuruldu. Boyalı yapılar belgeli, alçı renkli olanlar temsilî, saydam olanların biçimi
+            bilinmiyor.
+          </p>
           <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
           <p>
             <i>Anadolu Kavağı</i>: Turku (Nomads of the Silk Road),{' '}

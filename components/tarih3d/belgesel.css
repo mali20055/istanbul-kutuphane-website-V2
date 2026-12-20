@@ -1,0 +1,78 @@
+/* Belgeselde 3B maket katmanı (Faz 3, K-63). Harita katmanının üstünde; hazır olunca solarak gelir. */
+.fmk {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 1.1s var(--ease-silk),
+    visibility 0s 1.1s;
+}
+.fmk[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 1.1s var(--ease-silk),
+    visibility 0s;
+}
+.film-reduced .fmk,
+.film-reduced .fmk[data-on] {
+  transition-duration: 0.25s;
+}
+.fmk-canvas {
+  position: absolute;
+  inset: 0;
+}
+.fmk-canvas canvas {
+  pointer-events: none;
+}
+.fmk-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fmk-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  display: block;
+  padding: 4px 9px 5px;
+  border-radius: 999px;
+  background: rgb(14 10 7 / 0.78);
+  border: 1px solid rgb(217 174 72 / 0.35);
+  color: #f4ead6;
+  font-family: var(--font-caps);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+  will-change: transform;
+}
+.fmk-label[data-kind='isaret'] {
+  border-color: rgb(241 210 122 / 0.6);
+  color: var(--f-gold-bright);
+}
+.fmk-label small {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #d9ccb4;
+}
+.fmk-kunye {
+  position: absolute;
+  margin: 0;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(241 228 204 / 0.82);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  white-space: nowrap;
+}
