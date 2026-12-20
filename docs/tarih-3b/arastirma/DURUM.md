@@ -24,7 +24,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |
 | 17 | lisans-hukuk | ✅ | 50 dış + 8 iç kaynak; risk tablosu, repo/CDN/hiç sınıflaması, mevcut sitede 4 açık |
 | 18 | araclar-matrisi | ✅ ilk sürüm (13, 19 eki bekliyor) | sentez, 01–17 |
-| 19 | yeni-kesifler | ⬜ | |
+| 19 | yeni-kesifler | ✅ | 62 kaynak, 36 keşif; Pervititch renk deneyi; adaylar doğrulandı (arXiv, repo, npm) |
 | 20 | riskler-sorular | 🟡 ilk taslak (13, 05, 19 gelince güncellenecek) | iç kaynaklar 01–17 |
 | 00 | OZET | ⬜ | |
 | — | PLAN-TASLAGI | 🟡 ilk sürüm (13, 19 gelince gözden geçirilecek) | 20 faz, pilot 1453 |
