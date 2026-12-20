@@ -37,7 +37,7 @@ fazlardan sonra özellikle senin bakıp karar vermen gerekir. Süreler kabaca, b
 | Faz | Ne yapılacak | Sen ne göreceksin | Süre |
 |---|---|---|---|
 | **1** ⛳ 🟡 | **Deneme: 1453 şehri.** (ilk sürüm hazır: `/panel/tarih-3b`, rapor `docs/raporlar/tarih-3b-faz-1.md`; telefon ölçümü bekleniyor) Ayrı bir deneme sayfasında (parola arkasında) surlar, Ayasofya, Galata, Haliç zinciri, seyrek mahalleler, gemiler | Telefonda ve bilgisayarda döndürüp bakabileceğin 1453 İstanbul'u. Senden tek ricam: telefonunda açıp ekranda çıkan bir sayıyı bana söylemen | 8–10 gün |
-| **2** | Altyapı: denemeyi bütün bölümlerin kullanacağı sağlam bir motora çevirmek | Aynı şehir, daha hızlı açılır; yapılara dokununca kaynağı çıkar | 5–7 gün |
+| **2** ✅ | Altyapı: denemeyi bütün bölümlerin kullanacağı sağlam bir motora çevirmek (K-62, rapor `docs/raporlar/tarih-3b-faz-2.md`) | Aynı şehir, daha hızlı açılır; yapılara dokununca kaynağı çıkar | 5–7 gün |
 | **3** ⛳ | **Belgesele ilk giriş:** XI. bölüm “Elli üç gün” 3B olur | `/tarih`'te o bölüme gelince harita yerine 1453 şehri; kaydırdıkça kamera zincire, surlara gider | 4–5 gün |
 | **4** | Önemli yapılar kütüphanesi: Ayasofya'nın 8 hâli, camiler, saraylar, kuleler, köprüler | Her yapıyı dönem dönem değişirken gösteren bir vitrin sayfası | 10–15 gün |
 | **5** | Eski haritaları bugünkü haritaya oturtmak (1786, 1882, 1904, 1918…) | Katman katman eski haritalar, kıyıların değişimi | 6–8 gün |

@@ -18,7 +18,15 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   transpilePackages: ['motion'],
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // 3B sahne verileri (K-62): adres içerik özetini taşıdığında (?v=) dosya hiç değişmez, bir yıl önbellekte kalır
+      {
+        source: '/tarih3d/:path*',
+        has: [{ type: 'query', key: 'v' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ];
   },
   // K-26: yönetim sayfaları /panel altına taşındı. Eski adresler (yer imleri, kurulu PWA kısayolu) yönlenir.
   async redirects() {

@@ -1,10 +1,18 @@
-// /tarih 3B pilotu (Faz 1, K-61): kaynak kartı kuralları, koordinat sistemi, şehir üreticisi.
-import { readFileSync } from 'node:fs';
+// /tarih 3B (Faz 1, K-61; Faz 2, K-62): kaynak kartı kuralları, sahne kaydı, koordinat sistemi, kamera reçeteleri,
+// şehir üreticisi, veri sürümleri ve boyut bütçesi.
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { EVIDENCE_ORDER, lookOf, overall, type Card } from '@/lib/tarih3d/kanit';
 import { BOX, Heightfield, WORLD_H, WORLD_W, distToLines, inPolygon, toLatLon, toXZ } from '@/lib/tarih3d/geo';
 import { CAMERAS, CARDS, LABELS, LANDMARKS, SHIPS, SOURCES, YEAR } from '@/lib/tarih3d/sahne1453';
 import { INST_STRIDE, uret, type Lines } from '@/lib/tarih3d/uret';
+import { denetle, yildaMi } from '@/lib/tarih3d/sahne';
+import { SAHNELER } from '@/lib/tarih3d/sahneler';
+import { aradaPoz, konumdanPoz, pozKonum, receteyePoz, ucusSuresi, viewOffset, type Poz } from '@/lib/tarih3d/kamera';
+import { VARLIKLAR } from '@/lib/tarih3d/varliklar';
+import { sahneBoyu, varlikUrl } from '@/lib/tarih3d/varlik';
+import { VIEWS } from '@/lib/tarih/film';
 import { yuzdelik } from '@/components/tarih3d/kalite';
 
 describe('kaynak kartları', () => {
@@ -147,7 +155,7 @@ describe('şehir üreticisi', () => {
     sur_ici: rect(40.995, 28.93, 41.04, 28.988),
     galata_ici: rect(41.019, 28.968, 41.03, 28.982),
   };
-  const run = (density: number) => uret({ heights: new Float32Array(heights), w: W, h: H, lines, density });
+  const run = (density: number) => uret({ sahne: '1453', heights: new Float32Array(heights), w: W, h: H, lines, density });
 
   test('aynı girdi aynı şehri üretir', () => {
     const a = run(0.45);
@@ -157,14 +165,15 @@ describe('şehir üreticisi', () => {
     expect(a.solid.position.length).toBe(b.solid.position.length);
   });
 
-  test('her nesne numarası kartlı bir nesneye çıkar; hayalet yalnız Havariyun', () => {
+  test('her nesne numarası kartlı ve yılı tutan bir nesneye çıkar; hayalet yalnız Havariyun', () => {
     const o = run(0.45);
     const ids = new Set<number>(o.solid.oid);
     for (const id of ids) {
       const obj = o.objects[id - 1];
       expect(obj, String(id)).toBeDefined();
-      expect(CARDS[obj.card], obj.card).toBeDefined();
+      expect(yildaMi(CARDS[obj.card], YEAR), obj.card).toBe(true);
     }
+    expect(o.stats.skipped).toBe(0);
     const ghost = new Set<number>(o.ghost.oid);
     expect([...ghost].map((i) => o.objects[i - 1].card)).toEqual(['havariyun']);
   });
@@ -185,6 +194,126 @@ describe('şehir üreticisi', () => {
     const o = run(0.75);
     expect(o.tents.length).toBeGreaterThan(0);
     for (let i = 0; i < o.tents.length; i += INST_STRIDE) expect(inPolygon(o.tents[i], o.tents[i + 2], lines.sur_ici)).toBe(false);
+  });
+});
+
+describe('sahne kaydı (Faz 2)', () => {
+  test('kayıttaki her sahne denetimden geçer (kartsız ya da dönemsiz nesne yok)', () => {
+    for (const s of Object.values(SAHNELER)) expect(denetle(s), s.id).toEqual([]);
+  });
+
+  test('denetim dönemsiz nesneyi ve bilinmeyen kaynağı yakalar', () => {
+    const s = SAHNELER['1453'];
+    const bozuk = {
+      ...s,
+      cards: { ...s.cards, ayasofya: { ...s.cards.ayasofya, period: { from: 1500, to: 1600 } }, zincir: { ...s.cards.zincir, claims: [{ aspect: 'yer' as const, level: 'belgeli' as const, sources: ['yok'], why: '' }] } },
+    };
+    const sorun = denetle(bozuk);
+    expect(sorun.some((x) => x.includes('ayasofya') && x.includes('1453'))).toBe(true);
+    expect(sorun.some((x) => x.includes('bilinmeyen kaynak yok'))).toBe(true);
+  });
+
+  test('üretici yılı tutmayan yapıyı çizmez', () => {
+    const s = SAHNELER['1453'];
+    const eski = s.cards.galatakulesi;
+    // geçici olarak Galata Kulesi'ni 1500'den sonraya taşı
+    s.cards.galatakulesi = { ...eski, period: { from: 1500, to: 1600 } };
+    try {
+      const W = 16;
+      const H = 14;
+      const empty: Lines = { kara_ic: [], kara_dis: [[[0, 0], [1, 1]]], hendek: [], blakherna: [], deniz: [], galata: [], zincir: [], sur_ici: [[0, 0], [1, 0], [1, 1]], galata_ici: [[0, 0], [1, 0], [1, 1]] };
+      const o = uret({ sahne: '1453', heights: new Float32Array(W * H).fill(20), w: W, h: H, lines: empty, density: 0.1 });
+      expect(o.objects.some((x) => x.card === 'galatakulesi')).toBe(false);
+      expect(o.stats.skipped).toBe(1);
+    } finally {
+      s.cards.galatakulesi = eski;
+    }
+  });
+});
+
+describe('kamera reçeteleri (Faz 2)', () => {
+  const full = { w: 1440, h: 900 };
+  const safe = { x: 640, y: 100, w: 712, h: 688 };
+
+  test('poz ↔ konum birbirinin tersi', () => {
+    const p: Poz = { x: 120, y: 5, z: -340, bearing: 60, elevation: 24, dist: 3300 };
+    const { eye, target } = pozKonum(p);
+    const q = konumdanPoz(eye, target);
+    expect(q.bearing).toBeCloseTo(60, 6);
+    expect(q.elevation).toBeCloseTo(24, 6);
+    expect(q.dist).toBeCloseTo(3300, 4);
+    expect(q.x).toBeCloseTo(120, 6);
+  });
+
+  test('görünüm güvenli alana sığar: geniş görünüm daha uzaktan, dar ekranda daha uzaktan', () => {
+    const halic = receteyePoz({ view: VIEWS.halic }, full, safe, 32);
+    const yarimada = receteyePoz({ view: VIEWS.yarimada }, full, safe, 32);
+    expect(yarimada.dist).toBeGreaterThan(halic.dist);
+    const tel = receteyePoz({ view: VIEWS.halic }, { w: 390, h: 844 }, { x: 14, y: 66, w: 362, h: 410 }, 42);
+    expect(tel.dist).toBeGreaterThan(halic.dist);
+    // hedef görünümün merkezi
+    const [x, z] = toXZ(...VIEWS.halic.c);
+    expect(halic.x).toBeCloseTo(x, 6);
+    expect(halic.z).toBeCloseTo(z, 6);
+  });
+
+  test('izdüşüm kaydırması bakılan noktayı güvenli alanın ortasına taşır', () => {
+    const { ox, oy } = viewOffset(full, safe);
+    // setViewOffset(full, ox, oy): bakılan nokta ekranda (W/2 − ox, H/2 − oy)
+    expect(full.w / 2 - ox).toBe(safe.x + safe.w / 2);
+    expect(full.h / 2 - oy).toBe(safe.y + safe.h / 2);
+  });
+
+  test('uçuş süresi: en çok 2,4 sn, hızla kısalır, İzle beklemesinin %45ini aşmaz', () => {
+    const a = receteyePoz({ view: VIEWS.halic }, full, safe, 32);
+    const b = receteyePoz({ view: VIEWS.yarimada, bearing: 40 }, full, safe, 32);
+    expect(ucusSuresi(a, b)).toBeLessThanOrEqual(2400);
+    expect(ucusSuresi(a, a)).toBe(900);
+    expect(ucusSuresi(a, b, 1.5)).toBeLessThan(ucusSuresi(a, b, 1));
+    expect(ucusSuresi(a, b, 1, 3000)).toBeLessThanOrEqual(1350);
+  });
+
+  test('ara poz: uçlarda tam, yön kısa yoldan döner', () => {
+    const a: Poz = { x: 0, y: 0, z: 0, bearing: 350, elevation: 30, dist: 1000 };
+    const b: Poz = { x: 1000, y: 0, z: 0, bearing: 10, elevation: 50, dist: 4000 };
+    expect(aradaPoz(a, b, 0)).toEqual(a);
+    const e = aradaPoz(a, b, 1);
+    expect(e.x).toBeCloseTo(1000, 6);
+    expect(e.dist).toBeCloseTo(4000, 4);
+    expect(e.bearing).toBeCloseTo(10, 6);
+    const m = aradaPoz(a, b, 0.5);
+    expect(m.bearing < 20 || m.bearing > 340).toBe(true);
+  });
+});
+
+describe('veri sürümleri ve boyut bütçesi (Faz 2)', () => {
+  test('sürüm özetleri diskteki dosyalarla aynı (veri değişince: node scripts/tarih3d/surum.mjs)', () => {
+    const dirs = readdirSync('public/tarih3d').filter((d) => statSync(`public/tarih3d/${d}`).isDirectory());
+    expect(Object.keys(VARLIKLAR).sort()).toEqual(dirs.sort());
+    for (const d of dirs) {
+      const files = readdirSync(`public/tarih3d/${d}`).filter((f) => !/\.(txt|md)$/i.test(f));
+      expect(Object.keys(VARLIKLAR[d]).sort(), d).toEqual(files.sort());
+      for (const f of files) {
+        const buf = readFileSync(`public/tarih3d/${d}/${f}`);
+        expect(VARLIKLAR[d][f].v, `${d}/${f}`).toBe(createHash('sha256').update(buf).digest('hex').slice(0, 10));
+        expect(VARLIKLAR[d][f].bytes).toBe(buf.length);
+      }
+    }
+  });
+
+  test('her sahnenin ilk indirmesi ≤ 1,5 MB, dönem klasörü ≤ 5 MB', () => {
+    for (const s of Object.values(SAHNELER)) {
+      const ilk = sahneBoyu(s.veri.dir, [s.veri.arazi, s.veri.renk, s.veri.cizgiler]);
+      expect(ilk, s.id).toBeGreaterThan(0);
+      expect(ilk, s.id).toBeLessThanOrEqual(1.5 * 1024 * 1024);
+      const hepsi = Object.values(VARLIKLAR[s.veri.dir]).reduce((t, f) => t + f.bytes, 0);
+      expect(hepsi, s.id).toBeLessThanOrEqual(5 * 1024 * 1024);
+    }
+  });
+
+  test('adres içerik özetini taşır', () => {
+    expect(varlikUrl('1453', 'arazi.png')).toBe(`/tarih3d/1453/arazi.png?v=${VARLIKLAR['1453']['arazi.png'].v}`);
+    expect(varlikUrl('1453', 'yok.png')).toBe('/tarih3d/1453/yok.png');
   });
 });
 

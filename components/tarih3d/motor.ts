@@ -1,14 +1,21 @@
-// /tarih 3B motoru (Faz 1, K-61): three/webgpu (WebGPU, yoksa kendiliğinden WebGL2), yalnız gerektiğinde çizim,
-// donmuş gölge, örneklenen evler/ağaçlar/çadırlar, dokununca kaynak kartı, sabit kameralar, 10 sn ölçüm.
+// /tarih 3B motoru (Faz 1, K-61; Faz 2'de kalıcı çekirdek, K-62): three/webgpu (WebGPU, yoksa kendiliğinden
+// WebGL2). Tek tuval, tek bağlam: çizici, kamera, ışıklar ve su kalıcıdır; dönem sahneleri `kur` ile kurulur,
+// `kaldir` ile bütün geometri ve dokularıyla bırakılır (bellek başa döner). Yalnız gerektiğinde çizer; sekme
+// gizliyken ya da sahne görünmezken hiç çizmez. Kamera pozla (hedef, yön, yükseliş, uzaklık) sürülür; belgeselde
+// görünüm metnin örtmediği güvenli alana `setViewOffset` ile oturur. GPU bağlamı kaybolursa sayfa 2B yedeğe döner.
 // Sahne bir maket gibi: koyu odada ceviz kaideye oturmuş arazi; gökyüzü yok.
 import * as T from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EdgesGeometry } from 'three';
 import { Heightfield, WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
-import { INST_STRIDE, renkle, type MeshArrays, type UretOutput } from '@/lib/tarih3d/uret';
+import { INST_STRIDE, renkle, type MeshArrays } from '@/lib/tarih3d/uret';
 import * as K from '@/lib/tarih3d/kit';
-import { CAMERAS, LABELS, type CameraPreset } from '@/lib/tarih3d/sahne1453';
+import { aradaPoz, konumdanPoz, offsetFor, pozKonum, viewOffset, type Kutu, type Poz } from '@/lib/tarih3d/kamera';
+import type { CameraPreset, Label, SahneTanim } from '@/lib/tarih3d/sahne';
 import { SEVIYELER, yuzdelik, type Seviye } from './kalite';
+import type { Yuklenen } from './yukle';
+
+export { offsetFor };
 
 export type Backend = 'WebGPU' | 'WebGL2';
 
@@ -28,17 +35,23 @@ export type MotorBilgi = {
 
 export type OlcumSonucu = { frames: number; p50: number; p95: number; max: number; fps: number; cpuP95: number; seconds: number };
 
+export type BellekSonucu = { once: { geometries: number; textures: number; memMB: number | null }; sonra: { geometries: number; textures: number; memMB: number | null }; tur: number };
+
 export type MotorOpts = {
   host: HTMLElement;
   seviye: Seviye;
   forceWebGL: boolean;
   reducedMotion: boolean;
-  hf: Heightfield;
-  city: UretOutput;
-  renk: ImageBitmap | HTMLImageElement;
-  onPick: (card: string | null) => void;
+  /** Elle döndürme, yakınlaştırma ve dokunarak seçme. Belgeselde kapalı: dokunma ve kaydırma sayfaya aittir. */
+  interactive: boolean;
+  onPick?: (card: string | null) => void;
   onView?: (id: string | null) => void;
+  /** GPU bağlamı kayboldu (sürücü sıfırlandı, bellek bitti): sayfa 2B yedeğe döner. */
+  onLost?: () => void;
 };
+
+/** Ekran etiketi: sahnenin ad etiketleri ya da belgeselin o anki işaretleri. */
+export type Etiket = { key: string; lat: number; lon: number; h: number; level: 1 | 2 };
 
 const BG = 0x0e0a07;
 const WALNUT = 0x4a3020;
@@ -48,14 +61,16 @@ const SUN_AZ = 245;
 const SUN_EL = 24;
 
 const rad = (d: number) => (d * Math.PI) / 180;
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-/** Kameranın hedefe göre yeri: pusula açısı (kuzeyden saat yönü), yükseliş, uzaklık. */
-export function offsetFor(bearing: number, elevation: number, dist: number): [number, number, number] {
-  const b = rad(bearing);
-  const e = rad(elevation);
-  return [Math.cos(e) * Math.sin(b) * dist, Math.sin(e) * dist, -Math.cos(e) * Math.cos(b) * dist];
-}
+type Kurulu = {
+  sahne: SahneTanim;
+  root: T.Group;
+  disposables: { dispose(): void }[];
+  pickables: T.Object3D[];
+  cardOf: Map<T.Object3D, string>;
+  objects: { id: string; card: string }[];
+  hf: Heightfield;
+};
 
 function arraysToGeometry(m: MeshArrays): T.BufferGeometry {
   const g = new T.BufferGeometry();
@@ -164,27 +179,33 @@ export class Motor {
   readonly scene = new T.Scene();
   readonly camera = new T.PerspectiveCamera(32, 1, 10, 60000);
   readonly backend: Backend;
-  seviye: Seviye;
-  private controls: OrbitControls;
-  private disposables: { dispose(): void }[] = [];
-  private pickables: T.Object3D[] = [];
-  private cardOf = new Map<T.Object3D, string>();
-  private objects: { id: string; card: string }[];
+  readonly seviye: Seviye;
+  private controls: OrbitControls | null = null;
+  /** Kontrol yokken (belgesel) bakılan nokta. */
+  private target0 = new T.Vector3();
+  private sun: T.DirectionalLight;
+  private kalici: { dispose(): void }[] = [];
+  private kurulu: Kurulu | null = null;
   private ro: ResizeObserver;
   private raf = 0;
   private dirty = true;
   private active = false;
-  private tween: { from: [T.Vector3, T.Vector3]; to: [T.Vector3, T.Vector3]; t0: number; ms: number } | null = null;
-  private labelEls = new Map<number, HTMLElement>();
-  private labelPos = LABELS.map(() => new T.Vector3());
+  private visible = true;
+  private lost = false;
+  private disposed = false;
+  private tween: { from: Poz; to: Poz; t0: number; ms: number; done?: () => void } | null = null;
+  private safe: Kutu | null = null;
+  private labels: Etiket[] = [];
+  private labelEls = new Map<string, HTMLElement>();
+  private labelPos = new Map<string, T.Vector3>();
+  private labelSize = new Map<string, [number, number]>();
+  private blockers: HTMLElement[] = [];
   private down: { x: number; y: number; t: number } | null = null;
   private frameTimes: number[] = [];
   private lastFrame = 0;
-  private measuring: { t0: number; seconds: number; deltas: number[]; cpu: number[]; done: (r: OlcumSonucu) => void; start: [T.Vector3, T.Vector3]; bearing: number; elev: number; dist: number; target: T.Vector3 } | null = null;
+  private measuring: { t0: number; seconds: number; deltas: number[]; cpu: number[]; done: (r: OlcumSonucu) => void; start: Poz } | null = null;
   private dprCap: number;
   private lastStats = { triangles: 0, drawCalls: 0 };
-  private labelSize = new Map<number, [number, number]>();
-  private blockers: HTMLElement[] = [];
   onDprDrop?: (dpr: number) => void;
 
   private constructor(
@@ -193,45 +214,48 @@ export class Motor {
   ) {
     this.renderer = renderer;
     this.seviye = opts.seviye;
-    this.objects = opts.city.objects;
     this.backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     this.dprCap = Math.min(window.devicePixelRatio || 1, SEVIYELER[opts.seviye].dpr);
     renderer.setPixelRatio(this.dprCap);
-    opts.host.appendChild(renderer.domElement);
-    renderer.domElement.style.display = 'block';
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    renderer.domElement.style.touchAction = 'none';
-    renderer.domElement.setAttribute('aria-hidden', 'true');
+    const el = renderer.domElement;
+    opts.host.appendChild(el);
+    el.style.display = 'block';
+    el.style.width = '100%';
+    el.style.height = '100%';
+    el.setAttribute('aria-hidden', 'true');
 
-    this.controls = new OrbitControls(this.camera, renderer.domElement);
-    const c = this.controls;
-    c.enableDamping = !opts.reducedMotion;
-    c.dampingFactor = 0.09;
-    c.minDistance = 120;
-    c.maxDistance = 20000;
-    c.maxPolarAngle = rad(84);
-    c.screenSpacePanning = false;
-    c.zoomToCursor = true;
-    c.addEventListener('start', () => {
-      this.tween = null;
-      this.active = true;
-      this.opts.onView?.(null);
-      this.kick();
-    });
-    c.addEventListener('end', () => {
-      this.active = false;
-      this.kick();
-    });
-    c.addEventListener('change', () => this.kick());
+    if (opts.interactive) {
+      el.style.touchAction = 'none';
+      const c = (this.controls = new OrbitControls(this.camera, el));
+      c.enableDamping = !opts.reducedMotion;
+      c.dampingFactor = 0.09;
+      c.minDistance = 120;
+      c.maxDistance = 20000;
+      c.maxPolarAngle = rad(84);
+      c.screenSpacePanning = false;
+      c.zoomToCursor = true;
+      c.addEventListener('start', () => {
+        this.tween = null;
+        this.active = true;
+        this.opts.onView?.(null);
+        this.kick();
+      });
+      c.addEventListener('end', () => {
+        this.active = false;
+        this.kick();
+      });
+      c.addEventListener('change', () => this.kick());
+      el.addEventListener('pointerdown', this.onDown);
+      el.addEventListener('pointerup', this.onUp);
+    } else {
+      el.style.pointerEvents = 'none';
+    }
 
-    this.build();
+    this.sun = this.room();
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(opts.host);
+    document.addEventListener('visibilitychange', this.onVisibility);
     this.resize();
-    renderer.domElement.addEventListener('pointerdown', this.onDown);
-    renderer.domElement.addEventListener('pointerup', this.onUp);
-    this.jump(CAMERAS[0]);
   }
 
   static async create(opts: MotorOpts): Promise<Motor> {
@@ -245,6 +269,13 @@ export class Motor {
       probe.getExtension('WEBGL_lose_context')?.loseContext();
     }
     const renderer = new T.WebGPURenderer({ antialias: spec.antialias, forceWebGL: opts.forceWebGL, powerPreference: 'high-performance' });
+    // bağlam kaybı: three'nin kendi kaydı da kalsın, üstüne sayfaya haber ver
+    let motor: Motor | null = null;
+    const base = renderer.onDeviceLost.bind(renderer);
+    renderer.onDeviceLost = (info: Parameters<typeof base>[0]) => {
+      base(info);
+      motor?.markLost();
+    };
     try {
       await renderer.init();
     } catch (e) {
@@ -255,21 +286,20 @@ export class Motor {
       }
       throw e;
     }
-    return new Motor(renderer, opts);
+    motor = new Motor(renderer, opts);
+    return motor;
   }
 
-  // ------------------------------------------------------------ sahne
+  // ------------------------------------------------------------ oda (kalıcı)
 
-  private build() {
-    const { hf, city, seviye, renk } = this.opts;
-    const spec = SEVIYELER[seviye];
+  /** Arka plan, sis, ışıklar, su: bütün dönemlerde aynı maket odası. */
+  private room(): T.DirectionalLight {
+    const spec = SEVIYELER[this.seviye];
     const s = this.scene;
     s.background = new T.Color(BG);
     // maket karanlık odada: uzak kısımlar odanın karanlığına karışır, kutunun kenarı alçak bakışta sırıtmaz
     s.fog = new T.Fog(BG, 6000, 30000);
-
-    const hemi = new T.HemisphereLight(0xf4ecff, 0x5a4530, 1.35);
-    s.add(hemi);
+    s.add(new T.HemisphereLight(0xf4ecff, 0x5a4530, 1.35));
     const sun = new T.DirectionalLight(0xffe2b8, 2.6);
     const [sx, sy, sz] = offsetFor(SUN_AZ, SUN_EL, 20000);
     sun.position.set(sx, sy, sz);
@@ -285,9 +315,38 @@ export class Motor {
       sun.shadow.camera.updateProjectionMatrix();
       sun.shadow.bias = -0.0004;
       sun.shadow.normalBias = 2.5;
+      // gölge donuk: sahne kurulunca bir kez çizilir (telefonda en pahalı geçiş)
       sun.shadow.autoUpdate = false;
       sun.shadow.needsUpdate = true;
     }
+    const waterGeo = new T.PlaneGeometry(WORLD_W, WORLD_H);
+    waterGeo.rotateX(-Math.PI / 2);
+    const waterMat = new T.MeshLambertNodeMaterial({ color: WATER });
+    const water = new T.Mesh(waterGeo, waterMat);
+    water.receiveShadow = !!spec.shadow;
+    s.add(water);
+    this.kalici.push(waterGeo, waterMat);
+    return sun;
+  }
+
+  // ------------------------------------------------------------ dönem sahnesi
+
+  get sahne(): SahneTanim | null {
+    return this.kurulu?.sahne ?? null;
+  }
+
+  /** Dönem sahnesini kur (öncekini bırakarak). Gölgeler ve gölgelendiriciler ilk kareden önce hazırlanır. */
+  async kur(sahne: SahneTanim, data: Yuklenen): Promise<void> {
+    if (this.disposed) return;
+    this.kaldir();
+    const spec = SEVIYELER[this.seviye];
+    const { hf, city, renk } = data;
+    const root = new T.Group();
+    const k: Kurulu = { sahne, root, disposables: [], pickables: [], cardOf: new Map(), objects: city.objects, hf };
+    const pick = (o: T.Object3D, card: string) => {
+      k.pickables.push(o);
+      k.cardOf.set(o, card);
+    };
 
     // arazi
     const tex = new T.Texture(renk);
@@ -301,19 +360,9 @@ export class Motor {
     landMesh.receiveShadow = true;
     landMesh.castShadow = !!spec.shadow;
     const skirtMat = new T.MeshLambertNodeMaterial({ color: WALNUT, side: T.DoubleSide });
-    const skirtMesh = new T.Mesh(skirt, skirtMat);
-    s.add(landMesh, skirtMesh);
-    this.disposables.push(tex, land, skirt, landMat, skirtMat);
-    this.pick(landMesh, 'arazi');
-
-    // su
-    const waterGeo = new T.PlaneGeometry(WORLD_W, WORLD_H);
-    waterGeo.rotateX(-Math.PI / 2);
-    const waterMat = new T.MeshLambertNodeMaterial({ color: WATER });
-    const water = new T.Mesh(waterGeo, waterMat);
-    water.receiveShadow = !!spec.shadow;
-    s.add(water);
-    this.disposables.push(waterGeo, waterMat);
+    root.add(landMesh, new T.Mesh(skirt, skirtMat));
+    k.disposables.push(tex, land, skirt, landMat, skirtMat);
+    pick(landMesh, 'arazi');
 
     // yapılar, surlar, gemiler
     const solidGeo = arraysToGeometry(city.solid);
@@ -321,9 +370,9 @@ export class Motor {
     const solidMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
     const solid = new T.Mesh(solidGeo, solidMat);
     solid.castShadow = solid.receiveShadow = !!spec.shadow;
-    s.add(solid);
-    this.disposables.push(solidGeo, solidMat);
-    this.pick(solid, '');
+    root.add(solid);
+    k.disposables.push(solidGeo, solidMat);
+    pick(solid, '');
 
     if (city.ghost.position.length) {
       const gGeo = arraysToGeometry(city.ghost);
@@ -334,63 +383,112 @@ export class Motor {
       const eMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
       const edges = new T.LineSegments(eGeo, eMat);
       ghost.renderOrder = edges.renderOrder = 2;
-      s.add(ghost, edges);
-      this.disposables.push(gGeo, gMat, eGeo, eMat);
-      this.pick(ghost, '');
+      root.add(ghost, edges);
+      k.disposables.push(gGeo, gMat, eGeo, eMat);
+      pick(ghost, '');
     }
 
     // örnekler
     const instMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
-    this.disposables.push(instMat);
-    const add = (geo: T.BufferGeometry, data: Float32Array, card: string, tint: (t: number) => number, shadow: boolean) => {
-      if (!data.length) return;
-      const m = instanced(geo, instMat, data, tint);
+    k.disposables.push(instMat);
+    const add = (geo: T.BufferGeometry, arr: Float32Array, card: string, tint: (t: number) => number, shadow: boolean) => {
+      if (!arr.length) {
+        geo.dispose();
+        return;
+      }
+      const m = instanced(geo, instMat, arr, tint);
       m.castShadow = shadow && !!spec.shadow;
       m.receiveShadow = !!spec.shadow;
-      s.add(m);
-      this.disposables.push(geo);
-      this.pick(m, card);
+      root.add(m);
+      k.disposables.push(geo, m);
+      pick(m, card);
     };
     add(renkle(K.evBirim(), 'alci'), city.houses, 'ev', (t) => 0.86 + t * 0.16, true);
     add(renkle(K.serviBirim(), 'alci', { [K.M.ahsap]: 0x9ea58a }), city.cypress, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.agacBirim(), 'alci', { [K.M.ahsap]: 0xb4b99c }), city.trees, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.cadirBirim(), 'alci', { [K.M.cadir]: 0xf0e8d6 }), city.tents, 'ordugah', (t) => 0.9 + t * 0.1, false);
 
-    // etiket konumları
-    LABELS.forEach((l, i) => {
-      const [x, z] = toXZ(l.lat, l.lon);
-      this.labelPos[i].set(x, Math.max(hf.at(x, z), 0) + l.h, z);
-    });
+    this.scene.add(root);
+    this.kurulu = k;
+    this.setLabels(sahne.labels.map(etiketOf));
+    if (this.sun.castShadow) this.sun.shadow.needsUpdate = true;
+    // gölgelendiricileri önceden derle: ilk kare takılmasın
+    try {
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      /* derlenemezse ilk karede derlenir */
+    }
+    this.kick();
   }
 
-  private pick(o: T.Object3D, card: string) {
-    this.pickables.push(o);
-    this.cardOf.set(o, card);
+  /** Sahneyi bırak: bütün geometri, malzeme ve dokular serbest (bellek başa döner). Oda kalır. */
+  kaldir() {
+    const k = this.kurulu;
+    if (!k) return;
+    this.kurulu = null;
+    this.scene.remove(k.root);
+    for (const d of k.disposables) d.dispose();
+    this.labels = [];
+    this.labelPos.clear();
+    this.kick();
   }
 
   // ------------------------------------------------------------ çizim
 
-  /** Bir kare istenir; etkileşim, yumuşatma ya da geçiş sürdükçe döngü kendini sürdürür. */
+  /** Bir kare istenir; etkileşim, yumuşatma ya da uçuş sürdükçe döngü kendini sürdürür. */
   kick() {
     this.dirty = true;
-    if (!this.raf) this.raf = requestAnimationFrame(this.loop);
+    if (!this.raf && this.canDraw()) this.raf = requestAnimationFrame(this.loop);
+  }
+
+  private canDraw() {
+    return this.visible && !this.lost && !this.disposed && document.visibilityState !== 'hidden';
+  }
+
+  /** Sahne görünmezken (belgeselde başka bir an) çizim tamamen durur. */
+  setVisible(on: boolean) {
+    this.visible = on;
+    if (!on) {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+    } else this.kick();
+  }
+
+  private onVisibility = () => {
+    if (document.visibilityState === 'hidden') {
+      cancelAnimationFrame(this.raf);
+      this.raf = 0;
+    } else this.kick();
+  };
+
+  private markLost() {
+    if (this.lost) return;
+    this.lost = true;
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.opts.onLost?.();
+  }
+
+  get target(): T.Vector3 {
+    return this.controls?.target ?? this.target0;
   }
 
   private loop = (now: number) => {
     this.raf = 0;
+    if (!this.canDraw()) return;
     let more = false;
     if (this.measuring) {
       more = this.stepMeasure(now);
     } else if (this.tween) {
-      const k = Math.min(1, (now - this.tween.t0) / this.tween.ms);
-      const e = ease(k);
-      this.camera.position.lerpVectors(this.tween.from[0], this.tween.to[0], e);
-      this.controls.target.lerpVectors(this.tween.from[1], this.tween.to[1], e);
-      this.camera.lookAt(this.controls.target);
-      if (k >= 1) this.tween = null;
+      const tw = this.tween;
+      const k = Math.min(1, (now - tw.t0) / tw.ms);
+      this.applyPoz(aradaPoz(tw.from, tw.to, k));
+      if (k >= 1) {
+        this.tween = null;
+        tw.done?.();
+      }
       more = true;
-      this.dirty = true;
-    } else {
+    } else if (this.controls) {
       const moved = this.controls.update();
       if (moved) this.dirty = true;
       more = this.active || moved;
@@ -404,7 +502,7 @@ export class Motor {
   };
 
   private clamp() {
-    const t = this.controls.target;
+    const t = this.target;
     t.x = Math.min(Math.max(t.x, -WORLD_W / 2), WORLD_W / 2);
     t.z = Math.min(Math.max(t.z, -WORLD_H / 2), WORLD_H / 2);
     t.y = Math.min(Math.max(t.y, 0), 300);
@@ -449,9 +547,40 @@ export class Motor {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.camera.fov = w / h < 1 ? 42 : 32;
+    this.camera.fov = this.fovFor(w, h);
+    this.applyOffset(w, h);
     this.camera.updateProjectionMatrix();
     this.kick();
+  }
+
+  /** Dikey ekranda daha geniş açı (dar ekranda aynı yer kadraja girsin). */
+  fovFor(w: number, h: number): number {
+    return w / h < 1 ? 42 : 32;
+  }
+
+  /** Görünümün sığacağı güvenli alan (tuvale göre piksel). Verilmezse bütün tuval. */
+  setSafe(safe: Kutu | null) {
+    this.safe = safe;
+    const { clientWidth: w, clientHeight: h } = this.opts.host;
+    if (w && h) {
+      this.applyOffset(w, h);
+      this.camera.updateProjectionMatrix();
+    }
+    this.kick();
+  }
+
+  private applyOffset(w: number, h: number) {
+    if (!this.safe) {
+      this.camera.clearViewOffset();
+      return;
+    }
+    const { ox, oy } = viewOffset({ w, h }, this.safe);
+    this.camera.setViewOffset(w, h, ox, oy, w, h);
+  }
+
+  /** Tuvalin boyu (piksel). */
+  size(): { w: number; h: number } {
+    return { w: this.opts.host.clientWidth, h: this.opts.host.clientHeight };
   }
 
   // ------------------------------------------------------------ etiketler
@@ -462,41 +591,65 @@ export class Motor {
     this.kick();
   }
 
-  setLabelEl(i: number, el: HTMLElement | null) {
-    if (el) this.labelEls.set(i, el);
-    else this.labelEls.delete(i);
+  /** Ekranda izlenecek etiketler (sahne kurulunca sahnenin ad etiketleri). */
+  setLabels(list: Etiket[]) {
+    this.labels = list;
+    this.labelPos.clear();
+    const hf = this.kurulu?.hf;
+    for (const l of list) {
+      const [x, z] = toXZ(l.lat, l.lon);
+      this.labelPos.set(l.key, new T.Vector3(x, Math.max(hf ? hf.at(x, z) : 0, 0) + l.h, z));
+    }
+    this.kick();
+  }
+
+  setLabelEl(key: string, el: HTMLElement | null) {
+    if (el) this.labelEls.set(key, el);
+    else {
+      this.labelEls.delete(key);
+      this.labelSize.delete(key);
+    }
     this.kick();
   }
 
   private updateLabels() {
     if (!this.labelEls.size) return;
     const { clientWidth: w, clientHeight: h } = this.opts.host;
-    const dist = this.camera.position.distanceTo(this.controls.target);
+    const dist = this.camera.position.distanceTo(this.target);
     const v = new T.Vector3();
+    const level = new Map(this.labels.map((l) => [l.key, l.level]));
     // önce her zaman görünenler, sonra kameraya yakın olanlar; çakışan etiket gizlenir
-    const order = [...this.labelEls.keys()].sort((a, b) => LABELS[a].level - LABELS[b].level || this.camera.position.distanceTo(this.labelPos[a]) - this.camera.position.distanceTo(this.labelPos[b]));
+    const cam = this.camera.position;
+    const order = [...this.labelEls.keys()].sort((a, b) => (level.get(a) ?? 3) - (level.get(b) ?? 3) || cam.distanceTo(this.labelPos.get(a) ?? cam) - cam.distanceTo(this.labelPos.get(b) ?? cam));
     const hr = this.opts.host.getBoundingClientRect();
     const placed: [number, number, number, number][] = this.blockers.map((b) => {
       const r = b.getBoundingClientRect();
       return [r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top];
     });
-    for (const i of order) {
-      const el = this.labelEls.get(i)!;
-      const l = LABELS[i];
-      v.copy(this.labelPos[i]).project(this.camera);
-      const near = l.level === 1 || dist < 4200;
-      const camDist = this.camera.position.distanceTo(this.labelPos[i]);
-      let show = near && v.z < 1 && Math.abs(v.x) < 1 && v.y < 1 && v.y > -0.8 && camDist < 18000;
-      const x = ((v.x + 1) / 2) * w;
-      const y = ((1 - v.y) / 2) * h;
+    const bounds = this.safe ?? { x: 0, y: 0, w, h };
+    for (const key of order) {
+      const el = this.labelEls.get(key)!;
+      const pos = this.labelPos.get(key);
+      const lv = level.get(key);
+      let show = !!pos && lv !== undefined;
+      let x = 0;
+      let y = 0;
+      if (pos && lv !== undefined) {
+        v.copy(pos).project(this.camera);
+        const near = lv === 1 || dist < 4200;
+        show = near && v.z < 1 && Math.abs(v.x) < 1 && v.y < 1 && v.y > -0.8 && cam.distanceTo(pos) < 18000;
+        x = ((v.x + 1) / 2) * w;
+        y = ((1 - v.y) / 2) * h;
+      }
       if (show) {
-        let sz = this.labelSize.get(i);
+        let sz = this.labelSize.get(key);
         if (!sz) {
           sz = [el.offsetWidth || 90, el.offsetHeight || 26];
-          this.labelSize.set(i, sz);
+          this.labelSize.set(key, sz);
         }
         const r: [number, number, number, number] = [x - sz[0] / 2 - 4, y - sz[1] - 10, x + sz[0] / 2 + 4, y];
-        if (r[0] < 0 || r[2] > w || r[1] < 0 || placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1])) show = false;
+        const out = r[0] < bounds.x || r[2] > bounds.x + bounds.w || r[1] < bounds.y || r[3] > bounds.y + bounds.h;
+        if (out || placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1])) show = false;
         else placed.push(r);
       }
       el.style.visibility = show ? 'visible' : 'hidden';
@@ -504,35 +657,65 @@ export class Motor {
     }
   }
 
-  // ------------------------------------------------------------ kameralar
+  // ------------------------------------------------------------ kamera
 
-  private presetVectors(p: CameraPreset): [T.Vector3, T.Vector3] {
+  /** Şu anki poz. */
+  poz(): Poz {
+    const e = this.camera.position;
+    const t = this.target;
+    return konumdanPoz([e.x, e.y, e.z], [t.x, t.y, t.z]);
+  }
+
+  private applyPoz(p: Poz) {
+    const { eye, target } = pozKonum(p);
+    this.camera.position.set(...eye);
+    this.target.set(...target);
+    this.camera.lookAt(this.target);
+    this.dirty = true;
+  }
+
+  /** Poza hemen geç (ışınlanma; hareket azaltmada her geçiş böyle). */
+  jumpTo(p: Poz) {
+    this.tween = null;
+    this.applyPoz(p);
+    this.kick();
+  }
+
+  /** Poza uç: kesilebilir (yeni hedef gelirse bulunduğu yerden yeniden yönelir). */
+  flyTo(p: Poz, ms: number, done?: () => void) {
+    if (this.measuring) return;
+    if (this.opts.reducedMotion || ms <= 0) {
+      this.jumpTo(p);
+      done?.();
+      return;
+    }
+    this.tween = { from: this.poz(), to: p, t0: performance.now(), ms, done };
+    this.kick();
+  }
+
+  /** Uçuş sürüyor mu? */
+  get flying() {
+    return !!this.tween;
+  }
+
+  /** Sahnenin sabit kamerası → poz (dar ekranda uzaklık büyür ki aynı yer kadraja girsin). */
+  presetPoz(p: CameraPreset): Poz {
     const [x, z] = toXZ(p.lat, p.lon);
-    const target = new T.Vector3(x, p.y, z);
-    // dar (dikey) ekranda yatay görüş daralır: uzaklığı büyüt ki aynı yer kadraja girsin
     const a = this.camera.aspect || 1.6;
     const k = a < 1.25 ? (1.25 / a) ** 0.55 : 1;
-    const [ox, oy, oz] = offsetFor(p.bearing, p.elevation, Math.min(p.dist * k, 19000));
-    return [new T.Vector3(x + ox, oy + p.y, z + oz), target];
+    return { x, y: p.y, z, bearing: p.bearing, elevation: p.elevation, dist: Math.min(p.dist * k, 19000) };
   }
 
   jump(p: CameraPreset) {
-    const [pos, target] = this.presetVectors(p);
-    this.camera.position.copy(pos);
-    this.controls.target.copy(target);
-    this.camera.lookAt(target);
+    this.jumpTo(this.presetPoz(p));
     this.opts.onView?.(p.id);
-    this.kick();
   }
 
   goTo(id: string) {
-    const p = CAMERAS.find((c) => c.id === id);
+    const p = this.kurulu?.sahne.cameras.find((c) => c.id === id);
     if (!p || this.measuring) return;
-    if (this.opts.reducedMotion) return this.jump(p);
-    const to = this.presetVectors(p);
-    this.tween = { from: [this.camera.position.clone(), this.controls.target.clone()], to, t0: performance.now(), ms: 1800 };
+    this.flyTo(this.presetPoz(p), 1800);
     this.opts.onView?.(p.id);
-    this.kick();
   }
 
   // ------------------------------------------------------------ seçim
@@ -545,21 +728,23 @@ export class Motor {
     const d = this.down;
     this.down = null;
     if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 600) return;
-    this.opts.onPick(this.pickAt(e.clientX, e.clientY));
+    this.opts.onPick?.(this.pickAt(e.clientX, e.clientY));
   };
 
   pickAt(clientX: number, clientY: number): string | null {
+    const k = this.kurulu;
+    if (!k) return null;
     const r = this.renderer.domElement.getBoundingClientRect();
     const ray = new T.Raycaster();
     ray.setFromCamera(new T.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1), this.camera);
-    const hits = ray.intersectObjects(this.pickables, false);
+    const hits = ray.intersectObjects(k.pickables, false);
     for (const h of hits) {
-      const card = this.cardOf.get(h.object);
+      const card = k.cardOf.get(h.object);
       if (card === undefined) continue;
       if (card) return card;
       const oid = (h.object as T.Mesh).geometry.getAttribute('oid');
       if (oid && h.face) {
-        const o = this.objects[oid.getX(h.face.a) - 1];
+        const o = k.objects[oid.getX(h.face.a) - 1];
         if (o) return o.card;
       }
     }
@@ -572,12 +757,7 @@ export class Motor {
   measure(seconds: number, done: (r: OlcumSonucu) => void) {
     if (this.measuring) return;
     this.tween = null;
-    const t = this.controls.target.clone();
-    const off = this.camera.position.clone().sub(t);
-    const dist = off.length();
-    const elev = Math.asin(off.y / dist);
-    const bearing = Math.atan2(off.x, -off.z);
-    this.measuring = { t0: 0, seconds, deltas: [], cpu: [], done, start: [this.camera.position.clone(), t], bearing, elev, dist, target: t };
+    this.measuring = { t0: 0, seconds, deltas: [], cpu: [], done, start: this.poz() };
     this.kick();
   }
 
@@ -586,14 +766,10 @@ export class Motor {
     if (!m.t0) m.t0 = now;
     else m.deltas.push(now - this.lastFrame);
     const k = (now - m.t0) / (m.seconds * 1000);
-    const b = m.bearing + k * Math.PI * 2;
-    this.camera.position.set(m.target.x + Math.cos(m.elev) * Math.sin(b) * m.dist, m.target.y + Math.sin(m.elev) * m.dist, m.target.z - Math.cos(m.elev) * Math.cos(b) * m.dist);
-    this.camera.lookAt(m.target);
-    this.dirty = true;
+    this.applyPoz({ ...m.start, bearing: m.start.bearing + k * 360 });
     if (k < 1) return true;
     this.measuring = null;
-    this.camera.position.copy(m.start[0]);
-    this.camera.lookAt(m.start[1]);
+    this.applyPoz(m.start);
     const d = m.deltas.slice(5);
     const mean = d.reduce((a, b) => a + b, 0) / (d.length || 1);
     m.done({
@@ -610,6 +786,28 @@ export class Motor {
 
   get isMeasuring() {
     return !!this.measuring;
+  }
+
+  /**
+   * Bellek denemesi (Faz 2 kabulü): sahneyi `tur` kez kaldırıp yeniden kurar, her seferinde bir kare çizer;
+   * ilk ve son kurulumdaki geometri, doku ve bellek sayıları aynı olmalı.
+   */
+  async bellekDenemesi(data: Yuklenen, tur = 4): Promise<BellekSonucu | null> {
+    const sahne = this.kurulu?.sahne;
+    if (!sahne || this.measuring) return null;
+    const snap = () => {
+      this.renderer.render(this.scene, this.camera);
+      const m = this.renderer.info.memory as { total?: number; textures: number; geometries: number };
+      return { geometries: m.geometries, textures: m.textures, memMB: m.total ? m.total / 1048576 : null };
+    };
+    const once = snap();
+    for (let i = 0; i < tur; i++) {
+      await this.kur(sahne, data);
+      snap();
+    }
+    const sonra = snap();
+    this.kick();
+    return { once, sonra, tur };
   }
 
   // ------------------------------------------------------------ bilgi
@@ -644,17 +842,24 @@ export class Motor {
   }
 
   dispose() {
+    if (this.disposed) return;
+    this.kaldir();
+    this.disposed = true;
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.ro.disconnect();
-    this.controls.dispose();
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.controls?.dispose();
     this.renderer.domElement.removeEventListener('pointerdown', this.onDown);
     this.renderer.domElement.removeEventListener('pointerup', this.onUp);
-    for (const d of this.disposables) d.dispose();
-    this.scene.traverse((o) => {
-      if (o instanceof T.InstancedMesh) o.dispose();
-    });
+    for (const d of this.kalici) d.dispose();
+    this.sun.dispose();
     this.renderer.domElement.remove();
     this.renderer.dispose();
   }
+}
+
+/** Sahnenin ad etiketinden ekran etiketine (anahtar: kart). */
+export function etiketOf(l: Label): Etiket {
+  return { key: l.card, lat: l.lat, lon: l.lon, h: l.h, level: l.level };
 }

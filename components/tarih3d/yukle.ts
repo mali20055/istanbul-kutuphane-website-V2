@@ -1,10 +1,12 @@
-// 1453 sahnesinin verisini indirir ve şehri üretir (işçide; açılamazsa ana iş parçacığında).
+// Bir sahnenin verisini indirir ve şehri üretir (işçide; açılamazsa ana iş parçacığında). Sonuç bellekte
+// saklanır: aynı sahneye dönmek (belgeselde ileri-geri, kalite değiştirmek) indirme ve üretimi tekrarlamaz.
 import { Heightfield } from '@/lib/tarih3d/geo';
+import type { SahneTanim } from '@/lib/tarih3d/sahne';
 import type { Lines, UretInput, UretOutput } from '@/lib/tarih3d/uret';
+import { varlikUrl } from '@/lib/tarih3d/varlik';
 
-export type Yuklenen = { hf: Heightfield; city: UretOutput; renk: ImageBitmap | HTMLImageElement; ms: number; worker: boolean };
-
-const BASE = '/tarih3d/1453';
+export type Ham = { hf: Heightfield; lines: Lines; renk: ImageBitmap | HTMLImageElement };
+export type Yuklenen = Ham & { city: UretOutput; ms: number; worker: boolean };
 
 async function image(url: string): Promise<ImageBitmap | HTMLImageElement> {
   const res = await fetch(url);
@@ -24,9 +26,9 @@ async function image(url: string): Promise<ImageBitmap | HTMLImageElement> {
 }
 
 /** Yükselti PNG'si: renk yönetimi kapalı okunmalı, yoksa R/G baytları bozulur. */
-async function heights(): Promise<Heightfield> {
-  const res = await fetch(`${BASE}/arazi.png`);
-  if (!res.ok) throw new Error(`arazi.png: ${res.status}`);
+async function heights(url: string): Promise<Heightfield> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`arazi: ${res.status}`);
   const bmp = await createImageBitmap(await res.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const c = document.createElement('canvas');
   c.width = bmp.width;
@@ -61,18 +63,50 @@ function viaWorker(input: UretInput): Promise<UretOutput> {
   });
 }
 
-export async function yukle(density: number): Promise<Yuklenen> {
-  const t0 = performance.now();
-  const [hf, lines, renk] = await Promise.all([heights(), fetch(`${BASE}/cizgiler.json`).then((r) => r.json() as Promise<Lines>), image(`${BASE}/renk.webp`)]);
-  const input: UretInput = { heights: new Float32Array(hf.data), w: hf.w, h: hf.h, lines, density };
-  let city: UretOutput;
-  let worker = true;
-  try {
-    city = await viaWorker(input);
-  } catch {
-    worker = false;
-    const { uret } = await import('@/lib/tarih3d/uret');
-    city = uret(input);
+const hamlar = new Map<string, Promise<Ham>>();
+const sehirler = new Map<string, Promise<Yuklenen>>();
+
+/** Ham veri (yükselti, çizgiler, renk dokusu); başarısız istek önbellekte kalmaz. */
+export function hamVeri(s: SahneTanim): Promise<Ham> {
+  let p = hamlar.get(s.id);
+  if (!p) {
+    const v = s.veri;
+    p = Promise.all([
+      heights(varlikUrl(v.dir, v.arazi)),
+      fetch(varlikUrl(v.dir, v.cizgiler)).then((r) => {
+        if (!r.ok) throw new Error(`çizgiler: ${r.status}`);
+        return r.json() as Promise<Lines>;
+      }),
+      image(varlikUrl(v.dir, v.renk)),
+    ]).then(([hf, lines, renk]) => ({ hf, lines, renk }));
+    p.catch(() => hamlar.delete(s.id));
+    hamlar.set(s.id, p);
   }
-  return { hf, city, renk, ms: Math.round(performance.now() - t0), worker };
+  return p;
+}
+
+/** Sahnenin verisi ve üretilmiş şehri (yoğunluğa göre). */
+export function yukle(s: SahneTanim, density: number): Promise<Yuklenen> {
+  const key = `${s.id}:${density}`;
+  let p = sehirler.get(key);
+  if (!p) {
+    p = (async () => {
+      const t0 = performance.now();
+      const ham = await hamVeri(s);
+      const input: UretInput = { sahne: s.id, heights: new Float32Array(ham.hf.data), w: ham.hf.w, h: ham.hf.h, lines: ham.lines, density };
+      let city: UretOutput;
+      let worker = true;
+      try {
+        city = await viaWorker(input);
+      } catch {
+        worker = false;
+        const { uret } = await import('@/lib/tarih3d/uret');
+        city = uret(input);
+      }
+      return { ...ham, city, ms: Math.round(performance.now() - t0), worker };
+    })();
+    p.catch(() => sehirler.delete(key));
+    sehirler.set(key, p);
+  }
+  return p;
 }

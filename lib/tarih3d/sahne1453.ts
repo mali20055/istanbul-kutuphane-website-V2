@@ -2,6 +2,9 @@
 // Kanıt kuralları lib/tarih3d/kanit.ts'de; araştırma: docs/tarih-3b/arastirma/03, 08, 12, 16.
 // Yerler bugünkü konumlardan (ayakta yapılar) ya da Sémhur'un 1453 haritasından; yeri tahmin olanlar kartta öyle yazar.
 import type { Card, SourceRef } from './kanit';
+import type { CameraPreset, Cluster, Label, Landmark, SahneTanim, ShipGroup } from './sahne';
+
+export type { CameraPreset, Cluster, Label, Landmark, ShipGroup };
 
 export const YEAR = 1453;
 
@@ -426,18 +429,6 @@ export const CARDS: Record<string, Card> = {
 };
 
 /** Simge yapıların yerleşimi. `bearing`: yapının ana ekseninin (kilisede apsis) pusula açısı. */
-export type Landmark = {
-  id: string;
-  card: string;
-  kit: 'ayasofya' | 'ayairini' | 'kucukayasofya' | 'pantokrator' | 'haclikilise' | 'konstantin' | 'hipodrom' | 'havariyun' | 'tekfur' | 'galatakulesi' | 'anadoluhisari' | 'rumelihisari' | 'otag';
-  lat: number;
-  lon: number;
-  bearing: number;
-  /** Ev ve ağaçların giremeyeceği yarıçap (metre). */
-  clear: number;
-  args?: Record<string, number | boolean>;
-};
-
 export const LANDMARKS: Landmark[] = [
   { id: 'ayasofya', card: 'ayasofya', kit: 'ayasofya', lat: 41.00858, lon: 28.98003, bearing: 118, clear: 80 },
   { id: 'ayairini', card: 'ayairini', kit: 'ayairini', lat: 41.00935, lon: 28.98115, bearing: 100, clear: 45 },
@@ -456,8 +447,6 @@ export const LANDMARKS: Landmark[] = [
 ];
 
 /** Mahalle kümeleri (temsilî; yerleri Clavijo, Buondelmonti ve araştırma 03'e göre kabaca). */
-export type Cluster = { lat: number; lon: number; r: number; n: number; angle: number };
-
 export const CLUSTERS_SUR_ICI: Cluster[] = [
   // Haliç kıyısı: İtalyan iskeleleri ve çarşılar, en sıkışık şerit
   { lat: 41.0168, lon: 28.9702, r: 380, n: 620, angle: 30 },
@@ -487,8 +476,6 @@ export const AGAC_SAYISI = 2600;
 export const CADIR_SAYISI = 1400;
 
 /** Gemi grupları: tip, kart, merkez, yayılma (metre), sayı, baş yönü (derece). */
-export type ShipGroup = { card: string; type: 'kadirga' | 'karaka'; lat: number; lon: number; spread: number; n: number; heading: number };
-
 export const SHIPS: ShipGroup[] = [
   { card: 'osmanlidonanmasi', type: 'kadirga', lat: 41.0398, lon: 29.0098, spread: 520, n: 14, heading: 40 },
   { card: 'karadangemiler', type: 'kadirga', lat: 41.0318, lon: 28.9632, spread: 420, n: 12, heading: 130 },
@@ -496,8 +483,6 @@ export const SHIPS: ShipGroup[] = [
 ];
 
 /** Sabit kameralar: hedef (enlem, boylam, yükseklik), hedefe göre kameranın yönü (pusula), yükseliş açısı, uzaklık. */
-export type CameraPreset = { id: string; label: string; lat: number; lon: number; y: number; bearing: number; elevation: number; dist: number; fov?: number };
-
 export const CAMERAS: CameraPreset[] = [
   { id: 'genel', label: 'Bütün şehir', lat: 41.0185, lon: 28.9580, y: 0, bearing: 160, elevation: 40, dist: 8400 },
   { id: 'halic', label: 'Haliç ve zincir', lat: 41.0225, lon: 28.9640, y: 0, bearing: 60, elevation: 24, dist: 3300 },
@@ -513,8 +498,6 @@ export const KUNYE = {
 };
 
 /** Sahnedeki ad etiketleri: yer, yerden yükseklik (metre), seviye (1 her zaman, 2 yalnız yakında). */
-export type Label = { card: string; name: string; lat: number; lon: number; h: number; level: 1 | 2 };
-
 export const LABELS: Label[] = [
   { card: 'ayasofya', name: 'Ayasofya', lat: 41.00858, lon: 28.98003, h: 64, level: 1 },
   { card: 'hipodrom', name: 'Hipodrom', lat: 41.0052, lon: 28.9744, h: 24, level: 2 },
@@ -534,3 +517,18 @@ export const LABELS: Label[] = [
   { card: 'anadoluhisari', name: 'Anadolu Hisarı', lat: 41.08262, lon: 29.06705, h: 38, level: 1 },
   { card: 'osmanlidonanmasi', name: 'Osmanlı donanması', lat: 41.0398, lon: 29.0098, h: 30, level: 1 },
 ];
+
+/** Sahne kaydındaki 1453 (lib/tarih3d/sahneler.ts). */
+export const SAHNE_1453: SahneTanim = {
+  id: '1453',
+  year: YEAR,
+  kunye: KUNYE,
+  sources: SOURCES,
+  cards: CARDS,
+  landmarks: LANDMARKS,
+  ships: SHIPS,
+  cameras: CAMERAS,
+  labels: LABELS,
+  veri: { dir: '1453', arazi: 'arazi.png', renk: 'renk.webp', cizgiler: 'cizgiler.json' },
+  uretici: '1453',
+};

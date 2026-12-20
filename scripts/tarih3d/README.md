@@ -47,3 +47,16 @@ Koordinat sistemi (`ortak.py`, TypeScript eşi `lib/tarih3d/geo.ts`): kutu boyla
 
 `public/tarih3d/1453/LISANS.txt`: yükselti Copernicus (atıfla serbest), kıyı ve sur çizgileri Sémhur
 (CC BY-SA 4.0; `cizgiler.json` ve arazi maskesi türev eserdir, aynı lisansla).
+
+## 4. Sürüm özetleri (Faz 2, K-62)
+
+Veri dosyalarından biri değişince (yeniden üretildiyse) özetleri yenileyin:
+
+```bash
+node scripts/tarih3d/surum.mjs
+```
+
+`lib/tarih3d/varliklar.ts` her dosyanın içerik özetini ve boyunu tutar. Sayfa dosyaları `?v=<özet>` ile ister;
+`next.config.ts` bu adreslere bir yıllık değişmez önbellek verir. Birim test özetlerin diskle uyuştuğunu ve
+boyut bütçesini (sahne başına ilk indirme ≤ 1,5 MB, klasör ≤ 5 MB) denetler: betik çalıştırılmazsa test düşer.
+Taban adres `NEXT_PUBLIC_TARIH3B_URL` ile değiştirilebilir (verilmezse `/tarih3d`).
