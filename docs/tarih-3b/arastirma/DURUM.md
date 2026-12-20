@@ -1,5 +1,5 @@
 # Araştırma durumu
-Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 06:40
+Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 07:30
 
 Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 
@@ -23,7 +23,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 15 | etkilesim-anlatim | ✅ | 44 kaynak, dönem geçişi deneyi; 17 bölüm dönüşüm tablosu, WCAG 2.2 listesi |
 | 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |
 | 17 | lisans-hukuk | ✅ | 50 dış + 8 iç kaynak; risk tablosu, repo/CDN/hiç sınıflaması, mevcut sitede 4 açık |
-| 18 | araclar-matrisi | ⬜ | |
+| 18 | araclar-matrisi | ✅ ilk sürüm (13, 19 eki bekliyor) | sentez, 01–17 |
 | 19 | yeni-kesifler | ⬜ | |
 | 20 | riskler-sorular | 🟡 ilk taslak (13, 05, 19 gelince güncellenecek) | iç kaynaklar 01–17 |
 | 00 | OZET | ⬜ | |
