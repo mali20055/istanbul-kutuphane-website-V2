@@ -19,7 +19,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 11 | video-uretimi | ✅ | 48 kaynak, 5 deney (Blender bpy, EEVEE, AV1, kaydırma, derinlik pası) |
 | 12 | canlilik | ✅ | 48 kaynak, 4 deney (VAT, boids, gemi, LOD) |
 | 13 | sanat-yonu | ⬜ | |
-| 14 | performans-teslim | ⬜ | |
+| 14 | performans-teslim | ✅ | 49 dış + 6 iç kaynak; ev sayısı ve boyut deneyi (bizim), çözücü ölçümü; performans sözleşmesi |
 | 15 | etkilesim-anlatim | ⬜ | |
 | 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |
 | 17 | lisans-hukuk | ⬜ | |
