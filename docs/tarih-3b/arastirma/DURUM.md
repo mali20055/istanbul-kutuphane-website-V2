@@ -10,7 +10,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 02 | dunyadaki-ornekler | ✅ tur 1 | 89 bağlantı |
 | 03 | kaynaklar-bizans | ✅ tur 1 | 78 bağlantı |
 | 04 | kaynaklar-osmanli | ✅ tur 1 | 77 bağlantı |
-| 05 | kaynaklar-cumhuriyet | ⬜ | |
+| 05 | kaynaklar-cumhuriyet | ✅ | 46 kaynak, 4 deney (Overpass, GEM-15, EMODnet, paketleme) |
 | 06 | web-3b-motorlari | ✅ tur 1 | 44 bağlantı |
 | 07 | prosedurel-sehir | ✅ tur 1 | 51 bağlantı |
 | 08 | simge-yapilar | ✅ | 60 kaynak; Sketchfab API taraması (728 model), parametrik kit deneyi |
