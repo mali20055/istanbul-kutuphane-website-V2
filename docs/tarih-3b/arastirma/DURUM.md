@@ -1,12 +1,12 @@
 # Araştırma durumu
-Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-19 22:40
+Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 06:40
 
 Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 
 ## Belgeler
 | No | Belge | Durum | Kaynak |
 |---|---|---|---|
-| 01 | mevcut-durum | ⬜ | |
+| 01 | mevcut-durum | ✅ | 12 iç + 3 dış kaynak, ölçümlü |
 | 02 | dunyadaki-ornekler | ✅ tur 1 | 89 bağlantı |
 | 03 | kaynaklar-bizans | ✅ tur 1 | 78 bağlantı |
 | 04 | kaynaklar-osmanli | ✅ tur 1 | 77 bağlantı |
