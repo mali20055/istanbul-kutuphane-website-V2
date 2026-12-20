@@ -1,22 +1,22 @@
 'use client';
-// /panel/tarih-3b: 1453 pilot sahnesi (Faz 1, K-61). Maket görünümü, beş sabit kamera, dokununca kaynak kartı,
-// kalite seviyeleri ve ölçüm paneli. 3B açılmazsa düz harita ve yapı listesi.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Gauge, Info, X } from 'lucide-react';
-import { ASPECT_LABEL, EVIDENCE_HINT, lookOf, overall, type Card, type Look } from '@/lib/tarih3d/kanit';
-import { CAMERAS, CARDS, KUNYE, LABELS, SOURCES } from '@/lib/tarih3d/sahne1453';
+// /panel/tarih-3b: 1453 pilot sahnesi (Faz 1, K-61; Faz 2'de ortak motora bağlandı, K-62). Maket görünümü, beş
+// sabit kamera, dokununca kaynak kartı, kalite seviyeleri, ölçüm ve bellek denemesi. 3B açılmazsa (ya da GPU
+// bağlamı kaybolursa) düz harita ve yapı listesi.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Gauge } from 'lucide-react';
+import { lookOf } from '@/lib/tarih3d/kanit';
+import { sahneAl } from '@/lib/tarih3d/sahneler';
+import { varlikUrl } from '@/lib/tarih3d/varlik';
 import { SEVIYELER, SEVIYE_ADI, SEVIYE_IPUCU, SEVIYE_SIRASI, isSeviye, okuSeviye, tahminEt, yazSeviye, type Seviye } from './kalite';
-import type { Motor, MotorBilgi, OlcumSonucu } from './motor';
+import type { BellekSonucu, Motor, MotorBilgi, OlcumSonucu } from './motor';
+import type { Yuklenen } from './yukle';
+import { KaynakKarti, LOOK_ADI, Lejant } from './parcalar';
 import './tarih3d.css';
 
-type Durum = { phase: 'yukleniyor'; step: string } | { phase: 'hazir' } | { phase: 'hata'; why: string };
+const S = sahneAl('1453');
+const { cameras: CAMERAS, cards: CARDS, kunye: KUNYE, labels: LABELS, sources: SOURCES } = S;
 
-const LOOK_ADI: Record<Look, string> = { boyali: 'Boyalı', alci: 'Alçı', hayalet: 'Hayalet' };
-const LOOK_IPUCU: Record<Look, string> = {
-  boyali: 'Belgeli: gerçek malzemesinin rengiyle.',
-  alci: 'Temsilî: böyle yapılar vardı, tek tek bunlar değil.',
-  hayalet: 'Biçimi bilinmiyor: yalnız yeri ve tarifi var.',
-};
+type Durum = { phase: 'yukleniyor'; step: string } | { phase: 'hazir' } | { phase: 'hata'; why: string };
 
 /** Ekran okuyucu ve klavye için yapı listesi: sahnede görünen kartlar, sırayla. */
 const LISTE = [...new Set([...LABELS.map((l) => l.card), 'denizsurlari', 'galatasurlari', 'blakherna', 'ordugah', 'ev', 'agac', 'karadangemiler', 'hristiyangemileri', 'arazi'])];
@@ -42,12 +42,15 @@ export function Sahne1453() {
   const [olcum, setOlcum] = useState<OlcumSonucu | null>(null);
   const [olcuyor, setOlcuyor] = useState(false);
   const [not, setNot] = useState('');
-  const labelRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [bellek, setBellek] = useState<BellekSonucu | 'suruyor' | null>(null);
+  const labelRefs = useRef(new Map<string, HTMLButtonElement | null>());
+  const dataRef = useRef<Yuklenen | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const kunye = useRef<HTMLElement>(null);
   const tools = useRef<HTMLDivElement>(null);
   const cams = useRef<HTMLElement>(null);
   const legend = useRef<HTMLUListElement>(null);
+  const olcumPanel = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!host.current) return;
@@ -58,8 +61,9 @@ export function Sahne1453() {
       try {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const [{ yukle }, { Motor }] = await Promise.all([import('./yukle'), import('./motor')]);
-        const data = await yukle(SEVIYELER[seviye].density);
+        const data = await yukle(S, SEVIYELER[seviye].density);
         if (!alive) return;
+        dataRef.current = data;
         setDurum({ phase: 'yukleniyor', step: 'Maket kuruluyor' });
         const t0 = performance.now();
         m = await Motor.create({
@@ -67,20 +71,25 @@ export function Sahne1453() {
           seviye,
           forceWebGL: params().gl,
           reducedMotion: reduced,
-          hf: data.hf,
-          city: data.city,
-          renk: data.renk,
+          interactive: true,
           onPick: (c) => setCard(c),
           onView: (v) => setView(v),
+          onLost: () => alive && setDurum({ phase: 'hata', why: 'GPU bağlamı kayboldu' }),
         });
         if (!alive) {
           m.dispose();
           return;
         }
+        await m.kur(S, data);
+        if (!alive) {
+          m.dispose();
+          return;
+        }
+        m.jump(CAMERAS[0]);
         motor.current = m;
         m.onDprDrop = (d) => setNot(`Kareler yavaşladı; çözünürlük ${d.toFixed(2)}× yapıldı.`);
-        labelRefs.current.forEach((b, i) => m!.setLabelEl(i, b));
-        m.setBlockers([kunye.current, tools.current, cams.current, legend.current]);
+        labelRefs.current.forEach((b, k) => m!.setLabelEl(k, b));
+        m.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current]);
         setYuk({ ms: data.ms, worker: data.worker, build: Math.round(performance.now() - t0) });
         setDurum({ phase: 'hazir' });
         requestAnimationFrame(() => requestAnimationFrame(() => alive && m && setBilgi(m.info())));
@@ -95,6 +104,11 @@ export function Sahne1453() {
       m?.dispose();
     };
   }, [seviye]);
+
+  // Ölçüm paneli açılıp kapanınca etiketler onun altına girmesin
+  useEffect(() => {
+    motor.current?.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current]);
+  }, [panel, durum.phase]);
 
   // Kart açıkken Escape kapatır
   useEffect(() => {
@@ -120,6 +134,16 @@ export function Sahne1453() {
     });
   }, []);
 
+  const bellekDene = useCallback(async () => {
+    const m = motor.current;
+    const d = dataRef.current;
+    if (!m || !d || m.isMeasuring) return;
+    setBellek('suruyor');
+    const r = await m.bellekDenemesi(d, 4);
+    setBellek(r);
+    setBilgi(m.info());
+  }, []);
+
   const changeSeviye = (s: Seviye) => {
     yazSeviye(s);
     setDurum({ phase: 'yukleniyor', step: 'Arazi ve şehir hazırlanıyor' });
@@ -127,6 +151,7 @@ export function Sahne1453() {
     setBilgi(null);
     setNot('');
     setOlcum(null);
+    setBellek(null);
     setSeviye(s);
   };
 
@@ -146,14 +171,14 @@ export function Sahne1453() {
 
         {/* ad etiketleri: konumlarını motor her karede yazar */}
         <div className="t3-labels" hidden={!hazir}>
-          {LABELS.map((l, i) => (
+          {LABELS.map((l) => (
             <button
-              key={l.card + i}
+              key={l.card}
               type="button"
               tabIndex={-1}
               ref={(b) => {
-                labelRefs.current[i] = b;
-                motor.current?.setLabelEl(i, b);
+                labelRefs.current.set(l.card, b);
+                motor.current?.setLabelEl(l.card, b);
               }}
               className="t3-label"
               data-look={lookOf(CARDS[l.card])}
@@ -178,7 +203,7 @@ export function Sahne1453() {
         </div>
 
         {panel ? (
-          <section id="t3-olcum" className="t3-olcum" aria-label="Ölçüm">
+          <section ref={olcumPanel} id="t3-olcum" className="t3-olcum" aria-label="Ölçüm">
             <fieldset>
               <legend>Kalite</legend>
               {SEVIYE_SIRASI.map((s) => (
@@ -234,6 +259,19 @@ export function Sahne1453() {
                 </>
               ) : null}
             </p>
+            <button type="button" className="t3-btn" disabled={!hazir || olcuyor || bellek === 'suruyor'} onClick={bellekDene}>
+              {bellek === 'suruyor' ? 'Deneniyor…' : 'Bellek: 4 kez kur ve kaldır'}
+            </button>
+            {bellek && bellek !== 'suruyor' ? (
+              <p className="t3-result" aria-live="polite">
+                Geometri {bellek.once.geometries} → {bellek.sonra.geometries} · doku {bellek.once.textures} → {bellek.sonra.textures}
+                {bellek.once.memMB !== null && bellek.sonra.memMB !== null
+                  ? ` · ${bellek.once.memMB.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} → ${bellek.sonra.memMB.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} MB`
+                  : ''}
+                <br />
+                <small>{bellek.once.geometries === bellek.sonra.geometries && bellek.once.textures === bellek.sonra.textures ? 'Bellek başa döndü.' : 'Bellek başa dönmedi: bize iletin.'}</small>
+              </p>
+            ) : null}
             {not ? <p className="t3-note">{not}</p> : null}
           </section>
         ) : null}
@@ -248,7 +286,7 @@ export function Sahne1453() {
 
         {durum.phase === 'hata' ? null : <Lejant ref={legend} />}
 
-        {card && CARDS[card] ? <KaynakKarti card={CARDS[card]} onClose={() => setCard(null)} /> : null}
+        {card && CARDS[card] ? <KaynakKarti card={CARDS[card]} sources={SOURCES} onClose={() => setCard(null)} /> : null}
       </div>
 
       <details className="t3-list">
@@ -279,84 +317,11 @@ export function Sahne1453() {
   );
 }
 
-function Lejant({ ref }: { ref: React.Ref<HTMLUListElement> }) {
-  return (
-    <ul ref={ref} className="t3-legend" aria-label="Renklerin anlamı">
-      {(['boyali', 'alci', 'hayalet'] as Look[]).map((l) => (
-        <li key={l} title={LOOK_IPUCU[l]}>
-          <span className="t3-swatch" data-look={l} aria-hidden />
-          {LOOK_ADI[l]}
-          <span className="sr-only">: {LOOK_IPUCU[l]}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function KaynakKarti({ card, onClose }: { card: Card; onClose: () => void }) {
-  const head = useRef<HTMLHeadingElement>(null);
-  useEffect(() => head.current?.focus(), [card.id]);
-  const look = lookOf(card);
-  const ov = overall(card);
-  const years = card.period.from === card.period.to ? String(card.period.from) : `${card.period.from < 0 ? `MÖ ${-card.period.from}` : card.period.from}–${card.period.to}`;
-  const used = useMemo(() => [...new Set(card.claims.flatMap((c) => c.sources))].map((id) => SOURCES[id]).filter(Boolean), [card]);
-  return (
-    <aside className="t3-card" aria-labelledby="t3-card-h" data-look={look}>
-      <button type="button" className="t3-close" onClick={onClose} aria-label="Kartı kapat">
-        <X aria-hidden className="h-5 w-5" />
-      </button>
-      <p className="t3-eyebrow">
-        {card.isClass ? 'Sınıf kartı' : 'Kaynak kartı'} · {years}
-      </p>
-      <h2 id="t3-card-h" ref={head} tabIndex={-1}>
-        {card.name}
-      </h2>
-      <p className="t3-look">
-        <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: <b>{ov}</b>
-      </p>
-      <p className="t3-summary">{card.summary}</p>
-      <ul className="t3-claims">
-        {card.claims.map((c) => (
-          <li key={c.aspect}>
-            <span className="t3-aspect">{ASPECT_LABEL[c.aspect]}</span>
-            <span className="t3-level" title={EVIDENCE_HINT[c.level]}>
-              {c.level}
-            </span>
-            <span className="t3-why">{c.why}</span>
-          </li>
-        ))}
-      </ul>
-      {used.length ? (
-        <>
-          <h3>Kaynaklar</h3>
-          <ol className="t3-sources">
-            {used.map((s) => (
-              <li key={s.id}>
-                {s.url ? (
-                  <a href={s.url} target="_blank" rel="noreferrer">
-                    {s.title}
-                  </a>
-                ) : (
-                  s.title
-                )}
-                {s.date ? <span> ({s.date})</span> : null} <small>· {s.kind}</small>
-              </li>
-            ))}
-          </ol>
-        </>
-      ) : null}
-      <p className="t3-small">
-        <Info aria-hidden className="inline h-3.5 w-3.5" /> {card.origin.method === 'elle' ? 'Elle kuruldu' : 'Kuralla yerleştirildi'}: <code>{card.origin.tool}</code>
-      </p>
-    </aside>
-  );
-}
-
 function Yedek({ why }: { why: string }) {
   return (
     <div className="t3-fallback">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/tarih3d/1453/renk.webp" alt="1453 kıyısıyla İstanbul'un kuşbakışı arazi haritası: tarihî yarımada, Haliç, Galata ve Boğaz'ın girişi" />
+      <img src={varlikUrl(S.veri.dir, S.veri.renk)} alt="1453 kıyısıyla İstanbul'un kuşbakışı arazi haritası: tarihî yarımada, Haliç, Galata ve Boğaz'ın girişi" />
       <div className="t3-fallback-msg" role="alert">
         <b>Bu cihaz 3B maketi açamadı.</b> Yerine 1453 kıyısıyla şehrin düz haritası gösteriliyor; yapıların kaynak kartları aşağıdaki listede.
         <small>{why}</small>

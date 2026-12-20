@@ -1,9 +1,12 @@
-// 1453 sahnesinin üreticisi (Faz 1): simge yapılar, surlar, zincir, gemiler tek bir statik geometriye; evler,
-// ağaçlar ve çadırlar örnek (instance) dizilerine. Saf fonksiyon: Web Worker'da çalışır (uret.worker.ts), işçi
-// açılamazsa ana iş parçacığında. Aynı girdi, aynı şehir (tohumlu rastgele).
+// Şehir üreticileri (Faz 1, Faz 2'de kayda bağlandı): simge yapılar, surlar, zincir, gemiler tek bir statik
+// geometriye; evler, ağaçlar ve çadırlar örnek (instance) dizilerine. Saf fonksiyon: Web Worker'da çalışır
+// (uret.worker.ts), işçi açılamazsa ana iş parçacığında. Aynı girdi, aynı şehir (tohumlu rastgele).
+// Sahnenin yılını tutmayan kartlı nesne çizilmez (lib/tarih3d/sahne.ts, kural 2).
 import { BufferAttribute, BufferGeometry, Color, Euler, Matrix3, Matrix4, Quaternion, Vector3 } from 'three';
 import { Heightfield, distToLines, inPolygon, rng, toXZ } from './geo';
-import { CARDS, CLUSTERS_SUR_ICI, GALATA_EV, LANDMARKS, SHIPS, USKUDAR, AGAC_SAYISI, CADIR_SAYISI, type Cluster } from './sahne1453';
+import { CLUSTERS_SUR_ICI, GALATA_EV, USKUDAR, AGAC_SAYISI, CADIR_SAYISI } from './sahne1453';
+import { yildaMi, type Cluster, type SahneTanim } from './sahne';
+import { sahneAl } from './sahneler';
 import { lookOf, type Look } from './kanit';
 import * as K from './kit';
 
@@ -20,6 +23,8 @@ export type Lines = {
 };
 
 export type UretInput = {
+  /** Sahne kaydındaki kimlik (lib/tarih3d/sahneler.ts). */
+  sahne: string;
   heights: Float32Array;
   w: number;
   h: number;
@@ -281,8 +286,22 @@ class Grid {
   }
 }
 
+/** Kayıttaki sahnenin üreticisini çalıştırır. */
 export function uret(input: UretInput): UretOutput {
+  const s = sahneAl(input.sahne);
+  switch (s.uretici) {
+    case '1453':
+      return uret1453(input, s);
+  }
+}
+
+function uret1453(input: UretInput, sahne: SahneTanim): UretOutput {
   const t0 = performance.now();
+  const year = sahne.year;
+  const card = (id: string) => {
+    const c = sahne.cards[id];
+    return yildaMi(c, year) ? c : null;
+  };
   const hf = new Heightfield(input.w, input.h, input.heights);
   const L = input.lines;
   const solid = new Acc();
@@ -295,9 +314,15 @@ export function uret(input: UretInput): UretOutput {
   const clear: { x: number; z: number; r: number }[] = [];
 
   // --- simge yapılar
-  for (const lm of LANDMARKS) {
+  const st: Record<string, number> = { skipped: 0 };
+  for (const lm of sahne.landmarks) {
+    const c = card(lm.card);
+    if (!c) {
+      st.skipped++;
+      continue;
+    }
     const [x, z] = toXZ(lm.lat, lm.lon);
-    const look = lookOf(CARDS[lm.card]);
+    const look = lookOf(c);
     const oid = oidOf(lm.id, lm.card);
     const ry = K.ryForBearing(lm.bearing);
     if (lm.clear) clear.push({ x, z, r: lm.clear });
@@ -312,7 +337,6 @@ export function uret(input: UretInput): UretOutput {
   }
 
   // --- surlar
-  const st: Record<string, number> = {};
   st.towers =
     walls(solid, hf, L.kara_ic, { h: 12, t: 5, side: -1, every: 58, towerR: 7, towerH: 18, sides: 4 }, oidOf('kara-ic', 'karasurlari')) +
     walls(solid, hf, L.kara_dis, { h: 8.5, t: 2.2, side: -1, every: 58, towerR: 4.5, towerH: 11, sides: 4 }, oidOf('kara-dis', 'karasurlari')) +
@@ -340,7 +364,11 @@ export function uret(input: UretInput): UretOutput {
     const galley = K.kadirga();
     const carrack = K.karaka();
     const placed: number[][] = [];
-    for (const grp of SHIPS) {
+    for (const grp of sahne.ships) {
+      if (!card(grp.card)) {
+        st.skipped++;
+        continue;
+      }
       const oid = oidOf(grp.card, grp.card);
       const [cx, cz] = toXZ(grp.lat, grp.lon);
       let n = 0;
@@ -469,7 +497,8 @@ export function uret(input: UretInput): UretOutput {
         }
       return bx;
     };
-    const [ox, oz] = toXZ(LANDMARKS.find((l) => l.id === 'otag')!.lat, LANDMARKS.find((l) => l.id === 'otag')!.lon);
+    const otag = sahne.landmarks.find((l) => l.id === 'otag')!;
+    const [ox, oz] = toXZ(otag.lat, otag.lon);
     const target = Math.round(CADIR_SAYISI * dens);
     const tg = new Grid(10);
     let n = 0;
