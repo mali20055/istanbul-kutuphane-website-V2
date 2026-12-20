@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, Barcode, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, ImageOff, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Barcode, BookmarkPlus, BookPlus, Box, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, ImageOff, Landmark, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
@@ -155,6 +155,7 @@ export function Panel() {
         <Row href="/panel/sayim/fotograf/demo" icon={<FlaskConical className="h-5 w-5" aria-hidden />} title="Fotoğrafla sayım (deneme)" desc="Evdeki kitaplarınla dene: künyeler gerçekten okunur, kütüphaneye hiçbir şey yazılmaz" />
         <Row href="/panel/plan" icon={<Box className="h-5 w-5" aria-hidden />} title="Kütüphane planı (3D)" desc="Dolapları yerleştir, raflarını böl ve birleştir; 3D görünüm kendiliğinden oluşur" />
         <Row href="/panel/plan/demo" icon={<PlayCircle className="h-5 w-5" aria-hidden />} title="Yerleştirme animasyonu (demo)" desc="Rastgele bir kitabı bir göze yerleştir, 3D'de nasıl canlandığını gör; hiçbir şey kaydedilmez" />
+        <Row href="/panel/tarih-3b" icon={<Landmark className="h-5 w-5" aria-hidden />} title="Şehrin maketi: 1453 (deneme)" desc="Tarih sayfasının 3B şehri için ilk deneme: surlar, Ayasofya, Galata, gemiler; telefonda ölçüp sonucu bildir" />
         <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={shelves.length ? `${formatNumber(shelves.length)} raf · adı, notu, sırası; yeni raf 3D planda eklenir` : 'Raflar 3D kütüphane planında oluşturulur'} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
         <Row
