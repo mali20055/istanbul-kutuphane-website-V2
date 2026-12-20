@@ -675,6 +675,26 @@
   color: var(--t3-muted);
   font-variant-numeric: tabular-nums;
 }
+.t3v-eslik {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--t3-gold);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.t3v-eslik:focus-visible {
+  outline: 2px solid var(--t3-gold);
+  outline-offset: 2px;
+}
 .t3v-not {
   font-size: 12px;
   color: var(--t3-muted);
@@ -703,4 +723,75 @@
   font-weight: 600;
   font-size: 19px;
   color: var(--color-ink);
+}
+
+/* Oran levhası: eski fotoğraf modelin yanında. Telefonda üstte (künyenin yerinde), geniş ekranda sağda. */
+.t3v-levha {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  max-height: 46%;
+  padding: 8px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--t3-line);
+  background: rgb(22 16 11 / 0.96);
+  overflow: hidden;
+}
+.t3v-levha .t3-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  margin: 0;
+  float: none;
+  background: var(--t3-scrim);
+  z-index: 1;
+}
+.t3v-levha img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24vh;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #140d08;
+}
+.t3v-levha figcaption {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--t3-ink);
+}
+.t3v-levha figcaption small {
+  font-size: 12px;
+  color: var(--t3-muted);
+}
+.t3v-levha figcaption small:last-child {
+  display: none;
+}
+.t3v-levha a {
+  color: var(--t3-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .t3v-levha {
+    left: auto;
+    top: 64px;
+    right: 10px;
+    width: min(460px, 36%);
+    max-height: calc(100% - 74px);
+    padding: 10px;
+  }
+  .t3v-levha img {
+    max-height: 52vh;
+  }
+  .t3v-levha figcaption small:last-child {
+    display: block;
+  }
 }

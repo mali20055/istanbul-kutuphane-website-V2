@@ -15,7 +15,9 @@ const WALNUT = 0x4a3020;
 const STONE = 0x8c7f6c;
 const GOLD = 0xd9ae48;
 
-export type VitrinOpts = { host: HTMLElement; forceWebGL: boolean; reducedMotion: boolean; onPick: () => void; onLost: () => void };
+export type VitrinOpts = { host: HTMLElement; forceWebGL: boolean; reducedMotion: boolean; onPick: (yapiId: string) => void; onLost: () => void };
+/** Vitrinde gösterilecek bir kütle: dönmemiş geometri, yönü ve ana yapının merkezine göre yeri. */
+export type VitrinGosterParca = { id: string; geo: T.BufferGeometry; look: Look; bearing: number; dx: number; dz: number };
 
 export type VitrinBilgi = { backend: 'WebGPU' | 'WebGL2'; triangles: number };
 
@@ -38,7 +40,11 @@ export class VitrinMotor {
   /** Sahnenin üstünde ve altında yazıların kapladığı yükseklik (px): kamera aradaki boşluğa göre kurulur. */
   private ust = 0;
   private alt = 0;
+  private sag = 0;
+  /** Kameranın fotoğrafçının yönüne dönüşü (derece; yumuşak geçiş). */
+  private gecis: { b0: number; db: number; e0: number; e1: number; t0: number } | null = null;
   private kutu: T.Box3 | null = null;
+  private kameraYon = 205;
 
   private constructor(
     renderer: T.WebGPURenderer,
@@ -111,27 +117,34 @@ export class VitrinMotor {
     return m;
   }
 
-  /** Kütleyi göster. Geometri bu çağrıdan sonra motorundur (atılması motorda). */
-  goster(o: { yapiId: string; bearing: number; geo: T.BufferGeometry | null; look: Look; kutu: [number, number, number, number, number, number] }) {
+  /**
+   * Kütleleri göster: yapının kendi hâli ve eşlik eden yapılar (her biri kendi yönü ve yeriyle). Geometriler bu
+   * çağrıdan sonra motorundur (atılması motorda).
+   */
+  goster(o: { yapiId: string; parcalar: VitrinGosterParca[]; kutu: [number, number, number, number, number, number]; kamera?: number }) {
     for (const d of this.ozel) d.dispose();
     this.ozel = [];
     this.root.clear();
     this.tri = 0;
-    if (o.geo) {
-      const g = o.geo;
-      g.rotateY(ryForBearing(o.bearing));
-      this.tri = (g.index ? g.index.count : g.attributes.position.count) / 3;
-      if (o.look === 'hayalet') {
+    for (const p of o.parcalar) {
+      const g = p.geo;
+      g.rotateY(ryForBearing(p.bearing));
+      if (p.dx || p.dz) g.translate(p.dx, 0, p.dz);
+      this.tri += (g.index ? g.index.count : g.attributes.position.count) / 3;
+      if (p.look === 'hayalet') {
         const m = new T.MeshBasicNodeMaterial({ color: 0xf2e6c4, transparent: true, opacity: 0.22, depthWrite: false });
         const e = new EdgesGeometry(g, 28);
         const em = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
-        this.root.add(new T.Mesh(g, m), new T.LineSegments(e, em));
+        const mesh = new T.Mesh(g, m);
+        mesh.userData.yapi = p.id;
+        this.root.add(mesh, new T.LineSegments(e, em));
         this.ozel.push(g, m, e, em);
       } else {
-        renkle(g, o.look);
+        renkle(g, p.look);
         const m = new T.MeshLambertNodeMaterial({ vertexColors: true });
         const mesh = new T.Mesh(g, m);
         mesh.castShadow = mesh.receiveShadow = true;
+        mesh.userData.yapi = p.id;
         this.root.add(mesh);
         this.ozel.push(g, m);
       }
@@ -140,22 +153,58 @@ export class VitrinMotor {
       this.yapiId = o.yapiId;
       const [x0, y0, z0, x1, y1, z1] = o.kutu;
       this.kutu = new T.Box3(new T.Vector3(x0, Math.min(0, y0), z0), new T.Vector3(x1, y1, z1));
-      this.cerceve();
+      this.kameraYon = o.kamera ?? 205;
+      this.cerceve(true);
     }
     this.dirty = true;
   }
 
-  /** Yazıların kapladığı üst ve alt şerit: kamera aradaki boşluğa ortalanır. */
-  bosluk(ust: number, alt: number) {
-    if (Math.abs(ust - this.ust) < 2 && Math.abs(alt - this.alt) < 2) return;
+  /** Yazıların ve levhanın kapladığı üst, alt ve sağ şerit: kamera aradaki boşluğa ortalanır. */
+  bosluk(ust: number, alt: number, sag = 0) {
+    if (Math.abs(ust - this.ust) < 2 && Math.abs(alt - this.alt) < 2 && Math.abs(sag - this.sag) < 2) return;
     this.ust = ust;
     this.alt = alt;
+    this.sag = sag;
     this.resize();
-    this.cerceve();
+    this.cerceve(false);
+  }
+
+  /**
+   * Kamerayı yapının çevresinde verilen yöne ve yüksekliğe çevir (eski fotoğrafın çekildiği yer). Uzaklık ve hedef
+   * değişmez; azaltılmış harekette bir anda.
+   */
+  bak(bearing: number, elevation: number) {
+    const t = this.controls.target;
+    const v = this.camera.position.clone().sub(t);
+    const e0 = T.MathUtils.radToDeg(Math.asin(T.MathUtils.clamp(v.y / v.length(), -1, 1)));
+    const b0 = T.MathUtils.radToDeg(Math.atan2(v.x, -v.z));
+    const db = ((((bearing - b0) % 360) + 540) % 360) - 180;
+    this.gecis = { b0, db, e0, e1: elevation, t0: performance.now() };
+    if (this.opts.reducedMotion) this.gecis.t0 = -1e9;
+    this.dirty = true;
+  }
+
+  private gecisAdim() {
+    const g = this.gecis;
+    if (!g) return;
+    const k = Math.min(1, (performance.now() - g.t0) / 800);
+    const u = 1 - (1 - k) ** 3;
+    const t = this.controls.target;
+    // uzaklık her adımda yeniden okunur: geçiş sırasında boşluk değişip kamera yeniden kurulabilir
+    const [ox, oy, oz] = offsetFor(g.b0 + g.db * u, g.e0 + (g.e1 - g.e0) * u, this.camera.position.distanceTo(t));
+    this.camera.position.set(t.x + ox, t.y + oy, t.z + oz);
+    if (k >= 1) this.gecis = null;
+    this.dirty = true;
   }
 
   /** Kaideyi, gölge kutusunu ve kamerayı yapının bütün hâllerini alacak boyda kur. */
-  private cerceve() {
+  private cerceve(yeni: boolean) {
+    // yapı değişince yapının kamera yönü; boşluk değişince kamera bulunduğu yönde kalır (uzaklık yeniden hesaplanır)
+    const v = this.camera.position.clone().sub(this.controls.target);
+    const yon: [number, number] =
+      yeni || v.lengthSq() < 1e-6
+        ? [this.kameraYon, 22]
+        : [T.MathUtils.radToDeg(Math.atan2(v.x, -v.z)), T.MathUtils.radToDeg(Math.asin(T.MathUtils.clamp(v.y / v.length(), -1, 1)))];
     const box = this.kutu ?? new T.Box3(new T.Vector3(-30, 0, -30), new T.Vector3(30, 30, 30));
     const size = box.getSize(new T.Vector3());
     const r = Math.max(Math.hypot(size.x, size.z) / 2, 12) * 1.12;
@@ -167,10 +216,12 @@ export class VitrinMotor {
     const span = Math.max(r * 1.05, h * 0.62);
     // boş alan: sahnenin yazısız kısmı (telefonda alttaki panel yüksekliğin üçte birini alır)
     const H = this.opts.host.clientHeight || 1;
+    const W = this.opts.host.clientWidth || 1;
     const f = Math.max(0.35, (H - this.ust - this.alt) / H);
-    const aspect = this.camera.aspect / f;
-    const dist = span / Math.tan(T.MathUtils.degToRad(this.camera.fov / 2)) / f / Math.min(1, aspect * 1.05);
-    const [ox, oy, oz] = offsetFor(205, 22, dist);
+    const fw = Math.max(0.4, (W - this.sag) / W);
+    // dikeyde boşluğun yüksekliği, yatayda genişliği (en dar olan belirler)
+    const dist = span / Math.tan(T.MathUtils.degToRad(this.camera.fov / 2)) / Math.min(f, this.camera.aspect * fw * 1.05);
+    const [ox, oy, oz] = offsetFor(yon[0], yon[1], dist);
     this.camera.near = Math.max(0.5, dist / 200);
     this.camera.far = dist * 8;
     this.camera.updateProjectionMatrix();
@@ -179,7 +230,8 @@ export class VitrinMotor {
     this.controls.minDistance = Math.max(8, span * 0.35);
     this.controls.maxDistance = dist * 2.5;
     this.controls.update();
-    const [sx, sy, sz] = offsetFor(245, 38, span * 3);
+    // güneş kameranın 40° solundan: gölgeler yapının önüne değil yanına düşer
+    const [sx, sy, sz] = offsetFor(this.kameraYon + 40, 38, span * 3);
     this.sun.position.set(target.x + sx, sy, target.z + sz);
     this.sun.target.position.set(target.x, 0, target.z);
     const sc = this.sun.shadow.camera;
@@ -195,6 +247,7 @@ export class VitrinMotor {
 
   private frame() {
     if (this.disposed || this.lost || document.visibilityState === 'hidden') return;
+    this.gecisAdim();
     const moved = this.controls.update();
     if (!moved && !this.dirty) return;
     this.dirty = false;
@@ -208,13 +261,15 @@ export class VitrinMotor {
     this.camera.aspect = w / h;
     // görüntüyü yazısız boşluğun ortasına kaydır
     const d = Math.round((this.alt - this.ust) / 2);
-    if (d) this.camera.setViewOffset(w, h, 0, d, w, h);
+    const dx = Math.round(this.sag / 2);
+    if (d || dx) this.camera.setViewOffset(w, h, dx, d, w, h);
     else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.dirty = true;
   }
 
   private onDown = (e: PointerEvent) => {
+    this.gecis = null;
     this.down = { x: e.clientX, y: e.clientY };
   };
 
@@ -227,7 +282,8 @@ export class VitrinMotor {
     const p = new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     const ray = new T.Raycaster();
     ray.setFromCamera(p, this.camera);
-    if (ray.intersectObjects(this.root.children.filter((c) => (c as T.Mesh).isMesh), false).length) this.opts.onPick();
+    const hit = ray.intersectObjects(this.root.children.filter((c) => (c as T.Mesh).isMesh), false)[0];
+    if (hit) this.opts.onPick(String(hit.object.userData.yapi ?? this.yapiId));
   };
 
   dispose() {

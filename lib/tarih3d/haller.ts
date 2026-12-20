@@ -4,9 +4,27 @@
 // (20 Ara 2026'da okundu); doğrulanmayan ayrıntı kartta “güçlü tahmin”, “temsilî” ya da “bilinmiyor” diye yazılıdır.
 import { Box3, type BufferGeometry } from 'three';
 import { ayrintiyla, ryForBearing, type Lod } from './kit';
-import type { Card, Claim, Evidence, SourceRef } from './kanit';
+import { lookOf, type Card, type Claim, type Evidence, type SourceRef } from './kanit';
 import { SOURCES as KAYNAK_1453 } from './sahne1453';
-import { ayasofyaHal, besKubbeliKilise, cami, galataHal, hipodromHal, kizKulesiHal, konstantinHal, kopru, yikinti } from './yapikit';
+import { toXZ } from './geo';
+import {
+  anadoluHisariHal,
+  ayasofyaHal,
+  besKubbeliKilise,
+  buyukSaray,
+  cami,
+  dolmabahce,
+  forum,
+  galataHal,
+  hipodromHal,
+  kizKulesiHal,
+  konstantinHal,
+  kopru,
+  milion,
+  rumeliHisari,
+  topkapi,
+  yikinti,
+} from './yapikit';
 
 const wp = (id: string, title: string, slug: string): SourceRef => ({
   id,
@@ -27,6 +45,13 @@ export const HAL_KAYNAKLARI: Record<string, SourceRef> = {
   wpYeniCami: wp('wpYeniCami', 'New Mosque, Istanbul', 'New_Mosque,_Istanbul'),
   wpSuleymaniye: wp('wpSuleymaniye', 'Süleymaniye Mosque', 'S%C3%BCleymaniye_Mosque'),
   wpKonstantin: wp('wpKonstantin', 'Column of Constantine', 'Column_of_Constantine'),
+  wpRumeli: wp('wpRumeli', 'Rumelihisarı', 'Rumelihisar%C4%B1'),
+  wpAnadolu: wp('wpAnadolu', 'Anadoluhisarı', 'Anadoluhisar%C4%B1'),
+  wpTopkapi: wp('wpTopkapi', 'Topkapı Palace', 'Topkap%C4%B1_Palace'),
+  wpDolmabahce: wp('wpDolmabahce', 'Dolmabahçe Palace', 'Dolmabah%C3%A7e_Palace'),
+  wpBuyukSaray: wp('wpBuyukSaray', 'Great Palace of Constantinople', 'Great_Palace_of_Constantinople'),
+  wpMilion: wp('wpMilion', 'Milion', 'Milion'),
+  wpForum: wp('wpForum', 'Forum of Constantine', 'Forum_of_Constantine'),
   prokopios: { id: 'prokopios', kind: 'çağdaş metin', title: 'Prokopios, Yapılar Üzerine (De Aedificiis): Ayasofya’nın ilk kubbesinin tarifi', date: '~554' },
   fossati: {
     id: 'fossati',
@@ -72,6 +97,13 @@ export type YapiTanim = {
   haller: YapiHal[];
   /** Son hâlin bittiği yıl; yazılmazsa bugün. */
   son?: number;
+  /**
+   * Eşlik eden yapılar: vitrinde aynı yıldaki hâlleriyle birlikte gösterilir (ör. forumun ortasındaki sütun ayrı bir
+   * yapıdır; şehir sahnesinde iki kez çizilmesin diye forumun kütlesine katılmaz).
+   */
+  eslik?: string[];
+  /** Vitrin kamerasının yapıya baktığı yön (derece, kuzeyden saat yönünde); verilmezse 205. Uzun yapılar yandan görünsün. */
+  kamera?: number;
 };
 
 const BUGUN = 2026;
@@ -561,7 +593,10 @@ const KONSTANTIN: YapiTanim = {
       ad: 'Heykel düştü',
       durum: 'yıpranmış',
       ozet: '1106’daki fırtına heykeli ve sütunun üç üst tamburunu düşürdü.',
-      claims: [konstantinYer, { aspect: 'biçim', level: 'belgeli', sources: ['wpKonstantin'], why: 'Kayıp belgeli.' }],
+      claims: [
+        konstantinYer,
+        { aspect: 'biçim', level: 'belgeli', sources: ['wpKonstantin', 'wpForum'], why: 'Kayıp belgeli. Yılı kaynaklarda farklı: sütun maddesi 1106, forum maddesi 1150 diyor.' },
+      ],
       uret: () => konstantinHal('yok', true),
     },
     {
@@ -629,7 +664,326 @@ const HIPODROM: YapiTanim = {
   ],
 };
 
-export const YAPILAR: readonly YapiTanim[] = [AYASOFYA, GALATA, KIZKULESI, KOPRU, FATIH, SULEYMANIYE, SULTANAHMET, YENICAMI, KONSTANTIN, HIPODROM];
+// ---------------------------------------------------------------- Faz 4b: hisarlar
+
+const RUMELI: YapiTanim = {
+  id: 'rumelihisari',
+  kamera: 140, // denizden
+  ad: 'Rumeli Hisarı',
+  lat: 41.08513,
+  lon: 29.05628,
+  bearing: 20,
+  haller: [
+    {
+      yil: 1452,
+      ad: 'Fetihten önce',
+      durum: 'yeni',
+      ozet: 'II. Mehmed’in 15 Nisan 1452’de başlattığı hisar: Boğaz’ın en dar yerinde üç büyük kule, aralarında sur ve on üç burç. Kulelerin üstünde kurşun kaplı ahşap külahlar vardı.',
+      claims: [
+        yer(['ayakta', 'wpRumeli']),
+        { aspect: 'yükseklik', level: 'ayakta', sources: ['wpRumeli'], why: 'Kuleler: Sarıca Paşa 28 m (Ø 23,30), Halil Paşa 22 m (on iki köşeli, Ø 23,30), Zağanos Paşa 21 m (Ø 26,70).' },
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpRumeli', 'ayakta'], why: 'Sur 250 m × 50–125 m; çizgisi ve burçların yerleri sadeleştirildi, yamacın eğimi gösterilmiyor.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpRumeli'], why: 'Külahlar belgeli; boyları ve biçimleri temsilî.' },
+      ],
+      uret: () => rumeliHisari('kulahli'),
+    },
+    {
+      yil: 1746,
+      ad: 'Yangın',
+      durum: 'yıpranmış',
+      ozet: '1746 yangını iki ana kulenin ahşap kısımlarını yaktı. Hisar zamanla bir mahalleyle doldu.',
+      claims: [
+        yer(['ayakta', 'wpRumeli']),
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpRumeli'], why: 'Hangi iki kulenin yandığı kaynakta yok; Halil Paşa Kulesi’nin külahı duruyor gösterildi.' },
+      ],
+      uret: () => rumeliHisari('yanik'),
+    },
+    {
+      yil: 1958,
+      ad: 'Onarım ve müze',
+      durum: 'bakımlı',
+      ozet: 'İçindeki evler 1953’te boşaltıldı; 16 Mayıs 1955 – 29 Mayıs 1958 arasında kapsamlı onarım yapıldı. 1960’tan beri müze. Külahlar yeniden yapılmadı.',
+      claims: [
+        yer(['ayakta', 'wpRumeli']),
+        { aspect: 'yükseklik', level: 'ayakta', sources: ['wpRumeli'], why: 'Kule ölçüleri yayımlanmış.' },
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpRumeli', 'ayakta'], why: 'Sur çizgisi sadeleştirildi.' },
+      ],
+      uret: () => rumeliHisari('onarim'),
+      tepe: 28,
+    },
+  ],
+};
+
+const ANADOLU: YapiTanim = {
+  id: 'anadoluhisari',
+  ad: 'Anadolu Hisarı',
+  lat: 41.08262,
+  lon: 29.06705,
+  bearing: 15,
+  haller: [
+    {
+      yil: 1394,
+      ad: 'Bayezid’in kulesi',
+      durum: 'yeni',
+      ozet: 'I. Bayezid’in 1393–94’te yaptırdığı hisar: 25 m yüksekliğinde kare bir kule, çevresinde düzensiz beşgen bir sur ve köşelerinde beş burç.',
+      claims: [
+        yer(['ayakta', 'wpAnadolu']),
+        { aspect: 'yükseklik', level: 'belgeli', sources: ['wpAnadolu'], why: 'Kule 25 m, kare.' },
+        { aspect: 'plan', level: 'temsilî', sources: ['wpAnadolu'], why: 'Kulenin tabanı ve surun ölçüleri kaynakta yok.' },
+      ],
+      uret: () => anadoluHisariHal(false),
+      tepe: 25,
+    },
+    {
+      yil: 1452,
+      yaklasik: true,
+      ad: 'Fatih’in eklemeleri',
+      durum: 'bakımlı',
+      ozet: 'II. Mehmed hisarı 2 m kalınlığında bir duvarla güçlendirdi, üç burç, depo ve konutlar ekletti. Hisarın alanı bugün ~7.000 m².',
+      claims: [
+        yer(['ayakta', 'wpAnadolu']),
+        { aspect: 'plan', level: 'temsilî', sources: ['wpAnadolu'], why: 'Eklemelerin yılı ve yerleri kaynakta yok; Rumeli Hisarı’yla aynı yıllar varsayıldı.' },
+      ],
+      uret: () => anadoluHisariHal(true),
+    },
+    {
+      yil: 1993,
+      ad: 'Onarım',
+      durum: 'bakımlı',
+      ozet: 'Kültür Bakanlığı 1991–93’te onardı; İstanbul Büyükşehir Belediyesi’nin onarımı 2021’de başladı.',
+      claims: [yer(['ayakta', 'wpAnadolu']), { aspect: 'plan', level: 'temsilî', sources: ['wpAnadolu'], why: 'Ölçüler kaynakta yok.' }],
+      uret: () => anadoluHisariHal(true),
+    },
+  ],
+};
+
+// ---------------------------------------------------------------- Faz 4b: saraylar
+
+const topkapiPlan: Claim = { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpTopkapi', 'ayakta'], why: 'Avluların sırası belgeli; yerleri bugünkü saraydan kabaca, ölçüler sadeleştirildi.' };
+const topkapiBoy: Claim = { aspect: 'yükseklik', level: 'temsilî', sources: ['wpTopkapi'], why: 'Kaynakta yükseklik yok; Adalet Kulesi sarayın en yüksek yapısı diye anılır.' };
+
+const TOPKAPI: YapiTanim = {
+  id: 'topkapi',
+  kamera: 150, // Marmara yanından, ekseni yandan
+  ad: 'Topkapı Sarayı',
+  // yerel köken Bab-ı Hümayun; eksen Sarayburnu'na doğru
+  lat: 41.0093,
+  lon: 28.9812,
+  bearing: 35,
+  haller: [
+    {
+      yil: 1465,
+      ad: 'Fatih’in sarayı',
+      durum: 'yeni',
+      ozet: 'II. Mehmed’in 1459’da başlattığı saray (1465’te bitti): Bab-ı Hümayun’dan Sarayburnu’na art arda avlular, kapılar ve köşkler.',
+      claims: [yer(['ayakta', 'wpTopkapi']), topkapiPlan, topkapiBoy, { aspect: 'biçim', level: 'temsilî', sources: ['wpTopkapi'], why: 'İlk Divan ve kulenin biçimi bilinmiyor.' }],
+      uret: () => topkapi('ilk'),
+    },
+    {
+      yil: 1529,
+      ad: 'Kanuni’nin Divan’ı',
+      durum: 'bakımlı',
+      ozet: 'I. Süleyman 1527–29’da Divan’ı ve Adalet Kulesi’ni yenileyip büyüttü. Harem bu yüzyılda büyüdü.',
+      claims: [yer(['ayakta', 'wpTopkapi']), topkapiPlan, topkapiBoy, { aspect: 'biçim', level: 'temsilî', sources: ['wpTopkapi'], why: 'Harem’in büyüme evreleri gösterilmedi.' }],
+      uret: () => topkapi('suleyman'),
+    },
+    {
+      yil: 1574,
+      ad: 'Sinan’ın mutfakları',
+      durum: 'bakımlı',
+      ozet: '1574 yangınından sonra Mimar Sinan mutfakları yeniden yaptı: on kubbeli yapı, iki sıra hâlinde yirmi geniş baca.',
+      claims: [
+        yer(['ayakta', 'wpTopkapi']),
+        topkapiPlan,
+        topkapiBoy,
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpTopkapi', 'ayakta'], why: 'Baca ve kubbe sayıları belgeli; ölçüleri temsilî.' },
+      ],
+      uret: () => topkapi('sinan'),
+    },
+    {
+      yil: 1825,
+      ad: 'Adalet Kulesi’nin feneri',
+      durum: 'bakımlı',
+      ozet: 'II. Mahmud 1825’te Adalet Kulesi’nin fenerini yeniden yaptırdı. Saray 1856’da Dolmabahçe’ye taşındı; bugün müze.',
+      claims: [yer(['ayakta', 'wpTopkapi']), topkapiPlan, topkapiBoy, { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpTopkapi', 'ayakta'], why: 'Bugünkü kule; fenerin biçimi sadeleştirildi.' }],
+      uret: () => topkapi('mahmud'),
+    },
+  ],
+};
+
+const DOLMABAHCE: YapiTanim = {
+  id: 'dolmabahce',
+  kamera: 150, // denizden
+  ad: 'Dolmabahçe Sarayı',
+  lat: 41.0391,
+  lon: 29.0005,
+  bearing: 40,
+  haller: [
+    {
+      yil: 1853,
+      ad: 'Yeni saray',
+      durum: 'yeni',
+      ozet: 'Abdülmecid’in 1843–53’te yaptırdığı saray: 285 oda, 46 salon. Ortadaki Muayede (tören) Salonu’nun kubbesi 36 m yükseklikte. Saray 1856’da sarayın asıl yeri oldu.',
+      claims: [
+        yer(['ayakta', 'wpDolmabahce']),
+        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['wpDolmabahce'], why: 'Tören Salonu’nun kubbesi 36 m; öteki blokların boyu temsilî.' },
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpDolmabahce', 'ayakta'], why: 'Üç bölüm (Mabeyn, Muayede, Harem) sırası belgeli; cephe uzunluğu kaynakta yok.' },
+      ],
+      uret: () => dolmabahce(false),
+      tepe: 36,
+    },
+    {
+      yil: 1895,
+      ad: 'Saat kulesi',
+      durum: 'bakımlı',
+      ozet: 'II. Abdülhamid’in yaptırdığı, Sarkis Balyan’ın tasarladığı saat kulesi 1890–95’te eklendi.',
+      claims: [
+        yer(['ayakta', 'wpDolmabahce']),
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpDolmabahce'], why: 'Saat kulesinin boyu kaynakta yok.' },
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpDolmabahce', 'ayakta'], why: 'Kütle sadeleştirildi.' },
+      ],
+      uret: () => dolmabahce(true),
+    },
+  ],
+};
+
+const buyukSarayBicim: Claim = { aspect: 'biçim', level: 'bilinmiyor', sources: ['wpBuyukSaray'], why: 'Köşklerin çoğunun yeri ve biçimi bilinmiyor; alanın dörtte birinden azı kazıldı. Yalnız ölçek gösteriliyor.' };
+const buyukSarayPlan: Claim = { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpBuyukSaray'], why: 'Altı teras, ~16 ha, Hipodrom’dan kıyıya ~33 m iniş belgeli; teras sınırları temsilî.' };
+
+const BUYUKSARAY: YapiTanim = {
+  id: 'buyuksaray',
+  ad: 'Büyük Saray',
+  lat: 41.0045,
+  lon: 28.9775,
+  bearing: 150,
+  son: 1609,
+  haller: [
+    {
+      yil: 330,
+      ad: 'Konstantin’in sarayı',
+      durum: 'yeni',
+      ozet: 'Konstantin şehri yeniden kurarken Hipodrom’un yanında bir saray planladı. İmparatorlar sonraki yüzyıllarda sarayı defalarca büyüttü.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Hipodrom ile kıyı arasında; kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      uret: () => buyukSaray('kurulus'),
+    },
+    {
+      yil: 532,
+      ad: 'Justinianus’un yenilemesi',
+      durum: 'yeni',
+      ozet: 'Nika ayaklanmasından (532) sonra Justinianus sarayı yeniden yaptırdı. Saray 1081’e kadar imparatorların asıl konutu kaldı.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      uret: () => buyukSaray('saray'),
+    },
+    {
+      yil: 1261,
+      ad: 'Terk',
+      durum: 'harabe',
+      ozet: 'İmparatorlar 1081’den sonra Blakhernai’yi yeğledi; Palaiologoslar 1261’den sonra Büyük Saray’ı büyük ölçüde terk etti. II. Mehmed 1453’te sarayı harap ve terk edilmiş buldu.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      uret: () => buyukSaray('harap'),
+    },
+  ],
+};
+
+// ---------------------------------------------------------------- Faz 4b: Milion ve Konstantin Forumu
+
+const MILION: YapiTanim = {
+  id: 'milion',
+  ad: 'Milion',
+  lat: 41.0084,
+  lon: 28.9776,
+  bearing: 0,
+  haller: [
+    {
+      yil: 330,
+      ad: 'Sıfır noktası',
+      durum: 'yeni',
+      ozet: 'İmparatorluğun yollarının ölçüldüğü sıfır noktası. Konstantin, Septimius Severus’un mil taşını dört ayaklı, kubbeli bir kemere (tetrapylon) çevirdi.',
+      claims: [
+        { aspect: 'yer', level: 'belgeli', sources: ['wpMilion'], why: 'Ayasofya meydanının kuzey köşesinde; temelleri 1967–68’de kazıldı.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpMilion'], why: 'Kubbeli tetrapylon belgeli; canlandırmada ~14,6 m genişlik.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpMilion'], why: 'Boyu kaynakta yok.' },
+      ],
+      uret: () => milion('tam'),
+    },
+    {
+      yil: 1500,
+      yaklasik: true,
+      ad: 'Ortadan kalktı',
+      durum: 'harabe',
+      ozet: 'Milion 16. yüzyılın başına kadar ortadan kalktı; yakındaki su yolunun genişletilmesi ve oraya yapılan su kulesi yüzünden olabilir.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpMilion'], why: 'Yeri kazıyla bilinir.' }, { aspect: 'biçim', level: 'belgeli', sources: ['wpMilion'], why: 'Yapı yok.' }],
+    },
+    {
+      yil: 1968,
+      ad: 'Kalıntı',
+      durum: 'harabe',
+      ozet: '1967–68 kazılarında temeller ve bir parça bulundu; parça ayak olarak yeniden dikildi.',
+      claims: [{ aspect: 'yer', level: 'ayakta', sources: ['wpMilion', 'ayakta'], why: 'Parça yerinde duruyor.' }, { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpMilion'], why: 'Ölçüsü temsilî.' }],
+      uret: () => milion('kalinti'),
+    },
+  ],
+};
+
+const forumBicim: Claim = { aspect: 'biçim', level: 'temsilî', sources: ['wpForum'], why: 'Yuvarlak plan ve iki kapı belgeli; çapı, revakları ve kapıların biçimi kaynakta yok (~110 m gösteriliyor).' };
+
+const FORUM: YapiTanim = {
+  id: 'forum',
+  ad: 'Konstantin Forumu',
+  lat: 41.00869,
+  lon: 28.97134,
+  bearing: 0,
+  eslik: ['konstantin'],
+  haller: [
+    {
+      yil: 330,
+      ad: 'Yuvarlak forum',
+      durum: 'yeni',
+      ozet: 'Şehrin kuruluşunda yapılan yuvarlak forum: doğuda ve batıda iki anıtsal kapı, ortada Konstantin Sütunu (sütun ayrı yapı olarak gösteriliyor).',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpForum', 'ayakta'], why: 'Ortadaki sütun bugün ayakta.' }, forumBicim],
+      uret: () => forum('tam'),
+    },
+    {
+      yil: 1204,
+      ad: 'Yağmadan sonra',
+      durum: 'harabe',
+      ozet: 'Forum 1203’e kadar neredeyse bozulmadan durdu. Haçlıların 1203’te çıkardığı yangın onu yaktı; 1204 yağmasında heykeller eritildi.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpForum', 'ayakta'], why: 'Sütun ayakta.' }, forumBicim],
+      uret: () => forum('harap'),
+    },
+    {
+      yil: 1500,
+      yaklasik: true,
+      ad: 'Yalnız sütun',
+      durum: 'harabe',
+      ozet: 'Forumun ne zaman büsbütün ortadan kalktığı bilinmiyor; vitrin bu tarihten sonra yalnız sütunu gösteriyor. Forumdan geldiği sanılan bir kilit taşı İstanbul Arkeoloji Müzesi’nde.',
+      claims: [
+        { aspect: 'yer', level: 'belgeli', sources: ['wpForum', 'ayakta'], why: 'Sütun ayakta.' },
+        { aspect: 'biçim', level: 'bilinmiyor', sources: ['wpForum'], why: 'Forumun yok oluş tarihi kaynakta yok; yıl temsilî.' },
+      ],
+    },
+  ],
+};
+
+export const YAPILAR: readonly YapiTanim[] = [
+  AYASOFYA,
+  GALATA,
+  KIZKULESI,
+  KOPRU,
+  FATIH,
+  SULEYMANIYE,
+  SULTANAHMET,
+  YENICAMI,
+  KONSTANTIN,
+  FORUM,
+  HIPODROM,
+  MILION,
+  BUYUKSARAY,
+  TOPKAPI,
+  DOLMABAHCE,
+  RUMELI,
+  ANADOLU,
+];
 
 export function yapiAl(id: string): YapiTanim | null {
   return YAPILAR.find((y) => y.id === id) ?? null;
@@ -697,5 +1051,47 @@ export function yapiKutusu(y: YapiTanim): Kutu {
   });
   const k: Kutu = b.isEmpty() ? [-30, 0, -30, 30, 30, 30] : [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z];
   kutular.set(y.id, k);
+  return k;
+}
+
+/** Eşlik eden yapının, ana yapının merkezine göre yeri (metre; x doğu, z güney). */
+export function eslikKonumu(y: YapiTanim, e: YapiTanim): [number, number] {
+  const [x0, z0] = toXZ(y.lat, y.lon);
+  const [x1, z1] = toXZ(e.lat, e.lon);
+  return [x1 - x0, z1 - z0];
+}
+
+export type VitrinParca = { id: string; geo: BufferGeometry; look: ReturnType<typeof lookOf>; bearing: number; dx: number; dz: number };
+
+/** Vitrinde bir yılda gösterilecek parçalar: yapının kendi hâli ve o yılda ayakta olan eşlikçileri. */
+export function vitrinParcalari(y: YapiTanim, yil: number, lod: Lod): VitrinParca[] {
+  const out: VitrinParca[] = [];
+  for (const [e, kendi] of [[y, true] as const, ...(y.eslik ?? []).map((id) => [yapiAl(id), false] as const)]) {
+    if (!e) continue;
+    const i = halAt(e, yil);
+    if (i < 0) continue;
+    const geo = halKutlesi(e, i, lod);
+    if (!geo) continue;
+    const [dx, dz] = kendi ? [0, 0] : eslikKonumu(y, e);
+    out.push({ id: e.id, geo, look: lookOf(halKarti(e, i)), bearing: e.bearing, dx, dz });
+  }
+  return out;
+}
+
+/** Vitrin kutusu: yapının ve eşlikçilerinin bütün hâllerini kapsar (kaide ve kamera bir kez kurulur). */
+export function vitrinKutusu(y: YapiTanim): Kutu {
+  const k = [...yapiKutusu(y)] as Kutu;
+  for (const id of y.eslik ?? []) {
+    const e = yapiAl(id);
+    if (!e) continue;
+    const [dx, dz] = eslikKonumu(y, e);
+    const b = yapiKutusu(e);
+    k[0] = Math.min(k[0], b[0] + dx);
+    k[1] = Math.min(k[1], b[1]);
+    k[2] = Math.min(k[2], b[2] + dz);
+    k[3] = Math.max(k[3], b[3] + dx);
+    k[4] = Math.max(k[4], b[4]);
+    k[5] = Math.max(k[5], b[5] + dz);
+  }
   return k;
 }
