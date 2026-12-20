@@ -140,7 +140,8 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Süre:** 5–7 iş günü.
 - **Kabul:** her nesnenin kartı ve yılı var (birim test); 4 kez sahne kur/kaldır → `renderer.info.memory` başa döner;
   WebGL yokken 2B harita; açılış ≤ 3 s (4G simülasyonu).
-- **Risk:** `WebGPURenderer`'ın nesne başı yükü [06 §4] → örnekleme disiplini.
+- **Risk:** `WebGPURenderer`'ın nesne başı yükü [06 §4] → örnekleme disiplini. r188 (henüz geliştirme dalında)
+  `Water2`, `Refractor`, `ProgressiveLightMap`'i kaldırıyor, `LightProbe` ışık vermiyor: bunlara bağlanma; three 0.187.x'te sabit [06 derinlik turu].
 - **Deneme:** kart açılışı, WebGL kapalı yedek, bellek grafiği.
 
 #### Faz 3 — Belgeselde ilk bölüm: XI “Elli üç gün”
@@ -184,7 +185,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Kapsam:** Allmaps ile Kauffer 1786, Goad 1904–06 (Stamboul), Pervititch (seçili paftalar), Stolpe 1882 (Harvard
   GeoTIFF) oturtma [04, 07]; Bizans yer listesi (gazetteer) — Pleiades eksiklerini kapatan kendi listemiz [03 §Kısaca 7];
   kıyı durumları K0–K5 GeoJSON [15]; Cplakidas/Sémhur katmanlarının hizalaması (BY-SA, atıf) [03 §Kısaca 2];
-  1923– için OSM izleri (ODbL notuyla) ve GEM-15 yükseklikleri [05]. **İlk iş:** Goad'un Harvard'da hazır
+  1923– için OSM izleri (ODbL notuyla) ve GEM-15 yükseklikleri [05]. **Hazır olan:** Allmaps'te tarihî yarımadayı kapsayan en az 60 georeferanslı harita var (Necip Bey 1918 1:5.000,
+  Guédik-Pacha 1922 1:10.000, Stolpe 1882 1:15.000; çoğu Rumsey koleksiyonundan; görüntü lisansı doğrulanacak);
+  Kauffer, Alman Mavileri ve Pervititch yok [07 derinlik turu]. **İlk iş:** Goad'un Harvard'da hazır
   georeferanslı sürümü var mı (19'da yalnız arama özeti); yoksa **mapsnap** (Apache-2.0: sokak adı OCR + OSM kavşağı
   + RANSAC) ile yarı otomatik oturtma; Osmanlıca etiketler için Azra-1-Mini (Apache-2.0) denemesi [19 §Kısaca 2–3]. Hepsi `scripts/tarih3d/` altında,
   yeniden üretilebilir; kaynak taramaları depoya girmez, yalnız bizim çıkardığımız vektör.
@@ -200,7 +203,8 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 
 - **Amaç:** 5k–50k evlik dokuyu dönemin karakteriyle ve bütçe içinde üretmek.
 - **Kapsam:** kurallar yayımlanmış gramerlere dayanır: Türk evi plan grameri (Çağdaş 1996), Sinan camileri tarif
-  gramerleri, *Risâle-i Mi'mâriyye* (1614; içerik doğrulanacak) [19 §Kısaca 4]. Stil aileleri: geç antik/Bizans (avlulu, düz/kırma çatı, **temsilî**), Osmanlı ahşap (cumba, kırma
+  gramerleri, *Risâle-i Mi'mâriyye* (1614; içerik doğrulanacak) [19 §Kısaca 4]; ölçüler METU JFA 2018'den (çıkma
+  80–100 cm, sıra ev parseli 5–6 m × 8–10 m, sıra evde 3 kat, 18. yy kayıtlarında %59 iki katlı) [07 derinlik turu]. Stil aileleri: geç antik/Bizans (avlulu, düz/kırma çatı, **temsilî**), Osmanlı ahşap (cumba, kırma
   çatı, saçak), 19. yy kâgir sıra ev, bugünkü (OSM izi + GEM-15 yüksekliği). Parametre ikili biçimi (≤ 300 KB/dönem;
   50k ev 282 KB ölçüldü) [14 Deney 1b]; `BatchedMesh`; uzak semt HLOD/impostor; yangın sonrası yeniden yapım için
   tohum değişimi; bostan, harabe, yarım yapı [16 kural 8].
