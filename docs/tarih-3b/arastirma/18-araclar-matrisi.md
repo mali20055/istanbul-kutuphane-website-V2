@@ -64,7 +64,7 @@ yerde tahmindir.
 |---|---|---|---|---|---|---|---|---|---|
 | **Kendi parametrik simge yapı kitimiz** (kubbe, minare, sur, kule, haç-kubbe kilise) | Ayasofya, Süleymaniye, surlar, Galata… | ●●● (siluet ve kütle doğru) | ●●● | ●● ~15–20 iş günü bütün dönemler | ●●● Süleymaniye 6,5k üçgen / 30 KB | ●●● bizim | ●●● | “hâl anahtarı” ile dönem hâlleri; deneyde çalıştı | 08 §Kısaca 2–3 |
 | **Kendi konut üreticimiz (tohum + parsel listesi)** | 5k–50k ev | ●● (temsilî, stilize) | ●●● | ●● | ●●● 50k ev 282 KB parametre | ●●● | ●●● | 10k ev Node'da 45–65 ms; 5 çizim çağrısı | 07, 14 Deney 1b |
-| three.js `CityGenerator` / `PersonGenerator` / `TreeGenerator` (r186+) | desen ve başlangıç kodu | ●● (modern NY teması) | ●●● | ●●● | ●●● | ●●● MIT | ●●● TSL | doğrudan değil, **desen** olarak | 06 §3, 07 §Kısaca 3 |
+| three.js `CityGenerator` / `PersonGenerator` / `TreeGenerator` (r185+) | desen ve başlangıç kodu | ●● (modern NY teması) | ●●● | ●●● | ●●● | ●●● MIT | ●●● TSL | doğrudan değil, **desen** olarak | 06 §3, 07 §Kısaca 3 |
 | **Allmaps** (georeferans, iz → GeoJSON) | eski haritayı oturtmak | ●●● | ●●● | ●● (birkaç gün / harita) | — (çevrimdışı) | ●●● açık kaynak, çıktı CC0 | ●● yan araç | Goad, Pervititch, Kauffer için | 07, 04 §Kısaca 4 |
 | QGIS | aynı, masaüstü | ●●● | ●●● | ●● | — | ●●● GPL (çıktı serbest) | ●● | Allmaps'e yedek | 04 |
 | HUMS deposu (Pervititch → LOD3 glTF) | 1900 dokusu örneği | ●● | ●●● | ●● | — | ●●● MIT | ●● | yöntem örneği | 04 §Kısaca 7 |
@@ -104,7 +104,7 @@ yerde tahmindir.
 | Synty | hazır karakter | ●● | ●● | ●●● | ●●● | ● yalnız “video oyunu” | ●● | **seçilmedi** | 12 §Kısaca 3 |
 | Kendi gemi kiti (kayık, kadırga, kalyon, vapur) | deniz trafiği | ●● | ●●● | ●● | ●●● 40 gemi ~0 ms | ●●● | ●●● | kürekler köşe gölgelendiricide | 12 §Kısaca 5 |
 | Stilize su (düz + iki dalga + köpük) | Boğaz, Haliç | ●● | ●●● | ●●● | ●●● | ●●● | ●●● | maket diline uygun | 12 §Kısaca 4 |
-| three.js `WaterMesh` / `Water2` | yansımalı su | ●●● | ●●● | ●●● | ●● | ●●● | ●●● | “Dengeli” ve üstü | 06 §8, 12 |
+| three.js `WaterMesh` | yansımalı su | ●●● | ●●● | ●●● | ●● | ●●● | ●●● | “Dengeli” ve üstü. **`Water2` kullanılmaz:** r188 geliştirme dalında kaldırıldı (geçiş notu; 20 Ara doğrulandı) | 06 §8 + derinlik turu, 12 |
 | FFT okyanus (WebGPU) | gerçekçi deniz | ●●● | ●● (Water Pro ücretli) / açık hazır paket yok | ● | ● | ●● | ●● | **ertelendi** | 12 §Kısaca 4 |
 | Boids (kendi) | kuş, martı | ●● | ●●● | ●●● | ●●● 200 kuş 0,1 ms | ●●● | ●●● | | 12 |
 | **`astronomy-engine`** (MIT) | tarihî güneş, ay, tutulma | ●●● (kanıtlı gök) | ●●● | ●●● | ●●● | ●●● | ●●● | 22 Mayıs 1453 tutulması doğrulandı | 12 §Kısaca 6 |

@@ -11,8 +11,8 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 03 | kaynaklar-bizans | ✅ tur 1 | 78 bağlantı |
 | 04 | kaynaklar-osmanli | ✅ tur 1 | 77 bağlantı |
 | 05 | kaynaklar-cumhuriyet | ✅ | 46 kaynak, 4 deney (Overpass, GEM-15, EMODnet, paketleme) |
-| 06 | web-3b-motorlari | ✅ tur 1 | 44 bağlantı |
-| 07 | prosedurel-sehir | ✅ tur 1 | 51 bağlantı |
+| 06 | web-3b-motorlari | ✅ + derinlik | 44 + 7 kaynak; r188 (dev) geçiş notu, WebGPU desteği düzeltildi |
+| 07 | prosedurel-sehir | ✅ + derinlik | 51 + 12 kaynak; Allmaps 60 harita, METU JFA 2018 ölçüleri |
 | 08 | simge-yapilar | ✅ | 60 kaynak; Sketchfab API taraması (728 model), parametrik kit deneyi |
 | 09 | yapay-zeka-3b-uretim | ✅ | 52 kaynak (65 bağlantı), TripoSR gravür deneyi; fiyatlar arama özetinden |
 | 10 | noral-gorsellestirme | ✅ | 52 kaynak, 3 deney (SPZ/SOG boyut, paket boyutu); Marble kapanışı doğrulandı |

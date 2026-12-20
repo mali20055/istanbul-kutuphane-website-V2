@@ -17,7 +17,7 @@
    (`CityGenerator`, `PersonGenerator`, `TreeGenerator`…). Başka motora geçmek için ortada güçlü bir gerekçe yok.
 2. **WebGPU artık her büyük tarayıcıda var ama herkeste değil.** Safari 26 (iOS/iPadOS/macOS 26) varsayılan açık;
    Chrome Android yalnız Android 12+ ve Qualcomm/ARM/Intel GPU'da (Samsung Xclipse “planlanmadı”); Firefox Android
-   bayrak arkasında. **WebGL2 yedeği şart.** Neyse ki three.js'in `WebGPURenderer`'ı WebGPU yoksa kendiliğinden WebGL2'ye düşer.
+   bayrak arkasında. (20 Ara derinlik turunda düzeltildi: masaüstü Safari 26'da WebGPU yalnız **macOS 26 Tahoe**'da varsayılan açık, daha eski macOS'ta Safari 26 kurulu olsa da kapalı; Samsung Xclipse için gpuweb wiki'de “planlanmadı” değil **“TBD” (tarih yok)** yazıyor; iOS 27 de çıktı ve WebGPU'lu.) **WebGL2 yedeği şart.** Neyse ki three.js'in `WebGPURenderer`'ı WebGPU yoksa kendiliğinden WebGL2'ye düşer.
 3. **WebGPU otomatik hız değildir.** Ayrı ayrı binlerce nesnede three.js'in `WebGPURenderer`'ı eski `WebGLRenderer`'dan
    işlemci tarafında **~1,5–2,3 kat yavaş**, ilk karede 2–6 kat yavaş (kendi ölçümüm, forum raporu ve bağımsız bir kıyas
    aynı yönde). Kazanç ancak **örnekleme/BatchedMesh + compute** (kalabalık, parçacık, GPU'da ayıklama) ile gelir.
@@ -54,9 +54,9 @@ hangi çizericiyle (WebGL/WebGPU) başlayacağını serbestçe seçebiliriz.
 | Tarayıcı / platform | Durum | Kaynak |
 |---|---|---|
 | Chrome/Edge masaüstü (Win, Mac, ChromeOS) | 113'ten beri açık | [K1] |
-| Chrome Android | 121+, **Android 12+ ve Qualcomm/ARM/Intel GPU**; Imagination GPU Android 16+ (139); **Samsung Xclipse ve diğerleri “planlanmadı”** | [K1] |
+| Chrome Android | 121+, **Android 12+ ve Qualcomm/ARM/Intel GPU**; Imagination GPU Android 16+ (139); **Samsung Xclipse ve diğerleri “planlanmadı”** (20 Ara derinlik turunda düzeltildi: wiki'de “👷 TBD”, yani çalışılıyor ama tarih yok) | [K1] |
 | Chrome Linux | Intel Gen12+ (144), NVIDIA+Wayland (147); diğerleri bayrakla | [K1] |
-| Safari macOS / **iOS / iPadOS 26** / visionOS | **26 sürümünde varsayılan açık** | [K1][K2] |
+| Safari macOS / **iOS / iPadOS 26** / visionOS | **26 sürümünde varsayılan açık** (20 Ara derinlik turunda düzeltildi: macOS'ta yalnız **macOS 26 Tahoe** ve sonrasında; caniuse masaüstü Safari 26–27'yi bu yüzden “kısmi” sayıyor. iOS/iPadOS 26.0'dan beri, iOS 27.x'te de tam) | [K1][K2][K41][K42] |
 | Firefox Windows | 141'den beri | [K1] |
 | Firefox macOS | Apple Silicon 145 (macOS 26) / 147 (hepsi); Intel Mac yalnız Nightly | [K1] |
 | Firefox Linux | yalnız Nightly, “2026'da” bekleniyor | [K1] |
@@ -75,7 +75,7 @@ bölümü açılmış, r188 yolda [K3][K4].
 |---|---|---|---|
 | `SunLight` (kademeli gölge haritası, CSM) | Bütün şehre düşen güneş gölgesi; yakında keskin, uzakta kaba | **WebGL ve WebGPU** | r186 [K3]; addon başlığı “büyük sahneler için, diorama için uygun değil” |
 | `GaussianSplat` + PLY/SPZ/SPLAT/KSPLAT/glTF `KHR_gaussian_splatting` yükleyicileri | C yolu splat sahneleri ek kütüphanesiz | `WebGPURenderer` (WebGL2 yedeğiyle dahil), **`WebGLRenderer` değil** | r186 [K5][K6] |
-| `LightProbeGrid` / `LightProbeGridWebGL` | GPU'da pişirilen ışık sondası ızgarası: sokak aralarına yumuşak dolaylı ışık | ikisi de | r187–188 [K4]; addon |
+| `LightProbeGrid` / `LightProbeGridWebGL` | GPU'da pişirilen ışık sondası ızgarası: sokak aralarına yumuşak dolaylı ışık | ikisi de | r187–188 [K4]; addon (20 Ara derinlik turunda düzeltildi: ilk kez **r184**'te geldi (#33125, WebGL); r186'da WebGL sürümü `LightProbeGridWebGL` adını aldı ve `WebGPURenderer` sürümü eklendi (#33911, #33913); r187'de pişirme ~4× hızlandı (#34909); r188'de eski `LightProbe` kullanımdan kalkıyor, yerine bu ızgara öneriliyor [K39][K4]) |
 | `VXGINode` (voksel koni izleme) | Gerçek zamanlı dolaylı ışık; durağan şehir için | **yalnız WebGPU** | addon başlığı |
 | `SSGINode`, `GTAONode`, `TRAANode`, `TAAUNode`, FSR1 | Ekran uzayı GI, ortam kapanması, zamansal kenar yumuşatma, **düşük çözünürlükten büyütme** (telefonda kazanç) | `WebGPURenderer` (TSL) | örnekler listesi [K7] |
 | `LightMapper` | Işık haritasını tarayıcıda/derlemede ilerleyerek pişirme (VXGI veya sonda ızgarasından) | WebGPU | addon |
@@ -94,6 +94,7 @@ Geçiş notları (bizi etkileyebilecekler) [K4]: `PCFSoftShadowMap` kalktı (`PC
 **Bilinen zayıflık:** forumda r183 için “4.000 ayrı nesne, 8M üçgen: WebGL 4,5 ms / ilk kare 32 ms, WebGPURenderer 9,7 ms /
 167 ms; `forceWebGL` ile de aynı” raporu var; neden nesne başına bağlama grubu/arabellek yönetimi [K8] (forum sayfası bu
 ortamdan açılamadı, arama özetinden). r182 için de gölge kalitesi/performans gerilemesi raporu var [K9]. Deney 2 bunu doğruluyor.
+(20 Ara derinlik turunda düzeltildi: iki konu da doğrudan okundu. [K8]'de `forceWebGL` “aynı” değil: 10,3 ms / ilk kare **344 ms**, yani WebGL2 yedeğinde ilk kare daha da kötü. Kök neden GitHub #30560 hâlâ **açık**, “yüksek öncelik”; Eylül 2026'da r186 WebGL2 yedeğinde yeni bir işlemci gerilemesi bildirilmiş [K40]. [K9] r182 gerilemesi için bakımcı Mugen87 “dev'de düzeltildi, r183 belirgin hız getirir” dedi; gölgenin “sertleşmesi” WebGL ile WebGPU'nun farklı gölge sapması (`shadow.bias`, öneri -0,0005) ve süzgecinden; r186'da `PCFShadowMap` yumuşak hâle geldi.)
 
 ### 4. WebGPU'nun gerçek kazancı: ölçümlü kaynaklar
 
@@ -316,22 +317,79 @@ Görüntü iki arka uçta da doğru. Sonuç: TSL ile yazılmış üreteç deseni
 - Web araması kotası çalışmanın sonunda doldu; takram atmosferinin WebGPU sürümünün yayın tarihi ve r188'in kesin içeriği
   aranamadı (geçiş rehberinden kısmen).
 
+## Derinlik turu (20 Ara 2026)
+
+Dün gece ağ ve arama kotası yüzünden açılamayan sayfalar bugün doğrudan okundu (GitHub sürüm sayfaları, three.js wiki'nin
+ham metni, forum iletileri JSON olarak, WebKit blogu, caniuse ham verisi, takram deposu, npm kayıtları). threejs.org ve
+GitHub API'si bu oturumda da kapalıydı; yerine GitHub web sayfaları, `raw.githubusercontent.com` ve sitedeki
+`node_modules/three` (0.187.0) kaynak kodu kullanıldı.
+
+### Doğrulananlar
+
+| İddia (belgede) | Sonuç | Kaynak |
+|---|---|---|
+| r187 en son sürüm (30 Eki 2026) | **Doğru.** npm `latest` = 0.187.0; r188 **henüz çıkmadı** (20 Ara). `dev` dalında `REVISION = '188dev'` | [K13][K45] |
+| `WebGPURenderer` WebGPU yoksa kendiliğinden WebGL2'ye düşer | **Doğru**, kaynak kodda: `forceWebGL` yoksa önce `WebGPUBackend`, olmazsa `getFallback()` ile `WebGLBackend` ve konsola “WebGPU is not available, running under WebGL2 backend” uyarısı. Yani ayrıca bir şey yazmaya gerek yok; ama hangi arka uçta olduğumuzu `renderer.backend.isWebGPUBackend` ile okuyup kalite seviyesini ona göre seçmeliyiz | [K43] |
+| `SunLight` r186'da, iki çizicide | **Doğru.** r186: WebGL'e CSM'li `SunLight` (#34221), WebGPU desteği (#34259), kademe sayısı 2'ye indi, addon'a taşındı (#34326); r187: “yalnız büyük sahnelerde kullan” (#34586) | [K39] |
+| Yerli `GaussianSplat` r186 | **Doğru.** r186: TSL ile WebGPU/WebGL çizici + glTF (#33950), SH (#34215), kesit ayıklama (#34254), ışın seçimi (#34284); `GaussianSplatMesh` → `GaussianSplat` (#34306). r188'de yeni `antialiased`/`filterSize` seçenekleri (eğitimle eşleşmeli; SPZ'de dosyadan okunur) | [K39][K4] |
+| VXGI, meshlet hattı, `LightMapper`, kümelenmiş ışık | **Doğru**, sürümleri: `VXGINode` r186 (#34402); `MeshletDrawingPipeline` + `VisibilityBufferDrawingPipeline` r187 (#35191); `LightMapper` r187 (#34991); `ClusteredLighting` r187'de **WebGL2 yedeği** de kazandı (#34978) | [K39] |
+| Geçiş notları: `PostProcessing` → `RenderPipeline`, `renderAsync()` düştü, `PCFSoftShadowMap` kalktı, `SSRPass`/`TAARenderPass` r188'de kalkıyor | **Doğru**, sürümleri: `RenderPipeline` 182→183; `renderAsync` 180→181; `PCFSoftShadowMap` 185→186; `SSRPass`, `TAARenderPass` 187→188 bölümünde | [K4] |
+| Safari 26 WebGPU varsayılan açık | **Doğru** (WebKit, 15 Eyl 2025: “now shipping in Safari 26.0 for macOS, iOS, iPadOS, and visionOS”; WebKit three.js'i Safari 26'da “work great” diye anıyor). Masaüstü için Tahoe kısıtı satırında düzeltildi | [K41][K1] |
+| PlayCanvas'ın “WebGPU ~%85” beyanı | **Doğrulandı, kaynağı caniuse.** caniuse (17 Ara 2026 verisi): küresel **%86,74 tam + %3,25 kısmi** | [K14][K42] |
+| WebGPURenderer çok nesnede yavaş ([K8]) | **Doğru**, kök neden açık hata #30560 (nesne başı UBO/bağlama grubu); bakımcılar “WebGPU'ya özgü bir şeye ihtiyacın yoksa `WebGLRenderer`'da kal” diyor | [K8][K40] |
+| takram atmosferi: “WebGPU yeniden yazımı: atmosfer bitti, bulut sürüyor” | **Doğru, ama ince ayrıntılı.** README tablosu: atmosphere “Done”, clouds “Work in progress”, core “Done”. WebGPU girişi `@takram/three-atmosphere/webgpu`: ilk kez **0.15.0 (1 Kas 2025)**, 0.18.0'dan beri three ≥ 0.182 ister. Son sürüm **0.19.1** (npm: 6 May 2026; değişiklik günlüğü 26 May yazıyor). `WEBGPU.md` hâlâ “work-in-progress” diyor; paket “Beta” | [K44] |
+
+### Düzeltilenler (satırında işaretlendi)
+
+| Yer | Eski | Doğrusu |
+|---|---|---|
+| Kısaca 2, §2 tablo | Safari macOS 26'da varsayılan açık | Yalnız **macOS 26 Tahoe**'da; eski macOS'ta Safari 26 olsa da kapalı |
+| Kısaca 2, §2 tablo | Samsung Xclipse “planlanmadı” | gpuweb wiki: “👷 TBD” (çalışılıyor, tarih yok) |
+| §3 tablo, `LightProbeGrid` | r187–188 | **r184**'te geldi; r186'da WebGPU sürümü; r187'de 4× hızlı pişirme |
+| §3 “Bilinen zayıflık” | `forceWebGL` ile “aynı” | 10,3 ms / ilk kare 344 ms (daha kötü); r182 gerilemesi r183'te giderildi (bakımcı beyanı) |
+
+### Yeni bulunanlar
+
+| Bulgu | Neden önemli | Kaynak |
+|---|---|---|
+| **r188 (henüz yayımlanmadı) kırılımları:** `Water2`, `Refractor`, `WaterRefractionShader` **kaldırılıyor**; `ProgressiveLightMap` kaldırılıyor (yerine `ProgressiveLightMapGPU`, WebGPU); `LightProbe` kullanımdan kalkıyor ve **artık ışık vermiyor**; `AmbientLight`/`HemisphereLight` artık yansıma da ekliyor; standart malzemede çok sekmeli AO (AO zayıflar, `GTAONode.scale` artırılmalı); `Float16BufferAttribute` `Float16Array` ister | 12 numaralı belge (canlılık) ve 18 (matris) `Water2`'yi öneriyor: r188'e geçince **`Water2` yok**. Ya `WaterMesh`/`Water2Mesh` (TSL) seçilmeli ya da `three` 0.187.x'te sabit kalınmalı (06 öneri 6 bunu zaten söylüyor). Işık ve AO değişiklikleri r188'e geçişte sahnenin görünüşünü değiştirir: yükseltme ayrı, görsel karşılaştırmalı bir iş olmalı | [K4] |
+| r185'te `CityGenerator` (#33817), `TerrainGenerator`/`ForestGenerator` (#33873) geldi; r186–187'de iyileştirildi | 07'deki “r186'dan beri” düzeltildi; üreteçler **dört sürümdür** pakette | [K39] |
+| caniuse iOS kırılımı: iOS Safari kullanımının **~%75**'i iOS 26+ (WebGPU'lu), **~%25**'i iOS 26 öncesi (WebGPU'suz) | iPhone ziyaretçilerinin dörtte biri WebGL2 yedeğine düşer: “iPhone = WebGPU” varsayımı yanlış olur. 14'teki test cihazı listesine **iOS 18'li bir iPhone** da eklenmeli | [K42] (kendi hesabım, caniuse `usage_global`) |
+| caniuse Samsung Internet 24+ için WebGPU'yu “var” sayıyor; gpuweb wiki ise Xclipse GPU'yu “TBD” diyor | Tarayıcı sürümü destekliyor olsa da GPU engel listesi yüzünden Exynos/Xclipse'li Galaxy'de WebGPU açılmayabilir; **sürüm tablosuna değil cihazda `navigator.gpu.requestAdapter()` sonucuna** güvenilmeli | [K42][K1] |
+| GitHub #30560 (çok nesnede UBO yükü) 2025'ten beri açık; Eylül 2026'da r186 WebGL2 yedeğinde ek işlemci gerilemesi bildirildi, yanıtsız | “Az sayıda büyük çizim” kuralı (öneri 2) şart; WebGL2 yedeğinde üreteç sahneleri ayrıca ölçülmeli | [K40] |
+| takram deposunda son işleme **27 May 2026**; ~7 aydır sessiz | “Fiziksel atmosfer” için takram'a bağlanmak bakım riski taşır; three'nin kendi `SkyMesh`'i (r186'da gerçekçi bulut eklendi, #33942) daha güvenli ilk seçim | [K44][K39] |
+| `three-virtual-geometry` (MIT, 0.1.3) README'si: M4 Pro'da 5,7 milyar üçgen 160–230 fps, kare başına ≤ 0,6 ms işlemci | Üretici ölçümü; yalnız WebGPU. Masaüstü “ultra” için ilginç, telefonda gereksiz (değerlendirme değişmedi) | [K34] |
+
+### Diğer belgelerle tutarlılık
+
+- **10 (nöral):** “yerli `GaussianSplat` yalnız `WebGPURenderer` (WebGL2 yedeği dahil)” ile r186 notları (#33950 “for WebGPU/WebGL”) **uyumlu**. r188'deki `antialiased`/`filterSize` seçenekleri 10'a not olarak eklenmeli (bu belgenin kapsamında değil).
+- **14 (performans):** Safari 26 WebGPU [S29] ve iOS 26'nın ilk aylarındaki sorunlar ile **uyumlu**; 14'ün “≤ 100 çizim” bütçesi 06'nın “100–200” önerisinden sıkı, 14 daha güncel (14 bunu zaten not etmiş). Yeni: iPhone trafiğinin ~%25'i WebGPU'suz.
+- **12 (canlılık) ve 18 (matris):** `Water2` önerisi r188 ile **çelişecek** (yukarıda). 12'nin takram “WebGPU/TSL sürümü ayrı ve çalışır” ifadesi doğru, ama bakım sessizliği eklenmeli.
+
+### Hâlâ açık kalanlar
+
+- **Gerçek telefonda ölçüm** hâlâ yok (Galaxy A WebGL2 yedeği, iOS 26 ve iOS 18 iPhone).
+- r188'in çıkış tarihi ve kesin içeriği: yalnız geçiş rehberinin 187→188 bölümü okundu; sürüm notu yok. threejs.org (resmî kılavuz) bu oturumda da açılmadı (DNS); `WebGPURenderer` kılavuz sayfası okunamadı, yerine kaynak kod okundu.
+- Babylon.js 9 duyurusu (blogs.windows.com) ve Babylon snapshot belgesi bu oturumda da tam okunamadı (sayfa boş döndü); [K11], [K16] hâlâ arama özetinden.
+- iOS 26'nın desteklediği en eski iPhone (donanım alt sınırı) bu turda doğrulanmadı.
+- Türkiye'ye özgü tarayıcı/iOS sürüm payı bulunamadı; caniuse rakamları küresel.
+
 ## Kaynaklar (erişim: 2026-12-19)
 
 - [K1] gpuweb, *Implementation Status* (wiki, 2 Eki 2026 güncel) — https://github.com/gpuweb/gpuweb/wiki/Implementation-Status — tarayıcı/platform bazında WebGPU durumu; birincil kaynak.
-- [K2] web.dev, *WebGPU is now supported in major browsers* — https://web.dev/blog/webgpu-supported-major-browsers — Safari 26 ile tüm büyük tarayıcılarda (arama özetinden).
+- [K2] web.dev, *WebGPU is now supported in major browsers* (25 Kas 2025) — https://web.dev/blog/webgpu-supported-major-browsers — Safari 26 ile tüm büyük tarayıcılarda (doğrulandı 20 Ara).
 - [K3] three.js GitHub sürüm notları r181–r187 — https://github.com/mrdoob/three.js/releases — SunLight/CSM, BatchedMesh, WebGPU düzeltmeleri.
 - [K4] three.js *Migration Guide* (wiki) — https://github.com/mrdoob/three.js/wiki/Migration-Guide — r180→r188 kırıcı değişiklikleri, LightProbeGrid, RenderPipeline.
 - [K5] Radiance Fields, *three.js Merges a Native Gaussian Splat Renderer for WebGPU in r186* — https://radiancefields.com/three.js-merges-a-native-gaussian-splat-renderer-for-webgpu-in-r186 — yerli splat (arama özetinden; addon kaynağıyla doğrulandı).
 - [K6] three.js r187 paket kaynağı (`examples/jsm/objects/GaussianSplat.js`, `lights/SunLight.js`, `lighting/*`, `pipelines/*`, `generators/*`) — https://www.npmjs.com/package/three — addon başlık yorumları doğrudan okundu.
 - [K7] three.js r187 örnek listesi — https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/files.json — 243 WebGPU örneği (city/meshlets/ocean/vxgi/sunlight…).
-- [K8] three.js forumu, *WebGPURenderer ~2× slower CPU and 5–10× slower first frame than WebGLRenderer on many-mesh scenes (r183)* — https://discourse.threejs.org/t/webgpurenderer-2x-slower-cpu-and-5-10x-slower-first-frame-than-webglrenderer-on-many-mesh-scenes-r183-same-on-both-backends/91904 — arama özetinden (site bu ortamda kapalı).
-- [K9] three.js forumu, *[WebGPU] Significant performance drop and shadow quality regression in r182 vs WebGL r170* — https://discourse.threejs.org/t/webgpu-significant-performance-drop-and-shadow-quality-regression-in-r182-vs-webgl-r170/89322 — arama özetinden.
+- [K8] three.js forumu, *WebGPURenderer ~2× slower CPU and 5–10× slower first frame than WebGLRenderer on many-mesh scenes (r183)* — https://discourse.threejs.org/t/webgpurenderer-2x-slower-cpu-and-5-10x-slower-first-frame-than-webglrenderer-on-many-mesh-scenes-r183-same-on-both-backends/91904 — (doğrulandı 20 Ara; `…/t/91904.json` ile curl).
+- [K9] three.js forumu, *[WebGPU] Significant performance drop and shadow quality regression in r182 vs WebGL r170* — https://discourse.threejs.org/t/webgpu-significant-performance-drop-and-shadow-quality-regression-in-r182-vs-webgl-r170/89322 — (doğrulandı 20 Ara; 4 ileti, 20–21 Oca 2026, bakımcı yanıtı r183'e işaret ediyor).
 - [K10] endel, *webgpu-webgl-benchmarks* — https://github.com/endel/webgpu-webgl-benchmarks — beş motorun tekrarlanabilir WebGPU/WebGL2 kıyası (three r187, Babylon 9.36, PlayCanvas 2.24); en değerli ölçüm kaynağı.
 - [K11] Babylon.js belgesi, *WebGPU Snapshot Rendering* — https://documentation-epx38z8s4-babylonjs.vercel.app/setup/support/webGPU/webGPUOptimization/webGPUSnapshotRendering — render bundle ile çizim yükü azaltma ve kısıtları (arama özetinden).
 - [K12] abratabia, *WebGL vs WebGPU for Games* — https://www.abratabia.com/webgl/webgl-vs-webgpu.php — yöntemsiz blog rakamlarına örnek (güvenilmez diye anıldı).
 - [K13] npm kayıt verileri (`npm view`) — https://www.npmjs.com — three, R3F, drei, Babylon, PlayCanvas, Needle, Cesium, deck.gl, MapLibre, Threlte, TresJS, Galacean, Orillusion, Spark, gaussian-splat-lite, @babylonjs/lite, three-virtual-geometry sürüm/lisans/tarih.
-- [K14] PlayCanvas Blog, *New in SuperSplat: WebGPU and Streaming Bring Huge Performance Wins* (Haz 2026) — https://blog.playcanvas.com/new-in-supersplat-webgpu-and-streaming-bring-huge-performance-wins — compute splat, akışlı LOD, “WebGPU ~%85” (arama özetinden); ayrıca https://developer.playcanvas.com/user-manual/gaussian-splatting/building/lod-streaming/
+- [K14] PlayCanvas Blog, *New in SuperSplat: WebGPU and Streaming Bring Huge Performance Wins* (3 Haz 2026) — https://blog.playcanvas.com/new-in-supersplat-webgpu-and-streaming-bring-huge-performance-wins — compute splat, akışlı LOD, “WebGPU ~%85” (kaynağı caniuse); iPhone 13 Pro Max'te 1–4M splat WebGL2 38→20 fps, WebGPU 78→42 fps (~2×) (doğrulandı 20 Ara); ayrıca https://developer.playcanvas.com/user-manual/gaussian-splatting/building/lod-streaming/
 - [K15] pmndrs, *react-three-fiber releases* — https://github.com/pmndrs/react-three-fiber/releases — v10 beta.1 (5 Ara), WebGPU varsayılan, `/legacy`.
 - [K16] Microsoft Windows Developer Blog, *Announcing Babylon.js 9.0* (26 Mar 2026) — https://blogs.windows.com/windowsdeveloper/2026/03/26/announcing-babylon-js-9-0/ — kümelenmiş ışık, hacimsel ışık, atmosfer, büyük dünya (arama özetinden).
 - [K17] Microsoft Windows Developer Blog, *Announcing Babylon.js 8.0* (27 Mar 2025) — https://blogs.windows.com/windowsdeveloper/2025/03/27/announcing-babylon-js-8-0/ — yerli WGSL, IBL gölgeleri, alan ışıkları.
@@ -340,19 +398,26 @@ Görüntü iki arka uçta da doğru. Sonuç: TSL ile yazılmış üreteç deseni
 - [K20] CesiumGS, *CHANGES.md* — https://raw.githubusercontent.com/CesiumGS/cesium/main/CHANGES.md — WebGPU girdisi yok; splat düzeltmeleri, 1.148 özel gölgelendirici.
 - [K21] Cesium Blog, *Introducing 3D Gaussian Splats with Hierarchical Level of Detail Using 3D Tiles* (27 Nis 2026) — https://cesium.com/blog/2026/04/27/3d-gaussian-splats-lod/
 - [K22] NASA-AMMOS, *3DTilesRendererJS* (README, CHANGELOG) — https://github.com/NASA-AMMOS/3DTilesRendererJS — three/Babylon/PlayCanvas/R3F, LRU önbellek uyarısı.
-- [K23] deck.gl belgesi, *WebGPU* — https://deck.gl/docs/developer-guide/webgpu — “üretime hazır değil” (arama özetinden).
+- [K23] deck.gl belgesi, *WebGPU* — https://deck.gl/docs/developer-guide/webgpu — “still a work in progress and is not production ready” (doğrulandı 20 Ara).
 - [K24] MapLibre GL JS örnekleri, *Add a 3D model using three.js* / *on globe* / *with shadow* — https://maplibre.org/maplibre-gl-js/docs/examples/add-a-3d-model-using-threejs/
 - [K25] Godot belgeleri (master), *Exporting for the Web* — https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/export/exporting_for_web.rst — WebGPU yok, C# web'e çıkmaz.
-- [K26] Unity Manual 6.6, *WebGPU limitations* — https://docs.unity3d.com/Manual/WebGPU-limitations.html — ve *Web graphics APIs* https://docs.unity3d.com/Manual/web-graphics-apis-intro.html (arama özetinden).
+- [K26] Unity Manual 6.6, *WebGPU limitations* — https://docs.unity3d.com/Manual/WebGPU-limitations.html — Safari/Firefox'ta bazı uzantılar yok, web'de yalnız pişirilmiş GI (doğrulandı 20 Ara) — ve *Web graphics APIs* https://docs.unity3d.com/Manual/web-graphics-apis-intro.html (arama özetinden).
 - [K27] Epic, *Pixel Streaming 2 overview* — https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-2-overview-in-unreal-engine — ve maliyet tartışması https://forums.unrealengine.com/t/pixel-streaming-cost/660659
 - [K28] GamesBeat, *SimplyStream unlocks web compatibility for Unreal Engine 5 (WebGPU)* — https://gamesbeat.com/simplystream-unlocks-web-compatibility-for-unreal-engine-5-enabling-high-quality-webgpu-gaming-in-the-browser/ — 3. taraf port.
 - [K29] Bevy, *Bevy + WebGPU* — https://bevy.org/news/bevy-webgpu/ — ve Bevy Cheatbook WASM boyutu (0.12, eski) https://bevy-cheatbook.github.io/platforms/wasm/size-opt.html
 - [K30] A-Frame Blog, *A-Frame 1.8.0* — https://aframe.io/blog/aframe-v1.8.0/ — three r184; WebGPU 1.7'de.
 - [K31] Threlte `packages/core/CHANGELOG.md` — https://github.com/threlte/threlte — `@threlte/core/webgpu`; TresJS *web-gpu* belgesi https://tresjs-docs.netlify.app/api/advanced/web-gpu
-- [K32] PixiJS Blog, *Introducing PixiJS 3D* (12 Kas 2026) — https://pixijs.com/blog/pixi-3d-open-beta — açık beta (arama özetinden).
+- [K32] PixiJS Blog, *Introducing PixiJS 3D* (12 Kas 2026) — https://pixijs.com/blog/pixi-3d-open-beta — açık beta; Safari/iPhone'da ayıklama işlemcide, büyük toplu çizimde compute'a geçiyor (doğrulandı 20 Ara).
 - [K33] Orillusion README — https://github.com/Orillusion/orillusion — yalnız WebGPU, beta; Galacean README https://github.com/galacean/engine — WebGL.
-- [K34] `three-virtual-geometry` README — https://unpkg.com/three-virtual-geometry@0.1.3/README.md — küme LOD, GPU ayıklama (arama özeti + npm).
+- [K34] `three-virtual-geometry` README — https://unpkg.com/three-virtual-geometry@0.1.3/README.md — küme LOD, GPU ayıklama; 0.1.3 (10 Eki 2026), MIT; ölçümler üreticinin (M4 Pro, Chrome 154) (doğrulandı 20 Ara).
 - [K35] takram, *three-geospatial* — https://github.com/takram-design-engineering/three-geospatial — atmosfer/bulut, WebGPU yeniden yazım durumu.
 - [K36] sparkjsdev, *Spark* README — https://github.com/sparkjsdev/spark — ve World Labs, *Spark 2.0* https://www.worldlabs.ai/blog/spark-2.0 — LoD, `.RAD` akış.
 - [K37] Radiance Fields, *Spark Radix Brings WebGPU Splat Rendering to three.js* — https://radiancefields.com/spark-radix-brings-webgpu-splat-rendering-to-threejs
 - [K38] Proje kodu — `components/plan/Plan3D.tsx`, `components/plan/three/{quality,post,scene}.ts`, `components/tarih/{FilmMap,Stage}.tsx`, `scripts/tarih/video/scene.html`, `scripts/tarih/README.md` — mevcut kullanım envanteri.
+- [K39] three.js GitHub sürüm sayfaları r184 (16 Nis 2026), r185 (1 Tem), r186 (24 Eyl; npm 0.186.0: 8 Eyl), r187 (30 Eki) — https://github.com/mrdoob/three.js/releases/tag/r186 (ve `…/tag/r184`, `r185`, `r187`) — PR numaralarıyla değişiklikler (doğrudan okundu, erişim 2026-12-20).
+- [K40] mrdoob/three.js #30560, *WebGPURenderer: Current UBO system has severe performance issues with many render items* — https://github.com/mrdoob/three.js/issues/30560 — açık, “High priority”; son etkinlik 15 Eyl 2026 (erişim 2026-12-20).
+- [K41] WebKit, *WebKit Features in Safari 26.0* (15 Eyl 2025) — https://webkit.org/blog/17333/webkit-features-in-safari-26-0/ — “WebGPU … now shipping in Safari 26.0 for macOS, iOS, iPadOS, and visionOS” (curl ile okundu, erişim 2026-12-20).
+- [K42] caniuse ham verisi, `features-json/webgpu.json` ve `fulldata-json/data-2.0.json` (güncelleme 17 Ara 2026) — https://github.com/Fyrd/caniuse — WebGPU küresel %86,74 tam + %3,25 kısmi; masaüstü Safari notu “only enabled by default on macOS 26 Tahoe or later”; iOS sürüm payları (erişim 2026-12-20).
+- [K43] three.js r187 kaynak kodu, `src/renderers/webgpu/WebGPURenderer.js` ve `src/renderers/common/Renderer.js` (`getFallback`) — https://github.com/mrdoob/three.js/blob/r187/src/renderers/webgpu/WebGPURenderer.js — otomatik WebGL2 yedeği (yerel `node_modules/three` 0.187.0'dan okundu, 2026-12-20).
+- [K44] takram-design-engineering/three-geospatial — README (“Status of WebGPU support”), `packages/atmosphere/WEBGPU.md`, `packages/atmosphere/CHANGELOG.md`, commit listesi — https://github.com/takram-design-engineering/three-geospatial ; npm `@takram/three-atmosphere` 0.19.1, `@takram/three-clouds` 0.7.6 (MIT) (erişim 2026-12-20).
+- [K45] three.js `dev` dalı `src/constants.js` (`REVISION = '188dev'`) — https://raw.githubusercontent.com/mrdoob/three.js/dev/src/constants.js — ve npm kaydı (`latest` 0.187.0) (erişim 2026-12-20).

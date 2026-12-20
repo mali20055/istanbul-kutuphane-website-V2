@@ -100,7 +100,7 @@ kokmaz”. Görüntünün dijital kopyasının kullanım koşulu (Topkapı Saray
 |---|---|---|---|---|---|
 | **Stilize su** (renk geçişi + 2–3 normal katmanı + derinliğe göre kıyı köpüğü) | Kendi gölgelendiricimiz; `three-custom-shader-material` (MIT) ile standart malzemeyi genişletmek kolay | Evet | En ucuz | **A için öneri** (maket suyu: koyu lacivert–yeşil, varak parıltısı) | [K17][K20] |
 | `Water` / `WaterMesh` | Yansıma için sahneyi ikinci kez çizer + normal dokusu | Evet / WebGPU | Yansıma = sahneyi 2 kez çizmek; telefonda “Dengeli”de kapalı | Gün batımı sahneleri | [K16] |
-| `Water2` / `Water2Mesh` | Yansıma + kırılma, akış haritası | Evet | Daha pahalı | Haliç'te akıntı yönü | [K16] |
+| `Water2` / `Water2Mesh` | Yansıma + kırılma, akış haritası | Evet | Daha pahalı | Haliç'te akıntı yönü | [K16] | **Not (20 Ara, derinlik turu): `Water2` r188 geliştirme dalında kaldırıldı; kullanılmamalı (06).**
 | `webgpu_compute_water` | Etkileşimli dalga yüzeyi (compute) | Hayır | Yalnız Yüksek | Gemi yanından halka dalga | [K1] |
 | **FFT okyanusu** | Tessendorf yöntemi; gerçekçi açık deniz | Eski WebGL sürümü (jbouny) var | Pahalı | Boğaz için fazla; B'nin ön-render videosunda Blender'la yapılır | [K18][K19] |
 | Dan Greenheck “Three.js Water Pro” | FFT + köpük + kostik; **ücretli** (fiyat doğrulanmadı) | WebGPU | — | B'de gerekirse | [K19] haber |
