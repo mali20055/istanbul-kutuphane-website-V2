@@ -20,7 +20,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 12 | canlilik | ✅ | 48 kaynak, 4 deney (VAT, boids, gemi, LOD) |
 | 13 | sanat-yonu | ⬜ | |
 | 14 | performans-teslim | ✅ | 49 dış + 6 iç kaynak; ev sayısı ve boyut deneyi (bizim), çözücü ölçümü; performans sözleşmesi |
-| 15 | etkilesim-anlatim | ⬜ | |
+| 15 | etkilesim-anlatim | ✅ | 44 kaynak, dönem geçişi deneyi; 17 bölüm dönüşüm tablosu, WCAG 2.2 listesi |
 | 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |
 | 17 | lisans-hukuk | ✅ | 50 dış + 8 iç kaynak; risk tablosu, repo/CDN/hiç sınıflaması, mevcut sitede 4 açık |
 | 18 | araclar-matrisi | ⬜ | |
