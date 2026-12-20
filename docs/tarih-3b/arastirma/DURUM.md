@@ -25,7 +25,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 17 | lisans-hukuk | ✅ | 50 dış + 8 iç kaynak; risk tablosu, repo/CDN/hiç sınıflaması, mevcut sitede 4 açık |
 | 18 | araclar-matrisi | ⬜ | |
 | 19 | yeni-kesifler | ⬜ | |
-| 20 | riskler-sorular | ⬜ | |
+| 20 | riskler-sorular | 🟡 ilk taslak (13, 05, 19 gelince güncellenecek) | iç kaynaklar 01–17 |
 | 00 | OZET | ⬜ | |
 | — | PLAN-TASLAGI | ⬜ | |
 | — | PLANLAMA-PROMPTU | ⬜ | |
