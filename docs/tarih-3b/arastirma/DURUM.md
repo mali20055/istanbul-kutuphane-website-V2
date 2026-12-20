@@ -1,5 +1,5 @@
 # Araştırma durumu
-Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 07:30
+Başlangıç: 2026-12-19 22:40 (UTC) · Son güncelleme: 2026-12-20 07:20
 
 Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 
@@ -28,7 +28,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 20 | riskler-sorular | 🟡 ilk taslak (13, 05, 19 gelince güncellenecek) | iç kaynaklar 01–17 |
 | 00 | OZET | ⬜ | |
 | — | PLAN-TASLAGI | 🟡 ilk sürüm (13, 19 gelince gözden geçirilecek) | 20 faz, pilot 1453 |
-| — | PLANLAMA-PROMPTU | ⬜ | |
+| — | PLANLAMA-PROMPTU | ✅ ilk sürüm | yalnız Faz 1, karar listesi S1–S12 |
 
 ## Şu an ne yapıyorum
 Tur 2: 08, 09, 10, 11, 12 alt ajanlarla; 01 bende. (Tur 1 sırasında arama kotası doldu ve bazı arşiv siteleri ağ kısıtına takıldı; ağ 20 Ara gece sınırsıza açıldı, tur 1 belgeleri sonra derinlik turunda tamamlanacak.)
