@@ -1,5 +1,8 @@
 # Planlama promptu — `/tarih` 3B
 
+> **Güncelleme (20 Ara):** kullanıcı kararları bize bıraktı; kararlar verildi (K-59, K-60) ve sade plan
+> `docs/tarih-3b/PLAN.md`'de. Aşağıdaki promptun 1. ve 2. adımları artık gerekmiyor: doğrudan Faz 0 ve Faz 1 ile başlanır.
+
 Bu dosyayı Claude Code'a olduğu gibi yapıştır. Amaç: araştırma gecesinin plan taslağını seninle birlikte
 kesinleştirmek ve **yalnız ilk fazı (pilot)** başlatmak.
 

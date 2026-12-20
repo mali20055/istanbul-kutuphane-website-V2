@@ -1,6 +1,7 @@
 # `/tarih` 3B — Plan taslağı (A → B → C, 20 faz)
 
-20 Aralık 2026 · araştırma gecesinin sonucu · **taslak: kullanıcı onayıyla kesinleşir** (`PLANLAMA-PROMPTU.md`)
+20 Aralık 2026 · araştırma gecesinin sonucu · **kesinleşti (K-59, K-60): sade plan `PLAN.md`; bu belge fazların teknik
+ayrıntısıdır** (kabul ölçütleri, araçlar, riskler). Fark: `PLAN.md` küçük düzeltmeleri “Faz 0” olarak numaralar.
 
 Dayandığı belgeler: `arastirma/01`–`20`. Her fazın sonundaki köşeli parantez, kararın hangi belgeden geldiğini
 gösterir (ör. [14 §bütçe]). Süreler **tahmindir**, iş günü cinsinden (bir iş günü ≈ bir uzun Claude Code oturumu);
