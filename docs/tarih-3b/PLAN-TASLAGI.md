@@ -98,6 +98,12 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Amaç:** Görünüm dilini, motor seçimini ve telefon bütçesini tek dönemde, gerçek cihazda kanıtlamak. Belgesele
   henüz dokunmadan.
 - **Kapsam:**
+  - **Görünüm dili (13'ün önerisi, S3):** “Dersaadet maketi”: bugünkü haritanın deri tonlu arazisi ve koyu denizi
+    üstünde boyasız alçı konut, belgeli simge yapılar gerçek malzeme renginde, tek sıcak alçak güneş. Belirsizlik
+    malzemeyle: belgeli = boyalı, temsilî = alçı, varsayım = hayalet + altın kontur. Yedek dil gravür (koyu “kazıma”
+    çeşidi) aynı sahnede bir anahtarla denenir. Metin bandında koyu ceviz perde %62–65 (ölçülen 7,2:1) [13 §Kısaca 1–7].
+  - Mimari şablon: **Akrotiri–Thera** (MIT, Aralık 2026; aynı GLO-30 yükseltisi, “bulunan / yeniden kurulan /
+    kuralla üretilen” kanıt katmanları) kodu okunur, desenleri alınır [19 §Kısaca 1].
   - Deneme sayfası `/panel/tarih-3b` (parola arkasında; `/panel/plan/demo` deseni) ya da kullanıcının seçtiği yer.
   - Arazi: GEM-15 DTM (binasız zemin) + EMODnet; kıyı durumu K3 (Theodosius limanı bostan, Kadırga açık) [05, 15].
   - Theodosius kara surları + deniz surları + Blakherna; Galata surları ve kulesi; Ayasofya (1453 öncesi hâli);
@@ -114,7 +120,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Süre:** 8–10 iş günü.
 - **Kabul:** telefon “Dengeli” bütçesi içinde (gerçek Galaxy A + iPhone, 10 dk ısınma dahil); 1440'ta p95 ≤ 22 ms;
   ilk indirme ≤ 1,5 MB; 15 nesnenin kartı denetlendi; konsol hatası yok; WebGL kapalı tarayıcıda boş ekran yok.
-- **Risk:** sanat yönü tutmaz (→ 13'teki iki alternatifle yan yana deneme); Galaxy A'da gölge pahalı (→ pişmiş AO).
+- **Risk:** sanat yönü tutmaz (→ 13'teki gravür yedeğiyle yan yana deneme); Galaxy A'da gölge pahalı (→ sahne
+  durağanken gölgeyi bir kez çizip dondur, `shadowMap.autoUpdate = false`; pişmiş AO). r187'de `PCFSoftShadowMap`
+  kaldırıldı (kaynakta doğrulandı), VSM yazılım GPU'sunda ~5× yavaş [13 §Kısaca 8].
 - **Deneme:** 390 ve 1440 ekran görüntüleri, telefon ekran kaydı (kullanıcı çeker), ölçüm tablosu.
 - ⛳ **KN-1:** Görünüm dili ve performans tamam mı? “Devam / stili değiştir / dur.” Bu karar bütün planı belirler.
 
@@ -176,7 +184,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Kapsam:** Allmaps ile Kauffer 1786, Goad 1904–06 (Stamboul), Pervititch (seçili paftalar), Stolpe 1882 (Harvard
   GeoTIFF) oturtma [04, 07]; Bizans yer listesi (gazetteer) — Pleiades eksiklerini kapatan kendi listemiz [03 §Kısaca 7];
   kıyı durumları K0–K5 GeoJSON [15]; Cplakidas/Sémhur katmanlarının hizalaması (BY-SA, atıf) [03 §Kısaca 2];
-  1923– için OSM izleri (ODbL notuyla) ve GEM-15 yükseklikleri [05]. Hepsi `scripts/tarih3d/` altında,
+  1923– için OSM izleri (ODbL notuyla) ve GEM-15 yükseklikleri [05]. **İlk iş:** Goad'un Harvard'da hazır
+  georeferanslı sürümü var mı (19'da yalnız arama özeti); yoksa **mapsnap** (Apache-2.0: sokak adı OCR + OSM kavşağı
+  + RANSAC) ile yarı otomatik oturtma; Osmanlıca etiketler için Azra-1-Mini (Apache-2.0) denemesi [19 §Kısaca 2–3]. Hepsi `scripts/tarih3d/` altında,
   yeniden üretilebilir; kaynak taramaları depoya girmez, yalnız bizim çıkardığımız vektör.
 - **Çıktı:** deneme sayfasında katman katman harita: “1786 yollar”, “1904 adalar”, “bugün binalar”, kıyılar.
 - **Bağımlılık:** Faz 2 (paralel yürüyebilir).
@@ -189,7 +199,8 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 #### Faz 6 — Konut üreticisi v2: dönem stilleri
 
 - **Amaç:** 5k–50k evlik dokuyu dönemin karakteriyle ve bütçe içinde üretmek.
-- **Kapsam:** stil aileleri: geç antik/Bizans (avlulu, düz/kırma çatı, **temsilî**), Osmanlı ahşap (cumba, kırma
+- **Kapsam:** kurallar yayımlanmış gramerlere dayanır: Türk evi plan grameri (Çağdaş 1996), Sinan camileri tarif
+  gramerleri, *Risâle-i Mi'mâriyye* (1614; içerik doğrulanacak) [19 §Kısaca 4]. Stil aileleri: geç antik/Bizans (avlulu, düz/kırma çatı, **temsilî**), Osmanlı ahşap (cumba, kırma
   çatı, saçak), 19. yy kâgir sıra ev, bugünkü (OSM izi + GEM-15 yüksekliği). Parametre ikili biçimi (≤ 300 KB/dönem;
   50k ev 282 KB ölçüldü) [14 Deney 1b]; `BatchedMesh`; uzak semt HLOD/impostor; yangın sonrası yeniden yapım için
   tohum değişimi; bostan, harabe, yarım yapı [16 kural 8].
@@ -265,7 +276,8 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 - **Kapsam:** Eski Saray, Bedesten, Yedikule, Topkapı, Eyüp, Fatih Camii (ilk plan → 1766 sonrası plan); **Salacak
   kamerası** ile 3B silüet (bugünkü `siluet.ts` ölçüleri; yapılar sırayla yükselir) [15 §9.1]; Sinan camileri;
   Sultanahmet (1609–17), Yeni Cami (1597–1665); **1660 yangını** ve ahşap dokunun yeniden yapımı; Kadırga limanının
-  dolması. Kaynak: Lorichs 1559, Matrakçı 1537 (topolojik), Kauffer 1786 [04].
+  dolması. **Minyatür imza anı** (yalnız bu bölümde, tek kez): kamera tepeye, tek kesme dönüşümüyle plan-eğik
+  görünüm (Matrakçı 1537'ye yakın; deneyde en ucuz stil) [13 §Kısaca 3]. Kaynak: Lorichs 1559, Matrakçı 1537 (topolojik), Kauffer 1786 [04].
 - **Bağımlılık:** Faz 4–7, 9.
 - **Süre:** 8–10 iş günü.
 - **Kabul:** 2B silüet hareket azaltmada ve “Hafif”te yedek olarak kalır; silüet 3B'de ölçülü çizimle örtüşür (fark ≤ %5).
@@ -273,7 +285,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 #### Faz 13 — Modern sahneler (bölüm XV–XVII)
 
 - **Amaç:** 19. yy'dan bugüne: kanıtlı doku ve kıyının dolması.
-- **Kapsam:** Goad + Pervititch ile **bina bina 1900 dokusu** (kat sayısı, malzeme; Pervititch 2016'dan beri kamu
+- **Kapsam:** Goad + Pervititch ile **bina bina 1900 dokusu**: malzeme paftanın renginden (renk eşiği bir
+  Pervititch paftasında 0,66 s'de ahşap/kâgiri ayırdı; ArchiveLens yöntemi) [19 §Kısaca 2]; eski fotoğraflar fSpy ile
+  kamera açısı bulunup sahneye bindirilir (“1890 fotoğrafı ile maket aynı karede”, imza an adayı) [19 en umut verici 5]; (kat sayısı, malzeme; Pervititch 2016'dan beri kamu
   malı; SALT taraması değil, Commons/BnF kopyası) [04, 17]; Galata Köprüsü hâlleri, vapurlar, Dolmabahçe, Tünel;
   1865 sonrası ızgara sokaklar; 1918–23 işgal (şematik); bugün: OSM + GEM-15, üç köprü, Marmaray, Yenikapı dolgusu
   (K5) [05 §Kısaca 7].
@@ -341,7 +355,9 @@ Karar.** ⛳ = karar noktası (devam etmeden kullanıcıya sorulur).
 #### Faz 19 — “Gravürün içine bir adım” deneyi
 
 - **Amaç:** C'nin dürüst biçimini tek sahnede sınamak; Marble kapanışından bağımsız.
-- **Kapsam:** tek gravür (ör. kamu malı bir 19. yy görünümü) → derinlik/splat; kamera gravürcünün bakış noktası
+- **Kapsam:** iki aday sınanır: (1) **maket → üslup modeli → resim karoları** (Isometric Istanbul / tiny.london
+  hattı: geometri bizden, yapay zekâ yalnız fırça; telefona yalnız resim gider; Qwen-Image lisansı yalnız araştırma,
+  temiz model seçilmeli) [19 §Kısaca 5]; (2) tek gravür (ör. kamu malı bir 19. yy görünümü) → derinlik/splat; kamera gravürcünün bakış noktası
   çevresinde birkaç adımla sınırlı; kaynak gravür yan yana; uydurulan bölgeler görsel olarak ayrık; “yapay zekâ”
   etiketi ve kayıt dosyası (araç, sürüm, istem, tarih) [10 §Kısaca 5, 16 kural 10]. Araç adayları: Atlas (5 $/splat),
   Matrix-3D (MIT), açık v2v (Wan 2.2/VACE, derinlik pasıyla bağlı) [10, 11]. Hunyuan/HY-World **hayır** (AB gösterim

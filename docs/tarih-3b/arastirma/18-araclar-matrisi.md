@@ -170,6 +170,7 @@ yerde tahmindir.
 | Katman | Seçilen araç |
 |---|---|
 | Motor | three.js r187 `three/webgpu` + TSL, WebGL2 yedeği; GSAP; `next/dynamic` ile sonradan yükleme |
+| Görünüm dili | “Dersaadet maketi” (13): alçı doku + boyalı belgeli yapılar + tek güneş; minyatür yalnız bir imza anda |
 | Arazi | GEM-15 DTM (binasız zemin) + EMODnet; Haliç elle |
 | Konut | kendi tohumlu üretici, parametre listesi olarak (≤ 300 KB/dönem), `InstancedMesh`/`BatchedMesh` |
 | Konut konumu | Allmaps (Goad, Pervititch, Kauffer, Stolpe), 1923– için OSM (ODbL notuyla) |
@@ -205,6 +206,34 @@ yerde tahmindir.
 | Etiket | “yapay zekâ” görsel etiketi + kaynak gravür yan yana + kayıt dosyası |
 | **Para** | ~10–100 $ (11'in tahmini); Marble'a dayanmıyor |
 
+## Ek: 13 (sanat yönü) ve 19 (yeni keşifler) sonrası eklenen satırlar
+
+### 9. Görünüm dili (13)
+
+| Stil | Kalite | Maliyet | Telefon (göreli, yazılım GPU) | Okunaklılık (perdeyle) | Karar | Belge |
+|---|---|---|---|---|---|---|
+| **Maket (“Dersaadet maketi”)**: alçı doku, deri tonu arazi, tek güneş | ●●● site temasıyla en uyumlu | ●●● | ●●● gölgesizken düz stille aynı (55/52 ms) | 7,2:1 (%62 ceviz perde) | **ana yön** | 13 §Kısaca 1 |
+| Gravür (tarama + kenar), koyu “kazıma” çeşidi | ●●● en el yapımı | ●●● | ●● ek sahne geçişi | 5,3:1 | yedek | 13 §Kısaca 2 |
+| Minyatür (plan-eğik kesme dönüşümü) | ●●● imza an olarak | ●●● | ●●● en ucuz | 6,0:1 | yalnız bir anda | 13 §Kısaca 3 |
+| Gerçekçi (PBR) | ●● (fazla iddia) | ● | ● | — | yalnız B ön-render | 13 §Kısaca 4 |
+| Toon / low-poly | ● (oyun kokar) | ●●● | ●●● | — | **seçilmedi** | 13 §Kısaca 4 |
+| postprocessing `TiltShiftEffect` (Zlib) | ●● | ●●● | ● tam çözünürlükte pahalı | metin bandını sakinleştirir | “Yüksek”te | 13 |
+
+### 10. Veri ve yöntem keşifleri (19)
+
+| Araç | Ne işe | Lisans | Olgunluk | Plana etkisi | Belge |
+|---|---|---|---|---|---|
+| **Akrotiri–Thera** (Ara 2026) | tarayıcıda kodla kurulan tarihî kent, kanıt katmanlı | ●●● MIT | çalışıyor; telefon “deneysel”, yalın WebGPU | Faz 1'in mimari şablonu | 19 §Kısaca 1 |
+| **mapsnap** | sigorta haritasını OCR + OSM ile otomatik georeferans | ●●● Apache-2.0 | ABD haritalarına ayarlı | Faz 5'te Goad/Pervititch | 19 §Kısaca 2 |
+| ArchiveLens yöntemi (renk → malzeme) | paftadan ahşap/kâgir | — (yöntem) | bizim denemede 0,66 s | Faz 13 | 19 §Kısaca 2 |
+| Azra-1-Mini | Osmanlıca OCR | ●●● Apache-2.0 | bizim paftalarda denenmedi | Faz 5 (Alman Mavileri) | 19 §Kısaca 3 |
+| Türk evi grameri, Sinan gramerleri, Yingzao Fashi örneği | kurala dayalı üretim | makale (yöntem serbest) | akademik | Faz 6 | 19 §Kısaca 4 |
+| Isometric Istanbul / tiny.london hattı | maketi üslup modeliyle yeniden çizmek | ● Qwen-Image yalnız araştırma | çalışıyor (başkalarında) | Faz 19 adayı | 19 §Kısaca 5 |
+| fSpy / HistReNeRF | eski fotoğrafın kamera açısı | ●●● / makale | olgun / araştırma | Faz 13 imza an | 19 |
+| Warsaw in voxels | fotoğraftan sayılmış canlılık (pencere ışığı) | ●●● MIT | çalışıyor | Faz 9 ilkesi | 19 §Kısaca 6 |
+| Stillwater / AFK City | kaydırmayla yükselti karışımı / gölge vekilleri | ●●● MIT / forum | çalışıyor (r186) | Faz 7 ve 1 | 19 en umut verici 7 |
+| Tides of Fortune gemi üretimi | gemiler | ● PolyForm NC | — | **alınamaz** | 19 §Kısaca 7 |
+
 ## Denemeler
 
 Bu belge için yeni deney yapılmadı. Tablodaki ölçümler şu belgelerin deneylerinden: 06 (paket boyutu), 07 (konut
@@ -217,7 +246,6 @@ AV1, kaydırma), 12 (VAT, boids, gemi), 14 (ev sayısı × kare süresi, dosya b
   Pilot fazın ilk işi Galaxy A sınıfı bir cihazda ve bir iPhone'da ölçmek.
 - Satın alma ve sanatçı fiyatları bilinmiyor: teklif gerekir.
 - Mediabunny'nin lisansı ve iPhone'da WebCodecs ile kaydırma davranışı ayrıca doğrulanmalı.
-- 13 (sanat yönü) ve 19 (yeni keşifler) gelince bu tabloya eklenecek satırlar “Ek” bölümünde.
 
 ## Kaynaklar
 
@@ -233,5 +261,7 @@ Bu belge sentezdir; dış kaynaklar ilgili belgelerin kaynak listelerindedir (er
 - `12-canlilik.md` — VAT, gemiler, su, gökyüzü, ses
 - `14-performans-teslim.md` — bütçe, teslim biçimleri, barındırma
 - `15-etkilesim-anlatim.md` — anlatım modeli, gez kipi, erişilebilirlik
+- `13-sanat-yonu.md` — stil deneyleri, okunaklılık
 - `16-tarihsel-dogruluk.md` — paradata, etiketler
 - `17-lisans-hukuk.md` — lisans risk sınıflaması
+- `19-yeni-kesifler.md` — yeni araçlar, Pervititch renk deneyi

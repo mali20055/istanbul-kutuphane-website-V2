@@ -14,6 +14,9 @@ yalnız toparlama. Her maddenin kaynağı ilgili belgenin numarasıyla verildi.
   `public/`'e giremez (08, 17). Hunyuan/Tencent ve World Labs çıktıları sayfada hiç kullanılmamalı (09, 10, 17).
 - En büyük **zaman** riski kapsamdır: dünyadaki benzer projeler yıllar sürdü (02). 17 bölümün hepsini birden 3B yapmak
   yerine tek dönemlik pilot ve bölüm bölüm ilerleme (15, PLAN-TASLAGI).
+- Riskleri azaltan iki yeni bulgu: **Akrotiri–Thera** (MIT, Aralık 2026) aynı yükselti verisiyle, kanıt katmanlı,
+  tarayıcıda kodla kurulmuş tarihî kent: A yolunun çalışan emsali (19); **“Dersaadet maketi”** sanat yönü gölgesizken
+  düz stil kadar ucuz ve “bu bir modeldir” dürüstlüğünü kendiliğinden taşıyor (13).
 - Sayfanın bugünkü iki kararı yeni istekle çelişiyor: **K-37 (4) "three.js sayfada çalışmaz"** ve **K-37 (1) "yapay
   zekâ görüntüsü yok"**. İkisi de `DECISIONS.md`'ye açık soru olarak eklendi (A-35, A-36). Plan bunlara bağlı.
 
@@ -34,6 +37,8 @@ yalnız toparlama. Her maddenin kaynağı ilgili belgenin numarasıyla verildi.
 | T7 | Kaydırmaya bağlı video `currentTime` ile takılır | Y (ölçüldü) | O | WebCodecs (Mediabunny) ya da kamerayı kaydırmaya değil ana bağla | 11, 15 |
 | T8 | iOS Düşük Güç Modu'nda video oynamaz, `play()` hatası yutulur | Y (bugün var) | O | Hata yakalanıp poster yerine 3B/2B yedek; **bugünkü sayfada da düzeltilmeli** (`FilmMedia.tsx:142`) | 11 |
 | T9 | three.js sürüm değişimleri (r18x hızlı) | O | D | Sürümü sabitle; yükseltmeyi ayrı fazda yap | 06 |
+| T11 | Metin okunaklılığı: perdesiz hiçbir stilde açık metin 4,5:1'i geçmiyor (ölçülen 0,9–2,0:1) | Kesin | Y | Metin bandında koyu ceviz perde %62–65 (maket 7,2:1); bantta sahne sakin; en parlak durumda (yangın) yeniden ölçüm | 13, 15 |
+| T12 | three r187'de `PCFSoftShadowMap` kaldırıldı (kaynakta doğrulandı); VSM pahalı | Kesin | D | PCF + durağan sahnede gölgeyi bir kez çizip dondur; telefonda pişmiş AO | 13, 14 |
 | T10 | Bu gecenin ölçümleri yazılım GPU'da (SwiftShader): mutlak sayılar gerçek değil | Kesin | O | Pilot fazın kabul ölçütü gerçek cihazda (Galaxy A + iPhone) p95 kare süresi | 14 |
 
 ### Tarihsel
@@ -60,7 +65,8 @@ yalnız toparlama. Her maddenin kaynağı ilgili belgenin numarasıyla verildi.
 | L6 | Pervititch 1931–45 paftaları ABD'de 95 yıl kuralıyla korunuyor olabilir | D | O | Türkiye'de kamu malı (2016); ABD barındırma riski not edilir | 17 |
 | L7 | OSM bina izi karışırsa bütün bina verimiz ODbL | O | O | Bugün katmanı ayrı veri dosyası; atıf | 05, 17 |
 | L8 | Google Photorealistic 3D Tiles: önbellek, türetme ve uzun video yasak | O | O | "Bugün" karşılaştırması için ya OSM ya kendi modelimiz | 05, 17 |
-| L9 | Bugünkü sitede açıklar: LICENSE yok, Terrarium atfı eksik, 3 kırpılmış görselde "değiştirildi" yok, müzik izninin kapsamı belirsiz | Kesin | D | Bir öğleden sonralık düzeltme (pilot fazdan önce) | 17 |
+| L9 | Bugünkü sitedeki açıklar: LICENSE yok, Terrarium atfı eksik, 3 kırpılmış görselde "değiştirildi" yok, müzik izninin kapsamı belirsiz | Kesin | D | Bir öğleden sonralık düzeltme (pilot fazdan önce) | 17 |
+| L10 | “Maket → üslup modeli” hattındaki açık modelin (Qwen-Image) lisansı yalnız araştırma; Tides of Fortune gemi kodu PolyForm NC | Kesin (yapılırsa) | O | Temiz lisanslı model seçilmeden C'nin bu türü yapılmaz; NC kod alınmaz | 19 |
 
 ### Maliyet ve zaman
 
@@ -88,9 +94,9 @@ Plan bu soruların cevabına göre kesinleşir. Varsayılanlar, cevap gelene kad
 |---|---|---|---|---|
 | S1 | K-37 (4) kalkıyor mu: `/tarih`'te canlı 3B sahne (A-35) | Evet / Yalnız masaüstünde, telefonda video / Hayır | **Evet**, ama telefonda otomatik "hafif" seviye ve yedek 2B | Plan onayı |
 | S2 | Yapay zekâ görüntüsü (A-36) | (a) hiç (b) yalnız etiketli, sahne dışı "deneme" (c) serbest | **(a)**; C fazları planın sonunda, ayrı onayla | C fazlarından önce |
-| S3 | Sanat yönü | Maket/diorama · gravür (NPR) · minyatür · gerçekçi | 13'ün önerisi (bkz. 13) | Pilot öncesi |
+| S3 | Sanat yönü | Maket/diorama · gravür (NPR) · minyatür · gerçekçi | **“Dersaadet maketi”** (alçı doku, belgeli yapılar boyalı, tek sıcak güneş); gravür yedek; minyatür yalnız bir imza anda (13; görseller `deneyler/13-stil/`) | Pilot öncesi |
 | S4 | Pilot dönem | 1453 (Elli üç gün) · 1559 (Sinan silueti) · ~1900 (kanıtlı doku) · Byzantion | **1453** (15 ve 02 ile uyumlu); gerekçe PLAN-TASLAGI | Pilot öncesi |
-| S5 | Yerleşim | Y1 harita perdeleri · Y2 kapanış atlası · Y3 ayrı "Şehirde gez" · Y4 karma | **Y4**: önce motor + atlas (= Gez ilk sürümü), sonra pilot bölüm, sonra bölüm bölüm | Plan onayı |
+| S5 | Yerleşim | Y1 harita perdeleri · Y2 kapanış atlası · Y3 ayrı "Şehirde gez" · Y4 karma | **Y4**, PLAN-TASLAGI sırasıyla: pilot (ayrı deneme sayfası) → motor → bölüm XI belgeselde → yapı/veri/konut → Gez v1 (kapanış atlası) → bölüm bölüm. 15'in önerdiği “önce atlas” sırası, “ilk faz tek dönemlik pilot” şartı yüzünden değişti | Plan onayı |
 | S6 | Telefon hedefi | Galaxy A sınıfında 30 fps · yalnız amiral gemisinde canlı | **Galaxy A sınıfında 30 fps** | Plan onayı |
 | S7 | Bütçe (para) | 0 $ · ≤ 50 $ (kiralık GPU) · ≤ 200 $ (+ ücretli API/model) | **0 $ (A)**; B için ≤ 50 $ ayrıca sorulur | B fazından önce |
 | S8 | Satın alma | Hiç · yalnız ön-render videoda · sanatçı siparişi | **Hiç** (A kodla); B'de yeniden sorulur | B fazından önce |
