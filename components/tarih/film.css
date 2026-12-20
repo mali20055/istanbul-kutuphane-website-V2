@@ -364,6 +364,31 @@
   height: 100%;
   object-fit: cover;
 }
+/* Kendiliğinden oynatma reddedildi (iOS Düşük Güç Modu): son kare + elle oynatma */
+.fv-play {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--f-line);
+  background: rgb(16 10 6 / 0.88);
+  color: var(--f-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 12px 32px -10px rgb(0 0 0 / 0.8);
+  pointer-events: auto;
+  transition: background 0.15s, transform 0.12s;
+}
+.fv-play svg { color: var(--f-gold-bright); }
+.fv-play:active { transform: translate(-50%, -50%) scale(0.96); }
+@media (hover: hover) {
+  .fv-play:hover { background: rgb(40 28 14 / 0.94); }
+}
 
 /* --- Akış: metin sütunu --- */
 .film-flow {

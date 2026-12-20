@@ -275,13 +275,21 @@ function Credits() {
               produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
               European Union and ESA; all rights reserved
             </i>
-            . Salacak’tan yarımada silueti Mapzen Terrarium karolarından (AWS Açık Veri).
+            . Salacak’tan yarımada silueti Mapzen Terrarium karolarından (AWS Açık Veri); bu karoların kaynak notu:{' '}
+            <i lang="en">
+              Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; SRTM terrain data courtesy
+              of the U.S. Geological Survey
+            </i>
+            .
           </p>
           <p className="mt-3">
             Kıyı çizgisi, kara ve deniz surları, Haliç zinciri: Sémhur (Ivan d’Hostingue), <i>Siege of Constantinople 1453</i>, Wikimedia Commons, CC BY-SA 4.0;
             bu çizgiler ondan uyarlandı ve aynı lisansla paylaşılır. Byzas, Severus ve Konstantin surları şematiktir.
           </p>
-          <p className="mt-3">Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı.</p>
+          <p className="mt-3">
+            Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı. Görsellerin bir kısmı sahneye sığsın diye kırpıldı (Dareios gravürü,
+            Yılanlı Sütun çizimi, Sinan minyatürü); özgünleri künyedeki Commons sayfalarında.
+          </p>
           <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
           <p>
             <i>Anadolu Kavağı</i>: Turku (Nomads of the Silk Road),{' '}

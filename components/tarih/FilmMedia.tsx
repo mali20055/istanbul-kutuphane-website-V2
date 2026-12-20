@@ -128,6 +128,9 @@ export const FilmVideo = memo(function FilmVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const wasOn = useRef(false);
+  // Tarayıcı kendiliğinden oynatmayı reddetti (iOS Düşük Güç Modu, veri tasarrufu): ilk karede donup kalmasın;
+  // son kare (videonun vardığı yer, bilgi orada) ve elle oynatma düğmesi görünür.
+  const [blocked, setBlocked] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -139,10 +142,26 @@ export const FilmVideo = memo(function FilmVideo({
           /* henüz yüklenmedi */
         }
       }
-      el.play().catch(() => {});
+      el.play().then(
+        () => setBlocked(false),
+        (e: unknown) => {
+          // AbortError: oynatma bir pause() ile kesildi (kaydırıp geçildi); engel değil
+          if (!(e instanceof DOMException && e.name === 'AbortError')) setBlocked(true);
+        },
+      );
     } else el.pause();
     wasOn.current = on;
   }, [on, paused]);
+  const playByHand = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.play().then(
+      () => setBlocked(false),
+      () => {
+        /* elle de oynamıyorsa son kare kalır */
+      },
+    );
+  };
   const { area, desktop } = rects;
   return (
     <div className="fv absolute" style={{ left: area.x, top: area.y, width: area.w, height: area.h }}>
@@ -150,10 +169,31 @@ export const FilmVideo = memo(function FilmVideo({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={`/tarih/video/${v}-1.avif`} alt="" decoding="async" />
       ) : (
-        <video ref={ref} muted playsInline preload={near ? 'auto' : 'none'} poster={`/tarih/video/${v}-0.avif`} disablePictureInPicture>
-          <source src={`/tarih/video/${v}.webm`} type="video/webm" />
-          <source src={`/tarih/video/${v}.mp4`} type="video/mp4" />
-        </video>
+        <>
+          <video ref={ref} muted playsInline preload={near ? 'auto' : 'none'} poster={`/tarih/video/${v}-0.avif`} disablePictureInPicture>
+            <source src={`/tarih/video/${v}.webm`} type="video/webm" />
+            <source src={`/tarih/video/${v}.mp4`} type="video/mp4" />
+          </video>
+          {blocked && on ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/tarih/video/${v}-1.avif`} alt="" decoding="async" />
+              {/* Sahne aria-hidden: düğme klavye sırasına girmez (bilgi metinde ve son karede); dokunmatik/fare için */}
+              <button
+                type="button"
+                className="fv-play"
+                tabIndex={-1}
+                onClick={playByHand}
+                style={{ left: rects.safe.x - area.x + rects.safe.w / 2, top: rects.safe.y - area.y + rects.safe.h / 2 }}
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                </svg>
+                Videoyu oynat
+              </button>
+            </>
+          ) : null}
+        </>
       )}
       {desktop ? (
         <p className="film-credit" data-over="" style={{ bottom: 26 + 84, right: 96 }}>
