@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
 import { lookOf, overall } from '@/lib/tarih3d/kanit';
-import { HAL_KAYNAKLARI, YAPILAR, halAt, halKarti, halKutlesi, yapiAl, yapiKutusu, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { HAL_KAYNAKLARI, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
 import type { VitrinBilgi, VitrinMotor } from './vitrinMotor';
 import { KaynakKarti, LOOK_ADI } from './parcalar';
 import './tarih3d.css';
@@ -36,6 +36,8 @@ export function Vitrin() {
   const [uzak, setUzak] = useState(ilk.uzak);
   const [kart, setKart] = useState(false);
   const [bilgi, setBilgi] = useState<VitrinBilgi | null>(null);
+  // dokunulan kütle: yapının kendisiyse kartı aç; eşlik eden yapıysa (forumdaki sütun) o yapıya geç, aynı yılda kalarak
+  const secRef = useRef<(id: string) => void>(() => {});
 
   const i = halAt(yapi, yil);
   const hal = i >= 0 ? yapi.haller[i] : null;
@@ -57,7 +59,7 @@ export function Vitrin() {
           host: el,
           forceWebGL: ilk.gl,
           reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-          onPick: () => setKart(true),
+          onPick: (id) => secRef.current(id),
           onLost: () => alive && setDurum({ phase: 'hata', why: 'GPU bağlamı kayboldu' }),
         });
         if (!alive) {
@@ -82,9 +84,9 @@ export function Vitrin() {
   useEffect(() => {
     const m = motor.current;
     if (durum.phase !== 'hazir' || !m || !card || !look) return;
-    m.goster({ yapiId: yapi.id, bearing: yapi.bearing, geo: halKutlesi(yapi, i, uzak ? 'uzak' : 'yakin'), look, kutu: yapiKutusu(yapi) });
+    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi) });
     setBilgi(m.bilgi());
-  }, [durum.phase, yapi, i, uzak, card, look]);
+  }, [durum.phase, yapi, yil, uzak, card, look]);
 
   // Telefonda başlık üstte, panel altta sahnenin bir kısmını kaplar: kamera aradaki boşluğa kurulur. Geniş ekranda
   // panel sol altta durur, yapı ortada kalır.
@@ -147,6 +149,13 @@ export function Vitrin() {
     // aynı yılda ayaktaysa yıl kalsın: yapılar aynı yılda karşılaştırılabilsin
     if (halAt(y, yil) < 0) setYil(y.haller[y.haller.length - 1].yil);
   };
+
+  useEffect(() => {
+    secRef.current = (id: string) => {
+      if (id !== yapi.id) yapiSec(id);
+      setKart(true);
+    };
+  });
 
   const hazir = durum.phase === 'hazir';
   const pct = (v: number) => ((v - ilkYil) / Math.max(1, son - ilkYil)) * 100;
@@ -239,6 +248,14 @@ export function Vitrin() {
               <span>{son === BUGUN ? 'günümüz' : son}</span>
             </div>
           </div>
+          {(yapi.eslik ?? []).map((id) => {
+            const e = yapiAl(id);
+            return e && halAt(e, yil) >= 0 ? (
+              <button key={id} type="button" className="t3v-eslik" onClick={() => yapiSec(id)}>
+                Ortadaki {e.ad} ayrı bir yapı: hâllerine geç
+              </button>
+            ) : null;
+          })}
           {bilgi ? (
             <p className="t3v-not">
               {bilgi.triangles.toLocaleString('tr-TR')} üçgen · {uzak ? 'uzak' : 'yakın'} ayrıntı · {bilgi.backend}

@@ -4,10 +4,10 @@ import { createHash } from 'node:crypto';
 import { describe, expect, test } from 'vitest';
 import type { BufferGeometry } from 'three';
 import { EVIDENCE_ORDER, lookOf } from '@/lib/tarih3d/kanit';
-import { HAL_KAYNAKLARI, YAPILAR, halAt, halBitis, halKarti, halKutlesi, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { HAL_KAYNAKLARI, YAPILAR, halAt, halBitis, halKarti, halKutlesi, vitrinKutusu, vitrinParcalari, yapiAl, yapiKutusu, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
 import { CARDS, YEAR } from '@/lib/tarih3d/sahne1453';
 import { ayrintiyla, dilim, uzakta } from '@/lib/tarih3d/kit';
-import { cami, minare } from '@/lib/tarih3d/yapikit';
+import { cami, minare, rumeliHisari, topkapi } from '@/lib/tarih3d/yapikit';
 
 const tri = (g: BufferGeometry) => (g.index ? g.index.count : g.attributes.position.count) / 3;
 const top = (g: BufferGeometry) => {
@@ -131,7 +131,7 @@ describe('yapı kiti (Faz 4)', () => {
       expect(Math.abs(top(g) - h.tepe) / h.tepe, `${k}: ${top(g).toFixed(2)} ≠ ${h.tepe}`).toBeLessThan(0.03);
       n++;
     }
-    expect(n).toBeGreaterThanOrEqual(7);
+    expect(n).toBeGreaterThanOrEqual(10);
   });
 
   test('Ayasofya: 562 kubbesi ilkinden ~6,25 m yüksek; Galata 1967 = 62,59 m', () => {
@@ -187,5 +187,70 @@ describe('yapı kiti (Faz 4)', () => {
     const alti = tri(cami({ D: 20, tepe: 40, yarim: 2, minare: { duzen: 'alti', h: 50, serefe: 2 } }));
     expect(alti).toBeGreaterThan(iki);
     expect(top(cami({ D: 20, tepe: 40, yarim: 4, minare: null }))).toBeCloseTo(40, 0);
+  });
+});
+
+describe('Faz 4b: hisarlar, saraylar, Milion, forum', () => {
+  test('17 yapı; yeni yapıların hepsi listede', () => {
+    for (const id of ['rumelihisari', 'anadoluhisari', 'topkapi', 'dolmabahce', 'buyuksaray', 'milion', 'forum']) expect(yapiAl(id), id).not.toBeNull();
+    expect(YAPILAR.length).toBe(17);
+    expect(YAPILAR.reduce((n, y) => n + y.haller.length, 0)).toBeGreaterThanOrEqual(60);
+  });
+
+  test('Rumeli Hisarı: Sarıca 28 m; külahlar gidince tepe kuleye iner', () => {
+    const r = yapiAl('rumelihisari')!;
+    expect(top(halKutlesi(r, r.haller.length - 1)!)).toBeCloseTo(28, 1);
+    expect(top(halKutlesi(r, 0)!)).toBeGreaterThan(30);
+    // 1746: bir külah kaldı, ikisi yandı: üçgen sayısı ikisinin arasında
+    expect(tri(rumeliHisari('kulahli'))).toBeGreaterThan(tri(rumeliHisari('yanik')));
+    expect(tri(rumeliHisari('yanik'))).toBeGreaterThan(tri(rumeliHisari('onarim')));
+  });
+
+  test('Topkapı: Sinan’ın mutfakları ve Mahmud’un feneri kütleyi değiştirir', () => {
+    expect(tri(topkapi('sinan'))).toBeGreaterThan(tri(topkapi('suleyman')));
+    expect(top(topkapi('mahmud'))).toBeGreaterThan(top(topkapi('suleyman')));
+    expect(top(topkapi('suleyman'))).toBeGreaterThan(top(topkapi('ilk')));
+  });
+
+  test('Büyük Saray’ın biçimi bilinmiyor: bütün hâlleri hayalet; Milion’un kayıp hâlinin kütlesi yok', () => {
+    const b = yapiAl('buyuksaray')!;
+    b.haller.forEach((_, i) => expect(lookOf(halKarti(b, i))).toBe('hayalet'));
+    expect(b.son).toBeDefined();
+    const m = yapiAl('milion')!;
+    const kayip = m.haller.findIndex((h) => !h.uret);
+    expect(kayip).toBeGreaterThan(0);
+    expect(halKutlesi(m, kayip)).toBeNull();
+    expect(vitrinParcalari(m, m.haller[kayip].yil, 'yakin')).toEqual([]);
+  });
+
+  test('eşlik eden yapılar: tanımlı, kendisi değil; forum yıla göre sütunla birlikte gösterilir', () => {
+    for (const y of YAPILAR)
+      for (const id of y.eslik ?? []) {
+        expect(yapiAl(id), `${y.id} → ${id}`).not.toBeNull();
+        expect(id).not.toBe(y.id);
+      }
+    const f = yapiAl('forum')!;
+    const k = yapiAl('konstantin')!;
+    const p330 = vitrinParcalari(f, 330, 'yakin');
+    expect(p330.map((p) => p.id)).toEqual(['forum', 'konstantin']);
+    // aynı yerde: sütun forumun ortasında
+    expect(Math.hypot(p330[1].dx, p330[1].dz)).toBeLessThan(1);
+    // 1500’den sonra forumun kütlesi yok, sütun duruyor
+    const p1600 = vitrinParcalari(f, 1600, 'uzak');
+    expect(p1600.map((p) => p.id)).toEqual(['konstantin']);
+    expect(p1600[0].look).toBe(lookOf(halKarti(k, halAt(k, 1600))));
+    // vitrin kutusu iki yapının bütün hâllerini kapsar
+    const v = vitrinKutusu(f);
+    const fk = yapiKutusu(f);
+    expect(v[4]).toBeGreaterThanOrEqual(yapiKutusu(k)[4]);
+    expect(v[4]).toBeGreaterThan(fk[4]);
+    expect(v[0]).toBeLessThanOrEqual(fk[0]);
+    for (const p of [...p330, ...p1600]) p.geo.dispose();
+  });
+
+  test('sütunun düşüş yılındaki kaynak çelişkisi kartta yazılı', () => {
+    const k = yapiAl('konstantin')!;
+    const c = halKarti(k, halAt(k, 1106));
+    expect(c.claims.some((cl) => cl.why.includes('1106') && cl.why.includes('1150'))).toBe(true);
   });
 });

@@ -15,7 +15,9 @@ const WALNUT = 0x4a3020;
 const STONE = 0x8c7f6c;
 const GOLD = 0xd9ae48;
 
-export type VitrinOpts = { host: HTMLElement; forceWebGL: boolean; reducedMotion: boolean; onPick: () => void; onLost: () => void };
+export type VitrinOpts = { host: HTMLElement; forceWebGL: boolean; reducedMotion: boolean; onPick: (yapiId: string) => void; onLost: () => void };
+/** Vitrinde gösterilecek bir kütle: dönmemiş geometri, yönü ve ana yapının merkezine göre yeri. */
+export type VitrinGosterParca = { id: string; geo: T.BufferGeometry; look: Look; bearing: number; dx: number; dz: number };
 
 export type VitrinBilgi = { backend: 'WebGPU' | 'WebGL2'; triangles: number };
 
@@ -111,27 +113,34 @@ export class VitrinMotor {
     return m;
   }
 
-  /** Kütleyi göster. Geometri bu çağrıdan sonra motorundur (atılması motorda). */
-  goster(o: { yapiId: string; bearing: number; geo: T.BufferGeometry | null; look: Look; kutu: [number, number, number, number, number, number] }) {
+  /**
+   * Kütleleri göster: yapının kendi hâli ve eşlik eden yapılar (her biri kendi yönü ve yeriyle). Geometriler bu
+   * çağrıdan sonra motorundur (atılması motorda).
+   */
+  goster(o: { yapiId: string; parcalar: VitrinGosterParca[]; kutu: [number, number, number, number, number, number] }) {
     for (const d of this.ozel) d.dispose();
     this.ozel = [];
     this.root.clear();
     this.tri = 0;
-    if (o.geo) {
-      const g = o.geo;
-      g.rotateY(ryForBearing(o.bearing));
-      this.tri = (g.index ? g.index.count : g.attributes.position.count) / 3;
-      if (o.look === 'hayalet') {
+    for (const p of o.parcalar) {
+      const g = p.geo;
+      g.rotateY(ryForBearing(p.bearing));
+      if (p.dx || p.dz) g.translate(p.dx, 0, p.dz);
+      this.tri += (g.index ? g.index.count : g.attributes.position.count) / 3;
+      if (p.look === 'hayalet') {
         const m = new T.MeshBasicNodeMaterial({ color: 0xf2e6c4, transparent: true, opacity: 0.22, depthWrite: false });
         const e = new EdgesGeometry(g, 28);
         const em = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
-        this.root.add(new T.Mesh(g, m), new T.LineSegments(e, em));
+        const mesh = new T.Mesh(g, m);
+        mesh.userData.yapi = p.id;
+        this.root.add(mesh, new T.LineSegments(e, em));
         this.ozel.push(g, m, e, em);
       } else {
-        renkle(g, o.look);
+        renkle(g, p.look);
         const m = new T.MeshLambertNodeMaterial({ vertexColors: true });
         const mesh = new T.Mesh(g, m);
         mesh.castShadow = mesh.receiveShadow = true;
+        mesh.userData.yapi = p.id;
         this.root.add(mesh);
         this.ozel.push(g, m);
       }
@@ -227,7 +236,8 @@ export class VitrinMotor {
     const p = new T.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
     const ray = new T.Raycaster();
     ray.setFromCamera(p, this.camera);
-    if (ray.intersectObjects(this.root.children.filter((c) => (c as T.Mesh).isMesh), false).length) this.opts.onPick();
+    const hit = ray.intersectObjects(this.root.children.filter((c) => (c as T.Mesh).isMesh), false)[0];
+    if (hit) this.opts.onPick(String(hit.object.userData.yapi ?? this.yapiId));
   };
 
   dispose() {

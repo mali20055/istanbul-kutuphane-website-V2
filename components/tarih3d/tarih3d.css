@@ -675,6 +675,23 @@
   color: var(--t3-muted);
   font-variant-numeric: tabular-nums;
 }
+.t3v-eslik {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--t3-gold);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.t3v-eslik:focus-visible {
+  outline: 2px solid var(--t3-gold);
+  outline-offset: 2px;
+}
 .t3v-not {
   font-size: 12px;
   color: var(--t3-muted);

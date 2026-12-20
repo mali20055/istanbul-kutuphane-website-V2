@@ -1,5 +1,5 @@
 // Simge yapı kiti v1 (Faz 4, K-64): Osmanlı camisi, minare, ağırlık kulesi, Ayasofya, Galata Kulesi, dubalı köprü,
-// anıt sütun, Hipodrom; hepsi parametreli ve dönem hâli (lib/tarih3d/haller.ts) bu parametreleri değiştirir.
+// anıt sütun, Hipodrom; Faz 4b'de hisarlar, saraylar, Milion ve Konstantin Forumu; hepsi parametreli ve dönem hâli (lib/tarih3d/haller.ts) bu parametreleri değiştirir.
 // Temel parçalar kit.ts'ten; ölçüler metre, y yukarı, yerel +z yapının ana ekseni (camide kıble, kilisede apsis).
 // Yerel +x, +z'nin solunda kalır: +z doğuysa +x kuzeydir. Ayrıntı kanıtı aşmaz: pencere, süs, yazı yok.
 import type { BufferGeometry } from 'three';
@@ -228,8 +228,8 @@ export type GalataTepe = 'kulah' | 'kesik' | 'kulah1832' | 'ahsap' | 'kulah1967'
 /**
  * Galata Kulesi: taş gövde (dış Ø 16,45 m), 51,65 m'deki teras ve tepe hâli. Bugün külahın ucu 62,59 m.
  * `kulah` Ceneviz ve 1510 hâli (biçimi ve boyu bilinmiyor, öneri); `kesik` 1794 yangınından sonra kısaltılmış,
- * tepesi kahvehane; `kulah1832` 1831 yangınından sonra eski tasarıma göre onarım; `ahsap` 1875 fırtınasından sonra
- * iki katlı ahşap yapı; `kulah1967` 1965–67'de 1832–1876 biçimini andıran külah.
+ * tepesi kahvehane; `kulah1832` 1831 yangınından sonra eski tasarıma göre onarım; `ahsap` 1875'te çatı yıkılınca
+ * konan iki katlı ahşap yapı; `kulah1967` 1965–67'de 1832–1876 biçimini andıran külah.
  */
 export function galataHal(tepe: GalataTepe): BufferGeometry {
   const R = 8.225;
@@ -390,6 +390,292 @@ export function yikinti(w: number, d: number): BufferGeometry {
     const t = (i / 6 - 0.5) * 0.8;
     const [x, z, bw, bd] = side === 0 ? [t * w, d / 2, w * 0.25, 2] : side === 1 ? [w / 2, t * d, 2, d * 0.25] : side === 2 ? [-t * w, -d / 2, w * 0.25, 2] : [-w / 2, -t * d, 2, d * 0.25];
     parts.push(place(box(bw, hs[i], bd, M.tas), x, 0, z));
+  }
+  return merge(parts);
+}
+
+// ---------------------------------------------------------------- Faz 4b: hisarlar, saraylar, forum
+
+type P2 = readonly [number, number];
+const halka = (P: readonly P2[]): P2[] => [...P, P[0]];
+
+/** Duvar hattı: ardışık noktalar arasında kutu parçaları (köşeler kalınlık kadar örtüşür). */
+function duvarHatti(P: readonly P2[], h: number, t: number, mat: Mat = M.tas, y = 0): BufferGeometry[] {
+  const out: BufferGeometry[] = [];
+  for (let i = 0; i + 1 < P.length; i++) {
+    const [x0, z0] = P[i];
+    const [x1, z1] = P[i + 1];
+    const len = Math.hypot(x1 - x0, z1 - z0);
+    out.push(place(box(len + t, h, t, mat), (x0 + x1) / 2, y, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0)));
+  }
+  return out;
+}
+
+export type RumeliHal = 'kulahli' | 'yanik' | 'onarim';
+
+/**
+ * Rumeli Hisarı (1452). Kuzeyde Sarıca Paşa (silindir, Ø 23,30 m, 28 m), kıyıda ortada Halil Paşa (on iki köşeli,
+ * Ø 23,30 m, 22 m), güneyde Zağanos Paşa (silindir, Ø 26,70 m, 21 m); sur 250 m (K–G) × 50–125 m (D–B); bir kare,
+ * altı çok köşeli, altı silindir burç. Yerel +z kuzey (kıyı boyunca), +x batı (yamaç), −x deniz; arazinin eğimi
+ * vitrinde yok, sur yüksekliği ve burçların yerleri temsilî.
+ * `kulahli`: kulelerde kurşun kaplı ahşap külahlar (boyu temsilî). `yanik`: 1746 yangını iki ana kulenin ahşap
+ * kısımlarını yaktı (hangileri olduğu kaynakta yok). `onarim`: 1955–58 onarımından sonraki bugünkü hâl (külahsız).
+ */
+export function rumeliHisari(hal: RumeliHal): BufferGeometry {
+  const P: P2[] = [
+    [-18, -128],
+    [-22, -40],
+    [-18, 40],
+    [-14, 128],
+    [28, 124],
+    [100, 40],
+    [92, -50],
+    [40, -120],
+  ];
+  const parts = duvarHatti(halka(P), 11, 4.5);
+  const kuleler = [
+    { x: 22, z: 112, r: 11.65, h: 28, sides: 24, kulah: hal === 'kulahli' }, // Sarıca Paşa
+    { x: -20, z: 10, r: 11.65, h: 22, sides: 12, kulah: hal !== 'onarim' }, // Halil Paşa
+    { x: 30, z: -112, r: 13.35, h: 21, sides: 24, kulah: hal === 'kulahli' }, // Zağanos Paşa
+  ];
+  for (const k of kuleler) {
+    parts.push(place(prism(k.r, k.h, k.sides, M.tas), k.x, 0, k.z));
+    if (k.kulah) parts.push(place(cone(k.r * 1.04, k.r * 1.1, k.sides, M.kursun), k.x, k.h, k.z));
+  }
+  const burclar: P2[] = [
+    [-22, -80],
+    [-22, -40],
+    [-20, 50],
+    [-16, 90],
+    [5, 126],
+    [64, 82],
+    [100, 40],
+    [96, -5],
+    [92, -50],
+    [66, -85],
+    [40, -120],
+    [5, -124],
+    [-18, -128],
+  ];
+  burclar.forEach(([x, z], i) => {
+    const g = i === 0 ? box(8, 15, 8, M.tas) : prism(4.2, 15, i <= 6 ? (i % 2 ? 6 : 8) : 16, M.tas);
+    parts.push(place(g, x, 0, z));
+  });
+  return merge(parts);
+}
+
+/**
+ * Anadolu Hisarı: I. Bayezid'in (1393–94) 25 m'lik kare kulesi, düzensiz beşgen iç sur ve köşelerinde beş burç;
+ * `fatih`: II. Mehmed'in 2 m kalınlığında dış duvarı, üç burç, depo ve konutlar (yerleri temsilî). Toplam alan ~7.000 m².
+ * Kulenin tabanı ve iç surun boyu kaynakta yok (temsilî).
+ */
+export function anadoluHisariHal(fatih: boolean): BufferGeometry {
+  const ic: P2[] = [
+    [-26, -22],
+    [24, -26],
+    [32, 10],
+    [4, 30],
+    [-30, 16],
+  ];
+  const parts = [box(16, 25, 16, M.tas), ...duvarHatti(halka(ic), 9, 2.5)];
+  for (const [x, z] of ic) parts.push(place(prism(3.2, 12, 10, M.tas), x, 0, z));
+  if (fatih) {
+    const dis: P2[] = [
+      [-46, -42],
+      [42, -46],
+      [50, 14],
+      [10, 48],
+      [-48, 30],
+    ];
+    parts.push(...duvarHatti(halka(dis), 7, 2));
+    for (const [x, z] of dis.slice(0, 3)) parts.push(place(prism(3.6, 11, 12, M.tas), x, 0, z));
+    parts.push(place(box(22, 6, 10, M.tas), -18, 0, -34), place(box(10, 6, 18, M.ahsap), 36, 0, -20));
+  }
+  return merge(parts);
+}
+
+const TOPKAPI_EVRE = ['ilk', 'suleyman', 'sinan', 'mahmud'] as const;
+export type TopkapiEvre = (typeof TOPKAPI_EVRE)[number];
+
+/**
+ * Topkapı Sarayı (kütle; ölçüler kaynakta yok, avluların sırası ve yaklaşık yerleri bugünkü saraydan). Yerel +z
+ * Bab-ı Hümayun'dan Sarayburnu'na; +x solda (Haliç yanı: Divan, Adalet Kulesi, Harem), −x sağda (Marmara yanı: mutfaklar).
+ * `ilk` 1459–65; `suleyman` 1527–29'da büyütülen Divan ve Adalet Kulesi, Harem; `sinan` 1574 yangınından sonra
+ * Sinan'ın mutfakları (iki sıra 20 baca, 10 kubbe); `mahmud` Adalet Kulesi'nin 1825'te yenilenen feneri.
+ */
+export function topkapi(evre: TopkapiEvre): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  const sonra = (e: TopkapiEvre) => TOPKAPI_EVRE.indexOf(evre) >= TOPKAPI_EVRE.indexOf(e);
+  // Bab-ı Hümayun ve I. avlunun iki yan duvarı (avlu geniş bir bahçedir)
+  parts.push(box(30, 16, 14, M.tas));
+  for (const s of [-1, 1]) parts.push(place(box(3, 8, 230, M.tas), s * 70, 0, 120));
+  // Bab-üs Selam: iki sekizgen kule, külahlar
+  const zS = 240;
+  parts.push(place(box(26, 12, 12, M.tas), 0, 0, zS));
+  for (const s of [-1, 1]) parts.push(place(prism(5, 18, 8, M.tas), s * 10, 0, zS), place(cone(5.4, 9, 8, M.kursun), s * 10, 18, zS));
+  // II. avlu: çevresinde revaklar
+  const z2a = zS + 6;
+  const z2b = 396;
+  const W2 = 130;
+  parts.push(
+    ...duvarHatti(
+      halka([
+        [-W2 / 2, z2a],
+        [W2 / 2, z2a],
+        [W2 / 2, z2b],
+        [-W2 / 2, z2b],
+      ]),
+      7,
+      6,
+    ),
+  );
+  // mutfaklar (−x)
+  const mx = -W2 / 2 - 14;
+  const mz = (z2a + z2b) / 2;
+  parts.push(place(box(24, 9, 140, M.tas), mx, 0, mz));
+  const kubbeSay = sonra('sinan') ? 10 : 5;
+  for (let i = 0; i < kubbeSay; i++) parts.push(place(dome({ r: 5.5, seg: 12, rings: 3 }), mx, 9, mz - 63 + (i * 126) / Math.max(1, kubbeSay - 1)));
+  if (sonra('sinan'))
+    for (const sx of [-7, 7])
+      for (let i = 0; i < 10; i++) parts.push(place(prism(1.3, 7, 8, M.tas), mx + sx, 9, mz - 63 + i * 14));
+  // Divan (Kubbealtı) ve Adalet Kulesi (+x, avlunun iç köşesi)
+  const dx = W2 / 2 - 22;
+  const dz = z2b - 34;
+  parts.push(place(box(sonra('suleyman') ? 34 : 24, 10, 26, M.tas), dx, 0, dz), place(dome({ r: 7, seg: 12, rings: 3 }), dx, 10, dz));
+  const kx = W2 / 2 + 6;
+  const kz = dz - 22;
+  if (!sonra('suleyman')) {
+    parts.push(place(box(8, 22, 8, M.tas), kx, 0, kz), place(cone(6, 5, 4, M.kursun), kx, 22, kz, Math.PI / 4));
+  } else {
+    parts.push(place(box(10, 30, 10, M.tas), kx, 0, kz));
+    if (sonra('mahmud')) parts.push(place(prism(4.2, 5, 8, M.tas), kx, 30, kz), place(cone(4.6, 9, 8, M.kursun), kx, 35, kz));
+    else parts.push(place(cone(7.6, 7, 4, M.kursun), kx, 30, kz, Math.PI / 4));
+  }
+  // Bab-üs Saade ve III. avlu (Enderun binaları, ortada Arz Odası)
+  parts.push(place(box(24, 11, 10, M.tas), 0, 0, z2b + 2));
+  const z3a = z2b + 8;
+  const z3b = 520;
+  for (const s of [-1, 1]) parts.push(place(box(18, 10, z3b - z3a, M.tas), s * 54, 0, (z3a + z3b) / 2));
+  parts.push(place(box(110, 10, 14, M.tas), 0, 0, z3b - 7));
+  parts.push(place(box(20, 8, 18, M.tas), 0, 0, z3a + 26), place(prism(12, 3, 4, M.kursun, 4), 0, 8, z3a + 26, Math.PI / 4));
+  // IV. avlu: köşkler
+  for (const [x, z] of [
+    [-20, 560],
+    [24, 575],
+  ] as const)
+    parts.push(place(box(14, 7, 14, M.tas), x, 0, z), place(dome({ r: 6, seg: 12, rings: 3 }), x, 7, z));
+  // Harem (+x; büyüme evreleri gösterilmedi)
+  if (sonra('suleyman'))
+    for (const [x, z, w, d, h] of [
+      [112, 300, 34, 50, 14],
+      [118, 360, 40, 46, 16],
+      [110, 420, 30, 40, 12],
+      [140, 395, 18, 60, 12],
+    ] as const) {
+      parts.push(place(box(w, h, d, M.tas), x, 0, z), place(dome({ r: Math.min(w, d) * 0.22, seg: 10, rings: 3 }), x, h, z));
+    }
+  return merge(parts);
+}
+
+/**
+ * Dolmabahçe Sarayı (1843–53): kıyı boyunca Mabeyn (selamlık), ortada Muayede Salonu (kubbesi 36 m), Harem; kıyı
+ * rıhtımı. Yerel +z kıyı boyunca kuzeydoğu, −x deniz. Blokların boyları kaynakta yok (temsilî). `saat`: 1890–95'te
+ * yapılan saat kulesi (boyu kaynakta yok).
+ */
+export function dolmabahce(saat: boolean): BufferGeometry {
+  const parts = [
+    place(box(46, 20, 90, M.tas), 0, 0, -88), // Mabeyn
+    place(box(48, 24, 46, M.tas), 0, 0, 0), // Muayede Salonu
+    place(dome({ r: 17, rise: 12, seg: 24, rings: 5 }), 0, 24, 0), // tepe 36 m
+    place(box(40, 18, 120, M.tas), 0, 0, 102), // Harem
+    place(box(4, 2.5, 330, M.tas), -32, 0, 8), // rıhtım
+  ];
+  if (saat) parts.push(place(box(7, 20, 7, M.tas), 6, 0, -190), place(box(5.4, 5, 5.4, M.tas), 6, 20, -190), place(dome({ r: 3, seg: 10, rings: 3 }), 6, 25, -190));
+  return merge(parts);
+}
+
+export type BuyukSarayHal = 'kurulus' | 'saray' | 'harap';
+
+/**
+ * Büyük Saray (temsilî; 16 ha, Hipodrom'dan kıyıya ~33 m inen altı teras). Yerel +z denize doğru. Köşklerin yeri
+ * ve biçimi bilinmiyor: yalnız böyle bir dokunun ölçeğini gösterir. `kurulus` 330 sonrası, `saray` Justinianus
+ * yenilemesinden sonra (en geniş hâl), `harap` 13.–15. yy (terk edilmiş, 1453'te harap).
+ */
+export function buyukSaray(hal: BuyukSarayHal): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  const W = 400;
+  const D = 400;
+  const n = 6;
+  const dz = D / n;
+  for (let i = 0; i < n; i++) parts.push(place(box(W, 33 - i * (33 / n), dz, M.tas), 0, 0, -D / 2 + (i + 0.5) * dz));
+  const kosk: [number, number, number, number, number][] = [
+    [-120, 0, 40, 30, 14],
+    [60, 0, 50, 26, 16],
+    [-40, 1, 30, 30, 12],
+    [130, 1, 34, 24, 12],
+    [-140, 2, 44, 22, 10],
+    [20, 2, 26, 26, 14],
+    [100, 3, 40, 20, 10],
+    [-80, 3, 30, 24, 10],
+    [-10, 4, 60, 18, 9],
+    [150, 4, 26, 20, 9],
+    [-150, 5, 36, 16, 8],
+    [70, 5, 30, 16, 8],
+  ];
+  const say = hal === 'kurulus' ? 5 : hal === 'saray' ? kosk.length : 0;
+  for (let k = 0; k < say; k++) {
+    const [x, i, w, d, h] = kosk[k];
+    const y = 33 - i * (33 / n);
+    const z = -D / 2 + (i + 0.5) * dz;
+    parts.push(place(box(w, h, d, M.tas), x, y, z));
+    if (k % 3 === 0) parts.push(place(dome({ r: Math.min(w, d) * 0.3, seg: 12, rings: 3 }), x, y + h, z));
+  }
+  if (hal === 'harap')
+    for (let k = 0; k < 8; k++) {
+      const [x, i, w, d] = kosk[k];
+      parts.push(place(box(w * 0.5, 3, d * 0.3, M.tas), x, 33 - i * (33 / n), -D / 2 + (i + 0.5) * dz));
+    }
+  return merge(parts);
+}
+
+/** Milion: Konstantin'in dört ayaklı, kubbeli kemeri (tetrapylon; canlandırmada ~14,6 m geniş, boyu temsilî). `kalinti`: 1967–68 kazısında bulunan ve dikilen tek parça. */
+export function milion(hal: 'tam' | 'kalinti'): BufferGeometry {
+  if (hal === 'kalinti') return box(2.4, 4.5, 2.4, M.mermer);
+  const w = 14.6;
+  const a = 3.6;
+  const h = 11;
+  const parts: BufferGeometry[] = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(place(box(a, h, a, M.mermer), sx * (w / 2 - a / 2), 0, sz * (w / 2 - a / 2)));
+  parts.push(place(box(w, 3, w, M.mermer), 0, h, 0), place(dome({ r: w * 0.33, rise: w * 0.3, drumH: 1.5, drumMat: M.mermer, seg: 16, rings: 4 }), 0, h + 3, 0));
+  return merge(parts);
+}
+
+/**
+ * Konstantin Forumu: yuvarlak, çevresi revaklı meydan; doğuda ve batıda iki anıtsal kapı; ortada sütun (ayrı yapı).
+ * Çapı kaynakta yok: ~110 m gösteriliyor (temsilî). Yerel +z kuzey, +x batı. `harap`: 1203 yangını ve 1204
+ * yağmasından sonra.
+ */
+export function forum(hal: 'tam' | 'harap'): BufferGeometry {
+  const R = 55;
+  const parts: BufferGeometry[] = [];
+  const n = dilimSay(36);
+  const seg = ((2 * Math.PI * R) / n) * 1.02;
+  for (let i = 0; i < n; i++) {
+    if (hal === 'harap' && i % 3) continue;
+    const a = (i / n) * Math.PI * 2;
+    // kapıların önünde revak yok
+    if (Math.abs(Math.cos(a)) < 0.12) continue;
+    const h = hal === 'tam' ? 10 : 4;
+    parts.push(place(box(seg, h, 1.5, M.mermer), Math.sin(a) * R, 0, Math.cos(a) * R, a));
+    if (hal === 'tam') {
+      parts.push(place(box(seg * ((R - 4) / R), 0.8, 8, M.mermer), Math.sin(a) * (R - 4), 9.2, Math.cos(a) * (R - 4), a));
+      if (!uzakta()) parts.push(place(prism(0.5, 9.2, 8, M.mermer), Math.sin(a) * (R - 7.5), 0, Math.cos(a) * (R - 7.5)));
+    }
+  }
+  for (const s of [-1, 1]) {
+    const x = s * (R + 2);
+    if (hal === 'tam') parts.push(place(box(8, 16, 4, M.mermer), x, 0, -7), place(box(8, 16, 4, M.mermer), x, 0, 7), place(box(8, 4, 18, M.mermer), x, 16, 0));
+    else parts.push(place(box(8, 9, 4, M.mermer), x, 0, -7));
   }
   return merge(parts);
 }
