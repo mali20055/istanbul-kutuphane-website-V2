@@ -14,6 +14,7 @@ import { aradaPoz, konumdanPoz, offsetFor, pozKonum, viewOffset, type Kutu, type
 import type { CameraPreset, Label, SahneTanim } from '@/lib/tarih3d/sahne';
 import { SEVIYELER, yuzdelik, type Seviye } from './kalite';
 import type { Yuklenen } from './yukle';
+import { ciziciKur } from './cizici';
 
 export { offsetFor };
 
@@ -303,32 +304,8 @@ export class Motor {
 
   static async create(opts: MotorOpts): Promise<Motor> {
     const spec = SEVIYELER[opts.seviye];
-    // WebGPU de WebGL2 de yoksa çiziciyi hiç kurma (kurulursa three içeriden yakalanmayan hata atar)
-    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
-    const adapter = gpu && !opts.forceWebGL ? await gpu.requestAdapter().catch(() => null) : null;
-    if (!adapter) {
-      const probe = document.createElement('canvas').getContext('webgl2');
-      if (!probe) throw new Error('Tarayıcıda ne WebGPU ne WebGL2 var');
-      probe.getExtension('WEBGL_lose_context')?.loseContext();
-    }
-    const renderer = new T.WebGPURenderer({ antialias: spec.antialias, forceWebGL: opts.forceWebGL, powerPreference: 'high-performance' });
-    // bağlam kaybı: three'nin kendi kaydı da kalsın, üstüne sayfaya haber ver
     let motor: Motor | null = null;
-    const base = renderer.onDeviceLost.bind(renderer);
-    renderer.onDeviceLost = (info: Parameters<typeof base>[0]) => {
-      base(info);
-      motor?.markLost();
-    };
-    try {
-      await renderer.init();
-    } catch (e) {
-      try {
-        renderer.dispose();
-      } catch {
-        /* yarım kurulmuş çizici */
-      }
-      throw e;
-    }
+    const renderer = await ciziciKur({ antialias: spec.antialias, forceWebGL: opts.forceWebGL, onLost: () => motor?.markLost() });
     motor = new Motor(renderer, opts);
     return motor;
   }

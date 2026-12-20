@@ -1,0 +1,191 @@
+// /tarih 3B Faz 4 (K-64): simge yapı kiti ve hâl anahtarı. Hâller sıralı, her hâlin kartı ve kaynağı var,
+// üçgen bütçesi (yakın / uzak), doğrulanmış yükseklikler kütleyle tutuyor, kubbe yüzleri dışa bakıyor.
+import { createHash } from 'node:crypto';
+import { describe, expect, test } from 'vitest';
+import type { BufferGeometry } from 'three';
+import { EVIDENCE_ORDER, lookOf } from '@/lib/tarih3d/kanit';
+import { HAL_KAYNAKLARI, YAPILAR, halAt, halBitis, halKarti, halKutlesi, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { CARDS, YEAR } from '@/lib/tarih3d/sahne1453';
+import { ayrintiyla, dilim, uzakta } from '@/lib/tarih3d/kit';
+import { cami, minare } from '@/lib/tarih3d/yapikit';
+
+const tri = (g: BufferGeometry) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+const top = (g: BufferGeometry) => {
+  g.computeBoundingBox();
+  return g.boundingBox!.max.y;
+};
+const ozet = (g: BufferGeometry) => createHash('sha256').update(Buffer.from((g.attributes.position.array as Float32Array).buffer)).digest('hex');
+
+describe('hâl anahtarı (Faz 4)', () => {
+  test('yapı kimlikleri tek, her yapının en az bir hâli var, hâl yılları artan ve tek', () => {
+    const ids = YAPILAR.map((y) => y.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const y of YAPILAR) {
+      expect(y.haller.length, y.id).toBeGreaterThan(0);
+      for (let i = 1; i < y.haller.length; i++) expect(y.haller[i].yil, `${y.id} #${i}`).toBeGreaterThan(y.haller[i - 1].yil);
+      expect(yapiAl(y.id)).toBe(y);
+    }
+    expect(yapiAl('yok')).toBeNull();
+  });
+
+  test('her hâlin kartı var: dönem bir sonraki hâle kadar, yer iddiası, kaynaklar tanımlı', () => {
+    for (const y of YAPILAR)
+      y.haller.forEach((h, i) => {
+        const c = halKarti(y, i);
+        const k = `${y.id}@${h.yil}`;
+        expect(c.id).toBe(k);
+        expect(c.period.from, k).toBe(h.yil);
+        expect(c.period.to, k).toBe(halBitis(y, i));
+        expect(c.period.to, k).toBeGreaterThanOrEqual(c.period.from);
+        if (i + 1 < y.haller.length) expect(c.period.to, k).toBe(y.haller[i + 1].yil - 1);
+        expect(c.summary.length, k).toBeGreaterThan(20);
+        expect(c.claims.some((cl) => cl.aspect === 'yer'), `${k}: yer iddiası`).toBe(true);
+        for (const cl of c.claims) {
+          expect(cl.sources.length, `${k}: ${cl.aspect}`).toBeGreaterThan(0);
+          for (const s of cl.sources) expect(HAL_KAYNAKLARI[s], `${k}: ${s}`).toBeDefined();
+        }
+        expect(['boyali', 'alci', 'hayalet']).toContain(lookOf(c));
+      });
+  });
+
+  test('kaynak kimlikleri anahtarlarıyla aynı, bağlantılar https', () => {
+    for (const [k, s] of Object.entries(HAL_KAYNAKLARI)) {
+      expect(s.id).toBe(k);
+      if (s.url) expect(s.url.startsWith('https://'), k).toBe(true);
+    }
+  });
+
+  test('dürüstlük: ölçüsü olmayan yapı temsilî ya da daha zayıf görünür', () => {
+    // Kız Kulesi’nin hiçbir hâlinin ölçüsü kaynakta yok.
+    const kiz = yapiAl('kizkulesi')!;
+    kiz.haller.forEach((_, i) => expect(EVIDENCE_ORDER.indexOf(lookIndex(kiz, i))).toBeGreaterThanOrEqual(EVIDENCE_ORDER.indexOf('temsilî')));
+    // Havariyun’un biçimi bilinmiyor: hayalet.
+    expect(lookOf(halKarti(yapiAl('fatih')!, 0))).toBe('hayalet');
+    // Ayakta yapının bugünkü hâli boyalı.
+    const sul = yapiAl('suleymaniye')!;
+    expect(lookOf(halKarti(sul, 0))).toBe('boyali');
+  });
+
+  test('halAt: yıla göre hâl; yapıdan önce ve sondan sonra -1', () => {
+    const g = yapiAl('galatakulesi')!;
+    expect(halAt(g, 1300)).toBe(-1);
+    expect(halAt(g, 1348)).toBe(0);
+    expect(halAt(g, 1453)).toBe(0);
+    expect(halAt(g, 1509)).toBe(0);
+    expect(halAt(g, 1510)).toBe(1);
+    expect(halAt(g, 1900)).toBe(4);
+    expect(halAt(g, 2026)).toBe(5);
+    expect(halAt(g, 2030)).toBe(-1);
+    const tek: YapiTanim = { ...g, son: 1800 };
+    expect(halAt(tek, 1801)).toBe(-1);
+    expect(halBitis(tek, tek.haller.length - 1)).toBe(1800);
+    // 1453 sahnesindeki Ayasofya kartı 1453 hâliyle aynı döneme düşer.
+    const a = yapiAl('ayasofya')!;
+    const i = halAt(a, YEAR);
+    expect(a.haller[i].yil).toBe(1453);
+    expect(CARDS.ayasofya.period.from).toBeLessThanOrEqual(YEAR);
+  });
+
+  test('yılı okunur yaz', () => {
+    expect(yilYaz(1453)).toBe('1453');
+    expect(yilYaz(1500, true)).toBe('~1500');
+    expect(yilYaz(-660)).toBe('MÖ 660');
+  });
+});
+
+function lookIndex(y: YapiTanim, i: number) {
+  const c = halKarti(y, i);
+  let worst = 0;
+  for (const cl of c.claims) worst = Math.max(worst, EVIDENCE_ORDER.indexOf(cl.level));
+  return EVIDENCE_ORDER[worst];
+}
+
+describe('yapı kiti (Faz 4)', () => {
+  const butun: { k: string; y: YapiTanim; i: number }[] = YAPILAR.flatMap((y) => y.haller.map((h, i) => ({ k: `${y.id}@${h.yil}`, y, i })));
+
+  test('üçgen bütçesi (PLAN Faz 4): yakın ≤ 15.000, uzak ≤ 2.000 ve uzak yakından hafif', () => {
+    for (const { k, y, i } of butun) {
+      const yakin = halKutlesi(y, i, 'yakin');
+      const uzak = halKutlesi(y, i, 'uzak');
+      if (!yakin || !uzak) continue;
+      expect(tri(yakin), k).toBeLessThanOrEqual(15000);
+      expect(tri(uzak), k).toBeLessThanOrEqual(2000);
+      expect(tri(uzak), k).toBeLessThanOrEqual(tri(yakin));
+      for (const g of [yakin, uzak]) {
+        expect(g.attributes.mat, `${k}: mat`).toBeDefined();
+        expect(g.attributes.normal, `${k}: normal`).toBeDefined();
+        g.computeBoundingBox();
+        expect(g.boundingBox!.min.y, `${k}: yerin altına inmez`).toBeGreaterThan(-3);
+        for (const v of g.attributes.position.array as Float32Array) expect(Number.isFinite(v)).toBe(true);
+        g.dispose();
+      }
+    }
+  });
+
+  test('doğrulanmış yükseklikler kütleyle tutuyor (%3)', () => {
+    let n = 0;
+    for (const { k, y, i } of butun) {
+      const h = y.haller[i];
+      if (h.tepe == null) continue;
+      const g = halKutlesi(y, i)!;
+      expect(Math.abs(top(g) - h.tepe) / h.tepe, `${k}: ${top(g).toFixed(2)} ≠ ${h.tepe}`).toBeLessThan(0.03);
+      n++;
+    }
+    expect(n).toBeGreaterThanOrEqual(7);
+  });
+
+  test('Ayasofya: 562 kubbesi ilkinden ~6,25 m yüksek; Galata 1967 = 62,59 m', () => {
+    const a = yapiAl('ayasofya')!;
+    const fark = top(halKutlesi(a, 2)!) - top(halKutlesi(a, 0)!);
+    expect(fark).toBeGreaterThan(6);
+    expect(fark).toBeLessThan(6.5);
+    expect(top(halKutlesi(yapiAl('galatakulesi')!, 5)!)).toBeCloseTo(62.59, 1);
+    // 558: kubbe yok, tepe duvar boyunda.
+    expect(top(halKutlesi(a, 1)!)).toBeLessThan(45);
+  });
+
+  test('kubbe yüzleri dışa bakıyor (Ayasofya kubbesinin üst kısmı)', () => {
+    const g = halKutlesi(yapiAl('ayasofya')!, 2)!;
+    const p = g.attributes.position.array as Float32Array;
+    const nr = g.attributes.normal.array as Float32Array;
+    let say = 0;
+    let toplam = 0;
+    for (let v = 0; v < p.length / 3; v++) {
+      if (p[v * 3 + 1] < 50) continue;
+      say++;
+      toplam += nr[v * 3 + 1];
+      expect(nr[v * 3 + 1]).toBeGreaterThan(-0.1);
+    }
+    expect(say).toBeGreaterThan(10);
+    expect(toplam / say).toBeGreaterThan(0.5);
+  });
+
+  test('aynı girdi aynı kütleyi verir (belirlenimci)', () => {
+    for (const id of ['ayasofya', 'sultanahmet', 'hipodrom']) {
+      const y = yapiAl(id)!;
+      const i = y.haller.length - 1;
+      expect(ozet(halKutlesi(y, i)!)).toBe(ozet(halKutlesi(y, i)!));
+    }
+  });
+
+  test('ayrıntı bağlamı: uzakta dilim azalır, çıkınca eski hâline döner', () => {
+    expect(uzakta()).toBe(false);
+    expect(dilim(20)).toBe(20);
+    ayrintiyla('uzak', () => {
+      expect(uzakta()).toBe(true);
+      expect(dilim(20)).toBe(8);
+      expect(dilim(5)).toBe(5);
+    });
+    expect(uzakta()).toBe(false);
+    expect(() => ayrintiyla('uzak', () => { throw new Error('x'); })).toThrow();
+    expect(uzakta()).toBe(false);
+  });
+
+  test('minare ve cami parametreleri: şerefe sayısı ve minare düzeni boyu değiştirir', () => {
+    expect(top(minare({ h: 60, serefe: 3 }))).toBeCloseTo(60, 0);
+    const iki = tri(cami({ D: 20, tepe: 40, yarim: 2, minare: { duzen: 'on', h: 50, serefe: 2 } }));
+    const alti = tri(cami({ D: 20, tepe: 40, yarim: 2, minare: { duzen: 'alti', h: 50, serefe: 2 } }));
+    expect(alti).toBeGreaterThan(iki);
+    expect(top(cami({ D: 20, tepe: 40, yarim: 4, minare: null }))).toBeCloseTo(40, 0);
+  });
+});

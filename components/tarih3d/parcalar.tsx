@@ -25,12 +25,27 @@ export function Lejant({ ref }: { ref: React.Ref<HTMLUListElement> }) {
   );
 }
 
-export function KaynakKarti({ card, sources, onClose }: { card: Card; sources: Record<string, SourceRef>; onClose: () => void }) {
+/** Kartın yılları: tek yıl ya da aralık (bugün sürüyorsa “günümüz”). */
+export function kartYillari(p: Card['period']): string {
+  const y = (v: number) => (v < 0 ? `MÖ ${-v}` : String(v));
+  if (p.from === p.to) return y(p.from);
+  return `${y(p.from)}–${p.to >= 2026 ? 'günümüz' : y(p.to)}`;
+}
+
+/**
+ * Kaynak kartı. Açılınca başlığa odaklanır; `odakla` kapalıysa kart açıkken içeriği değişince (ör. yıl kaydırıcısı
+ * sürüklenirken) odak yerinde kalır.
+ */
+export function KaynakKarti({ card, sources, onClose, odakla = true }: { card: Card; sources: Record<string, SourceRef>; onClose: () => void; odakla?: boolean }) {
   const head = useRef<HTMLHeadingElement>(null);
-  useEffect(() => head.current?.focus(), [card.id]);
+  const ilk = useRef(true);
+  useEffect(() => {
+    if (ilk.current || odakla) head.current?.focus();
+    ilk.current = false;
+  }, [card.id, odakla]);
   const look = lookOf(card);
   const ov = overall(card);
-  const years = card.period.from === card.period.to ? String(card.period.from) : `${card.period.from < 0 ? `MÖ ${-card.period.from}` : card.period.from}–${card.period.to}`;
+  const years = kartYillari(card.period);
   const used = useMemo(() => [...new Set(card.claims.flatMap((c) => c.sources))].map((id) => sources[id]).filter(Boolean), [card, sources]);
   return (
     <aside className="t3-card" aria-labelledby="t3-card-h" data-look={look}>
