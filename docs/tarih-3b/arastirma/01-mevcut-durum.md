@@ -146,6 +146,18 @@ bozmaması gerektiğini gösteriyor. Ekran görüntüleri yalnız scratchpad'de 
 5. **Telefonda açılış:** LCP ~0,3 s; 3B sahne ilk boyamayı geciktirmemeli (önce poster/altlık, sonra sahne).
 6. **Lisanslar:** Sémhur CC BY-SA, Copernicus atıf şartı, Commons künyeleri sayfada gösteriliyor (Sections.tsx).
 
+### 9. Yeni 3B dünya sayfada nereye oturur: dört yerleşim
+
+| Yerleşim | Nasıl | Artısı | Eksisi |
+|---|---|---|---|
+| **Y1. Harita perdelerinin yerine** | Bugünkü `FilmMap` (36 perde) canlı 3B sahneyle değişir; aynı `VIEWS` ve işaretler 3B kameraya çevrilir, dönem değişince sahne dönüşür | Kullanıcının tam istediği ("hangi dönemdeysek o dönemin haritası"); kamera sürekliliği korunur; tek sahne bütün sayfayı taşır | En büyük iş; 17 bölümün hepsi için dönem sahnesi gerekir; telefonda bütün sayfa 3B'ye bağlanır |
+| **Y2. Kapanış atlasının yerine** | Sondaki "Şehrin haritası" (4 dönem, 30 yer) 3B olur; belgesel akışı şimdiki gibi kalır | Küçük, sınırlı, pilot için ideal; 4 dönem zaten tanımlı | Kullanıcının çoğu kapanışa kadar inmeyebilir; "her perdede dönem haritası" isteğini karşılamaz |
+| **Y3. Ayrı "Şehirde gez" kipi** | Belgeselden bağımsız, serbest kameralı bir 3B kip (aynı sayfada bir düğme ya da `/tarih/gez`) | Belgeseli riske atmaz; serbest gezinti, yer kartları, dönem kaydırıcısı | İki ayrı deneyim; bakımı iki kat |
+| **Y4. Karma (önerilen başlangıç düşüncesi)** | Tek bir 3B sahne motoru yazılır; önce Y2 (kapanış) ve bir pilot bölüm (ör. XI "Elli üç gün") onunla çalışır; sonra harita perdeleri bölüm bölüm Y1'e geçer; aynı motor Y3'ü de açar | Her aşamada sayfa çalışır, risk küçük adımlarla; pilot sonrası karar noktası | Geçiş süresince iki harita sistemi (2B raster + 3B) yan yana yaşar |
+
+Bu belgenin önerisi Y4 (gerekçesi 15 ve 18 numaralı belgelerde sınanacak): sayfanın gücü olan belgesel akışını
+kırmadan, 3B'yi önce dar bir yerde kanıtlamak. Kesin seçim PLAN-TASLAGI'nda ve kullanıcının kararıyla.
+
 ## Bize uygunluk (A/B/C)
 
 - **A (yaşayan maket):** Altyapının çoğu hazır: arazi ızgarası (scene.html), three.js ve kalite seviyeleri
