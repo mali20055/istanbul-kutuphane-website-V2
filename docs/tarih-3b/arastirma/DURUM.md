@@ -18,7 +18,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 10 | noral-gorsellestirme | ✅ | 52 kaynak, 3 deney (SPZ/SOG boyut, paket boyutu); Marble kapanışı doğrulandı |
 | 11 | video-uretimi | ✅ | 48 kaynak, 5 deney (Blender bpy, EEVEE, AV1, kaydırma, derinlik pası) |
 | 12 | canlilik | ✅ | 48 kaynak, 4 deney (VAT, boids, gemi, LOD) |
-| 13 | sanat-yonu | ⬜ | |
+| 13 | sanat-yonu | ✅ | 52 dış + 5 iç kaynak; 5 stil deneyi (maket, gravür, minyatür, toon, düz), dönem ışığı, belirsizlik malzemesi, okunaklılık ölçümü |
 | 14 | performans-teslim | ✅ | 49 dış + 6 iç kaynak; ev sayısı ve boyut deneyi (bizim), çözücü ölçümü; performans sözleşmesi |
 | 15 | etkilesim-anlatim | ✅ | 44 kaynak, dönem geçişi deneyi; 17 bölüm dönüşüm tablosu, WCAG 2.2 listesi |
 | 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |

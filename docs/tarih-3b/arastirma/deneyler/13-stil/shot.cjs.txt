@@ -1,0 +1,14 @@
+// node shot.cjs style period w h dpr out.png [near|far] ["&site=1&belirsiz=1&inv=1&sh=pcf|off&ts=0"]  (python3 -m http.server 8713 bu klasörde açık olmalı)
+const { chromium } = require('playwright');
+(async () => {
+  const [style, period, w, h, dpr, out] = process.argv.slice(2);
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +dpr });
+  const errs = []; p.on('console', m => { if (m.type() === 'error' || m.type()==='warning') errs.push(m.text()); }); p.on('pageerror', e => errs.push(String(e)));
+  await p.goto(`http://127.0.0.1:8713/scene.html?style=${style}&period=${period}&w=${w}&h=${h}&dpr=${dpr}&cam=${process.argv[8]||'near'}${process.argv[9]||''}`);
+  try { await p.waitForFunction(() => document.title === 'done', null, { timeout: 240000 }); } catch (e) { console.log('TIMEOUT', errs.join('\n')); }
+  const r = await p.evaluate(() => window.RESULT);
+  await p.screenshot({ path: out });
+  console.log(JSON.stringify(r), errs.slice(0,3).join(' | ').slice(0,400));
+  await b.close();
+})();
