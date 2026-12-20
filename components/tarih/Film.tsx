@@ -680,7 +680,7 @@ export function Film() {
       ref={rootRef}
       className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
     >
-      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
+      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} speed={speed} playing={mode === 'playing'} maket={!saveData} /> : <OpeningBackdrop />}
       <div className="film-flow">
         {flow}
       </div>

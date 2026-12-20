@@ -1,4 +1,4 @@
-// /tarih 3B (Faz 1, K-61; Faz 2, K-62): kaynak kartı kuralları, sahne kaydı, koordinat sistemi, kamera reçeteleri,
+// /tarih 3B (Faz 1, K-61; Faz 2, K-62; Faz 3, K-63): kaynak kartı kuralları, sahne kaydı, koordinat sistemi, kamera reçeteleri,
 // şehir üreticisi, veri sürümleri ve boyut bütçesi.
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -12,7 +12,9 @@ import { SAHNELER } from '@/lib/tarih3d/sahneler';
 import { aradaPoz, konumdanPoz, pozKonum, receteyePoz, ucusSuresi, viewOffset, type Poz } from '@/lib/tarih3d/kamera';
 import { VARLIKLAR } from '@/lib/tarih3d/varliklar';
 import { sahneBoyu, varlikUrl } from '@/lib/tarih3d/varlik';
-import { VIEWS } from '@/lib/tarih/film';
+import { CHAPTERS, VIEWS } from '@/lib/tarih/film';
+import { BELGESEL_BOLUM, BELGESEL_RECETE, unproject, yolToLatLon } from '@/lib/tarih3d/belgesel';
+import { buildItems, project, stageOf } from '@/lib/tarih/timeline';
 import { yuzdelik } from '@/components/tarih3d/kalite';
 
 describe('kaynak kartları', () => {
@@ -314,6 +316,73 @@ describe('veri sürümleri ve boyut bütçesi (Faz 2)', () => {
   test('adres içerik özetini taşır', () => {
     expect(varlikUrl('1453', 'arazi.png')).toBe(`/tarih3d/1453/arazi.png?v=${VARLIKLAR['1453']['arazi.png'].v}`);
     expect(varlikUrl('1453', 'yok.png')).toBe('/tarih3d/1453/yok.png');
+  });
+});
+
+describe('belgeselde 3B (Faz 3)', () => {
+  const items = buildItems();
+  const geo = JSON.parse(readFileSync('public/tarih/geo.json', 'utf8')) as { layers: Record<string, { d: string }> };
+
+  test('reçeteler yalnız XI. bölümde ve yalnız harita anlarında', () => {
+    expect(CHAPTERS.some((c) => c.id === BELGESEL_BOLUM)).toBe(true);
+    for (const id of Object.keys(BELGESEL_RECETE)) {
+      const it = items.find((i) => i.id === id);
+      expect(it, id).toBeDefined();
+      expect(it!.chapter?.id, id).toBe(BELGESEL_BOLUM);
+      expect(stageOf(it!).k, id).toBe('harita');
+    }
+  });
+
+  test('reçetenin görünümü anın haritasıyla aynı, kamera açıları makul', () => {
+    for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
+      const st = stageOf(items.find((i) => i.id === id)!);
+      if (st.k === 'harita') expect(r.view, id).toBe(st.view);
+      expect(r.elevation, id).toBeGreaterThanOrEqual(20);
+      expect(r.elevation, id).toBeLessThanOrEqual(70);
+      expect(r.bearing, id).toBeGreaterThanOrEqual(0);
+      expect(r.bearing, id).toBeLessThan(360);
+    }
+  });
+
+  test('etiketler sahnede, çizgiler haritada var; çizilen çizgi serilenler arasında', () => {
+    for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
+      const sahne = SAHNELER[r.sahne];
+      expect(sahne, id).toBeDefined();
+      for (const e of r.etiketler ?? []) expect(sahne.labels.some((l) => l.card === e), `${id}: ${e}`).toBe(true);
+      for (const c of r.cizgiler ?? []) expect(geo.layers[c], `${id}: ${c}`).toBeDefined();
+      for (const d of r.draw ?? []) expect(r.cizgiler, `${id}: ${d}`).toContain(d);
+    }
+  });
+
+  test('ters izdüşüm', () => {
+    for (const ll of [
+      [41.0086, 28.98],
+      [41.06, 29.05],
+      [40.98, 28.9],
+    ] as const) {
+      const [lat, lon] = unproject(...project([ll[0], ll[1]]));
+      expect(lat).toBeCloseTo(ll[0], 9);
+      expect(lon).toBeCloseTo(ll[1], 9);
+    }
+  });
+
+  test('serilen çizgiler maketin kutusu içinde', () => {
+    for (const k of ['zincir', 'gemiler', 'lykos']) {
+      const lines = yolToLatLon(geo.layers[k].d);
+      expect(lines.length, k).toBeGreaterThan(0);
+      for (const line of lines)
+        for (const [lat, lon] of line) {
+          expect(lat, k).toBeGreaterThan(BOX.lat0);
+          expect(lat, k).toBeLessThan(BOX.lat1);
+          expect(lon, k).toBeGreaterThan(BOX.lon0);
+          expect(lon, k).toBeLessThan(BOX.lon1);
+        }
+    }
+    // Haliç zinciri: Eugenius kapısı (Sirkeci) ile Galata arası, kabaca 700–1000 m
+    const [[a, b]] = yolToLatLon(geo.layers.zincir.d);
+    const m = Math.hypot(...[0, 1].map((i) => toXZ(b[0], b[1])[i] - toXZ(a[0], a[1])[i]));
+    expect(m).toBeGreaterThan(600);
+    expect(m).toBeLessThan(1100);
   });
 });
 

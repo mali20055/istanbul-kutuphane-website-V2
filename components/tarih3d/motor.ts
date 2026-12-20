@@ -50,8 +50,14 @@ export type MotorOpts = {
   onLost?: () => void;
 };
 
+/** Araziye serilen çizgi (belgeselin harita katmanları): enlem/boylam çoklu çizgileri. */
+export type Cizgi = { key: string; lines: readonly (readonly (readonly [number, number])[])[]; color: number; width: number };
+
+export type Isik = 'gunduz' | 'yangin';
+
 /** Ekran etiketi: sahnenin ad etiketleri ya da belgeselin o anki işaretleri. */
-export type Etiket = { key: string; lat: number; lon: number; h: number; level: 1 | 2 };
+/** `oncelik`: çakışmada önce yerleşen (küçük önce); yoksa kameraya yakın olan önce. */
+export type Etiket = { key: string; lat: number; lon: number; h: number; level: 1 | 2; oncelik?: number };
 
 const BG = 0x0e0a07;
 const WALNUT = 0x4a3020;
@@ -174,6 +180,40 @@ function instanced(geo: T.BufferGeometry, mat: T.Material, data: Float32Array, t
   return mesh;
 }
 
+/** Araziyi izleyen şerit (sudan da yukarıda): enlem/boylam çizgileri, ~12 m'de bir örnek. */
+function seritGeometry(hf: Heightfield, lines: Cizgi['lines'], width: number): T.BufferGeometry {
+  const pos: number[] = [];
+  const half = width / 2;
+  for (const line of lines) {
+    const pts: [number, number][] = [];
+    for (let i = 0; i < line.length - 1; i++) {
+      const [ax, az] = toXZ(line[i][0], line[i][1]);
+      const [bx, bz] = toXZ(line[i + 1][0], line[i + 1][1]);
+      const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 12));
+      for (let k = 0; k < n; k++) pts.push([ax + ((bx - ax) * k) / n, az + ((bz - az) * k) / n]);
+    }
+    const last = line[line.length - 1];
+    pts.push([...toXZ(last[0], last[1])] as [number, number]);
+    const y = (x: number, z: number) => Math.max(hf.at(x, z), 0) + 2.5;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [ax, az] = pts[i];
+      const [bx, bz] = pts[i + 1];
+      const L = Math.hypot(bx - ax, bz - az) || 1;
+      const nx = (-(bz - az) / L) * half;
+      const nz = ((bx - ax) / L) * half;
+      const a1 = [ax + nx, y(ax, az), az + nz];
+      const a2 = [ax - nx, y(ax, az), az - nz];
+      const b1 = [bx + nx, y(bx, bz), bz + nz];
+      const b2 = [bx - nx, y(bx, bz), bz - nz];
+      pos.push(...a1, ...b1, ...b2, ...a1, ...b2, ...a2);
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+  g.computeBoundingSphere();
+  return g;
+}
+
 export class Motor {
   readonly renderer: T.WebGPURenderer;
   readonly scene = new T.Scene();
@@ -184,6 +224,9 @@ export class Motor {
   /** Kontrol yokken (belgesel) bakılan nokta. */
   private target0 = new T.Vector3();
   private sun: T.DirectionalLight;
+  private hemi!: T.HemisphereLight;
+  private cizgiler = new Map<string, { mesh: T.Mesh; total: number }>();
+  private reveal: { t0: number; ms: number; keys: string[] } | null = null;
   private kalici: { dispose(): void }[] = [];
   private kurulu: Kurulu | null = null;
   private ro: ResizeObserver;
@@ -299,7 +342,8 @@ export class Motor {
     s.background = new T.Color(BG);
     // maket karanlık odada: uzak kısımlar odanın karanlığına karışır, kutunun kenarı alçak bakışta sırıtmaz
     s.fog = new T.Fog(BG, 6000, 30000);
-    s.add(new T.HemisphereLight(0xf4ecff, 0x5a4530, 1.35));
+    this.hemi = new T.HemisphereLight(0xf4ecff, 0x5a4530, 1.35);
+    s.add(this.hemi);
     const sun = new T.DirectionalLight(0xffe2b8, 2.6);
     const [sx, sy, sz] = offsetFor(SUN_AZ, SUN_EL, 20000);
     sun.position.set(sx, sy, sz);
@@ -428,6 +472,7 @@ export class Motor {
     this.kurulu = null;
     this.scene.remove(k.root);
     for (const d of k.disposables) d.dispose();
+    this.setCizgiler([], []);
     this.labels = [];
     this.labelPos.clear();
     this.kick();
@@ -477,6 +522,18 @@ export class Motor {
     this.raf = 0;
     if (!this.canDraw()) return;
     let more = false;
+    if (this.reveal) {
+      const r = this.reveal;
+      const k = Math.min(1, Math.max(0, (now - r.t0) / r.ms));
+      const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      for (const key of r.keys) {
+        const c = this.cizgiler.get(key);
+        if (c) c.mesh.geometry.setDrawRange(0, Math.floor((c.total * e) / 6) * 6);
+      }
+      if (k >= 1) this.reveal = null;
+      this.dirty = true;
+      more = true;
+    }
     if (this.measuring) {
       more = this.stepMeasure(now);
     } else if (this.tween) {
@@ -498,7 +555,7 @@ export class Motor {
       this.draw(now);
       this.dirty = false;
     }
-    if (more || this.tween || this.measuring) this.raf = requestAnimationFrame(this.loop);
+    if (more || this.tween || this.measuring || this.reveal) this.raf = requestAnimationFrame(this.loop);
   };
 
   private clamp() {
@@ -618,9 +675,10 @@ export class Motor {
     const dist = this.camera.position.distanceTo(this.target);
     const v = new T.Vector3();
     const level = new Map(this.labels.map((l) => [l.key, l.level]));
+    const prio = new Map(this.labels.map((l) => [l.key, l.oncelik ?? 9]));
     // önce her zaman görünenler, sonra kameraya yakın olanlar; çakışan etiket gizlenir
     const cam = this.camera.position;
-    const order = [...this.labelEls.keys()].sort((a, b) => (level.get(a) ?? 3) - (level.get(b) ?? 3) || cam.distanceTo(this.labelPos.get(a) ?? cam) - cam.distanceTo(this.labelPos.get(b) ?? cam));
+    const order = [...this.labelEls.keys()].sort((a, b) => (level.get(a) ?? 3) - (level.get(b) ?? 3) || (prio.get(a) ?? 9) - (prio.get(b) ?? 9) || cam.distanceTo(this.labelPos.get(a) ?? cam) - cam.distanceTo(this.labelPos.get(b) ?? cam));
     const hr = this.opts.host.getBoundingClientRect();
     const placed: [number, number, number, number][] = this.blockers.map((b) => {
       const r = b.getBoundingClientRect();
@@ -637,7 +695,8 @@ export class Motor {
       if (pos && lv !== undefined) {
         v.copy(pos).project(this.camera);
         const near = lv === 1 || dist < 4200;
-        show = near && v.z < 1 && Math.abs(v.x) < 1 && v.y < 1 && v.y > -0.8 && cam.distanceTo(pos) < 18000;
+        // ufuktaki etiket gizlenir; dar (dikey) ekranda kamera uzakta durduğu için sınır hedef uzaklığıyla büyür
+        show = near && v.z < 1 && Math.abs(v.x) < 1 && v.y < 1 && v.y > -0.8 && cam.distanceTo(pos) < Math.max(18000, dist * 1.5);
         x = ((v.x + 1) / 2) * w;
         y = ((1 - v.y) / 2) * h;
       }
@@ -655,6 +714,60 @@ export class Motor {
       el.style.visibility = show ? 'visible' : 'hidden';
       if (show) el.style.transform = `translate(${x}px, ${y}px) translate(-50%, calc(-100% - 8px))`;
     }
+  }
+
+  // ------------------------------------------------------------ çizgiler ve ışık (belgesel)
+
+  /**
+   * Araziye serilen çizgiler. Listede olmayanlar kalkar, olanlar yerinde kalır; `draw` içindekiler baştan
+   * çizilerek gelir (`ms` sürede, `delay` sonra). Hareket azaltmada çizim anında tamamdır.
+   */
+  setCizgiler(list: Cizgi[], draw: string[], ms = 2400, delay = 0) {
+    const want = new Set(list.map((c) => c.key));
+    for (const [key, c] of this.cizgiler)
+      if (!want.has(key)) {
+        this.scene.remove(c.mesh);
+        c.mesh.geometry.dispose();
+        (c.mesh.material as T.Material).dispose();
+        this.cizgiler.delete(key);
+      }
+    const hf = this.kurulu?.hf;
+    if (!hf) return;
+    for (const c of list) {
+      if (this.cizgiler.has(c.key)) continue;
+      const g = seritGeometry(hf, c.lines, c.width);
+      const mat = new T.MeshBasicNodeMaterial({ color: c.color, transparent: true, opacity: 0.92, depthWrite: false, side: T.DoubleSide });
+      const mesh = new T.Mesh(g, mat);
+      mesh.renderOrder = 3;
+      this.scene.add(mesh);
+      this.cizgiler.set(c.key, { mesh, total: g.attributes.position.count });
+    }
+    const keys = draw.filter((k) => this.cizgiler.has(k));
+    if (keys.length && !this.opts.reducedMotion) {
+      for (const k of keys) this.cizgiler.get(k)!.mesh.geometry.setDrawRange(0, 0);
+      this.reveal = { t0: performance.now() + delay, ms, keys };
+    } else {
+      for (const k of keys) this.cizgiler.get(k)!.mesh.geometry.setDrawRange(0, Infinity);
+    }
+    this.kick();
+  }
+
+  /** Işık: gündüz (maket odası) ya da yangın (29 Mayıs gecesi; kızıl, alçak). */
+  setIsik(isik: Isik) {
+    if (isik === 'yangin') {
+      this.hemi.color.setHex(0xb08a78);
+      this.hemi.groundColor.setHex(0x3a2016);
+      this.hemi.intensity = 0.9;
+      this.sun.color.setHex(0xff8a4c);
+      this.sun.intensity = 2.2;
+    } else {
+      this.hemi.color.setHex(0xf4ecff);
+      this.hemi.groundColor.setHex(0x5a4530);
+      this.hemi.intensity = 1.35;
+      this.sun.color.setHex(0xffe2b8);
+      this.sun.intensity = 2.6;
+    }
+    this.kick();
   }
 
   // ------------------------------------------------------------ kamera
