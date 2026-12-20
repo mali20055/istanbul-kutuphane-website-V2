@@ -26,7 +26,7 @@ bittiğini söyler. Tema hareketle derinleşir: **mürekkep** (çizilen çizgile
 | CSS | Basit geçişler (renk, kenar), iskelet parıltısı, odak halkası | |
 
 **Kullanılmayacaklar:** Lenis/yumuşak kaydırma (sanal liste ve uygulama hissiyle çatışır), Lottie
-(varlık üretimi gerektirir, SVG + GSAP yeterli), Three.js (gereksiz ağırlık), parallax kaydırma efektleri.
+(varlık üretimi gerektirir, SVG + GSAP yeterli), Three.js (gereksiz ağırlık; istisnalar: `/panel/plan` 3B kütüphane planı ve `/tarih` 3B şehir sahnesi, K-59), parallax kaydırma efektleri.
 
 ## 3. Token'lar
 

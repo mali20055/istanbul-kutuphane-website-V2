@@ -1,0 +1,52 @@
+import * as THREE from 'three';
+import { Document, NodeIO } from '@gltf-transform/core';
+import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { weld, quantize, meshopt, simplify, dedup } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import zlib from 'node:zlib'; import fs from 'node:fs';
+import * as K from './kit.mjs';
+
+await MeshoptEncoder.ready; await MeshoptSimplifier.ready;
+const io=new NodeIO().registerExtensions([EXTMeshoptCompression,KHRMeshQuantization]).registerDependencies({'meshopt.encoder':MeshoptEncoder});
+async function toGlb(name, geo){
+  const doc=new Document(); const buf=doc.createBuffer(); const scene=doc.createScene();
+  const g=geo.index? geo.toNonIndexed():geo; g.computeVertexNormals();
+  const matAttr=g.attributes.mat.array; const pos=g.attributes.position.array, nor=g.attributes.normal.array;
+  const mats={}; // malzemeye göre böl
+  for(let i=0;i<matAttr.length;i+=3){ const m=matAttr[i]; (mats[m] ||= []).push(i); }
+  const mesh=doc.createMesh(name);
+  for(const [m,tris] of Object.entries(mats)){
+    const P=new Float32Array(tris.length*9), N=new Float32Array(tris.length*9);
+    tris.forEach((v,k)=>{ for(let j=0;j<9;j++){ P[k*9+j]=pos[v*3+j]; N[k*9+j]=nor[v*3+j]; } });
+    const mat=doc.createMaterial('m'+m).setBaseColorFactor([[0.8,0.75,0.65,1],[0.55,0.58,0.62,1],[0.6,0.3,0.2,1],[0.4,0.3,0.2,1],[0.7,0.45,0.35,1]][m]).setRoughnessFactor(0.9);
+    const prim=doc.createPrimitive().setMaterial(mat)
+      .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(P).setBuffer(buf))
+      .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(N).setBuffer(buf));
+    mesh.addPrimitive(prim);
+  }
+  scene.addChild(doc.createNode(name).setMesh(mesh));
+  const raw=await io.writeBinary(doc);
+  await doc.transform(dedup(), weld(), quantize(), meshopt({encoder:MeshoptEncoder, level:'medium'}));
+  const opt=await io.writeBinary(doc);
+  fs.writeFileSync(`out/${name}.glb`, opt);
+  return { raw: raw.byteLength, opt: opt.byteLength, br: zlib.brotliCompressSync(opt).byteLength };
+}
+fs.mkdirSync('out',{recursive:true});
+const cases={
+  suleymaniye: K.mosque({D:26.5,H:53,semi:2,minarets:4,serefe:[3,3,2,2],minH:72}),
+  sultanahmet: K.mosque({D:23.5,H:43,semi:4,minarets:6,serefe:[3,3,3,3,2,2],minH:64}),
+  sehzade_tipi_kucuk: K.mosque({D:12,H:22,semi:0,minarets:1,court:false,minH:35}),
+  ayasofya_osmanli: K.hagiaSophia({ottoman:true}),
+  ayasofya_537: K.hagiaSophia({ottoman:false}),
+  kara_suru_500m: K.landWall({length:500}),
+  kara_suru_500m_dissiz: K.landWall({length:500, merlon:false}),
+  bizans_kilisesi: K.crossInSquare(),
+  galata_konik: K.galataTower({roof:'cone'}),
+  galata_1875: K.galataTower({roof:'flat-hut'}),
+};
+const rows=[];
+for(const [k,g] of Object.entries(cases)){ const tris=(g.index? g.index.count : g.attributes.position.count)/3; const t0=performance.now(); const s=await toGlb(k,g); rows.push({yapi:k, ucgen:Math.round(tris), glb_ham_KB:(s.raw/1024).toFixed(0), glb_meshopt_KB:(s.opt/1024).toFixed(1), brotli_KB:(s.br/1024).toFixed(1)}); }
+console.table(rows);
+// kurulum süresi (tarayıcıda üretmenin maliyeti fikri)
+let t=performance.now(); for(let i=0;i<20;i++) K.mosque({D:20+i,H:40,semi:i%3,minarets:2}); console.log('20 cami üretimi (node, ms):', (performance.now()-t).toFixed(0));
+t=performance.now(); K.landWall({length:5700}); console.log('5,7 km kara suru üretimi (ms):', (performance.now()-t).toFixed(0), 'üçgen:', K.landWall({length:5700}).attributes.position.count/3);

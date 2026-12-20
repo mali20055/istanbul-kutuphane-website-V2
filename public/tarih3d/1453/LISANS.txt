@@ -1,0 +1,17 @@
+public/tarih3d/1453 — kaynaklar ve lisanslar
+
+arazi.png, renk.webp (yükselti ve arazi rengi)
+  Copernicus DEM GLO-30'dan üretildi (scripts/tarih3d/arazi_1453.py):
+  produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018
+  provided under COPERNICUS by the European Union and ESA; all rights reserved.
+  1453 kıyısı (dolguların çıkarılması) Sémhur'un Bizans kıyı çizgisine göre yapıldı (aşağıda).
+  Bostan dokusu temsilîdir (sitenin kendi çizimi).
+  Kıyı maskesi Sémhur'un çizgisinden türediği için bu iki dosya da CC BY-SA 4.0 ile paylaşılır
+  (Copernicus atıfı korunarak).
+
+cizgiler.json (surlar, Haliç zinciri, Lykos, sur içi alanı)
+  Sémhur (Ivan d'Hostingue), "Siege of Constantinople 1453" haritasından uyarlandı:
+  https://commons.wikimedia.org/wiki/File:Siege_of_Constantinople_1453_map-en.svg
+  Özgün eser: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.tr)
+  Değişiklikler: yerel metre koordinatına çevrildi, parçalar birleştirildi, sadeleştirildi
+  (scripts/tarih3d/cizgiler_1453.py). Bu dosya da CC BY-SA 4.0 ile paylaşılır.

@@ -1,0 +1,11 @@
+geo.json — lisans notu
+
+Kıyı çizgisi, kara ve deniz surları, Haliç zinciri ve ilgili çizgiler Sémhur'un (Ivan d'Hostingue)
+"Siege of Constantinople 1453" haritasından uyarlanmıştır:
+https://commons.wikimedia.org/wiki/File:Siege_of_Constantinople_1453_map-en.svg
+Özgün eser: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.tr)
+
+Değişiklikler: çizgiler bugünkü koordinatlara oturtuldu, sadeleştirildi ve GeoJSON'a çevrildi
+(scripts/tarih/geo.py). Bu dosya da aynı lisansla (CC BY-SA 4.0) paylaşılır.
+
+Byzas, Severus ve Konstantin surları şematiktir (sitenin kendi çizimi).

@@ -1,0 +1,99 @@
+// Simge yapı kiti — parametrik parçalar (deney). Ölçüler metre. Y yukarı.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const M = { stone:0, lead:1, roof:2, wood:3, brick:4 }; // malzeme kanalları
+function tag(g, mat){ const n=g.attributes.position.count; g.setAttribute('mat', new THREE.BufferAttribute(new Float32Array(n).fill(mat),1)); if(g.index) g=g.toNonIndexed(); return g; }
+function place(g, x,y,z, ry=0, s=1){ g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x,y,z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0,ry,0)), new THREE.Vector3(s,s,s))); return g; }
+function box(w,h,d,mat){ const g=new THREE.BoxGeometry(w,h,d); g.translate(0,h/2,0); return tag(g,mat); }
+function prism(r,h,sides,mat,r2=r){ const g=new THREE.CylinderGeometry(r2,r,h,sides,1,false); g.translate(0,h/2,0); return tag(g,mat); }
+
+// Kubbe profili: rise/radius oranı ile basık ya da yüksek kubbe (Ayasofya basık, Osmanlı yarım küre)
+export function dome({ r, rise=r, seg=24, rings=8, phi=Math.PI*2, phiStart=0, mat=M.lead, drumH=0, drumSides=seg, windows=0 }){
+  const pts=[]; for(let i=0;i<=rings;i++){ const t=i/rings*Math.PI/2; pts.push(new THREE.Vector2(Math.cos(t)*r+0.001, Math.sin(t)*rise)); }
+  const parts=[]; const cap=new THREE.LatheGeometry(pts, seg, phiStart, phi); cap.translate(0,drumH,0); parts.push(tag(cap,mat));
+  if(drumH>0){ const d=new THREE.CylinderGeometry(r*1.02,r*1.04,drumH,drumSides,1,true,phiStart,phi); d.translate(0,drumH/2,0); parts.push(tag(d,M.stone));
+    // pencere arası payandalar (Ayasofya 40 kaburga/pencere fikri) — basit kutular
+    for(let i=0;i<windows;i++){ const a=phiStart+ (i+0.5)/windows*phi; const b=box(0.9,drumH*0.9,1.2,M.stone); place(b, Math.sin(a)*r*1.06, 0, Math.cos(a)*r*1.06, a); parts.push(b);} }
+  // alem
+  if(phi>=Math.PI*2-1e-6){ const f=prism(0.25, r*0.12, 6, M.wood); place(f,0,drumH+rise,0); parts.push(f); }
+  return mergeGeometries(parts);
+}
+
+// Minare: gövde kenar sayısı, şerefe sayısı, kurşun külah
+export function minaret({ h=60, d=3.2, sides=16, serefe=2, kulahH=null, baseH=null, mat=M.stone }){
+  const parts=[]; baseH ??= h*0.12; kulahH ??= h*0.17; const r=d/2;
+  parts.push(prism(r*1.25, baseH, 8, mat)); // kaide (pabuç)
+  const shaftH=h-baseH-kulahH; const s=prism(r, shaftH, sides, mat, r*0.92); place(s,0,baseH,0); parts.push(s);
+  for(let i=0;i<serefe;i++){ const y=baseH+shaftH*(0.55+0.4*(i+1)/(serefe+0.0001)/1.05); const ring=prism(r*1.7, 0.9, sides, mat); place(ring,0,y,0); parts.push(ring);
+    const rail=new THREE.CylinderGeometry(r*1.7,r*1.7,1.0,sides,1,true); rail.translate(0,y+1.4,0); parts.push(tag(rail,mat)); }
+  const k=new THREE.ConeGeometry(r*0.98, kulahH, sides); k.translate(0,baseH+shaftH+kulahH/2,0); parts.push(tag(k,M.lead));
+  return mergeGeometries(parts);
+}
+
+// Klasik Osmanlı selatin camisi: merkezi kubbe + 0/1/2/4 yarım kubbe + ağırlık kuleleri + son cemaat yeri + avlu + minareler
+export function mosque({ D=26.5, H=49, semi=2, minarets=4, serefe=[3,3,2,2], minH=70, court=true, exedra=true }){
+  const r=D/2, parts=[]; const rise=r*0.92, drum=Math.max(2,H*0.06); const spring=H-rise-drum; // ana kubbe kasnak tabanı
+  const semiRise=r*0.9, wallH=Math.max(8, spring-semiRise*0.98); // yarım kubbe tepesi ≈ kasnak tabanı
+  const W=D*2.1, L= semi>=2? D*2.3 : D*1.7;
+  parts.push(box(W, wallH, L, M.stone));               // ana gövde (yan sahınlar)
+  parts.push(place(box(D*1.08, spring-wallH+0.5, D*1.08, M.stone),0,wallH-0.5,0)); // kubbe kare ayağı / kemer duvarları
+  const c=dome({r, rise, drumH:drum, windows:24}); place(c,0,spring,0); parts.push(c);
+  const dirs = semi===4? [0,Math.PI/2,Math.PI,-Math.PI/2] : semi===2? [0,Math.PI] : semi===1? [Math.PI]:[];
+  for(const a of dirs){ const dir=new THREE.Vector3(Math.sin(a),0,Math.cos(a));
+    const sd=dome({r, rise:semiRise, phi:Math.PI, phiStart:a-Math.PI/2, seg:18, rings:6}); sd.translate(dir.x*r*0.98, wallH, dir.z*r*0.98); parts.push(sd);
+    if(exedra){ const side=new THREE.Vector3(Math.cos(a),0,-Math.sin(a)); for(const sg of [-1,1]){ const e=dome({r:r*0.42, rise:r*0.4, phi:Math.PI, phiStart:a-Math.PI/2, seg:12, rings:4}); const o=dir.clone().multiplyScalar(r*1.55).add(side.clone().multiplyScalar(sg*r*0.62)); e.translate(o.x,wallH*0.86,o.z); parts.push(e);} } }
+  for(const sx of [-1,1]) for(const sz of [-1,1]){ const t=prism(1.7, 7, 8, M.stone); place(t, sx*r*1.08, spring-3, sz*r*1.08); parts.push(t); const tc=dome({r:1.8,seg:8,rings:3}); place(tc, sx*r*1.08, spring+4, sz*r*1.08); parts.push(tc); }
+  const pz=-L/2-5; for(let i=-2;i<=2;i++){ const b=box(W/5.2, wallH*0.55, 9, M.stone); place(b, i*W/5, 0, pz); parts.push(b); const dd=dome({r:W/11.5, seg:12, rings:4}); place(dd, i*W/5, wallH*0.55, pz); parts.push(dd); }
+  if(court){ const cw=W, cl=L*0.75, cz=pz-4.5-cl/2; const n=6;
+    for(let i=0;i<n;i++){ for(const [x,z] of [[-cw/2+ (i+0.5)*cw/n, cz-cl/2],[-cw/2+(i+0.5)*cw/n, cz+cl/2],[-cw/2, cz-cl/2+(i+0.5)*cl/n],[cw/2, cz-cl/2+(i+0.5)*cl/n]]){ const b=box(cw/n*0.98, 6, cw/n*0.98, M.stone); place(b,x,0,z); parts.push(b); const dd=dome({r:cw/n*0.42, seg:10, rings:3}); place(dd,x,6,z); parts.push(dd);} }
+    const sad=prism(4,3,8,M.stone); place(sad,0,0,cz); parts.push(sad); }
+  const back=pz-4.5-L*0.75;
+  const mpos = minarets===4? [[-W/2,-L/2],[W/2,-L/2],[-W/2,back],[W/2,back]] : minarets===2? [[-W/2,-L/2],[W/2,-L/2]] : minarets===6? [[-W/2,-L/2],[W/2,-L/2],[-W/2,L/2],[W/2,L/2],[-W/2,back],[W/2,back]] : [[W/2,-L/2]];
+  mpos.forEach(([x,z],i)=>{ const m=minaret({h: i<2? minH: minH*0.82, serefe: serefe[i]??2}); place(m,x,0,z); parts.push(m); });
+  return mergeGeometries(parts);
+}
+
+// Ayasofya parametreleri: basık kubbe (31 m, zemin 55,6 m), 2 yarım kubbe, 4 eksedra, payandalar, 4 minare (Osmanlı hâli)
+export function hagiaSophia({ ottoman=true }={}){
+  const r=15.5, parts=[]; const wallH=40.5; // kubbe tabanı ~40 m, tepe ~55.6
+  parts.push(box(71,wallH-r*0.9-6,77,M.stone)); parts.push(box(r*2+4, wallH, r*2+1, M.stone));
+  const c=dome({r, rise:15.1, drumH:0, seg:40, rings:8}); place(c,0,wallH,0); parts.push(c);
+  for(let i=0;i<40;i++){ const a=i/40*Math.PI*2; const b=box(1.2,3.2,2.0,M.stone); place(b, Math.sin(a)*r, wallH, Math.cos(a)*r, a); parts.push(b);} // pencere payandaları
+  for(const a of [0,Math.PI]){ const sd=dome({r, rise:r*0.9, phi:Math.PI, phiStart:a-Math.PI/2, seg:20, rings:6}); sd.translate(0, wallH-r*0.9, Math.cos(a)*r); parts.push(sd);
+    for(const s of [-1,1]){ const e=dome({r:r*0.4, rise:r*0.4, phi:Math.PI, phiStart:a-Math.PI/2, seg:12, rings:4}); e.translate(s*r*0.62, wallH-r*0.9-6, Math.cos(a)*r*1.55); parts.push(e);} }
+  for(const sx of [-1,1]) for(const sz of [-1,1]){ const p=box(8,wallH*0.9,18,M.stone); place(p, sx*(r+7), 0, sz*r*0.75); parts.push(p); } // 4 büyük payanda kulesi
+  if(ottoman){ for(const [x,z,h] of [[-36,-39,60],[36,-39,60],[-36,39,58],[36,39,58]]){ const m=minaret({h, d:3.0}); place(m,x,0,z); parts.push(m);} }
+  return mergeGeometries(parts);
+}
+
+// Theodosius kara suru: iç sur + dış sur + hendek; kule tipleri (kare/altıgen/sekizgen); mazgal dişleri
+export function landWall({ length=500, towerEvery=55, inner={h:12,t:5}, outer={h:8.5,t:2}, moat={w:18,d:7}, merlon=true, towerTypes=['square','hex','oct'] }={}){
+  const parts=[]; const n=Math.floor(length/towerEvery);
+  parts.push(place(box(length, inner.h, inner.t, M.stone), length/2, 0, 0));
+  parts.push(place(box(length, outer.h, outer.t, M.stone), length/2, 0, -20));
+  parts.push(place(box(length, 3, 2, M.stone), length/2, 0, -20-15-moat.w)); // hendek duvarı (skarp)
+  for(let i=0;i<=n;i++){ const x=i*towerEvery; const ty=towerTypes[i%towerTypes.length];
+    const sides= ty==='square'?4: ty==='hex'?6:8; const t=prism(ty==='square'?7.5:6.5, 20, sides, M.stone); place(t, x, 0, -3, sides===4?Math.PI/4:0); parts.push(t);
+    const ot=prism(4, 11, 4, M.stone); place(ot, x+towerEvery/2, 0, -21.5, Math.PI/4); parts.push(ot); }
+  if(merlon){ for(let x=0;x<length;x+=2.4){ const m=box(1.2,1.4,inner.t*0.3,M.stone); place(m,x,inner.h,-inner.t*0.35); parts.push(m); const m2=box(1.2,1.2,0.6,M.stone); place(m2,x,outer.h,-20-0.7); parts.push(m2);} }
+  return mergeGeometries(parts);
+}
+
+// Kesme çatılı Bizans kilisesi (kapalı Yunan haçı): Pantokrator/Kariye tipi
+export function crossInSquare({ D=7, drumH=6, w=18, l=24, h=12 }={}){
+  const parts=[box(w,h,l,M.brick)]; const d=dome({r:D/2, rise:D/2, drumH, drumSides:12, seg:12, rings:5, mat:M.roof, windows:0}); place(d,0,h,0); parts.push(d);
+  for(const a of [0,Math.PI/2,Math.PI,-Math.PI/2]){ const v=new THREE.CylinderGeometry(D/2,D/2,l/2.4,12,1,false,0,Math.PI); v.rotateZ(Math.PI/2); v.rotateY(a); v.translate(Math.sin(a)*l/4, h, Math.cos(a)*l/4); parts.push(tag(v,M.roof)); }
+  const ap=prism(4, h*0.8, 8, M.brick); place(ap,0,0,l/2); parts.push(ap);
+  return mergeGeometries(parts);
+}
+
+// Galata Kulesi: dönem dönem külah
+export function galataTower({ roof='cone' }={}){ // 'cone' (1348–1875, 1967–), 'flat-hut' (1875–1965 civarı)
+  const parts=[prism(8.95,51.65,24,M.stone)]; // dış çap ~16.45–17,9 m, gövde
+  const gal=prism(9.6,1,24,M.stone); place(gal,0,51.65,0); parts.push(gal);
+  if(roof==='cone'){ const c=new THREE.ConeGeometry(8.2,14,24); c.translate(0,51.65+1+7,0); parts.push(tag(c,M.lead)); }
+  else { const hut=box(9,4,9,M.wood); place(hut,0,52.65,0); parts.push(hut); const p=prism(0.2,12,6,M.wood); place(p,0,56,0); parts.push(p); }
+  return mergeGeometries(parts);
+}
+export { M };
