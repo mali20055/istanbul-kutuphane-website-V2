@@ -43,7 +43,7 @@
 | Yer | Ne | Not |
 |---|---|---|
 | `components/tarih/FilmMap.tsx`, `Stage.tsx` | `/tarih` haritası **three.js değil**: yükselti katmanları CSS dönüşümüyle, çizgiler tam ekran SVG (GSAP DrawSVG) | Sayfada canlı 3B yok |
-| `scripts/tarih/video/scene.html` + `render.cjs` | Uçuş videoları three.js ile **çevrimdışı** çiziliyor (başsız tarayıcı, süper örnekleme, `Line2`) sonra AV1/HEVC'ye kodlanıyor | B yolunun “ön-render” kası zaten var |
+| `scripts/tarih/video/scene.html` + `render.cjs` | Uçuş videoları three.js ile **çevrimdışı** çiziliyor (başsız tarayıcı, süper örnekleme, `Line2`) sonra VP9 (WebM) + H.264 (MP4) olarak kodlanıyor (ffprobe ile doğrulandı, 20 Ara) | B yolunun “ön-render” kası zaten var |
 | `components/plan/Plan3D.tsx`, `three/*.ts` | `/panel/plan`: imperatif `WebGLRenderer`, `next/dynamic` ile geç yükleme, **3 kalite seviyesi** (`quality.ts`: dpr, gölge, son işlem), `InstancedMesh` kitap sırtları, `EffectComposer` + `GTAOPass` + `BokehPass` | Kalite seviyesi deseni yeni 3B şehre aynen taşınabilir; `EffectComposer` geçişleri GLSL'dir, `WebGPURenderer`'da çalışmaz |
 
 `package.json`: `three ^0.187.0`, `@types/three ^0.187.0`; R3F/drei yok. Yani yeni 3B dünya **sıfırdan** yazılacak ve

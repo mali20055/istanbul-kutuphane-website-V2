@@ -16,7 +16,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 08 | simge-yapilar | ✅ | 60 kaynak; Sketchfab API taraması (728 model), parametrik kit deneyi |
 | 09 | yapay-zeka-3b-uretim | ✅ | 52 kaynak (65 bağlantı), TripoSR gravür deneyi; fiyatlar arama özetinden |
 | 10 | noral-gorsellestirme | ✅ | 52 kaynak, 3 deney (SPZ/SOG boyut, paket boyutu); Marble kapanışı doğrulandı |
-| 11 | video-uretimi | ⬜ | |
+| 11 | video-uretimi | ✅ | 48 kaynak, 5 deney (Blender bpy, EEVEE, AV1, kaydırma, derinlik pası) |
 | 12 | canlilik | ✅ | 48 kaynak, 4 deney (VAT, boids, gemi, LOD) |
 | 13 | sanat-yonu | ⬜ | |
 | 14 | performans-teslim | ⬜ | |
