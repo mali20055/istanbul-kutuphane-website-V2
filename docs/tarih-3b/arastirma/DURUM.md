@@ -21,7 +21,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 13 | sanat-yonu | ⬜ | |
 | 14 | performans-teslim | ⬜ | |
 | 15 | etkilesim-anlatim | ⬜ | |
-| 16 | tarihsel-dogruluk | ⬜ | |
+| 16 | tarihsel-dogruluk | ✅ | 39 kaynak; etiket şeması, paradata türü, renk denetimi; K-37 çelişkisi → A-35, A-36 |
 | 17 | lisans-hukuk | ⬜ | |
 | 18 | araclar-matrisi | ⬜ | |
 | 19 | yeni-kesifler | ⬜ | |
