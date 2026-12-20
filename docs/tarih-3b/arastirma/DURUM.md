@@ -17,7 +17,7 @@ Prompt: `docs/tarih-3b/ARASTIRMA_PROMPTU.md`
 | 09 | yapay-zeka-3b-uretim | ⬜ | |
 | 10 | noral-gorsellestirme | ⬜ | |
 | 11 | video-uretimi | ⬜ | |
-| 12 | canlilik | ⬜ | |
+| 12 | canlilik | ✅ | 48 kaynak, 4 deney (VAT, boids, gemi, LOD) |
 | 13 | sanat-yonu | ⬜ | |
 | 14 | performans-teslim | ⬜ | |
 | 15 | etkilesim-anlatim | ⬜ | |
