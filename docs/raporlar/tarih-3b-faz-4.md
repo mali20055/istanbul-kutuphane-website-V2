@@ -48,8 +48,8 @@ yan yana oran levhaları.
 | Her hâlin kartı ve yılı | ✅ test: yıllar artan ve tek; kart dönemi bir sonraki hâle kadar; her iddianın kaynağı tanımlı; her kartta yer iddiası |
 | Doğrulanmış yükseklikler | ✅ test (%3 içinde): Ayasofya 55,6 m (537 kubbesi 6,25 m daha basık), Galata 62,59 m, Süleymaniye minaresi 76 m, Sultanahmet 64 m, Yeni Cami 52 m, Konstantin Sütunu ~50 m |
 | Toplam ≤ 1 MB brotli | ✅ yapılar kodla üretiliyor, model dosyası yok |
-| 5 yapı silueti gravürle yan yana | ⏸ Faz 4b'ye kaldı (kamu malı levhalarla: Fossati 1852, Grelot 1680 …) |
-| Plandaki diğer yapılar | ⏸ Faz 4b: Rumeli/Anadolu Hisarı, Topkapı, Dolmabahçe, Büyük Saray (temsilî), Milion, Konstantin Forumu |
+| 5 yapı silueti gravürle yan yana | ⏸ Faz 4b'de (3 yapı, bkz. 4b raporu) |
+| Plandaki diğer yapılar | ✅ Faz 4b'de eklendi |
 
 Ölçüler ve yıllar Vikipedi (İngilizce) maddelerinden 20 Ara 2026'da okundu ve sitenin araştırması 08 ile
 karşılaştırıldı. Fatih Camii'nin ilk hâli yalnız araştırma 08'den. Kız Kulesi'nin hiçbir hâlinin ölçüsü yayımlanmamış,
@@ -81,4 +81,5 @@ bütün hâlleri temsilî. Ayasofya minarelerinin boyları ve ara dönem değiş
 
 ### 6. Sıradaki
 
-Faz 4b: kalan yapılar ve gravürle yan yana oran levhaları. Sonra Faz 5 (eski haritaları oturtmak).
+Faz 4b tamamlandı: `docs/raporlar/tarih-3b-faz-4b.md` (kalan 7 yapı, eşlik eden yapı, oran levhaları). Sonra Faz 5
+(eski haritaları oturtmak).
