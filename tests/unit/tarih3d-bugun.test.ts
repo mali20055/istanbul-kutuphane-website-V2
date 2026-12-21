@@ -17,6 +17,7 @@ import {
   izgaraBolgesi,
   type BugunDuzey,
   type BugunBolge,
+  ZEMIN_ADIM,
 } from '@/lib/tarih3d/bugun';
 import { Heightfield, toXZ } from '@/lib/tarih3d/geo';
 import { EVIDENCE_ORDER } from '@/lib/tarih3d/kanit';
@@ -206,12 +207,44 @@ describe('bugünkü şehir: ağ', () => {
     expect(Math.min(...ys)).toBeCloseTo(8.8, 3);
     expect(Math.max(...ys)).toBeCloseTo(19, 3);
     expect(ag.renk.length).toBe((ag.position.length / 3) * 4);
-    for (let i = 3; i < ag.renk.length; i += 4) expect(ag.renk[i]).toBe(255);
     for (let i = 0; i < ag.taban.length; i += 2) {
       expect(ag.taban[i]).toBeCloseTo(8.8, 3);
       expect(ag.taban[i + 1]).toBeGreaterThanOrEqual(0);
       expect(ag.taban[i + 1]).toBeLessThanOrEqual(1);
     }
+  });
+
+  test('yamaçta bina en yüksek köşesinin zemininden yükselir: hiçbir yeri toprakta kalmaz; taban köşelerinde 0 (Faz 15 ek)', () => {
+    // doğuya doğru yükselen arazi: ~%19 eğim, 20 m'lik binanın iki yanı arasında ~4 m
+    const W = 1001;
+    const d = new Float32Array(W * 2);
+    for (let i = 0; i < W; i++) d[i] = d[W + i] = 40 + i * 3;
+    const yamac = new Heightfield(W, 2, d);
+    const c = cozBugun(kodla([{ halkalar: [kare.map((p) => [...p] as [number, number])], h: 12 }]));
+    const { ag } = bugunAgi(c, yamac, 'fatih', 'bina', [], []);
+    expect(ag.bina).toBe(1);
+    const n = ag.position.length / 3;
+    const ys = Array.from({ length: n }, (_, i) => ag.position[i * 3 + 1]);
+    const cati = Math.max(...ys);
+    let enYuksekZemin = -Infinity;
+    for (let i = 0; i < n; i++) enYuksekZemin = Math.max(enYuksekZemin, yamac.at(ag.position[i * 3], ag.position[i * 3 + 2]));
+    const baslar = new Set<number>();
+    for (let i = 0; i < n; i++) {
+      const tab = ag.taban[i * 2];
+      const a = ag.renk[i * 4 + 3];
+      if (ys[i] < cati) {
+        expect(a).toBe(0);
+        continue;
+      }
+      const basla = tab + a * ZEMIN_ADIM;
+      // ilk karede çatı her köşede zeminin üstünde (yamaçta yarı gömülü kıymık yok), çatının altında
+      expect(basla).toBeGreaterThan(enYuksekZemin);
+      expect(basla).toBeLessThan(enYuksekZemin + 0.3 + ZEMIN_ADIM + 1e-4);
+      expect(basla).toBeLessThanOrEqual(cati);
+      baslar.add(a);
+    }
+    // çatı düz kalkar: bütün çatı köşeleri aynı yerden
+    expect(baslar.size).toBe(1);
   });
 
   test('simge yapının alanındaki ve denizdeki bina atlanır; dolgu karadaysa kalır', () => {

@@ -2,8 +2,9 @@
 // görünürlüğü, eski harita izleri ve yazım. Gerçek veri dosyalarıyla (public/tarih3d/katman/).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, test } from 'vitest';
-import { WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
+import { Heightfield, WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
 import {
   BUGUN_YIL,
   ILK_YIL,
@@ -67,6 +68,31 @@ describe('kıyı durumları ve parçalar', () => {
     expect(parcaSuMu(parca('yenikapi'), BUGUN_YIL)).toBe(false);
     // bugün hiçbir parça su değil: bugünkü kara bütündür
     for (const p of kiyilar.parcalar) expect(parcaSuMu(p, BUGUN_YIL), p.id).toBe(false);
+  });
+
+  test('Haydarpaşa (Faz 15 ek): garın izi 1908’den sonra karada (arazi ya da dolgu), dolgu 1899’dan önce su', async () => {
+    const { data, info } = await sharp(join(process.cwd(), 'public/tarih3d/1453/arazi.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const hf = Heightfield.decode(new Uint8Array(data.buffer, data.byteOffset, data.length), info.width, info.height);
+    const h = parca('haydarpasa');
+    expect(h.tur).toBe('dolgu');
+    expect(parcaSuMu(h, 1898)).toBe(true);
+    expect(parcaBelirsizMi(h, 1903)).toBe(true);
+    expect(parcaSuMu(h, 1908)).toBe(false);
+    // garın izi (yapikit.ts haydarpasa: yerel x −5…75, z −36…37; +z yön 143,4°, +x raylara)
+    const [gx, gz] = toXZ(40.99611, 29.01851);
+    const b = (143.4 * Math.PI) / 180;
+    let suda = 0;
+    let dolguda = 0;
+    for (let lx = -5; lx <= 75; lx += 5)
+      for (let lz = -36; lz <= 37; lz += 5) {
+        const x = gx + lx * Math.sin(b - Math.PI / 2) + lz * Math.sin(b);
+        const z = gz - lx * Math.cos(b - Math.PI / 2) - lz * Math.cos(b);
+        const dolgu = halkalardaMi(x, z, h.halkalar);
+        if (dolgu) dolguda++;
+        else if (hf.at(x, z) < 0.8) suda++;
+      }
+    expect(suda).toBe(0);
+    expect(dolguda).toBeGreaterThan(0);
   });
 
   test('1453 sahnesinin arazisiyle aynı parçalar su (arazi_1453.py)', () => {

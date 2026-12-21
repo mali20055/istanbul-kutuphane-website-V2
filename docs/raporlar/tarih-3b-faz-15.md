@@ -281,3 +281,25 @@ Göz denetiminin (§6) iki önerisi, Faz 15'in ardından:
   - Pencereler yine yanıyor. Tutulma (Güneş ~0°) değişmedi. 29 Mayıs şafağı biraz aydınlandı.
   - Gecenin renkleri zaten temsilî (K-71); bu da öyle.
 
+
+### 14. Ek: Faz 13'ün iki kusuru (K-78)
+
+- **Yamaçta çatı kıymıkları (1995–99).** Bugünkü binalar yükselirken çatı, tabanın tek yüksekliğinden çıkıyordu.
+  Eğimli arazide binanın yukarı yanı ilk yıllarda toprağın içinde kalıyor, yalnız aşağı yanı kıymık gibi görünüyordu.
+  - Artık her bina, en yüksek köşesinin zemininden 0,3 m yukarıda başlar. Aşağı yanda kısa bir temel olarak belirir,
+    sonra yükselir. Yükselişi başlamamış bina gölgelendiricide gizli.
+  - Başlangıç yüksekliği renk dizisinin boş alfa kanalında (0,15 m adım). Yeni dizi yok, bellek aynı.
+  - Test: yamaçtaki binanın başlangıcı en yüksek köşe zemininin üstünde, çatının altında; taban köşelerinde 0.
+  - Tarayıcıda 1996 ve 1997'de Galata yamacına bakıldı: kıymıklar yok, temiz bloklar.
+- **Haydarpaşa dolgusu.** Gar 1906–08'de denize doldurulan zemine kuruldu. Sahnenin arazisinde (GLO-30) garın güney
+  kanadı ve rıhtımın bir şeridi su görünüyordu.
+  - `kiyilar.json`'a `haydarpasa` kıyı parçası eklendi: 2,3 ha, 3 halka.
+    - Kaynak: ESA WorldCover 2021 (10 m, CC BY 4.0) bugünkü kıyı ve garın izi, sahnede su olan yerler.
+    - Kara yılı 1908. 1899–1908 arası belirsiz (liman 1899–1903, gar 1906–08). Kesinlik “güçlü tahmin”.
+  - Betik `scripts/tarih3d/haydarpasa.py`.
+    - OSM kullanılmadı: ODbL bu CC BY-SA dosyaya karışmasın.
+    - Kadıköy ve Harem dolguları ayrılmadı. Dalgakıran çizilmedi.
+  - Test: gar izinin 5 m ızgarasında 1908'den sonra hiçbir nokta suda değil; 1899'dan önce parça su.
+  - Olay listesine “Haydarpaşa limanı ve garı doldurularak genişledi” (1908) eklendi (161 → 162).
+  - `kiyilar.json` 104,5 → 110,2 KB.
+  - Tarayıcıda 1895 (su), 1905 (dolgu beliriyor) ve 2026 (gar karada) yıllarına bakıldı.

@@ -90,8 +90,8 @@ export const VARLIKLAR: Record<string, Record<string, { v: string; bytes: number
       bytes: 17846
     },
     'kiyilar.json': {
-      v: 'a42d805463',
-      bytes: 104535
+      v: 'c03f672604',
+      bytes: 110241
     },
     'yerler.json': {
       v: '4d87130f2a',

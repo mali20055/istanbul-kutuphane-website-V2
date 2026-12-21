@@ -15,4 +15,7 @@ kiyilar.json
   ESA Copernicus programı; atıfla serbest kullanım).
   Eski kıyı ve deniz surları: Sémhur (Ivan d’Hostingue), “Siege of Constantinople 1453” haritası,
   Wikimedia Commons, CC BY-SA 4.0 (public/tarih/geo.json üzerinden).
+  Haydarpaşa dolgusu (parça `haydarpasa`, Faz 15 ek, scripts/tarih3d/haydarpasa.py): ESA WorldCover 2021 v200,
+  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover
+  consortium, CC BY 4.0 (https://esa-worldcover.org); garın izi lib/tarih3d/yapikit.ts'teki modelden.
   kiyilar.json bu çizgilerden türetildiği için CC BY-SA 4.0 ile paylaşılır.

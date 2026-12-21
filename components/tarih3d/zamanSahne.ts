@@ -19,7 +19,7 @@ import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from '
 import { Canlilik, type CanlilikBilgi } from './canlilik';
 import { pencereIsigi, pencereIsigiDunya } from './gokKubbe';
 import { bugunYukle, type BugunYuklenen, type ZamanYuklenen } from './yukle';
-import { BUGUN_GECIS, BUGUN_SURE, izgaraBolgesi } from '@/lib/tarih3d/bugun';
+import { BUGUN_GECIS, BUGUN_SURE, ZEMIN_ADIM, izgaraBolgesi } from '@/lib/tarih3d/bugun';
 import type { OzelKurulum } from './motor';
 import { renkVec } from './motor';
 import { araziKanit, hayaletKanit, kanitla, konturKanit } from './kanitBoya';
@@ -778,10 +778,15 @@ export class ZamanSahne {
     const golge = !!SEVIYELER[k.seviye].shadow;
     const tb = attribute('taban', 'vec2');
     const yuk = smoothstep(0, 1, clamp(this.bugunT.mul(1.6).sub(tb.y.mul(0.6)), 0, 1));
-    const renk = attribute('renk', 'vec4').rgb;
+    const rgba = attribute('renk', 'vec4');
+    const renk = rgba.rgb;
     const cati = step(0.6, normalWorld.y);
     const mat = new T.MeshLambertNodeMaterial({ flatShading: true });
-    mat.positionNode = vec3(positionLocal.x, mix(tb.x, positionLocal.y, yuk), positionLocal.z);
+    // çatı en yüksek köşe zemininin hemen üstünden kalkar (alfa: tabandan yükseklik): yamaçta bina kısa bir temel olarak
+    // belirir, yarı gömülü kıymıklar görünmez. Yükselişi başlamamış bina toprağın derinine iner (görünmez).
+    const basla = tb.x.add(rgba.a.mul(255 * ZEMIN_ADIM));
+    const y = select(yuk.greaterThan(0), mix(basla, positionLocal.y, yuk), tb.x.sub(60));
+    mat.positionNode = vec3(positionLocal.x, y, positionLocal.z);
     mat.emissiveNode = pencereIsigiDunya(this.motor.gece, tb.y, tb.x);
     kanitla(mat, float(kanitNo(kartDuzeyi(bugunKarti()))), renk.mul(mix(float(0.88), float(1.06), cati)), this.motor.kanit);
     k.birak(mat);
