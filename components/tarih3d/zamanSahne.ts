@@ -10,12 +10,13 @@ import { WORLD_W, toXZ } from '@/lib/tarih3d/geo';
 import { renkle, INST_STRIDE } from '@/lib/tarih3d/uret';
 import { konutGeo } from '@/lib/tarih3d/konutKit';
 import * as K from '@/lib/tarih3d/kit';
-import type { KonutTuru } from '@/lib/tarih3d/konut';
+import { KONUT_STILLERI, catiBoyu, duvarBoyu, nominal, type KonutTuru } from '@/lib/tarih3d/konut';
 import { KiyiMaske, type GeoArrays, type ZamanCikti } from '@/lib/tarih3d/zamanUret';
 import { COKME, SONSUZ, YUKSELME, ZAMAN_SAHNE, ayaktaSayisi, sayiAt, yanginGucu, yikimSirasi } from '@/lib/tarih3d/zaman';
 import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
 import { yuzdelik, SEVIYELER } from './kalite';
 import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
+import { Canlilik, type CanlilikBilgi } from './canlilik';
 import type { ZamanYuklenen } from './yukle';
 
 const WALNUT = 0x4a3020;
@@ -172,7 +173,21 @@ type EvSirasi = { mesh: T.InstancedMesh; yillar: Float32Array };
  * Bir ev grubu iki sırada: `yapim` (yapım yılı artan, `froms`) ve `yikim` (yıkım yılı azalan, `yikimlar`, Faz 8).
  * `etkin` o yıl çizilen sıra (yoksa grup görünmez).
  */
-type EvAgi = { yapim: EvSirasi; yikim: EvSirasi; froms: Float32Array; yikimlar: Float32Array; ilk: number; etkin: EvSirasi | null };
+type EvAgi = {
+  yapim: EvSirasi;
+  yikim: EvSirasi;
+  froms: Float32Array;
+  yikimlar: Float32Array;
+  ilk: number;
+  etkin: EvSirasi | null;
+  /** Yapım sırasındaki örnek dizisi ve yıllar (canlılık: yakındaki ayakta evler). */
+  dizi: Float32Array;
+  yillar: Float32Array;
+  /** Stilin örnek ölçüsü: cephe, derinlik, çatı tepesi (m). */
+  w0: number;
+  d0: number;
+  h0: number;
+};
 
 export type ZamanOlcum = { n: number; p50: number; p95: number; max: number };
 
@@ -195,6 +210,7 @@ export class ZamanSahne {
   private golgeZaman: ReturnType<typeof setTimeout> | null = null;
   private animSil: (() => void) | null = null;
   private olu = false;
+  private canli: Canlilik | null = null;
   /** Evlerin toplamı ve şimdi sahnede olanlar (ölçüm paneli). */
   readonly toplamEv: number;
 
@@ -355,8 +371,23 @@ export class ZamanSahne {
         froms[i] = g.yillar[i * 2];
         yikimlar[i] = yikim.yillar[i * 2 + 1];
       }
-      this.evler.push({ yapim, yikim, froms, yikimlar, ilk: g.ilk, etkin: null });
+      const stil = KONUT_STILLERI[g.tur];
+      const { w: w0, d: d0 } = nominal(stil);
+      this.evler.push({ yapim, yikim, froms, yikimlar, ilk: g.ilk, etkin: null, dizi: g.dizi, yillar: g.yillar, w0, d0, h0: duvarBoyu(stil) + catiBoyu(stil, w0, d0) });
     }
+
+    // --- canlılık (Faz 9): gemiler, martılar, duman, sokakta insanlar
+    this.canli = new Canlilik({
+      motor: this.motor,
+      seviye,
+      azalt: this.azalt,
+      hf: data.hf,
+      stride: spec.stride,
+      root,
+      evler: (x, zz, rr, cb) => this.yakinEvler(x, zz, rr, cb),
+      secFn,
+    });
+    birak({ dispose: () => this.canli?.birak() });
 
     // --- surlar: tek ağ; her hattın köşesinde yapım ve yıkım yılı, yükselirken duvar zemine iner
     if (z.surlar.length) {
@@ -473,6 +504,7 @@ export class ZamanSahne {
     }
 
     for (const iz of this.izler) iz.obj.visible = yil >= iz.from && yil <= iz.to;
+    this.canli?.setYil(yil);
 
     const { yangin, guc } = yanginGucu(yil);
     if (yangin) {
@@ -578,6 +610,41 @@ export class ZamanSahne {
     return n;
   }
 
+  /**
+   * Yılda tam ayakta olan (yükselmesi bitmiş, çökmeye başlamamış) ve (x, z)'ye `r`'den yakın evler: kararlı kimlik,
+   * zemin merkezi, dönme, cephe ve derinlik, çatı tepesi. Canlılık yayaları ve baca dumanlarını bunlardan seçer.
+   */
+  yakinEvler(x: number, z: number, r: number, cb: (id: number, x: number, y: number, z: number, ry: number, w: number, d: number, h: number) => void) {
+    const y = this.yil;
+    const r2 = r * r;
+    this.evler.forEach((g, gi) => {
+      if (!g.etkin) return;
+      const { dizi, yillar } = g;
+      const n = yillar.length / 2;
+      for (let i = 0; i < n; i++) {
+        if (!(y >= yillar[i * 2] + YUKSELME && y < yillar[i * 2 + 1])) continue;
+        const o = i * INST_STRIDE;
+        const dx = dizi[o] - x;
+        const dz = dizi[o + 2] - z;
+        if (dx * dx + dz * dz > r2) continue;
+        cb(gi * 1_000_000 + i, dizi[o], dizi[o + 1], dizi[o + 2], dizi[o + 3], dizi[o + 4] * g.w0, dizi[o + 6] * g.d0, dizi[o + 5] * g.h0);
+      }
+    });
+  }
+
+  /** Canlılığı aç/kapat. */
+  setCanli(on: boolean) {
+    this.canli?.setAcik(on);
+  }
+
+  canliBilgi(): CanlilikBilgi | null {
+    return this.canli?.bilgi() ?? null;
+  }
+
+  canliOlcumSifirla() {
+    this.canli?.olcumSifirla();
+  }
+
   /** Görünen grup sayısı (çizim çağrısı tahmini için). */
   gorunenGrup(): number {
     return this.evler.reduce((a, g) => a + (g.etkin ? 1 : 0), 0);
@@ -588,6 +655,8 @@ export class ZamanSahne {
     this.dur();
     this.titreSil?.();
     this.titreSil = null;
+    this.canli?.birak();
+    this.canli = null;
     if (this.golgeZaman) clearTimeout(this.golgeZaman);
     this.motor.isikKaris(0);
   }

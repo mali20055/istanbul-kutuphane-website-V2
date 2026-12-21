@@ -6,6 +6,7 @@ import { YAPILAR, halAt, halKarti, yapiAl } from './haller';
 import { SUR_YILLARI, type Halka, type KiyiParcasi } from './katmanlar';
 import { EK_YAPILAR, EMILME, IZLER, SIRALAR, YANGINLAR, ZAMAN_SON, ekYapiKarti, evreKarti, surKarti, type Iz } from './zaman';
 import { SAHNE_1453 } from './sahne1453';
+import { canliKarti } from './canli';
 
 export type OlayTuru = 'evre' | 'yangin' | 'yapi' | 'kiyi' | 'sur';
 
@@ -191,6 +192,8 @@ export function zamanKarti(id: string, yil: number): Card | null {
       const iz = IZLER.find((z) => z.id === ad);
       return iz ? izKarti(iz) : null;
     }
+    case 'canli':
+      return canliKarti(ad, yil);
     default:
       return null;
   }

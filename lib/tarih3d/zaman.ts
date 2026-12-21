@@ -14,6 +14,7 @@ import type { CameraPreset, SahneTanim } from './sahne';
 import { KONUT_KAYNAKLARI, type Karisim } from './konut';
 import { CLUSTERS_SUR_ICI as KAYNAK_KUMELER, SAHNE_1453, SOURCES as KAYNAK_1453 } from './sahne1453';
 import { SUR_YILLARI } from './katmanlar';
+import { CANLI_KAYNAKLARI } from './canli';
 
 /** Kaydırıcının uçları: Faz 5 haritasıyla aynı (MÖ 700: Byzantion'dan önce; bugün). */
 export const ZAMAN_ILK = -700;
@@ -37,6 +38,7 @@ const wp = (id: string, title: string, slug: string): SourceRef => ({
 export const ZAMAN_KAYNAKLARI: Record<string, SourceRef> = {
   ...KAYNAK_1453,
   ...KONUT_KAYNAKLARI,
+  ...CANLI_KAYNAKLARI,
   a03n: {
     id: 'a03n',
     kind: 'modern araştırma',
