@@ -170,6 +170,9 @@ Bulunup düzeltilenler:
 - **Arama kutusunda Escape katmanı kapatıyordu.** Önce aramayı temizliyor.
 - **Her çizimde iğnelerin bağlantısı yenileniyordu.** İğneler kalıcı bileşen oldu.
 - **Okuma harfi yoktu.** Panel belgeselin okuma harfini (Literata) kullanıyor.
+- **Telefonda dönem düğmelerinin alt yarısı kesikti** (canlı denetimde görüldü): yatay kayan satır, panel kısalınca
+  sıkışıyordu. Satır artık sıkışmıyor, yalnız liste kısalıyor; 390×640'ta da 44 px.
+- Başlığın odak çerçevesi üstteki küçük başlığın üstüne biniyordu; çerçeve başlığa yaklaştı.
 - Ölçüm betiği önce yanlış kaliteyi ölçüyordu (kalite adres satırından değil, tarayıcıda kayıtlı seçimden okunuyor);
   düzeltildi. Yukarıdaki sayılar doğru kaliteyle.
 
