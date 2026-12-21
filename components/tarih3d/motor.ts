@@ -724,7 +724,17 @@ export class Motor {
     return this.controls?.target ?? this.target0;
   }
 
-  private loop = () => {
+  private sonDongu = -1;
+  private ikiDonguUyarisi = false;
+  private loop = (t?: number) => {
+    // Yalnız geliştirmede: aynı karede ikinci döngü, kare isteğinin bir yerde iki kez yapıldığını gösterir (Faz 15)
+    if (process.env.NODE_ENV === 'development' && t !== undefined) {
+      if (t === this.sonDongu && !this.ikiDonguUyarisi) {
+        this.ikiDonguUyarisi = true;
+        console.warn('[motor] aynı karede iki döngü: requestAnimationFrame iki kez istendi');
+      }
+      this.sonDongu = t;
+    }
     this.raf = 0;
     if (!this.canDraw()) return;
     // Saat performance.now(): kare zaman damgası GPU yetişemeyince ilerlemeyebilir (yazılımla çizen tarayıcıda
