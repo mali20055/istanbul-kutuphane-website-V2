@@ -29,6 +29,10 @@ export type YakinIstek = { yapi: string; hal: number; look: Look; dusus: number;
 /**
  * Hâlin yakın plan kütlesi, zaman şehrindeki uzak kütleyle aynı işlemlerden geçer: kanıt boyası (`look`) ve temel
  * eteği. Yerel eksenlerde; sahne yerine koyar. Aday değilse null.
+ *
+ * Etek inişi (`dusus`) uzak kütlenin taban kutusundan ölçülür (`zamanUret`). Yakın plan kutusu ondan en çok 0,3 m
+ * taşar (avlu ve revak uzak kütlede de var; test: kutu 1 m içinde), etek de 0,5 m pay bırakır: yamaçta kenar havada
+ * kalmaz. Yakın plan kütlesi uzak kütleden genişlerse iniş bu kütlenin kutusundan yeniden ölçülmeli.
  */
 export function yakinUret(i: YakinIstek): GeoArrays | null {
   const y = YAPILAR.find((q) => q.id === i.yapi);
