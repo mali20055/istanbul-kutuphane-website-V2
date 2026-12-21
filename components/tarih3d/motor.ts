@@ -783,7 +783,10 @@ export class Motor {
         this.opts.onKamera({ x: p.x, z: p.z, bearing: p.bearing, dist: p.dist });
       }
     }
-    if (more || this.tween || this.measuring || this.reveal) this.raf = requestAnimationFrame(this.loop);
+    // Döngü tek kalmalı: bu karede bir canlandırma kick() ile sonraki kareyi zaten istediyse ikincisi istenmez. Yoksa
+    // canlılık açıkken döngünün kopyaları hiç sönmez, her yıl geçişinde çoğalır ve bir karede sahne yüzlerce kez
+    // çizilir (Faz 15 ölçümü: dört dönem geçişinden sonra yıl akarken karede 30 bin çağrı).
+    if ((more || this.tween || this.measuring || this.reveal) && !this.raf) this.raf = requestAnimationFrame(this.loop);
   };
 
   private sonKamera = new T.Vector3(Number.NaN, 0, 0);
