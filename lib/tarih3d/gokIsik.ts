@@ -27,12 +27,14 @@ type Durak = {
 };
 
 // Renkler sRGB. Gündüz durağı maket odasının bugünkü ışığına yakın (hemi 0xf4ecff/0x5a4530 1,35; güneş 0xffe2b8 2,6).
+// Gecenin yarıküre ışığı temsilî ve gerçekten aydınlık (Faz 15 ek): maket gece de seçilsin, pencereler yine yansın.
+// Akşamdan geceye güç yavaşça artar; 0,5°'lik adımda sıçrama yok (test).
 const DURAKLAR: readonly Durak[] = [
-  { h: -90, zenit: 0x04070e, ufuk: 0x0a0f1d, zemin: 0x05070c, hemiUst: 0x3a4c7c, hemiAlt: 0x0c0c14, hemiGuc: 0.72, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 1 },
-  { h: -18, zenit: 0x05080f, ufuk: 0x0c1220, zemin: 0x06080d, hemiUst: 0x3c4e80, hemiAlt: 0x0c0c14, hemiGuc: 0.72, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 1 },
-  { h: -12, zenit: 0x081028, ufuk: 0x1a2240, zemin: 0x0a0d16, hemiUst: 0x46588a, hemiAlt: 0x0e0e16, hemiGuc: 0.76, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 0.7 },
-  { h: -6, zenit: 0x14234e, ufuk: 0x4c3d5a, zemin: 0x14121c, hemiUst: 0x646c9a, hemiAlt: 0x18141c, hemiGuc: 0.8, gunes: 0xff6a30, gunesGuc: 0, gece: 0.85, yildiz: 0.12 },
-  { h: -3, zenit: 0x22386a, ufuk: 0x9c5c4c, zemin: 0x241a1e, hemiUst: 0x8a84a0, hemiAlt: 0x221a1a, hemiGuc: 0.92, gunes: 0xff6a30, gunesGuc: 0.3, gece: 0.55, yildiz: 0 },
+  { h: -90, zenit: 0x04070e, ufuk: 0x0a0f1d, zemin: 0x05070c, hemiUst: 0x3a4c7c, hemiAlt: 0x0c0c14, hemiGuc: 2.6, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 1 },
+  { h: -18, zenit: 0x05080f, ufuk: 0x0c1220, zemin: 0x06080d, hemiUst: 0x3c4e80, hemiAlt: 0x0c0c14, hemiGuc: 2.6, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 1 },
+  { h: -12, zenit: 0x081028, ufuk: 0x1a2240, zemin: 0x0a0d16, hemiUst: 0x46588a, hemiAlt: 0x0e0e16, hemiGuc: 2.0, gunes: 0xff6a30, gunesGuc: 0, gece: 1, yildiz: 0.7 },
+  { h: -6, zenit: 0x14234e, ufuk: 0x4c3d5a, zemin: 0x14121c, hemiUst: 0x646c9a, hemiAlt: 0x18141c, hemiGuc: 1.3, gunes: 0xff6a30, gunesGuc: 0, gece: 0.85, yildiz: 0.12 },
+  { h: -3, zenit: 0x22386a, ufuk: 0x9c5c4c, zemin: 0x241a1e, hemiUst: 0x8a84a0, hemiAlt: 0x221a1a, hemiGuc: 1.1, gunes: 0xff6a30, gunesGuc: 0.3, gece: 0.55, yildiz: 0 },
   { h: 0, zenit: 0x2d4a80, ufuk: 0xd8804e, zemin: 0x3a2a26, hemiUst: 0xa8929c, hemiAlt: 0x2e2220, hemiGuc: 1.0, gunes: 0xff8442, gunesGuc: 1.1, gece: 0.3, yildiz: 0 },
   { h: 4, zenit: 0x3b5e98, ufuk: 0xf0a66a, zemin: 0x5a4434, hemiUst: 0xc8b6b2, hemiAlt: 0x40302a, hemiGuc: 1.06, gunes: 0xff9e5a, gunesGuc: 1.8, gece: 0.08, yildiz: 0 },
   { h: 10, zenit: 0x4672ae, ufuk: 0xe8c49a, zemin: 0x6a5848, hemiUst: 0xe0d8e4, hemiAlt: 0x52402e, hemiGuc: 1.2, gunes: 0xffc890, gunesGuc: 2.3, gece: 0, yildiz: 0 },
@@ -130,7 +132,7 @@ export function gokAyari(a: GokAni): GokAyari {
   if (a.gunes.alt > -3) {
     isik = { kaynak: 'gunes', yon: isikYonu(a.gunes.alt, a.gunes.az), renk: d.gunes, guc: d.gunesGuc };
   } else if (a.ay.alt > 0) {
-    const guc = 0.55 * a.ay.aydinlik ** 1.5 * yumusak(0, 10, a.ay.alt) * (1 - 0.9 * g.ortulme);
+    const guc = 0.7 * a.ay.aydinlik ** 1.5 * yumusak(0, 10, a.ay.alt) * (1 - 0.9 * g.ortulme);
     isik = { kaynak: 'ay', yon: isikYonu(a.ay.alt, a.ay.az), renk: AY_ISIGI, guc };
   } else {
     isik = { kaynak: 'yok', yon: isikYonu(30, a.gunes.az), renk: AY_ISIGI, guc: 0 };

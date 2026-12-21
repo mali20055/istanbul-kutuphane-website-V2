@@ -235,7 +235,7 @@ Sorun çıkarsa telefonun modelini yazman yeter.
   Hepsini önbelleğe almak ~30 MB; telefonda depolama yükü olur, istenirse ayrı karar.
 - Belgeselde bağlam koparsa o sahnede 2B'de kalınır; başka sahneye geçince 3B döner. Belgeselde “Yeniden dene”
   düğmesi yok: anlatı akmaya devam etsin diye.
-- §6'daki iki görsel öneri (Roma ve Pers köprüsü kamerası, gece sahnesi ışığı).
+- ~~§6'daki iki görsel öneri~~: yapıldı, aşağıda §13 (K-77).
 - Kanıt katmanı kullanıcı testi (Faz 14) hâlâ kullanıcıda.
 
 ### 11. Dosyalar
@@ -256,3 +256,28 @@ Sorun çıkarsa telefonun modelini yazman yeter.
 typecheck ✓ · lint ✓ · test **693 ✓** (25 atlandı: emülatör ya da gerçek fixture bekleyenler; 52 dosya) · build ✓ ·
 e2e **10/10 ✓** (390 + 1440; bu ortamda `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` ile, Playwright'ın kendi
 tarayıcı sürümü kurulu değil).
+
+### 13. Ek: iki görsel öneri (K-77)
+
+Göz denetiminin (§6) iki önerisi, Faz 15'in ardından:
+
+- **Boğaz'ın dar yeri.** Maketin kuzey kenarı gemi köprüsünün yalnız ~1 km ötesinde. III. bölümün iki anı
+  (`gemi-koprusu`, `mandrokles`) ve X. bölümün hisarlar anı kuzeye alçaktan bakıyordu. Güvenli alanda yerin
+  %27–51'i kutunun dışıydı (hesap). Bunlar artık 3B'ye özel bir görünümde (`darYakin`, 1.800 × 1.530 m):
+  - köprü güneyden 54°;
+  - Mandrokles doğu-kuzeydoğudan 40°;
+  - hisarlar Anadolu yakasından 48°.
+
+  Hesapta güvenli alanda kutunun dışı %0, köprü kadrajda. Test `tests/unit/tarih3d-kenar.test.ts`, eski açıyla
+  düşüyor. Tarayıcıda 390 ve 1440'ta bakıldı.
+  - Yakın bakışta arazinin dokusu yumuşak; maketin renk dokusu bu yakınlık için yapılmadı.
+- **Roma.** Hesapla bakıldı: 1440'ta güvenli alanda kutunun dışı görünmüyor. Kenar sanılan, yangın ışığındaki
+  Kadıköy burnu. Değişmedi.
+- **Gece.** Yarıküre ışığı 0,72'den 2,6'ya çıktı (Aysız gece). Güneş −18°'nin altındayken 2,6, −12°'de 2,0, −6°'da
+  1,3, −3°'de 1,1. Akşamdan geceye güç hiç azalmıyor, sıçrama yok (testli). Ay ışığı katsayısı 0,55'ten 0,7'ye çıktı.
+  - Ekranda ölçülen parlaklık:
+    - Klasik çağ gecesi, 1440, kara: ~19'dan ~29'a (0–255).
+    - Gez'de Gece: 9'dan 21'e.
+  - Pencereler yine yanıyor. Tutulma (Güneş ~0°) değişmedi. 29 Mayıs şafağı biraz aydınlandı.
+  - Gecenin renkleri zaten temsilî (K-71); bu da öyle.
+

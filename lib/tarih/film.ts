@@ -40,6 +40,9 @@ export const VIEWS = {
   fatihsehri: { c: [41.0212, 28.9596], w: 6600, h: 7800 },
   // XVII. bölümün 3B anı (maketin kutusunda): Boğaziçi ile Fatih Sultan Mehmet köprüleri arası; 2B'de `bogaz`
   ikikopru: { c: [41.0683, 29.048], w: 4200, h: 5600 },
+  // III. ve X. bölümün 3B anları: Boğaz'ın dar yeri, maketin kutusunda. Kutunun kuzey kenarı köprünün yalnız ~1 km
+  // ötesinde; dar kadraj ve kenara sırt veren açılar tahtanın kenarını kadrajın dışında tutar (2B'de `dar`)
+  darYakin: { c: [41.0816, 29.06], w: 1800, h: 1530 },
 } as const satisfies Record<string, MapView>;
 export type ViewId = keyof typeof VIEWS;
 

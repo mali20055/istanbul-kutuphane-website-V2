@@ -470,7 +470,17 @@ describe('belgeselde 3B (Faz 3, Faz 11, Faz 12, Faz 13)', () => {
     for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
       const st = stageOf(items.find((i) => i.id === id)!);
       // minyatür anı kendi görünümüyle (Eyüp'ten Yedikule'ye); silüet anlarında kamerayı Salacak verir
-      if (st.k === 'harita' && !r.minyatur && !r.kutuIci) expect(r.view, id).toBe(st.view);
+      // K-77: maketin kenarı yakınsa 3B aynı yere daha yakından bakabilir (`<görünüm>Yakin`): merkezi 2B görünümün
+      // içinde, kendisi ondan dar
+      if (st.k === 'harita' && !r.minyatur && !r.kutuIci) {
+        if (r.view === `${st.view}Yakin`) {
+          const a = VIEWS[st.view];
+          const b = VIEWS[r.view];
+          expect(Math.abs(b.c[0] - a.c[0]) * 111045, id).toBeLessThan(a.h / 2);
+          expect(Math.abs(b.c[1] - a.c[1]) * 111320 * Math.cos((a.c[0] * Math.PI) / 180), id).toBeLessThan(a.w / 2);
+          expect(b.w, id).toBeLessThan(a.w);
+        } else expect(r.view, id).toBe(st.view);
+      }
       // Faz 13: 2B görünümü kutunun dışına taşan an (bütün Boğaz) kutunun içinde kendi görünümüyle; gerekçe künyede
       if (r.kutuIci) {
         expect(st.k, id).toBe('harita');

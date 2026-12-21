@@ -99,9 +99,10 @@ const ZAMAN_RECETE: Record<string, BelgeselRecete> = {
   kalkhedon: z(-665, { yilYazi: 'MÖ 7. yüzyıl', view: 'kalkhedon', bearing: 170, elevation: 32, marks: ['kalkhedon', 'byzantion'] }),
   akropol: z(-560, { yilYazi: 'MÖ 6. yüzyıl', view: 'akropol', bearing: 205, elevation: 30, cizgiler: ['akropol'], draw: ['akropol'], marks: ['byzantion'] }),
   korler: z(-560, { yilYazi: 'MÖ 6. yüzyıl', view: 'kalkhedon', bearing: 130, elevation: 22, cizgiler: ['akropol'], marks: ['kalkhedon', 'byzantion'] }),
-  // III. Pers köprüsü: Boğaz'ın dar yerinde gemi köprüsü (yeri hesap, biçimi şematik)
-  'gemi-koprusu': z(-513, { view: 'dar', bearing: 195, elevation: 28, cizgiler: ['gemikoprusu'], draw: ['gemikoprusu'] }),
-  mandrokles: z(-513, { view: 'dar', bearing: 235, elevation: 20, cizgiler: ['gemikoprusu'], marks: ['rumelihisari', 'anadoluhisari'] }),
+  // III. Pers köprüsü: Boğaz'ın dar yerinde gemi köprüsü (yeri hesap, biçimi şematik). Maketin kuzey kenarı yakın:
+  // önce güneyden yüksekten (kenar kadrajın üstünde kalır), sonra doğu-kuzeydoğudan şehre doğru bakış
+  'gemi-koprusu': z(-513, { view: 'darYakin', bearing: 180, elevation: 54, cizgiler: ['gemikoprusu'], draw: ['gemikoprusu'] }),
+  mandrokles: z(-513, { view: 'darYakin', bearing: 75, elevation: 40, cizgiler: ['gemikoprusu'], marks: ['rumelihisari', 'anadoluhisari'] }),
   // IV. Hekate gecesi: karadan, batıdan bakış; gece temsilî (kuşatmanın günü bilinmiyor)
   hekate: z(-340, { view: 'yarimada', bearing: 265, elevation: 20, cizgiler: ['akropol'], marks: ['byzantion'], gece: true }),
   // V. Roma: Severus'un kuşatması, yıkımı ve daha geniş suru
@@ -126,10 +127,10 @@ const ZAMAN_RECETE: Record<string, BelgeselRecete> = {
   mahalleler: z(1180, { yilYazi: '12. yüzyıl', view: 'halic', bearing: 200, elevation: 30, marks: ['italyan'] }),
   atlar: z(1204, { view: 'severus', bearing: 200, elevation: 30, marks: ['hipodrom', 'ayasofya'], isik: 'yangin' }),
   altinkapi: z(1261, { view: 'yarimada', bearing: 220, elevation: 24, marks: ['altinkapi'] }),
-  // X. Galata ve iki hisar; boşalan şehir
+  // X. Galata ve iki hisar; boşalan şehir. Hisarlar Anadolu yakasından: Anadoluhisarı önde, karşıda Rumelihisarı
   'bolum-galata': z(1348, { view: 'halic', bearing: 195, elevation: 44 }),
   ceneviz: z(1348, { view: 'halic', bearing: 195, elevation: 30, marks: ['galatakulesi'] }),
-  hisarlar: z(1452, { view: 'dar', bearing: 200, elevation: 24, marks: ['anadoluhisari', 'rumelihisari'] }),
+  hisarlar: z(1452, { view: 'darYakin', bearing: 90, elevation: 48, marks: ['anadoluhisari', 'rumelihisari'] }),
   'stin-poli': z(1452, { view: 'yarimada', bearing: 190, elevation: 40 }),
 };
 
