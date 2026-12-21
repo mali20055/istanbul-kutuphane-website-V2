@@ -43,6 +43,11 @@ YIKIK_BINA = {'Q19860854'}
 # Şehrin kendisi ya da bütün bir yarımada: haritada nokta olarak anlamsız
 ATLA = {'Q406', 'Q16869', 'Q23725'}
 SON_YIL = 1960
+# Başka yerde yapılıp şehre getirilmiş anıtlar: Wikidata yapım yılı ilk yapımı tutar, haritada şehre geliş sayılır
+TASINMIS = {
+    'Q763854': (390, 0, 'Mısır’da MÖ 15. yüzyılda (III. Thutmosis) dikildi; I. Theodosius 390’da Hippodrom’a diktirdi.'),
+    'Q588892': (320, 1, 'Delfi’de MÖ 479’da Plataia zaferi için döküldü; I. Konstantinos 320’lerde Hippodrom’a getirtti.'),
+}
 
 # Yapım yılı çoğu ögede yok (Ara 2026: ~5.600 yerin ~300'ünde). Kaba dönem (donem) zaman süzgecine yeter:
 #   1 antik/Bizans (üsluptan ya da Pleiades'ten), 2 Osmanlı (üsluptan), 3 Osmanlı (türünden tahmin: cami, türbe,
@@ -156,6 +161,8 @@ def main():
             continue
         tur = gs[0] if gs else 'ad'  # Pleiades'te olup türü listede olmayan: antik yer adı (köy, burun, liman adı)
         inc = min(o['inc']) if o['inc'] else None
+        if qid in TASINMIS:
+            inc = TASINMIS[qid][:2]
         dis = max(o['dis']) if o['dis'] else None
         # Yıkımdan sonra yeniden yapılmış (Ayasofya: 532 yıkım, 537 yapım): yıkım yılı ayakta olanı gizlemesin
         if dis and o['inc'] and dis[0] < max(o['inc'])[0]:
@@ -202,9 +209,11 @@ def main():
         'kesinlik': '0 yıl, 1 on yıl, 2 yüzyıl (yıl = yüzyılın ilk yılı), 3 bin yıl',
         'koordinat': 'yerel metre düzlemi (lib/tarih3d/geo.ts): x doğu, z güney',
         'sinir': 'Konumlar Wikidata’daki gibidir; kaybolmuş yapılarda yaklaşık. Yapım yılı olmayan yer zamanda yerleştirilemez.',
+        'notlar': 'Wikidata kimliği → açıklama; başka yerden getirilmiş anıtlarda yapım yılı şehre geliş yılıdır.',
     }
     turler = [{'id': k, 'ad': a} for k, a, _ in TURLER]
-    json.dump({'meta': meta, 'turler': turler, 'yerler': yerler}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+    notlar = {q[1:]: t[2] for q, t in TASINMIS.items() if any(r[0] == int(q[1:]) for r in yerler)}
+    json.dump({'meta': meta, 'turler': turler, 'notlar': notlar, 'yerler': yerler}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(ogeler), 'öge;', len(yerler), 'yer →', out, os.path.getsize(out), 'bayt')
     print({k: say.get(k, 0) for k, _, _ in TURLER})
     print('dönem:', {d: sum(1 for r in yerler if r[11] == d) for d in range(5)})
