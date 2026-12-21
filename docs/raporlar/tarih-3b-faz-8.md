@@ -1,6 +1,6 @@
 ## Tarih 3B — Faz 8 raporu: “Şehirde gez”
 
-Tarih: 22 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-69 · Sayfa: `/tarih` (kapanıştaki atlas) ·
+Tarih: 21 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-69 · Sayfa: `/tarih` (kapanıştaki atlas) ·
 Önceki teslimat: `docs/raporlar/tarih-3b-faz-7.md`
 
 ### 1. Özet

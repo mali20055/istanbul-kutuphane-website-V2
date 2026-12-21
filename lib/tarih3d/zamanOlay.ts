@@ -4,7 +4,7 @@ import type { Card } from './kanit';
 import { toXZ } from './geo';
 import { YAPILAR, halAt, halKarti, yapiAl } from './haller';
 import { SUR_YILLARI, type Halka, type KiyiParcasi } from './katmanlar';
-import { EK_YAPILAR, EMILME, IZLER, SIRALAR, YANGINLAR, ZAMAN_SON, ekYapiKarti, evreKarti, surKarti, type Iz } from './zaman';
+import { EK_YAPILAR, EMILME, ESKI_SURLAR, IZLER, SIRALAR, YANGINLAR, ZAMAN_SON, ekYapiKarti, evreKarti, surKarti, yanginGucu, type Iz } from './zaman';
 import { SAHNE_1453 } from './sahne1453';
 import { canliKarti } from './canli';
 
@@ -108,6 +108,13 @@ export function zamanOlaylari(
     out.push({ yil: from, tur: 'sur', ad: `${ad} yapıldı`, kart: `sur:${k}`, yer });
     if (to != null) out.push({ yil: to, tur: 'sur', ad: `${ad} yıkılmaya başladı`, kart: null, yer });
   }
+  for (const e of ESKI_SURLAR) {
+    const lat = e.hat.reduce((a, p) => a + p[0], 0) / e.hat.length;
+    const lon = e.hat.reduce((a, p) => a + p[1], 0) / e.hat.length;
+    const yer = yerOf(lat, lon, e.key === 'konstantin' ? 1800 : 700);
+    out.push({ yil: e.from, tur: 'sur', ad: `${e.ad} yapıldı`, kart: `sur:${e.key}`, yer });
+    out.push({ yil: e.to, tur: 'sur', ad: e.sonAd, kart: null, yer });
+  }
   return out.sort((a, b) => a.yil - b.yil || TUR_SIRA[a.tur] - TUR_SIRA[b.tur]);
 }
 
@@ -197,4 +204,33 @@ export function zamanKarti(id: string, yil: number): Card | null {
     default:
       return null;
   }
+}
+
+/**
+ * Yılda sahnede duran ve kartı olan nesneler (Faz 11 kart denetimi): çizilen hâli olan simge yapılar, ek yapılar,
+ * ayaktaki surlar (eski surlar dahil), her yerleşim sırasının o yılki evresi ve yanan yangın. Kimlikler `zamanKarti`
+ * ile açılır.
+ */
+export function yildakiNesneler(yil: number): string[] {
+  const y = Math.round(yil);
+  const out: string[] = [];
+  for (const yp of YAPILAR) {
+    if (yp.sinif) continue;
+    const i = halAt(yp, y);
+    if (i >= 0 && yp.haller[i].uret) out.push(`yapi:${yp.id}`);
+  }
+  for (const e of EK_YAPILAR) {
+    const c = SAHNE_1453.cards[e.id];
+    if (c && c.period.from <= y) out.push(`ek:${e.id}`);
+  }
+  for (const [k, [from, to]] of Object.entries(SUR_YILLARI)) if (y >= from && (to == null || y < to)) out.push(`sur:${k}`);
+  for (const e of ESKI_SURLAR) if (y >= e.from && y < e.to) out.push(`sur:${e.key}`);
+  for (const s of SIRALAR) {
+    let son: (typeof s.evreler)[number] | null = null;
+    for (const e of s.evreler) if (e.yil <= y) son = e;
+    if (son && son.bolgeler.length) out.push(`evre:${son.id}`);
+  }
+  const { yangin, guc } = yanginGucu(y);
+  if (yangin && guc > 0) out.push(`yangin:${yangin.id}`);
+  return out;
 }

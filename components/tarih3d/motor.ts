@@ -75,7 +75,7 @@ export type OzelKurulum = {
 };
 
 /** Araziye serilen çizgi (belgeselin harita katmanları): enlem/boylam çoklu çizgileri. */
-export type Cizgi = { key: string; lines: readonly (readonly (readonly [number, number])[])[]; color: number; width: number };
+export type Cizgi = { key: string; lines: readonly (readonly (readonly [number, number])[])[]; color: number; width: number; opacity?: number };
 
 export type Isik = 'gunduz' | 'yangin';
 
@@ -881,7 +881,7 @@ export class Motor {
     for (const c of list) {
       if (this.cizgiler.has(c.key)) continue;
       const g = seritGeometry(hf, c.lines, c.width);
-      const mat = new T.MeshBasicNodeMaterial({ color: c.color, transparent: true, opacity: 0.92, depthWrite: false, side: T.DoubleSide });
+      const mat = new T.MeshBasicNodeMaterial({ color: c.color, transparent: true, opacity: c.opacity ?? 0.92, depthWrite: false, side: T.DoubleSide });
       const mesh = new T.Mesh(g, mat);
       mesh.renderOrder = 3;
       this.scene.add(mesh);

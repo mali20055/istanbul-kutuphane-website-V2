@@ -13,7 +13,9 @@ import { aradaPoz, konumdanPoz, pozKonum, receteyePoz, ucusSuresi, viewOffset, t
 import { VARLIKLAR } from '@/lib/tarih3d/varliklar';
 import { sahneBoyu, varlikUrl } from '@/lib/tarih3d/varlik';
 import { CHAPTERS, VIEWS } from '@/lib/tarih/film';
-import { BELGESEL_BOLUM, BELGESEL_RECETE, unproject, yolToLatLon } from '@/lib/tarih3d/belgesel';
+import { BELGESEL_BOLUM, BELGESEL_BOLUMLER, BELGESEL_RECETE, katmanCizgileri, kutuyaKirp, markOf, unproject, yakinSahne, yilKunye, yolToLatLon } from '@/lib/tarih3d/belgesel';
+import { ESKI_SURLAR, surKarti } from '@/lib/tarih3d/zaman';
+import { yildakiNesneler, zamanKarti } from '@/lib/tarih3d/zamanOlay';
 import { buildItems, project, stageOf } from '@/lib/tarih/timeline';
 import { yuzdelik } from '@/components/tarih3d/kalite';
 
@@ -339,18 +341,111 @@ describe('veri sürümleri ve boyut bütçesi (Faz 2)', () => {
   });
 });
 
-describe('belgeselde 3B (Faz 3)', () => {
+describe('belgeselde 3B (Faz 3, Faz 11)', () => {
   const items = buildItems();
-  const geo = JSON.parse(readFileSync('public/tarih/geo.json', 'utf8')) as { layers: Record<string, { d: string }> };
+  const geo = JSON.parse(readFileSync('public/tarih/geo.json', 'utf8')) as { layers: Record<string, { d: string; items?: { label: string; d: string }[] }> };
 
-  test('reçeteler yalnız XI. bölümde ve yalnız harita anlarında', () => {
+  test('reçeteler yalnız 3B bölümlerinde ve yalnız harita anlarında; I–X zaman şehrinde, XI 1453 sahnesinde', () => {
     expect(CHAPTERS.some((c) => c.id === BELGESEL_BOLUM)).toBe(true);
-    for (const id of Object.keys(BELGESEL_RECETE)) {
+    for (const b of BELGESEL_BOLUMLER) expect(CHAPTERS.some((c) => c.id === b), b).toBe(true);
+    for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
       const it = items.find((i) => i.id === id);
       expect(it, id).toBeDefined();
-      expect(it!.chapter?.id, id).toBe(BELGESEL_BOLUM);
+      expect(BELGESEL_BOLUMLER as readonly string[], id).toContain(it!.chapter?.id);
       expect(stageOf(it!).k, id).toBe('harita');
+      if (it!.chapter?.id === BELGESEL_BOLUM) {
+        expect(r.sahne, id).toBe('1453');
+        expect(r.yil, id).toBeUndefined();
+      } else {
+        expect(r.sahne, id).toBe('zaman');
+        expect(Number.isFinite(r.yil), id).toBe(true);
+        // zaman şehrinin ad etiketi yok: adları belgeselin işaretleri verir
+        expect(r.etiketler, id).toBeUndefined();
+        expect(r.gok, id).toBeUndefined();
+      }
     }
+  });
+
+  test('her 3B bölümünün en az bir harita anı maketle; 2B kalan harita anları maketin kutusu dışına bakar', () => {
+    for (const b of BELGESEL_BOLUMLER) expect(items.some((i) => i.chapter?.id === b && BELGESEL_RECETE[i.id]), b).toBe(true);
+    for (const it of items) {
+      if (!(BELGESEL_BOLUMLER as readonly string[]).includes(it.chapter?.id ?? '') || BELGESEL_RECETE[it.id]) continue;
+      const st = stageOf(it);
+      if (st.k !== 'harita') continue;
+      const v = VIEWS[st.view];
+      const [lat, lon] = v.c;
+      const icerde = lat > BOX.lat0 && lat < BOX.lat1 && lon > BOX.lon0 && lon < BOX.lon1;
+      expect(icerde && v.w < 12000, it.id).toBe(false);
+    }
+  });
+
+  test('zaman şehrinin yılı anlatı sırasıyla ilerler, bölümün tarih aralığında kalır', () => {
+    let once = -Infinity;
+    for (const it of items) {
+      const r = BELGESEL_RECETE[it.id];
+      if (!r || r.sahne !== 'zaman') continue;
+      expect(r.yil!, it.id).toBeGreaterThanOrEqual(once);
+      once = r.yil!;
+    }
+    // yıl yazısı: kesin olmayan yıl için yazı; kesin yıllar MÖ/MS
+    expect(yilKunye({ yil: -513 })).toBe('MÖ 513');
+    expect(yilKunye({ yil: 1204 })).toBe('1204');
+    expect(yilKunye({ yil: -6000, yilYazi: 'MÖ 6000 dolayı' })).toBe('MÖ 6000 dolayı');
+    expect(yilKunye(BELGESEL_RECETE.ordular)).toBe('626 – 941');
+  });
+
+  test('takılacak sahne en yakın reçeteninki; eşitlikte öndeki', () => {
+    const ids = items.map((i) => i.id);
+    const x = ids.indexOf('stin-poli');
+    const xi = ids.indexOf('bolum-fetih');
+    expect(yakinSahne(ids, x)).toBe('zaman');
+    expect(yakinSahne(ids, xi)).toBe('1453');
+    // X ile XI arasındaki boşlukta: hangisi yakınsa; eşitse ileri
+    const ara = ids.slice(x + 1, xi);
+    expect(yakinSahne(ids, ids.indexOf('yenikapi-koy'))).toBe('zaman');
+    expect(yakinSahne(['a', 'stin-poli', 'b', 'bolum-fetih'], 2)).toBe('1453');
+    expect(yakinSahne(['a', 'b'], 0)).toBeNull();
+    expect(ara.every((id) => !BELGESEL_RECETE[id])).toBe(true);
+  });
+
+  test('kart denetimi: zaman anlarında sahnede duran her nesnenin kanıtlı kartı var', () => {
+    const sayac: Record<string, number> = {};
+    for (const it of items) {
+      const r = BELGESEL_RECETE[it.id];
+      if (!r || r.sahne !== 'zaman') continue;
+      const n = yildakiNesneler(r.yil!);
+      for (const id of n) {
+        const c = zamanKarti(id, r.yil!);
+        expect(c, `${it.id}: ${id}`).not.toBeNull();
+        expect(c!.claims.length, `${it.id}: ${id}`).toBeGreaterThan(0);
+        for (const cl of c!.claims) expect(EVIDENCE_ORDER, `${it.id}: ${id}`).toContain(cl.level);
+      }
+      const b = it.chapter!.id;
+      sayac[b] = Math.max(sayac[b] ?? 0, n.length);
+    }
+    // I. bölümde şehir yok (yalnız Neolitik kıyı çizgisi); II'den itibaren yerleşim, V'ten itibaren sur, VI'dan simge yapı
+    expect(sayac['tarih-oncesi']).toBe(0);
+    expect(sayac.byzantion).toBeGreaterThanOrEqual(2);
+    expect(sayac.roma).toBeGreaterThanOrEqual(4);
+    for (const b of ['nova-roma', 'justinianus', 'kusatmalar', 'latinler', 'galata']) expect(sayac[b], b).toBeGreaterThanOrEqual(5);
+  });
+
+  test('eski surlar: kaynak yılları, anakronizm yok', () => {
+    const y = Object.fromEntries(ESKI_SURLAR.map((e) => [e.key, e]));
+    expect(y.akropol.to).toBe(196); // Cassius Dio: Severus kuşatmadan sonra yıktırdı
+    expect(y.severus.from).toBeGreaterThan(196);
+    expect(y.konstantin.from).toBe(324);
+    expect(y.konstantin.to).toBe(867); // Kedrenos: Exokionion'da depremde çöktü
+    for (const e of ESKI_SURLAR) {
+      expect(e.kart.claims.some((c) => c.aspect === 'yer'), e.key).toBe(true);
+      expect(surKarti(e.key)?.id, e.key).toBe(`sur:${e.key}`);
+      for (const [lat, lon] of e.hat) {
+        expect(lat > BOX.lat0 && lat < BOX.lat1 && lon > BOX.lon0 && lon < BOX.lon1, e.key).toBe(true);
+      }
+    }
+    expect(yildakiNesneler(150)).toContain('sur:akropol');
+    expect(yildakiNesneler(250)).not.toContain('sur:akropol');
+    expect(yildakiNesneler(1000)).not.toContain('sur:konstantin');
   });
 
   test('reçetenin görünümü anın haritasıyla aynı, kamera açıları makul', () => {
@@ -365,14 +460,61 @@ describe('belgeselde 3B (Faz 3)', () => {
     }
   });
 
-  test('etiketler sahnede, çizgiler haritada var; çizilen çizgi serilenler arasında', () => {
+  test('etiketler sahnede, işaretler kutuda, çizgiler haritada var; çizilen çizgi serilenler arasında', () => {
     for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
-      const sahne = SAHNELER[r.sahne];
-      expect(sahne, id).toBeDefined();
-      for (const e of r.etiketler ?? []) expect(sahne.labels.some((l) => l.card === e), `${id}: ${e}`).toBe(true);
+      if (r.sahne === '1453') {
+        const sahne = SAHNELER[r.sahne];
+        expect(sahne, id).toBeDefined();
+        for (const e of r.etiketler ?? []) expect(sahne.labels.some((l) => l.card === e), `${id}: ${e}`).toBe(true);
+      }
+      for (const m of r.marks ?? []) {
+        const [lat, lon] = markOf(m).ll;
+        expect(lat > BOX.lat0 && lat < BOX.lat1 && lon > BOX.lon0 && lon < BOX.lon1, `${id}: ${m}`).toBe(true);
+      }
       for (const c of r.cizgiler ?? []) expect(geo.layers[c], `${id}: ${c}`).toBeDefined();
       for (const d of r.draw ?? []) expect(r.cizgiler, `${id}: ${d}`).toContain(d);
     }
+  });
+
+  test('serilen her çizginin kutuda bir parçası var; kırpılan çizgi kutunun içinde', () => {
+    const kullanilan = new Set(Object.values(BELGESEL_RECETE).flatMap((r) => r.cizgiler ?? []));
+    for (const k of kullanilan) {
+      const { lines, uclar } = katmanCizgileri(geo.layers[k]);
+      expect(lines.length, k).toBeGreaterThan(0);
+      for (const line of lines)
+        for (const [lat, lon] of line) {
+          expect(lat, k).toBeGreaterThanOrEqual(BOX.lat0 - 1e-9);
+          expect(lat, k).toBeLessThanOrEqual(BOX.lat1 + 1e-9);
+          expect(lon, k).toBeGreaterThanOrEqual(BOX.lon0 - 1e-9);
+          expect(lon, k).toBeLessThanOrEqual(BOX.lon1 + 1e-9);
+        }
+      if (k === 'ordular') expect(uclar.map((u) => u.label)).toEqual(['626 Avarlar', '626 Persler', '674 · 717 Araplar', '860 Ruslar', '813 Bulgarlar']);
+    }
+    // kırpma: dışarı çıkıp giren çizgi iki parça olur, kenarda biter
+    const kutu = { lat0: 0, lat1: 1, lon0: 0, lon1: 1 };
+    const p = kutuyaKirp(
+      [
+        [
+          [0.5, -1],
+          [0.5, 0.5],
+          [0.5, 2],
+          [0.2, 2],
+          [0.2, 0.5],
+        ],
+      ],
+      kutu,
+    );
+    expect(p).toEqual([
+      [
+        [0.5, 0],
+        [0.5, 0.5],
+        [0.5, 1],
+      ],
+      [
+        [0.2, 1],
+        [0.2, 0.5],
+      ],
+    ]);
   });
 
   test('ters izdüşüm', () => {

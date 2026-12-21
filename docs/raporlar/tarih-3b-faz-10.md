@@ -1,6 +1,6 @@
 ## Tarih 3B — Faz 10 raporu: gök ve ışık
 
-Tarih: 22 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-71 · Önceki teslimat: `docs/raporlar/tarih-3b-faz-9.md`
+Tarih: 21 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-71 · Önceki teslimat: `docs/raporlar/tarih-3b-faz-9.md`
 
 ### 1. Özet
 

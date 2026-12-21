@@ -57,6 +57,12 @@ export const ZAMAN_KAYNAKLARI: Record<string, SourceRef> = {
     title: 'Sitenin araştırması: Cumhuriyet dönemi, 1950’lerden sonra apartmanlaşma ve sur dışına yayılma (docs/tarih-3b/arastirma/05)',
     date: '2026',
   },
+  aTarih: {
+    id: 'aTarih',
+    kind: 'modern araştırma',
+    title: 'Sitenin araştırması: İstanbul tarihi, sur hatlarının tarifi ve koordinatları (Patria, Zosimos, Janin; docs/arastirma/istanbul-tarihi.md)',
+    date: '2026',
+  },
   wpByzantion: wp('wpByzantion', 'Byzantium', 'Byzantium'),
   wpKalkhedon: wp('wpKalkhedon', 'Chalcedon', 'Chalcedon'),
   wpSurlar: wp('wpSurlar', 'Walls of Constantinople', 'Walls_of_Constantinople'),
@@ -225,14 +231,17 @@ const yarimada = (d: number, k: number, b: number, g: number): EvreBolge[] => [
 const SARAYBURNU = { lat: 41.0125, lon: 28.9845 };
 
 /**
- * Konstantin surunun yaklaşık izi (Haliç'te Unkapanı yakınından Marmara'da Davutpaşa'ya; temsilî, surdan iz yok).
- * 330–413 arasında şehir bunun doğusundaydı.
+ * Konstantin surunun yaklaşık izi (Haliç'te Aziz Antonios civarından Marmara'da Davutpaşa–Samatya arasına; araştırmadaki
+ * tarifin koordinatları, şematik). 330–413 arasında şehir bunun doğusundaydı. Faz 11'de 3B sur da aynı hattan.
  */
 export const KONSTANTIN_SURU: readonly (readonly [number, number])[] = [
-  [41.0255, 28.9595],
-  [41.017, 28.944],
-  [41.004, 28.939],
-  [40.999, 28.9365],
+  [41.0283, 28.9563],
+  [41.0258, 28.9528],
+  [41.0197, 28.9468],
+  [41.015, 28.942],
+  [41.0103, 28.9385],
+  [41.005, 28.937],
+  [41.0003, 28.9362],
 ];
 
 /** 1453 sahnesinin seyrek kümeleri (sahne1453.ts) evlerin yarısıyla: geç Bizans. */
@@ -995,6 +1004,131 @@ export function ekYapiKarti(id: string): Card | null {
   return { ...c, id: `ek:${id}`, period: { from: c.period.from, to: ZAMAN_SON }, summary: `${c.summary} ${e.not}` };
 }
 
+/**
+ * Bugün izi olmayan eski surlar (Faz 11, K-72): hat araştırmadaki tarifin koordinatları (şematik), yıllar kaynaktan.
+ * 1453 sahnesinin çizgilerinde yoklar; zaman şehri bunları kendi hattından kurar.
+ */
+export type EskiSur = {
+  key: 'akropol' | 'severus' | 'konstantin';
+  ad: string;
+  from: number;
+  /** Yıkıldığı ya da ortadan kalktığı yıl (bilinmiyorsa şemanın kaldırdığı yıl; kart söyler). */
+  to: number;
+  /** Zaman listesinde sonunun adı. */
+  sonAd: string;
+  hat: readonly (readonly [number, number])[];
+  /** Duvar yüksekliği ve kalınlığı (m), kule aralığı. */
+  h: number;
+  t: number;
+  every: number;
+  kart: Card;
+};
+
+const ESKI_SUR_YER: Claim = {
+  aspect: 'yer',
+  level: 'temsilî',
+  sources: ['aTarih', 'wpSurlar'],
+  why: 'Bugün izi yok; hat kaynaklardaki tarife göre şematik çizildi.',
+};
+
+export const ESKI_SURLAR: readonly EskiSur[] = [
+  {
+    key: 'akropol',
+    ad: 'Byzantion’un akropol suru',
+    from: -479,
+    to: 196,
+    sonAd: 'Severus akropol surunu yıktırdı',
+    hat: [
+      [41.0158, 28.9772],
+      [41.011, 28.979],
+      [41.0085, 28.9805],
+      [41.006, 28.984],
+      [41.008, 28.9872],
+    ],
+    h: 8,
+    t: 3,
+    every: 40,
+    kart: {
+      id: 'sur:akropol',
+      name: 'Byzantion’un akropol suru',
+      period: { from: -479, to: 196 },
+      state: 'bakımlı',
+      summary:
+        'Patria’ya göre 27 kuleli, en az iki kara kapılı küçük sur. Patria onu Byzas’a bağlar; Janin MÖ 479’dan sonraki Pausanias dönemine ait olduğunu düşünür. Severus 196’da şehri alınca surları yıktırdı.',
+      claims: [
+        ESKI_SUR_YER,
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpSurlar'], why: 'Bilinmiyor; 8 m çizildi.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpSurlar'], why: '27 kule Patria’dan; kule biçimi bilinmiyor. Yapım yılı tartışmalı (Byzas ya da Pausanias sonrası); yıkım 196 sonrası (Cassius Dio).' },
+      ],
+      origin: { method: 'kuralla', tool: 'lib/tarih3d/zamanUret.ts' },
+    },
+  },
+  {
+    key: 'severus',
+    ad: 'Severus suru',
+    from: 200,
+    to: 330,
+    sonAd: 'Severus suru içeride kaldı (sonu bilinmiyor)',
+    hat: [
+      [41.017, 28.9725],
+      [41.011, 28.9705],
+      [41.006, 28.9712],
+      [41.004, 28.9735],
+      [41.003, 28.976],
+    ],
+    h: 9,
+    t: 3.5,
+    every: 45,
+    kart: {
+      id: 'sur:severus',
+      name: 'Severus suru',
+      period: { from: 200, to: 330 },
+      state: 'bakımlı',
+      summary:
+        'Severus şehri yeniden kurarken eskisinin 300–400 m batısına yeni bir sur yaptırdı (Zosimos’un tarifi). Ne zaman yıkıldığı bilinmiyor; Konstantin’in suru şehri batıya taşıyınca içeride kaldı. Şema onu 330’dan sonra çizmez.',
+      claims: [
+        ESKI_SUR_YER,
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpSurlar'], why: 'Bilinmiyor; 9 m çizildi.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpSurlar'], why: 'Zosimos yalnız yolunu tarif eder; kuleler bilinmiyor. Yapım ≈200; sonu bilinmiyor, şema 330’dan sonra çizmez.' },
+      ],
+      origin: { method: 'kuralla', tool: 'lib/tarih3d/zamanUret.ts' },
+    },
+  },
+  {
+    key: 'konstantin',
+    ad: 'Konstantin suru',
+    from: 324,
+    to: 867,
+    sonAd: 'Konstantin suru depremde yıkıldı (Kedrenos)',
+    hat: [
+      [41.0283, 28.9563],
+      [41.0258, 28.9528],
+      [41.0197, 28.9468],
+      [41.015, 28.942],
+      [41.0103, 28.9385],
+      [41.005, 28.937],
+      [41.0003, 28.9362],
+    ],
+    h: 10,
+    t: 4,
+    every: 55,
+    kart: {
+      id: 'sur:konstantin',
+      name: 'Konstantin suru',
+      period: { from: 324, to: 867 },
+      state: 'bakımlı',
+      summary:
+        '324’te başladı, oğlu II. Constantius döneminde bitti. Theodosius surlarından sonra ikinci hat olarak kaldı; büyük bölümü 9. yüzyıla dek ayaktaydı. Kedrenos, Exokionion’daki surun 867 depreminde yıkıldığını yazar; sonrasında yalnız izleri kaldı.',
+      claims: [
+        { ...ESKI_SUR_YER, why: 'Bugün neredeyse izi yok (2018’de Yenikapı’da temelinden bir parça çıktı); hat tarife göre şematik.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpSurlar'], why: 'Bilinmiyor; Theodosius surundan alçak, 10 m çizildi.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpSurlar'], why: 'Kule aralığı bilinmiyor. Başlangıç 324, 867 depremi Kedrenos’ta; şema 867’den sonra çizmez (izleri çizilmedi).' },
+      ],
+      origin: { method: 'kuralla', tool: 'lib/tarih3d/zamanUret.ts' },
+    },
+  },
+];
+
 /** Sur hatları: çizgi anahtarı → 1453 kartı ve ayakta olduğu yıllar (katmanlar.ts SUR_YILLARI). */
 export const SUR_KARTI: Record<string, string> = {
   kara_ic: 'karasurlari',
@@ -1005,6 +1139,8 @@ export const SUR_KARTI: Record<string, string> = {
 };
 
 export function surKarti(key: string): Card | null {
+  const e = ESKI_SURLAR.find((x) => x.key === key);
+  if (e) return e.kart;
   const c = SAHNE_1453.cards[SUR_KARTI[key]];
   const y = SUR_YILLARI[key];
   if (!c || !y) return null;
