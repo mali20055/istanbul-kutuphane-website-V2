@@ -13,12 +13,14 @@ import { pickPlace, setEra, useAtlas } from '@/components/tarih/atlas-store';
 import { bugunAtifi } from '@/lib/tarih3d/bugun';
 import { GEZ_DONEMLERI, YER_YARICAP, donemYerleri, gezAra, gezYeri, haritaKonum, haritadanXZ, tusEylemi, type GezEylem } from '@/lib/tarih3d/gez';
 import { gecisSuresi, ZAMAN_KAYNAKLARI } from '@/lib/tarih3d/zaman';
-import { zamanKarti } from '@/lib/tarih3d/zamanOlay';
+import { yildakiNesneler, zamanKarti } from '@/lib/tarih3d/zamanOlay';
+import { kanitListesi } from '@/lib/tarih3d/kanitKatmani';
 import { HAL_KAYNAKLARI } from '@/lib/tarih3d/haller';
 import { SAHNE_1453 } from '@/lib/tarih3d/sahne1453';
 import { varlikUrl } from '@/lib/tarih3d/varlik';
 import { SEVIYELER, okuSeviye, tahminEt } from './kalite';
 import { KaynakKarti } from './parcalar';
+import { KanitDugmesi, KanitLejanti, useKanit } from './KanitKatmani';
 import { GokSecimi, useGok } from './GokSecimi';
 import type { GokKip } from '@/lib/tarih3d/gokIsik';
 import { filmRead } from '@/components/tarih/fonts';
@@ -67,6 +69,8 @@ export function Gez({ onClose, onJump }: Props) {
   const baslik = useRef<HTMLHeadingElement>(null);
   const panel = useRef<HTMLElement>(null);
   const alt = useRef<HTMLDivElement>(null);
+  const kanitPanel = useRef<HTMLElement>(null);
+  const kanitDugme = useRef<HTMLDivElement>(null);
   const isaret = useRef<SVGGElement>(null);
   const motor = useRef<Motor | null>(null);
   const sahne = useRef<ZamanSahne | null>(null);
@@ -91,6 +95,9 @@ export function Gez({ onClose, onJump }: Props) {
   const hazir = durum.phase === 'hazir';
   const [gokKip, setGokKip] = useState<GokKip>('maket');
   const gok = useGok(motor, hazir, yil, gokKip);
+  const kanit = useKanit(motor, hazir, azalt, false);
+  const kanitYili = Math.round(yil);
+  const kanitL = useMemo(() => (kanit.acik ? kanitListesi(yildakiNesneler(kanitYili), (id) => zamanKarti(id, kanitYili)) : null), [kanit.acik, kanitYili]);
 
   const donem = eraOf(era);
   const gd = GEZ_DONEMLERI[era];
@@ -232,14 +239,14 @@ export function Gez({ onClose, onJump }: Props) {
       if (!r || !pr) return;
       const yan = pr.height > r.height * 0.6; // masaüstü: panel solda
       m.setSafe(yan ? { x: pr.right - r.left, y: 0, w: r.right - pr.right, h: r.height } : { x: 0, y: 0, w: r.width, h: pr.top - r.top });
-      m.setBlockers([panel.current, alt.current]);
+      m.setBlockers([panel.current, alt.current, kanitDugme.current, kanitPanel.current]);
     };
     hesap();
     const ro = new ResizeObserver(hesap);
     if (panel.current) ro.observe(panel.current);
     if (kok.current) ro.observe(kok.current);
     return () => ro.disconnect();
-  }, [hazir, kumanda]);
+  }, [hazir, kumanda, kanit.acik]);
 
   // Dokunmatik ekranda bir kez ipucu
   const ipucu = hazir && dokunmatik && !ipucuBitti;
@@ -250,6 +257,7 @@ export function Gez({ onClose, onJump }: Props) {
   }, [hazir, dokunmatik]);
 
   const adim = useCallback((e: GezEylem) => motor.current?.adim(e), []);
+  const kanitDegis = kanit.degis;
   // İğnenin öğesi motora bir kez bildirilir (her çizimde yeniden bağlanırsa motor ölçüsünü her karede yeniden alır)
   const igneKaydet = useCallback((id: string, el: HTMLElement | null) => {
     pinEls.current.set(id, el);
@@ -272,6 +280,11 @@ export function Gez({ onClose, onJump }: Props) {
         return;
       }
       if ((icinde && t!.closest('input, textarea, select')) || e.altKey || e.ctrlKey || e.metaKey) return;
+      if ((e.key === 'k' || e.key === 'K') && hazir) {
+        e.preventDefault();
+        kanitDegis();
+        return;
+      }
       const a = tusEylemi(e.key);
       if (!a || !hazir) return;
       e.preventDefault();
@@ -279,7 +292,7 @@ export function Gez({ onClose, onJump }: Props) {
     };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [hazir, kart, onClose, adim]);
+  }, [hazir, kart, onClose, adim, kanitDegis]);
 
   // Yer seçilince odak yerin başlığına; listeye dönünce dönemin başlığına (basılan düğme kaybolur, odak düşmesin)
   const yerBaslik = useRef<HTMLHeadingElement>(null);
@@ -416,7 +429,7 @@ export function Gez({ onClose, onJump }: Props) {
             </>
           )}
         </div>
-        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler, gemiler, insanlar ve martılar temsilî. Yapıya dokununca kaynak kartı açılır.{bugunAtifi(yil) ? ' Bugünkü binaların izleri © OpenStreetMap katkıcıları (ODbL).' : ''}</p>
+        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler, gemiler, insanlar ve martılar temsilî. Yapıya dokununca kaynak kartı açılır.{kanit.acik ? ' Kanıt katmanı açık: renk ve desen neyin bilindiğini gösterir.' : ''}{bugunAtifi(yil) ? ' Bugünkü binaların izleri © OpenStreetMap katkıcıları (ODbL).' : ''}</p>
       </aside>
 
       <div ref={alt} className="gz-alt" data-kumanda={kumanda || undefined} hidden={durum.phase === 'hata'}>
@@ -446,6 +459,11 @@ export function Gez({ onClose, onJump }: Props) {
           <span>Düğmeler</span>
         </button>
       </div>
+
+      <div ref={kanitDugme} className="gz-kanit-ac" hidden={durum.phase === 'hata'}>
+        <KanitDugmesi acik={kanit.acik} onDegis={kanit.degis} disabled={!hazir} />
+      </div>
+      {kanit.acik && durum.phase !== 'hata' ? <KanitLejanti ref={kanitPanel} liste={kanitL} onSec={setKart} sinif="gz-kanit" /> : null}
 
       <button type="button" className="gz-kapat" onClick={onClose} aria-label="Şehirde gezi kapat">
         <X aria-hidden className="h-5 w-5" />

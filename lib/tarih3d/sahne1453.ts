@@ -94,6 +94,13 @@ export const SOURCES: Record<string, SourceRef> = {
     title: 'Nikolaos Mesarites, Havariyun kilisesinin tarifi (beş kubbeli haç plan); yapı 1461’de yıkıldı, ölçülü çizimi yok',
     date: '~1200',
   },
+  wpHavariyun: {
+    id: 'wpHavariyun',
+    kind: 'modern araştırma',
+    title: 'Vikipedi (İngilizce): Church of the Holy Apostles',
+    date: '2026',
+    url: 'https://en.wikipedia.org/wiki/Church_of_the_Holy_Apostles',
+  },
 };
 
 const ORIGIN_KIT = { method: 'elle', tool: 'lib/tarih3d/kit.ts' } as const;
@@ -229,6 +236,18 @@ export const CARDS: Record<string, Card> = {
       { aspect: 'yer', level: 'belgeli', sources: ['a08'], why: 'Fatih Camii’nin yerinde.' },
       { aspect: 'biçim', level: 'bilinmiyor', sources: ['mesarites'], why: 'Beş kubbeli haç plan tariften; ölçü ve görünüş yok. Hayalet olarak gösteriliyor.' },
     ],
+    tartisma: {
+      soru: 'Kilise nasıl görünüyordu?',
+      gorusler: [
+        { ad: 'Tarif', ozet: 'Mesarites (~1200) haç planlı, beş kubbeli bir kilise anlatır; ölçü vermez, çizimi yok.', sources: ['mesarites'] },
+        {
+          ad: 'Benzerleri',
+          ozet: 'Efes’teki Aziz Yuhanna Bazilikası ve Venedik’teki San Marco’nun bu kiliseyi örnek aldığı düşünülür; ama kubbelerin yüksekliği ve cephesi bilinmiyor.',
+          sources: ['wpHavariyun'],
+        },
+      ],
+      secim: 'Biçimi çizmedik: yerini ve kabaca kütlesini hayalet olarak gösteriyoruz.',
+    },
     origin: ORIGIN_KIT,
   },
   tekfur: {

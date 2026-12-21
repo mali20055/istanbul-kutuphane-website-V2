@@ -5,7 +5,7 @@
 // duman ve yürüyüş köşe gölgelendiricide. Kare sınırı seviyeden (Hafif 30 fps). Hareket azaltmada döngü kurulmaz:
 // sahne “donmuş fotoğraf” olur (her şey yerinde, kımıldamaz). Gölge düşürmezler (gölge haritası donuk kalır).
 import * as T from 'three/webgpu';
-import { abs, attribute, float, fract, instanceIndex, normalView, positionLocal, select, sin, smoothstep, uniform, vec3 } from 'three/tsl';
+import { abs, attribute, float, fract, instanceIndex, mix, normalView, positionLocal, select, sin, smoothstep, uniform, vec3, vertexColor } from 'three/tsl';
 import * as K from '@/lib/tarih3d/kit';
 import { renkle } from '@/lib/tarih3d/uret';
 import {
@@ -42,6 +42,10 @@ import { dumanGeo, izGeo, martiGeo, ucgenSayisi, yayaGeo } from '@/lib/tarih3d/c
 import type { Heightfield } from '@/lib/tarih3d/geo';
 import { yuzdelik, type Seviye } from './kalite';
 import type { Motor } from './motor';
+import { kanitBoyasi, kanitla } from './kanitBoya';
+
+/** Canlıların kanıt düzeyi: temsilî (kanitNo('temsilî')). */
+const TEMSILI = 3;
 
 /** Ayakta ev: kararlı kimlik, merkez (zemin), y dönmesi, cephe ve derinlik (m), çatı tepesi (zeminden m). */
 export type EvGezici = (x: number, z: number, r: number, cb: (id: number, x: number, y: number, z: number, ry: number, w: number, d: number, h: number) => void) => void;
@@ -193,7 +197,9 @@ export class Canlilik {
 
     // --- gemiler: tür başına bir ağ; kürek uçları iner kalkar, gövde hafifçe yükselip alçalır; dümen suyu yalnız
     // yolda (iskelede bekleyen geminin izi suyun altına iner, kürekleri durur)
-    const gemiMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    const gemiMat = new T.MeshLambertNodeMaterial();
+    // kanıt katmanında (Faz 14) canlılar temsilîdir: gemi, martı, yaya, duman
+    kanitla(gemiMat, float(TEMSILI), vertexColor().rgb, o.motor.kanit);
     const faz = instanceIndex.toFloat().mul(1.731);
     const kurek = attribute('kurek', 'float');
     const yolda = attribute('gyol', 'float');
@@ -221,7 +227,8 @@ export class Canlilik {
     // --- martılar: daire çizer, kanat uçları çırpar; arada süzülür
     this.kuslar = kusPlani(this.siklik);
     this.kusGeo = martiGeo();
-    const kusMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    const kusMat = new T.MeshLambertNodeMaterial();
+    kanitla(kusMat, float(TEMSILI), vertexColor().rgb, o.motor.kanit);
     const kf = instanceIndex.toFloat().mul(2.39);
     const suzul = smoothstep(-0.2, 0.6, sin(t.mul(0.55).add(kf.mul(0.37))));
     kusMat.positionNode = positionLocal.add(vec3(0, attribute('kanat', 'float').mul(sin(t.mul(10).add(kf))).mul(suzul).mul(0.38 * KUS_OLCEK), 0));
@@ -256,7 +263,7 @@ export class Canlilik {
     const kenar = smoothstep(0.05, 0.85, abs(normalView.z));
     dumanMat.opacityNode = float(1).sub(yas).mul(smoothstep(0, 0.12, yas)).mul(kenar).mul(0.5);
     // ışıksız olduğu için gök kararınca (Faz 10) kendisi kararır: gece açık gri parlamasın
-    dumanMat.colorNode = vec3(0xd6 / 255, 0xd0 / 255, 0xc6 / 255).mul(float(1).sub(o.motor.gece.mul(0.78)));
+    dumanMat.colorNode = mix(vec3(0xd6 / 255, 0xd0 / 255, 0xc6 / 255).mul(float(1).sub(o.motor.gece.mul(0.78))), kanitBoyasi(float(TEMSILI)), o.motor.kanit);
     this.malzemeler.push(dumanMat);
     this.dumanMesh = new T.InstancedMesh(this.dumanGeo, dumanMat, n);
     this.dumanMesh.count = 0;
@@ -281,7 +288,12 @@ export class Canlilik {
     this.yayaMat = new T.MeshLambertNodeMaterial();
     this.yayaMat.positionNode = positionLocal.add(vec3(yy.x.mul(kay), attribute('yegim', 'float').mul(yol), yy.y.mul(kay)));
     const p = attribute('parca', 'float');
-    this.yayaMat.colorNode = select(p.lessThan(0.5), attribute('yrenk', 'vec3'), select(p.lessThan(1.5), attribute('ybas', 'vec3'), select(p.lessThan(2.5), vec3(TEN.r, TEN.g, TEN.b), vec3(ALT.r, ALT.g, ALT.b))));
+    kanitla(
+      this.yayaMat,
+      float(TEMSILI),
+      select(p.lessThan(0.5), attribute('yrenk', 'vec3'), select(p.lessThan(1.5), attribute('ybas', 'vec3'), select(p.lessThan(2.5), vec3(TEN.r, TEN.g, TEN.b), vec3(ALT.r, ALT.g, ALT.b)))),
+      o.motor.kanit,
+    );
     this.malzemeler.push(this.yayaMat);
 
     (o.root ?? o.motor.scene).add(this.root);

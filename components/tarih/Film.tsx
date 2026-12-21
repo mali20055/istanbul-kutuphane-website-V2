@@ -14,6 +14,7 @@ import { OpeningBackdrop, Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
 import { FilmMusic, readMusicPref, writeMusicPref } from './music';
+import { kanitDurum, useKanitDurum } from '@/components/tarih3d/kanitDurum';
 import { filmRead, warmFilmFont } from './fonts';
 import './film.css';
 
@@ -56,6 +57,7 @@ export function Film() {
   const [sheet, setSheet] = useState(false);
   // Sayfa sunucuda çizilir (K-39): tarayıcıya özgü değerler ilk çizimden sonra okunur (uyuşmazlık olmasın)
   const [saveData, setSaveData] = useState(false);
+  const kanit = useKanitDurum();
   const [musicOn, setMusicOn] = useState(false);
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- tarayıcı ayarları ilk çizimden sonra okunur */
@@ -539,6 +541,13 @@ export function Film() {
           e.preventDefault();
           toggleMusic();
           break;
+        case 'k':
+        case 'K':
+          // kanıt katmanı: yalnız 3B maket görünürken
+          if (!kanitDurum.oku().gorunur) return;
+          e.preventDefault();
+          kanitDurum.degis();
+          break;
         case 'Escape':
           if (sinema) exitSinema();
           else if (modeRef.current === 'playing') setMode('paused');
@@ -703,6 +712,8 @@ export function Film() {
         onSinema={toggleSinema}
         music={musicOn}
         onMusic={toggleMusic}
+        kanit={kanit.gorunur ? kanit.acik : null}
+        onKanit={kanitDurum.degis}
         onChapters={() => setSheet(true)}
       />
       <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} />

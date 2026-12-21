@@ -171,6 +171,16 @@ export function izKarti(iz: Iz): Card | null {
   };
 }
 
+/** Zaman şehrindeki bir simge yapı hâlinin kartı (`yapi:<id>` hâl sırasıyla, `ek:<id>`): kanıt katmanının düzeyi. */
+export function yapiHalKarti(id: string, hal: number): Card | null {
+  const i = id.indexOf(':');
+  const [tur, ad] = [id.slice(0, i), id.slice(i + 1)];
+  if (tur === 'ek') return ekYapiKarti(ad);
+  if (tur !== 'yapi') return null;
+  const y = yapiAl(ad);
+  return y && y.haller[hal] ? halKarti(y, hal) : null;
+}
+
 /**
  * Sahnede dokunulan nesnenin (ya da listedeki olayın) yıldaki kartı. Yapının o yılda hâli yoksa null (yapı henüz
  * yok ya da yıkıldı). Tanınmayan kimlik null.
@@ -230,6 +240,8 @@ export function yildakiNesneler(yil: number): string[] {
   }
   for (const [k, [from, to]] of Object.entries(SUR_YILLARI)) if (y >= from && (to == null || y < to)) out.push(`sur:${k}`);
   for (const e of ESKI_SURLAR) if (y >= e.from && y < e.to) out.push(`sur:${e.key}`);
+  // kayıp yapıların izleri (altın kontur; kanıt katmanında “bilinmiyor”: biçimi değil yalnız yeri ve büyüklüğü)
+  for (const iz of IZLER) if (y >= iz.from && y <= iz.to && izKarti(iz)) out.push(`iz:${iz.id}`);
   for (const s of SIRALAR) {
     let son: (typeof s.evreler)[number] | null = null;
     for (const e of s.evreler) if (e.yil <= y) son = e;

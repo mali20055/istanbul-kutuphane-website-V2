@@ -476,3 +476,56 @@
   background: var(--t3-gold);
   color: #1b130b;
 }
+
+/* Kanıt katmanı (Faz 14, K-75): düğme kapatma düğmesinin solunda, lejant altında */
+.gz-kanit-ac {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 60px;
+}
+.gz-kanit-ac .t3-btn {
+  background: rgb(14 10 7 / 0.85);
+}
+.gz .gz-kanit {
+  top: 62px;
+}
+@media (max-width: 899px) {
+  /* Telefonda sağ sütun küçük harita ve “Düğmeler”in: lejant onun solunda, panelin üstündeki sahne alanında kalır. */
+  .gz .gz-kanit {
+    left: 10px;
+    right: 128px;
+    width: auto;
+    max-height: calc(54dvh - 74px);
+    padding: 8px 10px;
+  }
+  .gz .gz-kanit .t3-kanit-lejant {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .gz .gz-kanit.t3-kanit > * {
+    grid-column: 1 / -1; /* dar: liste ile bağlantı alt alta */
+  }
+  .gz .gz-kanit .t3-kanit-baslik {
+    margin-bottom: 4px;
+  }
+  .gz .gz-kanit .t3-kanit-liste {
+    margin-top: 4px;
+    padding-top: 0;
+  }
+  .gz .gz-kanit .t3-kanit-link {
+    margin-top: 0;
+  }
+}
+@media (min-width: 900px) {
+  .gz-kanit-ac {
+    top: 12px;
+    right: 64px;
+  }
+  .gz .gz-kanit {
+    left: auto;
+    right: 12px;
+    width: 280px;
+    max-height: calc(100% - 330px);
+  }
+}

@@ -427,6 +427,15 @@
   color: var(--t3-ink-2);
   font-size: 14px;
 }
+.t3-kurulus {
+  margin-top: 4px;
+  color: var(--t3-ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.t3-kurulus b {
+  color: var(--t3-ink);
+}
 .t3-summary {
   margin-top: 8px;
   font-family: var(--font-serif);
@@ -1213,4 +1222,196 @@
 }
 .t3-gok-hesap p {
   font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ kanıt katmanı (Faz 14, K-75) */
+.t3-kanit {
+  position: absolute;
+  top: 62px;
+  right: 10px;
+  z-index: 3;
+  width: min(272px, calc(100% - 20px));
+  max-height: calc(100% - 180px);
+  overflow: auto;
+  padding: 10px 12px 10px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--t3-line);
+  background: rgb(20 14 10 / 0.92);
+  font-size: 14px;
+  color: var(--t3-ink-2);
+}
+.t3-kanit-baslik {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t3-gold);
+}
+.t3-kanit-lejant {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t3-kanit-lejant li {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  color: var(--t3-ink);
+}
+.t3-kanit-lejant small {
+  font-variant-numeric: tabular-nums;
+  color: var(--t3-muted);
+}
+.t3-kanit-liste {
+  margin-top: 8px;
+  border-top: 1px solid var(--t3-line);
+  padding-top: 6px;
+}
+.t3-kanit-liste summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--t3-ink);
+}
+.t3-kanit-liste ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t3-kanit-liste button,
+.t3-kanit-satir {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--t3-ink);
+}
+.t3-kanit-liste button:hover {
+  background: rgb(217 174 72 / 0.1);
+}
+.t3-kanit-liste small {
+  display: block;
+  font-size: 12px;
+  color: var(--t3-muted);
+}
+.t3-kanit-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--t3-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.t3-etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+.t3-tartisma {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--t3-gold);
+  background: rgb(217 174 72 / 0.06);
+  border-radius: 0 8px 8px 0;
+}
+.t3-tartisma h3 {
+  margin: 0 0 6px;
+}
+.t3-tartisma ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+.t3-tartisma p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  /* Telefonda lejant tam genişlik ve sıkı: düzeyler iki sütun, liste ile “nasıl yapıldı” tek satır (liste açılınca
+     alt alta). Yeri sayfaya göre: zamanda kamera düğmelerinin altı, 1453'te alttaki düğme sırasının üstü. */
+  .t3-kanit {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    padding: 8px 10px 4px;
+    max-height: calc(100% - 260px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: start;
+  }
+  .t3-kanit > .t3-kanit-baslik,
+  .t3-kanit > .t3-kanit-lejant,
+  .t3-kanit:has(.t3-kanit-liste[open]) > * {
+    grid-column: 1 / -1;
+  }
+  .t3-kanit-lejant {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--t3-line);
+  }
+  .t3-kanit-lejant li {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .t3-kanit-liste {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .t3-kanit-link {
+    margin-top: 0;
+  }
+  .t3-kanit-zaman {
+    top: 148px;
+    max-height: max(140px, calc(100% - 430px));
+  }
+  .t3-kanit-1453 {
+    top: auto;
+    bottom: 64px;
+    max-height: calc(100% - 190px);
+  }
+}
+.t3-etiket {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--t3-line);
+  font-size: 12px;
+  color: var(--t3-ink-2);
+}
+
+/* Telefonda sahne araçları yalnız simge (Faz 14: Kanıt üçüncü düğme oldu, başlığın üstüne binmesin). Yazı ekran
+   okuyucuda kalır; düğme 44 × 44 px. */
+@media (max-width: 640px) {
+  .t3-tools-simge {
+    display: flex;
+    gap: 6px;
+  }
+  .t3-tools-simge .t3-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .t3-tools-simge .t3-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }

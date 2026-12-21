@@ -14,12 +14,14 @@ import { kiyiDurumu, sonrakiDurak, tarihYaz, type Kiyilar } from '@/lib/tarih3d/
 import { SAHNE_1453 } from '@/lib/tarih3d/sahne1453';
 import { varlikUrl } from '@/lib/tarih3d/varlik';
 import { ZAMAN_ILK, ZAMAN_KAMERALARI, ZAMAN_KAYNAKLARI, ZAMAN_SON, donemAt, gecisSuresi, oynatAdimi, yanginGucu, zamanDuraklari } from '@/lib/tarih3d/zaman';
-import { OLAY_TURU_ADI, sonOlay, zamanKarti, zamanOlaylari, type Olay } from '@/lib/tarih3d/zamanOlay';
+import { OLAY_TURU_ADI, sonOlay, yildakiNesneler, zamanKarti, zamanOlaylari, type Olay } from '@/lib/tarih3d/zamanOlay';
 import { SEVIYELER, SEVIYE_ADI, SEVIYE_IPUCU, SEVIYE_SIRASI, isSeviye, okuSeviye, tahminEt, yazSeviye, type Seviye } from './kalite';
 import type { Motor, MotorBilgi, OlcumSonucu } from './motor';
 import type { CanlilikBilgi } from './canlilik';
 import type { BugunBilgi, ZamanOlcum, ZamanSahne } from './zamanSahne';
 import { KaynakKarti, Lejant } from './parcalar';
+import { KanitDugmesi, KanitLejanti, useKanit } from './KanitKatmani';
+import { kanitListesi } from '@/lib/tarih3d/kanitKatmani';
 import './tarih3d.css';
 
 type Durum = { phase: 'yukleniyor'; step: string } | { phase: 'hazir' } | { phase: 'hata'; why: string };
@@ -307,6 +309,9 @@ export function Zaman() {
   const yilMetni = tarihYaz(yil);
   const hazir = durum.phase === 'hazir';
   const gok = useGok(motor, hazir, yil, gokKip);
+  const kanit = useKanit(motor, hazir, azalt);
+  const yilYuvarlak = Math.round(yil);
+  const kanitL = useMemo(() => (kanit.acik ? kanitListesi(yildakiNesneler(yilYuvarlak), (id) => zamanKarti(id, yilYuvarlak)) : null), [kanit.acik, yilYuvarlak]);
 
   const olaySec = useCallback(
     (o: Olay) => {
@@ -335,15 +340,16 @@ export function Zaman() {
           <p className="t3-eyebrow">Deneme · Şehrin zamanı</p>
           <h1>{donem.ad}</h1>
           <p className="t3-line">
-            Canlandırma · kaynaklara dayalı maket{bugunAtifi(yil) ? ` · ${bugunAtifi(yil)}` : ''}
+            Canlandırma · kaynaklara dayalı maket{kanit.acik ? ' · kanıt katmanı açık' : ''}{bugunAtifi(yil) ? ` · ${bugunAtifi(yil)}` : ''}
           </p>
         </header>
 
-        <div className="t3-tools">
+        <div className="t3-tools t3-tools-simge">
           <button type="button" className="t3-btn" aria-pressed={canli} disabled={!hazir} onClick={canliDegistir} title="Gemiler, martılar, insanlar ve duman (temsilî)">
             <Bird aria-hidden className="h-4 w-4" />
             <span>Canlılık</span>
           </button>
+          <KanitDugmesi acik={kanit.acik} onDegis={kanit.degis} disabled={!hazir} />
           <button type="button" className="t3-btn" aria-pressed={panel} aria-controls="t3-olcum" onClick={() => setPanel((v) => !v)}>
             <Gauge aria-hidden className="h-4 w-4" />
             <span>Ölçüm</span>
@@ -514,7 +520,7 @@ export function Zaman() {
           </div>
         </section>
 
-        {durum.phase === 'hata' ? null : <Lejant ref={null} />}
+        {durum.phase === 'hata' ? null : kanit.acik ? <KanitLejanti liste={kanitL} onSec={setSecim} sinif="t3-kanit-zaman" /> : <Lejant ref={null} />}
 
         {kart ? <KaynakKarti card={kart} sources={KAYNAKLAR} onClose={() => setSecim(null)} odakla={false} /> : null}
       </div>

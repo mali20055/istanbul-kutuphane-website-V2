@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Info, X } from 'lucide-react';
 import { ASPECT_LABEL, EVIDENCE_HINT, lookOf, overall, type Card, type Look, type SourceRef } from '@/lib/tarih3d/kanit';
+import { GORSEL_ETIKET_IPUCU, KANIT_ADI, KURULUS, gorselEtiketler, kurulusTuru } from '@/lib/tarih3d/kanitKatmani';
+import { KanitOrnek } from './KanitKatmani';
 
 export const LOOK_ADI: Record<Look, string> = { boyali: 'Boyalı', alci: 'Alçı', hayalet: 'Hayalet' };
 export const LOOK_IPUCU: Record<Look, string> = {
@@ -46,7 +48,12 @@ export function KaynakKarti({ card, sources, onClose, odakla = true }: { card: C
   const look = lookOf(card);
   const ov = overall(card);
   const years = kartYillari(card.period);
-  const used = useMemo(() => [...new Set(card.claims.flatMap((c) => c.sources))].map((id) => sources[id]).filter(Boolean), [card, sources]);
+  const used = useMemo(
+    () => [...new Set([...card.claims.flatMap((c) => c.sources), ...(card.tartisma?.gorusler.flatMap((g) => g.sources) ?? [])])].map((id) => sources[id]).filter(Boolean),
+    [card, sources],
+  );
+  const etiketler = gorselEtiketler(card);
+  const kurulus = kurulusTuru(card);
   return (
     <aside className="t3-card" aria-labelledby="t3-card-h" data-look={look}>
       <button type="button" className="t3-close" onClick={onClose} aria-label="Kartı kapat">
@@ -59,8 +66,21 @@ export function KaynakKarti({ card, sources, onClose, odakla = true }: { card: C
         {card.name}
       </h2>
       <p className="t3-look">
-        <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: <b>{ov}</b>
+        <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: <KanitOrnek d={ov} /> <b title={EVIDENCE_HINT[ov]}>{KANIT_ADI[ov].toLocaleLowerCase('tr-TR')}</b>
       </p>
+      <p className="t3-kurulus" title={`Extended Matrix karşılığı: ${kurulus === 'yok' ? 'yok (yalnız yer)' : kurulus}`}>
+        <b>{KURULUS[kurulus].ad}.</b> {KURULUS[kurulus].aciklama}
+      </p>
+      {etiketler.length ? (
+        <p className="t3-etiketler">
+          {etiketler.map((e) => (
+            <span key={e} className="t3-etiket" title={GORSEL_ETIKET_IPUCU[e]}>
+              {e}
+              <span className="sr-only">: {GORSEL_ETIKET_IPUCU[e]}</span>
+            </span>
+          ))}
+        </p>
+      ) : null}
       <p className="t3-summary">{card.summary}</p>
       <ul className="t3-claims">
         {card.claims.map((c) => (
@@ -73,6 +93,21 @@ export function KaynakKarti({ card, sources, onClose, odakla = true }: { card: C
           </li>
         ))}
       </ul>
+      {card.tartisma ? (
+        <section className="t3-tartisma" aria-label="Tartışma">
+          <h3>Tartışma: {card.tartisma.soru}</h3>
+          <ul>
+            {card.tartisma.gorusler.map((g) => (
+              <li key={g.ad}>
+                <b>{g.ad}.</b> {g.ozet}
+              </li>
+            ))}
+          </ul>
+          <p>
+            <b>Bizim seçimimiz:</b> {card.tartisma.secim}
+          </p>
+        </section>
+      ) : null}
       {used.length ? (
         <>
           <h3>Kaynaklar</h3>

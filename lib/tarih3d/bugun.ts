@@ -465,6 +465,8 @@ export function bugunKarti(duzey?: BugunDuzey): Card {
     ],
     summary: `${BUGUN_GECIS}’ten sonra temsilî apartmanların yerini bugünkü binaların izleri alır. Bu bir veri katmanı değişimidir: binaların yapım yılı çoğunda bilinmiyor.`,
     isClass: true,
+    // 1995–2025 arasında da bugünkü izler çizilir: o yıl olmayan binalar da görünür
+    etiketler: ['bugünden'],
     origin: { method: 'kuralla', tool: 'scripts/tarih3d/bugun.py · lib/tarih3d/bugun.ts' },
   };
 }

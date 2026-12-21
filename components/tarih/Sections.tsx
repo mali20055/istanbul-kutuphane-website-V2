@@ -1,6 +1,7 @@
 'use client';
 // Akıştaki bölümler: her an bir "perde" (en az bir ekran boyu). Metin burada, gerçek belge akışında durur
 // (ekran okuyucu ve arama için); sahne arkada, aria-hidden. Etkin olan perde aydınlanır.
+import Link from 'next/link';
 import { Fragment, memo, type CSSProperties } from 'react';
 import { Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
@@ -292,9 +293,17 @@ function Credits() {
             Yılanlı Sütun çizimi, Sinan minyatürü); özgünleri künyedeki Commons sayfalarında.
           </p>
           <p className="mt-3">
-            XI. bölümdeki üç boyutlu maket (1453) bir canlandırmadır: arazi aynı Copernicus yükseltisinden, kıyı ve sur çizgileri Sémhur haritasından; anıtlar
-            ve sur içindeki ev dokusu kaynaklara dayanarak kuralla kuruldu. Boyalı yapılar belgeli, alçı renkli olanlar temsilî, saydam olanların biçimi
-            bilinmiyor.
+            Üç boyutlu maket bir canlandırmadır: arazi aynı Copernicus yükseltisinden, kıyı ve sur çizgileri Sémhur haritasından; anıtlar ve ev dokusu
+            kaynaklara dayanarak kuralla kuruldu, bugünkü binalar OpenStreetMap katkıcılarının izlerinden (ODbL). Boyalı yapılar belgeli, alçı renkli olanlar
+            temsilî, saydam olanların biçimi bilinmiyor. Maket görünürken oynatma çubuğundaki Kanıt düğmesi (K) şehri neyin bilindiğine göre boyar. Yöntem,
+            tartışmalı yerler ve maketin bütün kaynakları:{' '}
+            <Link
+              href="/tarih/nasil-yapildi"
+              className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
+            >
+              Bu sahne nasıl yapıldı
+            </Link>
+            .
           </p>
           <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
           <p>

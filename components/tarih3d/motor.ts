@@ -6,7 +6,7 @@
 // Sahne bir maket gibi: koyu odada ceviz kaideye oturmuş arazi. Gökyüzü yalnız istenince (Faz 10, K-71: `setGok`):
 // o anın hesaplanmış Güneş'i ve Ay'ı, ışığı, sisi ve gece pencere ışıkları; `setGok(null)` maket odasına döner.
 import * as T from 'three/webgpu';
-import { uniform } from 'three/tsl';
+import { attribute, float, texture, uniform, vec3, vertexColor } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EdgesGeometry } from 'three';
 import { Heightfield, WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
@@ -20,6 +20,8 @@ import { SEVIYELER, yuzdelik, type Seviye } from './kalite';
 import type { Yuklenen } from './yukle';
 import { ciziciKur } from './cizici';
 import { GokKubbe, pencereIsigi } from './gokKubbe';
+import { araziKanit, hayaletKanit, kanitOlcek, kanitla, konturKanit } from './kanitBoya';
+import { kanitNo, kartDuzeyi } from '@/lib/tarih3d/kanitKatmani';
 import type { GokAyari } from '@/lib/tarih3d/gokIsik';
 
 export { offsetFor };
@@ -190,6 +192,12 @@ export function terrainGeometry(hf: Heightfield, stride: number, tut?: (x: numbe
   return { land, skirt };
 }
 
+/** Onaltılı renkten doğrusal TSL rengi (malzemenin `color`'ı gibi). */
+export function renkVec(n: number) {
+  const c = new T.Color(n);
+  return vec3(c.r, c.g, c.b);
+}
+
 export function instanced(geo: T.BufferGeometry, mat: T.Material, data: Float32Array, tint: (ton: number) => number): T.InstancedMesh {
   const n = data.length / INST_STRIDE;
   const mesh = new T.InstancedMesh(geo, mat, Math.max(n, 1));
@@ -262,6 +270,9 @@ export class Motor {
   private hemi!: T.HemisphereLight;
   /** Gece pencere ışıkları (0–1): ev gölgelendiricileri okur (Faz 10). */
   readonly gece = uniform(0);
+  /** Kanıt katmanının açıklığı (0–1, Faz 14): bütün malzemeler okur; geçişte 300 ms, hareket azaltmada anlık. */
+  readonly kanit = uniform(0);
+  private kanitAnim = 0;
   private gok: GokKubbe | null = null;
   private gokAcik = false;
   private taban: IsikTaban = ODA;
@@ -326,6 +337,7 @@ export class Motor {
     this.backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     this.dprCap = Math.min(window.devicePixelRatio || 1, SEVIYELER[opts.seviye].dpr);
     renderer.setPixelRatio(this.dprCap);
+    kanitOlcek.value = this.dprCap;
     const el = renderer.domElement;
     opts.host.appendChild(el);
     el.style.display = 'block';
@@ -450,7 +462,8 @@ export class Motor {
     tex.anisotropy = 8;
     tex.needsUpdate = true;
     const { land, skirt } = terrainGeometry(hf, spec.stride);
-    const landMat = new T.MeshLambertNodeMaterial({ map: tex });
+    const landMat = new T.MeshLambertNodeMaterial();
+    landMat.colorNode = araziKanit(texture(tex).rgb, this.kanit);
     const landMesh = new T.Mesh(land, landMat);
     landMesh.receiveShadow = true;
     landMesh.castShadow = !!spec.shadow;
@@ -462,7 +475,13 @@ export class Motor {
     // yapılar, surlar, gemiler
     const solidGeo = arraysToGeometry(city.solid);
     solidGeo.setAttribute('oid', new T.BufferAttribute(city.solid.oid, 1));
-    const solidMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    // kanıt düzeyi (Faz 14): nesnenin kartından, köşe başına
+    const duzeyOf = (oid: number) => kanitNo(kartDuzeyi(sahne.cards[city.objects[oid - 1]?.card ?? '']));
+    const sKanit = new Float32Array(city.solid.oid.length);
+    for (let i = 0; i < sKanit.length; i++) sKanit[i] = duzeyOf(city.solid.oid[i]);
+    solidGeo.setAttribute('kanit', new T.BufferAttribute(sKanit, 1));
+    const solidMat = new T.MeshLambertNodeMaterial();
+    kanitla(solidMat, attribute('kanit', 'float'), vertexColor().rgb, this.kanit);
     const solid = new T.Mesh(solidGeo, solidMat);
     solid.castShadow = solid.receiveShadow = !!spec.shadow;
     root.add(solid);
@@ -473,9 +492,11 @@ export class Motor {
       const gGeo = arraysToGeometry(city.ghost);
       gGeo.setAttribute('oid', new T.BufferAttribute(city.ghost.oid, 1));
       const gMat = new T.MeshBasicNodeMaterial({ color: 0xf2e6c4, transparent: true, opacity: 0.22, depthWrite: false });
+      hayaletKanit(gMat, renkVec(0xf2e6c4), 0.22, this.kanit);
       const ghost = new T.Mesh(gGeo, gMat);
       const eGeo = new EdgesGeometry(gGeo, 28);
       const eMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
+      konturKanit(eMat, renkVec(GOLD), this.kanit);
       const edges = new T.LineSegments(eGeo, eMat);
       ghost.renderOrder = edges.renderOrder = 2;
       root.add(ghost, edges);
@@ -484,14 +505,24 @@ export class Motor {
     }
 
     // örnekler
-    const instMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
-    k.disposables.push(instMat);
+    // örnek sınıfları (ağaç, çadır) kartlarının düzeyiyle; malzeme kart başına
+    const instMats = new Map<string, T.MeshLambertNodeMaterial>();
+    const instMat = (card: string) => {
+      let m = instMats.get(card);
+      if (!m) {
+        m = new T.MeshLambertNodeMaterial();
+        kanitla(m, float(kanitNo(kartDuzeyi(sahne.cards[card]))), vertexColor().rgb, this.kanit);
+        instMats.set(card, m);
+        k.disposables.push(m);
+      }
+      return m;
+    };
     const add = (geo: T.BufferGeometry, arr: Float32Array, card: string, tint: (t: number) => number, shadow: boolean) => {
       if (!arr.length) {
         geo.dispose();
         return;
       }
-      const m = instanced(geo, instMat, arr, tint);
+      const m = instanced(geo, instMat(card), arr, tint);
       m.castShadow = shadow && !!spec.shadow;
       m.receiveShadow = !!spec.shadow;
       root.add(m);
@@ -500,8 +531,9 @@ export class Motor {
     };
     // evler: stil başına bir örnekli ağ (Faz 6, K-67); şehirde uzak ayrıntı (pencere ve küçük parça yok). Gece
     // pencereleri gölgelendiricide yanar (Faz 10): evlerin kendi malzemesi var
-    const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    const evMat = new T.MeshLambertNodeMaterial();
     evMat.emissiveNode = pencereIsigi(this.gece);
+    kanitla(evMat, float(kanitNo(kartDuzeyi(sahne.cards.ev))), vertexColor().rgb, this.kanit);
     k.disposables.push(evMat);
     for (const { tur, dizi } of city.evler) {
       const geo = renkle(K.ayrintiyla('uzak', () => konutGeo(tur)), 'alci');
@@ -635,6 +667,26 @@ export class Motor {
   // ------------------------------------------------------------ çizim
 
   /** Bir kare istenir; etkileşim, yumuşatma ya da uçuş sürdükçe döngü kendini sürdürür. */
+  /** Kanıt katmanını aç/kapat (Faz 14). */
+  setKanit(on: boolean, azalt = false) {
+    const hedef = on ? 1 : 0;
+    cancelAnimationFrame(this.kanitAnim);
+    if (azalt || this.kanit.value === hedef) {
+      this.kanit.value = hedef;
+      this.kick();
+      return;
+    }
+    const bas = this.kanit.value;
+    const t0 = performance.now();
+    const adim = () => {
+      const t = Math.min(1, (performance.now() - t0) / 300);
+      this.kanit.value = bas + (hedef - bas) * t;
+      this.kick();
+      if (t < 1) this.kanitAnim = requestAnimationFrame(adim);
+    };
+    this.kanitAnim = requestAnimationFrame(adim);
+  }
+
   kick() {
     this.dirty = true;
     if (!this.raf && this.canDraw()) this.raf = requestAnimationFrame(this.loop);
@@ -775,6 +827,7 @@ export class Motor {
         if (med > 45 && this.dprCap > 1) {
           this.dprCap = Math.max(1, this.dprCap - 0.25);
           this.renderer.setPixelRatio(this.dprCap);
+          kanitOlcek.value = this.dprCap;
           this.resize();
           this.onDprDrop?.(this.dprCap);
         }

@@ -5,7 +5,7 @@
 // Yıl değişimi CPU'da ölçülür (kabul: ≤ 2 ms/kare).
 import * as T from 'three/webgpu';
 import { EdgesGeometry } from 'three';
-import { attribute, clamp, cos, float, int, max, mix, mx_noise_float, normalWorld, positionLocal, positionWorld, select, sin, smoothstep, step, texture, uniform, uniformArray, varying, vec3 } from 'three/tsl';
+import { attribute, clamp, cos, float, int, max, mix, mx_noise_float, normalWorld, positionLocal, positionWorld, select, sin, smoothstep, step, texture, uniform, uniformArray, varying, vec3, vertexColor } from 'three/tsl';
 import { WORLD_W, toXZ } from '@/lib/tarih3d/geo';
 import { renkle, INST_STRIDE } from '@/lib/tarih3d/uret';
 import { konutGeo } from '@/lib/tarih3d/konutKit';
@@ -21,6 +21,12 @@ import { pencereIsigi, pencereIsigiDunya } from './gokKubbe';
 import { bugunYukle, type BugunYuklenen, type ZamanYuklenen } from './yukle';
 import { BUGUN_GECIS, BUGUN_SURE, izgaraBolgesi } from '@/lib/tarih3d/bugun';
 import type { OzelKurulum } from './motor';
+import { renkVec } from './motor';
+import { araziKanit, hayaletKanit, kanitla, konturKanit } from './kanitBoya';
+import { kanitNo, kartDuzeyi } from '@/lib/tarih3d/kanitKatmani';
+import { yapiHalKarti, zamanKarti } from '@/lib/tarih3d/zamanOlay';
+import { surKarti } from '@/lib/tarih3d/zaman';
+import { bugunKarti } from '@/lib/tarih3d/bugun';
 
 const WALNUT = 0x4a3020;
 /** Dolgunun rengi (renk dokusu 1453'ün denizini taşır; dolgu karaya çıkınca toprak rengine döner). */
@@ -313,7 +319,7 @@ export class ZamanSahne {
     const landMat = new T.MeshLambertNodeMaterial();
     landMat.positionNode = vec3(positionLocal.x, select(icinde, mix(float(-6), karaY, karaK), y0), positionLocal.z);
     const dolgu = varying(select(icinde.and(y0.lessThanEqual(0.8)), karaK, float(0)));
-    landMat.colorNode = mix(texture(tex).rgb, vec3(DOLGU.r, DOLGU.g, DOLGU.b), dolgu.mul(0.85));
+    landMat.colorNode = araziKanit(mix(texture(tex).rgb, vec3(DOLGU.r, DOLGU.g, DOLGU.b), dolgu.mul(0.85)), this.motor.kanit);
     landMat.emissiveNode = atesArazi;
     const landMesh = new T.Mesh(land, landMat);
     landMesh.receiveShadow = golge;
@@ -334,13 +340,14 @@ export class ZamanSahne {
     const sy = r.mul(float(1).sub(c)).mul(float(1).sub(gitK));
     // yapılmamış ev (r = 0) taban izi bırakmaz: örnekler yıkım sırasında, ayakta olanlarla birlikte çizilebilir
     const sxz = select(c.lessThan(1).and(r.greaterThan(0)).and(gitK.lessThan(1)), float(1).sub(c.mul(0.3)), float(0));
-    const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    const evMat = new T.MeshLambertNodeMaterial();
     evMat.positionNode = vec3(zm.x.add(positionLocal.x.sub(zm.x).mul(sxz)), zm.y.add(positionLocal.y.sub(zm.y).mul(sy)), zm.z.add(positionLocal.z.sub(zm.z).mul(sxz)));
     // çökerken kararır (kül), yangın bandında kor gibi parlar
     const kul = float(1).sub(clamp(c.mul(1.6), 0, 1).mul(0.72));
-    evMat.colorNode = vec3(kul, kul, kul);
     // gece pencereleri (Faz 10): yalnız ayakta olan evde (çökünce söner)
     evMat.emissiveNode = atesEv.add(pencereIsigi(this.motor.gece).mul(float(1).sub(c)));
+    // kanıt katmanı (Faz 14): evin kartının (yerleşim evresi, yangın) düzeyi örnek başına
+    kanitla(evMat, attribute('zkanit', 'float'), vertexColor().rgb.mul(kul), this.motor.kanit);
     birak(evMat);
     const bazlar = new Map<KonutTuru, T.BufferGeometry>();
     for (const g of z.evler) {
@@ -354,6 +361,7 @@ export class ZamanSahne {
       // çizilir: biri henüz yapılmamışları, öteki çoktan çökmüşleri dizinin sonunda bırakır. Çizim çağrısı artmaz.
       const n = g.yillar.length / 2;
       const { kartlar } = g;
+      const kartDuzey = kartlar.map((id) => kanitNo(kartDuzeyi(zamanKarti(id, g.ilk))));
       const agKur = (sira: Uint32Array | null): EvSirasi => {
         const geo = new T.BufferGeometry();
         for (const [ad, at] of Object.entries(baz.attributes)) geo.setAttribute(ad, at);
@@ -382,6 +390,9 @@ export class ZamanSahne {
         const zyil = new T.InstancedBufferAttribute(zy3, 3);
         geo.setAttribute('zyil', zyil);
         geo.setAttribute('zmerkez', new T.InstancedBufferAttribute(merkez, 3));
+        const zk = new Float32Array(n);
+        for (let i = 0; i < n; i++) zk[i] = kartDuzey[kart[i]] ?? 4;
+        geo.setAttribute('zkanit', new T.InstancedBufferAttribute(zk, 1));
         const mesh = instanced(geo, evMat, dizi, (t) => 0.86 + t * 0.16);
         mesh.castShadow = golge;
         mesh.receiveShadow = golge;
@@ -445,9 +456,12 @@ export class ZamanSahne {
       const sz = attribute('zsur', 'vec2');
       const yuk = smoothstep(0, 1, clamp(yilU.sub(sz.x).div(SUR_SURESI), 0, 1));
       const yik = select(sz.y.lessThan(SONSUZ - 1), float(1).sub(clamp(yilU.sub(sz.y).div(COKME), 0, 1)), float(1));
-      const mat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+      const mat = new T.MeshLambertNodeMaterial();
       mat.positionNode = vec3(positionLocal.x, mix(attribute('zemin', 'float'), positionLocal.y, yuk.mul(yik)), positionLocal.z);
       geo.setAttribute('zsur', yilNiteligi(z.surlar.map((w) => [w.from, w.to]), araliklar));
+      geo.setAttribute('zkanit', sabitNitelik(z.surlar.map((w) => [kanitNo(kartDuzeyi(surKarti(w.key)))]), araliklar, 1));
+      // yapılmamış ya da yıkılmış sur zemine yatık durur: boyanmasın (yoksa kıyıda olmayan bir sur gibi görünür)
+      kanitla(mat, attribute('zkanit', 'float'), vertexColor().rgb, this.motor.kanit.mul(step(0.02, yuk.mul(yik))));
       const mesh = new T.Mesh(geo, mat);
       mesh.castShadow = mesh.receiveShadow = golge;
       root.add(mesh);
@@ -483,8 +497,10 @@ export class ZamanSahne {
     if (katiYapi.length) {
       const { geo, araliklar } = birlesik(katiYapi.map((y) => ({ geo: y.geo, yer: y })));
       halPos(geo, katiYapi, araliklar);
-      const mat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+      geo.setAttribute('zkanit', sabitNitelik(katiYapi.map((y) => [kanitNo(kartDuzeyi(yapiHalKarti(y.id, y.hal)))]), araliklar, 1));
+      const mat = new T.MeshLambertNodeMaterial();
       mat.positionNode = halKonum;
+      kanitla(mat, attribute('zkanit', 'float'), vertexColor().rgb, this.motor.kanit);
       const mesh = new T.Mesh(geo, mat);
       mesh.castShadow = mesh.receiveShadow = golge;
       root.add(mesh);
@@ -496,6 +512,7 @@ export class ZamanSahne {
       halPos(geo, hayaletYapi, araliklar);
       const mat = new T.MeshBasicNodeMaterial({ color: 0xf2e6c4, transparent: true, opacity: 0.22, depthWrite: false });
       mat.positionNode = halKonum;
+      hayaletKanit(mat, renkVec(0xf2e6c4), 0.22, this.motor.kanit);
       const mesh = new T.Mesh(geo, mat);
       // kontur: her hâlin kenarları, aynı yükselme ve çökmeyle
       const kenarlar = hayaletYapi.map((y) => kenarDizi(y.geo));
@@ -503,6 +520,7 @@ export class ZamanSahne {
       halPos(ke.geo, hayaletYapi, ke.araliklar);
       const kMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
       kMat.positionNode = halKonum;
+      konturKanit(kMat, renkVec(GOLD), this.motor.kanit);
       const lines = new T.LineSegments(ke.geo, kMat);
       mesh.renderOrder = lines.renderOrder = 2;
       root.add(mesh, lines);
@@ -512,6 +530,7 @@ export class ZamanSahne {
 
     // --- kayıp yapıların izi: yalnız altın kontur (en çok dört; yılında görünür)
     const izMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.7 });
+    konturKanit(izMat, renkVec(GOLD), this.motor.kanit);
     birak(izMat);
     for (const iz of z.izler) {
       const geo = geoOf(iz.geo);
@@ -763,8 +782,8 @@ export class ZamanSahne {
     const cati = step(0.6, normalWorld.y);
     const mat = new T.MeshLambertNodeMaterial({ flatShading: true });
     mat.positionNode = vec3(positionLocal.x, mix(tb.x, positionLocal.y, yuk), positionLocal.z);
-    mat.colorNode = renk.mul(mix(float(0.88), float(1.06), cati));
     mat.emissiveNode = pencereIsigiDunya(this.motor.gece, tb.y, tb.x);
+    kanitla(mat, float(kanitNo(kartDuzeyi(bugunKarti()))), renk.mul(mix(float(0.88), float(1.06), cati)), this.motor.kanit);
     k.birak(mat);
     for (const a of v.aglar) {
       const geo = new T.BufferGeometry();
