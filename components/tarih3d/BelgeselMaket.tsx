@@ -18,6 +18,8 @@ import type { Rects } from '@/components/tarih/rects';
 import { SEVIYELER, okuSeviye, tahminEt } from './kalite';
 import type { Cizgi, Motor } from './motor';
 import type { ZamanSahne } from './zamanSahne';
+import { KanitSeridi } from './KanitKatmani';
+import { kanitDurum, useKanitDurum } from './kanitDurum';
 import './belgesel.css';
 
 type Props = {
@@ -393,9 +395,53 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
     };
   }, [phase, on, itemId, index, rects, reduced, hafif, speed, dwellMs, sahneId]);
 
-  if (phase === 'hata') return null;
+  return <MaketGorunum {...{ host, motor, phase, itemId, on, sahneId, reduced, hafif, rects, etiketler, uclar, labelEls, kunyeYil, kunyeEk }} />;
+}
+
+/** Maketin DOM'u; kanıt katmanı (Faz 14) burada: düğme oynatma çubuğunda, boya ve şerit 3B an görünürken. */
+function MaketGorunum({
+  host,
+  motor,
+  phase,
+  itemId,
+  on,
+  sahneId,
+  reduced,
+  hafif,
+  rects,
+  etiketler,
+  uclar,
+  labelEls,
+  kunyeYil,
+  kunyeEk,
+}: {
+  host: React.RefObject<HTMLDivElement | null>;
+  motor: React.RefObject<Motor | null>;
+  phase: 'yukleniyor' | 'hazir' | 'hata';
+  itemId: string;
+  on: boolean;
+  sahneId: string;
+  reduced: boolean;
+  hafif: boolean;
+  rects: Rects;
+  etiketler: EtiketEl[];
+  uclar: EtiketEl[];
+  labelEls: React.RefObject<Map<string, HTMLElement | null>>;
+  kunyeYil: React.RefObject<HTMLSpanElement | null>;
+  kunyeEk: React.RefObject<HTMLSpanElement | null>;
+}) {
   const r = receteOf(itemId);
   const shown = on && phase === 'hazir' && kendiAni(r, sahneId, reduced || hafif);
+  const kanit = useKanitDurum();
+  const kanitAcik = kanit.acik && shown;
+  useEffect(() => {
+    kanitDurum.gorunur(shown);
+  }, [shown]);
+  useEffect(() => () => kanitDurum.gorunur(false), []);
+  useEffect(() => {
+    if (phase === 'hazir') motor.current?.setKanit(kanitAcik, reduced);
+  }, [kanitAcik, phase, reduced, motor]);
+  if (phase === 'hata') return null;
   const tint = shown ? (r?.minyatur ? 'minyatur' : (r?.isik ?? '')) : '';
   const gokVar = shown && !!r?.gok;
   return (
@@ -419,8 +465,8 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
         ))}
       </div>
       {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte; sığmazsa iki satır (Faz 12-13: ekler uzadı) */}
-      <p
-        className="fmk-kunye"
+      <div
+        className="fmk-alt"
         style={
           rects.desktop
             ? // alt kenara oturur, sığmazsa yukarı doğru ikinci satıra geçer (Faz 13: kutu dışı gerekçesi)
@@ -428,15 +474,19 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
             : { left: rects.safe.x, top: rects.safe.y, maxWidth: Math.max(120, rects.safe.w - 20) }
         }
       >
-        {sahneId === 'zaman' ? (
-          <>
-            Canlandırma · <span ref={kunyeYil} /> · kaynaklara dayalı maket
-            <span ref={kunyeEk} />
-          </>
-        ) : (
-          <>Canlandırma · 1453 · kaynaklara dayalı maket{gokVar ? ' · gök hesap' : ''}</>
-        )}
-      </p>
+        <p className="fmk-kunye">
+          {sahneId === 'zaman' ? (
+            <>
+              Canlandırma · <span ref={kunyeYil} /> · kaynaklara dayalı maket
+              <span ref={kunyeEk} />
+            </>
+          ) : (
+            <>Canlandırma · 1453 · kaynaklara dayalı maket{gokVar ? ' · gök hesap' : ''}</>
+          )}
+          {kanitAcik ? ' · kanıt katmanı açık' : ''}
+        </p>
+        {kanitAcik ? <KanitSeridi /> : null}
+      </div>
     </div>
   );
 }

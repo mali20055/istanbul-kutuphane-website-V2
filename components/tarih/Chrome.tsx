@@ -3,7 +3,7 @@
 import { memo, type RefObject } from 'react';
 import { LazyMotion } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { Layers, ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { CHAPTERS } from '@/lib/tarih/film';
 import type { Item } from '@/lib/tarih/timeline';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
@@ -90,6 +90,9 @@ interface CtlProps {
   onChapters: () => void;
   music: boolean;
   onMusic: () => void;
+  /** Kanıt katmanı (Faz 14): null iken düğme yok (3B maket görünmüyor). */
+  kanit?: boolean | null;
+  onKanit?: () => void;
 }
 
 export const Controls = memo(function Controls(p: CtlProps) {
@@ -127,6 +130,11 @@ export const Controls = memo(function Controls(p: CtlProps) {
       >
         {sp(p.speed)}
       </button>
+      {p.kanit != null ? (
+        <button type="button" onClick={p.onKanit} aria-label="Kanıt katmanı: ne biliniyor, ne tahmin (K)" aria-pressed={p.kanit} title="Kanıt katmanı (K)">
+          <Layers className="h-5 w-5" aria-hidden />
+        </button>
+      ) : null}
       <button type="button" onClick={p.onMusic} aria-label="Fon müziği (M)" aria-pressed={p.music}>
         {p.music ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5" aria-hidden />}
       </button>

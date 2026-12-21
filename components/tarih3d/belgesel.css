@@ -65,8 +65,14 @@
   letter-spacing: 0;
   color: #d9ccb4;
 }
-.fmk-kunye {
+.fmk-alt {
   position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.fmk-kunye {
   margin: 0;
   font-family: var(--font-caps);
   font-size: 11px;

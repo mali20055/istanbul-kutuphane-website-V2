@@ -2,7 +2,7 @@
 // /panel/tarih-3b: 1453 pilot sahnesi (Faz 1, K-61; Faz 2'de ortak motora bağlandı, K-62). Maket görünümü, beş
 // sabit kamera, dokununca kaynak kartı, kalite seviyeleri, ölçüm ve bellek denemesi. 3B açılmazsa (ya da GPU
 // bağlamı kaybolursa) düz harita ve yapı listesi.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Gauge } from 'lucide-react';
 import { lookOf } from '@/lib/tarih3d/kanit';
@@ -12,6 +12,8 @@ import { SEVIYELER, SEVIYE_ADI, SEVIYE_IPUCU, SEVIYE_SIRASI, isSeviye, okuSeviye
 import type { BellekSonucu, Motor, MotorBilgi, OlcumSonucu } from './motor';
 import type { Yuklenen } from './yukle';
 import { KaynakKarti, LOOK_ADI, Lejant } from './parcalar';
+import { KanitDugmesi, KanitLejanti, useKanit } from './KanitKatmani';
+import { kanitListesi } from '@/lib/tarih3d/kanitKatmani';
 import './tarih3d.css';
 
 const S = sahneAl('1453');
@@ -55,6 +57,10 @@ export function Sahne1453() {
   const cams = useRef<HTMLElement>(null);
   const legend = useRef<HTMLUListElement>(null);
   const olcumPanel = useRef<HTMLElement>(null);
+  const kanitPanel = useRef<HTMLElement>(null);
+  const azalt = useRef(false);
+  const kanit = useKanit(motor, durum.phase === 'hazir', azalt);
+  const kanitAcik = kanit.acik;
 
   useEffect(() => {
     if (!host.current) return;
@@ -64,6 +70,7 @@ export function Sahne1453() {
     (async () => {
       try {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        azalt.current = reduced;
         const [{ yukle }, { Motor }] = await Promise.all([import('./yukle'), import('./motor')]);
         const evDenemesi = params().evler;
         const data = await yukle(S, SEVIYELER[seviye].density, evDenemesi);
@@ -94,7 +101,7 @@ export function Sahne1453() {
         motor.current = m;
         m.onDprDrop = (d) => setNot(`Kareler yavaşladı; çözünürlük ${d.toFixed(2)}× yapıldı.`);
         labelRefs.current.forEach((b, k) => m!.setLabelEl(k, b));
-        m.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current]);
+        m.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current, kanitPanel.current]);
         setYuk({
           ms: data.ms,
           worker: data.worker,
@@ -120,8 +127,8 @@ export function Sahne1453() {
 
   // Ölçüm paneli açılıp kapanınca etiketler onun altına girmesin
   useEffect(() => {
-    motor.current?.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current]);
-  }, [panel, durum.phase]);
+    motor.current?.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current, kanitPanel.current]);
+  }, [panel, durum.phase, kanitAcik]);
 
   // Kart açıkken Escape kapatır
   useEffect(() => {
@@ -169,6 +176,7 @@ export function Sahne1453() {
   };
 
   const hazir = durum.phase === 'hazir';
+  const kanitL = useMemo(() => (kanit.acik ? kanitListesi(LISTE, (id) => CARDS[id]) : null), [kanit.acik]);
 
   return (
     <div className="t3">
@@ -205,10 +213,14 @@ export function Sahne1453() {
         <header ref={kunye} className="t3-kunye">
           <p className="t3-eyebrow">Deneme · Şehrin maketi</p>
           <h1>{KUNYE.title}</h1>
-          <p className="t3-line">{KUNYE.line}</p>
+          <p className="t3-line">
+            {KUNYE.line}
+            {kanit.acik ? ' · kanıt katmanı açık' : ''}
+          </p>
         </header>
 
-        <div ref={tools} className="t3-tools">
+        <div ref={tools} className="t3-tools t3-tools-simge">
+          <KanitDugmesi acik={kanit.acik} onDegis={kanit.degis} disabled={!hazir} />
           <button type="button" className="t3-btn" aria-pressed={panel} aria-controls="t3-olcum" onClick={() => setPanel((v) => !v)}>
             <Gauge aria-hidden className="h-4 w-4" />
             <span>Ölçüm</span>
@@ -301,7 +313,7 @@ export function Sahne1453() {
           ))}
         </nav>
 
-        {durum.phase === 'hata' ? null : <Lejant ref={legend} />}
+        {durum.phase === 'hata' ? null : kanit.acik ? <KanitLejanti ref={kanitPanel} liste={kanitL} onSec={setCard} sinif="t3-kanit-1453" /> : <Lejant ref={legend} />}
 
         {card && CARDS[card] ? <KaynakKarti card={CARDS[card]} sources={SOURCES} onClose={() => setCard(null)} /> : null}
       </div>

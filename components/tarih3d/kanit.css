@@ -1,0 +1,48 @@
+/* Kanıt katmanının örnek karesi (Faz 14, K-75): sahnedeki renk ve desenin aynısı. Lejant, kaynak kartı ve
+   belgeselin şeridi paylaşır. */
+.t3-kanit-ornek {
+  --d: color-mix(in srgb, var(--c) 50%, #000);
+  display: inline-block;
+  flex: none;
+  width: 22px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+.t3-kanit-ornek[data-desen='tarama'] {
+  background: repeating-linear-gradient(-45deg, var(--c) 0 2.8px, var(--d) 2.8px 5px);
+}
+.t3-kanit-ornek[data-desen='nokta'] {
+  background: radial-gradient(circle, var(--d) 1.4px, var(--c) 1.7px) 0 0 / 6px 6px;
+}
+.t3-kanit-ornek[data-desen='kafes'] {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 4px, var(--d) 4px 5.6px),
+    repeating-linear-gradient(-45deg, var(--c) 0 4px, var(--d) 4px 5.6px);
+}
+.fmk-kanit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin: 0;
+  padding: 4px 8px;
+  margin-left: -8px;
+  list-style: none;
+  border-radius: 4px;
+  background: rgb(14 10 7 / 0.78);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgb(241 228 204 / 0.92);
+}
+.fmk-kanit li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fmk-kanit .t3-kanit-ornek {
+  width: 18px;
+  height: 12px;
+}
