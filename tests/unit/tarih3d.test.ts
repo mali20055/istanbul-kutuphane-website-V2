@@ -12,8 +12,8 @@ import { SAHNELER } from '@/lib/tarih3d/sahneler';
 import { aradaPoz, konumdanPoz, pozKonum, receteyePoz, ucusSuresi, viewOffset, type Poz } from '@/lib/tarih3d/kamera';
 import { VARLIKLAR } from '@/lib/tarih3d/varliklar';
 import { sahneBoyu, varlikUrl } from '@/lib/tarih3d/varlik';
-import { CHAPTERS, VIEWS } from '@/lib/tarih/film';
-import { BELGESEL_BOLUM, BELGESEL_BOLUMLER, BELGESEL_RECETE, SALACAK, katmanCizgileri, kutuyaKirp, markOf, salacakPoz, unproject, yakinSahne, yilKunye, yolToLatLon } from '@/lib/tarih3d/belgesel';
+import { CHAPTERS, VIEWS, type LatLon, type MarkId } from '@/lib/tarih/film';
+import { BELGESEL_BOLUM, BELGESEL_BOLUMLER, BELGESEL_RECETE, ISGAL_BOLGELERI, SALACAK, katmanCizgileri, kutuyaKirp, markOf, salacakPoz, unproject, yakinSahne, yilKunye, yolToLatLon } from '@/lib/tarih3d/belgesel';
 import { SIL_BUILDINGS } from '@/lib/tarih/siluet';
 import { YAPILAR, halAt, halKutlesi, yapiAl } from '@/lib/tarih3d/haller';
 import { ESKI_SURLAR, YUKSELME, surKarti } from '@/lib/tarih3d/zaman';
@@ -343,7 +343,7 @@ describe('veri sürümleri ve boyut bütçesi (Faz 2)', () => {
   });
 });
 
-describe('belgeselde 3B (Faz 3, Faz 11, Faz 12)', () => {
+describe('belgeselde 3B (Faz 3, Faz 11, Faz 12, Faz 13)', () => {
   const items = buildItems();
   const geo = JSON.parse(readFileSync('public/tarih/geo.json', 'utf8')) as { layers: Record<string, { d: string; items?: { label: string; d: string }[] }> };
 
@@ -470,7 +470,20 @@ describe('belgeselde 3B (Faz 3, Faz 11, Faz 12)', () => {
     for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
       const st = stageOf(items.find((i) => i.id === id)!);
       // minyatür anı kendi görünümüyle (Eyüp'ten Yedikule'ye); silüet anlarında kamerayı Salacak verir
-      if (st.k === 'harita' && !r.minyatur) expect(r.view, id).toBe(st.view);
+      if (st.k === 'harita' && !r.minyatur && !r.kutuIci) expect(r.view, id).toBe(st.view);
+      // Faz 13: 2B görünümü kutunun dışına taşan an (bütün Boğaz) kutunun içinde kendi görünümüyle; gerekçe künyede
+      if (r.kutuIci) {
+        expect(st.k, id).toBe('harita');
+        if (st.k !== 'harita') continue;
+        const v2 = VIEWS[st.view];
+        const disarda = !(v2.c[0] > BOX.lat0 && v2.c[0] < BOX.lat1 && v2.c[1] > BOX.lon0 && v2.c[1] < BOX.lon1) || v2.w >= 12000;
+        expect(disarda, id).toBe(true);
+        const v = VIEWS[r.view];
+        const dLat = v.h / 2 / 111045;
+        expect(v.c[0] - dLat, id).toBeGreaterThan(BOX.lat0);
+        expect(v.c[0] + dLat, id).toBeLessThan(BOX.lat1);
+        expect(r.kutuIci.length, id).toBeGreaterThan(10);
+      }
       if (r.bakis) continue;
       if (r.minyatur) {
         expect(r.elevation, id).toBeGreaterThanOrEqual(80);
@@ -483,6 +496,40 @@ describe('belgeselde 3B (Faz 3, Faz 11, Faz 12)', () => {
       expect(r.bearing, id).toBeGreaterThanOrEqual(0);
       expect(r.bearing, id).toBeLessThan(360);
     }
+  });
+
+  test('1919 işgal bölgeleri (Faz 13): kapalı halkalar kutuda, her bölgenin işareti kendi halkasının içinde', () => {
+    const r = BELGESEL_RECETE.bolgeler;
+    expect(r.yil).toBe(1919);
+    expect(r.bolgeler).toBe(ISGAL_BOLGELERI);
+    const icinde = ([y, x]: LatLon, hat: readonly LatLon[]) => {
+      let ic = false;
+      for (let i = 0, j = hat.length - 1; i < hat.length; j = i++) {
+        const [yi, xi] = hat[i];
+        const [yj, xj] = hat[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) ic = !ic;
+      }
+      return ic;
+    };
+    const isaret: Record<string, MarkId> = { fransiz: 'stambul', ingiliz: 'pera', italyan: 'asya' };
+    expect(ISGAL_BOLGELERI.map((b) => b.key)).toEqual(['fransiz', 'ingiliz', 'italyan']);
+    expect(new Set(ISGAL_BOLGELERI.map((b) => b.renk)).size).toBe(3);
+    for (const b of ISGAL_BOLGELERI) {
+      expect(b.hat.length, b.key).toBeGreaterThanOrEqual(8);
+      // ilk nokta sonda yinelenmez (halkayı çizen kapatır)
+      expect(b.hat[0], b.key).not.toEqual(b.hat[b.hat.length - 1]);
+      for (const [lat, lon] of b.hat) expect(lat > BOX.lat0 && lat < BOX.lat1 && lon > BOX.lon0 && lon < BOX.lon1, b.key).toBe(true);
+      expect(icinde(markOf(isaret[b.key]).ll, b.hat), b.key).toBe(true);
+      // işaretin alt yazısı bölgenin adı (renk tek başına kimlik taşımaz)
+      expect(markOf(isaret[b.key]).sub, b.key).toBe(b.ad);
+      for (const o of ISGAL_BOLGELERI) if (o !== b) expect(icinde(markOf(isaret[o.key]).ll, b.hat), `${b.key} ∌ ${o.key}`).toBe(false);
+    }
+    // Fransız bölgesi surların içi: Ayasofya ve Fatih Camii içeride, Galata Kulesi dışarıda
+    const fr = ISGAL_BOLGELERI[0].hat;
+    expect(icinde([41.00858, 28.98003], fr)).toBe(true);
+    expect(icinde([41.01937, 28.94966], fr)).toBe(true);
+    expect(icinde([41.02564, 28.97411], fr)).toBe(false);
+    expect(icinde([41.02564, 28.97411], ISGAL_BOLGELERI[1].hat)).toBe(true);
   });
 
   test('etiketler sahnede, işaretler kutuda, çizgiler haritada var; çizilen çizgi serilenler arasında', () => {

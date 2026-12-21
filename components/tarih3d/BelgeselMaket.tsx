@@ -51,6 +51,7 @@ const CIZGI_RENK: Partial<Record<LayerId, [number, number, number?]>> = {
   // Mese ve ana yollar: 2B'deki gibi silik (şehrin dokusunu örtmesin)
   yollar: [0xe9dcc2, 6, 0.45],
   gemikoprusu: [0xf6ecd8, 14],
+  tunel: [0xf1d27a, 10],
   ordular: [0xe8826f, 24],
 };
 
@@ -117,6 +118,8 @@ function kunyeEki(r: BelgeselRecete | null): string {
   if (r.gokGun && r.yil != null) ek.push(`${gunYaz(r.yil, r.gokGun.ay, r.gokGun.gun)}, saat temsilî`);
   if (r.gokKip) ek.push('gök temsilî');
   if (r.gece) ek.push('gece temsilî');
+  if (r.bolgeler) ek.push('bölge sınırları şematik');
+  if (r.kutuIci) ek.push(r.kutuIci);
   return ek.map((x) => ` · ${x}`).join('');
 }
 
@@ -346,6 +349,10 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
     ];
     m.setLabels(list);
 
+    // bölge sınırları (Faz 13): kapalı halkalar, geo.json'a bağlı değil (gelmezse yalnız bunlar serilir)
+    const bolgeCz: Cizgi[] = (r.bolgeler ?? []).map((b) => ({ key: `bolge:${b.key}`, lines: [[...b.hat, b.hat[0]]], color: b.renk, width: 28, opacity: 0.85 }));
+    const ciz = [...(r.draw ?? []), ...bolgeCz.map((c) => c.key)];
+
     // çizgiler (geo.json'dan, maketin kutusuna kırpılmış; gelmezse çizgisiz)
     loadGeo()
       .then((geo) => {
@@ -363,13 +370,15 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
           }
           return lines.length ? [{ key: id, lines, color: st[0], width: st[1], opacity: st[2] }] : [];
         });
-        m.setCizgiler(cz, [...(r.draw ?? [])], 2400, ms * 0.55);
+        m.setCizgiler([...bolgeCz, ...cz], ciz, 2400, ms * 0.55);
         if (uclarList.length) {
           setUclar((p) => (p.length === yeniUclar.length ? p : yeniUclar));
           m.setLabels([...list, ...uclarList]);
         }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (live && motor.current === m) m.setCizgiler(bolgeCz, ciz, 2400, ms * 0.55);
+      });
     return () => {
       live = false;
       window.clearTimeout(sonraT);
@@ -401,11 +410,15 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
           </span>
         ))}
       </div>
-      {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte ve sığmazsa iki satır (Faz 12: ekler uzadı) */}
+      {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte; sığmazsa iki satır (Faz 12-13: ekler uzadı) */}
       <p
         className="fmk-kunye"
-        data-dar={rects.desktop ? undefined : ''}
-        style={{ left: rects.safe.x, top: rects.desktop ? rects.safe.y + rects.safe.h - 22 : rects.safe.y, maxWidth: rects.desktop ? undefined : Math.max(120, rects.safe.w - 20) }}
+        style={
+          rects.desktop
+            ? // alt kenara oturur, sığmazsa yukarı doğru ikinci satıra geçer (Faz 13: kutu dışı gerekçesi)
+              { left: rects.safe.x, top: rects.safe.y + rects.safe.h - 6, transform: 'translateY(-100%)', maxWidth: Math.max(240, rects.safe.w - 40) }
+            : { left: rects.safe.x, top: rects.safe.y, maxWidth: Math.max(120, rects.safe.w - 20) }
+        }
       >
         {sahneId === 'zaman' ? (
           <>

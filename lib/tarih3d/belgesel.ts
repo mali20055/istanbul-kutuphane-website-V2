@@ -46,7 +46,17 @@ export type BelgeselRecete = {
   sonra?: { yil: number; bekle: number };
   /** Zaman şehrindeki simge yapıların ad etiketleri (haller.ts kimliği; yapının o yılda ayakta olanı gösterilir). */
   yapilar?: readonly string[];
+  /** Araziye serilen kapalı bölge sınırları (Faz 13: 1919 işgal bölgeleri, şematik; künyede yazar). */
+  bolgeler?: readonly Bolge[];
+  /**
+   * 2B haritanın görünümü maketin kutusu dışında (bütün Boğaz) ama anın konusu kutuda: 3B kendi görünümüyle gelir.
+   * Değer künyeye eklenen gerekçe (“… maketin dışında”).
+   */
+  kutuIci?: string;
 };
+
+/** Araziye serilen kapalı bölge (halka; ilk nokta sonda yinelenmez). */
+export type Bolge = { key: string; ad: string; renk: number; hat: readonly LatLon[] };
 
 /** 1453 sahnesindeki bölüm (lib/tarih/film.ts CHAPTERS kimliği). */
 export const BELGESEL_BOLUM = 'fetih';
@@ -67,6 +77,9 @@ export const BELGESEL_BOLUMLER = [
   'kostantiniyye',
   'sinan',
   'lale',
+  'modern',
+  'isgal',
+  'cumhuriyet',
 ] as const;
 
 /** Zaman şehrinde bir an (kısaltma). */
@@ -221,9 +234,129 @@ const OSMANLI_RECETE: Record<string, BelgeselRecete> = {
   }),
 };
 
+/**
+ * Şubat 1919'da işgal yönetiminin üç polis bölgesi (film.ts XVI: surların içi Fransız, Pera–Galata İngiliz,
+ * Kadıköy–Üsküdar İtalyan). Sınırlar şematik: Fransız bölgesi kara ve deniz surlarının izinden (geo.json parça
+ * uçları), öbür ikisi semt adlarının kıyıdan kıyıya kabaca çevresi. Renkler renk körlüğü denetiminden geçti
+ * (protan/deutan/tritan ΔE ≥ 13); kimliği işaretlerin alt yazısı da taşır.
+ */
+export const ISGAL_BOLGELERI: readonly Bolge[] = [
+  {
+    key: 'fransiz',
+    ad: 'Fransız bölgesi',
+    renk: 0x4f95e0,
+    hat: [
+      [40.9877, 28.9204], // Mermerkule: kara surlarının denizdeki ucu
+      [40.9928, 28.9224], // Yedikule
+      [40.9989, 28.9207],
+      [41.0049, 28.9218],
+      [41.0087, 28.9223],
+      [41.0134, 28.922], // Topkapı
+      [41.0184, 28.9242],
+      [41.021, 28.9263], // Edirnekapı
+      [41.0262, 28.9316],
+      [41.0298, 28.9352],
+      [41.0327, 28.9395], // Tekfur Sarayı
+      [41.0369, 28.9386], // Blakherna
+      [41.0392, 28.941],
+      [41.0394, 28.9416], // Ayvansaray
+      [41.038, 28.944],
+      [41.0349, 28.9461], // Balat
+      [41.0295, 28.9514], // Fener
+      [41.0268, 28.9571],
+      [41.0219, 28.962], // Unkapanı
+      [41.0188, 28.9658],
+      [41.0185, 28.9691],
+      [41.0173, 28.9715],
+      [41.0161, 28.9736], // Eminönü
+      [41.0155, 28.9816],
+      [41.0171, 28.9872], // Sarayburnu
+      [41.0127, 28.9881],
+      [41.0098, 28.988],
+      [41.006, 28.9859],
+      [41.0036, 28.9829],
+      [41.0021, 28.9746],
+      [41.0024, 28.9699],
+      [41.0035, 28.9655], // Kumkapı
+      [41.0043, 28.9545],
+      [41.0028, 28.9464], // Yenikapı
+      [40.9983, 28.9325], // Samatya
+      [40.9927, 28.9285],
+    ],
+  },
+  {
+    key: 'ingiliz',
+    ad: 'İngiliz bölgesi',
+    renk: 0xe0823a,
+    hat: [
+      [41.0253, 28.9676], // Azapkapı
+      [41.0298, 28.97], // Şişhane
+      [41.0335, 28.9742], // Tepebaşı
+      [41.0368, 28.98], // Tarlabaşı
+      [41.0372, 28.9858], // Taksim
+      [41.0362, 28.9915], // Gümüşsuyu
+      [41.0335, 28.9935], // Kabataş
+      [41.03, 28.988], // Fındıklı
+      [41.0262, 28.9822], // Tophane
+      [41.0232, 28.9778], // Karaköy
+      [41.0219, 28.9746], // Galata Köprüsü
+      [41.0236, 28.9708],
+    ],
+  },
+  {
+    key: 'italyan',
+    ad: 'İtalyan bölgesi',
+    renk: 0xb072d6,
+    hat: [
+      [41.036, 29.03], // Kuzguncuk
+      [41.03, 29.0215], // Paşalimanı
+      [41.0265, 29.014], // Üsküdar
+      [41.0218, 29.007], // Salacak
+      [41.013, 29.0085], // Harem
+      [41.004, 29.013], // Selimiye
+      [40.997, 29.0165], // Haydarpaşa
+      [40.9925, 29.0225], // Kadıköy
+      [40.9845, 29.0235], // Moda
+      [40.979, 29.0265], // Moda Burnu
+      [40.98, 29.037], // Kalamış
+      [40.9905, 29.045], // Söğütlüçeşme
+      [41.006, 29.046], // Acıbadem
+      [41.0215, 29.041], // Bağlarbaşı
+    ],
+  },
+];
+
+/**
+ * XV–XVII. bölümler (Faz 13, K-74). Galata Köprüsü'nün ilk hâli sudan yükselir, Tünel'in hattı Karaköy'den
+ * Beyoğlu'na; 1919 işgal bölgeleri (şematik); Boğaz'ın iki köprüsü bugünkü şehrin içinde (OSM bina izleri, GEM-15
+ * yükseklikleri). Köprülerin, garların ölçüleri ve kaynakları haller.ts'te.
+ */
+const MODERN_RECETE: Record<string, BelgeselRecete> = {
+  // Bölüm başlığı 1840'ta (köprü yok); ilk perdeye geçerken şehir 1852'ye akar, 1845 köprüsü yükselir
+  'bolum-modern': z(1840, { view: 'galata', bearing: 200, elevation: 44 }),
+  // Köprü (ekseni 29°) yandan: kamera doğu-güneydoğuda, Haliç'in ağzından içeri bakar; Galata sağda, Eminönü solda
+  'galata-koprusu': z(1852, { view: 'galata', bearing: 125, elevation: 30, yapilar: ['galatakoprusu', 'galatakulesi', 'yenicami'] }),
+  // Tünel batıdan: Karaköy'den Beyoğlu'na tırmanan yamaç yandan görünür (hat yeraltında; çizgi güzergâhı gösterir)
+  tunel: z(1875, { view: 'galata', bearing: 255, elevation: 28, cizgiler: ['tunel'], draw: ['tunel'], marks: ['karakoy', 'beyoglu'], yapilar: ['galatakulesi'] }),
+  'bolum-isgal': z(1918, { view: 'sehir', bearing: 190, elevation: 48 }),
+  bolgeler: z(1919, { view: 'sehir', bearing: 190, elevation: 42, bolgeler: ISGAL_BOLGELERI, marks: ['stambul', 'pera', 'asya'] }),
+  // 2B'de bütün Boğaz (Yavuz Sultan Selim dahil); maket Boğaziçi ile Fatih Sultan Mehmet arasını gösterir. FSM'nin
+  // yanında Dareios'un gemi köprüsünün geleneksel yeri (III. bölümün çizgisi)
+  kopruler: z(2016, {
+    yilYazi: '1973 – 2016',
+    view: 'ikikopru',
+    bearing: 200,
+    elevation: 30,
+    cizgiler: ['gemikoprusu'],
+    marks: ['bogazici', 'fsm'],
+    kutuIci: 'Yavuz Sultan Selim Köprüsü maketin dışında, kuzeyde',
+  }),
+};
+
 export const BELGESEL_RECETE: Record<string, BelgeselRecete> = {
   ...ZAMAN_RECETE,
   ...OSMANLI_RECETE,
+  ...MODERN_RECETE,
   // Bölüm başlığı: şehrin bütünü, kuzey yukarıda (2B haritadan geçiş); başlık ortada durduğu için ad etiketi yok
   'bolum-fetih': { sahne: '1453', view: 'halic', bearing: 186, elevation: 52 },
   zincir: {
