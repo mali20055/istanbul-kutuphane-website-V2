@@ -113,7 +113,7 @@ export function renkle(g: BufferGeometry, look: Look, override?: Partial<Record<
 
 // ---------------------------------------------------------------- birikimci
 
-class Acc {
+export class Acc {
   p: number[] = [];
   n: number[] = [];
   c: number[] = [];
@@ -173,12 +173,12 @@ class Acc {
   }
 }
 
-function matrix(x: number, y: number, z: number, ry: number): Matrix4 {
+export function matrix(x: number, y: number, z: number, ry: number): Matrix4 {
   return new Matrix4().compose(new Vector3(x, y, z), new Quaternion().setFromEuler(new Euler(0, ry, 0)), new Vector3(1, 1, 1));
 }
 
 /** Yapının oturacağı yükseklik: ayak izinin en alçak noktası (yokuşta havada kalmasın). */
-function baseY(hf: Heightfield, x: number, z: number, r: number): number {
+export function baseY(hf: Heightfield, x: number, z: number, r: number): number {
   let m = hf.at(x, z);
   for (let i = 0; i < 8; i++) {
     const a = (i / 8) * Math.PI * 2;
@@ -189,10 +189,10 @@ function baseY(hf: Heightfield, x: number, z: number, r: number): number {
 
 // ---------------------------------------------------------------- surlar
 
-type WallSpec = { h: number; t: number; side: 1 | -1; every: number; towerR: number; towerH: number; sides: number; step?: number };
+export type WallSpec = { h: number; t: number; side: 1 | -1; every: number; towerR: number; towerH: number; sides: number; step?: number };
 
 /** Çoklu çizgi boyunca araziyi izleyen sur perdesi ve aralıklı kuleler. */
-function walls(acc: Acc, hf: Heightfield, lines: number[][][], s: WallSpec, oid: number) {
+export function walls(acc: Acc, hf: Heightfield, lines: number[][][], s: WallSpec, oid: number) {
   const col = colorOf(K.M.tas, 'boyali');
   const dark = col.clone().multiplyScalar(0.86);
   const step = s.step ?? 18;
@@ -254,7 +254,7 @@ function walls(acc: Acc, hf: Heightfield, lines: number[][][], s: WallSpec, oid:
 }
 
 /** Hendek: zemine serilmiş koyu şerit (iç sur önünde ~20 m). */
-function ribbon(acc: Acc, hf: Heightfield, lines: number[][][], width: number, oid: number) {
+export function ribbon(acc: Acc, hf: Heightfield, lines: number[][][], width: number, oid: number) {
   const col = new Color(HENDEK);
   for (const line of lines) {
     for (let i = 0; i < line.length - 1; i++) {
@@ -298,7 +298,7 @@ class Grid {
 }
 
 /** Çizgilere `r` metreden yakın hücreler (seyrek küme): her sorgu O(1). Hücre boyu kadar kaba. */
-class SeritMaske {
+export class SeritMaske {
   private s = new Set<number>();
   constructor(private cell: number) {}
   private key(i: number, j: number) {
@@ -337,7 +337,7 @@ class SeritMaske {
 }
 
 /** Çokgenin içi, tarama satırlarıyla ızgaraya bir kez çizilir: her sorgu O(1) (sur içi 338 köşeli). */
-class CokgenMaske {
+export class CokgenMaske {
   private m: Uint8Array;
   private x0: number;
   private z0: number;
@@ -623,7 +623,7 @@ function uret1453(input: UretInput, sahne: SahneTanim): UretOutput {
   };
 }
 
-function buildKit(kit: string, args?: Record<string, number | boolean>): BufferGeometry {
+export function buildKit(kit: string, args?: Record<string, number | boolean>): BufferGeometry {
   switch (kit) {
     case 'ayasofya':
       return K.ayasofya();

@@ -16,6 +16,7 @@
 
 .t3-stage {
   position: relative;
+  scroll-margin-top: 52px;
   height: calc(100dvh - 52px - 88px - env(safe-area-inset-bottom));
   min-height: 460px;
   overflow: hidden;
@@ -26,6 +27,7 @@
 }
 @media (min-width: 1024px) {
   .t3-stage {
+    scroll-margin-top: 64px;
     height: calc(100dvh - 64px - 64px);
     margin: 0 16px;
     border-radius: var(--radius-l);
@@ -1056,4 +1058,91 @@
   border: 1px solid var(--color-line-strong);
   color: var(--color-ink);
   font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- şehrin zamanı (Faz 7, K-68) */
+.t3z .t3-olcum {
+  z-index: 3;
+}
+.t3z .t3z-cams {
+  top: 96px;
+  bottom: auto;
+}
+.t3z .t3-legend {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .t3z .t3z-cams {
+    top: auto;
+    bottom: 62px;
+    left: auto;
+    right: 16px;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 620px);
+  }
+  .t3z .t3-legend {
+    display: flex;
+  }
+}
+.t3z-alt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.t3z-oynat {
+  flex: none;
+}
+.t3z-alt .t3h-not {
+  min-width: 0;
+}
+.t3z-alt .t3h-not b {
+  color: var(--t3-gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.t3z-alt .t3h-not[data-yangin] b {
+  color: #f39a5c;
+}
+.t3z-olaylar {
+  margin: 10px 0;
+  display: grid;
+  gap: 2px;
+}
+.t3z-olaylar button {
+  display: grid;
+  grid-template-columns: 5.5em 5.8em 1fr;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+.t3z-olaylar button:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.t3z-yil {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.t3z-tur {
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+@media (max-width: 479px) {
+  .t3z-olaylar button {
+    grid-template-columns: 4.6em 1fr;
+  }
+  .t3z-tur {
+    display: none;
+  }
 }

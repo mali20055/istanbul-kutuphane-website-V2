@@ -1,0 +1,561 @@
+// Zaman şehri sahnesi (Faz 7, K-68): bütün dönemlerin evleri, surları ve simge yapıları bir kez kurulur; yıl
+// değişince yalnız sayılar değişir (her örnekli ağın `count`'u, görünürlükler, birkaç uniform). Evlerin yükselmesi ve
+// çökmesi gölgelendiricide: her evin yapım ve yıkım yılı örnek niteliği, yıl tek uniform. Kıyı parçaları (dolgular,
+// limanlar) arazi köşelerinde yıla göre suya iner ya da karaya çıkar. Yangın yılında bant kızıl parlar, ışık kızarır.
+// Yıl değişimi CPU'da ölçülür (kabul: ≤ 2 ms/kare).
+import * as T from 'three/webgpu';
+import { EdgesGeometry } from 'three';
+import { attribute, clamp, cos, float, int, max, mix, mx_noise_float, positionLocal, positionWorld, select, sin, smoothstep, step, texture, uniform, uniformArray, varying, vec3 } from 'three/tsl';
+import { WORLD_W, toXZ } from '@/lib/tarih3d/geo';
+import { renkle, INST_STRIDE } from '@/lib/tarih3d/uret';
+import { konutGeo } from '@/lib/tarih3d/konutKit';
+import * as K from '@/lib/tarih3d/kit';
+import type { KonutTuru } from '@/lib/tarih3d/konut';
+import { KiyiMaske, type GeoArrays, type ZamanCikti } from '@/lib/tarih3d/zamanUret';
+import { COKME, SONSUZ, YUKSELME, ZAMAN_SAHNE, sayiAt, yanginGucu } from '@/lib/tarih3d/zaman';
+import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
+import { yuzdelik, SEVIYELER } from './kalite';
+import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
+import type { ZamanYuklenen } from './yukle';
+
+const WALNUT = 0x4a3020;
+/** Dolgunun rengi (renk dokusu 1453'ün denizini taşır; dolgu karaya çıkınca toprak rengine döner). */
+const DOLGU = new T.Color(0xb9a582);
+const ATES = new T.Color(1, 0.36, 0.08);
+/** Kıyı parçası karaya bu kadar yılda çıkar (dolgu birkaç yılda yapılır). */
+const KARA_SURESI = 8;
+/** Sur yükselme süresi (yıl). */
+const SUR_SURESI = 8;
+
+const sat = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const smooth = (x: number) => x * x * (3 - 2 * x);
+
+/** Kıyı parçasının yıldaki kara oranı: 0 su, 1 kara (parcaSuMu ile aynı yıl; son 8 yılda yumuşak). */
+export function karaOrani(p: Pick<KiyiParcasi, 'karaYili'>, yil: number): number {
+  const k = p.karaYili ?? 1900;
+  return smooth(sat((yil - (k - KARA_SURESI)) / KARA_SURESI));
+}
+
+/** Yapı hâlinin yıldaki dikey ölçeği ve görünürlüğü (ilk hâl yükselir, son hâl çöker, aradakiler yer değiştirir). */
+export function halOlcegi(h: { from: number; to: number; ilk: boolean; son: boolean }, yil: number): number {
+  if (yil < h.from) return 0;
+  let s = 1;
+  if (h.ilk) s *= smooth(sat((yil - h.from) / YUKSELME));
+  if (h.son && h.to < SONSUZ) {
+    if (yil >= h.to + COKME) return 0;
+    s *= 1 - sat((yil - h.to) / COKME);
+  } else if (yil >= h.to + 1) return 0;
+  return Math.max(s, yil >= h.from ? 0.02 : 0);
+}
+
+/** Surun yıldaki yüksekliği (0–1). */
+export function surOrani(s: { from: number; to: number }, yil: number): number {
+  if (yil < s.from) return 0;
+  const r = smooth(sat((yil - s.from) / SUR_SURESI));
+  if (s.to >= SONSUZ) return r;
+  return r * (1 - sat((yil - s.to) / COKME));
+}
+
+function geoOf(a: GeoArrays): T.BufferGeometry {
+  const g = arraysToGeometry(a);
+  if (a.index) g.setIndex(new T.BufferAttribute(a.index, 1));
+  return g;
+}
+
+/** Hâl kütlesinin kenarları (kontur), yerel eksenlerde. */
+function kenarDizi(a: GeoArrays): GeoArrays {
+  const g = geoOf(a);
+  const e = new EdgesGeometry(g, 28);
+  const position = (e.getAttribute('position') as T.BufferAttribute).array as Float32Array;
+  g.dispose();
+  e.dispose();
+  const n = position.length;
+  return { position, normal: new Float32Array(n), color: new Float32Array(n).fill(1), index: null };
+}
+
+/**
+ * Parçaları tek geometride birleştirir (dizinsiz): `yer` verilirse parça yerine döndürülüp taşınır. Her parçanın ilk
+ * köşesinin sırası `araliklar`da (seçimde hangi parça olduğunu bulmak için).
+ */
+function birlesik(parcalar: { geo: GeoArrays; yer?: { x: number; y: number; z: number; ry: number }; ek?: Record<string, readonly [Float32Array, number]> }[]): {
+  geo: T.BufferGeometry;
+  araliklar: number[];
+} {
+  const acik = parcalar.map((p) => {
+    if (!p.geo.index) return p.geo;
+    const ix = p.geo.index;
+    const o = { position: new Float32Array(ix.length * 3), normal: new Float32Array(ix.length * 3), color: new Float32Array(ix.length * 3), index: null };
+    for (let i = 0; i < ix.length; i++)
+      for (let c = 0; c < 3; c++) {
+        o.position[i * 3 + c] = p.geo.position[ix[i] * 3 + c];
+        o.normal[i * 3 + c] = p.geo.normal[ix[i] * 3 + c];
+        o.color[i * 3 + c] = p.geo.color[ix[i] * 3 + c];
+      }
+    return o;
+  });
+  const toplam = acik.reduce((a, g) => a + g.position.length / 3, 0);
+  const position = new Float32Array(toplam * 3);
+  const normal = new Float32Array(toplam * 3);
+  const color = new Float32Array(toplam * 3);
+  const ekler = new Map<string, { dizi: Float32Array; boy: number }>();
+  const araliklar: number[] = [];
+  let k = 0;
+  parcalar.forEach((p, pi) => {
+    const g = acik[pi];
+    const n = g.position.length / 3;
+    araliklar.push(k);
+    const yer = p.yer;
+    const cs = yer ? Math.cos(yer.ry) : 1;
+    const sn = yer ? Math.sin(yer.ry) : 0;
+    for (let i = 0; i < n; i++) {
+      const x = g.position[i * 3];
+      const y = g.position[i * 3 + 1];
+      const zz = g.position[i * 3 + 2];
+      const nx = g.normal[i * 3];
+      const nz = g.normal[i * 3 + 2];
+      // y ekseni çevresinde ry: x' = x cos + z sin, z' = −x sin + z cos (three Object3D.rotation.y ile aynı)
+      position[(k + i) * 3] = (yer ? yer.x : 0) + x * cs + zz * sn;
+      position[(k + i) * 3 + 1] = (yer ? yer.y : 0) + y;
+      position[(k + i) * 3 + 2] = (yer ? yer.z : 0) - x * sn + zz * cs;
+      normal[(k + i) * 3] = nx * cs + nz * sn;
+      normal[(k + i) * 3 + 1] = g.normal[i * 3 + 1];
+      normal[(k + i) * 3 + 2] = -nx * sn + nz * cs;
+    }
+    color.set(g.color, k * 3);
+    for (const [ad, [d, boy]] of Object.entries(p.ek ?? {})) {
+      let e = ekler.get(ad);
+      if (!e) ekler.set(ad, (e = { dizi: new Float32Array(toplam * boy), boy }));
+      e.dizi.set(d, k * boy);
+    }
+    k += n;
+  });
+  araliklar.push(k);
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(position, 3));
+  geo.setAttribute('normal', new T.BufferAttribute(normal, 3));
+  geo.setAttribute('color', new T.BufferAttribute(color, 3));
+  for (const [ad, e] of ekler) geo.setAttribute(ad, new T.BufferAttribute(e.dizi, e.boy));
+  geo.computeBoundingSphere();
+  return { geo, araliklar };
+}
+
+/** Parça başına iki değer (ör. yapım ve yıkım yılı), parçanın bütün köşelerine. */
+function yilNiteligi(degerler: readonly (readonly [number, number])[], araliklar: number[]): T.BufferAttribute {
+  return sabitNitelik(degerler, araliklar, 2);
+}
+
+function sabitNitelik(degerler: readonly (readonly number[])[], araliklar: number[], boy: number): T.BufferAttribute {
+  const n = araliklar[araliklar.length - 1];
+  const d = new Float32Array(n * boy);
+  degerler.forEach((v, pi) => {
+    for (let i = araliklar[pi]; i < araliklar[pi + 1]; i++) for (let c = 0; c < boy; c++) d[i * boy + c] = v[c];
+  });
+  return new T.BufferAttribute(d, boy);
+}
+
+/** Köşe sırasından parçanın sırası (ikili arama). */
+function parcaBul(araliklar: number[], kose: number): number {
+  if (kose < 0) return -1;
+  let lo = 0;
+  let hi = araliklar.length - 2;
+  while (lo < hi) {
+    const m = (lo + hi + 1) >> 1;
+    if (araliklar[m] <= kose) lo = m;
+    else hi = m - 1;
+  }
+  return lo;
+}
+
+type EvAgi = { mesh: T.InstancedMesh; froms: Float32Array; yillar: Float32Array; ilk: number; son: number };
+
+export type ZamanOlcum = { n: number; p50: number; p95: number; max: number };
+
+export class ZamanSahne {
+  private yilU = uniform(1453);
+  private kara: { array: number[] };
+  private parcalar: KiyiParcasi[];
+  private fMerkez = uniform(new T.Vector2());
+  private fEksen = uniform(new T.Vector2(1, 1));
+  private fAci = uniform(0);
+  private fGuc = uniform(0);
+  /** Yangın beneklerinin titremesi (yangın yılında kare kare). */
+  private fTitre = uniform(0);
+  private titreSil: (() => void) | null = null;
+  private evler: EvAgi[] = [];
+  private izler: { obj: T.Object3D; from: number; to: number }[] = [];
+  private sureler: number[] = [];
+  private yil = NaN;
+  private golgeSon = 0;
+  private golgeZaman: ReturnType<typeof setTimeout> | null = null;
+  private animSil: (() => void) | null = null;
+  private olu = false;
+  /** Evlerin toplamı ve şimdi sahnede olanlar (ölçüm paneli). */
+  readonly toplamEv: number;
+
+  private constructor(
+    private motor: Motor,
+    data: ZamanYuklenen,
+    private azalt: boolean,
+  ) {
+    this.parcalar = data.kiyilar.parcalar;
+    this.kara = uniformArray(this.parcalar.map(() => 0), 'float') as unknown as { array: number[] };
+    this.toplamEv = data.zaman.evler.reduce((a, g) => a + g.yillar.length / 2, 0);
+  }
+
+  /** Sahneyi motorda kur; ilk yıl çizilmeden önce bütün gölgelendiriciler derlenir. */
+  static async kur(motor: Motor, data: ZamanYuklenen, yil: number, azalt = false): Promise<ZamanSahne> {
+    const z = new ZamanSahne(motor, data, azalt);
+    await motor.kurOzel(ZAMAN_SAHNE, data.hf, (k) => z.icerik(k, data));
+    z.setYil(yil);
+    return z;
+  }
+
+  // ------------------------------------------------------------ kurulum
+
+  private icerik(k: Parameters<Parameters<Motor['kurOzel']>[2]>[0], data: ZamanYuklenen) {
+    const { root, birak, sec, secFn, seviye } = k;
+    const spec = SEVIYELER[seviye];
+    const golge = !!spec.shadow;
+    const z = data.zaman;
+    const yilU = this.yilU;
+
+    // yangın parıltısı: bandın elipsi (zaman.ts bantta ile aynı formül), kenara doğru söner; kor gibi benekli
+    const dx = positionWorld.x.sub(this.fMerkez.x);
+    const dz = positionWorld.z.sub(this.fMerkez.y);
+    const u = dx.mul(cos(this.fAci)).sub(dz.mul(sin(this.fAci))).div(this.fEksen.x);
+    const v = dx.mul(sin(this.fAci)).add(dz.mul(cos(this.fAci))).div(this.fEksen.y);
+    const bant = float(1).sub(smoothstep(0.55, 1, u.mul(u).add(v.mul(v))));
+    const benek = clamp(mx_noise_float(vec3(positionWorld.x.div(70), positionWorld.z.div(70), this.fTitre)).mul(0.9).add(0.45), 0, 1);
+    const atesRenk = vec3(ATES.r, ATES.g, ATES.b);
+    const atesArazi = atesRenk.mul(this.fGuc.mul(bant).mul(benek).mul(0.32));
+    const atesEv = atesRenk.mul(this.fGuc.mul(bant).mul(benek).mul(0.95));
+
+    // --- arazi: kıyı parçalarının köşeleri yıla göre iner/çıkar
+    const maske = new KiyiMaske(this.parcalar);
+    const { land, skirt } = terrainGeometry(data.hf, spec.stride, (x, zz) => maske.parca(x, zz) >= 0);
+    const pos = land.getAttribute('position') as T.BufferAttribute;
+    const parca = new Float32Array(pos.count);
+    // köşe aralığının yarısı: köşenin dört yanındaki hücre merkezleri (tut ile aynı noktalar)
+    const yarim = (WORLD_W / Math.max(1, data.hf.w - 1)) * spec.stride * 0.5;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      const zz = pos.getZ(i);
+      let p = maske.parca(x, zz);
+      // parçanın dışında ama deniz dibinde kalan kenar köşesi de parçayla çıkar (yoksa dolgunun kenarı sarkar)
+      if (p < 0 && pos.getY(i) < 0.8)
+        for (const [ox, oz] of [
+          [-yarim, -yarim],
+          [yarim, -yarim],
+          [-yarim, yarim],
+          [yarim, yarim],
+        ] as const) {
+          p = maske.parca(x + ox, zz + oz);
+          if (p >= 0) break;
+        }
+      parca[i] = p;
+    }
+    land.setAttribute('parca', new T.BufferAttribute(parca, 1));
+    const tex = new T.Texture(data.renk);
+    tex.colorSpace = T.SRGBColorSpace;
+    tex.flipY = false;
+    tex.anisotropy = 8;
+    tex.needsUpdate = true;
+    const pa = attribute('parca', 'float');
+    const y0 = positionLocal.y;
+    const karaK = (this.kara as unknown as { element: (i: unknown) => ReturnType<typeof float> }).element(int(max(pa, 0)));
+    const icinde = pa.greaterThanEqual(0);
+    const karaY = select(y0.greaterThan(0.8), y0, float(1.5));
+    const landMat = new T.MeshLambertNodeMaterial();
+    landMat.positionNode = vec3(positionLocal.x, select(icinde, mix(float(-6), karaY, karaK), y0), positionLocal.z);
+    const dolgu = varying(select(icinde.and(y0.lessThanEqual(0.8)), karaK, float(0)));
+    landMat.colorNode = mix(texture(tex).rgb, vec3(DOLGU.r, DOLGU.g, DOLGU.b), dolgu.mul(0.85));
+    landMat.emissiveNode = atesArazi;
+    const landMesh = new T.Mesh(land, landMat);
+    landMesh.receiveShadow = golge;
+    landMesh.castShadow = golge;
+    const skirtMat = new T.MeshLambertNodeMaterial({ color: WALNUT, side: T.DoubleSide });
+    root.add(landMesh, new T.Mesh(skirt, skirtMat));
+    birak(tex, land, skirt, landMat, skirtMat);
+    sec(landMesh, '');
+
+    // --- evler: kuşak ve stil başına bir örnekli ağ; temel geometri stil başına bir kez (nitelikler paylaşılır)
+    const zy = attribute('zyil', 'vec2');
+    const zm = attribute('zmerkez', 'vec3');
+    const r = smoothstep(0, 1, clamp(yilU.sub(zy.x).div(YUKSELME), 0, 1));
+    const c = clamp(yilU.sub(zy.y).div(COKME), 0, 1);
+    const sy = r.mul(float(1).sub(c));
+    const sxz = select(c.lessThan(1), float(1).sub(c.mul(0.3)), float(0));
+    const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    evMat.positionNode = vec3(zm.x.add(positionLocal.x.sub(zm.x).mul(sxz)), zm.y.add(positionLocal.y.sub(zm.y).mul(sy)), zm.z.add(positionLocal.z.sub(zm.z).mul(sxz)));
+    // çökerken kararır (kül), yangın bandında kor gibi parlar
+    const kul = float(1).sub(clamp(c.mul(1.6), 0, 1).mul(0.72));
+    evMat.colorNode = vec3(kul, kul, kul);
+    evMat.emissiveNode = atesEv;
+    birak(evMat);
+    const bazlar = new Map<KonutTuru, T.BufferGeometry>();
+    for (const g of z.evler) {
+      let baz = bazlar.get(g.tur);
+      if (!baz) {
+        baz = renkle(K.ayrintiyla('uzak', () => konutGeo(g.tur)), 'alci');
+        bazlar.set(g.tur, baz);
+        birak(baz);
+      }
+      const n = g.yillar.length / 2;
+      const geo = new T.BufferGeometry();
+      for (const [ad, at] of Object.entries(baz.attributes)) geo.setAttribute(ad, at);
+      if (baz.index) geo.setIndex(baz.index);
+      const merkez = new Float32Array(n * 3);
+      const froms = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        merkez[i * 3] = g.dizi[i * INST_STRIDE];
+        merkez[i * 3 + 1] = g.dizi[i * INST_STRIDE + 1];
+        merkez[i * 3 + 2] = g.dizi[i * INST_STRIDE + 2];
+        froms[i] = g.yillar[i * 2];
+      }
+      geo.setAttribute('zyil', new T.InstancedBufferAttribute(g.yillar, 2));
+      geo.setAttribute('zmerkez', new T.InstancedBufferAttribute(merkez, 3));
+      const mesh = instanced(geo, evMat, g.dizi, (t) => 0.86 + t * 0.16);
+      mesh.castShadow = golge;
+      mesh.receiveShadow = golge;
+      root.add(mesh);
+      birak(geo, mesh);
+      const { yillar, kart, kartlar } = g;
+      secFn(mesh, (h) => {
+        const i = h.instanceId;
+        if (i === undefined) return null;
+        const y = this.yil;
+        return y >= yillar[i * 2] && y < yillar[i * 2 + 1] + COKME ? kartlar[kart[i]] : null;
+      });
+      this.evler.push({ mesh, froms, yillar: g.yillar, ilk: g.ilk, son: g.son });
+    }
+
+    // --- surlar: tek ağ; her hattın köşesinde yapım ve yıkım yılı, yükselirken duvar zemine iner
+    if (z.surlar.length) {
+      const parcalar = z.surlar.map((w) => ({ geo: w.geo, ek: { zemin: [w.zemin, 1] as const }, yil: [w.from, w.to] as const }));
+      const { geo, araliklar } = birlesik(parcalar);
+      const sz = attribute('zsur', 'vec2');
+      const yuk = smoothstep(0, 1, clamp(yilU.sub(sz.x).div(SUR_SURESI), 0, 1));
+      const yik = select(sz.y.lessThan(SONSUZ - 1), float(1).sub(clamp(yilU.sub(sz.y).div(COKME), 0, 1)), float(1));
+      const mat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+      mat.positionNode = vec3(positionLocal.x, mix(attribute('zemin', 'float'), positionLocal.y, yuk.mul(yik)), positionLocal.z);
+      geo.setAttribute('zsur', yilNiteligi(z.surlar.map((w) => [w.from, w.to]), araliklar));
+      const mesh = new T.Mesh(geo, mat);
+      mesh.castShadow = mesh.receiveShadow = golge;
+      root.add(mesh);
+      birak(geo, mat);
+      secFn(mesh, (h) => {
+        const i = parcaBul(araliklar, h.face?.a ?? -1);
+        const w = z.surlar[i];
+        return w && surOrani(w, this.yil) > 0.001 ? `sur:${w.key}` : null;
+      });
+    }
+
+    // --- simge yapılar: bütün hâller üç ağda (boyalı/alçı, saydam, altın kontur); yükselme ve çökme gölgelendiricide
+    const katiYapi = z.yapilar.filter((y) => y.look !== 'hayalet');
+    const hayaletYapi = z.yapilar.filter((y) => y.look === 'hayalet');
+    const halPos = (geo: T.BufferGeometry, yapilar: typeof z.yapilar, araliklar: number[]) => {
+      geo.setAttribute('zyil', yilNiteligi(yapilar.map((y) => [y.from, y.to]), araliklar));
+      geo.setAttribute('zbayrak', yilNiteligi(yapilar.map((y) => [y.ilk ? 1 : 0, y.son ? 1 : 0]), araliklar));
+      geo.setAttribute('zmerkez', sabitNitelik(yapilar.map((y) => [y.x, y.y, y.z]), araliklar, 3));
+    };
+    const hy = attribute('zyil', 'vec2');
+    const hb = attribute('zbayrak', 'vec2');
+    const hm = attribute('zmerkez', 'vec3');
+    const yukselis = mix(step(hy.x, yilU), smoothstep(0, 1, clamp(yilU.sub(hy.x).div(YUKSELME), 0, 1)), hb.x);
+    const bitis = select(hb.y.greaterThan(0.5), float(1).sub(clamp(yilU.sub(hy.y).div(COKME), 0, 1)), float(1).sub(step(hy.y.add(1), yilU)));
+    const hs = yukselis.mul(bitis);
+    const hxz = select(hs.greaterThan(0.0001), float(1), float(0));
+    const halKonum = vec3(hm.x.add(positionLocal.x.sub(hm.x).mul(hxz)), hm.y.add(positionLocal.y.sub(hm.y).mul(hs)), hm.z.add(positionLocal.z.sub(hm.z).mul(hxz)));
+    const yapiSec = (yapilar: typeof z.yapilar, araliklar: number[]) => (h: T.Intersection) => {
+      const i = parcaBul(araliklar, h.face?.a ?? h.index ?? -1);
+      const y = yapilar[i];
+      return y && halOlcegi(y, this.yil) > 0 ? y.id : null;
+    };
+    if (katiYapi.length) {
+      const { geo, araliklar } = birlesik(katiYapi.map((y) => ({ geo: y.geo, yer: y })));
+      halPos(geo, katiYapi, araliklar);
+      const mat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+      mat.positionNode = halKonum;
+      const mesh = new T.Mesh(geo, mat);
+      mesh.castShadow = mesh.receiveShadow = golge;
+      root.add(mesh);
+      birak(geo, mat);
+      secFn(mesh, yapiSec(katiYapi, araliklar));
+    }
+    if (hayaletYapi.length) {
+      const { geo, araliklar } = birlesik(hayaletYapi.map((y) => ({ geo: y.geo, yer: y })));
+      halPos(geo, hayaletYapi, araliklar);
+      const mat = new T.MeshBasicNodeMaterial({ color: 0xf2e6c4, transparent: true, opacity: 0.22, depthWrite: false });
+      mat.positionNode = halKonum;
+      const mesh = new T.Mesh(geo, mat);
+      // kontur: her hâlin kenarları, aynı yükselme ve çökmeyle
+      const kenarlar = hayaletYapi.map((y) => kenarDizi(y.geo));
+      const ke = birlesik(hayaletYapi.map((y, i) => ({ geo: kenarlar[i], yer: y })));
+      halPos(ke.geo, hayaletYapi, ke.araliklar);
+      const kMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.95 });
+      kMat.positionNode = halKonum;
+      const lines = new T.LineSegments(ke.geo, kMat);
+      mesh.renderOrder = lines.renderOrder = 2;
+      root.add(mesh, lines);
+      birak(geo, mat, ke.geo, kMat);
+      secFn(mesh, yapiSec(hayaletYapi, araliklar));
+    }
+
+    // --- kayıp yapıların izi: yalnız altın kontur (en çok dört; yılında görünür)
+    const izMat = new T.LineBasicNodeMaterial({ color: GOLD, transparent: true, opacity: 0.7 });
+    birak(izMat);
+    for (const iz of z.izler) {
+      const geo = geoOf(iz.geo);
+      const eg = new EdgesGeometry(geo, 28);
+      geo.dispose();
+      const l = new T.LineSegments(eg, izMat);
+      l.position.set(iz.x, iz.y, iz.z);
+      l.rotation.y = iz.ry;
+      l.renderOrder = 2;
+      root.add(l);
+      birak(eg);
+      this.izler.push({ obj: l, from: iz.from, to: iz.to });
+    }
+  }
+
+  // ------------------------------------------------------------ yıl
+
+  get yilNe(): number {
+    return this.yil;
+  }
+
+  /** Yılı uygula: deterministik, yalnız sayılar ve görünürlükler değişir. */
+  setYil(yil: number) {
+    if (this.olu) return;
+    const t0 = performance.now();
+    this.yil = yil;
+    this.yilU.value = yil;
+
+    for (let i = 0; i < this.parcalar.length; i++) this.kara.array[i] = karaOrani(this.parcalar[i], yil);
+
+    for (const g of this.evler) {
+      const vis = yil >= g.ilk && yil <= g.son + COKME;
+      g.mesh.visible = vis;
+      if (vis) g.mesh.count = sayiAt(g.froms, yil);
+    }
+
+    for (const iz of this.izler) iz.obj.visible = yil >= iz.from && yil <= iz.to;
+
+    const { yangin, guc } = yanginGucu(yil);
+    if (yangin) {
+      const [mx, mz] = toXZ(yangin.lat, yangin.lon);
+      this.fMerkez.value.set(mx, mz);
+      this.fEksen.value.set(yangin.rx, yangin.rz);
+      this.fAci.value = (yangin.aci * Math.PI) / 180;
+    }
+    this.fGuc.value = guc;
+    this.motor.isikKaris(guc * 0.5);
+    this.titret(guc > 0);
+    this.golge();
+    this.motor.kick();
+    this.sureler.push(performance.now() - t0);
+    if (this.sureler.length > 600) this.sureler.splice(0, this.sureler.length - 600);
+  }
+
+  /** Yangın yılında korlar kare kare titrer (hareket azaltmada durgun). */
+  private titret(acik: boolean) {
+    if (acik && !this.titreSil && !this.azalt) {
+      this.titreSil = this.motor.ekleAnim((now) => {
+        this.fTitre.value = now / 900;
+        return true;
+      });
+    } else if (!acik && this.titreSil) {
+      this.titreSil();
+      this.titreSil = null;
+    }
+  }
+
+  /** Donuk gölge: yıl değiştikçe en çok 0,3 sn'de bir, durunca bir kez daha. */
+  private golge() {
+    const now = performance.now();
+    if (now - this.golgeSon > 300) {
+      this.golgeSon = now;
+      this.motor.golgeYenile();
+    }
+    if (this.golgeZaman) clearTimeout(this.golgeZaman);
+    this.golgeZaman = setTimeout(() => {
+      this.golgeZaman = null;
+      if (!this.olu) this.motor.golgeYenile();
+    }, 320);
+  }
+
+  /** Yıla akarak git (yumuşak); `ms` 0 ise hemen. Önceki geçiş yarıda kalır. Bitince çözülür. */
+  git(hedef: number, ms: number, adim?: (yil: number) => void): Promise<void> {
+    this.animSil?.();
+    this.animSil = null;
+    if (ms <= 0 || !Number.isFinite(this.yil)) {
+      this.setYil(hedef);
+      adim?.(hedef);
+      return Promise.resolve();
+    }
+    const bas = this.yil;
+    let t0 = -1;
+    return new Promise((resolve) => {
+      const sil = this.motor.ekleAnim((now) => {
+        if (t0 < 0) t0 = now;
+        const t = sat((now - t0) / ms);
+        const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+        const y = bas + (hedef - bas) * e;
+        this.setYil(y);
+        adim?.(y);
+        if (t >= 1) {
+          sil();
+          if (this.animSil === sil) this.animSil = null;
+          resolve();
+          return false;
+        }
+        return true;
+      });
+      this.animSil = () => {
+        sil();
+        resolve();
+      };
+    });
+  }
+
+  /** Geçiş sürüyorsa durdur (yıl olduğu yerde kalır). */
+  dur() {
+    this.animSil?.();
+    this.animSil = null;
+  }
+
+  olcum(): ZamanOlcum {
+    const a = [...this.sureler].sort((x, y) => x - y);
+    return { n: a.length, p50: yuzdelik(a, 50), p95: yuzdelik(a, 95), max: a.length ? a[a.length - 1] : 0 };
+  }
+
+  olcumSifirla() {
+    this.sureler = [];
+  }
+
+  /** Yılda ayakta olan evler (göstergede; yıl değişiminin ölçümüne girmez). */
+  canliEv(): number {
+    const y = this.yil;
+    let n = 0;
+    for (const g of this.evler) {
+      if (!g.mesh.visible) continue;
+      const yl = g.yillar;
+      for (let i = 0; i < g.mesh.count; i++) if (y < yl[i * 2 + 1] + COKME) n++;
+    }
+    return n;
+  }
+
+  /** Görünen grup sayısı (çizim çağrısı tahmini için). */
+  gorunenGrup(): number {
+    return this.evler.reduce((a, g) => a + (g.mesh.visible ? 1 : 0), 0);
+  }
+
+  birak() {
+    this.olu = true;
+    this.dur();
+    this.titreSil?.();
+    this.titreSil = null;
+    if (this.golgeZaman) clearTimeout(this.golgeZaman);
+    this.motor.isikKaris(0);
+  }
+}
