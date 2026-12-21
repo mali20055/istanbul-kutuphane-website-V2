@@ -10,6 +10,7 @@ import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Minus, Move, Play, Plus, RotateCcw, RotateCw, Search, X } from 'lucide-react';
 import { ERAS, eraOf, type EraId } from '@/lib/tarih/atlas';
 import { pickPlace, setEra, useAtlas } from '@/components/tarih/atlas-store';
+import { bugunAtifi } from '@/lib/tarih3d/bugun';
 import { GEZ_DONEMLERI, YER_YARICAP, donemYerleri, gezAra, gezYeri, haritaKonum, haritadanXZ, tusEylemi, type GezEylem } from '@/lib/tarih3d/gez';
 import { gecisSuresi, ZAMAN_KAYNAKLARI } from '@/lib/tarih3d/zaman';
 import { zamanKarti } from '@/lib/tarih3d/zamanOlay';
@@ -415,7 +416,7 @@ export function Gez({ onClose, onJump }: Props) {
             </>
           )}
         </div>
-        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler, gemiler, insanlar ve martılar temsilî. Yapıya dokununca kaynak kartı açılır.</p>
+        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler, gemiler, insanlar ve martılar temsilî. Yapıya dokununca kaynak kartı açılır.{bugunAtifi(yil) ? ' Bugünkü binaların izleri © OpenStreetMap katkıcıları (ODbL).' : ''}</p>
       </aside>
 
       <div ref={alt} className="gz-alt" data-kumanda={kumanda || undefined} hidden={durum.phase === 'hata'}>

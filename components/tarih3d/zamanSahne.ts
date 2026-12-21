@@ -723,6 +723,14 @@ export class ZamanSahne {
     for (const m of this.bugunAglar) m.visible = t > 0;
   }
 
+  /**
+   * Bugünkü şehrin verisini şimdiden indir ve kur (belgesel: XVI. bölümden sonra şehir 1919'dan bugüne akar; veri
+   * akış başlamadan hazır olursa binalar yıl yıl yükselir, sonradan birden belirmez).
+   */
+  bugunOnceden() {
+    this.bugunIste();
+  }
+
   /** Katmanı bir kez indir ve kur (işçide üretilir). Hafif'te, veri tasarrufunda ya da hata olursa katman yok. */
   private bugunIste() {
     if (this.bugunDurum.durum !== 'yok' || !this.kurulum) return;

@@ -5,6 +5,7 @@
 // 3B'nin metin ikizi (3B açılmazsa da okunur).
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { bugunAtifi } from '@/lib/tarih3d/bugun';
 import type { GokKip } from '@/lib/tarih3d/gokIsik';
 import { GokSecimi, useGok } from './GokSecimi';
 import { Bird, ChevronLeft, ChevronRight, Gauge, Pause, Play } from 'lucide-react';
@@ -333,7 +334,9 @@ export function Zaman() {
         <header className="t3-kunye">
           <p className="t3-eyebrow">Deneme · Şehrin zamanı</p>
           <h1>{donem.ad}</h1>
-          <p className="t3-line">Canlandırma · kaynaklara dayalı maket</p>
+          <p className="t3-line">
+            Canlandırma · kaynaklara dayalı maket{bugunAtifi(yil) ? ` · ${bugunAtifi(yil)}` : ''}
+          </p>
         </header>
 
         <div className="t3-tools">

@@ -116,3 +116,23 @@ python3 -I scripts/tarih3d/kiyilar.py <yükselti klasörü> public/tarih/geo.jso
 - Parça adları ve kara oluş yılları `LIMANLAR` ve `DOLGULAR`'da (araştırma 03 ve 15). Kural: yıl < `karaYili` ise su;
   `karaYili` yoksa 1900'den önce su; `belirsiz` aralığında su ama taralı çizilir.
 - Lisans: Sémhur kıyısından türev, CC BY-SA 4.0 (`public/tarih3d/katman/LISANS.txt`).
+
+## 6. Bugünkü şehir (Faz 13, K-74)
+
+```bash
+python3 -I scripts/tarih3d/bugun.py <Istanbul.osm.pbf> <gem_klasoru> public/tarih3d/bugun [rapor.json]
+# rapor: docs/tarih-3b/arastirma/deneyler/bugun-rapor.json (bölge × düzey sayıları, yükseklik kaynakları)
+node scripts/tarih3d/surum.mjs   # veri değişince içerik özetleri
+```
+
+- **OSM:** BBBike'ın İstanbul özütü (`download.bbbike.org/osm/bbbike/Istanbul/Istanbul.osm.pbf`; Geofabrik ve
+  Overpass bu ortamdan açılmadı). Yalnız `building=*` alanları; yıkık, inşaat hâlindeki, çatı ve köprü izleri atlanır.
+- **GEM-15 v1.1:** Google'ın 15 m yüzey ve zemin modeli (CC BY 4.0), w28s41 karosundan kutunun penceresi. `--gem-indir`
+  ile betik pencereyi `rasterio` + `/vsicurl/` ile okur (~10 MB aralık okuması, dosya inmez); ya da `gem_klasoru`'nde
+  `gem_dtm.npy`, `gem_dsm.npy` ve pencere dönüşümü (`*.tf`).
+- **Yükseklik sırası:** OSM `height` → `building:levels` × 3,1 m + 1 → GEM-15 (iz içindeki hücrelerde yüzey − zemin
+  ortancası, 2,5 m'den yüksekse) → varsayılan (2 kat, ~7 m). Kaynak her binada bayrakla saklanır, kart sayıları gösterir.
+- **Çıktı:** `<bölge>.<bina|ada|kaba|uzak>.bin` (biçim betiğin başında) ve `bolge.bin` (100 m bölge ızgarası). Yalnız
+  `lib/tarih3d/bugun.ts`'in `BUGUN_SECIMI` / `BUGUN_SECIMI_DAR` tablolarında kullanılan düzeyler yazılır.
+- Paketler: `numpy shapely osmium rasterio pyproj` (pip). İndirilen veri ayrı bir klasörde durur; Python `-I` ile.
+- Lisans: `public/tarih3d/bugun/LISANS.txt` (ODbL 1.0 türev veritabanı; GEM-15 atfı). Sahnede künye OSM atfını taşır.

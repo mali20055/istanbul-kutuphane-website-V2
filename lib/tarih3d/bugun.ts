@@ -11,6 +11,13 @@ import { Heightfield, inPolygon } from './geo';
 import type { Seviye } from '@/components/tarih3d/kalite';
 
 export const BUGUN_GECIS = 1995;
+
+/** Bugünkü binaların göründüğü yıllarda künyedeki atıf (ODbL 1.0 §4.3: veriyi gösteren her yerde). */
+export const BUGUN_ATIF = 'bina izleri © OpenStreetMap katkıcıları (ODbL)';
+export function bugunAtifi(yil: number): string | null {
+  return yil >= BUGUN_GECIS ? BUGUN_ATIF : null;
+}
+
 /** Katmanın yükselme süresi (yıl). */
 export const BUGUN_SURE = 4;
 

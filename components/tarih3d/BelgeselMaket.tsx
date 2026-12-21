@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BELGESEL_RECETE, MINYATUR_FOV, gorunumOf, katmanCizgileri, markOf, receteOf, salacakPoz, yilKunye, type BelgeselRecete, type GeoKatman } from '@/lib/tarih3d/belgesel';
 import { receteyePoz, ucusSuresi } from '@/lib/tarih3d/kamera';
+import { bugunAtifi } from '@/lib/tarih3d/bugun';
 import { gokAn, gunYaz, kayitAyari } from '@/lib/tarih3d/gokIsik';
 import { halAt, yapiAl } from '@/lib/tarih3d/haller';
 import { sahneAl } from '@/lib/tarih3d/sahneler';
@@ -104,12 +105,15 @@ function yapiEtiketleri(r: BelgeselRecete, oncelik0: number) {
   });
 }
 
+/** Bu yıldan sonraki anlarda bugünkü şehrin verisi önceden iner (XVI. bölüm 1918–19; sonraki 3B an 2016). */
+const ONCEDEN_BUGUN = 1900;
+
 /** Anın reçetesi bu sahnede mi; silüet anı (`bakis`) sade ekranda (hareket azaltma, Hafif) 2B silüete bırakılır. */
 function kendiAni(r: BelgeselRecete | null, sahneId: string, sade: boolean): r is BelgeselRecete {
   return !!r && r.sahne === sahneId && !(r.bakis && sade);
 }
 
-/** Künyenin ek yazısı: yüksekliklerin abartısı, minyatür düzeni, günü kaynaklı ya da temsilî gök. */
+/** Künyenin ek yazısı: yüksekliklerin abartısı, minyatür düzeni, günü kaynaklı ya da temsilî gök, bugünkü binaların atfı. */
 function kunyeEki(r: BelgeselRecete | null): string {
   if (!r) return '';
   const ek: string[] = [];
@@ -120,6 +124,8 @@ function kunyeEki(r: BelgeselRecete | null): string {
   if (r.gece) ek.push('gece temsilî');
   if (r.bolgeler) ek.push('bölge sınırları şematik');
   if (r.kutuIci) ek.push(r.kutuIci);
+  const atif = r.sahne === 'zaman' && r.yil != null ? bugunAtifi(r.yil) : null;
+  if (atif) ek.push(atif);
   return ek.map((x) => ` · ${x}`).join('');
 }
 
@@ -302,6 +308,8 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
     if (kunyeEk.current) kunyeEk.current.textContent = kunyeEki(r);
 
     const z = zaman.current;
+    // XVI. bölümden (1900 sonrası) itibaren bugünkü şehrin verisi önceden iner: sıradaki 3B an bugündür
+    if (z && r.yil != null && r.yil >= ONCEDEN_BUGUN) z.bugunOnceden();
     if (z && r.yil != null) {
       // Şehir yıldan yıla akar (kamera uçarken); künyedeki yıl da akar. Yangın ışığı yıl yerine oturunca.
       const yazi = kunyeYil.current;

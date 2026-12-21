@@ -8,6 +8,7 @@ import {
   BUGUN_SECIMI,
   BUGUN_SECIMI_DAR,
   bugunAgi,
+  bugunAtifi,
   bugunDosyalari,
   bugunKarti,
   bugunUret,
@@ -271,4 +272,12 @@ describe('bugünkü şehir: bölge ızgarası, kart, olay', () => {
     expect(yildakiNesneler(BUGUN_GECIS - 1)).not.toContain('bugun:doku');
     expect(yildakiNesneler(2026)).toContain('bugun:doku');
   });
+});
+
+test('ODbL atfı: bugünkü binaların göründüğü yıllarda künyede (plan kabulü, Faz 13)', () => {
+  expect(bugunAtifi(BUGUN_GECIS - 1)).toBeNull();
+  const a = bugunAtifi(BUGUN_GECIS);
+  expect(a).toContain('OpenStreetMap');
+  expect(a).toContain('ODbL');
+  expect(bugunAtifi(2026)).toBe(a);
 });
