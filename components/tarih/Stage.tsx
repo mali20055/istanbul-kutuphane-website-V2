@@ -155,6 +155,12 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           />
         </div>
       ) : null}
+      {(mounted.sil || wantSil) && silStage ? (
+        <div className="film-layer" data-on={key === 'sil' ? '' : undefined}>
+          <Silhouette upto={silStage.upto} fire={!!silStage.fire} on={key === 'sil'} rects={rects} reduced={reduced} />
+        </div>
+      ) : null}
+      {/* 3B maket harita ve silüet katmanlarının üstünde (Faz 12: silüet anları da 3B); açılmazsa altta 2B kalır */}
       {wantMaket && maketSahne ? (
         <BelgeselMaket
           key={maketSahne}
@@ -162,18 +168,13 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           yakinId={maketId}
           onYukle={sonraki}
           itemId={item.id}
-          on={key === 'map' && !!receteOf(item.id)}
+          on={(key === 'map' || key === 'sil') && !!receteOf(item.id)}
           index={active}
           rects={rects}
           reduced={reduced}
           speed={speed}
           dwellMs={playing ? Math.round(dwell(item) / speed) : null}
         />
-      ) : null}
-      {(mounted.sil || wantSil) && silStage ? (
-        <div className="film-layer" data-on={key === 'sil' ? '' : undefined}>
-          <Silhouette upto={silStage.upto} fire={!!silStage.fire} on={key === 'sil'} rects={rects} reduced={reduced} />
-        </div>
       ) : null}
       {[...near.entries()]
         .filter(([k]) => k !== 'map' && k !== 'sil')

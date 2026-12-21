@@ -92,6 +92,8 @@ const SUN_EL = 24;
 /** Maket odasının ışığı (gök seçilmemişken) ve yangın ışığı (zaman sahnesinde yangın yılları, 29 Mayıs gecesi). */
 const ODA = { hemiUst: 0xf4ecff, hemiAlt: 0x5a4530, hemiGuc: 1.35, gunes: 0xffe2b8, gunesGuc: 2.6 };
 const YANGIN = { hemiUst: 0xb08a78, hemiAlt: 0x3a2016, hemiGuc: 0.9, gunes: 0xff8a4c, gunesGuc: 2.2 };
+/** Minyatür anının ışığı (Faz 12): düz, gölgesiz, kâğıt gibi açık (Matrakçı'nın düz boyası). */
+const MINYATUR = { hemiUst: 0xfff4e0, hemiAlt: 0xd8c6a0, hemiGuc: 2.3, gunes: 0xfff0da, gunesGuc: 0.7 };
 type IsikTaban = typeof ODA;
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -290,6 +292,14 @@ export class Motor {
   private lastStats = { triangles: 0, drawCalls: 0 };
   /** Her karede çağrılan canlandırmalar (zaman sahnesi): true dönerse kare çizilir ve döngü sürer. */
   private animlar = new Set<(now: number) => boolean>();
+  /** Reçetenin görüş açısı (silüet, minyatür); null: ekrana göre (fovFor). */
+  private fovYaz: number | null = null;
+  private fovAnim: (() => void) | null = null;
+  /** Kesme (Faz 12): yükseklik çarpanı ve minyatürün kuzeye yatırması (0–1); kameranın görüş matrisine eklenir. */
+  private dikey = 1;
+  private minyatur = 0;
+  private kesme = new T.Matrix4();
+  private kesmeAnim: (() => void) | null = null;
   /** Sürekli canlılık (Faz 9): döngü hep sürer, kare `aralik` ms'de bir istenir (kamera oynarken her kare). */
   private canlilar = new Set<{ aralik: number; son: number; fn: (now: number) => void }>();
   onDprDrop?: (dpr: number) => void;
@@ -300,6 +310,19 @@ export class Motor {
   ) {
     this.renderer = renderer;
     this.seviye = opts.seviye;
+    // Kesme (Faz 12): görüş matrisi dünyayı önce kesmeden geçirir (y × dikey; minyatürde tepe kuzeye yatar). Çizim,
+    // görüş alanı ayıklaması ve etiketlerin yeri aynı matrisi kullanır; ışın atma kullanmaz (belgeselde yok).
+    const cam = this.camera;
+    const mw = cam.updateMatrixWorld.bind(cam);
+    const ww = cam.updateWorldMatrix.bind(cam);
+    cam.updateMatrixWorld = (force?: boolean) => {
+      mw(force);
+      this.kes();
+    };
+    cam.updateWorldMatrix = (parents: boolean, children: boolean) => {
+      ww(parents, children);
+      this.kes();
+    };
     this.backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'WebGPU' : 'WebGL2';
     this.dprCap = Math.min(window.devicePixelRatio || 1, SEVIYELER[opts.seviye].dpr);
     renderer.setPixelRatio(this.dprCap);
@@ -749,7 +772,7 @@ export class Motor {
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
-    this.camera.fov = this.fovFor(w, h);
+    this.camera.fov = this.fovYaz ?? this.fovFor(w, h);
     this.applyOffset(w, h);
     this.camera.updateProjectionMatrix();
     this.kick();
@@ -758,6 +781,87 @@ export class Motor {
   /** Dikey ekranda daha geniş açı (dar ekranda aynı yer kadraja girsin). */
   fovFor(w: number, h: number): number {
     return w / h < 1 ? 42 : 32;
+  }
+
+  /**
+   * Reçetenin görüş açısı (Faz 12: silüette dar, minyatürde çok dar); null ekrana göre olana döner. `ms` verilirse
+   * kameranın uçuşuyla birlikte yumuşakça değişir.
+   */
+  setFov(fov: number | null, ms = 0) {
+    if (!this.fovAnim && fov === this.fovYaz) return;
+    this.fovYaz = fov;
+    this.fovAnim?.();
+    this.fovAnim = null;
+    const { w, h } = this.size();
+    const hedef = fov ?? this.fovFor(w || 1, h || 1);
+    const bas = this.camera.fov;
+    if (ms <= 0 || this.opts.reducedMotion || Math.abs(hedef - bas) < 0.01) {
+      this.camera.fov = hedef;
+      this.camera.updateProjectionMatrix();
+      this.kick();
+      return;
+    }
+    const t0 = performance.now();
+    const kaldir = this.ekleAnim((now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / ms));
+      const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      this.camera.fov = bas + (hedef - bas) * e;
+      this.camera.updateProjectionMatrix();
+      if (k >= 1) {
+        kaldir();
+        if (this.fovAnim === kaldir) this.fovAnim = null;
+      }
+      return k < 1;
+    });
+    this.fovAnim = kaldir;
+  }
+
+  /** Şu anki görüş açısı (derece). */
+  get fov(): number {
+    return this.camera.fov;
+  }
+
+  private kes() {
+    if (this.dikey !== 1 || this.minyatur > 0) this.camera.matrixWorldInverse.multiply(this.kesme);
+  }
+
+  /**
+   * Kesme (Faz 12): `dikey` yükseklik çarpanı (silüette 3: 2B silüet gibi abartılı, künyede yazar); `minyatur` 0–1
+   * arası: yükseklikler beş katına çıkar ve tepeler kuzeye yatar, tepeden bakışta yapılar plan üstünde yandan görünür
+   * (Matrakçı'nın Beyân-ı Menâzil'indeki düzen); ışık düzleşir. `ms` verilirse `gecikme`den sonra yumuşakça geçer.
+   */
+  setKesme(dikey: number, minyatur: number, ms = 0, gecikme = 0) {
+    if (!this.kesmeAnim && this.dikey === dikey && this.minyatur === minyatur) return;
+    this.kesmeAnim?.();
+    this.kesmeAnim = null;
+    if (ms <= 0 || this.opts.reducedMotion) {
+      this.kesmeUygula(dikey, minyatur);
+      return;
+    }
+    const d0 = this.dikey;
+    const m0 = this.minyatur;
+    const t0 = performance.now() + gecikme;
+    const kaldir = this.ekleAnim((now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / ms));
+      const e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      this.kesmeUygula(d0 + (dikey - d0) * e, m0 + (minyatur - m0) * e);
+      if (k >= 1) {
+        kaldir();
+        if (this.kesmeAnim === kaldir) this.kesmeAnim = null;
+      }
+      return k < 1;
+    });
+    this.kesmeAnim = kaldir;
+  }
+
+  private kesmeUygula(dikey: number, minyatur: number) {
+    this.dikey = dikey;
+    this.minyatur = Math.min(1, Math.max(0, minyatur));
+    const e = dikey * (1 + 4 * this.minyatur);
+    const s = 1.0 * this.minyatur;
+    this.kesme.set(1, 0, 0, 0, 0, e, 0, 0, 0, -s * e, 1, 0, 0, 0, 0, 1);
+    this.camera.updateMatrixWorld();
+    this.isikKaris(this.yanginK);
   }
 
   /** Görünümün sığacağı güvenli alan (tuvale göre piksel). Verilmezse bütün tuval. */
@@ -851,6 +955,13 @@ export class Motor {
           sz = [el.offsetWidth || 90, el.offsetHeight || 26];
           this.labelSize.set(key, sz);
         }
+        // kenara taşan etiket, yeri içerideyse yarı genişliğine kadar içeri kayar (dar ekranda kenardaki yapılar)
+        if (x >= bounds.x && x <= bounds.x + bounds.w) {
+          const sol = bounds.x - (x - sz[0] / 2 - 4);
+          const sag = x + sz[0] / 2 + 4 - (bounds.x + bounds.w);
+          if (sol > 0) x += Math.min(sol, sz[0] / 2);
+          else if (sag > 0) x -= Math.min(sag, sz[0] / 2);
+        }
         const r: [number, number, number, number] = [x - sz[0] / 2 - 4, y - sz[1] - 10, x + sz[0] / 2 + 4, y];
         const out = r[0] < bounds.x || r[2] > bounds.x + bounds.w || r[1] < bounds.y || r[3] > bounds.y + bounds.h;
         if (out || placed.some((p) => r[0] < p[2] && r[2] > p[0] && r[1] < p[3] && r[3] > p[1])) show = false;
@@ -911,6 +1022,14 @@ export class Motor {
     this.hemi.intensity = a.hemiGuc + (YANGIN.hemiGuc - a.hemiGuc) * t;
     this.sun.color.copy(c(a.gunes, YANGIN.gunes));
     this.sun.intensity = a.gunesGuc + (YANGIN.gunesGuc - a.gunesGuc) * t;
+    const m = this.minyatur;
+    if (m > 0) {
+      this.hemi.color.lerp(new T.Color(MINYATUR.hemiUst), m);
+      this.hemi.groundColor.lerp(new T.Color(MINYATUR.hemiAlt), m);
+      this.hemi.intensity += (MINYATUR.hemiGuc - this.hemi.intensity) * m;
+      this.sun.color.lerp(new T.Color(MINYATUR.gunes), m);
+      this.sun.intensity += (MINYATUR.gunesGuc - this.sun.intensity) * m;
+    }
     this.kick();
   }
 

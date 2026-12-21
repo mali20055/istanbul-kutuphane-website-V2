@@ -200,6 +200,12 @@
   100% { opacity: 0.96; }
 }
 .film-reduced .fm-tint[data-t='yangin'] { animation: none; }
+/* Minyatür anı (3B, Faz 12): kâğıdın sıcaklığı, kenarlarda hafif koyulaşma; boya düz kalsın diye çok hafif */
+.fm-tint[data-t='minyatur'] {
+  background: radial-gradient(ellipse at 55% 48%, rgb(244 226 186 / 0.16), rgb(120 84 40 / 0.3));
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
 
 .fm-marks { position: absolute; inset: 0; pointer-events: none; }
 .fm-mark {

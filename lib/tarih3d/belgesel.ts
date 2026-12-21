@@ -5,7 +5,9 @@
 // Kamera yönü 180 = kamera güneyde, kuzey yukarıda (2B haritayla aynı yön); yükseliş derece.
 import { MARKS, VIEWS, type LatLon, type LayerId, type MarkId, type ViewId } from '@/lib/tarih/film';
 import { WORLD } from '@/lib/tarih/timeline';
-import { BOX } from './geo';
+import { BOX, toXZ } from './geo';
+import { konumdanPoz, type Kutu as EkranKutu, type Poz } from './kamera';
+import type { GokKip } from './gokIsik';
 
 export type BelgeselRecete = {
   /** '1453' (XI. bölüm) ya da 'zaman' (I–X; şehir `yil` yılında). */
@@ -29,6 +31,21 @@ export type BelgeselRecete = {
   isik?: 'gunduz' | 'yangin';
   /** Bu anın hesaplanmış göğü (Faz 10, K-71; `gokKayit.ts` kimliği). Yoksa maket odası. */
   gok?: string;
+  /** Zaman şehrinde temsilî gök (günü bilinmeyen an: o yılın 1 Haziran'ı; künyede “gök temsilî”). */
+  gokKip?: Exclude<GokKip, 'maket'>;
+  /** Zaman şehrinde o yılın bu gününün göğü (gün kaynaklı; saat temsilî, künyede yazar). */
+  gokGun?: { ay: number; gun: number; kip: Exclude<GokKip, 'maket'> };
+  /**
+   * Karşı kıyıdan bakış (Faz 12, silüet): kamera Salacak'ta, pusula açısı `az`'a bakar; güvenli alana `yatay` derecelik
+   * bir dilim sığar. Yükseklikler `dikey` kat abartılı (2B silüet gibi; künyede yazar).
+   */
+  bakis?: { az: number; yatay: number; dikey: number };
+  /** Minyatür imza anı (Faz 12): tepeden bakış, yapılar kuzeye doğru yatar (Matrakçı’nın düzeni). */
+  minyatur?: boolean;
+  /** Ana varınca `bekle` ms sonra şehir bu yıla akar (yangından sonra yeniden yapım). */
+  sonra?: { yil: number; bekle: number };
+  /** Zaman şehrindeki simge yapıların ad etiketleri (haller.ts kimliği; yapının o yılda ayakta olanı gösterilir). */
+  yapilar?: readonly string[];
 };
 
 /** 1453 sahnesindeki bölüm (lib/tarih/film.ts CHAPTERS kimliği). */
@@ -47,6 +64,9 @@ export const BELGESEL_BOLUMLER = [
   'latinler',
   'galata',
   BELGESEL_BOLUM,
+  'kostantiniyye',
+  'sinan',
+  'lale',
 ] as const;
 
 /** Zaman şehrinde bir an (kısaltma). */
@@ -100,8 +120,110 @@ const ZAMAN_RECETE: Record<string, BelgeselRecete> = {
   'stin-poli': z(1452, { view: 'yarimada', bearing: 190, elevation: 40 }),
 };
 
+/** Salacak (araştırma §24'ün bakış noktası; açı ve uzaklıklara en iyi uyan nokta, en büyük sapma 1,6° ve %4,8). */
+export const SALACAK: LatLon = [41.0218, 29.0066];
+/**
+ * Göz yüksekliği (m, abartılı yükseklikte): Salacak sırtından. Kız Kulesi (220 m önde) ufkun altında kalsın diye
+ * kıyıdan yukarıda; yarımadanın tepeleri ve yapıları ufkun üstünde.
+ */
+const SALACAK_GOZ = 120;
+/** Bakılan uzaklık (m): yarımadanın ortası; kameranın yönü ve sisi buna göre. */
+const SALACAK_UZAK = 3400;
+/** Bakışın yükselişi (°): silüet güvenli alanın ortasında, üstünde gök. */
+const SALACAK_EGIM = 1.2;
+
+/**
+ * Salacak'tan bakış pozu ve görüş açısı: güvenli alana `yatay` derecelik dilim sığar (dar ekranda dilim daralmaz,
+ * açı büyür). Kamera Salacak'ta; hedef `az` yönünde `SALACAK_UZAK` uzakta, hafif yukarıda.
+ */
+export function salacakPoz(b: { az: number; yatay: number }, full: { w: number; h: number }, safe: EkranKutu): { poz: Poz; fov: number } {
+  const [ex, ez] = toXZ(SALACAK[0], SALACAK[1]);
+  const a = (b.az * Math.PI) / 180;
+  const tx = ex + Math.sin(a) * SALACAK_UZAK;
+  const tz = ez - Math.cos(a) * SALACAK_UZAK;
+  const ty = SALACAK_GOZ + Math.tan((SALACAK_EGIM * Math.PI) / 180) * SALACAK_UZAK;
+  const t = Math.tan((b.yatay * Math.PI) / 360);
+  const fov = (2 * Math.atan((t * full.h) / Math.max(1, safe.w)) * 180) / Math.PI;
+  return { poz: konumdanPoz([ex, SALACAK_GOZ, ez], [tx, ty, tz]), fov: Math.min(60, Math.max(6, fov)) };
+}
+
+/**
+ * Minyatür anının görüş açısı (°): dar açı, uzaktan (bakış neredeyse dik izdüşüm). Daha darı Eyüp ile Yedikule'yi
+ * aynı kadraja almak için kamerayı reçete sınırının (26 km) ötesine iterdi.
+ */
+export const MINYATUR_FOV = 22;
+
+/**
+ * XII–XIV. bölümler (Faz 12, K-73). Fatih'in şehri minyatür gibi tepeden (Eski Saray, Bedesten, Yedikule, Topkapı,
+ * Fatih Camii, Eyüp); silüet Salacak'tan, yıl yıl (1453 → Bayezid → Sinan → Sultanahmet ve Yeni Cami); Temmuz 1660
+ * yangını ve sonrası. Yapıların yerleri ve ölçüleri haller.ts'ten (kaynak kartlı).
+ */
+const OSMANLI_RECETE: Record<string, BelgeselRecete> = {
+  katmanlar: z(1478, {
+    yilYazi: '1455 – 1478',
+    view: 'fatihsehri',
+    bearing: 180,
+    elevation: 88,
+    minyatur: true,
+    marks: ['topkapisarayi', 'fatihcamii', 'eskisaray', 'bedesten', 'yedikule', 'eyup'],
+  }),
+  // Bölüm başlığı: silüetin ilk anıyla aynı yerden (başlık ortada; ad etiketi yok). Silüet anlarında gök temsilî
+  // akşam: güneş yarımadanın arkasında, yapılar göğe karşı koyu (2B silüetin ışığı)
+  'bolum-sinan': z(1453, { view: 'yarimada', bearing: 238, elevation: 2, bakis: { az: 238, yatay: 15, dikey: 3 }, gokKip: 'aksam' }),
+  'siluet-bizans': z(1453, {
+    view: 'yarimada',
+    bearing: 238,
+    elevation: 2,
+    bakis: { az: 238, yatay: 15, dikey: 3 },
+    gokKip: 'aksam',
+    yapilar: ['ayasofya', 'konstantin'],
+  }),
+  // Bayezid (250,7°) ile Fatih (267,2°) arası; Ayasofya'nın minareleri solda, metnin altında. Yıl 1512: Bayezid
+  // Camii (1506) yükselişini bitirmiş olsun (zaman şehrinde yapı tamamlandığı yıldan sonra 6 yılda yükselir)
+  'siluet-fatih': z(1512, {
+    view: 'yarimada',
+    bearing: 259,
+    elevation: 2,
+    bakis: { az: 259, yatay: 24, dikey: 3 },
+    gokKip: 'aksam',
+    yapilar: ['bayezid', 'fatih'],
+  }),
+  'siluet-sinan': z(1588, {
+    yilYazi: '1539 – 1588',
+    view: 'yarimada',
+    bearing: 257,
+    elevation: 2,
+    bakis: { az: 257, yatay: 18, dikey: 3 },
+    gokKip: 'aksam',
+    yapilar: ['sehzade', 'suleymaniye', 'rustempasa', 'bayezid'],
+  }),
+  'bolum-lale': z(1617, { view: 'yarimada', bearing: 238, elevation: 2, bakis: { az: 238, yatay: 16, dikey: 3 }, gokKip: 'aksam' }),
+  // Yeni Cami yarım duvarlarıyla (bu bakışın dışında); 1663'te tamamlanışını yangından sonraki akış gösterir. Yıl 1623:
+  // bölüm başlığından (1617) buraya gelirken Sultanahmet Camii yükselir ve tam boyuyla durur
+  sultanahmet: z(1623, {
+    view: 'yarimada',
+    bearing: 238,
+    elevation: 2,
+    bakis: { az: 238, yatay: 16, dikey: 3 },
+    gokKip: 'aksam',
+    yapilar: ['sultanahmet', 'ayasofya'],
+  }),
+  // 24 Temmuz 1660 (Vikipedi); saat, rüzgâr kaynakta yok: akşam ışığı temsilî. Yangın Eminönü'nün batısından başlar.
+  yangin: z(1660, {
+    view: 'yarimada',
+    bearing: 258,
+    elevation: 2,
+    bakis: { az: 258, yatay: 18, dikey: 3 },
+    isik: 'yangin',
+    gokGun: { ay: 7, gun: 24, kip: 'aksam' },
+    yapilar: ['suleymaniye', 'yenicami'],
+    sonra: { yil: 1720, bekle: 4500 },
+  }),
+};
+
 export const BELGESEL_RECETE: Record<string, BelgeselRecete> = {
   ...ZAMAN_RECETE,
+  ...OSMANLI_RECETE,
   // Bölüm başlığı: şehrin bütünü, kuzey yukarıda (2B haritadan geçiş); başlık ortada durduğu için ad etiketi yok
   'bolum-fetih': { sahne: '1453', view: 'halic', bearing: 186, elevation: 52 },
   zincir: {
