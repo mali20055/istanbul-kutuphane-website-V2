@@ -175,6 +175,26 @@ export function yerGorunumu(y: Yer, yil: number, bilinmeyenler = false): YerGoru
   return b.kesin ? 'yilli' : 'donemli';
 }
 
+// ---------- surlar ----------
+
+/**
+ * Sémhur’un 1453 çizimindeki sur katmanlarının ayakta olduğu yıllar (son: null = bugün de kalıntısı var).
+ * İç kara suru 408–413, dış sur ve hendek 447 depreminden sonra, deniz surları 439 (II. Theodosius);
+ * Blakherna duvarı I. Manuel Komnenos (12. yy ortası); Galata surları Cenevizliler (1303’ten), 1864’te yıkıldı.
+ */
+export const SUR_YILLARI: Readonly<Record<string, readonly [number, number | null]>> = {
+  kara_ic: [413, null],
+  kara_dis: [447, null],
+  deniz: [439, null],
+  blakherna: [1150, null],
+  galata: [1303, 1864],
+};
+
+export function surAyakta(id: string, yil: number): boolean {
+  const a = SUR_YILLARI[id];
+  return !!a && yil >= a[0] && (a[1] == null || yil < a[1]);
+}
+
 // ---------- haritalar ----------
 
 export type EskiHarita = {
@@ -199,9 +219,12 @@ export type EskiHarita = {
 
 export type HaritalarDosyasi = { meta: { kaynak: string; hata: string; goruntu: string }; haritalar: EskiHarita[] };
 
-/** Harita yılın kıyı durumunun aralığında mı (“dönemin haritaları”). Yılı bilinmeyen hiçbir döneme düşmez. */
-export function haritaDonemde(h: Pick<EskiHarita, 'yil'>, d: KiyiDurumu): boolean {
-  return h.yil != null && h.yil >= d.yil[0] && h.yil < d.yil[1];
+/** Yıla yakınlık payı: harita bu kadar yıl önce ya da sonra çizildiyse “yıla yakın” sayılır. */
+export const HARITA_PAYI = 40;
+
+/** Harita seçilen yıla yakın mı (± HARITA_PAYI). Yılı bilinmeyen harita hiçbir yıla yakın değildir. */
+export function haritaYakin(h: Pick<EskiHarita, 'yil'>, yil: number, pay = HARITA_PAYI): boolean {
+  return h.yil != null && Math.abs(h.yil - yil) <= pay;
 }
 
 /** Allmaps görüntüleyicisinde haritayı açan adres (anotasyon adresiyle). */

@@ -9,12 +9,13 @@ import {
   ILK_YIL,
   allmapsAdresi,
   duraklar,
-  haritaDonemde,
+  haritaYakin,
   halkalardaMi,
   kiyiDurumu,
   parcaBelirsizMi,
   parcaSuMu,
   sonrakiDurak,
+  surAyakta,
   tarihYaz,
   yerBaslangici,
   yerGorunumu,
@@ -173,15 +174,31 @@ describe('eski haritalar', () => {
     expect(haritalar.filter((h) => h.kullanilir).length).toBeGreaterThanOrEqual(5);
   });
 
-  test('dönemin haritaları ve Allmaps adresi', () => {
-    const k3 = kiyiDurumu(kiyilar.durumlar, 1453);
-    const yillar = haritalar.filter((h) => haritaDonemde(h, k3)).map((h) => h.yil);
-    expect(yillar).toContain(1575);
-    expect(yillar.every((y) => y! >= 1300 && y! < 1800)).toBe(true);
-    expect(haritaDonemde({ yil: null }, k3)).toBe(false);
+  test('yıla yakın haritalar ve Allmaps adresi', () => {
+    const yillar = haritalar.filter((h) => haritaYakin(h, 1918)).map((h) => h.yil!);
+    expect(yillar).toContain(1918);
+    expect(yillar).toContain(1904);
+    expect(yillar.every((y) => y >= 1878 && y <= 1958)).toBe(true);
+    expect(haritalar.filter((h) => haritaYakin(h, 1453))).toEqual([]);
+    expect(haritaYakin({ yil: null }, 1918)).toBe(false);
     expect(allmapsAdresi('726e97152babfb33')).toBe(
       'https://viewer.allmaps.org/?url=https%3A%2F%2Fannotations.allmaps.org%2Fmaps%2F726e97152babfb33',
     );
+  });
+});
+
+describe('surlar', () => {
+  test('sur katmanları yapım ve yıkım yıllarına göre', () => {
+    const cz = JSON.parse(readFileSync(join(process.cwd(), 'public', 'tarih3d', '1453', 'cizgiler.json'), 'utf8')) as Record<string, unknown>;
+    for (const id of ['kara_ic', 'kara_dis', 'deniz', 'blakherna', 'galata']) {
+      expect(Array.isArray(cz[id]), id).toBe(true);
+      expect(surAyakta(id, 1453), id).toBe(true);
+    }
+    expect(surAyakta('kara_ic', 400)).toBe(false);
+    expect(surAyakta('kara_ic', BUGUN_YIL)).toBe(true);
+    expect(surAyakta('galata', 1200)).toBe(false);
+    expect(surAyakta('galata', 1900)).toBe(false);
+    expect(surAyakta('yok', 1453)).toBe(false);
   });
 });
 
