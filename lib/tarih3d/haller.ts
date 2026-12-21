@@ -169,6 +169,11 @@ export type YapiTanim = {
   sinif?: boolean;
   /** Olay listesinde kameranın yapıya uzaklığını belirleyen yarıçap (m); verilmezse 160. Uzun köprülerde büyük. */
   yaricap?: number;
+  /**
+   * Yakın plan modeli var (Faz 18, K-79): yaklaşınca pencereli, alemli ayrıntılı kütle. Yalnız biçimi ayakta ya da
+   * belgeli hâllerde kullanılır (`yakinPlanUygun`); öbür hâller yakın ayrıntıda kalır.
+   */
+  yakinPlan?: boolean;
 };
 
 const BUGUN = 2026;
@@ -182,6 +187,7 @@ const AYASOFYA: YapiTanim = {
   lat: 41.00858,
   lon: 28.98003,
   bearing: 118,
+  yakinPlan: true,
   haller: [
     {
       yil: 537,
@@ -327,6 +333,7 @@ const GALATA: YapiTanim = {
   lat: 41.02564,
   lon: 28.97411,
   bearing: 0,
+  yakinPlan: true,
   haller: [
     {
       yil: 1348,
@@ -556,6 +563,7 @@ const SULEYMANIYE: YapiTanim = {
   lat: 41.0162,
   lon: 28.9639,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 1557,
@@ -579,6 +587,7 @@ const SULTANAHMET: YapiTanim = {
   lat: 41.0054,
   lon: 28.9768,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 1617,
@@ -602,6 +611,7 @@ const YENICAMI: YapiTanim = {
   lat: 41.0171,
   lon: 28.9714,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 1597,
@@ -1625,10 +1635,23 @@ export function halKarti(y: YapiTanim, i: number): Card {
   };
 }
 
-/** Hâlin kütlesi (yakın ya da uzak ayrıntı); yapı o hâlde yoksa null. */
+/**
+ * Yakın plan ayrıntısı bu hâle uygun mu (Faz 18, K-79): yapının yakın plan modeli var ve hâlin biçimi ayakta ya da
+ * belgeli. Pencere, alem ve sütun kanıtı aşmasın: biçimi tahmin olan hâlde (ör. Ayasofya'nın 537 kubbesi, 1481
+ * minaresi) yakın ayrıntıda kalınır.
+ */
+export function yakinPlanUygun(y: YapiTanim, i: number): boolean {
+  const h = y.haller[i];
+  if (!y.yakinPlan || !h?.uret) return false;
+  const bicim = h.claims.find((c) => c.aspect === 'biçim');
+  return !!bicim && (bicim.level === 'ayakta' || bicim.level === 'belgeli');
+}
+
+/** Hâlin kütlesi (yakın, uzak ya da yakın plan ayrıntı); yapı o hâlde yoksa null. Yakın plan uygun değilse yakın ayrıntı. */
 export function halKutlesi(y: YapiTanim, i: number, lod: Lod = 'yakin'): BufferGeometry | null {
   const h = y.haller[i];
-  return h?.uret ? ayrintiyla(lod, h.uret) : null;
+  if (!h?.uret) return null;
+  return ayrintiyla(lod === 'ozel' && !yakinPlanUygun(y, i) ? 'yakin' : lod, h.uret);
 }
 
 export type Kutu = [number, number, number, number, number, number];

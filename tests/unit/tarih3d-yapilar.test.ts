@@ -4,9 +4,10 @@ import { createHash } from 'node:crypto';
 import { describe, expect, test } from 'vitest';
 import type { BufferGeometry } from 'three';
 import { EVIDENCE_ORDER, lookOf } from '@/lib/tarih3d/kanit';
-import { HAL_KAYNAKLARI, YAPILAR, halAt, halBitis, halKarti, halKutlesi, vitrinKutusu, vitrinParcalari, yapiAl, yapiKutusu, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { HAL_KAYNAKLARI, YAPILAR, halAt, halBitis, halKarti, halKutlesi, vitrinKutusu, vitrinParcalari, yakinPlanUygun, yapiAl, yapiKutusu, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
 import { CARDS, YEAR } from '@/lib/tarih3d/sahne1453';
-import { ayrintiyla, dilim, uzakta } from '@/lib/tarih3d/kit';
+import { M, ayrintiyla, dilim, ozelde, uzakta } from '@/lib/tarih3d/kit';
+import { pencere } from '@/lib/tarih3d/yakinKit';
 import { cami, minare, rumeliHisari, topkapi } from '@/lib/tarih3d/yapikit';
 
 const tri = (g: BufferGeometry) => (g.index ? g.index.count : g.attributes.position.count) / 3;
@@ -327,5 +328,98 @@ describe('Faz 13: modern köprüler ve garlar (K-74)', () => {
     const b = kutu(halKutlesi(hp, 2)!);
     expect(b.max.x - b.min.x).toBeGreaterThan(75);
     expect(b.max.z - b.min.z).toBeGreaterThan(70);
+  });
+});
+
+describe('Faz 18: yakın plan (K-79)', () => {
+  const bronzsuz = (g: BufferGeometry) => {
+    const p = g.attributes.position.array as Float32Array;
+    const m = g.attributes.mat.array as Float32Array;
+    const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (let v = 0; v < m.length; v++) {
+      if (m[v] === M.bronz) continue;
+      for (let k = 0; k < 3; k++) {
+        b[k] = Math.min(b[k], p[v * 3 + k]);
+        b[k + 3] = Math.max(b[k + 3], p[v * 3 + k]);
+      }
+    }
+    return b;
+  };
+  const planli = YAPILAR.filter((y) => y.yakinPlan);
+  const uygunlar = planli.flatMap((y) => y.haller.map((h, i) => ({ k: `${y.id}@${h.yil}`, y, i })).filter(({ y, i }) => yakinPlanUygun(y, i)));
+
+  test('yakın plan modeli olan yapılar: Ayasofya, Galata Kulesi ve üç selatin camisi; her birinin en az bir uygun hâli var', () => {
+    expect(planli.map((y) => y.id).sort()).toEqual(['ayasofya', 'galatakulesi', 'suleymaniye', 'sultanahmet', 'yenicami']);
+    for (const y of planli) expect(y.haller.some((_, i) => yakinPlanUygun(y, i)), y.id).toBe(true);
+  });
+
+  test('kanıt sınırı: yalnız biçimi ayakta ya da belgeli hâlde; öbür hâllerde yakın ayrıntıyla birebir aynı', () => {
+    for (const y of YAPILAR)
+      y.haller.forEach((h, i) => {
+        const k = `${y.id}@${h.yil}`;
+        const bicim = h.claims.find((c) => c.aspect === 'biçim')?.level;
+        expect(yakinPlanUygun(y, i), k).toBe(!!y.yakinPlan && !!h.uret && (bicim === 'ayakta' || bicim === 'belgeli'));
+        if (yakinPlanUygun(y, i) || !h.uret) return;
+        expect(ozet(halKutlesi(y, i, 'ozel')!), k).toBe(ozet(halKutlesi(y, i, 'yakin')!));
+      });
+    // Ayasofya: 537 kubbesi ve fetih sonrası minare hâlleri tahmin, 562 ve 1849 belgeli
+    const a = yapiAl('ayasofya')!;
+    expect(a.haller.filter((_, i) => yakinPlanUygun(a, i)).map((h) => h.yil)).toEqual([558, 562, 1849]);
+  });
+
+  test('bütçe: yakın plan ≤ 40.000 üçgen, yakından ağır; kütle yerinde (kutu 1 m içinde, tepe alem hariç %1)', () => {
+    expect(uygunlar.length).toBeGreaterThanOrEqual(8);
+    for (const { k, y, i } of uygunlar) {
+      const o = halKutlesi(y, i, 'ozel')!;
+      const yk = halKutlesi(y, i, 'yakin')!;
+      expect(tri(o), k).toBeLessThanOrEqual(40000);
+      expect(tri(o), k).toBeGreaterThan(tri(yk));
+      for (const v of o.attributes.position.array as Float32Array) expect(Number.isFinite(v)).toBe(true);
+      const a = bronzsuz(o);
+      const b = bronzsuz(yk);
+      for (const j of [0, 2, 3, 5]) expect(Math.abs(a[j] - b[j]), `${k}: kutu ${j}`).toBeLessThan(1);
+      expect(Math.abs(a[4] - b[4]) / b[4], `${k}: tepe`).toBeLessThan(0.01);
+      expect(a[1], `${k}: yerin altına inmez`).toBeGreaterThan(-3);
+    }
+  });
+
+  test('ayrıntı: pencereler (koyu kanal) ve camilerde kubbe alemi; yakın ayrıntıda pencere yok', () => {
+    const say = (g: BufferGeometry, mat: number) => (g.attributes.mat.array as Float32Array).filter((m) => m === mat).length;
+    for (const { k, y, i } of uygunlar) {
+      const o = halKutlesi(y, i, 'ozel')!;
+      expect(say(o, M.pencere), k).toBeGreaterThan(0);
+      expect(say(halKutlesi(y, i, 'yakin')!, M.pencere), k).toBe(0);
+    }
+    for (const id of ['suleymaniye', 'sultanahmet', 'yenicami']) {
+      const y = yapiAl(id)!;
+      const g = halKutlesi(y, y.haller.length - 1, 'ozel')!;
+      const p = g.attributes.position.array as Float32Array;
+      const m = g.attributes.mat.array as Float32Array;
+      // kubbe ekseninde (x, z ≈ 0) tepenin üstünde bronz alem
+      let alemVar = false;
+      for (let v = 0; v < m.length; v++) if (m[v] === M.bronz && Math.hypot(p[v * 3], p[v * 3 + 2]) < 2 && p[v * 3 + 1] > (y.haller.at(-1)!.tepe ?? 0) * 0.5) alemVar = true;
+      expect(alemVar, id).toBe(true);
+    }
+  });
+
+  test('pencerenin ön yüzü dışa bakar (yerel +z)', () => {
+    const g = pencere(1.4, 2.6, 0.4);
+    const p = g.attributes.position.array as Float32Array;
+    const n = g.attributes.normal.array as Float32Array;
+    let on = 0;
+    for (let v = 0; v < p.length / 3; v++) if (p[v * 3 + 2] > 0.19 && Math.abs(n[v * 3 + 2]) > 0.9) {
+      expect(n[v * 3 + 2]).toBeGreaterThan(0);
+      on++;
+    }
+    expect(on).toBeGreaterThan(0);
+  });
+
+  test('ayrıntı bağlamı: yakın plan dilimi artırır, çıkınca eski hâline döner; uzak ve yakın değişmedi', () => {
+    expect(ayrintiyla('ozel', () => dilim(20))).toBe(30);
+    expect(ayrintiyla('ozel', () => ozelde())).toBe(true);
+    expect(ozelde()).toBe(false);
+    expect(dilim(20)).toBe(20);
+    expect(ayrintiyla('uzak', () => dilim(20))).toBe(8);
+    expect(ayrintiyla('uzak', () => dilim(6))).toBe(6);
   });
 });

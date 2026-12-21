@@ -24,17 +24,19 @@ export const M = {
 } as const;
 export type Mat = (typeof M)[keyof typeof M];
 
-// ---------------------------------------------------------------- ayrıntı düzeyi (Faz 4)
+// ---------------------------------------------------------------- ayrıntı düzeyi (Faz 4, Faz 18)
 // Uzak plan: kubbe ve silindirlerin dilim sayısı düşer, küçük süsler (pencere payandası, korkuluk) atlanır.
 // Varsayılan 1 (yakın); 1453 sahnesi bu değerle üretilir, değişmez.
+// Yakın plan (`ozel`, Faz 18, K-79): eğriler daha yumuşak (dilim × 1,5); ayakta ya da belgeli yapıda pencereler, alemler,
+// şerefe altı, revak sütunları eklenir (haller.ts yalnız biçimi ayakta/belgeli hâlde ister).
 let AYRINTI = 1;
 
-export type Lod = 'yakin' | 'uzak';
+export type Lod = 'yakin' | 'uzak' | 'ozel';
 
 /** `f`'yi verilen ayrıntı düzeyinde çalıştırır (iç içe çağrılar güvenli). */
 export function ayrintiyla<T>(lod: Lod, f: () => T): T {
   const eski = AYRINTI;
-  AYRINTI = lod === 'uzak' ? 0.4 : 1;
+  AYRINTI = lod === 'uzak' ? 0.4 : lod === 'ozel' ? 1.5 : 1;
   try {
     return f();
   } finally {
@@ -47,9 +49,14 @@ export function uzakta(): boolean {
   return AYRINTI < 1;
 }
 
-/** Dilim sayısı: yakında olduğu gibi, uzakta azaltılır ama `min`'in altına inmez (küçük sayılar korunur). */
+/** Yakın planda mı (Faz 18: pencere, alem, şerefe altı gibi ayrıntılar). */
+export function ozelde(): boolean {
+  return AYRINTI > 1;
+}
+
+/** Dilim sayısı: yakında olduğu gibi, uzakta azaltılır ama `min`'in altına inmez (küçük sayılar korunur); yakın planda artar. */
 export function dilim(n: number, min = 6): number {
-  if (AYRINTI >= 1 || n <= min) return n;
+  if (AYRINTI === 1 || (AYRINTI < 1 && n <= min)) return n;
   return Math.max(min, Math.round(n * AYRINTI));
 }
 

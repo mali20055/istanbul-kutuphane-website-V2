@@ -3,7 +3,8 @@
 // Temel parçalar kit.ts'ten; ölçüler metre, y yukarı, yerel +z yapının ana ekseni (camide kıble, kilisede apsis).
 // Yerel +x, +z'nin solunda kalır: +z doğuysa +x kuzeydir. Ayrıntı kanıtı aşmaz: pencere, süs, yazı yok.
 import { Matrix4, Quaternion, Vector3, type BufferGeometry } from 'three';
-import { M, box, cone, dome, merge, place, prism, uzakta, type Mat } from './kit';
+import { M, box, cone, dome, merge, ozelde, place, prism, uzakta, type Mat } from './kit';
+import { alem, esitAcilar, pencere, pencereHalkasi, pencereSirasi } from './yakinKit';
 
 // ---------------------------------------------------------------- minare ve ağırlık kulesi
 
@@ -29,14 +30,23 @@ export function minare(o: MinareTanim): BufferGeometry {
     const y = kaide + govde * (0.5 + (0.42 * (i + 1)) / serefe);
     parts.push(place(prism(r * 1.6, 0.9, 16, mat), 0, y, 0));
     if (!uzakta()) parts.push(place(prism(r * 1.6, 1.1, 16, mat, r * 1.6, true), 0, y + 0.9, 0));
+    // yakın plan: şerefenin altındaki genişleyen çıkma (mukarnas kütlesi, sadeleştirilmiş)
+    if (ozelde()) parts.push(place(prism(r, 1.4, 16, mat, r * 1.6), 0, y - 1.4, 0));
   }
   parts.push(place(cone(r * 1.02, kulah, 16, M.kursun), 0, kaide + govde, 0));
+  if (ozelde()) {
+    // gövdede merdiven pencereleri (dar yarıklar) ve külahın ucunda alem
+    for (let k = 0; k < 3; k++) parts.push(...pencereHalkasi({ x: 0, z: 0, R: r * 0.97, acilar: esitAcilar(2, k * 1.1), y: kaide + govde * (0.12 + k * 0.14), w: 0.35, h: 1.2, d: 0.3, kemer: false }));
+    parts.push(place(alem(Math.max(1.6, h * 0.045)), 0, kaide + govde + kulah - 0.2, 0));
+  }
   return merge(parts);
 }
 
 /** Ağırlık kulesi: kubbe kemerlerinin köşesinde sekizgen gövde ve küçük kubbe. */
 export function agirlikKulesi(r: number, h: number): BufferGeometry {
-  return merge([prism(r, h, 8, M.tas), place(dome({ r: r * 1.02, seg: 8, rings: 3 }), 0, h, 0)]);
+  const parts = [prism(r, h, 8, M.tas), place(dome({ r: r * 1.02, seg: 8, rings: 3 }), 0, h, 0)];
+  if (ozelde()) parts.push(place(alem(1.5), 0, h + r * 1.0, 0));
+  return merge(parts);
 }
 
 // ---------------------------------------------------------------- Osmanlı camisi
@@ -113,12 +123,19 @@ export function cami(o: CamiTanim): BufferGeometry {
   }
   // ağırlık kuleleri: kubbe kare ayağının dört köşesinde
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(place(agirlikKulesi(1.8, 7), sx * r * 1.08, spring - 3, sz * r * 1.08));
+  if (ozelde()) parts.push(...camiPencereleri(o, { r, rise, drum, spring, semiRise, wallH, W, L, dirs }));
 
-  // son cemaat yeri: girişte (-z) beş kubbeli revak
+  // son cemaat yeri: girişte (-z) beş kubbeli revak; yakın planda sütunlar üstünde kemer kuşağı
   const pz = -L / 2 - 5;
+  const revakH = wallH * 0.55;
+  if (ozelde()) {
+    parts.push(place(box(W, 1.6, 9, M.tas), 0, revakH - 1.6, pz));
+    for (let i = 0; i <= 5; i++) parts.push(place(prism(0.5, revakH - 1.6, 12, M.mermer), -W / 2 + (i * W) / 5 + (i === 0 ? 0.6 : i === 5 ? -0.6 : 0), 0, pz - 3.9));
+    parts.push(place(box(W, revakH - 1.6, 1, M.tas), 0, 0, pz + 4)); // cami duvarına yaslanan arka duvar
+  }
   for (let i = -2; i <= 2; i++) {
-    parts.push(place(box(W / 5.2, wallH * 0.55, 9, M.tas), (i * W) / 5, 0, pz));
-    if (!uzakta()) parts.push(place(dome({ r: W / 11.5, seg: 12, rings: 4 }), (i * W) / 5, wallH * 0.55, pz));
+    if (!ozelde()) parts.push(place(box(W / 5.2, revakH, 9, M.tas), (i * W) / 5, 0, pz));
+    if (!uzakta()) parts.push(place(dome({ r: W / 11.5, seg: 12, rings: 4 }), (i * W) / 5, revakH, pz));
   }
   const cl = L * 0.8;
   const cz = pz - 4.5 - cl / 2;
@@ -133,18 +150,26 @@ export function cami(o: CamiTanim): BufferGeometry {
       ] as const)
         parts.push(place(box(w, 6, d, M.tas), x, 0, z));
     } else {
-      const cells: [number, number][] = [];
+      // göz: yer ve avluya bakan yön
+      const cells: [number, number, number, number][] = [];
       for (let i = 0; i < n; i++) {
         const t = -W / 2 + ((i + 0.5) * W) / n;
-        cells.push([t, cz - cl / 2]);
+        cells.push([t, cz - cl / 2, 0, 1]);
         const u = cz - cl / 2 + ((i + 0.5) * cl) / n;
-        cells.push([-W / 2, u], [W / 2, u]);
+        cells.push([-W / 2, u, 1, 0], [W / 2, u, -1, 0]);
       }
-      for (const [x, z] of cells) {
-        parts.push(place(box((W / n) * 0.98, 6, (W / n) * 0.98, M.tas), x, 0, z));
+      const s = (W / n) * 0.98;
+      for (const [x, z, ix, iz] of cells) {
+        if (ozelde()) parts.push(...revakGozu(x, z, s, ix, iz));
+        else parts.push(place(box(s, 6, s, M.tas), x, 0, z));
         parts.push(place(dome({ r: (W / n) * 0.42, seg: 10, rings: 3 }), x, 6, z));
       }
-      parts.push(place(prism(4, 3, 8, M.tas), 0, 0, cz)); // şadırvan
+      if (ozelde()) {
+        // şadırvan: sekizgen hazne, ince direkler, saçak ve küçük kubbe
+        parts.push(place(prism(4, 1.2, 8, M.mermer), 0, 0, cz));
+        for (const a of esitAcilar(8, Math.PI / 8)) parts.push(place(prism(0.16, 2.6, 6, M.mermer), Math.sin(a) * 3.7, 1.2, cz + Math.cos(a) * 3.7));
+        parts.push(place(prism(4.8, 0.5, 8, M.ahsap, 4.2), 0, 3.8, cz), place(dome({ r: 3.2, seg: 12, rings: 4 }), 0, 4.3, cz));
+      } else parts.push(place(prism(4, 3, 8, M.tas), 0, 0, cz)); // şadırvan
     }
   }
   if (o.minare?.duzen === 'kanat') {
@@ -158,6 +183,94 @@ export function cami(o: CamiTanim): BufferGeometry {
   const g = merge(parts);
   g.translate(0, o.kaide, 0);
   return merge([g, place(box(W + 8, o.kaide, L + 22, M.tas), 0, 0, -5)]);
+}
+
+/**
+ * Yakın plan (Faz 18): kasnak pencereleri ve aralarında payandalar, ana kubbenin alemi, yarım kubbe ve eksedra
+ * pencereleri, kubbe kemerlerinin alınlıklarında iki sıra pencere, dış duvarlarda iki sıra pencere. Sayılar
+ * ölçülü değil, sıklık bugünkü yapıların cephelerinden (Süleymaniye kasnağında 32, Sultanahmet'te 28 pencere).
+ */
+function camiPencereleri(o: CamiTanim, k: { r: number; rise: number; drum: number; spring: number; semiRise: number; wallH: number; W: number; L: number; dirs: number[] }): BufferGeometry[] {
+  const { r, rise, drum, spring, semiRise, wallH, W, L, dirs } = k;
+  const out: BufferGeometry[] = [];
+  // kasnak: 1,2 × çap kadar pencere (çift), aralarında payanda
+  const n = Math.max(12, Math.round(o.D * 0.6) * 2);
+  const rd = r * 1.02;
+  const ww = Math.min(((2 * Math.PI * rd) / n) * 0.42, 1.4);
+  out.push(...pencereHalkasi({ x: 0, z: 0, R: rd, acilar: esitAcilar(n, Math.PI / n), y: spring + drum * 0.18, w: ww, h: Math.min(drum * 0.64, 2.6), d: 0.5 }));
+  for (const a of esitAcilar(n)) out.push(place(box(0.7, drum * 0.96, 1.2, M.tas), Math.sin(a) * (rd + 0.3), spring, Math.cos(a) * (rd + 0.3), a));
+  if (!o.kubbesiz) out.push(place(alem(Math.max(2.5, o.D * 0.15)), 0, spring + drum + rise - 0.3, 0));
+  // yarım kubbeler: tabanında beş pencere; eksedralarda üç
+  const yh = Math.min(2.6, semiRise * 0.2);
+  const yMid = semiRise * 0.08 + yh / 2;
+  const yR = r * Math.cos(Math.asin(Math.min(0.95, yMid / semiRise)));
+  for (const a of dirs) {
+    const dx = Math.sin(a);
+    const dz = Math.cos(a);
+    out.push(...pencereHalkasi({ x: dx * r * 0.98, z: dz * r * 0.98, R: yR, acilar: [-2, -1, 0, 1, 2].map((i) => a + (i * Math.PI) / 6), y: wallH + semiRise * 0.08, w: Math.min(1.4, r * 0.11), h: yh, d: 0.8 }));
+    if (o.eksedra) {
+      const sx = Math.cos(a);
+      const sz = -Math.sin(a);
+      const er = r * 0.42;
+      const eh = Math.min(1.8, er * 0.3);
+      for (const s of [-1, 1])
+        out.push(
+          ...pencereHalkasi({
+            x: dx * r * 1.55 + sx * s * r * 0.62,
+            z: dz * r * 1.55 + sz * s * r * 0.62,
+            R: er * Math.cos(Math.asin(Math.min(0.95, (er * 0.08 + eh / 2) / (r * 0.4)))),
+            acilar: [-1, 0, 1].map((i) => a + (i * Math.PI) / 4),
+            y: wallH * 0.86 + er * 0.08,
+            w: Math.min(1.1, er * 0.2),
+            h: eh,
+            d: 0.7,
+          }),
+        );
+    }
+  }
+  // kubbe kemerlerinin alınlıkları: yarım kubbesi olmayan yüzlerde alt sıra beş, üst sıra üç pencere
+  const y0 = wallH - 0.5;
+  const th = spring - y0;
+  const yuz = o.D * 0.54;
+  for (const b of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+    if (dirs.some((a) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))) < 0.1)) continue;
+    if (th < 4) continue;
+    const ph = Math.min(3.2, th * 0.26);
+    for (const [n2, yy] of [
+      [5, y0 + th * 0.16],
+      [3, y0 + th * 0.56],
+    ] as const)
+      out.push(...pencereSirasi({ x: Math.sin(b) * yuz, z: Math.cos(b) * yuz, ry: b, uzunluk: o.D * 0.78, n: n2, y: yy, w: Math.min(1.6, o.D * 0.06), h: ph }));
+  }
+  // dış duvarlar: yanlarda ve kıble duvarında iki sıra (alt sıra dikdörtgen, üst sıra kemerli)
+  const altH = Math.min(3, wallH * 0.22);
+  const ustH = Math.min(3.4, wallH * 0.25);
+  for (const [x, z, ry, len] of [
+    [W / 2, 0, Math.PI / 2, L],
+    [-W / 2, 0, -Math.PI / 2, L],
+    [0, L / 2, 0, W],
+  ] as const) {
+    const n2 = Math.max(3, Math.round(len / 5.5));
+    out.push(...pencereSirasi({ x, z, ry, uzunluk: len * 0.84, n: n2, y: 1.4, w: 1.3, h: altH, kemer: false }));
+    if (wallH > 9) out.push(...pencereSirasi({ x, z, ry, uzunluk: len * 0.84, n: n2, y: wallH * 0.55, w: 1.3, h: ustH }));
+  }
+  return out;
+}
+
+/**
+ * Yakın plan avlu revakı gözü: dış duvar, iç kenarda iki sütun, kemer kuşağı (sütunların üstünde) ve dış duvarda
+ * pencere. Gözün içi açık; (ix, iz) avluya bakan yön.
+ */
+function revakGozu(x: number, z: number, s: number, ix: number, iz: number): BufferGeometry[] {
+  const ry = Math.atan2(-ix, -iz); // dış duvarın dışa bakan yönü
+  const out: BufferGeometry[] = [];
+  out.push(place(box(s, 6, s * 0.2, M.tas), x - ix * s * 0.4, 0, z - iz * s * 0.4, ry));
+  out.push(place(box(s, 1.6, s, M.tas), x, 4.4, z));
+  const tx = Math.cos(ry);
+  const tz = -Math.sin(ry);
+  for (const t of [-0.42, 0.42]) out.push(place(prism(0.32, 4.4, 10, M.mermer), x + ix * s * 0.42 + tx * t * s, 0, z + iz * s * 0.42 + tz * t * s));
+  out.push(place(pencere(1.1, 2.2, 0.3), x - ix * s * 0.5, 1.6, z - iz * s * 0.5, ry));
+  return out;
 }
 
 type MinareDuzen = NonNullable<CamiTanim['minare']>;
@@ -237,7 +350,50 @@ export function ayasofyaHal(o: AyasofyaTanim): BufferGeometry {
     const [sx, sz] = KOSE[m.kose];
     parts.push(place(minare({ h: m.h, serefe: m.serefe, r: m.tugla ? 1.6 : undefined, mat: m.tugla ? M.tugla : M.tas }), sx * 36, 0, sz * 39));
   }
+  if (ozelde()) parts.push(...ayasofyaPencereleri(o, r, wallH, rise));
   return merge(parts);
+}
+
+/**
+ * Yakın plan Ayasofya (Faz 18): kubbe eteğinde 40 pencere (kaburgaların arasında), alınlıklarda payandaların arasında ve
+ * üstünde pencereler, yarım kubbe ve eksedra pencereleri, yan sahın ve galeri duvarlarında iki sıra, narteks cephesi.
+ * Osmanlı hâllerinde kubbenin tepesinde alem. Sayılar sadeleştirildi (alınlıkların gerçek düzeni daha sık).
+ */
+function ayasofyaPencereleri(o: AyasofyaTanim, r: number, wallH: number, rise: number): BufferGeometry[] {
+  const out: BufferGeometry[] = [];
+  if (o.kubbe !== 'yok') {
+    out.push(...pencereHalkasi({ x: 0, z: 0, R: r, acilar: esitAcilar(40, Math.PI / 40), y: wallH + 0.35, w: 1.2, h: 1.9, d: 0.5 }));
+    if (o.minareler?.length) out.push(place(alem(4.5), 0, wallH + rise - 0.3, 0));
+  }
+  // alınlıklar (±x): büyük payandaların üstünde yedi pencere, aradaki boşlukta üst üste iki pencere
+  for (const sx of [-1, 1]) {
+    const ry = (sx * Math.PI) / 2;
+    out.push(...pencereSirasi({ x: sx * 17.5, z: 0, ry, uzunluk: 26, n: 7, y: 36.6, w: 1.7, h: 3 }));
+    for (const y of [24, 30]) out.push(place(pencere(1.8, 3.6, 0.4), sx * 17.5, y, 0, ry));
+  }
+  // yarım kubbeler (±z): beşer pencere; eksedralar: üçer
+  const yr = r * 0.9;
+  const yh = 2.4;
+  for (const a of [0, Math.PI]) {
+    const yR = r * Math.cos(Math.asin((yr * 0.08 + yh / 2) / yr));
+    out.push(...pencereHalkasi({ x: 0, z: Math.cos(a) * r, R: yR, acilar: [-2, -1, 0, 1, 2].map((i) => a + (i * Math.PI) / 6), y: wallH - yr + yr * 0.08, w: 1.4, h: yh, d: 0.8 }));
+    const er = r * 0.4;
+    for (const s of [-1, 1])
+      out.push(...pencereHalkasi({ x: s * r * 0.62, z: Math.cos(a) * r * 1.55, R: er * Math.cos(Math.asin(0.2)), acilar: [-1, 0, 1].map((i) => a + (i * Math.PI) / 4), y: wallH - yr - 6 + 0.5, w: 1, h: 1.6, d: 0.7 }));
+  }
+  // yan sahın ve galeri duvarları (±x), doğu duvarı (+z)
+  for (const [x, z, ry, len, n] of [
+    [35.5, 0, Math.PI / 2, 77, 9],
+    [-35.5, 0, -Math.PI / 2, 77, 9],
+    [0, 38.5, 0, 71, 7],
+  ] as const) {
+    out.push(...pencereSirasi({ x, z, ry, uzunluk: len * 0.8, n, y: 3.5, w: 1.6, h: 3.2 }));
+    out.push(...pencereSirasi({ x, z, ry, uzunluk: len * 0.8, n, y: 12.5, w: 1.6, h: 3.6 }));
+  }
+  // narteks (iç narteksin üst kısmı ve dış narteks), batı (-z)
+  out.push(...pencereSirasi({ x: 0, z: -50, ry: Math.PI, uzunluk: 50, n: 9, y: 10.5, w: 1.6, h: 3.5 }));
+  out.push(...pencereSirasi({ x: 0, z: -58, ry: Math.PI, uzunluk: 50, n: 9, y: 2.6, w: 1.6, h: 3.6 }));
+  return out;
 }
 
 // ---------------------------------------------------------------- Galata Kulesi
@@ -265,6 +421,15 @@ export function galataHal(tepe: GalataTepe): BufferGeometry {
   } else {
     parts.push(place(prism(R * 0.85, 3.4, 8, M.ahsap), 0, y, 0), place(prism(R * 0.6, 3, 8, M.ahsap), 0, y + 3.4, 0));
     parts.push(place(cone(R * 0.65, 1.4, 8, M.kursun), 0, y + 6.4, 0));
+  }
+  if (ozelde()) {
+    // yakın plan (Faz 18): terasın korkuluğu, gövdede kat kat dar pencereler, külahlı hâllerde gözetleme katının kemerli pencereleri
+    parts.push(place(prism(R * 1.08, 1.1, 24, M.tas, R * 1.08, true), 0, govde + 1, 0));
+    for (let k = 0; k < 5; k++) {
+      const yk = 7 + k * 9.2;
+      parts.push(...pencereHalkasi({ x: 0, z: 0, R: R * (1 - (0.03 * yk) / govde), acilar: esitAcilar(4, k % 2 ? Math.PI / 4 : 0), y: yk, w: 0.9, h: 1.9, d: 0.5 }));
+    }
+    if (tepe === 'kulah1832' || tepe === 'kulah1967') parts.push(...pencereHalkasi({ x: 0, z: 0, R: R * 0.92, acilar: esitAcilar(12, Math.PI / 12), y: y + 0.8, w: 1.5, h: 2.8, d: 0.5 }));
   }
   return merge(parts);
 }
