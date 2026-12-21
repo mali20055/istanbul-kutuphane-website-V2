@@ -1,14 +1,18 @@
 // Zaman şehrinin olayları ve kartları (Faz 7, K-68): kaydırıcının altındaki olay listesi (3B'nin HTML ikizi; ekran
 // okuyucu ve 3B açılmayan cihaz için) ve sahnede dokunulan nesnenin kartı. Her olay bir yıla ve bir karta bağlı.
 import type { Card } from './kanit';
+import { toXZ } from './geo';
 import { YAPILAR, halAt, halKarti, yapiAl } from './haller';
-import { SUR_YILLARI, type KiyiParcasi } from './katmanlar';
+import { SUR_YILLARI, type Halka, type KiyiParcasi } from './katmanlar';
 import { EK_YAPILAR, EMILME, IZLER, SIRALAR, YANGINLAR, ZAMAN_SON, ekYapiKarti, evreKarti, surKarti, type Iz } from './zaman';
 import { SAHNE_1453 } from './sahne1453';
 
 export type OlayTuru = 'evre' | 'yangin' | 'yapi' | 'kiyi' | 'sur';
 
-export type Olay = { yil: number; tur: OlayTuru; ad: string; kart: string | null };
+/** Olayın sahnedeki yeri (yerel düzlem, m) ve kapsadığı yarıçap: listeden seçilince kamera buraya uçar. */
+export type OlayYeri = { x: number; z: number; r: number };
+
+export type Olay = { yil: number; tur: OlayTuru; ad: string; kart: string | null; yer: OlayYeri | null };
 
 export const OLAY_TURU_ADI: Record<OlayTuru, string> = {
   evre: 'Yerleşim',
@@ -26,38 +30,82 @@ const SUR_ADI: Record<string, string> = {
   galata: 'Galata surları',
 };
 
+/** Surların kabaca ortası ve boyu (kamera hedefi; çizgiler veride, burada yalnız bakış noktası). */
+const SUR_YERI: Record<string, [number, number, number]> = {
+  kara_ic: [41.0165, 28.9255, 2800],
+  kara_dis: [41.0165, 28.9255, 2800],
+  blakherna: [41.0345, 28.9425, 500],
+  deniz: [41.0115, 28.958, 3600],
+  galata: [41.0255, 28.9745, 650],
+};
+
 const TUR_SIRA: Record<OlayTuru, number> = { yangin: 0, kiyi: 1, sur: 2, yapi: 3, evre: 4 };
 
-/** Bütün olaylar, yıla göre sıralı (aynı yılda yangın önce). */
+function yerOf(lat: number, lon: number, r: number): OlayYeri {
+  const [x, z] = toXZ(lat, lon);
+  return { x, z, r };
+}
+
+/** Bölgelerin ev sayısıyla ağırlıklı ortası; yarıçap hepsini kapsar. */
+function bolgelerYeri(bs: readonly { lat: number; lon: number; r: number; n: number }[]): OlayYeri | null {
+  if (!bs.length) return null;
+  const ps = bs.map((b) => ({ ...yerOf(b.lat, b.lon, b.r), n: Math.max(1, b.n) }));
+  const W = ps.reduce((a, p) => a + p.n, 0);
+  const x = ps.reduce((a, p) => a + p.x * p.n, 0) / W;
+  const z = ps.reduce((a, p) => a + p.z * p.n, 0) / W;
+  return { x, z, r: Math.max(...ps.map((p) => Math.hypot(p.x - x, p.z - z) + p.r)) };
+}
+
+/** Halkaların ortası ve yarıçapı (kıyı parçaları yerel düzlemde). */
+function halkalarYeri(hs: readonly Halka[] | undefined): OlayYeri | null {
+  const pts = hs?.flat() ?? [];
+  if (!pts.length) return null;
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const [x, z] of pts) {
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+    z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+  }
+  return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, z1 - z0) / 2 };
+}
+
 /** Kıyı olayının adı: “Yenikapı dolgusu dolgusu” gibi tekrarlara düşmeden. */
 export function kiyiOlayAdi(p: { ad: string; tur: string }): string {
   if (p.tur === 'liman') return `${p.ad} doldu, karaya döndü`;
   return /dolgusu$/u.test(p.ad) ? `${p.ad} yapıldı` : `${p.ad} doldurularak genişledi`;
 }
 
-export function zamanOlaylari(parcalar: readonly Pick<KiyiParcasi, 'id' | 'ad' | 'tur' | 'karaYili'>[]): Olay[] {
+/** Bütün olaylar, yıla göre sıralı (aynı yılda yangın önce). */
+export function zamanOlaylari(
+  parcalar: readonly (Pick<KiyiParcasi, 'id' | 'ad' | 'tur' | 'karaYili'> & { halkalar?: readonly Halka[] })[],
+): Olay[] {
   const out: Olay[] = [];
-  for (const s of SIRALAR) for (const e of s.evreler) out.push({ yil: e.yil, tur: 'evre', ad: `${s.ad}: ${e.ad}`, kart: `evre:${e.id}` });
-  for (const f of YANGINLAR) out.push({ yil: f.yil, tur: 'yangin', ad: f.ad, kart: `yangin:${f.id}` });
+  for (const s of SIRALAR)
+    for (const e of s.evreler) out.push({ yil: e.yil, tur: 'evre', ad: `${s.ad}: ${e.ad}`, kart: `evre:${e.id}`, yer: bolgelerYeri(e.bolgeler) });
+  for (const f of YANGINLAR)
+    out.push({ yil: f.yil, tur: 'yangin', ad: f.ad, kart: `yangin:${f.id}`, yer: yerOf(f.lat, f.lon, Math.max(f.rx, f.rz)) });
   for (const y of YAPILAR) {
     if (y.sinif) continue;
+    const yer = yerOf(y.lat, y.lon, 160);
     y.haller.forEach((h, i) => {
       const prev = y.haller[i - 1];
       // biçimi çizilmeyen hâl (yok, yıkıldı) olay olarak kalır; kartı yapının o yıldaki kartı
-      out.push({ yil: h.yil, tur: 'yapi', ad: `${y.ad}: ${h.ad}`, kart: h.uret || prev?.uret ? `yapi:${y.id}` : null });
+      out.push({ yil: h.yil, tur: 'yapi', ad: `${y.ad}: ${h.ad}`, kart: h.uret || prev?.uret ? `yapi:${y.id}` : null, yer });
     });
-    if (y.son !== undefined) out.push({ yil: y.son, tur: 'yapi', ad: `${y.ad} ortadan kalktı`, kart: null });
+    if (y.son !== undefined) out.push({ yil: y.son, tur: 'yapi', ad: `${y.ad} ortadan kalktı`, kart: null, yer });
   }
   for (const e of EK_YAPILAR) {
     const c = SAHNE_1453.cards[e.id];
-    if (c) out.push({ yil: c.period.from, tur: 'yapi', ad: c.name, kart: `ek:${e.id}` });
+    const l = SAHNE_1453.landmarks.find((x) => x.id === e.id);
+    if (c) out.push({ yil: c.period.from, tur: 'yapi', ad: c.name, kart: `ek:${e.id}`, yer: l ? yerOf(l.lat, l.lon, 120) : null });
   }
   for (const p of parcalar)
-    if (p.karaYili != null) out.push({ yil: p.karaYili, tur: 'kiyi', ad: kiyiOlayAdi(p), kart: null });
+    if (p.karaYili != null) out.push({ yil: p.karaYili, tur: 'kiyi', ad: kiyiOlayAdi(p), kart: null, yer: halkalarYeri(p.halkalar) });
   for (const [k, [from, to]] of Object.entries(SUR_YILLARI)) {
     const ad = SUR_ADI[k] ?? k;
-    out.push({ yil: from, tur: 'sur', ad: `${ad} yapıldı`, kart: `sur:${k}` });
-    if (to != null) out.push({ yil: to, tur: 'sur', ad: `${ad} yıkılmaya başladı`, kart: null });
+    const sy = SUR_YERI[k];
+    const yer = sy ? yerOf(sy[0], sy[1], sy[2]) : null;
+    out.push({ yil: from, tur: 'sur', ad: `${ad} yapıldı`, kart: `sur:${k}`, yer });
+    if (to != null) out.push({ yil: to, tur: 'sur', ad: `${ad} yıkılmaya başladı`, kart: null, yer });
   }
   return out.sort((a, b) => a.yil - b.yil || TUR_SIRA[a.tur] - TUR_SIRA[b.tur]);
 }

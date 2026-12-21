@@ -422,6 +422,21 @@ describe('zaman olayları ve kartları', () => {
     expect(olaylar.some((o) => o.tur === 'sur' && o.kart === 'sur:galata')).toBe(true);
   });
 
+  it('olayların yeri dünyanın içinde; yangın, yapı ve yerleşim olaylarının hepsinin yeri var', () => {
+    const k = zamanOlaylari([
+      { id: 'a', ad: 'Deneme dolgusu', tur: 'dolgu', karaYili: 1950, halkalar: [[[0, 0], [400, 0], [400, 300], [0, 300]]] },
+    ]);
+    for (const o of k) {
+      if (o.tur === 'yangin' || o.tur === 'evre' || o.tur === 'yapi' || o.tur === 'sur' || o.tur === 'kiyi') expect(o.yer, o.ad).not.toBeNull();
+      if (!o.yer) continue;
+      expect(Math.abs(o.yer.x), o.ad).toBeLessThan(WORLD_W / 2);
+      expect(Math.abs(o.yer.z), o.ad).toBeLessThan(WORLD_H / 2);
+      expect(o.yer.r, o.ad).toBeGreaterThan(0);
+    }
+    const d = k.find((o) => o.ad.startsWith('Deneme'))!;
+    expect(d.yer).toEqual({ x: 200, z: 150, r: 250 });
+  });
+
   it('kıyı olay adları tekrar etmez', () => {
     expect(kiyiOlayAdi({ ad: 'Yenikapı dolgusu', tur: 'dolgu' })).toBe('Yenikapı dolgusu yapıldı');
     expect(kiyiOlayAdi({ ad: 'Eminönü–Sirkeci kıyısı', tur: 'dolgu' })).toBe('Eminönü–Sirkeci kıyısı doldurularak genişledi');

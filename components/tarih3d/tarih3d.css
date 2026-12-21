@@ -16,6 +16,7 @@
 
 .t3-stage {
   position: relative;
+  scroll-margin-top: 52px;
   height: calc(100dvh - 52px - 88px - env(safe-area-inset-bottom));
   min-height: 460px;
   overflow: hidden;
@@ -26,6 +27,7 @@
 }
 @media (min-width: 1024px) {
   .t3-stage {
+    scroll-margin-top: 64px;
     height: calc(100dvh - 64px - 64px);
     margin: 0 16px;
     border-radius: var(--radius-l);

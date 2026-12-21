@@ -883,9 +883,21 @@ export class Motor {
   /** Sahnenin sabit kamerası → poz (dar ekranda uzaklık büyür ki aynı yer kadraja girsin). */
   presetPoz(p: CameraPreset): Poz {
     const [x, z] = toXZ(p.lat, p.lon);
+    return { x, y: p.y, z, bearing: p.bearing, elevation: p.elevation, dist: this.darUzaklik(p.dist) };
+  }
+
+  private darUzaklik(d: number): number {
     const a = this.camera.aspect || 1.6;
     const k = a < 1.25 ? (1.25 / a) ** 0.55 : 1;
-    return { x, y: p.y, z, bearing: p.bearing, elevation: p.elevation, dist: Math.min(p.dist * k, 19000) };
+    return Math.min(d * k, 19000);
+  }
+
+  /** Bir yere uç (olay listesi): yön korunur, yarıçap kadraja girecek uzaklıktan, eğim makul aralıkta. */
+  odakla(x: number, z: number, r: number, ms = 1800) {
+    const p = this.poz();
+    const dist = this.darUzaklik(Math.min(Math.max(r * 2.6, 900), 9000));
+    this.flyTo({ x, y: 0, z, bearing: p.bearing, elevation: Math.min(Math.max(p.elevation, 26), 42), dist }, ms);
+    this.opts.onView?.(null);
   }
 
   jump(p: CameraPreset) {

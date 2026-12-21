@@ -160,6 +160,19 @@ export function Zaman() {
   }, [secim]);
 
   /** Yıla geç: akarak; hareket azaltmada solarak ve anında. */
+  /** Çapraz solmayla atla: hareket azaltıldığında ve İzle başa sararken (2700 yılı geri sarmak yerine). */
+  const sic = useCallback(
+    async (hedef: number) => {
+      const z = sahne.current;
+      z?.dur();
+      host.current?.animate([{ opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }], { duration: 420, easing: 'ease-in-out' });
+      await bekle(200, beklemeRef.current);
+      z?.setYil(hedef);
+      goster(hedef);
+    },
+    [goster],
+  );
+
   const gec = useCallback(
     async (hedef: number) => {
       const z = sahne.current;
@@ -167,16 +180,10 @@ export function Zaman() {
         goster(hedef);
         return;
       }
-      if (azalt.current) {
-        host.current?.animate([{ opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }], { duration: 420, easing: 'ease-in-out' });
-        await bekle(200, beklemeRef.current);
-        z.setYil(hedef);
-        goster(hedef);
-        return;
-      }
+      if (azalt.current) return sic(hedef);
       await z.git(hedef, gecisSuresi(yilRef.current, hedef, false), goster);
     },
-    [goster],
+    [goster, sic],
   );
 
   const durdur = useCallback(() => {
@@ -211,7 +218,10 @@ export function Zaman() {
     }
     oynuyorRef.current = true;
     setOynuyor(true);
-    if (yilRef.current >= ZAMAN_SON) await gec(ZAMAN_ILK);
+    if (yilRef.current >= ZAMAN_SON) {
+      await sic(ZAMAN_ILK);
+      await bekle(azalt.current ? 1400 : 900, beklemeRef.current);
+    }
     while (oynuyorRef.current) {
       const bas = Math.round(yilRef.current);
       const hedef = sonrakiDurak(DURAKLAR, bas, 1);
@@ -223,7 +233,7 @@ export function Zaman() {
     }
     oynuyorRef.current = false;
     setOynuyor(false);
-  }, [durdur, gec]);
+  }, [durdur, gec, sic]);
 
   const olc = useCallback(() => {
     const m = motor.current;
@@ -268,6 +278,7 @@ export function Zaman() {
       durdur();
       if (o.kart) setSecim(o.kart);
       stage.current?.scrollIntoView({ block: 'start', behavior: azalt.current ? 'auto' : 'smooth' });
+      if (o.yer) motor.current?.odakla(o.yer.x, o.yer.z, o.yer.r);
       void gec(o.yil);
     },
     [durdur, gec],
