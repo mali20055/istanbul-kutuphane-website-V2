@@ -5,7 +5,7 @@
 // Yıl değişimi CPU'da ölçülür (kabul: ≤ 2 ms/kare).
 import * as T from 'three/webgpu';
 import { EdgesGeometry } from 'three';
-import { attribute, clamp, cos, float, int, max, mix, mx_noise_float, positionLocal, positionWorld, select, sin, smoothstep, step, texture, uniform, uniformArray, varying, vec3 } from 'three/tsl';
+import { attribute, clamp, cos, float, int, max, mix, mx_noise_float, normalWorld, positionLocal, positionWorld, select, sin, smoothstep, step, texture, uniform, uniformArray, varying, vec3 } from 'three/tsl';
 import { WORLD_W, toXZ } from '@/lib/tarih3d/geo';
 import { renkle, INST_STRIDE } from '@/lib/tarih3d/uret';
 import { konutGeo } from '@/lib/tarih3d/konutKit';
@@ -17,8 +17,10 @@ import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
 import { yuzdelik, SEVIYELER } from './kalite';
 import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
 import { Canlilik, type CanlilikBilgi } from './canlilik';
-import { pencereIsigi } from './gokKubbe';
-import type { ZamanYuklenen } from './yukle';
+import { pencereIsigi, pencereIsigiDunya } from './gokKubbe';
+import { bugunYukle, type BugunYuklenen, type ZamanYuklenen } from './yukle';
+import { BUGUN_GECIS, BUGUN_SURE, izgaraBolgesi } from '@/lib/tarih3d/bugun';
+import type { OzelKurulum } from './motor';
 
 const WALNUT = 0x4a3020;
 /** Dolgunun rengi (renk dokusu 1453'ün denizini taşır; dolgu karaya çıkınca toprak rengine döner). */
@@ -169,7 +171,8 @@ function parcaBul(araliklar: number[], kose: number): number {
 }
 
 /** Bir sıradaki örnekli ağ; `yillar` aynı sırada [yapım, yıkım]. */
-type EvSirasi = { mesh: T.InstancedMesh; yillar: Float32Array };
+/** `zyil`: yapım, yıkım yılı ve bugünkü katmanın kapsaması (0/1, Faz 13); `sira`: yapım sırasından bu sıraya. */
+type EvSirasi = { mesh: T.InstancedMesh; yillar: Float32Array; zyil: T.InstancedBufferAttribute; sira: Uint32Array | null };
 /**
  * Bir ev grubu iki sırada: `yapim` (yapım yılı artan, `froms`) ve `yikim` (yıkım yılı azalan, `yikimlar`, Faz 8).
  * `etkin` o yıl çizilen sıra (yoksa grup görünmez).
@@ -184,6 +187,10 @@ type EvAgi = {
   /** Yapım sırasındaki örnek dizisi ve yıllar (canlılık: yakındaki ayakta evler). */
   dizi: Float32Array;
   yillar: Float32Array;
+  /** Bugünkü katmanın yüklenen bölgesinde mi (yapım sırasıyla; katman inince çöker, yayası ve dumanı olmaz). */
+  kap: Uint8Array;
+  /** Grubun bütün evleri kapsamda: katman tamamlanınca ağ gizlenir. */
+  tumKapsamda: boolean;
   /** Stilin örnek ölçüsü: cephe, derinlik, çatı tepesi (m). */
   w0: number;
   d0: number;
@@ -191,6 +198,12 @@ type EvAgi = {
 };
 
 export type ZamanOlcum = { n: number; p50: number; p95: number; max: number };
+
+/** Bugünkü şehir katmanının durumu (ölçüm paneli ve testler). */
+export type BugunBilgi = { durum: 'yok' | 'iniyor' | 'hazir' | 'kapali'; bina: number; ucgen: number; bayt: number; ms: number; worker: boolean };
+
+/** Katman bu yıldan sonra istenirse önceden indirilir (geçişe varmadan hazır olsun). */
+const BUGUN_ONCEDEN = BUGUN_GECIS - 70;
 
 export class ZamanSahne {
   private yilU = uniform(1453);
@@ -212,12 +225,20 @@ export class ZamanSahne {
   private animSil: (() => void) | null = null;
   private olu = false;
   private canli: Canlilik | null = null;
+  /** Bugünkü şehir (Faz 13): katmanın yükselişi (0–1) ve temsilî evlerin çöküşü. */
+  private bugunT = uniform(0);
+  private evGit = uniform(0);
+  private bugunAglar: T.Mesh[] = [];
+  private bugunDurum: BugunBilgi = { durum: 'yok', bina: 0, ucgen: 0, bayt: 0, ms: 0, worker: false };
+  private kurulum: OzelKurulum | null = null;
+  /** Katman hazır olunca ya da kapanınca (sayfa ölçüm panelini tazeler). */
+  onBugun: ((b: BugunBilgi) => void) | null = null;
   /** Evlerin toplamı ve şimdi sahnede olanlar (ölçüm paneli). */
   readonly toplamEv: number;
 
   private constructor(
     private motor: Motor,
-    data: ZamanYuklenen,
+    private data: ZamanYuklenen,
     private azalt: boolean,
   ) {
     this.parcalar = data.kiyilar.parcalar;
@@ -237,6 +258,7 @@ export class ZamanSahne {
 
   private icerik(k: Parameters<Parameters<Motor['kurOzel']>[2]>[0], data: ZamanYuklenen) {
     const { root, birak, sec, secFn, seviye } = k;
+    this.kurulum = k;
     const spec = SEVIYELER[seviye];
     const golge = !!spec.shadow;
     const z = data.zaman;
@@ -302,13 +324,16 @@ export class ZamanSahne {
     sec(landMesh, '');
 
     // --- evler: kuşak ve stil başına bir örnekli ağ; temel geometri stil başına bir kez (nitelikler paylaşılır)
-    const zy = attribute('zyil', 'vec2');
+    const zy = attribute('zyil', 'vec3');
     const zm = attribute('zmerkez', 'vec3');
     const r = smoothstep(0, 1, clamp(yilU.sub(zy.x).div(YUKSELME), 0, 1));
     const c = clamp(yilU.sub(zy.y).div(COKME), 0, 1);
-    const sy = r.mul(float(1).sub(c));
+    // bugünkü şehir inince (Faz 13) temsilî evler birlikte çöker: `evGit` 0 → 1
+    // (yalnız katmanın yüklendiği bölgelerdeki evler: `zyil.z` = 1)
+    const gitK = this.evGit.mul(zy.z);
+    const sy = r.mul(float(1).sub(c)).mul(float(1).sub(gitK));
     // yapılmamış ev (r = 0) taban izi bırakmaz: örnekler yıkım sırasında, ayakta olanlarla birlikte çizilebilir
-    const sxz = select(c.lessThan(1).and(r.greaterThan(0)), float(1).sub(c.mul(0.3)), float(0));
+    const sxz = select(c.lessThan(1).and(r.greaterThan(0)).and(gitK.lessThan(1)), float(1).sub(c.mul(0.3)), float(0));
     const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
     evMat.positionNode = vec3(zm.x.add(positionLocal.x.sub(zm.x).mul(sxz)), zm.y.add(positionLocal.y.sub(zm.y).mul(sy)), zm.z.add(positionLocal.z.sub(zm.z).mul(sxz)));
     // çökerken kararır (kül), yangın bandında kor gibi parlar
@@ -349,7 +374,13 @@ export class ZamanSahne {
           merkez[i * 3 + 1] = g.dizi[j * INST_STRIDE + 1];
           merkez[i * 3 + 2] = g.dizi[j * INST_STRIDE + 2];
         }
-        geo.setAttribute('zyil', new T.InstancedBufferAttribute(yillar, 2));
+        const zy3 = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) {
+          zy3[i * 3] = yillar[i * 2];
+          zy3[i * 3 + 1] = yillar[i * 2 + 1];
+        }
+        const zyil = new T.InstancedBufferAttribute(zy3, 3);
+        geo.setAttribute('zyil', zyil);
         geo.setAttribute('zmerkez', new T.InstancedBufferAttribute(merkez, 3));
         const mesh = instanced(geo, evMat, dizi, (t) => 0.86 + t * 0.16);
         mesh.castShadow = golge;
@@ -361,9 +392,11 @@ export class ZamanSahne {
           const i = h.instanceId;
           if (i === undefined) return null;
           const y = this.yil;
+          // bugünkü katmanın yerini aldığı ev seçilmez (çökmüş; tıklama alttaki binaya gitsin)
+          if (this.evGit.value > 0.5 && zy3[i * 3 + 2]) return null;
           return y >= yillar[i * 2] && y < yillar[i * 2 + 1] + COKME ? kartlar[kart[i]] : null;
         });
-        return { mesh, yillar };
+        return { mesh, yillar, zyil, sira };
       };
       const yapim = agKur(null);
       const yikim = agKur(yikimSirasi(g.yillar));
@@ -375,7 +408,21 @@ export class ZamanSahne {
       }
       const stil = KONUT_STILLERI[g.tur];
       const { w: w0, d: d0 } = nominal(stil);
-      this.evler.push({ yapim, yikim, froms, yikimlar, ilk: g.ilk, etkin: null, dizi: g.dizi, yillar: g.yillar, w0, d0, h0: duvarBoyu(stil) + catiBoyu(stil, w0, d0) });
+      this.evler.push({
+        yapim,
+        yikim,
+        froms,
+        yikimlar,
+        ilk: g.ilk,
+        etkin: null,
+        dizi: g.dizi,
+        yillar: g.yillar,
+        kap: new Uint8Array(n),
+        tumKapsamda: false,
+        w0,
+        d0,
+        h0: duvarBoyu(stil) + catiBoyu(stil, w0, d0),
+      });
     }
 
     // --- canlılık (Faz 9): gemiler, martılar, duman, sokakta insanlar
@@ -500,9 +547,14 @@ export class ZamanSahne {
       const nYikim = nYapim ? ayaktaSayisi(g.yikimlar, yil) : 0;
       const etkin = !nYikim ? null : nYapim <= nYikim ? g.yapim : g.yikim;
       if (etkin) etkin.mesh.count = etkin === g.yapim ? nYapim : nYikim;
-      g.yapim.mesh.visible = etkin === g.yapim;
-      g.yikim.mesh.visible = etkin === g.yikim;
       g.etkin = etkin;
+    }
+    this.bugunYil(yil);
+    const evYok = this.evGit.value >= 1;
+    for (const g of this.evler) {
+      const gizli = evYok && g.tumKapsamda;
+      g.yapim.mesh.visible = !gizli && g.etkin === g.yapim;
+      g.yikim.mesh.visible = !gizli && g.etkin === g.yikim;
     }
 
     for (const iz of this.izler) iz.obj.visible = yil >= iz.from && yil <= iz.to;
@@ -601,15 +653,18 @@ export class ZamanSahne {
   }
 
   /** Yılda ayakta olan evler (göstergede; yıl değişiminin ölçümüne girmez). */
-  canliEv(): number {
+  /** Yılda sahnedeki temsilî evler (bugünkü katmanın yerini aldıkları sayılmaz) ve bugünkü binalar. */
+  canliEv(): { ev: number; bina: number } {
     const y = this.yil;
+    const git = this.evGit.value >= 1;
     let n = 0;
     for (const g of this.evler) {
       if (!g.etkin) continue;
       const yl = g.etkin.yillar;
-      for (let i = 0; i < g.etkin.mesh.count; i++) if (y >= yl[i * 2] && y < yl[i * 2 + 1] + COKME) n++;
+      const kap = g.etkin.zyil.array as Float32Array;
+      for (let i = 0; i < g.etkin.mesh.count; i++) if (y >= yl[i * 2] && y < yl[i * 2 + 1] + COKME && !(git && kap[i * 3 + 2])) n++;
     }
-    return n;
+    return { ev: n, bina: this.bugunT.value >= 1 ? this.bugunDurum.bina : 0 };
   }
 
   /**
@@ -619,12 +674,15 @@ export class ZamanSahne {
   yakinEvler(x: number, z: number, r: number, cb: (id: number, x: number, y: number, z: number, ry: number, w: number, d: number, h: number) => void) {
     const y = this.yil;
     const r2 = r * r;
+    // bugünkü katmanın yerini aldığı evlerde yaya ve baca dumanı yok
+    const git = this.evGit.value > 0;
     this.evler.forEach((g, gi) => {
       if (!g.etkin) return;
-      const { dizi, yillar } = g;
+      const { dizi, yillar, kap } = g;
       const n = yillar.length / 2;
       for (let i = 0; i < n; i++) {
         if (!(y >= yillar[i * 2] + YUKSELME && y < yillar[i * 2 + 1])) continue;
+        if (git && kap[i]) continue;
         const o = i * INST_STRIDE;
         const dx = dizi[o] - x;
         const dz = dizi[o + 2] - z;
@@ -650,6 +708,112 @@ export class ZamanSahne {
   /** Görünen grup sayısı (çizim çağrısı tahmini için). */
   gorunenGrup(): number {
     return this.evler.reduce((a, g) => a + (g.etkin ? 1 : 0), 0);
+  }
+
+  // ------------------------------------------------------------ bugünkü şehir (Faz 13, K-74)
+
+  /** Yılın bugün katmanı: gerekirse indir, yükselişi ve temsilî evlerin çöküşünü ayarla. */
+  private bugunYil(yil: number) {
+    if (yil >= BUGUN_ONCEDEN) this.bugunIste();
+    const hazir = this.bugunDurum.durum === 'hazir';
+    const t = hazir ? sat((yil - BUGUN_GECIS) / BUGUN_SURE) : 0;
+    this.bugunT.value = t;
+    // temsilî evler katmanın ilk yarısında çöker (yeni kütleler boş yerde yükselsin)
+    this.evGit.value = hazir ? sat(t * 2) : 0;
+    for (const m of this.bugunAglar) m.visible = t > 0;
+  }
+
+  /**
+   * Bugünkü şehrin verisini şimdiden indir ve kur (belgesel: XVI. bölümden sonra şehir 1919'dan bugüne akar; veri
+   * akış başlamadan hazır olursa binalar yıl yıl yükselir, sonradan birden belirmez).
+   */
+  bugunOnceden() {
+    this.bugunIste();
+  }
+
+  /** Katmanı bir kez indir ve kur (işçide üretilir). Hafif'te, veri tasarrufunda ya da hata olursa katman yok. */
+  private bugunIste() {
+    if (this.bugunDurum.durum !== 'yok' || !this.kurulum) return;
+    this.bugunDurum = { ...this.bugunDurum, durum: 'iniyor' };
+    const t0 = performance.now();
+    void bugunYukle(this.kurulum.seviye, this.data.hf, this.data.kiyilar, this.data.zaman.bugunAlanlar).then(async (v) => {
+      if (this.olu) return;
+      if (!v || !v.aglar.length) {
+        this.bugunDurum = { ...this.bugunDurum, durum: 'kapali' };
+        this.onBugun?.(this.bugunDurum);
+        return;
+      }
+      this.bugunKur(v);
+      this.bugunKapsam(v);
+      await this.motor.derle(this.bugunAglar);
+      if (this.olu) return;
+      this.bugunDurum = { durum: 'hazir', bina: v.stats.bina, ucgen: v.stats.ucgen, bayt: v.bayt, ms: Math.round(performance.now() - t0), worker: v.worker };
+      if (Number.isFinite(this.yil)) this.setYil(this.yil);
+      this.onBugun?.(this.bugunDurum);
+    });
+  }
+
+  private bugunKur(v: BugunYuklenen) {
+    const k = this.kurulum;
+    if (!k) return;
+    const golge = !!SEVIYELER[k.seviye].shadow;
+    const tb = attribute('taban', 'vec2');
+    const yuk = smoothstep(0, 1, clamp(this.bugunT.mul(1.6).sub(tb.y.mul(0.6)), 0, 1));
+    const renk = attribute('renk', 'vec4').rgb;
+    const cati = step(0.6, normalWorld.y);
+    const mat = new T.MeshLambertNodeMaterial({ flatShading: true });
+    mat.positionNode = vec3(positionLocal.x, mix(tb.x, positionLocal.y, yuk), positionLocal.z);
+    mat.colorNode = renk.mul(mix(float(0.88), float(1.06), cati));
+    mat.emissiveNode = pencereIsigiDunya(this.motor.gece, tb.y, tb.x);
+    k.birak(mat);
+    for (const a of v.aglar) {
+      const geo = new T.BufferGeometry();
+      geo.setAttribute('position', new T.BufferAttribute(a.position, 3));
+      geo.setAttribute('taban', new T.BufferAttribute(a.taban, 2));
+      geo.setAttribute('renk', new T.BufferAttribute(a.renk, 4, true));
+      geo.setIndex(new T.BufferAttribute(a.index, 1));
+      geo.computeBoundingSphere();
+      geo.computeBoundingBox();
+      const mesh = new T.Mesh(geo, mat);
+      mesh.castShadow = golge && a.duzey === 'bina';
+      mesh.receiveShadow = golge;
+      mesh.visible = false;
+      mesh.name = `bugun:${a.bolge}`;
+      k.root.add(mesh);
+      k.birak(geo);
+      k.secFn(mesh, () => (this.bugunT.value > 0.5 ? `bugun:${a.duzey}` : null));
+      this.bugunAglar.push(mesh);
+    }
+  }
+
+  /** Yüklenen bölgelerdeki temsilî evleri işaretle (`zyil.z`): katman yükselirken onlar çöker, ötekiler kalır. */
+  private bugunKapsam(v: BugunYuklenen) {
+    for (const g of this.evler) {
+      const n = g.kap.length;
+      let hepsi = true;
+      for (let i = 0; i < n; i++) {
+        const o = i * INST_STRIDE;
+        const k = v.bolgeler.has(izgaraBolgesi(v.izgara, g.dizi[o], g.dizi[o + 2])) ? 1 : 0;
+        g.kap[i] = k;
+        if (!k) hepsi = false;
+      }
+      g.tumKapsamda = hepsi;
+      for (const s of [g.yapim, g.yikim]) {
+        const a = s.zyil.array as Float32Array;
+        for (let i = 0; i < n; i++) a[i * 3 + 2] = g.kap[s.sira ? s.sira[i] : i];
+        s.zyil.needsUpdate = true;
+      }
+    }
+  }
+
+  /** Bugünkü şehir katmanının durumu. */
+  bugunBilgi(): BugunBilgi {
+    return this.bugunDurum;
+  }
+
+  /** Katmanı hemen iste (sayfa bugüne gideceğini biliyorsa). */
+  bugunHazirla() {
+    this.bugunIste();
   }
 
   birak() {

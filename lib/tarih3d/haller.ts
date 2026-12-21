@@ -9,21 +9,26 @@ import { SOURCES as KAYNAK_1453 } from './sahne1453';
 import { KONUT_KAYNAKLARI } from './konut';
 import { SINIFLAR } from './siniflar';
 import { toXZ } from './geo';
+import { BUGUN_KAYNAKLARI } from './bugun';
 import {
   anadoluHisariHal,
+  asmaKopru,
   ayasofyaHal,
   besKubbeliKilise,
   buyukSaray,
   cami,
   dolmabahce,
+  egikAskiliKopru,
   forum,
   galataHal,
+  haydarpasa,
   hipodromHal,
   kizKulesiHal,
   konstantinHal,
   kopru,
   milion,
   rumeliHisari,
+  sirkeci,
   topkapi,
   yikinti,
   bedesten,
@@ -40,8 +45,18 @@ const wp = (id: string, title: string, slug: string): SourceRef => ({
   url: `https://en.wikipedia.org/wiki/${slug}`,
 });
 
+const trw = (id: string, title: string, slug: string): SourceRef => ({
+  id,
+  kind: 'modern araştırma',
+  title: `Vikipedi (Türkçe): ${title}`,
+  date: '2026',
+  url: `https://tr.wikipedia.org/wiki/${slug}`,
+});
+
 export const HAL_KAYNAKLARI: Record<string, SourceRef> = {
   ayakta: KAYNAK_1453.ayakta,
+  osm: BUGUN_KAYNAKLARI.osm,
+  gem15: BUGUN_KAYNAKLARI.gem15,
   a08: KAYNAK_1453.a08,
   clavijo: KAYNAK_1453.clavijo,
   ...KONUT_KAYNAKLARI,
@@ -70,6 +85,16 @@ export const HAL_KAYNAKLARI: Record<string, SourceRef> = {
   wpUniversite: wp('wpUniversite', 'Istanbul University', 'Istanbul_University'),
   wpEyup: wp('wpEyup', 'Eyüp Sultan Mosque', 'Ey%C3%BCp_Sultan_Mosque'),
   wpKapaliCarsi: wp('wpKapaliCarsi', 'Grand Bazaar, Istanbul', 'Grand_Bazaar,_Istanbul'),
+  wpBogazici: wp('wpBogazici', 'Bosphorus Bridge', 'Bosphorus_Bridge'),
+  wpFsm: wp('wpFsm', 'Fatih Sultan Mehmet Bridge', 'Fatih_Sultan_Mehmet_Bridge'),
+  wpHalicMetro: wp('wpHalicMetro', 'Golden Horn Metro Bridge', 'Golden_Horn_Metro_Bridge'),
+  trHalicMetro: trw('trHalicMetro', 'Haliç Metro Köprüsü', 'Hali%C3%A7_Metro_K%C3%B6pr%C3%BCs%C3%BC'),
+  wpAtaturk: wp('wpAtaturk', 'Atatürk Bridge', 'Atat%C3%BCrk_Bridge'),
+  trAtaturk: trw('trAtaturk', 'Atatürk Köprüsü', 'Atat%C3%BCrk_K%C3%B6pr%C3%BCs%C3%BC'),
+  wpSirkeci: wp('wpSirkeci', 'Sirkeci railway station', 'Sirkeci_railway_station'),
+  trSirkeci: trw('trSirkeci', 'Sirkeci Garı', 'Sirkeci_Gar%C4%B1'),
+  wpHaydarpasa: wp('wpHaydarpasa', 'Haydarpaşa railway station', 'Haydarpa%C5%9Fa_railway_station'),
+  trHaydarpasa: trw('trHaydarpasa', 'Haydarpaşa Garı', 'Haydarpa%C5%9Fa_Gar%C4%B1'),
   a24: {
     id: 'a24',
     kind: 'modern araştırma',
@@ -140,6 +165,8 @@ export type YapiTanim = {
    * sahneleri bunu bir yere koymaz.
    */
   sinif?: boolean;
+  /** Olay listesinde kameranın yapıya uzaklığını belirleyen yarıçap (m); verilmezse 160. Uzun köprülerde büyük. */
+  yaricap?: number;
 };
 
 const BUGUN = 2026;
@@ -394,9 +421,12 @@ const KIZKULESI: YapiTanim = {
 const KOPRU: YapiTanim = {
   id: 'galatakoprusu',
   ad: 'Galata Köprüsü',
-  lat: 41.0199,
-  lon: 28.9735,
-  bearing: 16,
+  // Faz 13: bugünkü köprünün OpenStreetMap hattından (orta nokta ve yön; eskiden 41.0199, 28.9735, 16°)
+  lat: 41.02001,
+  lon: 28.97318,
+  bearing: 29,
+  kamera: 119,
+  yaricap: 280,
   haller: [
     {
       yil: 1845,
@@ -444,7 +474,7 @@ const KOPRU: YapiTanim = {
       durum: 'yeni',
       ozet: 'Betonarme, ortası açılır (baskül) köprü: 490 m uzunluk, 80 m ana açıklık, 42 m genişlik.',
       claims: [
-        { aspect: 'yer', level: 'ayakta', sources: ['ayakta'], why: 'Yapı ayakta.' },
+        { aspect: 'yer', level: 'ayakta', sources: ['ayakta', 'osm'], why: 'Yapı ayakta; hattı ve yönü OpenStreetMap’ten.' },
         { aspect: 'plan', level: 'ayakta', sources: ['wpKopru'], why: 'Ölçüler yayımlanmış.' },
         { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpKopru'], why: 'Ayak sayısı ve açılır bölümün kuleleri sadeleştirildi.' },
       ],
@@ -1259,6 +1289,233 @@ const BEDESTEN: YapiTanim = {
   ],
 };
 
+// ---------------------------------------------------------------- Faz 13: modern köprüler ve garlar
+// Yer ve yön OpenStreetMap hatlarından (orta nokta, uçtan uca yön); ölçüler Vikipedi'den (21 Ara 2026'da okundu).
+// Su genişliği araziden denetlendi: Boğaziçi ~1.025 m (kuleler kıyıda), Haliç Metro ~450 m, Atatürk ~480 m.
+
+const yerOsm = (sources: string[] = ['ayakta', 'osm']): Claim => ({ aspect: 'yer', level: 'ayakta', sources, why: 'Yapı ayakta; hattı ve yönü OpenStreetMap’ten ölçüldü.' });
+
+const ATATURK: YapiTanim = {
+  id: 'ataturkkoprusu',
+  ad: 'Atatürk (Unkapanı) Köprüsü',
+  lat: 41.02416,
+  lon: 28.96517,
+  bearing: 58.5,
+  kamera: 148,
+  yaricap: 280,
+  haller: [
+    {
+      yil: 1836,
+      ad: 'Hayratiye Köprüsü',
+      durum: 'yeni',
+      ozet: 'II. Mahmud’un yaptırdığı ilk Unkapanı köprüsü: ahşap dubaların üstünde, açılıp kapanabilen, ~400 m uzunluğunda ve 10 m genişliğinde.',
+      claims: [
+        { aspect: 'yer', level: 'güçlü tahmin', sources: ['wpAtaturk', 'trAtaturk'], why: 'Bugünkü köprünün yerinde; tam hattı yaklaşık.' },
+        { aspect: 'plan', level: 'belgeli', sources: ['wpAtaturk', 'trAtaturk'], why: 'Uzunluk ve genişlik iki kaynakta aynı.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['trAtaturk'], why: 'Ahşap dubalar yazılı; duba sayısı ve açılır bölüm gösterilmiyor.' },
+      ],
+      uret: () => kopru({ L: 400, W: 10, duba: 18, ahsap: true }),
+    },
+    {
+      yil: 1875,
+      ad: 'Demir köprü',
+      durum: 'yeni',
+      ozet: 'Bir Fransız şirketi ahşap köprünün yerine 18 m genişliğinde demir bir köprü yaptı; 1912’ye kadar kullanıldı.',
+      claims: [
+        { aspect: 'yer', level: 'güçlü tahmin', sources: ['wpAtaturk'], why: 'Hattı yaklaşık.' },
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpAtaturk', 'trAtaturk'], why: 'Genişlik iki kaynakta 18 m; uzunluk İngilizce maddede 480 m, Türkçe maddede 780 m. Haliç burada ~480 m geniş, 480 m alındı.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpAtaturk'], why: 'Dubalı olup olmadığı yazmıyor; öteki Haliç köprüleri gibi dubalı gösterildi.' },
+      ],
+      uret: () => kopru({ L: 480, W: 18, duba: 24 }),
+    },
+    {
+      yil: 1912,
+      ad: 'Galata’dan taşınan köprü',
+      durum: 'yıpranmış',
+      ozet: '1912’de yeni Galata Köprüsü açılınca eski (1875) Galata Köprüsü söküldü ve burada yeniden kuruldu. 1936’daki fırtınada hasar gördü.',
+      claims: [
+        { aspect: 'yer', level: 'güçlü tahmin', sources: ['wpAtaturk'], why: 'Hattı yaklaşık.' },
+        { aspect: 'plan', level: 'belgeli', sources: ['wpAtaturk', 'wpKopru'], why: 'Taşınan köprü 480 m uzunluğunda, 14 m genişliğinde ve 24 dubalıydı (Galata Köprüsü maddesi).' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpKopru'], why: 'Dubaların biçimi sadeleştirildi.' },
+      ],
+      uret: () => kopru({ L: 480, W: 14, duba: 24 }),
+    },
+    {
+      yil: 1936,
+      ad: 'Fırtına',
+      durum: 'harabe',
+      ozet: '1936’daki şiddetli fırtına köprüyü kullanılamaz hâle getirdi; yerine bugünkü köprünün yapımına başlandı.',
+      claims: [{ aspect: 'yer', level: 'güçlü tahmin', sources: ['wpAtaturk', 'trAtaturk'], why: 'Hattı yaklaşık; yapım yıllarında köprü gösterilmiyor.' }],
+    },
+    {
+      yil: 1940,
+      ad: 'Bugünkü köprü',
+      durum: 'bakımlı',
+      ozet: '1936–40’ta yapılan ve Atatürk adı verilen köprü: 477 m uzunluğunda, 25 m genişliğinde.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['wpAtaturk', 'trAtaturk'], why: 'Ölçüler iki kaynakta aynı.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['trAtaturk'], why: 'Türkçe madde 24 duba üzerinde durduğunu yazar; dubalar ve korkuluklar sadeleştirildi.' },
+      ],
+      uret: () => kopru({ L: 477, W: 25, duba: 24 }),
+    },
+  ],
+};
+
+const HALICMETRO: YapiTanim = {
+  id: 'halicmetro',
+  ad: 'Haliç Metro Köprüsü',
+  lat: 41.02267,
+  lon: 28.96668,
+  bearing: 36,
+  kamera: 126,
+  yaricap: 480,
+  haller: [
+    {
+      yil: 2014,
+      ad: 'Açılış',
+      durum: 'yeni',
+      ozet: 'M2 metrosunu Haliç’in üstünden geçiren eğik askılı köprü: 2009–13’te yapıldı, 15 Şubat 2014’te açıldı. 936 m uzunluk, kuleler arası 180 m; gemiler için Unkapanı yanında 120 m’lik döner bölüm. UNESCO uyarısından sonra kulelerin boyu 82 m’den 65 m’ye indirildi.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'belgeli', sources: ['wpHalicMetro', 'trHalicMetro'], why: 'Toplam boy, ana açıklık, genişlik (12,6 m) ve döner bölüm (120 m) yayımlanmış; açıklıkların yeri araziden (su ~450 m) çıkarıldı.' },
+        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['wpHalicMetro', 'trHalicMetro'], why: 'Kuleler 65 m, tabliye denizden 13 m; 65 m’nin denizden mi tabliyeden mi ölçüldüğü yazmıyor, denizden alındı.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpHalicMetro'], why: 'Kule gövdesi ve kablo sayısı sadeleştirildi.' },
+      ],
+      uret: () => egikAskiliKopru({ L: 936, W: 12.6, tabliye: 13, kuleler: [-60, 120], kule: 65, kablo: 8, uzanim: 75, doner: [-255, -205] }),
+    },
+  ],
+};
+
+const BOGAZICI: YapiTanim = {
+  id: 'bogazicikoprusu',
+  ad: 'Boğaziçi (15 Temmuz Şehitler) Köprüsü',
+  lat: 41.04545,
+  lon: 29.03433,
+  bearing: 141.8,
+  kamera: 232,
+  yaricap: 950,
+  haller: [
+    {
+      yil: 1973,
+      ad: 'Açılış',
+      durum: 'yeni',
+      ozet: 'Avrupa ile Asya’yı bağlayan ilk köprü, 30 Ekim 1973’te açıldı: 1.560 m uzunluk, kuleler arası 1.074 m, kuleler 165 m; tabliye denizden 64 m yukarıda.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['wpBogazici'], why: 'Uzunluk, ana açıklık ve genişlik (33,4 m) yayımlanmış.' },
+        { aspect: 'yükseklik', level: 'ayakta', sources: ['wpBogazici'], why: 'Kuleler 165 m; deniz ile tabliye arası 64 m.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpBogazici'], why: 'Eğik askılar belgeli; kule kirişleri ve yan ayaklar sadeleştirildi, kablolar uzaktan görünsün diye kalın.' },
+      ],
+      uret: () => asmaKopru({ L: 1560, ana: 1074, kule: 165, tabliye: 64, W: 33.4, aski: 'egik' }),
+      tepe: 165,
+    },
+  ],
+};
+
+const FSM: YapiTanim = {
+  id: 'fsmkoprusu',
+  ad: 'Fatih Sultan Mehmet Köprüsü',
+  lat: 41.09137,
+  lon: 29.06116,
+  bearing: 86.6,
+  kamera: 177,
+  yaricap: 950,
+  haller: [
+    {
+      yil: 1988,
+      ad: 'Açılış',
+      durum: 'yeni',
+      ozet: 'İkinci Boğaz köprüsü 1985–88’de yapıldı, 1988 yazında açıldı (kaynakta 3 Haziran ve 3 Temmuz diye iki tarih geçer): 1.510 m uzunluk, kuleler arası 1.090 m; tabliye denizden 64 m yukarıda.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['wpFsm'], why: 'Uzunluk, ana açıklık ve genişlik (39 m) yayımlanmış.' },
+        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['wpFsm'], why: 'Kuleler yoldan 105 m; kule tepesi tabliyenin yüksekliğine eklenerek bulundu.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpFsm'], why: 'Düşey askılar belgeli; kule kirişleri sadeleştirildi, kablolar uzaktan görünsün diye kalın.' },
+      ],
+      uret: () => asmaKopru({ L: 1510, ana: 1090, kule: 64 + 3 + 105, tabliye: 64, W: 39, aski: 'dusey' }),
+    },
+  ],
+};
+
+const garYukseklik: Claim = { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['gem15'], why: 'Uydudan ölçülen yüzey ile zemin farkı (GEM-15, 15 m ızgara): çatı ~26–31 m, en yüksek ~35 m.' };
+
+const HAYDARPASA: YapiTanim = {
+  id: 'haydarpasa',
+  ad: 'Haydarpaşa Garı',
+  lat: 40.99611,
+  lon: 29.01851,
+  bearing: 143.4,
+  kamera: 250,
+  yaricap: 220,
+  haller: [
+    {
+      yil: 1908,
+      ad: 'Yeni gar',
+      durum: 'yeni',
+      ozet: 'Anadolu demiryolunun başı olarak 1906’da başlanan neoklasik gar, Alman mimarların tasarımıyla deniz dolgusuna çakılan 1.100 ahşap kazığın üstünde yükseldi (açılış Türkçe kaynakta 1908, İngilizce kaynakta 1909).',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['osm', 'ayakta'], why: 'U planlı iz OpenStreetMap’ten; köşe kuleleri kuzeybatıda ve güneydoğuda.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpHaydarpasa'], why: 'Kulelerin ilk boyu kaynakta yok; 1917’den sonra kısaldığı yazılı, burada daha yüksek gösterildi.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpHaydarpasa', 'trHaydarpasa'], why: 'Kanatlar ve kırma çatılar sadeleştirildi. Mimarların adları kaynaklarda farklı geçer.' },
+      ],
+      uret: () => haydarpasa(true),
+    },
+    {
+      yil: 1917,
+      ad: 'Patlama ve onarım',
+      durum: 'yıpranmış',
+      ozet: '1917’de gar deposundaki cephaneye yapılan sabotajla çıkan yangın binanın büyük bölümüne zarar verdi; onarımda kulelerin boyu kısaldı (onarımın yılı kaynakta yok).',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['osm', 'ayakta'], why: 'U planlı iz OpenStreetMap’ten.' },
+        garYukseklik,
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['wpHaydarpasa', 'trHaydarpasa'], why: 'Kanatlar ve kırma çatılar sadeleştirildi.' },
+      ],
+      uret: () => haydarpasa(false),
+    },
+    {
+      yil: 2010,
+      ad: 'Çatı yangını',
+      durum: 'yıpranmış',
+      ozet: '28 Kasım 2010’da çatıda çıkan yangınla çatı çöktü, dördüncü kat kullanılamaz oldu. Bina o günden beri onarımda; 2022–24 uydu ölçüsünde çatı yerinde görünüyor.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['osm', 'ayakta'], why: 'U planlı iz OpenStreetMap’ten.' },
+        garYukseklik,
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['trHaydarpasa', 'gem15'], why: 'Onarımın bittiği yıl kaynakta yok; çatı bugünkü ölçüyle gösterildi.' },
+      ],
+      uret: () => haydarpasa(false),
+    },
+  ],
+};
+
+const SIRKECI: YapiTanim = {
+  id: 'sirkeci',
+  ad: 'Sirkeci Garı',
+  lat: 41.01526,
+  lon: 28.97703,
+  bearing: 89,
+  kamera: 0,
+  yaricap: 200,
+  haller: [
+    {
+      yil: 1890,
+      ad: 'Gar',
+      durum: 'yeni',
+      ozet: 'Avrupa hattının son durağı: temeli 11 Şubat 1888’de atıldı, 3 Kasım 1890’da açıldı; mimarı August Jasmund. Anıtsal girişin iki yanında saat kuleleri var.',
+      claims: [
+        yerOsm(),
+        { aspect: 'plan', level: 'ayakta', sources: ['osm', 'ayakta'], why: '96 × 21 m’lik iz OpenStreetMap’ten; doğusundaki ek binalar bugünkü doku katmanında.' },
+        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['gem15'], why: 'Uydudan ölçülen yüzey ile zemin farkı (GEM-15): gövde ~10 m, en yüksek ~15 m.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['trSirkeci', 'wpSirkeci'], why: 'Anıtsal giriş ve iki saat kulesi yazılı; girişin cephedeki yeri ve kulelerin biçimi temsilî.' },
+      ],
+      uret: () => sirkeci(),
+    },
+  ],
+};
+
 export const YAPILAR: readonly YapiTanim[] = [
   AYASOFYA,
   GALATA,
@@ -1286,6 +1543,12 @@ export const YAPILAR: readonly YapiTanim[] = [
   ESKISARAY,
   BEYAZITKULESI,
   BEDESTEN,
+  ATATURK,
+  HALICMETRO,
+  BOGAZICI,
+  FSM,
+  SIRKECI,
+  HAYDARPASA,
 ];
 
 /** Simge yapı ya da sınıf örneği. */

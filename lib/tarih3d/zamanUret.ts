@@ -13,6 +13,7 @@ import { dokuUret, type DokuBolge } from './doku';
 import { KONUT_TURLERI, type KonutTuru } from './konut';
 import { YAPILAR, halKarti, halKutlesi } from './haller';
 import { lookOf, type Look } from './kanit';
+import type { BugunAlan } from './bugun';
 import { ayrintiyla, ryForBearing } from './kit';
 import { LANDMARKS, SAHNE_1453 } from './sahne1453';
 import { SUR_YILLARI, type Halka } from './katmanlar';
@@ -25,6 +26,7 @@ import {
   SIRALAR,
   SONSUZ,
   YANGINLAR,
+  ZAMAN_SON,
   bantta,
   gecisAni,
   tohumOf,
@@ -92,6 +94,8 @@ export type ZamanCikti = {
   yapilar: ZamanYapi[];
   izler: ZamanIz[];
   stats: Record<string, number>;
+  /** Bugün ayakta olan simge yapıların alanları: bugünkü OSM binaları buraya çizilmez (bugun.ts, Faz 13). */
+  bugunAlanlar: BugunAlan[];
 };
 
 /**
@@ -310,7 +314,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   // --- simge yapılar: hâl başına uzak ayrıntılı kütle (yerel eksenlerde; motor yerine koyar)
   const yapilar: ZamanYapi[] = [];
   const alanlar: Alan[] = [];
-  const ALANSIZ = new Set(['galatakoprusu', 'kizkulesi']); // suda
+  const ALANSIZ = new Set(['galatakoprusu', 'kizkulesi', 'ataturkkoprusu', 'halicmetro', 'bogazicikoprusu', 'fsmkoprusu']); // suda (köprüler kıyıdan kıyıya)
   for (const y of YAPILAR) {
     const [x, z] = toXZ(y.lat, y.lon);
     const r = y.id === 'hipodrom' ? 60 : y.id === 'ayasofya' ? 30 : 10;
@@ -531,7 +535,8 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   st.ev_grubu = evler.length;
   st.ev_ms = Math.round(performance.now() - t1);
   st.ms = Math.round(performance.now() - t0);
-  return { evler, surlar, yapilar, izler, stats: st };
+  const bugunAlanlar: BugunAlan[] = alanlar.filter((a) => a.to >= ZAMAN_SON).map(({ cx, cz, ry, lx, lz, hx, hz }) => ({ cx, cz, ry, lx, lz, hx, hz }));
+  return { evler, surlar, yapilar, izler, stats: st, bugunAlanlar };
 }
 
 /** Aktarılacak tamponlar (Worker → ana iş parçacığı, kopyasız). */

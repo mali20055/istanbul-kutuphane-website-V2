@@ -5,6 +5,7 @@
 // 3B'nin metin ikizi (3B açılmazsa da okunur).
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { bugunAtifi } from '@/lib/tarih3d/bugun';
 import type { GokKip } from '@/lib/tarih3d/gokIsik';
 import { GokSecimi, useGok } from './GokSecimi';
 import { Bird, ChevronLeft, ChevronRight, Gauge, Pause, Play } from 'lucide-react';
@@ -17,7 +18,7 @@ import { OLAY_TURU_ADI, sonOlay, zamanKarti, zamanOlaylari, type Olay } from '@/
 import { SEVIYELER, SEVIYE_ADI, SEVIYE_IPUCU, SEVIYE_SIRASI, isSeviye, okuSeviye, tahminEt, yazSeviye, type Seviye } from './kalite';
 import type { Motor, MotorBilgi, OlcumSonucu } from './motor';
 import type { CanlilikBilgi } from './canlilik';
-import type { ZamanOlcum, ZamanSahne } from './zamanSahne';
+import type { BugunBilgi, ZamanOlcum, ZamanSahne } from './zamanSahne';
 import { KaynakKarti, Lejant } from './parcalar';
 import './tarih3d.css';
 
@@ -28,6 +29,8 @@ const KAYNAKLAR = { ...HAL_KAYNAKLARI, ...ZAMAN_KAYNAKLARI };
 const DURAKLAR = zamanDuraklari([1100, 1550, 1750, 1900, 1960]);
 const SAYI = new Intl.NumberFormat('tr-TR');
 const ms = (v: number) => v.toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+/** Sayım değişmediyse önceki nesne (sürüklerken her karede yeniden çizim olmasın). */
+const ayni = (n: { ev: number; bina: number }) => (p: { ev: number; bina: number }) => (p.ev === n.ev && p.bina === n.bina ? p : n);
 
 function params() {
   const p = new URLSearchParams(window.location.search);
@@ -63,7 +66,7 @@ export function Zaman() {
   const [seviye, setSeviye] = useState<Seviye>(() => ilk.kalite ?? okuSeviye() ?? tahminEt());
   const [durum, setDurum] = useState<Durum>({ phase: 'yukleniyor', step: 'Bütün dönemlerin evleri diziliyor' });
   const [yil, setYilGoster] = useState(ilk.yil);
-  const [ev, setEv] = useState(0);
+  const [ev, setEv] = useState({ ev: 0, bina: 0 });
   const [oynuyor, setOynuyor] = useState(false);
   const [secim, setSecim] = useState<string | null>(null);
   const [view, setView] = useState<string | null>(ZAMAN_KAMERALARI[0].id);
@@ -75,6 +78,7 @@ export function Zaman() {
   const [olcuyor, setOlcuyor] = useState(false);
   const [canli, setCanli] = useState(true);
   const [canliB, setCanliB] = useState<CanlilikBilgi | null>(null);
+  const [bugun, setBugun] = useState<BugunBilgi | null>(null);
   const [gokKip, setGokKip] = useState<GokKip>('maket');
   const [not, setNot] = useState('');
 
@@ -94,7 +98,7 @@ export function Zaman() {
   const goster = useCallback((y: number) => {
     yilRef.current = y;
     setYilGoster(Math.round(y));
-    if (sahne.current) setEv(sahne.current.canliEv());
+    if (sahne.current) setEv(ayni(sahne.current.canliEv()));
   }, []);
 
   // motor ve sahne: kalite değişince baştan
@@ -135,10 +139,16 @@ export function Zaman() {
         }
         m.jump(ZAMAN_KAMERALARI[0]);
         motor.current = m;
-        if (process.env.NODE_ENV === 'development') Object.assign(window, { __zamanMotor: m });
+        if (process.env.NODE_ENV === 'development') Object.assign(window, { __zamanMotor: m, __zamanSahne: z });
         sahne.current = z;
+        z.onBugun = (b) => {
+          if (!alive || !m) return;
+          setBugun(b);
+          if (z) setEv(ayni(z.canliEv()));
+          requestAnimationFrame(() => requestAnimationFrame(() => alive && m && setBilgi(m.info())));
+        };
         m.onDprDrop = (d) => setNot(`Kareler yavaşladı; çözünürlük ${d.toFixed(2)}× yapıldı.`);
-        setEv(z.canliEv());
+        setEv(ayni(z.canliEv()));
         setYuk({ ms: data.ms, worker: data.worker, build: Math.round(performance.now() - t0), evler: z.toplamEv });
         setDurum({ phase: 'hazir' });
         requestAnimationFrame(() =>
@@ -324,7 +334,9 @@ export function Zaman() {
         <header className="t3-kunye">
           <p className="t3-eyebrow">Deneme · Şehrin zamanı</p>
           <h1>{donem.ad}</h1>
-          <p className="t3-line">Canlandırma · kaynaklara dayalı maket</p>
+          <p className="t3-line">
+            Canlandırma · kaynaklara dayalı maket{bugunAtifi(yil) ? ` · ${bugunAtifi(yil)}` : ''}
+          </p>
         </header>
 
         <div className="t3-tools">
@@ -376,7 +388,25 @@ export function Zaman() {
                     </dd>
                     <dt>Ev</dt>
                     <dd>
-                      {SAYI.format(ev)} <small>(bütün dönemler {SAYI.format(yuk.evler)})</small>
+                      {SAYI.format(ev.ev)} <small>(bütün dönemler {SAYI.format(yuk.evler)})</small>
+                    </dd>
+                  </>
+                ) : null}
+                {bugun ? (
+                  <>
+                    <dt>Bugünkü şehir</dt>
+                    <dd>
+                      {bugun.durum === 'hazir' ? (
+                        <>
+                          {SAYI.format(bugun.bina)} kütle · {SAYI.format(bugun.ucgen)} üçgen
+                          <br />
+                          <small>
+                            {ms(bugun.bayt / 1048576)} MB · {ms(bugun.ms / 1000)} sn{bugun.worker ? '' : ' (işçisiz)'}
+                          </small>
+                        </>
+                      ) : (
+                        'yok (Hafif, veri tasarrufu ya da yüklenemedi)'
+                      )}
                     </dd>
                   </>
                 ) : null}
@@ -430,7 +460,7 @@ export function Zaman() {
                 <b>{yilMetni}</b> {donem.ad}
               </span>
               <small>
-                {hazir ? `${SAYI.format(ev)} ev` : 'Maket hazırlanıyor'}
+                {hazir ? (ev.bina ? `${SAYI.format(ev.bina)} kütle (OSM)${ev.ev ? ` · ${SAYI.format(ev.ev)} temsilî ev` : ''}` : `${SAYI.format(ev.ev)} ev`) : 'Maket hazırlanıyor'}
                 {kd ? ` · kıyı ${kd.id}` : ''}
               </small>
             </p>

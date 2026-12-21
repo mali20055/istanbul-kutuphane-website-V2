@@ -2,7 +2,7 @@
 // anıt sütun, Hipodrom; Faz 4b'de hisarlar, saraylar, Milion ve Konstantin Forumu; hepsi parametreli ve dönem hâli (lib/tarih3d/haller.ts) bu parametreleri değiştirir.
 // Temel parçalar kit.ts'ten; ölçüler metre, y yukarı, yerel +z yapının ana ekseni (camide kıble, kilisede apsis).
 // Yerel +x, +z'nin solunda kalır: +z doğuysa +x kuzeydir. Ayrıntı kanıtı aşmaz: pencere, süs, yazı yok.
-import type { BufferGeometry } from 'three';
+import { Matrix4, Quaternion, Vector3, type BufferGeometry } from 'three';
 import { M, box, cone, dome, merge, place, prism, uzakta, type Mat } from './kit';
 
 // ---------------------------------------------------------------- minare ve ağırlık kulesi
@@ -800,4 +800,163 @@ export function beyazitKulesi(hal: BeyazitKuleHal): BufferGeometry {
     place(prism(2.6, 4, 12, M.tas), 0, 76.2, 0),
     place(cone(2.4, 4.8, 12, M.kursun), 0, 80.2, 0),
   ]);
+}
+
+// ---------------------------------------------------------------- Faz 13: modern köprüler ve garlar
+
+type V3 = readonly [number, number, number];
+const YUKARI = new Vector3(0, 1, 0);
+
+/** İki nokta arasında ince kiriş (kablo, askı): kare kesitli kutu, `a`'dan `b`'ye. */
+function kiris(a: V3, b: V3, t: number, mat: Mat): BufferGeometry {
+  const d = new Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+  const len = d.length();
+  const g = box(t, len, t, mat);
+  g.applyMatrix4(new Matrix4().compose(new Vector3(a[0], a[1], a[2]), new Quaternion().setFromUnitVectors(YUKARI, d.normalize()), new Vector3(1, 1, 1)));
+  return g;
+}
+
+/** Yaklaşım ayakları: tabliyenin altında, `z0`–`z1` arasında `aralik` metrede bir (su yüzünden tabliyeye). */
+function ayaklar(z0: number, z1: number, aralik: number, w: number, h: number, mat: Mat): BufferGeometry[] {
+  const out: BufferGeometry[] = [];
+  const n = Math.max(1, Math.round(Math.abs(z1 - z0) / aralik));
+  for (let i = 1; i <= n; i++) out.push(place(box(w, h, 4, mat), 0, 0, z0 + ((z1 - z0) * i) / n));
+  return out;
+}
+
+export type AsmaKopruTanim = {
+  /** Toplam boy (yaklaşım açıklıklarıyla). */
+  L: number;
+  /** Kuleler arası (ana açıklık). */
+  ana: number;
+  /** Kule tepesinin su yüzünden yüksekliği. */
+  kule: number;
+  /** Tabliyenin altının su yüzünden yüksekliği. */
+  tabliye: number;
+  W: number;
+  /** Askılar: eğik (Boğaziçi, zikzak) ya da düşey (FSM). */
+  aski: 'egik' | 'dusey';
+};
+
+/**
+ * Asma köprü (Boğaziçi 1973, FSM 1988): iki kule (iki bacak, üç kiriş), kulelerden tabliyenin uçlarına inen iki ana
+ * kablo (ana açıklıkta parabol, yanlarda düz), yaklaşım ayakları; askılar yalnız yakın ayrıntıda. Yerel z boyunca
+ * uzanır, su yüzü y = 0; kuleler ve ayaklar y = 0'dan başlar (karada arazinin içinde kalır).
+ */
+export function asmaKopru(o: AsmaKopruTanim): BufferGeometry {
+  const a = o.ana / 2;
+  const L2 = o.L / 2;
+  const dt = 3; // tabliye kalınlığı
+  const ust = o.tabliye + dt;
+  const cx = o.W / 2 - 1; // kabloların yanal yeri
+  const enAlt = ust + 3; // kablonun açıklık ortasındaki yeri
+  const parts: BufferGeometry[] = [place(box(o.W, dt, o.L, M.kursun), 0, o.tabliye, 0)];
+  for (const s of [-1, 1]) {
+    const z = s * a;
+    for (const sx of [-1, 1]) parts.push(place(box(4, o.kule, 6, M.kursun), sx * (o.W / 2 + 1), 0, z));
+    for (const y of [o.tabliye - 6, (ust + o.kule) / 2, o.kule - 5]) parts.push(place(box(o.W + 6, 4, 5, M.kursun), 0, y, z));
+    parts.push(...ayaklar(z, s * L2, 60, o.W * 0.5, o.tabliye, M.tas));
+  }
+  const kabloY = (z: number) => enAlt + (o.kule - 1 - enAlt) * (z / a) ** 2;
+  const n = uzakta() ? 8 : 20;
+  for (const sx of [-1, 1]) {
+    const x = sx * cx;
+    for (let i = 0; i < n; i++) {
+      const z0 = -a + (2 * a * i) / n;
+      const z1 = -a + (2 * a * (i + 1)) / n;
+      parts.push(kiris([x, kabloY(z0), z0], [x, kabloY(z1), z1], 1, M.kursun));
+    }
+    for (const s of [-1, 1]) parts.push(kiris([x, o.kule - 1, s * a], [x, ust, s * L2], 1, M.kursun));
+    if (!uzakta()) {
+      const adim = 18;
+      const m = Math.floor((2 * a) / adim);
+      for (let i = 1; i < m; i++) {
+        const z = -a + i * adim;
+        const ayak = o.aski === 'egik' ? z + (i % 2 ? adim / 2 : -adim / 2) : z;
+        parts.push(kiris([x, ust, ayak], [x, kabloY(z), z], 0.35, M.kursun));
+      }
+    }
+  }
+  return merge(parts);
+}
+
+export type EgikAskiliTanim = {
+  L: number;
+  W: number;
+  tabliye: number;
+  /** Kulelerin yerel z'si ve tepe yüksekliği (su yüzünden). */
+  kuleler: readonly number[];
+  kule: number;
+  /** Her kulenin iki yanına inen kablo sayısı ve en uzak kablonun kuleye uzaklığı. */
+  kablo: number;
+  uzanim: number;
+  /** Döner (açılır) bölüm: başı (yerel z) ve ortadaki ayağı; sonu eğik askılı bölümün başı. */
+  doner?: readonly [number, number];
+};
+
+/** Eğik askılı köprü (Haliç Metro Köprüsü 2014): tek gövdeli kuleler, yelpaze kablolar, yaklaşım ayakları, döner bölüm. */
+export function egikAskiliKopru(o: EgikAskiliTanim): BufferGeometry {
+  const L2 = o.L / 2;
+  const ust = o.tabliye + 2.5;
+  const parts: BufferGeometry[] = [place(box(o.W, 2.5, o.L, M.kursun), 0, o.tabliye, 0)];
+  const ilk = Math.min(...o.kuleler) - o.uzanim;
+  const son = Math.max(...o.kuleler) + o.uzanim;
+  const dz0 = o.doner ? Math.min(o.doner[0], ilk) : ilk;
+  parts.push(...ayaklar(dz0, -L2, 40, o.W * 0.6, o.tabliye, M.tas), ...ayaklar(son, L2, 40, o.W * 0.6, o.tabliye, M.tas));
+  for (const z of [ilk, son, ...(o.doner ? [o.doner[0]] : [])]) parts.push(place(box(o.W * 0.6, o.tabliye, 4, M.tas), 0, 0, z));
+  if (o.doner) parts.push(place(prism(6, o.tabliye, 12, M.tas), 0, 0, o.doner[1])); // döner bölümün ortadaki ayağı
+  const n = uzakta() ? Math.max(2, Math.round(o.kablo / 2)) : o.kablo;
+  for (const kz of o.kuleler) {
+    parts.push(place(box(3, o.kule, 5, M.kursun), 0, 0, kz));
+    for (const s of [-1, 1])
+      for (let i = 1; i <= n; i++) {
+        const d = (o.uzanim * i) / n;
+        const y = o.kule - 2 - (i / n) * 9;
+        for (const sx of [-1, 1]) parts.push(kiris([sx * 1.2, y, kz], [sx * (o.W / 2 - 0.5), ust, kz + s * d], uzakta() ? 0.5 : 0.3, M.kursun));
+      }
+  }
+  return merge(parts);
+}
+
+/**
+ * Haydarpaşa Garı (1906–08/09): U planlı ana bina (OSM izi): denize bakan 72 m'lik ana kanat ile raylara uzanan iki
+ * kanat, iki köşe kulesi (kuzeybatı ve güneydoğu). Yerel +z cephe boyunca güneydoğu, +x raylara (kuzeydoğu); ölçüler
+ * OSM izinden. Yükseklikler GEM-15 yüzey modelinden: çatı ~26–31 m, en yüksek ~35 m. `yeni`: 1917 patlamasından
+ * önce kuleler daha yüksekti (ne kadar olduğu kaynakta yok, temsilî); onarımda kısaldı.
+ */
+export function haydarpasa(yuksekKule: boolean): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  const kanatlar: readonly [number, number, number, number, number][] = [
+    // x, z, en (x), boy (z), duvar
+    [5, 0.5, 20, 72, 24], // ana kanat
+    [45, 27.6, 60, 18, 22], // güneydoğu kanadı
+    [27.5, -27.1, 25, 16.6, 22], // kuzeybatı kanadı
+  ];
+  for (const [x, z, w, d, h] of kanatlar) {
+    parts.push(place(box(w, h, d, M.tas), x, 0, z));
+    // kırma çatı: dört yüzlü kesik piramit (birim kare, kanadın ölçüsüne gerilir)
+    const cati = prism(Math.SQRT1_2, 6.5, 4, M.kursun, Math.SQRT1_2 * 0.25);
+    cati.rotateY(Math.PI / 4);
+    cati.scale(w, 1, d);
+    parts.push(place(cati, x, h, z));
+  }
+  const kuleTepe = yuksekKule ? 40 : 35;
+  for (const [x, z] of [
+    [-6.5, -31],
+    [-3.6, 33],
+  ] as const) {
+    parts.push(place(prism(5, kuleTepe - 6, 8, M.tas), x, 0, z), place(cone(5.4, 6, 8, M.kursun), x, kuleTepe - 6, z));
+  }
+  return merge(parts);
+}
+
+/**
+ * Sirkeci Garı (1888–90, August Jasmund): raylara koşut 96 × 21 m'lik bina (OSM izi), ortada anıtsal giriş ve iki
+ * yanında saat kuleleri. Yerel +z doğu, +x kuzey (giriş cephesi; yeri temsilî). Yükseklik GEM-15'ten: gövde ~10 m,
+ * kuleler ~15 m.
+ */
+export function sirkeci(): BufferGeometry {
+  const parts: BufferGeometry[] = [place(box(21, 10, 96, M.tas), 0, 0, 0), place(box(24, 12.5, 22, M.tas), 1.5, 0, 0)];
+  for (const s of [-1, 1]) parts.push(place(box(4, 13, 4, M.tas), 12, 0, s * 9), place(cone(3, 2.4, 4, M.kursun), 12, 13, s * 9, Math.PI / 4));
+  return merge(parts);
 }
