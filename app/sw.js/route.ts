@@ -96,6 +96,11 @@ function sw(version: string, shell: string[]) {
     e.waitUntil(
       (async () => {
         for (const k of await caches.keys()) if (k.startsWith('kitaplik-sayfa-') && k !== PAGES) await caches.delete(k);
+        // Eski sürümlerin sakladığı işçi başlatıcıları (aşağıda: işçi betikleri SW'ye uğramaz)
+        try {
+          const st = await caches.open(STATIC);
+          for (const r of await st.keys()) if (r.url.includes('/turbopack-worker-')) await st.delete(r);
+        } catch (err) {}
         await self_.clients.claim();
       })(),
     );
@@ -173,6 +178,11 @@ function sw(version: string, shell: string[]) {
     if (url.origin !== location.origin) return;
     if (url.pathname.startsWith('/api/')) return;
     if (url.pathname === '/sw.js') return;
+    // İşçi betikleri SW'ye uğramaz. Turbopack her işçiyi aynı başlatıcı adresinden, farklı `#params=` parçasıyla açar;
+    // önbellek eşleşmesi parçayı yok sayar ve saklı yanıtın iç adresi ilk işçinin parametrelerini taşır. Önbellekten
+    // verilince her işçi ilk açılanın (zaman şehri) kodunu çalıştırıyordu (Faz 18'de bulundu; bugünkü binalar ve yakın
+    // plan işçide değil, ana iş parçacığında kuruluyordu). Dosya değişmez; tarayıcının kendi önbelleği yeter.
+    if (req.destination === 'worker' || req.destination === 'sharedworker' || url.pathname.includes('/turbopack-worker-')) return;
 
     // Değişmez statik dosyalar (/zxing/<sürüm>/: barkod okuyucu WASM, sürüm klasörlü)
     if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/zxing/') || url.pathname.startsWith('/_next/image')) {
