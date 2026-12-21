@@ -1,0 +1,316 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/1f49ebf7f13cb2e7",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T09:33:40.851Z",
+  "modified": "2026-12-13T09:33:40.851Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~319010~90088005",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~319010~90088005",
+    "type": "ImageService2",
+    "width": 15572,
+    "height": 10614,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~319010~90088005/canvas/c1",
+        "label": {
+          "none": [
+            "Sheet 16. Carte der Europaeischen Tuerkey nebst einem Theile von Kleinasien in XXI. Blattern."
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~319010~90088005/manifest",
+            "label": {
+              "none": [
+                "Sheet 16. Carte der Europaeischen Tuerkey nebst einem Theile von Kleinasien in XXI. Blattern."
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "097717a749adf14c",
+      "index": 9,
+      "resource": [
+        9730,
+        7635
+      ],
+      "geo": [
+        28.934673931209673,
+        41.045264367518286
+      ]
+    },
+    {
+      "id": "3d4869a98a9d4bfc",
+      "index": 1,
+      "resource": [
+        8985,
+        9408
+      ],
+      "geo": [
+        28.873504698892333,
+        40.96929896085982
+      ]
+    },
+    {
+      "id": "65093dc130d9415a",
+      "index": 8,
+      "resource": [
+        14870,
+        2945
+      ],
+      "geo": [
+        29.22022975891679,
+        41.22441666009399
+      ]
+    },
+    {
+      "id": "6edda57d67be0520",
+      "index": 6,
+      "resource": [
+        11533,
+        4806
+      ],
+      "geo": [
+        29.036154782744372,
+        41.155154711367516
+      ]
+    },
+    {
+      "id": "7c0515337b025904",
+      "index": 2,
+      "resource": [
+        11546,
+        9037
+      ],
+      "geo": [
+        29.025852202935543,
+        40.981623166491744
+      ]
+    },
+    {
+      "id": "83eed5a2898e1dde",
+      "index": 3,
+      "resource": [
+        11094,
+        8045
+      ],
+      "geo": [
+        29.006711944681367,
+        41.022115132003364
+      ]
+    },
+    {
+      "id": "87cdf4384c8b6f59",
+      "index": 0,
+      "resource": [
+        8517,
+        1476
+      ],
+      "geo": [
+        28.839432370434903,
+        41.28465763594929
+      ]
+    },
+    {
+      "id": "a6a4dfa040f4c05f",
+      "index": 11,
+      "resource": [
+        13762,
+        3182
+      ],
+      "geo": [
+        29.15085655092273,
+        41.217844914155165
+      ]
+    },
+    {
+      "id": "a7970668af3dfd29",
+      "index": 7,
+      "resource": [
+        13436,
+        3529
+      ],
+      "geo": [
+        29.13114929616488,
+        41.20608622317715
+      ]
+    },
+    {
+      "id": "b488c7831600e82a",
+      "index": 13,
+      "resource": [
+        10765,
+        8186
+      ],
+      "geo": [
+        28.985801266157743,
+        41.01725260315155
+      ]
+    },
+    {
+      "id": "b5149ebcc2a1614f",
+      "index": 5,
+      "resource": [
+        12205,
+        5056
+      ],
+      "geo": [
+        29.07178966505423,
+        41.14184070841057
+      ]
+    },
+    {
+      "id": "bed4f794c544b3b3",
+      "index": 4,
+      "resource": [
+        11922,
+        6780
+      ],
+      "geo": [
+        29.055329057044087,
+        41.07335253964084
+      ]
+    },
+    {
+      "id": "d886a1857218b621",
+      "index": 10,
+      "resource": [
+        13184,
+        3029
+      ],
+      "geo": [
+        29.110096104820673,
+        41.21267969595928
+      ]
+    },
+    {
+      "id": "dfe10d0a61c9476d",
+      "index": 12,
+      "resource": [
+        11905,
+        2228
+      ],
+      "geo": [
+        29.03951654710464,
+        41.25592416941498
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      15448,
+      198
+    ],
+    [
+      15407,
+      10434
+    ],
+    [
+      7894,
+      10404
+    ],
+    [
+      7966,
+      106
+    ],
+    [
+      15448,
+      198
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/1f49ebf7f13cb2e7",
+    "version": "https://api.allmaps.org/maps/1f49ebf7f13cb2e7@e15e59725181ce3b",
+    "image": {
+      "id": "https://api.allmaps.org/images/0c441142bbd2df00",
+      "version": "https://api.allmaps.org/images/0c441142bbd2df00@ae484be486fee547",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/0c441142bbd2df00/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 256,
+          "height": 174
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/0c441142bbd2df00/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 512,
+          "height": 349
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/0c441142bbd2df00/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 1024,
+          "height": 697
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/2813d126d44edc62",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/f8729aba3c920e16"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          231,
+          222,
+          201
+        ],
+        "share": 0.589
+      },
+      {
+        "rgb": [
+          181,
+          172,
+          154
+        ],
+        "share": 0.362
+      }
+    ],
+    "year": 1829,
+    "scale": 0.214197,
+    "area": 1677852986.98
+  }
+}

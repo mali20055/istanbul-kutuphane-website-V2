@@ -1,0 +1,231 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/80219435ceb024c5",
+  "type": "GeoreferencedMap",
+  "created": "2026-08-25T14:16:37.355Z",
+  "modified": "2026-08-25T14:16:37.355Z",
+  "resource": {
+    "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/f1",
+    "uri": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/f1",
+    "type": "ImageService1",
+    "width": 10964,
+    "height": 7257,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/canvas/f1",
+        "label": {
+          "none": [
+            "NP"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/manifest.json",
+            "label": {
+              "none": [
+                "BnF, département Cartes et plans, GE C-1436"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Bibliothèque nationale de France"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://gallica.bnf.fr/"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0ccd7c278b8c65db",
+      "index": 9.868532717810142,
+      "resource": [
+        9064,
+        6060
+      ],
+      "geo": [
+        28.925305358656374,
+        40.98839554736591
+      ]
+    },
+    {
+      "id": "331000a38a134c6e",
+      "index": 8.531313581063948,
+      "resource": [
+        8671,
+        5251
+      ],
+      "geo": [
+        28.92286560982575,
+        40.992333293659556
+      ]
+    },
+    {
+      "id": "5ba2ccb2636ec65f",
+      "index": 6.799572102600398,
+      "resource": [
+        8237,
+        6432
+      ],
+      "geo": [
+        28.920546179225173,
+        40.98792885864842
+      ]
+    },
+    {
+      "id": "7173dd19f845e1f5",
+      "index": 5.080951461066059,
+      "resource": [
+        9630,
+        4914
+      ],
+      "geo": [
+        28.92829919682882,
+        40.992201268134494
+      ]
+    },
+    {
+      "id": "8559d64eb67cc690",
+      "index": 0.13241807598276012,
+      "resource": [
+        8563,
+        5084
+      ],
+      "geo": [
+        28.922617298961736,
+        40.99306736339261
+      ]
+    },
+    {
+      "id": "95f236b989bf9cad",
+      "index": 7.063490991198779,
+      "resource": [
+        8438,
+        4675
+      ],
+      "geo": [
+        28.921699923842027,
+        40.99474774704396
+      ]
+    },
+    {
+      "id": "d54763d01aee3d07",
+      "index": 4.764495095211452,
+      "resource": [
+        8831,
+        4753
+      ],
+      "geo": [
+        28.923369697610948,
+        40.9940208278355
+      ]
+    },
+    {
+      "id": "e9b331cec52659cb",
+      "index": 2.8898081561582187,
+      "resource": [
+        8972,
+        5251
+      ],
+      "geo": [
+        28.923994453751135,
+        40.99247000055021
+      ]
+    },
+    {
+      "id": "e9ce8086ddbef345",
+      "index": 1.4003883038899692,
+      "resource": [
+        9118,
+        4908
+      ],
+      "geo": [
+        28.924218837998556,
+        40.99339983713455
+      ]
+    },
+    {
+      "id": "fdd7380a08bf0daf",
+      "index": 3.816957337432702,
+      "resource": [
+        8575,
+        4874
+      ],
+      "geo": [
+        28.922243376683095,
+        40.99373191845078
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      7952,
+      4559
+    ],
+    [
+      7952,
+      6583
+    ],
+    [
+      8649,
+      6582
+    ],
+    [
+      9705,
+      5644
+    ],
+    [
+      10625,
+      5629
+    ],
+    [
+      10624,
+      4563
+    ]
+  ],
+  "transformation": {
+    "type": "thinPlateSpline"
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/80219435ceb024c5",
+    "version": "https://api.allmaps.org/maps/80219435ceb024c5@5e0f9a53bef458a0",
+    "image": {
+      "id": "https://api.allmaps.org/images/5d2f5ade42e9d29a",
+      "version": "https://api.allmaps.org/images/5d2f5ade42e9d29a@e6013cd5ae17ae97",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/89baf14262fa2480",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/876a5b5473ad3cb8"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "gcpoutlier",
+        "polynomial1sheartoohigh",
+        "log2sigmadistortiontoohigh",
+        "twoomegadistortiontoohigh"
+      ]
+    },
+    "year": 1817,
+    "scale": 2.182347,
+    "area": 847602.1
+  }
+}

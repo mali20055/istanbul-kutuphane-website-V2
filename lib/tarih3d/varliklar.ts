@@ -6,16 +6,30 @@ export const VARLIKLAR: Record<string, Record<string, { v: string; bytes: number
       bytes: 300
     },
     'arazi.png': {
-      v: '6c0b982adb',
-      bytes: 245067
+      v: 'd3996919bc',
+      bytes: 245090
     },
     'cizgiler.json': {
       v: '3df6dfb3d1',
       bytes: 17306
     },
     'renk.webp': {
-      v: 'a3beb17dce',
-      bytes: 114976
+      v: '220c26f58a',
+      bytes: 114832
+    }
+  },
+  katman: {
+    'haritalar.json': {
+      v: 'a420555c4b',
+      bytes: 17846
+    },
+    'kiyilar.json': {
+      v: 'a42d805463',
+      bytes: 104535
+    },
+    'yerler.json': {
+      v: '0757a79fce',
+      bytes: 465733
     }
   }
 };

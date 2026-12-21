@@ -99,13 +99,14 @@ export const CARDS: Record<string, Card> = {
     period: { from: -660, to: 2026 },
     state: 'bakımlı',
     summary:
-      'Tepeler bugünkü yükselti verisinden; kıyı, sonradan doldurulan yerler (Yenikapı, Eminönü, Karaköy, Kadırga limanı) çıkarılarak 1453’e döndürüldü.',
+      'Tepeler bugünkü yükselti verisinden; kıyı, sonradan doldurulan yerler (Yenikapı, Kennedy Caddesi, Eminönü, Karaköy) çıkarılarak 1453’e döndürüldü. Kadırga (Kontoskalion) limanı açık; Theodosius limanı çoktan dolmuş, Langa bostanı; Prosphorion da ~1000’de dolmuştu.',
     claims: [
       { aspect: 'yer', level: 'belgeli', sources: ['glo30'], why: 'Uydu yükseltisi; şehirdeki bina pürüzü yumuşatıldı.' },
-      { aspect: 'biçim', level: 'güçlü tahmin', sources: ['semhur', 'glo30'], why: 'Kıyı çizgisi Sémhur’un Bizans kıyısından; dolgu sınırları yaklaşık.' },
-      { aspect: 'renk', level: 'temsilî', sources: [], why: 'Maket rengi; bostanlar temsilî doku.' },
+      { aspect: 'biçim', level: 'güçlü tahmin', sources: ['semhur', 'glo30'], why: 'Kıyı çizgisi Sémhur’un Bizans kıyısından; dolgu ve liman sınırları yaklaşık (±50–100 m), liman ağızları elle kapatıldı.' },
+      { aspect: 'yer', level: 'güçlü tahmin', sources: ['a03', 'semhur'], why: 'Hangi limanın 1453’te açık olduğu (araştırma 03, liman tablosu): Kontoskalion açık ve kapılı; Theodosius bostan; Prosphorion kara (Faz 5 kıyı modeli, K-66).' },
+      { aspect: 'renk', level: 'temsilî', sources: [], why: 'Maket rengi; bostanlar temsilî doku, Langa bostanı biraz daha yeşil.' },
     ],
-    origin: { method: 'kuralla', tool: 'scripts/tarih3d/arazi_1453.py' },
+    origin: { method: 'kuralla', tool: 'scripts/tarih3d/arazi_1453.py, scripts/tarih3d/kiyi.py' },
   },
   ayasofya: {
     id: 'ayasofya',

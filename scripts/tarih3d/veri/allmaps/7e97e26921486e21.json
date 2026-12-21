@@ -1,0 +1,196 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/7e97e26921486e21",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T09:32:43.945Z",
+  "modified": "2026-12-13T09:32:43.945Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330377~90098906",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330377~90098906",
+    "type": "ImageService2",
+    "width": 17034,
+    "height": 21122,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330377~90098906/canvas/c1",
+        "label": {
+          "none": [
+            "Plan Général De La Ville De Constantinople. Feuille 1. Stamboul"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330377~90098906/manifest",
+            "label": {
+              "none": [
+                "Plan Général De La Ville De Constantinople. Feuille 1. Stamboul"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0a4af253db50be55",
+      "index": 2,
+      "resource": [
+        8164,
+        9164
+      ],
+      "geo": [
+        28.954264131450525,
+        41.026261785927005
+      ]
+    },
+    {
+      "id": "220e9c2955c82658",
+      "index": 1,
+      "resource": [
+        13908,
+        13866
+      ],
+      "geo": [
+        28.98285362367551,
+        41.01128721859533
+      ]
+    },
+    {
+      "id": "ce160031136d2cfb",
+      "index": 0,
+      "resource": [
+        14618,
+        12806
+      ],
+      "geo": [
+        28.982800755174654,
+        41.01148473705638
+      ]
+    },
+    {
+      "id": "f61c2f3c02d759ca",
+      "index": 3,
+      "resource": [
+        13281,
+        14740
+      ],
+      "geo": [
+        28.977299110066166,
+        41.003837330772114
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      17034,
+      0
+    ],
+    [
+      16980,
+      20963
+    ],
+    [
+      41,
+      20889
+    ],
+    [
+      0,
+      58
+    ],
+    [
+      17034,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/7e97e26921486e21",
+    "version": "https://api.allmaps.org/maps/7e97e26921486e21@c2ed5897c14c94a7",
+    "image": {
+      "id": "https://api.allmaps.org/images/9960d1241faa1a17",
+      "version": "https://api.allmaps.org/images/9960d1241faa1a17@e61be6edc75ecbb7",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/9960d1241faa1a17/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 207,
+          "height": 256
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/9960d1241faa1a17/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 413,
+          "height": 512
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/9960d1241faa1a17/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 825,
+          "height": 1022
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/592051905494e8f7",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/4897f9975ea30805"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          227,
+          213,
+          184
+        ],
+        "share": 0.734
+      },
+      {
+        "rgb": [
+          179,
+          164,
+          135
+        ],
+        "share": 0.158
+      }
+    ],
+    "year": 1922,
+    "scale": 2.527046,
+    "area": 55585497.29
+  }
+}

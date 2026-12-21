@@ -1,0 +1,18 @@
+public/tarih3d/katman/ — /tarih 3B veri katmanları (Faz 5, K-66). Üreten betikler: scripts/tarih3d/.
+
+yerler.json
+  Wikidata (https://www.wikidata.org) verisi, CC0 1.0 (kamu malı). Sorgu ve süzgeç: scripts/tarih3d/yerler.py.
+  Pleiades kimlikleri Wikidata'dan (P1584); Pleiades verisinin kendisi kullanılmadı.
+
+haritalar.json
+  Allmaps anotasyonlarından (https://allmaps.org, CC0 1.0) türetilmiş harita izleri ve hizalama hataları:
+  scripts/tarih3d/haritalar.py; ham anotasyonlar scripts/tarih3d/veri/allmaps/.
+  Harita görüntüleri bu depoda YOK. Görüntülerin kendi koşulları var (David Rumsey Map Collection: CC BY-NC-SA 3.0;
+  BnF Gallica: ticari olmayan kullanım; ötekiler kayıtta belirtildiği gibi, çoğu doğrulanmadı).
+
+kiyilar.json
+  Bugünkü kara: Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 ve © Airbus Defence and Space GmbH 2014–2018,
+  ESA Copernicus programı; atıfla serbest kullanım).
+  Eski kıyı ve deniz surları: Sémhur (Ivan d’Hostingue), “Siege of Constantinople 1453” haritası,
+  Wikimedia Commons, CC BY-SA 4.0 (public/tarih/geo.json üzerinden).
+  kiyilar.json bu çizgilerden türetildiği için CC BY-SA 4.0 ile paylaşılır.

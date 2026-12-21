@@ -1,0 +1,198 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/e39632508f364486",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T09:33:31.989Z",
+  "modified": "2026-12-13T09:33:31.989Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~320546~90089708",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~320546~90089708",
+    "type": "ImageService2",
+    "width": 18888,
+    "height": 17412,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~320546~90089708/canvas/c1",
+        "label": {
+          "none": [
+            "Constantinople, Turkey"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~320546~90089708/manifest",
+            "label": {
+              "none": [
+                "Constantinople, Turkey"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "206fa7e882cbf21a",
+      "index": 2,
+      "resource": [
+        17191,
+        6216
+      ],
+      "geo": [
+        29.045066281132968,
+        41.06859722485797
+      ]
+    },
+    {
+      "id": "d319d5975ad73957",
+      "index": 0,
+      "resource": [
+        12767,
+        11681
+      ],
+      "geo": [
+        29.007644100957183,
+        41.02296100523645
+      ]
+    },
+    {
+      "id": "f2b7af0367088ea1",
+      "index": 3,
+      "resource": [
+        8780,
+        6585
+      ],
+      "geo": [
+        28.94653265076187,
+        41.06393795566919
+      ]
+    },
+    {
+      "id": "f7ff3c0409594b8a",
+      "index": 1,
+      "resource": [
+        10920,
+        12155
+      ],
+      "geo": [
+        28.984984799199378,
+        41.01603189088914
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      18888,
+      0
+    ],
+    [
+      18888,
+      17412
+    ],
+    [
+      0,
+      17412
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      18888,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/e39632508f364486",
+    "version": "https://api.allmaps.org/maps/e39632508f364486@059eb7ec1f0e6cbb",
+    "image": {
+      "id": "https://api.allmaps.org/images/2a9f36c9a4cd26f4",
+      "version": "https://api.allmaps.org/images/2a9f36c9a4cd26f4@bf67011bd4107060",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/2a9f36c9a4cd26f4/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 256,
+          "height": 236
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/2a9f36c9a4cd26f4/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 512,
+          "height": 472
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/2a9f36c9a4cd26f4/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 1024,
+          "height": 943
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/e7586323bc152ee3",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/c03a2da644dae766"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": [
+        "polynomial1sheartoohigh"
+      ]
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          221,
+          196,
+          162
+        ],
+        "share": 0.613
+      },
+      {
+        "rgb": [
+          169,
+          149,
+          124
+        ],
+        "share": 0.295
+      }
+    ],
+    "year": 1852,
+    "scale": 1.030448,
+    "area": 309729562.79
+  }
+}

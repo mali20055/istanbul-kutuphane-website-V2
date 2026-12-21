@@ -1,0 +1,121 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/2c310fb03afd7c61",
+  "type": "GeoreferencedMap",
+  "created": "2026-06-24T09:03:48.849Z",
+  "modified": "2026-06-24T09:03:48.849Z",
+  "resource": {
+    "id": "https://iiif.oldmapsonline.org/export/da24d290-9687-4905-8a16-ffa1b7d1169c",
+    "uri": "https://iiif.oldmapsonline.org/export/da24d290-9687-4905-8a16-ffa1b7d1169c",
+    "type": "ImageService3",
+    "width": 1454,
+    "height": 2098,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Old Maps Online"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.oldmapsonline.org"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "2a8f5fa7aef4eecf",
+      "index": 2.943471797773082,
+      "resource": [
+        1332,
+        941
+      ],
+      "geo": [
+        29.004066540214954,
+        41.02110328967561
+      ]
+    },
+    {
+      "id": "9e0c191647860366",
+      "index": 0.8250544351189198,
+      "resource": [
+        700,
+        357
+      ],
+      "geo": [
+        28.974201509804512,
+        41.02562292978919
+      ]
+    },
+    {
+      "id": "b8eaf06215281fa3",
+      "index": 1.2301758172028157,
+      "resource": [
+        1122,
+        1533
+      ],
+      "geo": [
+        28.979902145846548,
+        41.00866082920973
+      ]
+    },
+    {
+      "id": "e63b69463d1ba487",
+      "index": 3.7374841532829293,
+      "resource": [
+        775,
+        940
+      ],
+      "geo": [
+        28.989385100192294,
+        41.023462860390794
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      2098
+    ],
+    [
+      1454,
+      2098
+    ],
+    [
+      1454,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/2c310fb03afd7c61",
+    "version": "https://api.allmaps.org/maps/2c310fb03afd7c61@f85e1b6ef4659f44",
+    "image": {
+      "id": "https://api.allmaps.org/images/7c2f073472bd780a",
+      "version": "https://api.allmaps.org/images/7c2f073472bd780a@936cb4c8df0f6372",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "polynomial1sheartoohigh",
+        "destinationpolynomial1rmsetoohigh",
+        "twoomegadistortiontoohigh"
+      ]
+    },
+    "scale": 0.432678,
+    "area": 16294457.52
+  }
+}

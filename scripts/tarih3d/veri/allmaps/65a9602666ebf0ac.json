@@ -1,0 +1,208 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/65a9602666ebf0ac",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T12:51:16.479Z",
+  "modified": "2026-12-13T12:51:16.479Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330983~90099404",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330983~90099404",
+    "type": "ImageService2",
+    "width": 14928,
+    "height": 26208,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330983~90099404/canvas/c1",
+        "label": {
+          "none": [
+            "1.1 Istanbul Eminonu-Fatih"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330983~90099404/manifest",
+            "label": {
+              "none": [
+                "1.1 Istanbul Eminonu-Fatih"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "8bb968012a802a34",
+      "index": 0,
+      "resource": [
+        5772,
+        3323
+      ],
+      "geo": [
+        28.936046377408527,
+        41.030311754691894
+      ]
+    },
+    {
+      "id": "9de200e0607fb230",
+      "index": 4,
+      "resource": [
+        10626,
+        3350
+      ],
+      "geo": [
+        28.944992461284315,
+        41.03715080009516
+      ]
+    },
+    {
+      "id": "a25415de9c572ac6",
+      "index": 2,
+      "resource": [
+        9147,
+        20618
+      ],
+      "geo": [
+        28.974933750785326,
+        41.010351531074434
+      ]
+    },
+    {
+      "id": "b61dcad7f6a1267c",
+      "index": 3,
+      "resource": [
+        10172,
+        18619
+      ],
+      "geo": [
+        28.972945905294413,
+        41.01451827801105
+      ]
+    },
+    {
+      "id": "ffa078aff184856e",
+      "index": 1,
+      "resource": [
+        1256,
+        7900
+      ],
+      "geo": [
+        28.93620912899492,
+        41.017177225355994
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      14928,
+      0
+    ],
+    [
+      14928,
+      26208
+    ],
+    [
+      0,
+      26208
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      14928,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/65a9602666ebf0ac",
+    "version": "https://api.allmaps.org/maps/65a9602666ebf0ac@efe66443397fdef5",
+    "image": {
+      "id": "https://api.allmaps.org/images/8b64098f620a533a",
+      "version": "https://api.allmaps.org/images/8b64098f620a533a@91716ca40efbf11b",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/8b64098f620a533a/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 146,
+          "height": 256
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/8b64098f620a533a/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 292,
+          "height": 512
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/8b64098f620a533a/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 583,
+          "height": 1023
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/dfd0beb8a851fd1d",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/1045bd5b0f0306c6"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          229,
+          217,
+          188
+        ],
+        "share": 0.524
+      },
+      {
+        "rgb": [
+          214,
+          182,
+          153
+        ],
+        "share": 0.205
+      }
+    ],
+    "year": 1918,
+    "scale": 4.467665,
+    "area": 19600819.51
+  }
+}

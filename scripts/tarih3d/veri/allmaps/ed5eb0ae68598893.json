@@ -1,0 +1,139 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/ed5eb0ae68598893",
+  "type": "GeoreferencedMap",
+  "created": "2024-11-10T11:46:55.047Z",
+  "modified": "2024-11-10T11:46:55.047Z",
+  "resource": {
+    "id": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639510",
+    "uri": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639510",
+    "type": "ImageService2",
+    "width": 2726,
+    "height": 2519,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639510/canvas/default",
+        "label": {
+          "none": [
+            "Abriss des Neuen Serai's COLLBN Port 168 N 130 - COLLBN Port 168 N 130"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639510/manifest",
+            "label": {
+              "none": [
+                "Abriss des Neuen Serai's COLLBN Port 168 N 130 - COLLBN Port 168 N 130"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Universitaire Bibliotheken Leiden"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://digitalcollections.universiteitleiden.nl/islandora/search"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "7b0ec72a2f4e3866",
+      "resource": [
+        2020,
+        1156
+      ],
+      "geo": [
+        28.9854202,
+        41.013177
+      ],
+      "index": 0
+    },
+    {
+      "id": "b5b0ee546e08b51c",
+      "resource": [
+        1801,
+        925
+      ],
+      "geo": [
+        28.9836314,
+        41.0129494
+      ],
+      "index": 1
+    },
+    {
+      "id": "f83efcc697dcaec8",
+      "resource": [
+        1327,
+        1277
+      ],
+      "geo": [
+        28.984182,
+        41.0109167
+      ],
+      "index": 2
+    }
+  ],
+  "resourceMask": [
+    [
+      750,
+      350
+    ],
+    [
+      2313,
+      356
+    ],
+    [
+      2318,
+      1387
+    ],
+    [
+      750,
+      1385
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/ed5eb0ae68598893",
+    "version": "https://api.allmaps.org/maps/ed5eb0ae68598893@36d38e72076763b4",
+    "image": {
+      "id": "https://api.allmaps.org/images/ca64ec6d8a41d7c8",
+      "version": "https://api.allmaps.org/images/ca64ec6d8a41d7c8@101efba222965d85",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/3693f9ddd56372d7",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/86a09f0477d7f1af"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "polynomial1sheartoohigh"
+      ]
+    },
+    "year": 2023,
+    "scale": 2.304329,
+    "area": 304552.18
+  }
+}

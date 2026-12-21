@@ -1,0 +1,256 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/83ca68e0fcf6ef04",
+  "type": "GeoreferencedMap",
+  "created": "2023-07-18T09:47:58.426Z",
+  "modified": "2023-07-18T12:00:05.739Z",
+  "resource": {
+    "id": "https://imagines.manuscriptorium.com/loris/AIPNKP-NKCR__62_B_83_____0HXIDF3-cs/ID0001",
+    "uri": "https://imagines.manuscriptorium.com/loris/AIPNKP-NKCR__62_B_83_____0HXIDF3-cs/ID0001",
+    "type": "ImageService2",
+    "width": 5004,
+    "height": 3895,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://collectiones.manuscriptorium.com/assorted/AIPNKP/NKCR__/3/AIPNKP-NKCR__62_B_83_____0HXIDF3-cs/canvas/ID0001/",
+        "label": {
+          "none": [
+            "1"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://collectiones.manuscriptorium.com/assorted/AIPNKP/NKCR__/3/AIPNKP-NKCR__62_B_83_____0HXIDF3-cs/",
+            "label": {
+              "none": [
+                "62.B.83; Národní knihovna České republiky; Praha; Česko"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0239de7de904ac7d",
+      "resource": [
+        1143,
+        2599
+      ],
+      "geo": [
+        29.035821,
+        41.1555946
+      ],
+      "index": 0
+    },
+    {
+      "id": "0bfcf8095abc50fe",
+      "resource": [
+        3146,
+        1672
+      ],
+      "geo": [
+        29.120454,
+        40.8577437
+      ],
+      "index": 1
+    },
+    {
+      "id": "26501d23bc7488d6",
+      "resource": [
+        1997,
+        2686
+      ],
+      "geo": [
+        29.0062871,
+        41.0220379
+      ],
+      "index": 2
+    },
+    {
+      "id": "2a53d357057f16d8",
+      "resource": [
+        2994,
+        2193
+      ],
+      "geo": [
+        29.0625838,
+        40.8796317
+      ],
+      "index": 3
+    },
+    {
+      "id": "322fed56945211d1",
+      "resource": [
+        1503,
+        2404
+      ],
+      "geo": [
+        29.0696981,
+        41.1248483
+      ],
+      "index": 4
+    },
+    {
+      "id": "56a7002dbd8c9485",
+      "resource": [
+        3009,
+        1924
+      ],
+      "geo": [
+        29.0926842,
+        40.8749202
+      ],
+      "index": 5
+    },
+    {
+      "id": "5e84885324a8092f",
+      "resource": [
+        2774,
+        2423
+      ],
+      "geo": [
+        29.0493683,
+        40.9084921
+      ],
+      "index": 6
+    },
+    {
+      "id": "64c294cca8e4e0b8",
+      "resource": [
+        2075,
+        2907
+      ],
+      "geo": [
+        28.9715413,
+        41.024004
+      ],
+      "index": 7
+    },
+    {
+      "id": "6d98ef0443baf85f",
+      "resource": [
+        2091,
+        3195
+      ],
+      "geo": [
+        28.961507,
+        41.0225626
+      ],
+      "index": 8
+    },
+    {
+      "id": "7504907146f7cfc2",
+      "resource": [
+        2088,
+        2755
+      ],
+      "geo": [
+        28.9871769,
+        41.0135178
+      ],
+      "index": 9
+    },
+    {
+      "id": "770913db62a1996c",
+      "resource": [
+        891,
+        2095
+      ],
+      "geo": [
+        29.1131817,
+        41.2340587
+      ],
+      "index": 10
+    },
+    {
+      "id": "774c2d56fc4031d3",
+      "resource": [
+        1117,
+        2331
+      ],
+      "geo": [
+        29.0696981,
+        41.1745585
+      ],
+      "index": 11
+    },
+    {
+      "id": "940064e26a929656",
+      "resource": [
+        2517,
+        3092
+      ],
+      "geo": [
+        28.9541096,
+        41.0032127
+      ],
+      "index": 12
+    },
+    {
+      "id": "f35ef191c6ffc0f8",
+      "resource": [
+        2413,
+        2430
+      ],
+      "geo": [
+        29.0319107,
+        40.9676083
+      ],
+      "index": 13
+    }
+  ],
+  "resourceMask": [
+    [
+      3378,
+      1466
+    ],
+    [
+      3368,
+      3479
+    ],
+    [
+      548,
+      3466
+    ],
+    [
+      572,
+      1436
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/83ca68e0fcf6ef04",
+    "version": "https://api.allmaps.org/maps/83ca68e0fcf6ef04@8d5d1fe9c42b841a",
+    "image": {
+      "id": "https://api.allmaps.org/images/2b8fbc7e0959565c",
+      "version": "https://api.allmaps.org/images/2b8fbc7e0959565c@7dbc93eb51966b70",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/a503cb69dd7c2bc9",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/89854e85a68efea6"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "gcpoutlier"
+      ]
+    },
+    "scale": 0.072775,
+    "area": 1073759044.4
+  }
+}

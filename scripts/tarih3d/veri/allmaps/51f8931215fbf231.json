@@ -1,0 +1,159 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/51f8931215fbf231",
+  "type": "GeoreferencedMap",
+  "created": "2024-05-22T06:34:14.931Z",
+  "modified": "2024-05-22T06:34:14.931Z",
+  "resource": {
+    "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b101007530/f1",
+    "uri": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b101007530/f1",
+    "type": "ImageService3",
+    "width": 6476,
+    "height": 7531,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b101007530/canvas/f1",
+        "label": {
+          "none": [
+            "NP"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b101007530/manifest.json",
+            "label": {
+              "none": [
+                "Institut français d'études anatoliennes, KD8BC92FB2"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Bibliothèque nationale de France"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://gallica.bnf.fr/"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0e483fcb811e3e6e",
+      "resource": [
+        3930,
+        6271
+      ],
+      "geo": [
+        28.9715933,
+        41.0024651
+      ],
+      "index": 0
+    },
+    {
+      "id": "8316437e3cbe394a",
+      "resource": [
+        4130,
+        816
+      ],
+      "geo": [
+        28.9721688,
+        41.0044733
+      ],
+      "index": 1
+    },
+    {
+      "id": "b11be7dbd4aa7f60",
+      "resource": [
+        6233,
+        2190
+      ],
+      "geo": [
+        28.9730555,
+        41.0038231
+      ],
+      "index": 2
+    },
+    {
+      "id": "c55b2c15b1a508f4",
+      "resource": [
+        3426,
+        2357
+      ],
+      "geo": [
+        28.9716482,
+        41.0039667
+      ],
+      "index": 3
+    }
+  ],
+  "resourceMask": [
+    [
+      147,
+      45
+    ],
+    [
+      49,
+      7495
+    ],
+    [
+      6135,
+      7460
+    ],
+    [
+      6112,
+      5779
+    ],
+    [
+      6211,
+      2745
+    ],
+    [
+      6238,
+      126
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/51f8931215fbf231",
+    "version": "https://api.allmaps.org/maps/51f8931215fbf231@92629d3342c7db80",
+    "image": {
+      "id": "https://api.allmaps.org/images/6e6f196ce8e58ee1",
+      "version": "https://api.allmaps.org/images/6e6f196ce8e58ee1@1826ef6fd0229e00",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/7cbe0c677bbd551f",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/d11fc81844f3ba7f"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "gcpoutsidemask"
+      ]
+    },
+    "year": 1924,
+    "scale": 23.835278,
+    "area": 79078.78
+  }
+}

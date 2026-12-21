@@ -1,0 +1,193 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/233d673e37d2d424",
+  "type": "GeoreferencedMap",
+  "created": "2024-10-01T22:40:04.766Z",
+  "modified": "2024-10-01T22:40:04.766Z",
+  "resource": {
+    "id": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0p09bk82b",
+    "uri": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0p09bk82b",
+    "type": "ImageService2",
+    "width": 5753,
+    "height": 8614,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://ark.digitalcommonwealth.org/ark:/50959/kw52pk86q/canvas/0p09bk82b",
+        "label": {
+          "none": [
+            "image 1"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://ark.digitalcommonwealth.org/ark:/50959/kw52pk86q/manifest",
+            "label": {
+              "none": [
+                "The Bosphorus"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Digital Commonwealth"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.digitalcommonwealth.org/search?f%5Bgenre_basic_ssim%5D%5B%5D=Maps"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0811d81b8855b053",
+      "resource": [
+        2062,
+        4787
+      ],
+      "geo": [
+        28.9848867,
+        41.0134326
+      ],
+      "index": 0
+    },
+    {
+      "id": "372d68cf39ecb9c1",
+      "resource": [
+        1637,
+        4153
+      ],
+      "geo": [
+        28.9742092,
+        41.0256284
+      ],
+      "index": 1
+    },
+    {
+      "id": "81163ec239617635",
+      "resource": [
+        2053,
+        4832
+      ],
+      "geo": [
+        28.9844168,
+        41.0125255
+      ],
+      "index": 2
+    },
+    {
+      "id": "856ad070e158b93e",
+      "resource": [
+        2002,
+        4905
+      ],
+      "geo": [
+        28.9832848,
+        41.0114369
+      ],
+      "index": 3
+    },
+    {
+      "id": "9d6c220f8ab3a9e3",
+      "resource": [
+        1571,
+        4618
+      ],
+      "geo": [
+        28.9722146,
+        41.0168512
+      ],
+      "index": 4
+    }
+  ],
+  "resourceMask": [
+    [
+      417,
+      3456
+    ],
+    [
+      460,
+      3721
+    ],
+    [
+      663,
+      3978
+    ],
+    [
+      902,
+      4082
+    ],
+    [
+      1068,
+      4362
+    ],
+    [
+      1211,
+      4528
+    ],
+    [
+      1466,
+      4659
+    ],
+    [
+      1690,
+      4774
+    ],
+    [
+      1820,
+      4772
+    ],
+    [
+      1795,
+      4981
+    ],
+    [
+      2344,
+      4970
+    ],
+    [
+      2320,
+      3467
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/233d673e37d2d424",
+    "version": "https://api.allmaps.org/maps/233d673e37d2d424@3cc0b4389a614e6e",
+    "image": {
+      "id": "https://api.allmaps.org/images/754aad1e1ddf79b7",
+      "version": "https://api.allmaps.org/images/754aad1e1ddf79b7@9228a0249b460ff5",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/2d783fb4bd6ef781",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/b5ddb9d720eea85f"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "year": 1873,
+    "scale": 0.469627,
+    "area": 9090475.14
+  }
+}
