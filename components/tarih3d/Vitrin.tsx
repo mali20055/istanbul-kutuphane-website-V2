@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Image as ImageIcon, Info, X } from 'lucide-react';
 import { lookOf, overall } from '@/lib/tarih3d/kanit';
-import { HAL_KAYNAKLARI, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { HAL_KAYNAKLARI, SINIFLAR, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, vitrinYaricapi, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
 import { commonsSayfasi, levhalar, type Levha } from '@/lib/tarih3d/levhalar';
 import type { VitrinBilgi, VitrinMotor } from './vitrinMotor';
 import { KaynakKarti, LOOK_ADI } from './parcalar';
@@ -87,7 +87,7 @@ export function Vitrin() {
   useEffect(() => {
     const m = motor.current;
     if (durum.phase !== 'hazir' || !m || !card || !look) return;
-    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi), kamera: yapi.kamera });
+    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi), kamera: yapi.kamera, yaricap: vitrinYaricapi(yapi) });
     setBilgi(m.bilgi());
   }, [durum.phase, yapi, yil, uzak, card, look]);
 
@@ -201,9 +201,9 @@ export function Vitrin() {
         ) : null}
 
         <header ref={kunye} className="t3-kunye">
-          <p className="t3-eyebrow">Deneme · Yapı vitrini</p>
+          <p className="t3-eyebrow">Deneme · {yapi.sinif ? 'Sıradan yapılar' : 'Yapı vitrini'}</p>
           <h1>{yapi.ad}</h1>
-          <p className="t3-line">{hal ? `${yilYaz(hal.yil, hal.yaklasik)} · ${hal.ad}` : 'Bu yılda ayakta değil'}</p>
+          <p className="t3-line">{hal ? `${yilYaz(hal.yil, hal.yaklasik)} · ${hal.ad}` : yapi.sinif ? 'Bu yıl için örnek yok' : 'Bu yılda ayakta değil'}</p>
         </header>
 
         <div className="t3-tools">
@@ -218,11 +218,20 @@ export function Vitrin() {
               Yapı
             </label>
             <select id="t3v-yapi" className="t3v-select" value={yapi.id} onChange={(e) => yapiSec(e.target.value)}>
-              {YAPILAR.map((y) => (
-                <option key={y.id} value={y.id}>
-                  {y.ad} ({y.haller.length} hâl)
-                </option>
-              ))}
+              <optgroup label="Simge yapılar">
+                {YAPILAR.map((y) => (
+                  <option key={y.id} value={y.id}>
+                    {y.ad} ({y.haller.length} hâl)
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Sıradan yapılar">
+                {SINIFLAR.map((y) => (
+                  <option key={y.id} value={y.id}>
+                    {y.ad} ({y.haller.length} dönem)
+                  </option>
+                ))}
+              </optgroup>
             </select>
             <button type="button" className="t3-btn" disabled={!card} aria-expanded={kart} onClick={() => (kart ? setKart(false) : kartAc())}>
               <Info aria-hidden className="h-4 w-4" />
@@ -238,7 +247,7 @@ export function Vitrin() {
               <b>{hal ? yilYaz(hal.yil, hal.yaklasik) : yilYaz(yil)}</b> {hal?.ad ?? 'Yapı yok'}
               {card && look ? (
                 <small>
-                  <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: {overall(card)} · hâl {i + 1}/{yapi.haller.length}
+                  <span className="t3-swatch" data-look={look} aria-hidden /> {LOOK_ADI[look]} · genel kanıt: {overall(card)} · {yapi.sinif ? 'dönem' : 'hâl'} {i + 1}/{yapi.haller.length}
                 </small>
               ) : null}
             </p>
@@ -323,7 +332,7 @@ export function Vitrin() {
       <details className="t3-list">
         <summary>Bütün yapılar ve hâlleri</summary>
         <p>Her hâlin bir kaynak kartı var. Ölçüsü bilinmeyen ayrıntılar kartta “güçlü tahmin”, “temsilî” ya da “bilinmiyor” diye yazılı.</p>
-        {YAPILAR.map((y) => (
+        {[...YAPILAR, ...SINIFLAR].map((y) => (
           <section key={y.id} className="t3v-liste">
             <h2>{y.ad}</h2>
             <ul>

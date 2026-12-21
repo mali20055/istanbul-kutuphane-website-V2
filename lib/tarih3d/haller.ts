@@ -6,6 +6,8 @@ import { Box3, type BufferGeometry } from 'three';
 import { ayrintiyla, ryForBearing, type Lod } from './kit';
 import { lookOf, type Card, type Claim, type Evidence, type SourceRef } from './kanit';
 import { SOURCES as KAYNAK_1453 } from './sahne1453';
+import { KONUT_KAYNAKLARI } from './konut';
+import { SINIFLAR } from './siniflar';
 import { toXZ } from './geo';
 import {
   anadoluHisariHal,
@@ -37,6 +39,8 @@ const wp = (id: string, title: string, slug: string): SourceRef => ({
 export const HAL_KAYNAKLARI: Record<string, SourceRef> = {
   ayakta: KAYNAK_1453.ayakta,
   a08: KAYNAK_1453.a08,
+  clavijo: KAYNAK_1453.clavijo,
+  ...KONUT_KAYNAKLARI,
   wpAyasofya: wp('wpAyasofya', 'Hagia Sophia', 'Hagia_Sophia'),
   wpGalata: wp('wpGalata', 'Galata Tower', 'Galata_Tower'),
   wpKizKulesi: wp('wpKizKulesi', "Maiden's Tower", 'Maiden%27s_Tower'),
@@ -104,6 +108,11 @@ export type YapiTanim = {
   eslik?: string[];
   /** Vitrin kamerasının yapıya baktığı yön (derece, kuzeyden saat yönünde); verilmezse 205. Uzun yapılar yandan görünsün. */
   kamera?: number;
+  /**
+   * Sınıf örneği (siniflar.ts: sıradan ev, mahalle dokusu): kartı sınıf kartıdır, yeri yalnız etikettir; şehir
+   * sahneleri bunu bir yere koymaz.
+   */
+  sinif?: boolean;
 };
 
 const BUGUN = 2026;
@@ -985,9 +994,12 @@ export const YAPILAR: readonly YapiTanim[] = [
   ANADOLU,
 ];
 
+/** Simge yapı ya da sınıf örneği. */
 export function yapiAl(id: string): YapiTanim | null {
-  return YAPILAR.find((y) => y.id === id) ?? null;
+  return YAPILAR.find((y) => y.id === id) ?? SINIFLAR.find((y) => y.id === id) ?? null;
 }
+
+export { SINIFLAR };
 
 /** Hâlin bittiği yıl (bir sonrakinin başlangıcından bir önce, ya da yapının sonu / bugün). */
 export function halBitis(y: YapiTanim, i: number): number {
@@ -1020,7 +1032,8 @@ export function halKarti(y: YapiTanim, i: number): Card {
     overallCap: h.overallCap,
     claims: h.claims,
     summary: h.ozet,
-    origin: { method: 'elle', tool: 'lib/tarih3d/yapikit.ts' },
+    isClass: y.sinif || undefined,
+    origin: y.sinif ? { method: 'kuralla', tool: 'lib/tarih3d/konutKit.ts' } : { method: 'elle', tool: 'lib/tarih3d/yapikit.ts' },
   };
 }
 
@@ -1052,6 +1065,33 @@ export function yapiKutusu(y: YapiTanim): Kutu {
   const k: Kutu = b.isEmpty() ? [-30, 0, -30, 30, 30, 30] : [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z];
   kutular.set(y.id, k);
   return k;
+}
+
+const yaricaplar = new Map<string, number>();
+
+/**
+ * Sınıf örneğinin (mahalle dokusu, sokak sırası) kaide yarıçapı: kutunun merkezinden en uzak köşenin uzaklığı. Yuvarlak
+ * bir mahallede kutunun köşeleri boş kalır; kaide kutuya göre kurulursa evler ortada küçük görünür. Simge yapılarda
+ * yazılmaz (kaide kutuyla kurulur).
+ */
+export function vitrinYaricapi(y: YapiTanim): number | undefined {
+  if (!y.sinif) return undefined;
+  const hazir = yaricaplar.get(y.id);
+  if (hazir) return hazir;
+  const k = yapiKutusu(y);
+  const cx = (k[0] + k[3]) / 2;
+  const cz = (k[2] + k[5]) / 2;
+  let r = 0;
+  y.haller.forEach((_, i) => {
+    const g = halKutlesi(y, i, 'uzak');
+    if (!g) return;
+    g.rotateY(ryForBearing(y.bearing));
+    const p = g.attributes.position.array as ArrayLike<number>;
+    for (let j = 0; j < p.length; j += 3) r = Math.max(r, Math.hypot(p[j] - cx, p[j + 2] - cz));
+    g.dispose();
+  });
+  yaricaplar.set(y.id, r);
+  return r;
 }
 
 /** Eşlik eden yapının, ana yapının merkezine göre yeri (metre; x doğu, z güney). */

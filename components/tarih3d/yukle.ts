@@ -85,15 +85,15 @@ export function hamVeri(s: SahneTanim): Promise<Ham> {
   return p;
 }
 
-/** Sahnenin verisi ve üretilmiş şehri (yoğunluğa göre). */
-export function yukle(s: SahneTanim, density: number): Promise<Yuklenen> {
-  const key = `${s.id}:${density}`;
+/** Sahnenin verisi ve üretilmiş şehri (yoğunluğa göre; `evSayisi` yalnız ölçüm sayfasının yük denemesi). */
+export function yukle(s: SahneTanim, density: number, evSayisi?: number): Promise<Yuklenen> {
+  const key = `${s.id}:${density}:${evSayisi ?? 0}`;
   let p = sehirler.get(key);
   if (!p) {
     p = (async () => {
       const t0 = performance.now();
       const ham = await hamVeri(s);
-      const input: UretInput = { sahne: s.id, heights: new Float32Array(ham.hf.data), w: ham.hf.w, h: ham.hf.h, lines: ham.lines, density };
+      const input: UretInput = { sahne: s.id, heights: new Float32Array(ham.hf.data), w: ham.hf.w, h: ham.hf.h, lines: ham.lines, density, evSayisi };
       let city: UretOutput;
       let worker = true;
       try {

@@ -45,6 +45,7 @@ export class VitrinMotor {
   private gecis: { b0: number; db: number; e0: number; e1: number; t0: number } | null = null;
   private kutu: T.Box3 | null = null;
   private kameraYon = 205;
+  private yaricap: number | undefined = undefined;
 
   private constructor(
     renderer: T.WebGPURenderer,
@@ -121,7 +122,7 @@ export class VitrinMotor {
    * Kütleleri göster: yapının kendi hâli ve eşlik eden yapılar (her biri kendi yönü ve yeriyle). Geometriler bu
    * çağrıdan sonra motorundur (atılması motorda).
    */
-  goster(o: { yapiId: string; parcalar: VitrinGosterParca[]; kutu: [number, number, number, number, number, number]; kamera?: number }) {
+  goster(o: { yapiId: string; parcalar: VitrinGosterParca[]; kutu: [number, number, number, number, number, number]; kamera?: number; yaricap?: number }) {
     for (const d of this.ozel) d.dispose();
     this.ozel = [];
     this.root.clear();
@@ -154,6 +155,7 @@ export class VitrinMotor {
       const [x0, y0, z0, x1, y1, z1] = o.kutu;
       this.kutu = new T.Box3(new T.Vector3(x0, Math.min(0, y0), z0), new T.Vector3(x1, y1, z1));
       this.kameraYon = o.kamera ?? 205;
+      this.yaricap = o.yaricap;
       this.cerceve(true);
     }
     this.dirty = true;
@@ -207,7 +209,8 @@ export class VitrinMotor {
         : [T.MathUtils.radToDeg(Math.atan2(v.x, -v.z)), T.MathUtils.radToDeg(Math.asin(T.MathUtils.clamp(v.y / v.length(), -1, 1)))];
     const box = this.kutu ?? new T.Box3(new T.Vector3(-30, 0, -30), new T.Vector3(30, 30, 30));
     const size = box.getSize(new T.Vector3());
-    const r = Math.max(Math.hypot(size.x, size.z) / 2, 12) * 1.12;
+    // sınıf örneğinde (yuvarlak mahalle) kaide kütlenin en uzak noktasına göre; simge yapıda kutunun köşesine göre
+    const r = Math.max(this.yaricap ?? Math.hypot(size.x, size.z) / 2, 12) * (this.yaricap ? 1.06 : 1.12);
     const h = Math.max(size.y, 8);
     this.plinth.scale.set(r, Math.max(1.5, r * 0.05), r);
     this.plinth.position.set((box.min.x + box.max.x) / 2, Math.min(0, box.min.y), (box.min.z + box.max.z) / 2);
