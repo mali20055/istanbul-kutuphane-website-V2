@@ -3,8 +3,10 @@
 // `kaldir` ile bütün geometri ve dokularıyla bırakılır (bellek başa döner). Yalnız gerektiğinde çizer; sekme
 // gizliyken ya da sahne görünmezken hiç çizmez. Kamera pozla (hedef, yön, yükseliş, uzaklık) sürülür; belgeselde
 // görünüm metnin örtmediği güvenli alana `setViewOffset` ile oturur. GPU bağlamı kaybolursa sayfa 2B yedeğe döner.
-// Sahne bir maket gibi: koyu odada ceviz kaideye oturmuş arazi; gökyüzü yok.
+// Sahne bir maket gibi: koyu odada ceviz kaideye oturmuş arazi. Gökyüzü yalnız istenince (Faz 10, K-71: `setGok`):
+// o anın hesaplanmış Güneş'i ve Ay'ı, ışığı, sisi ve gece pencere ışıkları; `setGok(null)` maket odasına döner.
 import * as T from 'three/webgpu';
+import { uniform } from 'three/tsl';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EdgesGeometry } from 'three';
 import { Heightfield, WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
@@ -17,6 +19,8 @@ import type { CameraPreset, Label, SahneTanim } from '@/lib/tarih3d/sahne';
 import { SEVIYELER, yuzdelik, type Seviye } from './kalite';
 import type { Yuklenen } from './yukle';
 import { ciziciKur } from './cizici';
+import { GokKubbe, pencereIsigi } from './gokKubbe';
+import type { GokAyari } from '@/lib/tarih3d/gokIsik';
 
 export { offsetFor };
 
@@ -85,6 +89,10 @@ const WATER = 0x1b2b31;
 export const GOLD = 0xd9ae48;
 const SUN_AZ = 245;
 const SUN_EL = 24;
+/** Maket odasının ışığı (gök seçilmemişken) ve yangın ışığı (zaman sahnesinde yangın yılları, 29 Mayıs gecesi). */
+const ODA = { hemiUst: 0xf4ecff, hemiAlt: 0x5a4530, hemiGuc: 1.35, gunes: 0xffe2b8, gunesGuc: 2.6 };
+const YANGIN = { hemiUst: 0xb08a78, hemiAlt: 0x3a2016, hemiGuc: 0.9, gunes: 0xff8a4c, gunesGuc: 2.2 };
+type IsikTaban = typeof ODA;
 
 const rad = (d: number) => (d * Math.PI) / 180;
 
@@ -250,6 +258,12 @@ export class Motor {
   private target0 = new T.Vector3();
   private sun: T.DirectionalLight;
   private hemi!: T.HemisphereLight;
+  /** Gece pencere ışıkları (0–1): ev gölgelendiricileri okur (Faz 10). */
+  readonly gece = uniform(0);
+  private gok: GokKubbe | null = null;
+  private gokAcik = false;
+  private taban: IsikTaban = ODA;
+  private yanginK = 0;
   private cizgiler = new Map<string, { mesh: T.Mesh; total: number }>();
   private reveal: { t0: number; ms: number; keys: string[] } | null = null;
   private kalici: { dispose(): void }[] = [];
@@ -461,8 +475,23 @@ export class Motor {
       k.disposables.push(geo, m);
       pick(m, card);
     };
-    // evler: stil başına bir örnekli ağ (Faz 6, K-67); şehirde uzak ayrıntı (pencere ve küçük parça yok)
-    for (const { tur, dizi } of city.evler) add(renkle(K.ayrintiyla('uzak', () => konutGeo(tur)), 'alci'), dizi, 'ev', (t) => 0.86 + t * 0.16, true);
+    // evler: stil başına bir örnekli ağ (Faz 6, K-67); şehirde uzak ayrıntı (pencere ve küçük parça yok). Gece
+    // pencereleri gölgelendiricide yanar (Faz 10): evlerin kendi malzemesi var
+    const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
+    evMat.emissiveNode = pencereIsigi(this.gece);
+    k.disposables.push(evMat);
+    for (const { tur, dizi } of city.evler) {
+      const geo = renkle(K.ayrintiyla('uzak', () => konutGeo(tur)), 'alci');
+      if (!dizi.length) {
+        geo.dispose();
+        continue;
+      }
+      const m = instanced(geo, evMat, dizi, (t) => 0.86 + t * 0.16);
+      m.castShadow = m.receiveShadow = !!spec.shadow;
+      root.add(m);
+      k.disposables.push(geo, m);
+      pick(m, 'ev');
+    }
     add(renkle(K.serviBirim(), 'alci', { [K.M.ahsap]: 0x9ea58a }), city.cypress, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.agacBirim(), 'alci', { [K.M.ahsap]: 0xb4b99c }), city.trees, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.cadirBirim(), 'alci', { [K.M.cadir]: 0xf0e8d6 }), city.tents, 'ordugah', (t) => 0.9 + t * 0.1, false);
@@ -868,34 +897,66 @@ export class Motor {
     this.kick();
   }
 
-  /** Işık: gündüz (maket odası) ya da yangın (29 Mayıs gecesi; kızıl, alçak). */
-  /** Gündüz ışığından yangın ışığına karışım (0 gündüz, 1 yangın): zaman sahnesinde yangın yılı yaklaşırken. */
+  /**
+   * Gündüz ışığından yangın ışığına karışım (0 taban, 1 yangın): zaman sahnesinde yangın yılı yaklaşırken. Taban
+   * maket odasının ışığı ya da seçilen gök (setGok).
+   */
   isikKaris(k: number) {
     const t = Math.min(1, Math.max(0, k));
-    const c = (a: number, b: number) => new T.Color(a).lerp(new T.Color(b), t);
-    this.hemi.color.copy(c(0xf4ecff, 0xb08a78));
-    this.hemi.groundColor.copy(c(0x5a4530, 0x3a2016));
-    this.hemi.intensity = 1.35 + (0.9 - 1.35) * t;
-    this.sun.color.copy(c(0xffe2b8, 0xff8a4c));
-    this.sun.intensity = 2.6 + (2.2 - 2.6) * t;
+    this.yanginK = t;
+    const a = this.taban;
+    const c = (x: number, y: number) => new T.Color(x).lerp(new T.Color(y), t);
+    this.hemi.color.copy(c(a.hemiUst, YANGIN.hemiUst));
+    this.hemi.groundColor.copy(c(a.hemiAlt, YANGIN.hemiAlt));
+    this.hemi.intensity = a.hemiGuc + (YANGIN.hemiGuc - a.hemiGuc) * t;
+    this.sun.color.copy(c(a.gunes, YANGIN.gunes));
+    this.sun.intensity = a.gunesGuc + (YANGIN.gunesGuc - a.gunesGuc) * t;
     this.kick();
   }
 
+  /** Işık: taban (maket odası ya da seçilen gök) ya da yangın (29 Mayıs gecesi; kızıl, alçak). */
   setIsik(isik: Isik) {
-    if (isik === 'yangin') {
-      this.hemi.color.setHex(0xb08a78);
-      this.hemi.groundColor.setHex(0x3a2016);
-      this.hemi.intensity = 0.9;
-      this.sun.color.setHex(0xff8a4c);
-      this.sun.intensity = 2.2;
+    this.isikKaris(isik === 'yangin' ? 1 : 0);
+  }
+
+  /**
+   * Gök (Faz 10, K-71): anın hesaplanmış göğü kubbeye, sise ve ışıklara; pencereler gecede yanar. null: maket odası
+   * (koyu oda, sabit stüdyo güneşi). Güneşin yönü değişirse donuk gölge bir kez yeniden çizilir.
+   */
+  setGok(a: GokAyari | null) {
+    if (this.disposed) return;
+    // three'in düğüm çizicisi arka planı `scene.backgroundNode`tan okur (tür tanımında yok)
+    const s = this.scene as T.Scene & { backgroundNode: GokKubbe['node'] | null };
+    const fog = s.fog as T.Fog | null;
+    let yon: readonly [number, number, number];
+    if (!a) {
+      s.backgroundNode = null;
+      (s.background as T.Color).setHex(BG);
+      fog?.color.setHex(BG);
+      this.taban = ODA;
+      this.gece.value = 0;
+      yon = offsetFor(SUN_AZ, SUN_EL, 1);
+      this.gokAcik = false;
     } else {
-      this.hemi.color.setHex(0xf4ecff);
-      this.hemi.groundColor.setHex(0x5a4530);
-      this.hemi.intensity = 1.35;
-      this.sun.color.setHex(0xffe2b8);
-      this.sun.intensity = 2.6;
+      this.gok ??= new GokKubbe();
+      this.gok.ayarla(a);
+      s.backgroundNode = this.gok.node;
+      fog?.color.setHex(a.sis);
+      this.taban = { hemiUst: a.hemi.ust, hemiAlt: a.hemi.alt, hemiGuc: a.hemi.guc, gunes: a.isik.renk, gunesGuc: a.isik.guc };
+      this.gece.value = a.gece;
+      yon = a.isik.yon;
+      this.gokAcik = true;
     }
-    this.kick();
+    const eski = this.sun.position.clone().normalize();
+    this.sun.position.set(yon[0] * 20000, yon[1] * 20000, yon[2] * 20000);
+    // donuk gölge yalnız yön belirgin değişince (≈ 0,3°) yeniden çizilir: yıl kaydırılırken her yıl çizilmesin
+    if (this.sun.castShadow && eski.distanceToSquared(this.sun.position.clone().normalize()) > 2.5e-5) this.sun.shadow.needsUpdate = true;
+    this.isikKaris(this.yanginK);
+  }
+
+  /** Gök açık mı (maket odası değil). */
+  get gokVar(): boolean {
+    return this.gokAcik;
   }
 
   // ------------------------------------------------------------ kamera

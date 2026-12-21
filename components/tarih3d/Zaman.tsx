@@ -5,6 +5,8 @@
 // 3B'nin metin ikizi (3B açılmazsa da okunur).
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import type { GokKip } from '@/lib/tarih3d/gokIsik';
+import { GokSecimi, useGok } from './GokSecimi';
 import { Bird, ChevronLeft, ChevronRight, Gauge, Pause, Play } from 'lucide-react';
 import { HAL_KAYNAKLARI } from '@/lib/tarih3d/haller';
 import { kiyiDurumu, sonrakiDurak, tarihYaz, type Kiyilar } from '@/lib/tarih3d/katmanlar';
@@ -73,6 +75,7 @@ export function Zaman() {
   const [olcuyor, setOlcuyor] = useState(false);
   const [canli, setCanli] = useState(true);
   const [canliB, setCanliB] = useState<CanlilikBilgi | null>(null);
+  const [gokKip, setGokKip] = useState<GokKip>('maket');
   const [not, setNot] = useState('');
 
   // kıyı parçaları: olay listesi ve kıyı durumu için (3B açılmasa da)
@@ -132,6 +135,7 @@ export function Zaman() {
         }
         m.jump(ZAMAN_KAMERALARI[0]);
         motor.current = m;
+        if (process.env.NODE_ENV === 'development') Object.assign(window, { __zamanMotor: m });
         sahne.current = z;
         m.onDprDrop = (d) => setNot(`Kareler yavaşladı; çözünürlük ${d.toFixed(2)}× yapıldı.`);
         setEv(z.canliEv());
@@ -292,6 +296,7 @@ export function Zaman() {
   const olay = sonOlay(olaylar, yil);
   const yilMetni = tarihYaz(yil);
   const hazir = durum.phase === 'hazir';
+  const gok = useGok(motor, hazir, yil, gokKip);
 
   const olaySec = useCallback(
     (o: Olay) => {
@@ -457,6 +462,7 @@ export function Zaman() {
               <span>{ZAMAN_SON}</span>
             </div>
           </div>
+          <GokSecimi kip={gokKip} onKip={setGokKip} an={gok} disabled={!hazir} />
           <div className="t3z-alt">
             <button type="button" className="t3-btn t3z-oynat" aria-pressed={oynuyor} onClick={() => void oynat()} disabled={durum.phase === 'yukleniyor'}>
               {oynuyor ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}

@@ -18,6 +18,8 @@ import { SAHNE_1453 } from '@/lib/tarih3d/sahne1453';
 import { varlikUrl } from '@/lib/tarih3d/varlik';
 import { SEVIYELER, okuSeviye, tahminEt } from './kalite';
 import { KaynakKarti } from './parcalar';
+import { GokSecimi, useGok } from './GokSecimi';
+import type { GokKip } from '@/lib/tarih3d/gokIsik';
 import { filmRead } from '@/components/tarih/fonts';
 import type { Motor } from './motor';
 import type { ZamanSahne } from './zamanSahne';
@@ -86,6 +88,8 @@ export function Gez({ onClose, onJump }: Props) {
   const [ipucuBitti, setIpucuBitti] = useState(false);
   const [dokunmatik] = useState(() => window.matchMedia('(pointer: coarse)').matches);
   const hazir = durum.phase === 'hazir';
+  const [gokKip, setGokKip] = useState<GokKip>('maket');
+  const gok = useGok(motor, hazir, yil, gokKip);
 
   const donem = eraOf(era);
   const gd = GEZ_DONEMLERI[era];
@@ -349,6 +353,8 @@ export function Gez({ onClose, onJump }: Props) {
             </button>
           ))}
         </div>
+
+        <GokSecimi kip={gokKip} onKip={setGokKip} an={gok} disabled={!hazir} />
 
         <div className="gz-govde">
           {yer ? (

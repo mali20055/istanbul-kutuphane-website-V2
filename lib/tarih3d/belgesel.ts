@@ -17,6 +17,8 @@ export type BelgeselRecete = {
   /** Belgeselin işaretleri (MARKS). */
   marks?: readonly MarkId[];
   isik?: 'gunduz' | 'yangin';
+  /** Bu anın hesaplanmış göğü (Faz 10, K-71; `gokKayit.ts` kimliği). Yoksa maket odası. */
+  gok?: string;
 };
 
 /** 3B'ye geçen bölüm (lib/tarih/film.ts CHAPTERS kimliği). */
@@ -45,15 +47,26 @@ export const BELGESEL_RECETE: Record<string, BelgeselRecete> = {
     etiketler: ['galatakulesi'],
     marks: ['dolmabahce', 'taksim', 'kasimpasa'],
   },
+  // 22 Mayıs akşamı (Faz 10): kamera batı-kuzeybatıda, alçakta; doğu-güneydoğuda Asya yakasının üzerinden tutulmuş Ay
+  // doğuyor (yönü ve gölgesi hesap)
+  tutulma: {
+    sahne: '1453',
+    view: 'yarimada',
+    bearing: 300,
+    elevation: 8,
+    etiketler: ['ayasofya'],
+    gok: 'tutulma-1453',
+  },
+  // 29 Mayıs şafağı (Faz 10): Güneş doğmadan 25 dk önce; kamera alçaldı, ufukta kuzeydoğu ağarıyor
   'son-saldiri': {
     sahne: '1453',
     view: 'yarimada',
     bearing: 258,
-    elevation: 28,
+    elevation: 16,
     cizgiler: ['lykos'],
     etiketler: ['otag', 'karasurlari', 'ayasofya'],
     marks: ['topkapikapisi'],
-    isik: 'yangin',
+    gok: 'safak-1453',
   },
 };
 

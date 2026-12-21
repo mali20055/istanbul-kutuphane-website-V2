@@ -255,6 +255,8 @@ export class Canlilik {
     // kenara doğru saydamlaşır (küre normaliyle): köşeli taş değil, yumuşak bir topak
     const kenar = smoothstep(0.05, 0.85, abs(normalView.z));
     dumanMat.opacityNode = float(1).sub(yas).mul(smoothstep(0, 0.12, yas)).mul(kenar).mul(0.5);
+    // ışıksız olduğu için gök kararınca (Faz 10) kendisi kararır: gece açık gri parlamasın
+    dumanMat.colorNode = vec3(0xd6 / 255, 0xd0 / 255, 0xc6 / 255).mul(float(1).sub(o.motor.gece.mul(0.78)));
     this.malzemeler.push(dumanMat);
     this.dumanMesh = new T.InstancedMesh(this.dumanGeo, dumanMat, n);
     this.dumanMesh.count = 0;

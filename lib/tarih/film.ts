@@ -675,12 +675,26 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'zonaro',
         stage: { k: 'gorsel', img: 'zonaro_gemiler', kb: 'sag' },
         note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908.',
-        text: 'Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; şehirde ay tutulması ve sis gibi olaylar kötüye yoruldu. Mayıs ayının sonunda II. Mehmed son saldırıya karar verdi.',
+        text: 'Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; kuşatılmışlar her olağandışı olayı bir alamet gibi okumaya başladı.',
+      },
+      {
+        id: 'tutulma',
+        stage: { k: 'harita', view: 'yarimada', layers: ['theodosius', 'blakherna', 'denizsurlari', 'galata'], tint: 'gece' },
+        text: '22 Mayıs akşamı Ay, şehrin üzerinde kararmış olarak doğdu: kısmi bir Ay tutulmasıydı. Hesaba göre tutulmanın en büyük anında Ay henüz ufkun altındaydı ve Asya yakasından tutulmuş hâlde yükseldi. Bunun şehrin sonunu bildiren bir kehaneti gerçekleştirdiği söylendi. Dört gün sonra şehri koyu bir sis kapladı; Kritovulos, sis kalkınca Ayasofya’nın kubbesinde görülen tuhaf ışığın Tanrı’nın şehri terk edişine yorulduğunu yazar.',
+        tag: 'hesap',
+        card: {
+          t: 'Hesap (22 Mayıs 1453, Jülyen takvimi; yerel güneş saati): tutulma 17.40’ta başladı, en büyük anı 19.10’du; Ay’ın %77’si gölgedeydi ama Ay ufkun 2,8° altındaydı. Ay 19.23’te tutulmuş doğdu, Güneş 19.24’te battı; tutulma 20.39’da bitti.',
+          src: 'Hesap: Meeus, astronomy-engine ile denetlendi · Araştırma §11 [K6]',
+        },
       },
       {
         id: 'son-saldiri',
         stage: { k: 'harita', view: 'yarimada', layers: ['lykos', 'theodosius', 'blakherna', 'denizsurlari', 'galata'], marks: ['topkapikapisi'], tint: 'yangin' },
         text: 'Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun sokaklarda savaşarak öldüğünü yazar.',
+        card: {
+          t: 'Hesap (29 Mayıs 1453, Jülyen takvimi; Gregoryen takvimle 7 Haziran): İstanbul’da Güneş yerel güneş saatiyle 04.27’de doğdu. Şafaktan önce gökte, güneyde 40° yükseklikte, %64’ü aydınlık, küçülen bir Ay vardı.',
+          src: 'Hesap: Meeus, astronomy-engine ile denetlendi',
+        },
       },
       {
         id: 'giris',

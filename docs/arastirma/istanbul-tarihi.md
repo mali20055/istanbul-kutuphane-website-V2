@@ -609,6 +609,14 @@ aralık olarak verilmeli. [K6][K76]
 - 28 Nisan: Venedikliler gece Haliç'teki gemileri yakmaya çalışır; plan Osmanlılara sızmıştır, başarısız. [K6][belgeli]
 - Mayıs: lağımlar ve karşı lağımlar, surlara yürüyen kule; Bizans'ta kıtlık, kötü alametler (ay tutulması, Meryem
   ikonunun alayda düşmesi, sis). [K6][K76][belgeli: alametler çağdaş anlatılarda, yorumlar dinî]
+  - 22 Mayıs: kısmi Ay tutulması; "şehrin sonunu bildiren bir kehaneti gerçekleştirdiği söylendi" (K6, Guillermier ve
+    Koutchmy 1999'a atıfla) [rivayet]. Dört gün sonra Mayıs'ta o yörede görülmeyen koyu bir sis; sis akşam kalkınca
+    Ayasofya'nın kubbesinde görülen tuhaf ışık "Tanrı'nın şehri terk edişi" diye yorulur (K6, Kritovulos 1954 s. 59'a
+    atıfla). [K6][belgeli]
+  - Tutulmanın İstanbul'dan görünüşü hesaptır (Faz 10, K-71; `scripts/tarih3d/gok.mjs`, astronomy-engine ile): kısmi
+    evre 17.40–20.39, en büyük anı 19.10 (örtülme %77) Ay ufkun 2,8° altındayken; Ay 19.23'te tutulmuş doğar, Güneş
+    19.24'te batar (yerel güneş saati). 29 Mayıs'ta Güneş 04.27'de doğar; şafakta güneyde 40° yükseklikte %64 aydınlık,
+    küçülen Ay. [hesap]
 
 **29 Mayıs**:
 - Gece yarısından sonra üç dalga: önce başıbozuklar ve azablar, sonra Anadolu birlikleri, en son **yeniçeriler**.

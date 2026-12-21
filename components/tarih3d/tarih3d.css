@@ -1146,3 +1146,71 @@
     display: none;
   }
 }
+
+/* ---------------------------------------------------------------- gök seçimi (Faz 10, K-71) */
+.t3-gok {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.t3-gok-kip {
+  display: flex;
+  gap: 4px;
+}
+.t3-gok-kip button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--t3-line);
+  background: var(--t3-scrim);
+  color: var(--t3-ink);
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.t3-gok-kip button[aria-pressed='true'] {
+  background: var(--t3-gold);
+  border-color: var(--t3-gold);
+  color: #1a1209;
+}
+.t3-gok-kip button:disabled {
+  opacity: 0.55;
+}
+.t3-gok-hesap {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--t3-ink-2);
+}
+.t3-gok-hesap summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  cursor: pointer;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.t3-gok-hesap summary::-webkit-details-marker {
+  display: none;
+}
+.t3-gok-etiket {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid var(--t3-gold);
+  border-radius: 999px;
+  font-family: var(--font-caps);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t3-gold);
+}
+.t3-gok-hesap ul {
+  margin: 4px 0 6px;
+  padding-left: 16px;
+  list-style: disc;
+}
+.t3-gok-hesap p {
+  font-size: 12px;
+}
