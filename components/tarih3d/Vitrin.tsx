@@ -1,11 +1,11 @@
 'use client';
 // /panel/tarih-3b/vitrin: yapı vitrini (Faz 4, K-64). Simge yapılar tek tek, kaide üstünde; yıl kaydırıcısı yapının o
-// yıldaki hâlini gösterir, her hâlin kaynak kartı var. Yakın / uzak ayrıntı düğmesi kiti iki ayrıntıda gösterir.
+// yıldaki hâlini gösterir, her hâlin kaynak kartı var. Uzak ayrıntı ve Yakın plan (Faz 18) düğmeleri kiti öbür ayrıntılarda gösterir.
 // 3B açılmazsa hâller ve kartları yine okunur.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Image as ImageIcon, Info, X } from 'lucide-react';
 import { lookOf, overall } from '@/lib/tarih3d/kanit';
-import { HAL_KAYNAKLARI, SINIFLAR, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, vitrinYaricapi, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
+import { HAL_KAYNAKLARI, SINIFLAR, YAPILAR, halAt, halKarti, vitrinKutusu, vitrinParcalari, vitrinYaricapi, yakinPlanUygun, yapiAl, yilYaz, type YapiTanim } from '@/lib/tarih3d/haller';
 import { commonsSayfasi, levhalar, type Levha } from '@/lib/tarih3d/levhalar';
 import type { VitrinBilgi, VitrinMotor } from './vitrinMotor';
 import { KaynakKarti, LOOK_ADI } from './parcalar';
@@ -16,12 +16,17 @@ type Durum = { phase: 'yukleniyor' } | { phase: 'hazir' } | { phase: 'hata'; why
 const BUGUN = 2026;
 const sonYil = (y: YapiTanim) => y.son ?? BUGUN;
 
-function ilkDurum(): { yapi: YapiTanim; yil: number; uzak: boolean; gl: boolean } {
+type Ayrinti = 'yakin' | 'uzak' | 'ozel';
+const AYRINTI_ADI: Record<Ayrinti, string> = { yakin: 'yakın ayrıntı', uzak: 'uzak ayrıntı', ozel: 'yakın plan' };
+
+function ilkDurum(): { yapi: YapiTanim; yil: number; ayrinti: Ayrinti; gl: boolean } {
   const p = new URLSearchParams(window.location.search);
   const yapi = yapiAl(p.get('yapi') ?? '') ?? YAPILAR[0];
   const y = Number(p.get('yil'));
   const yil = Number.isFinite(y) && p.get('yil') && halAt(yapi, y) >= 0 ? y : yapi.haller[yapi.haller.length - 1].yil;
-  return { yapi, yil, uzak: p.get('uzak') === '1', gl: p.get('gl') === '1' };
+  const a = p.get('ayrinti');
+  const ayrinti: Ayrinti = a === 'uzak' || a === 'ozel' ? a : p.get('uzak') === '1' ? 'uzak' : 'yakin';
+  return { yapi, yil, ayrinti, gl: p.get('gl') === '1' };
 }
 
 export function Vitrin() {
@@ -34,7 +39,7 @@ export function Vitrin() {
   const [durum, setDurum] = useState<Durum>({ phase: 'yukleniyor' });
   const [yapi, setYapi] = useState<YapiTanim>(ilk.yapi);
   const [yil, setYil] = useState(ilk.yil);
-  const [uzak, setUzak] = useState(ilk.uzak);
+  const [ayrinti, setAyrinti] = useState<Ayrinti>(ilk.ayrinti);
   const [kart, setKart] = useState(false);
   const [bilgi, setBilgi] = useState<VitrinBilgi | null>(null);
   const [levha, setLevha] = useState<Levha | null>(null);
@@ -87,9 +92,9 @@ export function Vitrin() {
   useEffect(() => {
     const m = motor.current;
     if (durum.phase !== 'hazir' || !m || !card || !look) return;
-    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, uzak ? 'uzak' : 'yakin'), kutu: vitrinKutusu(yapi), kamera: yapi.kamera, yaricap: vitrinYaricapi(yapi) });
+    m.goster({ yapiId: yapi.id, parcalar: vitrinParcalari(yapi, yil, ayrinti), kutu: vitrinKutusu(yapi), kamera: yapi.kamera, yaricap: vitrinYaricapi(yapi) });
     setBilgi(m.bilgi());
-  }, [durum.phase, yapi, yil, uzak, card, look]);
+  }, [durum.phase, yapi, yil, ayrinti, card, look]);
 
   // Telefonda başlık üstte, panel altta sahnenin bir kısmını kaplar: kamera aradaki boşluğa kurulur. Geniş ekranda
   // panel sol altta durur, yapı ortada kalır.
@@ -122,12 +127,13 @@ export function Vitrin() {
       const p = new URLSearchParams(window.location.search);
       p.set('yapi', yapi.id);
       p.set('yil', String(yil));
-      if (uzak) p.set('uzak', '1');
-      else p.delete('uzak');
+      p.delete('uzak');
+      if (ayrinti !== 'yakin') p.set('ayrinti', ayrinti);
+      else p.delete('ayrinti');
       window.history.replaceState(window.history.state, '', `${window.location.pathname}?${p}`);
     }, 400);
     return () => window.clearTimeout(t);
-  }, [yapi, yil, uzak]);
+  }, [yapi, yil, ayrinti]);
 
   const adim = useCallback(
     (d: -1 | 1) => {
@@ -207,9 +213,14 @@ export function Vitrin() {
         </header>
 
         <div className="t3-tools">
-          <button type="button" className="t3-btn" aria-pressed={uzak} onClick={() => setUzak((v) => !v)} title="Şehir görünümünde uzaktaki yapılar bu ayrıntıyla çizilir">
+          <button type="button" className="t3-btn" aria-pressed={ayrinti === 'uzak'} onClick={() => setAyrinti((v) => (v === 'uzak' ? 'yakin' : 'uzak'))} title="Şehir görünümünde uzaktaki yapılar bu ayrıntıyla çizilir">
             Uzak ayrıntı
           </button>
+          {yapi.yakinPlan ? (
+            <button type="button" className="t3-btn" aria-pressed={ayrinti === 'ozel'} onClick={() => setAyrinti((v) => (v === 'ozel' ? 'yakin' : 'ozel'))} title="Yüksek seviyede şehirde yaklaşınca bu ayrıntı çizilir: pencereler, alemler, revak sütunları">
+              Yakın plan
+            </button>
+          ) : null}
         </div>
 
         <section ref={panel} className="t3v-zaman" aria-label="Yapı ve yıl">
@@ -299,7 +310,7 @@ export function Vitrin() {
           })}
           {bilgi ? (
             <p className="t3v-not">
-              {bilgi.triangles.toLocaleString('tr-TR')} üçgen · {uzak ? 'uzak' : 'yakın'} ayrıntı · {bilgi.backend}
+              {bilgi.triangles.toLocaleString('tr-TR')} üçgen · {ayrinti === 'ozel' && i >= 0 && !yakinPlanUygun(yapi, i) ? 'yakın ayrıntı (bu hâlin biçimi tahmin: yakın plan yok)' : AYRINTI_ADI[ayrinti]} · {bilgi.backend}
             </p>
           ) : null}
         </section>
