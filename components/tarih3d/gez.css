@@ -55,7 +55,7 @@
 .gz-bas h2:focus-visible,
 .gz-yer h3:focus-visible {
   outline: 2px solid var(--t3-gold);
-  outline-offset: 3px;
+  outline-offset: 1px; /* üstteki küçük başlığın üstüne binmesin */
   border-radius: 4px;
 }
 .gz-yil {
@@ -71,6 +71,8 @@
 }
 
 .gz-donemler {
+  /* kaydırma kutusu esnek sütunda sıkışmasın: panel kısalınca gövde kısalır, düğmeler değil */
+  flex: none;
   display: flex;
   gap: 6px;
   margin: 10px -14px 0;
