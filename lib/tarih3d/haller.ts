@@ -4,7 +4,7 @@
 // (20 Ara 2026'da okundu); doğrulanmayan ayrıntı kartta “güçlü tahmin”, “temsilî” ya da “bilinmiyor” diye yazılıdır.
 import { Box3, type BufferGeometry } from 'three';
 import { ayrintiyla, ryForBearing, type Lod } from './kit';
-import { lookOf, type Card, type Claim, type Evidence, type SourceRef } from './kanit';
+import { lookOf, type Card, type Claim, type Evidence, type SourceRef, type Tartisma } from './kanit';
 import { SOURCES as KAYNAK_1453 } from './sahne1453';
 import { KONUT_KAYNAKLARI } from './konut';
 import { SINIFLAR } from './siniflar';
@@ -137,6 +137,8 @@ export type YapiHal = {
   ozet: string;
   claims: Claim[];
   overallCap?: Evidence;
+  /** Uzmanların anlaşmadığı soru ve bizim seçimimiz (Faz 14, kartta “Tartışma”). */
+  tartisma?: Tartisma;
   /** Kütle; yoksa yapı bu dönemde ayakta değil (yıkılmış ya da yerinde başka yapı yok). */
   uret?: () => BufferGeometry;
   /** Doğrulanmış en yüksek nokta (m, yerden; birim test kütleyle karşılaştırır). */
@@ -663,6 +665,14 @@ const KONSTANTIN: YapiTanim = {
         konstantinYer,
         { aspect: 'biçim', level: 'belgeli', sources: ['wpKonstantin', 'wpForum'], why: 'Kayıp belgeli. Yılı kaynaklarda farklı: sütun maddesi 1106, forum maddesi 1150 diyor.' },
       ],
+      tartisma: {
+        soru: 'Heykel hangi yıl düştü?',
+        gorusler: [
+          { ad: '1106', ozet: 'Sütunun maddesi: 1106’daki fırtına heykeli ve üç üst tamburu düşürdü.', sources: ['wpKonstantin'] },
+          { ad: '1150', ozet: 'Forumun maddesi heykelin düşüşünü 1150’ye koyar.', sources: ['wpForum'] },
+        ],
+        secim: 'Sahne heykeli 1106’da düşürür; haç ~1150’de gelir. İki kaynak aynı ansiklopedinin iki maddesi: biri yanlış olmalı.',
+      },
       uret: () => konstantinHal('yok', true),
     },
     {
@@ -916,6 +926,23 @@ const DOLMABAHCE: YapiTanim = {
 const buyukSarayBicim: Claim = { aspect: 'biçim', level: 'bilinmiyor', sources: ['wpBuyukSaray'], why: 'Köşklerin çoğunun yeri ve biçimi bilinmiyor; alanın dörtte birinden azı kazıldı. Yalnız ölçek gösteriliyor.' };
 const buyukSarayPlan: Claim = { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpBuyukSaray'], why: 'Altı teras, ~16 ha, Hipodrom’dan kıyıya ~33 m iniş belgeli; teras sınırları temsilî.' };
 
+const buyukSarayTartisma: Tartisma = {
+  soru: 'Sarayın köşkleri nerede, nasıldı?',
+  gorusler: [
+    {
+      ad: 'Kazıdan bilinen',
+      ozet: 'Alanın dörtte birinden azı kazıldı: Mozaik Müzesi’ndeki revaklı avlu ve Bukoleon’un deniz cephesi gibi parçalar.',
+      sources: ['wpBuyukSaray'],
+    },
+    {
+      ad: 'Metinden bilinen',
+      ozet: 'X. yüzyılın Törenler Kitabı köşklerin adlarını ve tören yolunu verir; köşkleri haritaya yerleştiren çizimler araştırmacıdan araştırmacıya değişir.',
+      sources: ['wpBuyukSaray'],
+    },
+  ],
+  secim: 'Köşkleri çizmedik: yalnız sarayın ölçeğini ve kıyıya inen teraslarını gösteriyoruz.',
+};
+
 const BUYUKSARAY: YapiTanim = {
   id: 'buyuksaray',
   ad: 'Büyük Saray',
@@ -930,6 +957,7 @@ const BUYUKSARAY: YapiTanim = {
       durum: 'yeni',
       ozet: 'Konstantin şehri yeniden kurarken Hipodrom’un yanında bir saray planladı. İmparatorlar sonraki yüzyıllarda sarayı defalarca büyüttü.',
       claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Hipodrom ile kıyı arasında; kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      tartisma: buyukSarayTartisma,
       uret: () => buyukSaray('kurulus'),
     },
     {
@@ -938,6 +966,7 @@ const BUYUKSARAY: YapiTanim = {
       durum: 'yeni',
       ozet: 'Nika ayaklanmasından (532) sonra Justinianus sarayı yeniden yaptırdı. Saray 1081’e kadar imparatorların asıl konutu kaldı.',
       claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      tartisma: buyukSarayTartisma,
       uret: () => buyukSaray('saray'),
     },
     {
@@ -946,6 +975,7 @@ const BUYUKSARAY: YapiTanim = {
       durum: 'harabe',
       ozet: 'İmparatorlar 1081’den sonra Blakhernai’yi yeğledi; Palaiologoslar 1261’den sonra Büyük Saray’ı büyük ölçüde terk etti. II. Mehmed 1453’te sarayı harap ve terk edilmiş buldu.',
       claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpBuyukSaray'], why: 'Kalıntıları kazıldı.' }, buyukSarayPlan, buyukSarayBicim],
+      tartisma: buyukSarayTartisma,
       uret: () => buyukSaray('harap'),
     },
   ],
@@ -1590,6 +1620,7 @@ export function halKarti(y: YapiTanim, i: number): Card {
     claims: h.claims,
     summary: h.ozet,
     isClass: y.sinif || undefined,
+    tartisma: h.tartisma,
     origin: y.sinif ? { method: 'kuralla', tool: 'lib/tarih3d/konutKit.ts' } : { method: 'elle', tool: 'lib/tarih3d/yapikit.ts' },
   };
 }

@@ -52,6 +52,17 @@ export type SourceRef = {
 
 export type Claim = { aspect: Aspect; level: Evidence; sources: string[]; why: string };
 
+/**
+ * Görsel iddia etiketleri (Faz 14, K-75; araştırma 16 §7). Metin etiketlerinden (`lib/tarih/film.ts` `Tag`) ayrı:
+ * bir cümlenin değil, bir görüntünün ne iddia ettiğini söyler. `yapay zekâ` yalnız şemada: K-37 gereği hiçbir
+ * sahnede kullanılmaz (birim test denetler).
+ */
+export type GorselEtiket = 'canlandırma' | 'temsilî' | 'varsayım' | 'bugünden' | 'yapay zekâ';
+
+/** Tartışmalı yapı: uzmanların anlaşmadığı soru, görüşler ve sahnenin seçimi (Ename 2.4, Seville 4.1). */
+export type Gorus = { ad: string; ozet: string; sources: string[] };
+export type Tartisma = { soru: string; gorusler: Gorus[]; secim: string };
+
 export type Card = {
   id: string;
   name: string;
@@ -66,6 +77,10 @@ export type Card = {
   /** Sınıf kartı: binlerce örnek (ev, gemi, çadır) aynı kartı paylaşır. */
   isClass?: boolean;
   origin: { method: 'elle' | 'kuralla'; tool: string };
+  /** Kendiliğinden çıkmayan görsel etiketler (ör. `bugünden`); `temsilî` ve `varsayım` düzeyden türetilir. */
+  etiketler?: GorselEtiket[];
+  /** Uzmanların anlaşmadığı yapılarda öteki yorumlar ve bizim seçimimiz. */
+  tartisma?: Tartisma;
 };
 
 /** Yön yön iddiaların en zayıfı; `overallCap` ancak daha zayıfsa geçerli. */
