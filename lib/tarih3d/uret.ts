@@ -9,6 +9,8 @@ import { yildaMi, type Cluster, type SahneTanim } from './sahne';
 import { sahneAl } from './sahneler';
 import { lookOf, type Look } from './kanit';
 import * as K from './kit';
+import { DOKU_DONEMLERI, type Karisim, type KonutTuru } from './konut';
+import { dokuUret, type DokuBolge } from './doku';
 
 export type Lines = {
   kara_ic: number[][][];
@@ -31,6 +33,11 @@ export type UretInput = {
   lines: Lines;
   /** Ev, ağaç, çadır yoğunluğu (kalite seviyesi): 0,4–1. */
   density: number;
+  /**
+   * Yük denemesi (yalnız ölçüm sayfası, `?evler=`): sur içi baştan başa bu kadar evle doldurulur. Tarihî değil;
+   * telefonda çok evli dönemlerin (1559, 1800) bütçesini ölçmek için.
+   */
+  evSayisi?: number;
 };
 
 export type MeshArrays = { position: Float32Array; normal: Float32Array; color: Float32Array; oid: Float32Array };
@@ -42,8 +49,8 @@ export type UretOutput = {
   ghost: MeshArrays;
   /** Nesne numarası (oid − 1) → kart kimliği. */
   objects: { id: string; card: string }[];
-  /** Örnekler: [x, y, z, ry, sx, sy, sz, ton] × n. */
-  houses: Float32Array;
+  /** Evler, stil başına bir örnek dizisi (konut.ts, konutKit.ts). Örnekler: [x, y, z, ry, sx, sy, sz, ton] × n. */
+  evler: { tur: KonutTuru; dizi: Float32Array }[];
   cypress: Float32Array;
   trees: Float32Array;
   tents: Float32Array;
@@ -290,6 +297,87 @@ class Grid {
   }
 }
 
+/** Çizgilere `r` metreden yakın hücreler (seyrek küme): her sorgu O(1). Hücre boyu kadar kaba. */
+class SeritMaske {
+  private s = new Set<number>();
+  constructor(private cell: number) {}
+  private key(i: number, j: number) {
+    return ((i & 0x7fff) << 15) | (j & 0x7fff);
+  }
+  ciz(lines: number[][][], r: number) {
+    const c = this.cell;
+    const pay = r + c * 0.71;
+    for (const l of lines)
+      for (let k = 0; k + 1 < l.length; k++) {
+        const [ax, az] = l[k];
+        const [bx, bz] = l[k + 1];
+        const dx = bx - ax;
+        const dz = bz - az;
+        const L2 = dx * dx + dz * dz || 1;
+        for (let i = Math.floor((Math.min(ax, bx) - pay) / c); i <= Math.floor((Math.max(ax, bx) + pay) / c); i++)
+          for (let j = Math.floor((Math.min(az, bz) - pay) / c); j <= Math.floor((Math.max(az, bz) + pay) / c); j++) {
+            const px = (i + 0.5) * c;
+            const pz = (j + 0.5) * c;
+            const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / L2));
+            if (Math.hypot(px - ax - t * dx, pz - az - t * dz) < pay) this.s.add(this.key(i, j));
+          }
+      }
+  }
+  /** Merkezden `r` içindeki hücreler (simge yapıların boş bırakılan çevresi). */
+  daire(x: number, z: number, r: number) {
+    const c = this.cell;
+    const pay = r + c * 0.71;
+    for (let i = Math.floor((x - pay) / c); i <= Math.floor((x + pay) / c); i++)
+      for (let j = Math.floor((z - pay) / c); j <= Math.floor((z + pay) / c); j++)
+        if (Math.hypot((i + 0.5) * c - x, (j + 0.5) * c - z) < pay) this.s.add(this.key(i, j));
+  }
+  var(x: number, z: number): boolean {
+    return this.s.has(this.key(Math.floor(x / this.cell), Math.floor(z / this.cell)));
+  }
+}
+
+/** Çokgenin içi, tarama satırlarıyla ızgaraya bir kez çizilir: her sorgu O(1) (sur içi 338 köşeli). */
+class CokgenMaske {
+  private m: Uint8Array;
+  private x0: number;
+  private z0: number;
+  private nx: number;
+  private nz: number;
+  constructor(
+    poly: readonly (readonly number[])[],
+    private cell: number,
+  ) {
+    const xs = poly.map((p) => p[0]);
+    const zs = poly.map((p) => p[1]);
+    this.x0 = Math.min(...xs);
+    this.z0 = Math.min(...zs);
+    this.nx = Math.ceil((Math.max(...xs) - this.x0) / cell) + 1;
+    this.nz = Math.ceil((Math.max(...zs) - this.z0) / cell) + 1;
+    this.m = new Uint8Array(this.nx * this.nz);
+    const kes: number[] = [];
+    for (let j = 0; j < this.nz; j++) {
+      const z = this.z0 + (j + 0.5) * cell;
+      kes.length = 0;
+      for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+        const [xa, za] = poly[a];
+        const [xb, zb] = poly[b];
+        if (za > z !== zb > z) kes.push(xa + ((z - za) / (zb - za)) * (xb - xa));
+      }
+      kes.sort((p, q) => p - q);
+      for (let k = 0; k + 1 < kes.length; k += 2) {
+        const i0 = Math.max(0, Math.ceil((kes[k] - this.x0) / cell - 0.5));
+        const i1 = Math.min(this.nx - 1, Math.floor((kes[k + 1] - this.x0) / cell - 0.5));
+        for (let i = i0; i <= i1; i++) this.m[j * this.nx + i] = 1;
+      }
+    }
+  }
+  icinde(x: number, z: number): boolean {
+    const i = Math.floor((x - this.x0) / this.cell);
+    const j = Math.floor((z - this.z0) / this.cell);
+    return i >= 0 && j >= 0 && i < this.nx && j < this.nz && this.m[j * this.nx + i] === 1;
+  }
+}
+
 /** Kayıttaki sahnenin üreticisini çalıştırır. */
 export function uret(input: UretInput): UretOutput {
   const s = sahneAl(input.sahne);
@@ -396,64 +484,64 @@ function uret1453(input: UretInput, sahne: SahneTanim): UretOutput {
     carrack.dispose();
   }
 
-  // --- evler
+  // --- evler (Faz 6, K-67): sokak boyunca, sokağa bakan parsellerde; sur içi geç Bizans dokusu (seyrek, Clavijo),
+  // Galata sık Ceneviz taş evleri, Üsküdar erken Osmanlı. Kümelerin yeri ve sayısı sahne1453.ts'de (temsilî).
   const dens = input.density;
-  const houses: number[] = [];
-  const grid = new Grid(12);
-  const inSur = (x: number, z: number) => inPolygon(x, z, L.sur_ici);
-  const inGal = (x: number, z: number) => inPolygon(x, z, L.galata_ici);
-  const free = (x: number, z: number) => !clear.some((c) => Math.hypot(c.x - x, c.z - z) < c.r);
+  // sur içi ve Galata çokgenleri, sura yakın şerit (deniz surunun içi 12 m, kara surunun içi 20 m, Galata suru 8 m)
+  // ve simge yapıların boş çevresi: hepsi bir kez ızgaraya çizilir, ev başına sorgu O(1)
+  const surIci = new CokgenMaske(L.sur_ici, 4);
+  const galataIci = new CokgenMaske(L.galata_ici, 4);
+  const inSur = (x: number, z: number) => surIci.icinde(x, z);
+  const inGal = (x: number, z: number) => galataIci.icinde(x, z);
+  const yasak = new SeritMaske(6);
+  yasak.ciz(L.deniz, 12);
+  yasak.ciz(L.kara_ic, 20);
+  yasak.ciz(L.galata, 8);
+  for (const c of clear) yasak.daire(c.x, c.z, c.r);
   const okLand = (x: number, z: number) => hf.at(x, z) > 1.6 && hf.slope(x, z) < 0.32;
-
-  const placeHouse = (x: number, z: number, angle: number, tall: boolean) => {
-    const long = R() < 0.25;
-    const sx = long ? 11 + R() * 5 : 6.5 + R() * 4;
-    const sz = 5 + R() * 2.5;
-    const sy = tall ? 6.5 + R() * 4 : 4.2 + R() * 3.2;
-    const ry = ((angle + (R() - 0.5) * 22) * Math.PI) / 180;
-    const y = baseY(hf, x, z, Math.max(sx, sz) * 0.5) - 0.2;
-    houses.push(x, y, z, ry, sx, sy, sz, R());
-    grid.add(x, z);
+  const free = (x: number, z: number) => !clear.some((c) => Math.hypot(c.x - x, c.z - z) < c.r);
+  const uygun = (x: number, z: number) => !yasak.var(x, z) && okLand(x, z);
+  const bizans = DOKU_DONEMLERI.find((d) => d.id === 'bizans')!;
+  const seyrek = 1 - bizans.siklik;
+  const galataKarisim: Karisim = { 'galata-tas': 0.8, 'bizans-tek': 0.2 };
+  const uskudarKarisim: Karisim = { 'osmanli-tek': 0.85, 'bizans-tek': 0.15 };
+  const bolgeler: DokuBolge[] = [];
+  const kume = (c: Cluster, karisim: Karisim, icinde: (x: number, z: number) => boolean, seyreklik: number): DokuBolge => {
+    const [x, z] = toXZ(c.lat, c.lon);
+    return { x, z, r: c.r, n: Math.round(c.n * dens), aci: c.angle, karisim, icinde, seyreklik };
   };
-
-  const cluster = (c: Cluster, inside: (x: number, z: number) => boolean, tall: boolean) => {
-    const [cx, cz] = toXZ(c.lat, c.lon);
-    const target = Math.round(c.n * dens);
-    let n = 0;
-    for (let tries = 0; tries < target * 12 && n < target; tries++) {
-      const a = R() * Math.PI * 2;
-      const d = Math.sqrt(R()) * c.r;
-      if (R() > Math.exp(-((d / c.r) ** 2) * 1.6)) continue;
-      const x = cx + Math.cos(a) * d;
-      const z = cz + Math.sin(a) * d;
-      if (!inside(x, z) || !okLand(x, z) || !free(x, z)) continue;
-      if (grid.near(x, z, 10.5)) continue;
-      if (distToLines(x, z, L.deniz) < 12 || distToLines(x, z, L.kara_ic) < 20) continue;
-      placeHouse(x, z, c.angle, tall);
-      n++;
-    }
-    return n;
-  };
-  st.houses_sur = CLUSTERS_SUR_ICI.reduce((s, c) => s + cluster(c, inSur, false), 0);
-
-  // Galata: surların içi sık
-  {
+  const galataBolge = (): DokuBolge => {
     const xs = L.galata_ici.map((p) => p[0]);
     const zs = L.galata_ici.map((p) => p[1]);
     const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
-    const target = Math.round(GALATA_EV * dens);
-    let n = 0;
-    for (let tries = 0; tries < target * 15 && n < target; tries++) {
-      const x = x0 + R() * (x1 - x0);
-      const z = z0 + R() * (z1 - z0);
-      if (!inGal(x, z) || !okLand(x, z) || !free(x, z) || grid.near(x, z, 9.5)) continue;
-      if (distToLines(x, z, L.galata) < 8) continue;
-      placeHouse(x, z, 35, true);
-      n++;
-    }
-    st.houses_galata = n;
+    return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, z1 - z0) / 2, n: Math.round(GALATA_EV * dens), aci: 35, karisim: galataKarisim, icinde: inGal, dusus: 0.4 };
+  };
+  if (input.evSayisi) {
+    // yük denemesi: sur içi düz sıklıkta
+    const xs = L.sur_ici.map((p) => p[0]);
+    const zs = L.sur_ici.map((p) => p[1]);
+    const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+    bolgeler.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, z1 - z0) / 2, n: input.evSayisi, aci: 25, karisim: bizans.karisim, icinde: inSur, dusus: 0 });
+  } else {
+    for (const c of CLUSTERS_SUR_ICI) bolgeler.push(kume(c, bizans.karisim, inSur, seyrek));
+    bolgeler.push(galataBolge());
+    bolgeler.push(kume(USKUDAR, uskudarKarisim, () => true, 0.3));
   }
-  st.houses_uskudar = cluster(USKUDAR, () => true, false);
+  const doku = dokuUret({ tohum: 1453, bolgeler, uygun, taban: (x, z, r) => baseY(hf, x, z, r), sokak: 4 });
+  if (input.evSayisi) st.houses_sur = doku.sayi;
+  else {
+    const n = CLUSTERS_SUR_ICI.length;
+    st.houses_sur = doku.bolgeSayilari.slice(0, n).reduce((a, b) => a + b, 0);
+    st.houses_galata = doku.bolgeSayilari[n];
+    st.houses_uskudar = doku.bolgeSayilari[n + 1];
+  }
+  st.evler = doku.sayi;
+  st.sokak_m = doku.sokakBoyu;
+  st.doku_ms = doku.ms;
+  const evler = (Object.entries(doku.evler) as [KonutTuru, Float32Array][]).map(([tur, dizi]) => ({ tur, dizi }));
+  // ağaçlar ve bostanlar evlerden uzak dursun
+  const grid = new Grid(12);
+  for (const { dizi } of evler) for (let i = 0; i < dizi.length; i += INST_STRIDE) grid.add(dizi[i], dizi[i + 2]);
 
   // --- ağaçlar: sur içindeki bostanlar (evlerden uzak) ve Galata'nın çevresi
   const cypress: number[] = [];
@@ -527,7 +615,7 @@ function uret1453(input: UretInput, sahne: SahneTanim): UretOutput {
     solid: solid.out(),
     ghost: ghost.out(),
     objects,
-    houses: new Float32Array(houses),
+    evler,
     cypress: new Float32Array(cypress),
     trees: new Float32Array(trees),
     tents: new Float32Array(tents),

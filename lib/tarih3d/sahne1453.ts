@@ -81,6 +81,13 @@ export const SOURCES: Record<string, SourceRef> = {
     kind: 'modern araştırma',
     title: 'E. C. Yılmaz, “Fetih ve sonrasında İstanbul’da barınma kültürü” (istanbultarihi.ist): beşik çatılı, taş–tuğla alt katlı, ahşap üst odalı ev',
   },
+  zenon: {
+    id: 'zenon',
+    kind: 'çağdaş metin',
+    title: 'Zenon’un yapı yasası (CJ VIII.10.12), C. Saliou’nun 2018 baskısı ve çevirisi: evler arası 12 ayak (~3,6 m)',
+    date: '476–479',
+    url: 'https://halshs.archives-ouvertes.fr/halshs-01959597',
+  },
   mesarites: {
     id: 'mesarites',
     kind: 'çağdaş metin',
@@ -365,16 +372,16 @@ export const CARDS: Record<string, Card> = {
   },
   ev: {
     id: 'ev',
-    name: 'Evler (sur içi ve Galata)',
+    name: 'Evler (sur içi, Galata, Üsküdar)',
     period: { from: 1400, to: 1453 },
     state: 'yıpranmış',
     summary:
-      'Şehir seyrekti: Clavijo 1403’te sur içini “bostan ve tarlalarla ayrılmış küçük mahalleler” diye anlatır. Evler beşik çatılı, temsilî; tek tek yerleri gerçek değil.',
+      'Şehir seyrekti: Clavijo 1403’te sur içini “bostan ve tarlalarla ayrılmış küçük mahalleler” diye anlatır. Evler sokak boyunca dizili: fetihten sonraki vakıf kayıtlarındaki gibi çoğu tek katlı yığma ev, bir kısmının damında ahşap oda (gurfe), bir kısmı avlulu. Galata’da sık, üç katlı taş evler; Üsküdar’da tek katlı Osmanlı evleri. Tek tek yerleri ve biçimleri temsilî.',
     isClass: true,
     claims: [
-      { aspect: 'yer', level: 'temsilî', sources: ['clavijo', 'buondelmonti', 'a03'], why: 'Mahalle kümelerinin yeri kaynaklardan kabaca; ev ev uydurma değil, kuralla dağıtıldı.' },
-      { aspect: 'biçim', level: 'temsilî', sources: ['barinma'], why: 'Beşik çatılı, bir–iki katlı ev tipi.' },
-      { aspect: 'yükseklik', level: 'temsilî', sources: ['barinma'], why: 'Bir–iki kat.' },
+      { aspect: 'yer', level: 'temsilî', sources: ['clavijo', 'buondelmonti', 'a03'], why: 'Mahalle kümelerinin yeri kaynaklardan kabaca; sokaklar ve parseller kuralla, ev ev uydurma değil.' },
+      { aspect: 'biçim', level: 'temsilî', sources: ['barinma', 'zenon'], why: 'Tek katlı yığma ev, gurfeli ev, avlulu ev; evler arası ~3,6 m (Zenon yasası). Çatı eğimi ve renk varsayım; pencere çizilmedi.' },
+      { aspect: 'yükseklik', level: 'temsilî', sources: ['barinma'], why: 'Çoğu tek kat; avlulu evde iki, Galata’da üç kat.' },
     ],
     origin: ORIGIN_RULE,
   },

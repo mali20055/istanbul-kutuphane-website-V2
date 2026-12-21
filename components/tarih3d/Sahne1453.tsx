@@ -23,10 +23,13 @@ type Durum = { phase: 'yukleniyor'; step: string } | { phase: 'hazir' } | { phas
 const LISTE = [...new Set([...LABELS.map((l) => l.card), 'denizsurlari', 'galatasurlari', 'blakherna', 'ordugah', 'ev', 'agac', 'karadangemiler', 'hristiyangemileri', 'arazi'])];
 
 function params() {
-  if (typeof window === 'undefined') return { gl: false, kalite: null as Seviye | null, olc: false };
+  if (typeof window === 'undefined') return { gl: false, kalite: null as Seviye | null, olc: false, evler: undefined as number | undefined };
   const p = new URLSearchParams(window.location.search);
   const k = p.get('kalite');
-  return { gl: p.get('gl') === '1', kalite: isSeviye(k) ? k : null, olc: p.get('olc') === '1' };
+  // ?evler=50000: yük denemesi (sur içi baştan başa ev); 1000–80.000 arası
+  const e = Number(p.get('evler'));
+  const evler = Number.isFinite(e) && e >= 1000 ? Math.min(80000, Math.round(e)) : undefined;
+  return { gl: p.get('gl') === '1', kalite: isSeviye(k) ? k : null, olc: p.get('olc') === '1' || evler !== undefined, evler };
 }
 
 export function Sahne1453() {
@@ -39,7 +42,7 @@ export function Sahne1453() {
   const [view, setView] = useState<string | null>('genel');
   const [panel, setPanel] = useState(() => params().olc);
   const [bilgi, setBilgi] = useState<MotorBilgi | null>(null);
-  const [yuk, setYuk] = useState<{ ms: number; worker: boolean; build: number } | null>(null);
+  const [yuk, setYuk] = useState<{ ms: number; worker: boolean; build: number; evler: number; dokuMs: number; deneme: boolean } | null>(null);
   const [olcum, setOlcum] = useState<OlcumSonucu | null>(null);
   const [olcuyor, setOlcuyor] = useState(false);
   const [not, setNot] = useState('');
@@ -62,7 +65,8 @@ export function Sahne1453() {
       try {
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const [{ yukle }, { Motor }] = await Promise.all([import('./yukle'), import('./motor')]);
-        const data = await yukle(S, SEVIYELER[seviye].density);
+        const evDenemesi = params().evler;
+        const data = await yukle(S, SEVIYELER[seviye].density, evDenemesi);
         if (!alive) return;
         dataRef.current = data;
         setDurum({ phase: 'yukleniyor', step: 'Maket kuruluyor' });
@@ -91,7 +95,15 @@ export function Sahne1453() {
         m.onDprDrop = (d) => setNot(`Kareler yavaşladı; çözünürlük ${d.toFixed(2)}× yapıldı.`);
         labelRefs.current.forEach((b, k) => m!.setLabelEl(k, b));
         m.setBlockers([kunye.current, tools.current, cams.current, legend.current, olcumPanel.current]);
-        setYuk({ ms: data.ms, worker: data.worker, build: Math.round(performance.now() - t0) });
+        setYuk({
+          ms: data.ms,
+          worker: data.worker,
+          build: Math.round(performance.now() - t0),
+          evler: data.city.stats.evler ?? 0,
+          dokuMs: data.city.stats.doku_ms ?? 0,
+          deneme: evDenemesi !== undefined,
+        });
+        if (evDenemesi !== undefined) setNot(`Yük denemesi: sur içi ${evDenemesi.toLocaleString('tr-TR')} evle dolduruldu. Tarihî değil; yalnız ölçüm için.`);
         setDurum({ phase: 'hazir' });
         requestAnimationFrame(() => requestAnimationFrame(() => alive && m && setBilgi(m.info())));
       } catch (e) {
@@ -239,6 +251,10 @@ export function Sahne1453() {
                     <dd>
                       {(yuk.ms / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} sn + {(yuk.build / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} sn
                       {yuk.worker ? '' : ' (işçisiz)'}
+                    </dd>
+                    <dt>Ev</dt>
+                    <dd>
+                      {yuk.evler.toLocaleString('tr-TR')} <small>(dizme {yuk.dokuMs.toLocaleString('tr-TR')} ms{yuk.deneme ? ', yük denemesi' : ''})</small>
                     </dd>
                   </>
                 ) : null}

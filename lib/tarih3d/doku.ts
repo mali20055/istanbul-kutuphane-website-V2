@@ -3,7 +3,7 @@
 //
 // Yöntem (araştırma 07 §5 ve deney `mahalle.mjs`):
 // 1. Sokaklar: düzgün aralıklı akış çizgileri (Jobard–Lefer). Ana yön bölgenin açısı, üstüne yavaş değişen bir
-//    gürültü (±26°) biner; ana sokaklar birbirinden “iki ev derinliği + sokak” kadar uzak durur. Ana sokaktan
+//    gürültü (±32°) biner; tohumlar merkeze yakınlık sırasıyla işlenir (mahalle merkezden dışa büyür); ana sokaklar birbirinden “iki ev derinliği + sokak” kadar uzak durur. Ana sokaktan
 //    dik ara sokaklar ayrılır, bir kısmı çıkmaz sokak olarak kısa kalır.
 // 2. Parseller: her sokağın iki yanına, karışımdan seçilen stilin cephe, derinlik ve komşu aralığıyla.
 // 3. Seçim: adaylar merkeze uzaklık (+ biraz rastlantı) sırasıyla alınır; döndürülmüş dikdörtgenler çakışmaz (SAT),
@@ -29,6 +29,11 @@ export type DokuBolge = {
   dusus?: number;
   /** Bölgenin sınırı (ör. sur içi); verilmezse yalnız daire. */
   icinde?: (x: number, z: number) => boolean;
+  /**
+   * 0–1: seyrek dönemde (1453 sur içi, Clavijo'nun “bostanlarla ayrılmış küçük mahalleleri”) sıra rastlantısı artar,
+   * sokak boyunca boşluklar (bahçe, bostan) çoğalır. Varsayılan 0.
+   */
+  seyreklik?: number;
 };
 
 export type DokuGirdi = {
@@ -316,6 +321,58 @@ function secici(k: Karisim): (r: number) => KonutTuru {
   return (r: number) => turSec(k, r);
 }
 
+/** Küçük ikili yığın: tohumlar merkeze yakınlık sırasıyla işlenir (sokaklar merkezden dışa büyür). */
+class Yigin {
+  private k: number[] = [];
+  private v: number[] = [];
+  get bos() {
+    return this.k.length === 0;
+  }
+  ekle(anahtar: number, x: number, z: number) {
+    const k = this.k;
+    const v = this.v;
+    let i = k.length;
+    k.push(anahtar);
+    v.push(x, z);
+    while (i > 0) {
+      const u = (i - 1) >> 1;
+      if (k[u] <= k[i]) break;
+      [k[u], k[i]] = [k[i], k[u]];
+      [v[2 * u], v[2 * i]] = [v[2 * i], v[2 * u]];
+      [v[2 * u + 1], v[2 * i + 1]] = [v[2 * i + 1], v[2 * u + 1]];
+      i = u;
+    }
+  }
+  /** En küçük anahtarlı tohumu çıkar: [x, z]. */
+  al(): [number, number] {
+    const k = this.k;
+    const v = this.v;
+    const out: [number, number] = [v[0], v[1]];
+    const sk = k.pop()!;
+    const sz = v.pop()!;
+    const sx = v.pop()!;
+    if (k.length) {
+      k[0] = sk;
+      v[0] = sx;
+      v[1] = sz;
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1;
+        const r = l + 1;
+        let m = i;
+        if (l < k.length && k[l] < k[m]) m = l;
+        if (r < k.length && k[r] < k[m]) m = r;
+        if (m === i) break;
+        [k[m], k[i]] = [k[i], k[m]];
+        [v[2 * m], v[2 * i]] = [v[2 * i], v[2 * m]];
+        [v[2 * m + 1], v[2 * i + 1]] = [v[2 * i + 1], v[2 * m + 1]];
+        i = m;
+      }
+    }
+    return out;
+  }
+}
+
 /** Karışımın ortalama parsel ölçüleri (sokak aralığı ve kapasite tahmini için). */
 function ortalama(k: Karisim): { f: number; d: number } {
   let top = 0;
@@ -363,7 +420,7 @@ export function dokuUret(g: DokuGirdi): DokuCikti {
       let oz = dz0;
       const n = Math.ceil(boy / ADIM);
       for (let k = 0; k < n; k++) {
-        const a = a0 + 0.45 * yon(px / 230, pz / 230) + (dik ? Math.PI / 2 : 0);
+        const a = a0 + 0.55 * yon(px / 170, pz / 170) + (dik ? Math.PI / 2 : 0);
         let dx = Math.cos(a);
         let dz = -Math.sin(a);
         if (dx * ox + dz * oz < 0) {
@@ -398,26 +455,25 @@ export function dokuUret(g: DokuGirdi): DokuCikti {
       return s;
     };
 
-    // ilk tohum: merkez ya da yakınında uygun bir nokta
-    const kuyruk: number[] = [];
+    // ilk tohum: merkez ya da yakınında uygun bir nokta; sonrakiler merkeze yakınlık sırasıyla
+    const kuyruk = new Yigin();
+    const tohum = (x: number, z: number) => kuyruk.ekle((x - b.x) ** 2 + (z - b.z) ** 2, x, z);
     for (let k = 0; k < 40; k++) {
       const rr = k === 0 ? 0 : b.r * 0.5 * Math.sqrt(R());
       const aa = R() * Math.PI * 2;
       const x = b.x + Math.cos(aa) * rr;
       const z = b.z + Math.sin(aa) * rr;
       if (uygun(x, z)) {
-        kuyruk.push(x, z);
+        tohum(x, z);
         break;
       }
     }
 
-    let bas = 0;
-    while (bas < kuyruk.length && kapasite < kapasiteHedef && sokaklar.length < 20000) {
-      const sx = kuyruk[bas++];
-      const sz = kuyruk[bas++];
+    while (!kuyruk.bos && kapasite < kapasiteHedef && sokaklar.length < 20000) {
+      const [sx, sz] = kuyruk.al();
       if (!uygun(sx, sz) || izgara.yakin(sx, sz, aralik * 0.8)) continue;
       const id = sokaklar.length + 1;
-      const a = a0 + 0.45 * yon(sx / 230, sz / 230);
+      const a = a0 + 0.55 * yon(sx / 170, sz / 170);
       const dx = Math.cos(a);
       const dz = -Math.sin(a);
       const ileri = yuru(sx, sz, dx, dz, false, id, -1, b.r * 2.4);
@@ -439,8 +495,8 @@ export function dokuUret(g: DokuGirdi): DokuCikti {
         const nx = -tz / l;
         const nz = tx / l;
         if (k % 10 === 0) {
-          kuyruk.push(pts[k] + nx * aralik, pts[k + 1] + nz * aralik);
-          kuyruk.push(pts[k] - nx * aralik, pts[k + 1] - nz * aralik);
+          tohum(pts[k] + nx * aralik, pts[k + 1] + nz * aralik);
+          tohum(pts[k] - nx * aralik, pts[k + 1] - nz * aralik);
         }
         if (yol >= sonraki) {
           yol = 0;
@@ -478,6 +534,7 @@ export function dokuUret(g: DokuGirdi): DokuCikti {
     });
     const b = g.bolgeler[bi];
     const dusus = b.dusus ?? 1.6;
+    const titre = 0.55 + 1.5 * (b.seyreklik ?? 0);
     const sec = seciciler[bi];
     const n = p.length / 2;
     const L = (n - 1) * ADIM;
@@ -506,11 +563,13 @@ export function dokuUret(g: DokuGirdi): DokuCikti {
         const tz = (bz - az) / l;
         const nx = -tz * yan;
         const nz = tx * yan;
-        const off = sokak / 2 + 0.3 + d / 2;
+        // cephe hattı biraz oynak (0,3–0,9 m geri), ev sokağa ±3° açıyla: dizi cetvelle çekilmiş gibi durmasın
+        const off = sokak / 2 + 0.3 + R() * 0.6 + d / 2;
         const x = px + nx * off;
         const z = pz + nz * off;
         const r = Math.hypot(x - b.x, z - b.z) / b.r;
-        adaylar[bi].push(x, z, Math.atan2(-nx, -nz), f, d, TUR_SIRA[tur], r * r * dusus + R() * 0.55);
+        const ry = Math.atan2(-nx, -nz) + (R() - 0.5) * 0.1;
+        adaylar[bi].push(x, z, ry, f, d, TUR_SIRA[tur], r * r * dusus + R() * titre);
         s0 += f + ara;
       }
     }

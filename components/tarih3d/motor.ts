@@ -9,6 +9,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EdgesGeometry } from 'three';
 import { Heightfield, WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
 import { INST_STRIDE, renkle, type MeshArrays } from '@/lib/tarih3d/uret';
+import { konutGeo } from '@/lib/tarih3d/konutKit';
 import * as K from '@/lib/tarih3d/kit';
 import { aradaPoz, konumdanPoz, offsetFor, pozKonum, viewOffset, type Kutu, type Poz } from '@/lib/tarih3d/kamera';
 import type { CameraPreset, Label, SahneTanim } from '@/lib/tarih3d/sahne';
@@ -424,7 +425,8 @@ export class Motor {
       k.disposables.push(geo, m);
       pick(m, card);
     };
-    add(renkle(K.evBirim(), 'alci'), city.houses, 'ev', (t) => 0.86 + t * 0.16, true);
+    // evler: stil başına bir örnekli ağ (Faz 6, K-67); şehirde uzak ayrıntı (pencere ve küçük parça yok)
+    for (const { tur, dizi } of city.evler) add(renkle(K.ayrintiyla('uzak', () => konutGeo(tur)), 'alci'), dizi, 'ev', (t) => 0.86 + t * 0.16, true);
     add(renkle(K.serviBirim(), 'alci', { [K.M.ahsap]: 0x9ea58a }), city.cypress, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.agacBirim(), 'alci', { [K.M.ahsap]: 0xb4b99c }), city.trees, 'agac', (t) => 0.85 + t * 0.15, true);
     add(renkle(K.cadirBirim(), 'alci', { [K.M.cadir]: 0xf0e8d6 }), city.tents, 'ordugah', (t) => 0.9 + t * 0.1, false);

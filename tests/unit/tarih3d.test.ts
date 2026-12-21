@@ -162,7 +162,7 @@ describe('şehir üreticisi', () => {
   test('aynı girdi aynı şehri üretir', () => {
     const a = run(0.45);
     const b = run(0.45);
-    expect(a.houses).toEqual(b.houses);
+    expect(a.evler).toEqual(b.evler);
     expect(a.tents).toEqual(b.tents);
     expect(a.solid.position.length).toBe(b.solid.position.length);
   });
@@ -180,16 +180,36 @@ describe('şehir üreticisi', () => {
     expect([...ghost].map((i) => o.objects[i - 1].card)).toEqual(['havariyun']);
   });
 
+  const evSayisi = (o: ReturnType<typeof run>) => o.evler.reduce((n, e) => n + e.dizi.length / INST_STRIDE, 0);
+
   test('evler sur içinde ya da kümelerde, simge yapıların boş alanına girmez', () => {
     const o = run(1);
-    expect(o.houses.length % INST_STRIDE).toBe(0);
-    expect(o.houses.length / INST_STRIDE).toBeGreaterThan(1000);
+    for (const e of o.evler) expect(e.dizi.length % INST_STRIDE).toBe(0);
+    expect(evSayisi(o)).toBeGreaterThan(1000);
+    expect(evSayisi(o)).toBe(o.stats.evler);
     const [hx, hz] = toXZ(LANDMARKS.find((l) => l.id === 'hipodrom')!.lat, LANDMARKS.find((l) => l.id === 'hipodrom')!.lon);
-    for (let i = 0; i < o.houses.length; i += INST_STRIDE) {
-      expect(Math.hypot(o.houses[i] - hx, o.houses[i + 2] - hz)).toBeGreaterThanOrEqual(260);
-    }
+    for (const { dizi } of o.evler)
+      for (let i = 0; i < dizi.length; i += INST_STRIDE) {
+        expect(Math.hypot(dizi[i] - hx, dizi[i + 2] - hz)).toBeGreaterThanOrEqual(260);
+      }
     // yoğunluk ev sayısını azaltır
-    expect(run(0.45).houses.length).toBeLessThan(o.houses.length * 0.6);
+    expect(evSayisi(run(0.45))).toBeLessThan(evSayisi(o) * 0.6);
+  });
+
+  test('1453 dokusu: sur içi Bizans evleri, Galata taş evleri, Üsküdar Osmanlı; Osmanlı çıkmalı ev yok', () => {
+    const o = run(1);
+    const turler = new Set(o.evler.map((e) => e.tur));
+    for (const t of ['bizans-tek', 'bizans-gurfe', 'bizans-avlu', 'galata-tas'] as const) expect(turler.has(t), t).toBe(true);
+    for (const t of ['osmanli-iki', 'osmanli-uc', 'kagir-sira', 'apartman'] as const) expect(turler.has(t), t).toBe(false);
+    const galata = o.evler.find((e) => e.tur === 'galata-tas')!;
+    for (let i = 0; i < galata.dizi.length; i += INST_STRIDE) expect(inPolygon(galata.dizi[i], galata.dizi[i + 2], lines.galata_ici)).toBe(true);
+    expect(o.stats.sokak_m).toBeGreaterThan(1000);
+  });
+
+  test('yük denemesi: istenen sayıda ev sur içine yerleşir', () => {
+    const o = uret({ sahne: '1453', heights: new Float32Array(heights), w: W, h: H, lines, density: 1, evSayisi: 3000 });
+    expect(evSayisi(o)).toBe(3000);
+    for (const { dizi } of o.evler) for (let i = 0; i < dizi.length; i += INST_STRIDE) expect(inPolygon(dizi[i], dizi[i + 2], lines.sur_ici)).toBe(true);
   });
 
   test('çadırlar sur içinde değil', () => {
