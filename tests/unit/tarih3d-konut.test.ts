@@ -236,7 +236,7 @@ describe('sınıf örnekleri (vitrin: sıradan ev, mahalle dokusu)', () => {
   const matVar = (g: BufferGeometry, m: number) => Array.from(g.attributes.mat.array as ArrayLike<number>).includes(m);
 
   test('simge yapılardan ayrı: şehirde yerleşmez, kimlikler çakışmaz, yapiAl ikisini de bulur', () => {
-    expect(YAPILAR.length).toBe(17);
+    expect(YAPILAR.length).toBeGreaterThanOrEqual(17);
     expect(YAPILAR.some((y) => y.sinif)).toBe(false);
     const ids = [...YAPILAR, ...SINIFLAR].map((y) => y.id);
     expect(new Set(ids).size).toBe(ids.length);

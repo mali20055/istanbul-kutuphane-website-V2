@@ -191,9 +191,9 @@ describe('yapı kiti (Faz 4)', () => {
 });
 
 describe('Faz 4b: hisarlar, saraylar, Milion, forum', () => {
-  test('17 yapı; yeni yapıların hepsi listede', () => {
+  test('Faz 4b yapılarının hepsi listede', () => {
     for (const id of ['rumelihisari', 'anadoluhisari', 'topkapi', 'dolmabahce', 'buyuksaray', 'milion', 'forum']) expect(yapiAl(id), id).not.toBeNull();
-    expect(YAPILAR.length).toBe(17);
+    expect(YAPILAR.length).toBeGreaterThanOrEqual(17);
     expect(YAPILAR.reduce((n, y) => n + y.haller.length, 0)).toBeGreaterThanOrEqual(60);
   });
 

@@ -26,6 +26,10 @@ import {
   rumeliHisari,
   topkapi,
   yikinti,
+  bedesten,
+  beyazitKulesi,
+  eskiSaray,
+  yedikule,
 } from './yapikit';
 
 const wp = (id: string, title: string, slug: string): SourceRef => ({
@@ -56,6 +60,29 @@ export const HAL_KAYNAKLARI: Record<string, SourceRef> = {
   wpBuyukSaray: wp('wpBuyukSaray', 'Great Palace of Constantinople', 'Great_Palace_of_Constantinople'),
   wpMilion: wp('wpMilion', 'Milion', 'Milion'),
   wpForum: wp('wpForum', 'Forum of Constantine', 'Forum_of_Constantine'),
+  wpBayezid: wp('wpBayezid', 'Bayezid II Mosque, Istanbul', 'Bayezid_II_Mosque,_Istanbul'),
+  wpSehzade: wp('wpSehzade', 'Şehzade Mosque', '%C5%9Eehzade_Mosque'),
+  wpRustem: wp('wpRustem', 'Rüstem Pasha Mosque', 'R%C3%BCstem_Pasha_Mosque'),
+  wpMihrimah: wp('wpMihrimah', 'Mihrimah Sultan Mosque (Edirnekapı)', 'Mihrimah_Sultan_Mosque_(Edirnekap%C4%B1)'),
+  wpYedikule: wp('wpYedikule', 'Yedikule Fortress', 'Yedikule_Fortress'),
+  wpEskiSaray: wp('wpEskiSaray', 'Eski Saray', 'Eski_Saray'),
+  wpBeyazitKulesi: wp('wpBeyazitKulesi', 'Beyazıt Tower', 'Beyaz%C4%B1t_Tower'),
+  wpUniversite: wp('wpUniversite', 'Istanbul University', 'Istanbul_University'),
+  wpEyup: wp('wpEyup', 'Eyüp Sultan Mosque', 'Ey%C3%BCp_Sultan_Mosque'),
+  wpKapaliCarsi: wp('wpKapaliCarsi', 'Grand Bazaar, Istanbul', 'Grand_Bazaar,_Istanbul'),
+  a24: {
+    id: 'a24',
+    kind: 'modern araştırma',
+    title: 'Sitenin araştırması: Salacak’tan silüet, yapıların açısı, uzaklığı ve yüksekliği (docs/arastirma/istanbul-tarihi.md §24)',
+    date: '2026',
+  },
+  wikidata: {
+    id: 'wikidata',
+    kind: 'modern araştırma',
+    title: 'Wikidata yer listesi (public/tarih3d/katman/yerler.json, Faz 5): kulelerin ve kapıların koordinatları',
+    date: '2026',
+    url: 'https://www.wikidata.org',
+  },
   prokopios: { id: 'prokopios', kind: 'çağdaş metin', title: 'Prokopios, Yapılar Üzerine (De Aedificiis): Ayasofya’nın ilk kubbesinin tarifi', date: '~554' },
   fossati: {
     id: 'fossati',
@@ -462,9 +489,9 @@ const FATIH: YapiTanim = {
       claims: [
         { aspect: 'yer', level: 'belgeli', sources: ['a08'], why: 'Bugünkü caminin temelleri üstünde.' },
         { aspect: 'biçim', level: 'güçlü tahmin', sources: ['a08'], why: 'Tek yarım kubbeli plan restitüsyonlardan.' },
-        { aspect: 'yükseklik', level: 'temsilî', sources: ['a08'], why: 'Kubbe boyu ve minare sayısı doğrulanmadı.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['a08', 'a24'], why: 'Kubbe boyu ve minare sayısı doğrulanmadı; minareler silüet şemasındaki 58 m.' },
       ],
-      uret: () => cami({ D: 26, tepe: 44, yarim: 1, minare: { duzen: 'on', h: 52, serefe: 2 }, avlu: true }),
+      uret: () => cami({ D: 26, tepe: 44, yarim: 1, minare: { duzen: 'on', h: 58, serefe: 2 }, avlu: true }),
     },
     {
       yil: 1766,
@@ -482,9 +509,9 @@ const FATIH: YapiTanim = {
       claims: [
         { aspect: 'yer', level: 'ayakta', sources: ['ayakta'], why: 'Yapı ayakta.' },
         { aspect: 'biçim', level: 'ayakta', sources: ['ayakta', 'a08'], why: 'Bugünkü yapı.' },
-        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['a08'], why: 'Kubbe ve minare boyu doğrulanmadı.' },
+        { aspect: 'yükseklik', level: 'güçlü tahmin', sources: ['a08', 'a24'], why: 'Kubbe ve minare boyu doğrulanmadı; minareler silüet şemasındaki 58 m.' },
       ],
-      uret: () => cami({ D: 26, tepe: 44, yarim: 4, minare: { duzen: 'on', h: 52, serefe: 2 }, avlu: true }),
+      uret: () => cami({ D: 26, tepe: 44, yarim: 4, minare: { duzen: 'on', h: 58, serefe: 2 }, avlu: true }),
     },
   ],
 };
@@ -974,6 +1001,264 @@ const FORUM: YapiTanim = {
   ],
 };
 
+// ---------------------------------------------------------------- Faz 12: Fatih'in şehri ve Sinan'ın silüeti
+
+const BAYEZID: YapiTanim = {
+  id: 'bayezid',
+  ad: 'Bayezid Camii',
+  lat: 41.01028,
+  lon: 28.96528,
+  bearing: 151,
+  haller: [
+    {
+      yil: 1506,
+      ad: 'II. Bayezid’in camisi',
+      durum: 'yeni',
+      ozet: '1501–06’da yapıldı: 16,78 m çaplı kubbe (dıştan 44 m), kıble ve giriş ekseninde iki yarım kubbe; iki minare tabhane kanatlarının uçlarında.',
+      claims: [
+        yer(['ayakta', 'wpBayezid']),
+        { aspect: 'yükseklik', level: 'belgeli', sources: ['wpBayezid'], why: 'Kubbe dıştan 44 m; minarelerin boyu kaynakta yok (silüet şemasındaki 58 m kullanıldı).' },
+        { aspect: 'plan', level: 'belgeli', sources: ['wpBayezid', 'ayakta'], why: 'İki yarım kubbe ve kanat uçlarındaki iki minare belgeli; kanatların ölçüsü sadeleştirildi.' },
+        { aspect: 'biçim', level: 'güçlü tahmin', sources: ['ayakta', 'a24'], why: 'Kütle bugünkü yapıdan; şerefe sayısı ve minare boyu doğrulanmadı.' },
+      ],
+      uret: () => cami({ D: 16.78, tepe: 44, yarim: 2, minare: { duzen: 'kanat', h: 58, serefe: 1, x: 36 }, avlu: true }),
+    },
+  ],
+};
+
+const SEHZADE: YapiTanim = {
+  id: 'sehzade',
+  ad: 'Şehzade Camii',
+  lat: 41.01379,
+  lon: 28.95718,
+  bearing: 151,
+  haller: [
+    {
+      yil: 1548,
+      ad: 'Sinan’ın ilk selatin camisi',
+      durum: 'yeni',
+      ozet: 'Sinan 1543–48’de yaptı: 19 m çaplı, 37 m yüksekliğinde kubbe, dört yarım kubbe; ikişer şerefeli iki minare, 55 m.',
+      claims: [
+        yer(['ayakta', 'wpSehzade']),
+        { aspect: 'yükseklik', level: 'ayakta', sources: ['wpSehzade'], why: 'Kubbe 37 m, minareler 55 m.' },
+        { aspect: 'biçim', level: 'belgeli', sources: ['ayakta', 'wpSehzade'], why: 'Dört yarım kubbe ve köşelerde dört küçük kubbe; kütle sadeleştirildi.' },
+      ],
+      uret: () => cami({ D: 19, tepe: 37, yarim: 4, minare: { duzen: 'on', h: 55, serefe: 2 }, avlu: true }),
+      tepe: 55,
+    },
+  ],
+};
+
+const RUSTEMPASA: YapiTanim = {
+  id: 'rustempasa',
+  ad: 'Rüstem Paşa Camii',
+  lat: 41.01759,
+  lon: 28.96874,
+  bearing: 151,
+  haller: [
+    {
+      yil: 1563,
+      ad: 'Dükkânların üstünde',
+      durum: 'yeni',
+      ozet: 'Sinan’ın 1561–63’te yaptığı küçük cami; kira gelirleri camiyi yaşatan tonozlu dükkânların üstünde, yüksek bir terasta. Yarım kubbeler köşegenlerde; tek minare.',
+      claims: [
+        yer(['ayakta', 'wpRustem']),
+        { aspect: 'plan', level: 'belgeli', sources: ['wpRustem'], why: 'Dükkânların üstündeki teras ve tek minare belgeli.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['a24'], why: 'Terasın, kubbenin ve minarenin boyu kaynakta yok; silüet şemasındaki boylar kullanıldı.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpRustem'], why: 'Köşegendeki dört yarım kubbe maket kitinde yok; kubbe yalnız.' },
+      ],
+      uret: () => cami({ D: 15, tepe: 23, yarim: 0, minare: { duzen: 'tek', h: 33, serefe: 1 }, kaide: 5 }),
+    },
+  ],
+};
+
+const MIHRIMAH: YapiTanim = {
+  id: 'mihrimah',
+  ad: 'Mihrimah Sultan Camii (Edirnekapı)',
+  lat: 41.02916,
+  lon: 28.93584,
+  bearing: 151,
+  haller: [
+    {
+      yil: 1570,
+      yaklasik: true,
+      ad: 'Altıncı tepede',
+      durum: 'yeni',
+      ozet: 'Sinan ~1563–70’te şehrin en yüksek tepesine, Edirnekapı’ya yaptı: 20 m çaplı, 37 m yüksekliğinde tek kubbe, ince uzun tek minare.',
+      claims: [
+        yer(['ayakta', 'wpMihrimah']),
+        { aspect: 'yükseklik', level: 'belgeli', sources: ['wpMihrimah'], why: 'Kubbe 37 m; minarenin boyu kaynakta yok (silüet şemasındaki 50 m kullanıldı).' },
+        { aspect: 'biçim', level: 'belgeli', sources: ['ayakta', 'wpMihrimah'], why: 'Yarım kubbesiz tek kubbe; kütle sadeleştirildi.' },
+      ],
+      uret: () => cami({ D: 20, tepe: 37, yarim: 0, minare: { duzen: 'tek', h: 50, serefe: 1 } }),
+    },
+  ],
+};
+
+const eyupBicim: Claim = { aspect: 'biçim', level: 'temsilî', sources: ['wpEyup'], why: 'Kubbenin ölçüsü kaynakta yok; kütle temsilî.' };
+
+const EYUP: YapiTanim = {
+  id: 'eyup',
+  ad: 'Eyüp Sultan Camii',
+  lat: 41.04795,
+  lon: 28.93379,
+  bearing: 151,
+  haller: [
+    {
+      yil: 1458,
+      ad: 'Fatih’in külliyesi',
+      durum: 'yeni',
+      ozet: 'Fetihten beş yıl sonra, 1458’de Ebû Eyyûb el-Ensârî’nin türbesinin yanına yapılan ilk Osmanlı külliyesi.',
+      claims: [yer(['ayakta', 'wpEyup']), { aspect: 'plan', level: 'bilinmiyor', sources: ['wpEyup'], why: 'İlk caminin planı ve ölçüsü bilinmiyor.' }, eyupBicim],
+      overallCap: 'temsilî',
+      uret: () => cami({ D: 14, tepe: 26, yarim: 0, minare: { duzen: 'on', h: 40, serefe: 1 }, avlu: true }),
+    },
+    {
+      yil: 1798,
+      ad: 'Yıkılıp yeniden',
+      durum: 'yapım hâlinde',
+      ozet: 'III. Selim 1798’de minareler dışında bütün yapıyı yıktırıp yeniden yaptırdı.',
+      claims: [yer(['ayakta', 'wpEyup']), { aspect: 'biçim', level: 'temsilî', sources: ['wpEyup'], why: 'Yapımın aşaması temsilî; minareler ayakta kaldı.' }],
+      uret: () => cami({ D: 14, tepe: 26, yarim: 4, minare: { duzen: 'on', h: 40, serefe: 1 }, yapim: 0.5 }),
+    },
+    {
+      yil: 1800,
+      ad: 'Bugünkü cami',
+      durum: 'yeni',
+      ozet: '1800’de biten bugünkü cami: yarım kubbelerle çevrili merkezî kubbe; iki minare eski biçimlerinde (1822’de biri yeniden yapıldı).',
+      claims: [yer(['ayakta', 'wpEyup']), { aspect: 'plan', level: 'ayakta', sources: ['ayakta', 'wpEyup'], why: 'Bugünkü yapı.' }, eyupBicim],
+      uret: () => cami({ D: 14, tepe: 26, yarim: 4, minare: { duzen: 'on', h: 40, serefe: 1 }, avlu: true }),
+    },
+  ],
+};
+
+const YEDIKULE: YapiTanim = {
+  id: 'yedikule',
+  ad: 'Yedikule',
+  lat: 40.99316,
+  lon: 28.92336,
+  bearing: 180,
+  haller: [
+    {
+      yil: 1458,
+      ad: 'Yedi kuleli iç kale',
+      durum: 'yeni',
+      ozet: 'II. Mehmed 1458’de Altınkapı’nın arkasına üç yuvarlak kule ekleyerek beşgen bir iç kale kurdu; Bizans’tan iki sur kulesi ve Altınkapı’nın iki pilonu kaldı. Hazine, sonra zindan.',
+      claims: [
+        yer(['ayakta', 'wpYedikule']),
+        { aspect: 'plan', level: 'güçlü tahmin', sources: ['wpYedikule', 'wikidata'], why: 'Beşgen plan ve yedi kule belgeli; kulelerin yerleri Wikidata noktalarından, köşe kuleleri batı surunun uzantısında.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpYedikule'], why: 'Kulelerin ve surların boyu kaynakta yok.' },
+      ],
+      uret: () => yedikule(),
+    },
+  ],
+};
+
+const ESKISARAY: YapiTanim = {
+  id: 'eskisaray',
+  ad: 'Eski Saray',
+  lat: 41.013,
+  lon: 28.96425,
+  bearing: 180,
+  eslik: ['beyazitkulesi'],
+  haller: [
+    {
+      yil: 1458,
+      ad: 'Fatih’in ilk sarayı',
+      durum: 'yeni',
+      ozet: 'Fetihten hemen sonra başlayan, 1458’de biten ilk Osmanlı sarayı (Dukas ve Kritovulos 1455 der). Evliya Çelebi kurşun örtülü dikdörtgen bir surla çevrili olduğunu yazar.',
+      claims: [
+        { aspect: 'yer', level: 'belgeli', sources: ['wpEskiSaray', 'wpUniversite'], why: 'Süleymaniye ile Bayezid Camii arasında, bugünkü İstanbul Üniversitesi’nin yerinde.' },
+        { aspect: 'plan', level: 'temsilî', sources: ['wpEskiSaray'], why: 'Dikdörtgen sur belgeli; sınırı üniversite alanı kadar gösterildi (Evliya’nın 12.000 arşınlık çevresi doğrulanmadı).' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpEskiSaray'], why: 'Kurşun örtülü sur belgeli; içteki köşklerin sayısı, yeri ve biçimi temsilî (yalnız ölçek gösteriliyor).' },
+      ],
+      overallCap: 'temsilî',
+      uret: () => eskiSaray('saray'),
+    },
+    {
+      yil: 1687,
+      ad: 'Yandı',
+      durum: 'harabe',
+      ozet: '1687’deki büyük yangında saray hiçbir şey kalmadan yandı ve bir daha yapılmadı.',
+      claims: [{ aspect: 'yer', level: 'belgeli', sources: ['wpEskiSaray'], why: 'Yer kesin.' }],
+    },
+    {
+      yil: 1866,
+      ad: 'Harbiye Nezareti',
+      durum: 'yeni',
+      ozet: 'Fransız mimar Bourgerois’nın 1865–66’da bitirdiği ana bina 1879’dan Harbiye Nezareti; 1923’ten sonra Darülfünun’a, bugün İstanbul Üniversitesi’ne verildi.',
+      claims: [
+        { aspect: 'yer', level: 'ayakta', sources: ['ayakta', 'wpUniversite'], why: 'Bina ayakta.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['wpUniversite'], why: 'Binanın ve çevre duvarının ölçüsü sadeleştirildi.' },
+      ],
+      uret: () => eskiSaray('nezaret'),
+    },
+  ],
+};
+
+const BEYAZITKULESI: YapiTanim = {
+  id: 'beyazitkulesi',
+  ad: 'Beyazıt Kulesi',
+  lat: 41.01277,
+  lon: 28.96486,
+  bearing: 180,
+  haller: [
+    {
+      yil: 1749,
+      ad: 'Ahşap yangın kulesi',
+      durum: 'yeni',
+      ozet: 'Beyazıt’taki ilk yangın gözetleme kulesi 1749’da ahşaptan yapıldı.',
+      claims: [yer(['wpBeyazitKulesi']), { aspect: 'biçim', level: 'temsilî', sources: ['wpBeyazitKulesi'], why: 'Ahşap kulenin boyu ve biçimi kaynakta yok.' }],
+      overallCap: 'temsilî',
+      uret: () => beyazitKulesi('ahsap'),
+    },
+    {
+      yil: 1756,
+      ad: 'Yandı, yeniden ahşap',
+      durum: 'yeni',
+      ozet: '1756 Cibali yangınında yandı; yerine yine ahşap bir kule yapıldı (yılı kaynakta yok). 1826’da Yeniçeri Ocağı kaldırılınca çıkan olaylarda bu da, hemen yapılan bir sonraki de yakıldı.',
+      claims: [yer(['wpBeyazitKulesi']), { aspect: 'biçim', level: 'temsilî', sources: ['wpBeyazitKulesi'], why: 'Kulelerin boyu ve biçimi kaynakta yok.' }],
+      overallCap: 'temsilî',
+      uret: () => beyazitKulesi('ahsap'),
+    },
+    {
+      yil: 1828,
+      ad: 'Taş kule',
+      durum: 'yeni',
+      ozet: 'Senekerim Balyan 1828’de kuleyi taştan yaptı: 85 m. Bugün de gözetleme ve hava işareti için kullanılıyor.',
+      claims: [
+        yer(['ayakta', 'wpBeyazitKulesi']),
+        { aspect: 'yükseklik', level: 'ayakta', sources: ['wpBeyazitKulesi'], why: '85 m.' },
+        { aspect: 'biçim', level: 'temsilî', sources: ['ayakta'], why: 'Kesit ve katlar sadeleştirildi.' },
+      ],
+      uret: () => beyazitKulesi('tas'),
+      tepe: 85,
+    },
+  ],
+};
+
+const BEDESTEN: YapiTanim = {
+  id: 'bedesten',
+  ad: 'Cevahir Bedesteni',
+  lat: 41.01064,
+  lon: 28.96849,
+  bearing: 90,
+  haller: [
+    {
+      yil: 1461,
+      ad: 'Kapalıçarşı’nın çekirdeği',
+      durum: 'yeni',
+      ozet: '1455/56 kışında başlayıp 1460/61 kışında biten taş bedesten: 43,30 × 29,50 m; üç sıra beşer göz, her gözde tuğla kubbe. Çarşı çevresinde büyüdü.',
+      claims: [
+        yer(['ayakta', 'wpKapaliCarsi']),
+        { aspect: 'plan', level: 'ayakta', sources: ['wpKapaliCarsi'], why: 'Ölçü ve göz düzeni belgeli; uzun ekseninin yönü temsilî.' },
+        { aspect: 'yükseklik', level: 'temsilî', sources: ['wpKapaliCarsi'], why: 'Duvar ve kubbe boyu kaynakta yok.' },
+      ],
+      uret: () => bedesten(),
+    },
+  ],
+};
+
 export const YAPILAR: readonly YapiTanim[] = [
   AYASOFYA,
   GALATA,
@@ -992,6 +1277,15 @@ export const YAPILAR: readonly YapiTanim[] = [
   DOLMABAHCE,
   RUMELI,
   ANADOLU,
+  BAYEZID,
+  SEHZADE,
+  RUSTEMPASA,
+  MIHRIMAH,
+  EYUP,
+  YEDIKULE,
+  ESKISARAY,
+  BEYAZITKULESI,
+  BEDESTEN,
 ];
 
 /** Simge yapı ya da sınıf örneği. */

@@ -6,9 +6,10 @@
 // kipinde anın süresine sığar), uzak atlamada ve hareket azaltmada ışınlanır. Sahne dokunma almaz: kaydırma
 // sayfanındır. Anlatım DOM'da kalır; sahne ve etiketleri ekran okuyucudan gizlidir.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BELGESEL_RECETE, gorunumOf, katmanCizgileri, markOf, receteOf, yilKunye, type GeoKatman } from '@/lib/tarih3d/belgesel';
+import { BELGESEL_RECETE, MINYATUR_FOV, gorunumOf, katmanCizgileri, markOf, receteOf, salacakPoz, yilKunye, type BelgeselRecete, type GeoKatman } from '@/lib/tarih3d/belgesel';
 import { receteyePoz, ucusSuresi } from '@/lib/tarih3d/kamera';
-import { gokAn, kayitAyari } from '@/lib/tarih3d/gokIsik';
+import { gokAn, gunYaz, kayitAyari } from '@/lib/tarih3d/gokIsik';
+import { halAt, yapiAl } from '@/lib/tarih3d/haller';
 import { sahneAl } from '@/lib/tarih3d/sahneler';
 import { SAHNE_1453 } from '@/lib/tarih3d/sahne1453';
 import type { LayerId, MarkId } from '@/lib/tarih/film';
@@ -83,9 +84,40 @@ function useEtiketler(sahneId: string) {
         const k = markOf(m);
         out.set(`m:${m}`, { key: `m:${m}`, name: k.label, sub: k.sub, kind: 'isaret' });
       }
+      for (const id of r.yapilar ?? []) {
+        const y = yapiAl(id);
+        if (y) out.set(`y:${id}`, { key: `y:${id}`, name: y.ad, kind: 'yapi' });
+      }
     }
     return [...out.values()];
   }, [sahneId]);
+}
+
+/** Zaman şehrinde o yılda ayakta olan simge yapıların etiketleri (yüksekliği doğrulanmış tepe ya da 40 m). */
+function yapiEtiketleri(r: BelgeselRecete, oncelik0: number) {
+  return (r.yapilar ?? []).flatMap((id, i) => {
+    const y = yapiAl(id);
+    const h = y ? halAt(y, r.yil ?? 1453) : -1;
+    if (!y || h < 0 || !y.haller[h].uret) return [];
+    return [{ key: `y:${id}`, lat: y.lat, lon: y.lon, h: y.haller[h].tepe ?? 40, level: 1 as const, oncelik: oncelik0 + i / 10 }];
+  });
+}
+
+/** Anın reçetesi bu sahnede mi; silüet anı (`bakis`) sade ekranda (hareket azaltma, Hafif) 2B silüete bırakılır. */
+function kendiAni(r: BelgeselRecete | null, sahneId: string, sade: boolean): r is BelgeselRecete {
+  return !!r && r.sahne === sahneId && !(r.bakis && sade);
+}
+
+/** Künyenin ek yazısı: yüksekliklerin abartısı, minyatür düzeni, günü kaynaklı ya da temsilî gök. */
+function kunyeEki(r: BelgeselRecete | null): string {
+  if (!r) return '';
+  const ek: string[] = [];
+  if (r.minyatur) ek.push('minyatür düzeni, yükseklikler abartılı');
+  if (r.bakis) ek.push(`Salacak’tan, yükseklikler ${r.bakis.dikey} kat`);
+  if (r.gokGun && r.yil != null) ek.push(`${gunYaz(r.yil, r.gokGun.ay, r.gokGun.gun)}, saat temsilî`);
+  if (r.gokKip) ek.push('gök temsilî');
+  if (r.gece) ek.push('gece temsilî');
+  return ek.map((x) => ` · ${x}`).join('');
 }
 
 /** Verisini önceden indir (Worker'da üretilir; GPU'ya dokunmaz). */
@@ -97,6 +129,9 @@ async function onceYukle(sahne: string) {
 }
 
 export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, index, rects, reduced, speed, dwellMs }: Props) {
+  // Silüet anları hareket azaltmada ve Hafif'te 2B silüette kalır (PLAN-TASLAGI Faz 12 kabulü): ölçülü çizim
+  // her cihazda aynı, 3B'ye geçiş yalnız kaldırabilen ve hareketi isteyen ekranda
+  const [hafif] = useState(() => (okuSeviye() ?? tahminEt()) === 'hafif');
   const host = useRef<HTMLDivElement>(null);
   const motor = useRef<Motor | null>(null);
   const zaman = useRef<ZamanSahne | null>(null);
@@ -104,6 +139,7 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
   const last = useRef<{ index: number; shown: boolean }>({ index: -10, shown: false });
   const labelEls = useRef(new Map<string, HTMLElement | null>());
   const kunyeYil = useRef<HTMLSpanElement>(null);
+  const kunyeEk = useRef<HTMLSpanElement>(null);
   // sahnenin kurulacağı yıl: etkin an ya da en yakın reçeteli an (kurulum sırasında okunur)
   const ilk = receteOf(itemId) ?? receteOf(yakinId ?? undefined);
   const ilkYil = useRef(ilk?.yil);
@@ -217,25 +253,50 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
     if (phase !== 'hazir' || !m) return;
     m.setSafe(rects.safe);
     const r = receteOf(itemId);
-    if (!on || !r || r.sahne !== sahneId) {
+    if (!on || !kendiAni(r, sahneId, reduced || hafif)) {
       m.setVisible(false);
       zaman.current?.dur();
+      // kesme ve dar açı yalnız kendi anında: gizlenince maket olağan hâline döner
+      m.setKesme(1, 0);
+      m.setFov(null);
       last.current.shown = false;
       return;
     }
     let live = true;
+    let sonraT = 0;
     m.setVisible(true);
     const { w, h } = m.size();
     const portrait = w < h;
-    const poz = receteyePoz({ view: gorunumOf(r), bearing: r.bearing, elevation: Math.min(70, r.elevation + (portrait ? 10 : 0)) }, { w, h }, rects.safe, m.fovFor(w, h));
+    // kamera: Salacak'tan bakış (silüet), minyatür (dar açı, tepeden) ya da görünüme göre
+    let fov: number | null = null;
+    let poz;
+    if (r.bakis) {
+      const b = salacakPoz(r.bakis, { w, h }, rects.safe);
+      poz = b.poz;
+      fov = b.fov;
+    } else if (r.minyatur) {
+      fov = MINYATUR_FOV;
+      poz = receteyePoz({ view: gorunumOf(r), bearing: r.bearing, elevation: r.elevation }, { w, h }, rects.safe, fov);
+    } else {
+      poz = receteyePoz({ view: gorunumOf(r), bearing: r.bearing, elevation: Math.min(70, r.elevation + (portrait ? 10 : 0)) }, { w, h }, rects.safe, m.fovFor(w, h));
+    }
     const far = !last.current.shown || Math.abs(index - last.current.index) > 2;
     let ms = 0;
-    if (far || reduced) m.jumpTo(poz);
-    else {
+    if (far || reduced) {
+      m.setFov(fov);
+      m.jumpTo(poz);
+    } else {
       ms = ucusSuresi(m.poz(), poz, speed, dwellMs ?? undefined);
+      m.setFov(fov, ms);
       m.flyTo(poz, ms);
     }
     last.current = { index, shown: true };
+    // silüette yükseklikler abartılı (hemen); minyatür kamera varınca açılır (hareket azaltmada hemen, son hâliyle)
+    if (r.minyatur) {
+      m.setKesme(1, 0);
+      m.setKesme(1, 1, reduced ? 0 : 1800, ms + 250);
+    } else m.setKesme(r.bakis?.dikey ?? 1, 0, far || reduced ? 0 : ms);
+    if (kunyeEk.current) kunyeEk.current.textContent = kunyeEki(r);
 
     const z = zaman.current;
     if (z && r.yil != null) {
@@ -248,9 +309,21 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
         if (!live) return;
         if (yazi) yazi.textContent = yilKunye(r);
         if (r.isik === 'yangin') m.setIsik('yangin');
+        // yangından sonra: okur anda kalırken şehir yeniden yapılır (yanan evler yıl yıl yükselir)
+        const sn = r.sonra;
+        if (!sn) return;
+        sonraT = window.setTimeout(() => {
+          if (!live) return;
+          // yangın söner; gök aynı akşam kalır ama artık o günün değil (temsilî)
+          m.setIsik('gunduz');
+          if (kunyeEk.current) kunyeEk.current.textContent = kunyeEki({ ...r, gokGun: undefined, gokKip: 'aksam' });
+          z.git(sn.yil, reduced ? 0 : 5200, (y) => {
+            if (yazi) yazi.textContent = yilKunye({ yil: y });
+          });
+        }, sn.bekle);
       });
-      // gece temsilî (tarihi bilinmeyen gece: o yılın 1 Haziran gecesi); yoksa maket odası
-      m.setGok(r.gece ? gokAn(r.yil, 'gece').ayar : null);
+      // gök: günü kaynaklı (saat temsilî), temsilî (silüetin akşamı) ya da temsilî gece (o yılın 1 Haziran'ı); yoksa maket odası
+      m.setGok(r.gokGun ? gokAn(r.yil, r.gokGun.kip, r.gokGun).ayar : r.gokKip ? gokAn(r.yil, r.gokKip).ayar : r.gece ? gokAn(r.yil, 'gece').ayar : null);
     } else {
       m.setIsik(r.isik ?? 'gunduz');
       // anın göğü (Faz 10): tutulmuş Ay, şafak; yoksa maket odası
@@ -269,6 +342,7 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
         const l = s?.labels.find((x) => x.card === c);
         return l ? [{ key: c, lat: l.lat, lon: l.lon, h: l.h, level: 1 as const, oncelik: 1 + i }] : [];
       }),
+      ...yapiEtiketleri(r, 1),
     ];
     m.setLabels(list);
 
@@ -298,18 +372,19 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
       .catch(() => {});
     return () => {
       live = false;
+      window.clearTimeout(sonraT);
     };
-  }, [phase, on, itemId, index, rects, reduced, speed, dwellMs, sahneId]);
+  }, [phase, on, itemId, index, rects, reduced, hafif, speed, dwellMs, sahneId]);
 
   if (phase === 'hata') return null;
   const r = receteOf(itemId);
-  const shown = on && phase === 'hazir' && !!r && r.sahne === sahneId;
-  const tint = shown ? (r?.isik ?? '') : '';
+  const shown = on && phase === 'hazir' && kendiAni(r, sahneId, reduced || hafif);
+  const tint = shown ? (r?.minyatur ? 'minyatur' : (r?.isik ?? '')) : '';
   const gokVar = shown && !!r?.gok;
   return (
     <div className="fmk" data-on={shown ? '' : undefined} aria-hidden>
       <div ref={host} className="fmk-canvas" />
-      <div className="fm-tint" data-t={tint === 'yangin' ? 'yangin' : ''} />
+      <div className="fm-tint" data-t={tint === 'yangin' || tint === 'minyatur' ? tint : ''} />
       <div className="fmk-labels">
         {[...etiketler, ...uclar].map((e) => (
           <span
@@ -326,11 +401,16 @@ export function BelgeselMaket({ itemId, sahne: sahneId, yakinId, onYukle, on, in
           </span>
         ))}
       </div>
-      {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte */}
-      <p className="fmk-kunye" style={{ left: rects.safe.x, top: rects.desktop ? rects.safe.y + rects.safe.h - 22 : rects.safe.y }}>
+      {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte ve sığmazsa iki satır (Faz 12: ekler uzadı) */}
+      <p
+        className="fmk-kunye"
+        data-dar={rects.desktop ? undefined : ''}
+        style={{ left: rects.safe.x, top: rects.desktop ? rects.safe.y + rects.safe.h - 22 : rects.safe.y, maxWidth: rects.desktop ? undefined : Math.max(120, rects.safe.w - 20) }}
+      >
         {sahneId === 'zaman' ? (
           <>
-            Canlandırma · <span ref={kunyeYil} /> · kaynaklara dayalı maket{shown && r?.gece ? ' · gece temsilî' : ''}
+            Canlandırma · <span ref={kunyeYil} /> · kaynaklara dayalı maket
+            <span ref={kunyeEk} />
           </>
         ) : (
           <>Canlandırma · 1453 · kaynaklara dayalı maket{gokVar ? ' · gök hesap' : ''}</>

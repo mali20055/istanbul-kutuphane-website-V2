@@ -13,8 +13,10 @@ import { aradaPoz, konumdanPoz, pozKonum, receteyePoz, ucusSuresi, viewOffset, t
 import { VARLIKLAR } from '@/lib/tarih3d/varliklar';
 import { sahneBoyu, varlikUrl } from '@/lib/tarih3d/varlik';
 import { CHAPTERS, VIEWS } from '@/lib/tarih/film';
-import { BELGESEL_BOLUM, BELGESEL_BOLUMLER, BELGESEL_RECETE, katmanCizgileri, kutuyaKirp, markOf, unproject, yakinSahne, yilKunye, yolToLatLon } from '@/lib/tarih3d/belgesel';
-import { ESKI_SURLAR, surKarti } from '@/lib/tarih3d/zaman';
+import { BELGESEL_BOLUM, BELGESEL_BOLUMLER, BELGESEL_RECETE, SALACAK, katmanCizgileri, kutuyaKirp, markOf, salacakPoz, unproject, yakinSahne, yilKunye, yolToLatLon } from '@/lib/tarih3d/belgesel';
+import { SIL_BUILDINGS } from '@/lib/tarih/siluet';
+import { YAPILAR, halAt, halKutlesi, yapiAl } from '@/lib/tarih3d/haller';
+import { ESKI_SURLAR, YUKSELME, surKarti } from '@/lib/tarih3d/zaman';
 import { yildakiNesneler, zamanKarti } from '@/lib/tarih3d/zamanOlay';
 import { buildItems, project, stageOf } from '@/lib/tarih/timeline';
 import { yuzdelik } from '@/components/tarih3d/kalite';
@@ -341,7 +343,7 @@ describe('veri sürümleri ve boyut bütçesi (Faz 2)', () => {
   });
 });
 
-describe('belgeselde 3B (Faz 3, Faz 11)', () => {
+describe('belgeselde 3B (Faz 3, Faz 11, Faz 12)', () => {
   const items = buildItems();
   const geo = JSON.parse(readFileSync('public/tarih/geo.json', 'utf8')) as { layers: Record<string, { d: string; items?: { label: string; d: string }[] }> };
 
@@ -352,7 +354,10 @@ describe('belgeselde 3B (Faz 3, Faz 11)', () => {
       const it = items.find((i) => i.id === id);
       expect(it, id).toBeDefined();
       expect(BELGESEL_BOLUMLER as readonly string[], id).toContain(it!.chapter?.id);
-      expect(stageOf(it!).k, id).toBe('harita');
+      // harita anları; Faz 12'den silüet anları da (Salacak'tan bakışla)
+      const k = stageOf(it!).k;
+      expect(['harita', 'siluet'], id).toContain(k);
+      if (k === 'siluet') expect(r.bakis, id).toBeDefined();
       if (it!.chapter?.id === BELGESEL_BOLUM) {
         expect(r.sahne, id).toBe('1453');
         expect(r.yil, id).toBeUndefined();
@@ -379,13 +384,26 @@ describe('belgeselde 3B (Faz 3, Faz 11)', () => {
     }
   });
 
-  test('zaman şehrinin yılı anlatı sırasıyla ilerler, bölümün tarih aralığında kalır', () => {
+  test('zaman şehrinin yılı anlatı sırasıyla ilerler; geri dönüş yalnız maket gizliyken (araya 2B an girince)', () => {
+    // Faz 12: XIII'te silüet 1453'ten yeniden başlar; arada görseller var, maket gizliyken şehir ışınlanır
     let once = -Infinity;
     for (const it of items) {
       const r = BELGESEL_RECETE[it.id];
-      if (!r || r.sahne !== 'zaman') continue;
+      if (!r || r.sahne !== 'zaman') {
+        once = -Infinity;
+        continue;
+      }
       expect(r.yil!, it.id).toBeGreaterThanOrEqual(once);
-      once = r.yil!;
+      if (r.sonra) expect(r.sonra.yil, it.id).toBeGreaterThan(r.yil!);
+      once = r.sonra?.yil ?? r.yil!;
+    }
+    // I–XI'de (Faz 11) yıl hiç geri gitmez
+    let i11 = -Infinity;
+    for (const it of items) {
+      const r = BELGESEL_RECETE[it.id];
+      if (!r || r.sahne !== 'zaman' || !['tarih-oncesi', 'byzantion', 'pers-koprusu', 'klasik', 'roma', 'nova-roma', 'justinianus', 'kusatmalar', 'latinler', 'galata'].includes(it.chapter!.id)) continue;
+      expect(r.yil!, it.id).toBeGreaterThanOrEqual(i11);
+      i11 = r.yil!;
     }
     // yıl yazısı: kesin olmayan yıl için yazı; kesin yıllar MÖ/MS
     expect(yilKunye({ yil: -513 })).toBe('MÖ 513');
@@ -451,7 +469,14 @@ describe('belgeselde 3B (Faz 3, Faz 11)', () => {
   test('reçetenin görünümü anın haritasıyla aynı, kamera açıları makul', () => {
     for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
       const st = stageOf(items.find((i) => i.id === id)!);
-      if (st.k === 'harita') expect(r.view, id).toBe(st.view);
+      // minyatür anı kendi görünümüyle (Eyüp'ten Yedikule'ye); silüet anlarında kamerayı Salacak verir
+      if (st.k === 'harita' && !r.minyatur) expect(r.view, id).toBe(st.view);
+      if (r.bakis) continue;
+      if (r.minyatur) {
+        expect(r.elevation, id).toBeGreaterThanOrEqual(80);
+        expect(r.elevation, id).toBeLessThan(90);
+        continue;
+      }
       // göğü olan anlar ufku göstermek için alçaktan bakar (Faz 10)
       expect(r.elevation, id).toBeGreaterThanOrEqual(r.gok ? 5 : 20);
       expect(r.elevation, id).toBeLessThanOrEqual(70);
@@ -553,4 +578,106 @@ test('yüzdelik', () => {
   expect(yuzdelik([5, 1, 4, 2, 3], 50)).toBe(3);
   expect(yuzdelik(Array.from({ length: 100 }, (_, i) => i + 1), 95)).toBe(95);
   expect(yuzdelik([], 95)).toBe(0);
+});
+
+describe('Osmanlı bölümleri 3B (Faz 12, K-73)', () => {
+  const items = buildItems();
+  const ustY = (g: { computeBoundingBox(): void; boundingBox: { max: { y: number } } | null }) => {
+    g.computeBoundingBox();
+    return g.boundingBox!.max.y;
+  };
+  /** Silüetteki yapının 3B karşılığı (haller.ts ya da 1453 sahnesinin yapısı). */
+  const KARSILIK: Record<string, string> = { sutun: 'konstantin', galata: 'galatakulesi' };
+  const yerOf = (id: string): [number, number] | null => {
+    const y = yapiAl(KARSILIK[id] ?? id);
+    if (y) return [y.lat, y.lon];
+    const l = LANDMARKS.find((x) => x.id === id);
+    return l ? [l.lat, l.lon] : null;
+  };
+
+  test('silüet ölçüsü: Salacak’tan her yapının açısı ≤ 2°, uzaklığı ≤ %5 tutar (araştırma §24)', () => {
+    const [x0, z0] = toXZ(SALACAK[0], SALACAK[1]);
+    for (const b of SIL_BUILDINGS) {
+      const ll = yerOf(b.id);
+      expect(ll, b.id).not.toBeNull();
+      const [x, z] = toXZ(ll![0], ll![1]);
+      const az = ((Math.atan2(x - x0, -(z - z0)) * 180) / Math.PI + 360) % 360;
+      const d = Math.hypot(x - x0, z - z0);
+      expect(Math.abs(az - b.az), `${b.id}: ${az.toFixed(1)}° ≠ ${b.az}°`).toBeLessThanOrEqual(2);
+      expect(Math.abs(d - b.dist) / b.dist, `${b.id}: ${d.toFixed(0)} m ≠ ${b.dist} m`).toBeLessThanOrEqual(0.05);
+    }
+  });
+
+  test('silüet ölçüsü: yapıların en yüksek noktası silüetinkini ≤ %5 tutar (Sinan’ın ölümü, 1588; Sultanahmet ve Yeni Cami 1665)', () => {
+    let sayi = 0;
+    for (const b of SIL_BUILDINGS) {
+      // Galata Kulesi: 2B silüet bugünkü külahını çizer, 3B o yılın hâlini (külah 1509 ve 1831'de değişti)
+      if (b.id === 'galata') continue;
+      const y = yapiAl(KARSILIK[b.id] ?? b.id);
+      if (!y) continue;
+      const yil = b.step === 'sultanahmet' || b.step === 'yenicami' ? 1665 : 1588;
+      const i = halAt(y, yil);
+      expect(i, b.id).toBeGreaterThanOrEqual(0);
+      const g = halKutlesi(y, i, 'uzak')!;
+      const h = ustY(g);
+      expect(Math.abs(h - b.tepeM) / b.tepeM, `${b.id}: ${h.toFixed(1)} m ≠ ${b.tepeM} m`).toBeLessThanOrEqual(0.05);
+      sayi++;
+    }
+    expect(sayi).toBeGreaterThanOrEqual(10);
+  });
+
+  test('yeni yapılar: Fatih’in şehri ve Sinan’ın camileri listede, yerleri kutuda, kartları kaynaklı', () => {
+    for (const id of ['bayezid', 'sehzade', 'rustempasa', 'mihrimah', 'eyup', 'yedikule', 'eskisaray', 'beyazitkulesi', 'bedesten']) {
+      const y = yapiAl(id);
+      expect(y, id).not.toBeNull();
+      expect(y!.lat > BOX.lat0 && y!.lat < BOX.lat1 && y!.lon > BOX.lon0 && y!.lon < BOX.lon1, id).toBe(true);
+    }
+    expect(YAPILAR.length).toBe(26);
+    // Eski Saray 1687'de yandı (kütle yok), 1866'da yerinde Harbiye binası
+    const es = yapiAl('eskisaray')!;
+    expect(halKutlesi(es, halAt(es, 1700))).toBeNull();
+    expect(halKutlesi(es, halAt(es, 1900))).not.toBeNull();
+    // Beyazıt Kulesi: 1828 taş kule 85 m
+    const bk = yapiAl('beyazitkulesi')!;
+    expect(ustY(halKutlesi(bk, halAt(bk, 1900))!)).toBeCloseTo(85, 0);
+    expect(halAt(bk, 1700)).toBe(-1);
+  });
+
+  test('reçeteler: tek minyatür anı (görünüm başına bir imza), silüet anları Salacak’tan, 1660 yangını günüyle', () => {
+    const min = Object.entries(BELGESEL_RECETE).filter(([, r]) => r.minyatur);
+    expect(min.map(([id]) => id)).toEqual(['katmanlar']);
+    const sil = items.filter((it) => stageOf(it).k === 'siluet' && BELGESEL_BOLUMLER.includes(it.chapter!.id as never));
+    expect(sil.length).toBeGreaterThanOrEqual(6);
+    for (const it of sil) expect(BELGESEL_RECETE[it.id]?.bakis, it.id).toBeDefined();
+    const y = BELGESEL_RECETE.yangin;
+    expect(y.yil).toBe(1660);
+    expect(y.isik).toBe('yangin');
+    expect(y.gokGun).toEqual({ ay: 7, gun: 24, kip: 'aksam' });
+    expect(y.sonra!.yil).toBeGreaterThan(1663); // Yeni Cami'nin tamamlanışı akışın içinde
+    // etiketlenen yapılar o yılda ayakta
+    for (const [id, r] of Object.entries(BELGESEL_RECETE))
+      for (const yid of r.yapilar ?? []) {
+        const yt = yapiAl(yid);
+        expect(yt, `${id}: ${yid}`).not.toBeNull();
+        const i = halAt(yt!, r.yil!);
+        expect(i, `${id}: ${yid}`).toBeGreaterThanOrEqual(0);
+        expect(yt!.haller[i].uret, `${id}: ${yid}`).toBeDefined();
+        // ilk hâl tamamlandığı yıldan sonra YUKSELME yılda yükselir: etiketlendiği yılda tam boyunda olsun
+        if (i === 0 || !yt!.haller[i - 1].uret) expect(r.yil!, `${id}: ${yid} yükselişini bitirmeli`).toBeGreaterThanOrEqual(yt!.haller[i].yil + YUKSELME);
+      }
+  });
+
+  test('Salacak bakışı: kamera Salacak’ta, bakılan yön açıyla aynı; dar ekranda açı büyür', () => {
+    const [x0, z0] = toXZ(SALACAK[0], SALACAK[1]);
+    const genis = salacakPoz({ az: 256, yatay: 24 }, { w: 1440, h: 900 }, { x: 560, y: 60, w: 860, h: 780 });
+    const dar = salacakPoz({ az: 256, yatay: 24 }, { w: 390, h: 844 }, { x: 0, y: 60, w: 390, h: 400 });
+    for (const { poz, fov } of [genis, dar]) {
+      const { eye } = pozKonum(poz);
+      expect(Math.hypot(eye[0] - x0, eye[2] - z0)).toBeLessThan(1);
+      expect((poz.bearing + 180) % 360).toBeCloseTo(256, 0);
+      expect(fov).toBeGreaterThanOrEqual(6);
+      expect(fov).toBeLessThanOrEqual(60);
+    }
+    expect(dar.fov).toBeGreaterThan(genis.fov);
+  });
 });

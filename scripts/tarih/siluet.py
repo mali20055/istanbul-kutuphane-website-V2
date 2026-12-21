@@ -59,6 +59,7 @@ for (bid, name, year, step, az, dist, ground, body_h, body_w, dome_d, dome_top, 
     base = Yang(ground_angle(dist, ground))
     out.append({
         'id': bid, 'name': name, 'year': year, 'step': step,
+        'az': az, 'dist': dist, 'tepeM': max([dome_top, body_h] + [h for _, h, _ in mins]),
         'x': round(X(az), 1), 'base': round(base, 1),
         'bodyH': round(u(body_h, dist) * 1, 2), 'bodyW': round(u(body_w, dist), 2),
         'domeR': round(u(dome_d / 2, dist), 2), 'domeTop': round(u(dome_top, dist), 2),
@@ -78,6 +79,11 @@ export interface SilBuilding {{
   name: string;
   year: string;
   step: SilStep;
+  /** Salacak'tan pusula açısı (°) ve uzaklık (m); 3B bakışın ölçü denetimi bunlarla yapılır (Faz 12). */
+  az: number;
+  dist: number;
+  /** En yüksek noktanın yerden yüksekliği (m): kubbe tepesi, gövde ya da en uzun minare. */
+  tepeM: number;
   x: number;
   base: number;
   bodyH: number;

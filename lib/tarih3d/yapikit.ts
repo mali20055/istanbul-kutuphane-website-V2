@@ -49,13 +49,19 @@ export type CamiTanim = {
   /** Yarım kubbe sayısı: 1 kıble yönünde (+z), 2 kıble ve giriş ekseninde, 4 dört yönde. */
   yarim: 0 | 1 | 2 | 4;
   eksedra?: boolean;
-  /** Minare düzeni: `on` iki (cami–avlu köşeleri), `avlu` dört (avlunun köşeleri), `alti` altı (cami köşeleri + avlunun uzak köşeleri). */
-  minare: { duzen: 'on' | 'avlu' | 'alti'; h: number; serefe: number; h2?: number; serefe2?: number } | null;
+  /**
+   * Minare düzeni: `on` iki (cami–avlu köşeleri), `avlu` dört (avlunun köşeleri), `alti` altı (cami köşeleri + avlunun
+   * uzak köşeleri), `kanat` iki (giriş cephesinde, eksenden `x` uzakta: Bayezid'in tabhane kanatlarının uçları), `tek`
+   * bir (giriş cephesinin bir köşesinde, ya da eksenden `x` uzakta).
+   */
+  minare: { duzen: 'on' | 'avlu' | 'alti' | 'kanat' | 'tek'; h: number; serefe: number; h2?: number; serefe2?: number; x?: number } | null;
   avlu?: boolean;
   /** Kubbe çökmüş (deprem): kasnak ve yarım kubbeler durur, ana kubbe yok. */
   kubbesiz?: boolean;
   /** Yapım hâlinde: duvarlar bu orana kadar yükselmiş (0–1), üst örtü yok. */
   yapim?: number;
+  /** Cami bu yükseklikte bir terasın (altında dükkânlar) üstünde: Rüstem Paşa. */
+  kaide?: number;
 };
 
 /** Selatin camisi kütlesi: ana gövde, kubbe kasnağı, yarım kubbeler, eksedralar, ağırlık kuleleri, son cemaat yeri, avlu, minareler. */
@@ -81,6 +87,7 @@ export function cami(o: CamiTanim): BufferGeometry {
     ] as const)
       parts.push(place(box(w, hh, d, M.tas), x, 0, z));
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push(place(box(5, hh * 1.2, 5, M.tas), sx * r, 0, sz * r));
+    if (o.minare) parts.push(...minareler(o.minare, W, L, -L / 2));
     return merge(parts);
   }
 
@@ -140,33 +147,45 @@ export function cami(o: CamiTanim): BufferGeometry {
       parts.push(place(prism(4, 3, 8, M.tas), 0, 0, cz)); // şadırvan
     }
   }
-  if (o.minare) {
-    const m = o.minare;
-    const back = o.avlu ? cz - cl / 2 : -L / 2;
-    const yer: [number, number, number, number][] =
-      m.duzen === 'on'
-        ? [
-            [-W / 2, -L / 2, m.h, m.serefe],
-            [W / 2, -L / 2, m.h, m.serefe],
-          ]
-        : m.duzen === 'avlu'
-          ? [
-              [-W / 2, -L / 2, m.h, m.serefe],
-              [W / 2, -L / 2, m.h, m.serefe],
-              [-W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
-              [W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
-            ]
-          : [
-              [-W / 2, -L / 2, m.h, m.serefe],
-              [W / 2, -L / 2, m.h, m.serefe],
-              [-W / 2, L / 2, m.h, m.serefe],
-              [W / 2, L / 2, m.h, m.serefe],
-              [-W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
-              [W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
-            ];
-    for (const [x, z, h, s] of yer) parts.push(place(minare({ h, serefe: s }), x, 0, z));
+  if (o.minare?.duzen === 'kanat') {
+    // tabhane kanatları: yan duvarlardan minarelere uzanan alçak kollar (giriş yarısında)
+    const x = o.minare.x ?? W;
+    const w = x + 3 - W / 2;
+    for (const s of [-1, 1]) parts.push(place(box(w, wallH * 0.55, L * 0.5, M.tas), s * (W / 2 + w / 2), 0, -L / 4));
   }
-  return merge(parts);
+  if (o.minare) parts.push(...minareler(o.minare, W, L, o.avlu ? cz - cl / 2 : -L / 2));
+  if (!o.kaide) return merge(parts);
+  const g = merge(parts);
+  g.translate(0, o.kaide, 0);
+  return merge([g, place(box(W + 8, o.kaide, L + 22, M.tas), 0, 0, -5)]);
+}
+
+type MinareDuzen = NonNullable<CamiTanim['minare']>;
+
+/** Minarelerin yerleri: giriş cephesi -L/2, kıble cephesi +L/2, avlunun uzak kenarı `back`. */
+function minareler(m: MinareDuzen, W: number, L: number, back: number): BufferGeometry[] {
+  const on: [number, number, number, number][] = [
+    [-W / 2, -L / 2, m.h, m.serefe],
+    [W / 2, -L / 2, m.h, m.serefe],
+  ];
+  const arka: [number, number, number, number][] = [
+    [-W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
+    [W / 2, back, m.h2 ?? m.h, m.serefe2 ?? m.serefe],
+  ];
+  const yer: [number, number, number, number][] =
+    m.duzen === 'kanat'
+      ? [
+          [-(m.x ?? W), -L / 2, m.h, m.serefe],
+          [m.x ?? W, -L / 2, m.h, m.serefe],
+        ]
+      : m.duzen === 'tek'
+        ? [[m.x ?? W / 2, -L / 2, m.h, m.serefe]]
+        : m.duzen === 'on'
+          ? on
+          : m.duzen === 'avlu'
+            ? [...on, ...arka]
+            : [...on, [-W / 2, L / 2, m.h, m.serefe], [W / 2, L / 2, m.h, m.serefe], ...arka];
+  return yer.map(([x, z, h, s]) => place(minare({ h, serefe: s }), x, 0, z));
 }
 
 // ---------------------------------------------------------------- Ayasofya
@@ -678,4 +697,107 @@ export function forum(hal: 'tam' | 'harap'): BufferGeometry {
     else parts.push(place(box(8, 9, 4, M.mermer), x, 0, -7));
   }
   return merge(parts);
+}
+
+// ---------------------------------------------------------------- Faz 12: Fatih'in şehri (Yedikule, Eski Saray, Bedesten)
+
+/**
+ * Yedikule (1458): Altınkapı'nın arkasına kurulan beşgen iç kale. Bizans'tan kalan iki sur kulesi ve Altınkapı'nın iki
+ * mermer pilonu, Osmanlı'nın eklediği üç yuvarlak kule. Yerel eksenler dünyayla aynı (bearing 180: +x doğu, +z güney);
+ * kulelerin yerleri Wikidata noktalarından (kalenin ortasına göre), köşe kuleleri batı surunun uzantısında; yükseklikler
+ * kaynakta yok (temsilî).
+ */
+export function yedikule(): BufferGeometry {
+  const KB: P2 = [-92, -38]; // kuzeybatı köşe kulesi (Bizans)
+  const GB: P2 = [-58, 88]; // güneybatı köşe kulesi (Bizans)
+  const osmanli: P2[] = [
+    [-5, -85],
+    [68, -18],
+    [44, 81],
+  ];
+  const pilon: P2[] = [
+    [-81, 3],
+    [-69, 48],
+  ];
+  const parts = duvarHatti(halka([KB, osmanli[0], osmanli[1], osmanli[2], GB]), 12, 4.5);
+  for (const [x, z] of osmanli) parts.push(place(prism(9, 30, 16, M.tas), x, 0, z));
+  for (const [x, z] of [KB, GB]) parts.push(place(box(12, 22, 12, M.tas), x, 0, z));
+  for (const [x, z] of pilon) parts.push(place(box(18, 24, 16, M.mermer), x, 0, z, Math.atan2(12, 45)));
+  parts.push(place(box(6, 17, 22, M.mermer), -75, 0, 25.5, Math.atan2(12, 45))); // Altınkapı'nın kemeri (kapalı)
+  return merge(parts);
+}
+
+/**
+ * Cevahir (İç) Bedesteni: 43,30 × 29,50 m dikdörtgen; iki sıra dörder taş ayak, üç sıra beşer göz, her gözde sağır
+ * kasnaklı tuğla kubbe. Duvar boyu kaynakta yok (temsilî). Yerel +z uzun eksen.
+ */
+export function bedesten(): BufferGeometry {
+  const W = 29.5;
+  const L = 43.3;
+  const h = 10;
+  const parts = [box(W, h, L, M.tas)];
+  const bw = W / 3;
+  const bl = L / 5;
+  const r = Math.min(bw, bl) * 0.44;
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 5; j++)
+      parts.push(place(dome({ r, rise: r * 0.8, drumH: 1.2, seg: uzakta() ? 8 : 14, rings: uzakta() ? 2 : 4 }), -W / 2 + (i + 0.5) * bw, h, -L / 2 + (j + 0.5) * bl));
+  return merge(parts);
+}
+
+export type EskiSarayHal = 'saray' | 'nezaret';
+
+/**
+ * Eski Saray: Fetihten sonra (1455–58) Beyazıt'ta, Süleymaniye ile Bayezid Camii arasında. Evliya Çelebi kurşun
+ * örtülü, dikdörtgen bir surla çevrili olduğunu yazar. Sur bugünkü üniversite alanı kadar (277 × 444 m) gösteriliyor;
+ * içindeki köşklerin yeri ve biçimi bilinmiyor (temsilî). `nezaret`: 1865–66'da yapılan ana bina (1879'dan Harbiye
+ * Nezareti) ve çevre duvarı; ölçüler temsilî. Yerel eksenler dünyayla aynı (bearing 180: +x doğu, +z güney).
+ */
+export function eskiSaray(hal: EskiSarayHal): BufferGeometry {
+  const W = 277;
+  const D = 444;
+  const P: P2[] = [
+    [-W / 2, -D / 2],
+    [W / 2, -D / 2],
+    [W / 2, D / 2],
+    [-W / 2, D / 2],
+  ];
+  if (hal === 'nezaret') {
+    const parts = duvarHatti(halka(P), 4, 1.5);
+    parts.push(place(box(130, 18, 26, M.tas), 0, 0, 150)); // ana bina
+    parts.push(place(box(24, 16, 10, M.tas), 0, 0, D / 2)); // Beyazıt kapısı
+    return merge(parts);
+  }
+  const parts = duvarHatti(halka(P), 8, 2.5, M.tas);
+  const kosk: [number, number, number, number, number][] = [
+    [-60, -120, 60, 24, 12],
+    [40, -60, 44, 30, 10],
+    [-30, 20, 70, 26, 12],
+    [70, 90, 36, 36, 9],
+    [-80, 140, 40, 22, 9],
+    [20, 170, 50, 20, 10],
+  ];
+  kosk.forEach(([x, z, w, d, h], i) => {
+    parts.push(place(box(w, h, d, M.tas), x, 0, z));
+    if (i % 2 === 0) parts.push(place(dome({ r: Math.min(w, d) * 0.32, seg: 12, rings: 3 }), x, h, z));
+  });
+  return merge(parts);
+}
+
+export type BeyazitKuleHal = 'ahsap' | 'tas';
+
+/**
+ * Beyazıt Kulesi: yangın gözetleme kulesi. `ahsap`: 1749'dan beri aynı yerde duran ahşap kuleler (boyu ve biçimi
+ * kaynakta yok, temsilî). `tas`: Senekerim Balyan'ın 1828'de taştan yaptığı 85 m'lik kule (kesiti ve katları temsilî).
+ */
+export function beyazitKulesi(hal: BeyazitKuleHal): BufferGeometry {
+  if (hal === 'ahsap') return merge([prism(3.2, 30, 8, M.ahsap), place(box(8, 4, 8, M.ahsap), 0, 30, 0), place(cone(5, 5, 8, M.kursun), 0, 34, 0)]);
+  return merge([
+    prism(6, 3, 16, M.tas),
+    place(prism(4.6, 60, 16, M.tas, 4.2), 0, 3, 0),
+    place(prism(5.6, 1.2, 16, M.tas), 0, 63, 0),
+    place(prism(3.4, 12, 12, M.tas), 0, 64.2, 0),
+    place(prism(2.6, 4, 12, M.tas), 0, 76.2, 0),
+    place(cone(2.4, 4.8, 12, M.kursun), 0, 80.2, 0),
+  ]);
 }

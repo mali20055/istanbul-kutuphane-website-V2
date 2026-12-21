@@ -36,6 +36,8 @@ export const VIEWS = {
   gemiler: { c: [41.0325, 28.981], w: 5600, h: 3700 },
   galata: { c: [41.0245, 28.9765], w: 2600, h: 2000 },
   bati: { c: [41.014, 28.942], w: 6200, h: 5200 },
+  // XII. bölümün minyatür anı (3B maket): Eyüp'ten Yedikule'ye, Topkapı'ya Fatih'in şehri
+  fatihsehri: { c: [41.0212, 28.9596], w: 6600, h: 7800 },
 } as const satisfies Record<string, MapView>;
 export type ViewId = keyof typeof VIEWS;
 

@@ -94,6 +94,36 @@ export type ZamanCikti = {
   stats: Record<string, number>;
 };
 
+/**
+ * Yamaçtaki büyük yapının oturduğu en alçak yer: kütlenin taban dikdörtgeninde (yerel eksenler, `ry` döndürülmüş)
+ * 5 × 5 noktada arazi. Deniz düzeyinin altına inmez.
+ */
+function tabanEnAz(hf: Heightfield, x: number, z: number, ry: number, b: { min: { x: number; z: number }; max: { x: number; z: number } }): number {
+  const c = Math.cos(ry);
+  const s = Math.sin(ry);
+  let m = Infinity;
+  for (let i = 0; i <= 4; i++)
+    for (let j = 0; j <= 4; j++) {
+      const lx = b.min.x + ((b.max.x - b.min.x) * i) / 4;
+      const lz = b.min.z + ((b.max.z - b.min.z) * j) / 4;
+      m = Math.min(m, hf.at(x + lx * c + lz * s, z - lx * s + lz * c));
+    }
+  return Math.max(m, 0);
+}
+
+/**
+ * Temel eteği: yapı merkezdeki yere oturur; yamaçta alçak kenarı havada kalmasın diye yerdeki (y ≈ 0) köşeler arazinin
+ * en alçak yerine kadar iner (en çok 40 m; kütleler zaten y = 0'dan başlar, Faz 12 silüetinde 3 kat yükseklikte
+ * havada duran sur ve köşkler görünüyordu).
+ */
+function etek(g: BufferGeometry, dusus: number, by: number) {
+  const d = Math.min(40, dusus);
+  if (!(d > 0.5) || !(by > 0)) return;
+  const p = g.getAttribute('position');
+  for (let i = 0; i < p.count; i++) if (Math.abs(p.getY(i)) < 0.05) p.setY(i, -d - 0.5);
+  p.needsUpdate = true;
+}
+
 // ---------------------------------------------------------------- yardımcılar
 
 function diziler(g: BufferGeometry): GeoArrays {
@@ -296,6 +326,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
       renkle(g, look);
       g.computeBoundingBox();
       const b = g.boundingBox!;
+      if (!ALANSIZ.has(y.id)) etek(g, by - tabanEnAz(hf, x, z, ry, b), by);
       bx0 = Math.min(bx0, b.min.x);
       bz0 = Math.min(bz0, b.min.z);
       bx1 = Math.max(bx1, b.max.x);
