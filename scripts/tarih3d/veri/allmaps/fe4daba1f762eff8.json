@@ -1,0 +1,199 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/fe4daba1f762eff8",
+  "type": "GeoreferencedMap",
+  "created": "2026-06-04T19:23:30.921Z",
+  "modified": "2026-06-04T19:23:30.921Z",
+  "resource": {
+    "id": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:q524nh82p",
+    "uri": "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:q524nh82p",
+    "type": "ImageService2",
+    "width": 6854,
+    "height": 5166,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://ark.digitalcommonwealth.org/ark:/50959/q524n3869/canvas/q524nh82p",
+        "label": {
+          "none": [
+            "image 1"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://ark.digitalcommonwealth.org/ark:/50959/q524n3869/manifest",
+            "label": {
+              "none": [
+                "Constantinople"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Digital Commonwealth"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.digitalcommonwealth.org/search?f%5Bgenre_basic_ssim%5D%5B%5D=Maps"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "4a3441cd85c96a0d",
+      "index": 5.326129276960452,
+      "resource": [
+        5754,
+        948
+      ],
+      "geo": [
+        29.02711655443821,
+        41.04701807139847
+      ]
+    },
+    {
+      "id": "4e34928ae7a9078f",
+      "index": 1.6429065318407803,
+      "resource": [
+        2842,
+        2016
+      ],
+      "geo": [
+        28.965732597405434,
+        41.03109962641301
+      ]
+    },
+    {
+      "id": "852aed21950f126f",
+      "index": 2.294210618668056,
+      "resource": [
+        4599,
+        2518
+      ],
+      "geo": [
+        29.006326119113965,
+        41.02230165138212
+      ]
+    },
+    {
+      "id": "9328e998e47e00c0",
+      "index": 4.5293452271683154,
+      "resource": [
+        1360,
+        3856
+      ],
+      "geo": [
+        28.936973062763457,
+        41.00130275610687
+      ]
+    },
+    {
+      "id": "af26e681410cbbea",
+      "index": 3.6750270884110057,
+      "resource": [
+        2324,
+        2152
+      ],
+      "geo": [
+        28.94463650222454,
+        41.04081315788051
+      ]
+    },
+    {
+      "id": "e0f1ca1430efeb30",
+      "index": 7.937724674871343,
+      "resource": [
+        2016,
+        280
+      ],
+      "geo": [
+        28.94662214277696,
+        41.057045211504686
+      ]
+    },
+    {
+      "id": "f2c7e1e371ee5245",
+      "index": 6.812104666890715,
+      "resource": [
+        6065,
+        254
+      ],
+      "geo": [
+        29.037181328723648,
+        41.06073803837282
+      ]
+    },
+    {
+      "id": "f7b75ab3a6b24b8a",
+      "index": 0.4667546615526875,
+      "resource": [
+        3699,
+        2804
+      ],
+      "geo": [
+        28.985679986855416,
+        41.017541392725036
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      199,
+      201
+    ],
+    [
+      153,
+      4856
+    ],
+    [
+      6563,
+      4839
+    ],
+    [
+      6546,
+      224
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/fe4daba1f762eff8",
+    "version": "https://api.allmaps.org/maps/fe4daba1f762eff8@784c1259a54487cc",
+    "image": {
+      "id": "https://api.allmaps.org/images/96a58ad7050faaa4",
+      "version": "https://api.allmaps.org/images/96a58ad7050faaa4@12a35933510b4b33",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/93cf36920162d35f",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/ea00955756619295"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "gcpoutlier"
+      ]
+    },
+    "year": 1850,
+    "scale": 0.542963,
+    "area": 100283406.53
+  }
+}

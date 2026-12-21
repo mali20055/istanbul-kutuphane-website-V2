@@ -1,0 +1,201 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/178419548a287219",
+  "type": "GeoreferencedMap",
+  "created": "2024-05-30T13:57:11.733Z",
+  "modified": "2024-05-30T13:57:11.733Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~344572~90112545",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~344572~90112545",
+    "type": "ImageService2",
+    "width": 18258,
+    "height": 34594,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~344572~90112545/canvas/c1",
+        "label": {
+          "none": [
+            "3. استانبول اوچنجى پافته. اسكدار [Istanbul. Third Part. Üsküdar]"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~344572~90112545/manifest",
+            "label": {
+              "none": [
+                "3. استانبول اوچنجى پافته. اسكدار [Istanbul. Third Part. Üsküdar]"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "4c20fcb9efbb4bbe",
+      "resource": [
+        12054,
+        31338
+      ],
+      "geo": [
+        29.0339701,
+        40.9825675
+      ],
+      "index": 0
+    },
+    {
+      "id": "636ce3d3412ff48b",
+      "resource": [
+        8424,
+        33744
+      ],
+      "geo": [
+        29.0250893,
+        40.9788189
+      ],
+      "index": 1
+    },
+    {
+      "id": "8a84023320a63cda",
+      "resource": [
+        5817,
+        14345
+      ],
+      "geo": [
+        29.0186295,
+        41.0158386
+      ],
+      "index": 2
+    },
+    {
+      "id": "a1dd0764bced226e",
+      "resource": [
+        10129,
+        3584
+      ],
+      "geo": [
+        29.029402,
+        41.0364135
+      ],
+      "index": 3
+    },
+    {
+      "id": "af84bff67e21d495",
+      "resource": [
+        5763,
+        24972
+      ],
+      "geo": [
+        29.0185899,
+        40.9956422
+      ],
+      "index": 4
+    }
+  ],
+  "resourceMask": [
+    [
+      853,
+      5960
+    ],
+    [
+      6558,
+      5960
+    ],
+    [
+      6585,
+      748
+    ],
+    [
+      17454,
+      831
+    ],
+    [
+      17435,
+      10558
+    ],
+    [
+      17561,
+      11421
+    ],
+    [
+      17771,
+      12288
+    ],
+    [
+      17711,
+      12459
+    ],
+    [
+      17453,
+      12595
+    ],
+    [
+      17438,
+      22721
+    ],
+    [
+      17438,
+      33771
+    ],
+    [
+      6068,
+      33815
+    ],
+    [
+      6005,
+      28156
+    ],
+    [
+      856,
+      28154
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/178419548a287219",
+    "version": "https://api.allmaps.org/maps/178419548a287219@9795d81d5585dc48",
+    "image": {
+      "id": "https://api.allmaps.org/images/d20af80cb2e341a1",
+      "version": "https://api.allmaps.org/images/d20af80cb2e341a1@6ffcac71231a014d",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/c16789a9842a1258",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/e458ac5654a2f5fb"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "year": 1928,
+    "scale": 4.758613,
+    "area": 21594734.1
+  }
+}

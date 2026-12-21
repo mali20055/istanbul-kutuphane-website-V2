@@ -1,0 +1,279 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/b74b134493316af6",
+  "type": "GeoreferencedMap",
+  "created": "2026-08-25T14:16:37.355Z",
+  "modified": "2026-08-25T14:16:37.355Z",
+  "resource": {
+    "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/f1",
+    "uri": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/f1",
+    "type": "ImageService1",
+    "width": 10964,
+    "height": 7257,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/canvas/f1",
+        "label": {
+          "none": [
+            "NP"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b53027767h/manifest.json",
+            "label": {
+              "none": [
+                "BnF, département Cartes et plans, GE C-1436"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Bibliothèque nationale de France"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://gallica.bnf.fr/"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "086df6a39725b0f9",
+      "index": 11.908882601835739,
+      "resource": [
+        9836,
+        3318
+      ],
+      "geo": [
+        28.985470058332936,
+        41.00574162630326
+      ]
+    },
+    {
+      "id": "18e0a751fce4e244",
+      "index": 6.429798266651586,
+      "resource": [
+        8335,
+        1975
+      ],
+      "geo": [
+        28.97791757645876,
+        41.01305584339383
+      ]
+    },
+    {
+      "id": "38146b477b03191b",
+      "index": 10.986678680494144,
+      "resource": [
+        9903,
+        1136
+      ],
+      "geo": [
+        28.98784387811145,
+        41.014406935540336
+      ]
+    },
+    {
+      "id": "41dd8969beddfd8e",
+      "index": 5.397565230238585,
+      "resource": [
+        8439,
+        2059
+      ],
+      "geo": [
+        28.977972991251672,
+        41.01192134778404
+      ]
+    },
+    {
+      "id": "4dd87d05d4a429b0",
+      "index": 3.7830353281803872,
+      "resource": [
+        8396,
+        3642
+      ],
+      "geo": [
+        28.976975296391117,
+        41.00516702675253
+      ]
+    },
+    {
+      "id": "54fe808e7c8c206a",
+      "index": 1.799527982465694,
+      "resource": [
+        9046,
+        2376
+      ],
+      "geo": [
+        28.98136950111024,
+        41.0104159281247
+      ]
+    },
+    {
+      "id": "57132f053a3a7059",
+      "index": 0.1431874057868665,
+      "resource": [
+        9295,
+        2081
+      ],
+      "geo": [
+        28.983326903361924,
+        41.011557585621375
+      ]
+    },
+    {
+      "id": "7336a7d429c55be1",
+      "index": 9.836757629711524,
+      "resource": [
+        8574,
+        1063
+      ],
+      "geo": [
+        28.979829192973316,
+        41.01694290882949
+      ]
+    },
+    {
+      "id": "a25eb6ebac4e3ec1",
+      "index": 8.780249353821059,
+      "resource": [
+        8365,
+        4059
+      ],
+      "geo": [
+        28.976715347381827,
+        41.00326998079316
+      ]
+    },
+    {
+      "id": "b47b534b864dea08",
+      "index": 13.44566296046881,
+      "resource": [
+        8470,
+        4286
+      ],
+      "geo": [
+        28.97757806993863,
+        41.00177267221514
+      ]
+    },
+    {
+      "id": "b5de131282a17d78",
+      "index": 2.4451547667670663,
+      "resource": [
+        8866,
+        2829
+      ],
+      "geo": [
+        28.980006391559243,
+        41.00847703538997
+      ]
+    },
+    {
+      "id": "c62d8a2cd0c14773",
+      "index": 4.611548057890674,
+      "resource": [
+        9639,
+        1485
+      ],
+      "geo": [
+        28.9856037168671,
+        41.013390640756455
+      ]
+    },
+    {
+      "id": "e5c5f24ace1c1713",
+      "index": 7.014638879094017,
+      "resource": [
+        9048,
+        2804
+      ],
+      "geo": [
+        28.981257528700326,
+        41.00823756137433
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      7960,
+      479
+    ],
+    [
+      7951,
+      4530
+    ],
+    [
+      9625,
+      4531
+    ],
+    [
+      9623,
+      4020
+    ],
+    [
+      9627,
+      3861
+    ],
+    [
+      9795,
+      3672
+    ],
+    [
+      10072,
+      3631
+    ],
+    [
+      10620,
+      3631
+    ],
+    [
+      10630,
+      473
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/b74b134493316af6",
+    "version": "https://api.allmaps.org/maps/b74b134493316af6@0cd89d1ba7aa1d61",
+    "image": {
+      "id": "https://api.allmaps.org/images/5d2f5ade42e9d29a",
+      "version": "https://api.allmaps.org/images/5d2f5ade42e9d29a@e6013cd5ae17ae97",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/89baf14262fa2480",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/876a5b5473ad3cb8"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "polynomial1sheartoohigh"
+      ]
+    },
+    "year": 1817,
+    "scale": 1.995495,
+    "area": 2499334.98
+  }
+}

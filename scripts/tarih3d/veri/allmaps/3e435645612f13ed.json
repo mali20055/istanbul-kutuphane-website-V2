@@ -1,0 +1,135 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/3e435645612f13ed",
+  "type": "GeoreferencedMap",
+  "created": "2025-02-26T17:52:35.318Z",
+  "modified": "2025-02-26T17:52:35.318Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~21007~530099",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~21007~530099",
+    "type": "ImageService2",
+    "width": 7150,
+    "height": 6225,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "aded131325aab124",
+      "index": 2,
+      "resource": [
+        4081,
+        4498
+      ],
+      "geo": [
+        28.976907921,
+        41.005244429
+      ]
+    },
+    {
+      "id": "c6a0bd389679656e",
+      "index": 4,
+      "resource": [
+        4321,
+        4262
+      ],
+      "geo": [
+        28.979976368,
+        41.008531531
+      ]
+    },
+    {
+      "id": "d51ea023ea2b65bb",
+      "index": 1,
+      "resource": [
+        5321,
+        1882
+      ],
+      "geo": [
+        28.996520233,
+        41.037444479
+      ]
+    },
+    {
+      "id": "da4a002ccb0e6932",
+      "index": 3,
+      "resource": [
+        6301,
+        2786
+      ],
+      "geo": [
+        29.010532093,
+        41.026049177
+      ]
+    },
+    {
+      "id": "dbb79542b7de0fa1",
+      "index": 0,
+      "resource": [
+        2401,
+        3370
+      ],
+      "geo": [
+        28.949871254,
+        41.019589885
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      437,
+      5961
+    ],
+    [
+      6733,
+      5961
+    ],
+    [
+      6733,
+      953
+    ],
+    [
+      437,
+      953
+    ],
+    [
+      437,
+      5961
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/3e435645612f13ed",
+    "version": "https://api.allmaps.org/maps/3e435645612f13ed@a1b621544bc8fe8f",
+    "image": {
+      "id": "https://api.allmaps.org/images/7660e8e9d914ead5",
+      "version": "https://api.allmaps.org/images/7660e8e9d914ead5@bc514e851b78d99d",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "scale": 0.746689,
+    "area": 56552129.73
+  }
+}

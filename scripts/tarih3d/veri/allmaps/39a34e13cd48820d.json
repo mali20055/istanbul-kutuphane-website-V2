@@ -1,0 +1,352 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/39a34e13cd48820d",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T12:51:16.982Z",
+  "modified": "2026-12-13T12:51:16.982Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330991~90099405",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330991~90099405",
+    "type": "ImageService2",
+    "width": 14884,
+    "height": 26192,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330991~90099405/canvas/c1",
+        "label": {
+          "none": [
+            "3.1 (Istanbul) Anatolian side Kadiköy"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330991~90099405/manifest",
+            "label": {
+              "none": [
+                "3.1 (Istanbul) Anatolian side Kadiköy"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "1241915d70b66736",
+      "index": 8,
+      "resource": [
+        6917,
+        23604
+      ],
+      "geo": [
+        29.03945324113481,
+        40.98341399107832
+      ]
+    },
+    {
+      "id": "198a4e5eaab19538",
+      "index": 3,
+      "resource": [
+        11623,
+        18363
+      ],
+      "geo": [
+        29.035870391775877,
+        40.99653650685394
+      ]
+    },
+    {
+      "id": "1fe899ee387bcf6a",
+      "index": 11,
+      "resource": [
+        9582,
+        21851
+      ],
+      "geo": [
+        29.039104049500768,
+        40.98945803132378
+      ]
+    },
+    {
+      "id": "21868a798fdd8bf8",
+      "index": 4,
+      "resource": [
+        10442,
+        20966
+      ],
+      "geo": [
+        29.039141299631424,
+        40.99177366291457
+      ]
+    },
+    {
+      "id": "2b399c3ddedc2570",
+      "index": 15,
+      "resource": [
+        12781,
+        21466
+      ],
+      "geo": [
+        29.042886468673878,
+        40.99507579715035
+      ]
+    },
+    {
+      "id": "4149283ca463df51",
+      "index": 14,
+      "resource": [
+        6885,
+        12956
+      ],
+      "geo": [
+        29.01849199361248,
+        40.99563633794199
+      ]
+    },
+    {
+      "id": "486b7a3264df3b31",
+      "index": 1,
+      "resource": [
+        5357,
+        21614
+      ],
+      "geo": [
+        29.03281709640878,
+        40.98279592215377
+      ]
+    },
+    {
+      "id": "4ab4fef7e9d50f9b",
+      "index": 6,
+      "resource": [
+        9082,
+        13638
+      ],
+      "geo": [
+        29.02236989935862,
+        40.99868432692392
+      ]
+    },
+    {
+      "id": "7371230dd712d2bc",
+      "index": 0,
+      "resource": [
+        5074,
+        18222
+      ],
+      "geo": [
+        29.025596899650953,
+        40.986382242827204
+      ]
+    },
+    {
+      "id": "8af61cc40c319ca3",
+      "index": 7,
+      "resource": [
+        11978,
+        15039
+      ],
+      "geo": [
+        29.02949804495082,
+        41.001057641111004
+      ]
+    },
+    {
+      "id": "9c9946d355045449",
+      "index": 5,
+      "resource": [
+        2107,
+        20077
+      ],
+      "geo": [
+        29.024969980273,
+        40.979693024399495
+      ]
+    },
+    {
+      "id": "a5cb9d7f7f27e823",
+      "index": 2,
+      "resource": [
+        7814,
+        19719
+      ],
+      "geo": [
+        29.032575599823442,
+        40.989246881451805
+      ]
+    },
+    {
+      "id": "be4500966540635b",
+      "index": 12,
+      "resource": [
+        12340,
+        7453
+      ],
+      "geo": [
+        29.014742086263073,
+        41.00980730838569
+      ]
+    },
+    {
+      "id": "c4ff018de44d3f31",
+      "index": 9,
+      "resource": [
+        13123,
+        9555
+      ],
+      "geo": [
+        29.020213792653454,
+        41.00909486089708
+      ]
+    },
+    {
+      "id": "c66ce636b81c224f",
+      "index": 16,
+      "resource": [
+        9527,
+        16639
+      ],
+      "geo": [
+        29.027351115205533,
+        40.993942100965256
+      ]
+    },
+    {
+      "id": "d1985c802beb9400",
+      "index": 13,
+      "resource": [
+        12337,
+        8955
+      ],
+      "geo": [
+        29.01793927940882,
+        41.008398597953914
+      ]
+    },
+    {
+      "id": "ede662db3d04c3e6",
+      "index": 10,
+      "resource": [
+        7114,
+        25259
+      ],
+      "geo": [
+        29.043393369395222,
+        40.981849556008626
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      14755,
+      330
+    ],
+    [
+      14677,
+      26049
+    ],
+    [
+      174,
+      26101
+    ],
+    [
+      252,
+      304
+    ],
+    [
+      14755,
+      330
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/39a34e13cd48820d",
+    "version": "https://api.allmaps.org/maps/39a34e13cd48820d@51e8452d85b13270",
+    "image": {
+      "id": "https://api.allmaps.org/images/55976862e14df26f",
+      "version": "https://api.allmaps.org/images/55976862e14df26f@33ebb526d1e47974",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/55976862e14df26f/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 146,
+          "height": 256
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/55976862e14df26f/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 291,
+          "height": 512
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/55976862e14df26f/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 581,
+          "height": 1022
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/68245e542417373c",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/17269a3e702a86b2"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          221,
+          222,
+          196
+        ],
+        "share": 0.703
+      },
+      {
+        "rgb": [
+          181,
+          188,
+          151
+        ],
+        "share": 0.171
+      }
+    ],
+    "year": 1918,
+    "scale": 4.746946,
+    "area": 16578306.62
+  }
+}

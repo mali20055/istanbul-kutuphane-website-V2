@@ -1,0 +1,200 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/08a0a511be2693cd",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T11:04:28.335Z",
+  "modified": "2026-12-13T11:04:28.335Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~267870~90042368",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~267870~90042368",
+    "type": "ImageService2",
+    "width": 8352,
+    "height": 6481,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~267870~90042368/canvas/c1",
+        "label": {
+          "none": [
+            "No. 26. Die Balkanhalbinsel."
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~267870~90042368/manifest",
+            "label": {
+              "none": [
+                "No. 26. Die Balkanhalbinsel."
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "23c5784cb535a1c3",
+      "index": 1,
+      "resource": [
+        1719,
+        3432
+      ],
+      "geo": [
+        29.072030267060835,
+        41.14252762355335
+      ]
+    },
+    {
+      "id": "337e6f5c6de70b6b",
+      "index": 2,
+      "resource": [
+        1730,
+        3053
+      ],
+      "geo": [
+        29.07918539217975,
+        41.25260864251027
+      ]
+    },
+    {
+      "id": "48106c30ba1d99cf",
+      "index": 0,
+      "resource": [
+        1565,
+        3834
+      ],
+      "geo": [
+        29.007954975904045,
+        41.02411508489959
+      ]
+    },
+    {
+      "id": "8e41be184629feed",
+      "index": 3,
+      "resource": [
+        1510,
+        3853
+      ],
+      "geo": [
+        28.985295674146236,
+        41.01738037273162
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      2138,
+      3257
+    ],
+    [
+      2134,
+      4096
+    ],
+    [
+      1240,
+      4091
+    ],
+    [
+      1248,
+      3013
+    ],
+    [
+      1960,
+      3024
+    ],
+    [
+      2138,
+      3257
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/08a0a511be2693cd",
+    "version": "https://api.allmaps.org/maps/08a0a511be2693cd@b52ceb18aa90ca13",
+    "image": {
+      "id": "https://api.allmaps.org/images/d12ebdf132dffcb4",
+      "version": "https://api.allmaps.org/images/d12ebdf132dffcb4@a66fdd96d35ed42b",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/d12ebdf132dffcb4/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 256,
+          "height": 199
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/d12ebdf132dffcb4/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 512,
+          "height": 397
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/d12ebdf132dffcb4/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 1024,
+          "height": 794
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/02bb8734c5ee10f7",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/bd7c1baccb7ee104"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          203,
+          184,
+          166
+        ],
+        "share": 0.518
+      },
+      {
+        "rgb": [
+          156,
+          140,
+          120
+        ],
+        "share": 0.267
+      }
+    ],
+    "year": 1902,
+    "scale": 0.030367,
+    "area": 1016881093.21
+  }
+}

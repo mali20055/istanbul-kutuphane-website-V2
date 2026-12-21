@@ -1,0 +1,224 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/157fb33fe2aa0685",
+  "type": "GeoreferencedMap",
+  "created": "2025-02-26T18:31:40.851Z",
+  "modified": "2025-02-26T18:31:40.851Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~273910~90047249",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~273910~90047249",
+    "type": "ImageService2",
+    "width": 6423,
+    "height": 5490,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "246bd7753ea374dd",
+      "index": 9,
+      "resource": [
+        1563,
+        3767
+      ],
+      "geo": [
+        28.919899463653564,
+        40.99994969062547
+      ]
+    },
+    {
+      "id": "a08ad518d3c4091f",
+      "index": 8,
+      "resource": [
+        4694,
+        1655
+      ],
+      "geo": [
+        28.9741712808609,
+        41.025661258554265
+      ]
+    },
+    {
+      "id": "aea0c7ee429c874f",
+      "index": 7,
+      "resource": [
+        3659,
+        2854
+      ],
+      "geo": [
+        28.956402987241745,
+        41.010353721927885
+      ]
+    },
+    {
+      "id": "b2addbd6cb784b60",
+      "index": 10,
+      "resource": [
+        5412,
+        2277
+      ],
+      "geo": [
+        28.98605346679688,
+        41.01753437905998
+      ]
+    },
+    {
+      "id": "b39d6075c9e1356f",
+      "index": 3,
+      "resource": [
+        4101,
+        2368
+      ],
+      "geo": [
+        28.963607400655743,
+        41.01672892154673
+      ]
+    },
+    {
+      "id": "b79e9c2cd23ff585",
+      "index": 2,
+      "resource": [
+        4681,
+        3477
+      ],
+      "geo": [
+        28.972205221652988,
+        41.002712789081585
+      ]
+    },
+    {
+      "id": "b8bef1026846491f",
+      "index": 5,
+      "resource": [
+        5075,
+        2998
+      ],
+      "geo": [
+        28.98013919591903,
+        41.00900574357328
+      ]
+    },
+    {
+      "id": "ce1973fdf4b12b1d",
+      "index": 6,
+      "resource": [
+        4710,
+        2107
+      ],
+      "geo": [
+        28.973275423049937,
+        41.02017936749533
+      ]
+    },
+    {
+      "id": "cf0e8515b6d60691",
+      "index": 0,
+      "resource": [
+        3274,
+        1586
+      ],
+      "geo": [
+        28.951065391302098,
+        41.02650100591546
+      ]
+    },
+    {
+      "id": "d64a8a330e828db3",
+      "index": 4,
+      "resource": [
+        2312,
+        1385
+      ],
+      "geo": [
+        28.935619890689846,
+        41.02975264949589
+      ]
+    },
+    {
+      "id": "da04f3d3ce69caef",
+      "index": 11,
+      "resource": [
+        3532,
+        1674
+      ],
+      "geo": [
+        28.956312462687492,
+        41.02694414538706
+      ]
+    },
+    {
+      "id": "f9760cefc6d512c5",
+      "index": 1,
+      "resource": [
+        4873,
+        3238
+      ],
+      "geo": [
+        28.97653162479401,
+        41.0058522570649
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      5633,
+      587
+    ],
+    [
+      5648,
+      3349
+    ],
+    [
+      4991,
+      3659
+    ],
+    [
+      4686,
+      4462
+    ],
+    [
+      1009,
+      4465
+    ],
+    [
+      1005,
+      590
+    ],
+    [
+      5633,
+      587
+    ]
+  ],
+  "transformation": {
+    "type": "thinPlateSpline"
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/157fb33fe2aa0685",
+    "version": "https://api.allmaps.org/maps/157fb33fe2aa0685@7e46bb36f7047fc2",
+    "image": {
+      "id": "https://api.allmaps.org/images/a707a149dc4b236b",
+      "version": "https://api.allmaps.org/images/a707a149dc4b236b@7fbb7fd61931c052",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "scale": 0.712075,
+    "area": 33941101.21
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/47246dfcda8aaf82",
+  "type": "GeoreferencedMap",
+  "created": "2025-10-13T17:21:12.279Z",
+  "modified": "2025-10-13T17:21:12.279Z",
+  "resource": {
+    "id": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%2Fitem:3639537",
+    "uri": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%2Fitem:3639537",
+    "type": "ImageService2",
+    "width": 5631,
+    "height": 4717,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Universitaire Bibliotheken Leiden"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://digitalcollections.universiteitleiden.nl/islandora/search"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "131c968e44ea676e",
+      "index": 0.8490162995617064,
+      "resource": [
+        2569,
+        3409
+      ],
+      "geo": [
+        28.946493,
+        41.0638895
+      ]
+    },
+    {
+      "id": "6e0c890f9822e798",
+      "index": 4.51284276679085,
+      "resource": [
+        4102,
+        3754
+      ],
+      "geo": [
+        28.9539493,
+        41.0023535
+      ]
+    },
+    {
+      "id": "b98421c4c613ea3d",
+      "index": 2.085231291767675,
+      "resource": [
+        1308,
+        2254
+      ],
+      "geo": [
+        29.0360922,
+        41.1558246
+      ]
+    },
+    {
+      "id": "c3d76333d67044b5",
+      "index": 1.0287570904925811,
+      "resource": [
+        3034,
+        2553
+      ],
+      "geo": [
+        28.9857571,
+        41.0168975
+      ]
+    },
+    {
+      "id": "fa4fd7be9377ee5b",
+      "index": 3.131611915700034,
+      "resource": [
+        2095,
+        1565
+      ],
+      "geo": [
+        29.0984121,
+        41.1242486
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      331,
+      1555
+    ],
+    [
+      679,
+      1435
+    ],
+    [
+      965,
+      1285
+    ],
+    [
+      1090,
+      1222
+    ],
+    [
+      1380,
+      719
+    ],
+    [
+      1632,
+      315
+    ],
+    [
+      1765,
+      309
+    ],
+    [
+      5326,
+      307
+    ],
+    [
+      5326,
+      3758
+    ],
+    [
+      346,
+      3778
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/47246dfcda8aaf82",
+    "version": "https://api.allmaps.org/maps/47246dfcda8aaf82@9b6eae64831db4e7",
+    "image": {
+      "id": "https://api.allmaps.org/images/ea117f02257b474c",
+      "version": "https://api.allmaps.org/images/ea117f02257b474c@35def4dd3d3a01e4",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": [
+        "gcpoutlier",
+        "destinationpolynomial1rmsetoohigh"
+      ]
+    },
+    "scale": 0.16148,
+    "area": 620834022.97
+  }
+}

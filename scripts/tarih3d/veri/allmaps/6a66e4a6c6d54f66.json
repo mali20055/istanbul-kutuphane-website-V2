@@ -1,0 +1,145 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/6a66e4a6c6d54f66",
+  "type": "GeoreferencedMap",
+  "created": "2025-11-26T09:44:17.030Z",
+  "modified": "2025-11-26T09:44:17.030Z",
+  "resource": {
+    "id": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639366",
+    "uri": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639366",
+    "type": "ImageService2",
+    "width": 4026,
+    "height": 5351,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639366/canvas/default",
+        "label": {
+          "none": [
+            "Neghutsʻ kostandnupolsoy COLLBN Port 167 N 156 - COLLBN Port 167 N 156"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639366/manifest",
+            "label": {
+              "none": [
+                "Neghutsʻ kostandnupolsoy COLLBN Port 167 N 156 - COLLBN Port 167 N 156"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Universitaire Bibliotheken Leiden"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://digitalcollections.universiteitleiden.nl/islandora/search"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "9fc487d45d6eadf0",
+      "index": 0,
+      "resource": [
+        1324,
+        1989
+      ],
+      "geo": [
+        29.0409475,
+        41.1526102
+      ]
+    },
+    {
+      "id": "a2963649231e3836",
+      "index": 1,
+      "resource": [
+        1576,
+        1385
+      ],
+      "geo": [
+        29.0863278,
+        41.1787125
+      ]
+    },
+    {
+      "id": "db9b8776094233c4",
+      "index": 2,
+      "resource": [
+        1941,
+        4098
+      ],
+      "geo": [
+        28.9857603,
+        41.0169438
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      718,
+      414
+    ],
+    [
+      3218,
+      366
+    ],
+    [
+      3307,
+      4951
+    ],
+    [
+      1240,
+      4988
+    ],
+    [
+      1231,
+      4482
+    ],
+    [
+      777,
+      4485
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/6a66e4a6c6d54f66",
+    "version": "https://api.allmaps.org/maps/6a66e4a6c6d54f66@3976653e299cd47b",
+    "image": {
+      "id": "https://api.allmaps.org/images/651cfb2a55e78c84",
+      "version": "https://api.allmaps.org/images/651cfb2a55e78c84@66cd4386aec6cd4e",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/84e441ad2125540c",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/fc5483b7804e44fb"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "year": 2023,
+    "scale": 0.143389,
+    "area": 548774021.92
+  }
+}

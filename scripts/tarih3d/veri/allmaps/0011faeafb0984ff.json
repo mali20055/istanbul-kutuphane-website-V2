@@ -1,0 +1,295 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/0011faeafb0984ff",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T09:32:22.955Z",
+  "modified": "2026-12-13T09:32:22.955Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330975~90099384",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330975~90099384",
+    "type": "ImageService2",
+    "width": 15202,
+    "height": 13062,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330975~90099384/canvas/c1",
+        "label": {
+          "none": [
+            "Plan de Constantinople de son Port Canal et Environs"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330975~90099384/manifest",
+            "label": {
+              "none": [
+                "Plan de Constantinople de son Port Canal et Environs"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "0f49bdd484ee35d9",
+      "index": 7,
+      "resource": [
+        9328,
+        6547
+      ],
+      "geo": [
+        29.090584164268463,
+        41.118872536210006
+      ]
+    },
+    {
+      "id": "25b4a9a5887162bc",
+      "index": 3,
+      "resource": [
+        3215,
+        7089
+      ],
+      "geo": [
+        28.942940562424344,
+        41.03442454420562
+      ]
+    },
+    {
+      "id": "332a89e3fa4977c4",
+      "index": 4,
+      "resource": [
+        3241,
+        6535
+      ],
+      "geo": [
+        28.946635572243675,
+        41.06288473302246
+      ]
+    },
+    {
+      "id": "36cc11970dd83df2",
+      "index": 9,
+      "resource": [
+        3556,
+        6772
+      ],
+      "geo": [
+        28.947513379420485,
+        41.050761042863684
+      ]
+    },
+    {
+      "id": "3daff891243bd3f4",
+      "index": 1,
+      "resource": [
+        4689,
+        7922
+      ],
+      "geo": [
+        28.98446252433034,
+        41.006967939325136
+      ]
+    },
+    {
+      "id": "75e6134e0f3eef83",
+      "index": 2,
+      "resource": [
+        3298,
+        8395
+      ],
+      "geo": [
+        28.922899096665024,
+        40.99346160875922
+      ]
+    },
+    {
+      "id": "a0ab3b724b860fff",
+      "index": 6,
+      "resource": [
+        8853,
+        3290
+      ],
+      "geo": [
+        29.035995846397363,
+        41.15584779289918
+      ]
+    },
+    {
+      "id": "b60888cc3c0a2f02",
+      "index": 5,
+      "resource": [
+        5826,
+        7946
+      ],
+      "geo": [
+        29.029677496082964,
+        40.99181159279061
+      ]
+    },
+    {
+      "id": "cea13d32d384e509",
+      "index": 10,
+      "resource": [
+        6948,
+        6687
+      ],
+      "geo": [
+        29.03660563405915,
+        41.059045619412046
+      ]
+    },
+    {
+      "id": "d768d411e1371127",
+      "index": 8,
+      "resource": [
+        9273,
+        1716
+      ],
+      "geo": [
+        28.992209571034266,
+        41.17535178402136
+      ]
+    },
+    {
+      "id": "dfb5e34c5a73bc99",
+      "index": 0,
+      "resource": [
+        4719,
+        7611
+      ],
+      "geo": [
+        28.984097743904332,
+        41.01255414903085
+      ]
+    },
+    {
+      "id": "f0918c9a563ee258",
+      "index": 11,
+      "resource": [
+        5404,
+        6670
+      ],
+      "geo": [
+        28.99565293919676,
+        41.03847792944765
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      15202,
+      0
+    ],
+    [
+      15202,
+      13062
+    ],
+    [
+      0,
+      13062
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      15202,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/0011faeafb0984ff",
+    "version": "https://api.allmaps.org/maps/0011faeafb0984ff@4ad31af8e2e7b293",
+    "image": {
+      "id": "https://api.allmaps.org/images/fd8ff1ef14e76cbc",
+      "version": "https://api.allmaps.org/images/fd8ff1ef14e76cbc@973792e3c128751a",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/fd8ff1ef14e76cbc/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 256,
+          "height": 220
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/fd8ff1ef14e76cbc/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 512,
+          "height": 440
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/fd8ff1ef14e76cbc/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 1024,
+          "height": 879
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/a7236bf07e4d20e6",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/4b8e95a02f803b1f"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": [
+        "gcpoutlier",
+        "polynomial1sheartoohigh"
+      ]
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          242,
+          230,
+          203
+        ],
+        "share": 0.295
+      },
+      {
+        "rgb": [
+          173,
+          166,
+          137
+        ],
+        "share": 0.261
+      }
+    ],
+    "year": 1740,
+    "scale": 0.385196,
+    "area": 1338280151.76
+  }
+}

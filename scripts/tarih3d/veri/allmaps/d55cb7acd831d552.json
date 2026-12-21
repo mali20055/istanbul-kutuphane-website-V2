@@ -1,0 +1,218 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/d55cb7acd831d552",
+  "type": "GeoreferencedMap",
+  "created": "2025-03-06T21:13:04.807Z",
+  "modified": "2025-03-06T21:13:04.807Z",
+  "resource": {
+    "id": "https://stacks.stanford.edu/image/iiif/dr755vr9605/dr755vr9605_0001",
+    "uri": "https://stacks.stanford.edu/image/iiif/dr755vr9605/dr755vr9605_0001",
+    "type": "ImageService2",
+    "width": 6226,
+    "height": 7932,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://purl.stanford.edu/dr755vr9605/iiif/canvas/cocina-fileSet-dr755vr9605-e3d0a419-44bd-4609-831e-095d42d1319d",
+        "label": {
+          "none": [
+            "Image 1"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://purl.stanford.edu/dr755vr9605/iiif/manifest",
+            "label": {
+              "none": [
+                "The City of Constantinople and the Thracian Bosphorus (Istanbul)"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Stanford Libraries"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://earthworks.stanford.edu/catalog?featured=scanned_maps"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "2b872fd88a9f17fe",
+      "index": 1.5526027599376466,
+      "resource": [
+        4253,
+        2986
+      ],
+      "geo": [
+        29.1092485,
+        41.2137588
+      ]
+    },
+    {
+      "id": "316a786360b525ee",
+      "index": 0.25721276547120286,
+      "resource": [
+        3325,
+        2348
+      ],
+      "geo": [
+        29.0384252,
+        41.2565767
+      ]
+    },
+    {
+      "id": "86c69762736cfc08",
+      "index": 2.9609228639465197,
+      "resource": [
+        2751,
+        6319
+      ],
+      "geo": [
+        28.9857733,
+        41.0166269
+      ]
+    },
+    {
+      "id": "e378265baff6836d",
+      "index": 3.3000065331677018,
+      "resource": [
+        3057,
+        6209
+      ],
+      "geo": [
+        29.0092848,
+        41.0254809
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      497,
+      1660
+    ],
+    [
+      508,
+      7305
+    ],
+    [
+      4021,
+      7319
+    ],
+    [
+      4004,
+      5835
+    ],
+    [
+      4581,
+      5860
+    ],
+    [
+      4816,
+      5443
+    ],
+    [
+      5126,
+      5580
+    ],
+    [
+      5432,
+      4924
+    ],
+    [
+      5033,
+      4680
+    ],
+    [
+      5523,
+      3474
+    ],
+    [
+      5502,
+      1670
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/d55cb7acd831d552",
+    "version": "https://api.allmaps.org/maps/d55cb7acd831d552@ecd8d0b2bf512ada",
+    "image": {
+      "id": "https://api.allmaps.org/images/5cb094d6bbaceadb",
+      "version": "https://api.allmaps.org/images/5cb094d6bbaceadb@180ca1037cd53b92",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/5cb094d6bbaceadb/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 201,
+          "height": 256
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/5cb094d6bbaceadb/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 402,
+          "height": 512
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/5cb094d6bbaceadb/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 804,
+          "height": 1023
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/d45420c15de86aff",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/26b508fa55c9b001"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          214,
+          192,
+          168
+        ],
+        "share": 0.902
+      },
+      {
+        "rgb": [
+          165,
+          148,
+          127
+        ],
+        "share": 0.087
+      }
+    ],
+    "year": 2024,
+    "scale": 0.15101,
+    "area": 1111059653.71
+  }
+}

@@ -9,10 +9,11 @@
 #   renk.webp   arazi rengi (deri rampa + hafif gölgeleme + bostan dokusu), TW × TH, piksel ortaları
 #   arazi.json  boyutlar ve kutu (lib/tarih3d/geo.ts ile aynı olmalı; birim test denetler)
 #
-# 1453 kıyısı: bugünkü kara maskesinden, Sémhur'un Bizans kıyı çizgisinin (geo.json `eskikiyi`, CC BY-SA 4.0)
-# deniz yanında kalan dolgular çıkarılır (Yenikapı, Kennedy Caddesi, Eminönü, Karaköy, Kadırga limanı).
-# Yöntem: bugünkü kara, eski kıyı çizgisi boyunca kesilir; ana kara kütlesine bağlı olmayan, çizgiye değen
-# küçük parçalar dolgudur. Haydarpaşa gibi eski kıyı çizgisinin olmadığı dolgular kalır (bilinen sınır).
+# 1453 kıyısı (Faz 5'ten beri kıyı modeli kiyi.py, K-66): bugünkü karadan, Sémhur'un Bizans kıyı çizgisinin
+# (geo.json `eskikiyi`, CC BY-SA 4.0) deniz yanında kalan parçalardan 1453'te su olanlar çıkarılır: sonraki dolgular
+# (Yenikapı, Kennedy Caddesi, Eminönü, Karaköy) ve Kontoskalion (Kadırga) limanı. Theodosius limanı (1453'te Langa
+# bostanı) ve Prosphorion (~1000'de dolmuş) **kara** kalır; Faz 1–4'te Sémhur'un çizdiği açık hâliyle su idi.
+# Haydarpaşa gibi eski kıyı çizgisinin olmadığı dolgular kalır (bilinen sınır).
 import json, math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -20,6 +21,7 @@ from scipy import ndimage as ndi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ortak as O
+import kiyi as K
 
 elev_dir, geo_path, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
 preview = sys.argv[4] if len(sys.argv) > 4 else None
@@ -54,7 +56,7 @@ mpp = O.W / TW
 print('doku', TW, TH, f'{mpp:.2f} m/px', 'ızgara', MW, MH, f'{O.W / (MW - 1):.2f} m', 'yükselti', float(E.min()), float(E.max()))
 
 # ---- 1453 kara maskesi ----
-modern = ndi.gaussian_filter(E, 0.8) > 0.4
+modern = K.bugunku_kara(E, mpp)
 geo = json.load(open(geo_path))
 meta = geo['meta']['world']
 lines = []
@@ -70,20 +72,30 @@ dr = ImageDraw.Draw(bar)
 for pts in lines:
     dr.line(pts, fill=255, width=3)
 barrier = np.array(bar) > 0
-lab, n = ndi.label(modern & ~barrier)
-sizes = ndi.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1))
-touch = ndi.binary_dilation(barrier, iterations=2)
+YIL = 1453
+_, PARCA = K.parcalar(modern, geo, tx, tz, mpp)
 fill = np.zeros_like(modern)
-A_MAX = 3.0e6 / (mpp * mpp)  # 3 km²'den küçük parça
-for i in range(1, n + 1):
-    if sizes[i - 1] < A_MAX:
-        comp = lab == i
-        if (comp & touch).any():
-            fill |= comp
+bostan_liman = np.zeros_like(modern)  # 1453'te kara olan eski liman: Langa bostanı
+for p_ in PARCA:
+    if K.su_mu(p_, YIL):
+        fill |= p_['mask']
+    elif p_['tur'] == 'liman':
+        bostan_liman |= p_['mask']
 land = modern & ~fill
 # çizginin kendisi: kara tarafına komşuysa kara
 land |= barrier & ndi.binary_dilation(land, iterations=2) & modern
 land = ndi.binary_opening(land, iterations=1) | (land & ~ndi.binary_erosion(modern, iterations=3))
+# Marmara kıyısı önündeki bugünkü mendirek adacıkları (Yenikapı, Kumkapı balıkçı barınakları) 1453'te yok.
+# Yalnız yarımadanın güneyi: Kız Kulesi gibi gerçek adacıklar kalır.
+ilab, ni = ndi.label(land)
+if ni:
+    isz = ndi.sum(np.ones_like(ilab), ilab, index=np.arange(1, ni + 1))
+    for i in range(1, ni + 1):
+        if isz[i - 1] * mpp * mpp < 2.0e4:
+            ys_, xs_ = np.nonzero(ilab == i)
+            lon_, lat_ = O.to_ll(tx[int(xs_.mean())], tz[int(ys_.mean())])
+            if lat_ < 41.006 and 28.90 < lon_ < 28.99:
+                land[ilab == i] = False
 print('dolgu çıkarıldı:', f'{fill.sum() * mpp * mpp / 1e6:.2f} km²', 'kara:', f'{land.sum() * mpp * mpp / 1e6:.1f} km²')
 
 # yumuşak kıyı (renk karışımı için) ve kıyıya mesafe
@@ -139,6 +151,9 @@ par = np.kron(pv, np.ones((cell, cell), np.float32))[:TH, :TW]
 par = ndi.gaussian_filter(par, 0.6)
 olive = np.array([96, 92, 56], np.float32)
 amt = np.clip((par - 0.45) * 1.4, 0, 0.32) * np.clip((dist_in - 25) / 60, 0, 1)
+# dolmuş limanın yeri (Theodosius → Langa bostanı): parsel parsel daha yoğun yeşil (Clavijo 1403; temsilî)
+bl = ndi.gaussian_filter(bostan_liman.astype(np.float32), 2.0)
+amt = np.maximum(amt, bl * (0.30 + 0.22 * par))
 col = col * (1 - amt[..., None]) + olive * amt[..., None]
 sea = np.array([18, 26, 30], np.float32)
 img = col * soft[..., None] + sea * (1 - soft[..., None])

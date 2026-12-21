@@ -1,0 +1,123 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/956e8ab023b86058",
+  "type": "GeoreferencedMap",
+  "created": "2026-05-28T19:44:08.997Z",
+  "modified": "2026-05-28T19:44:08.997Z",
+  "resource": {
+    "id": "https://iiif.nypl.org/iiif/2/3990913",
+    "uri": "https://iiif.nypl.org/iiif/2/3990913",
+    "type": "ImageService2",
+    "width": 6404,
+    "height": 5335,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "New York Public Library"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://digitalcollections.nypl.org/search/index?filters%5Btype%5D=cartographic"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "3e3cd17a0b3d2d87",
+      "index": 0.5424104738871967,
+      "resource": [
+        223,
+        306
+      ],
+      "geo": [
+        28.929486558798512,
+        41.041598201748315
+      ]
+    },
+    {
+      "id": "9362c61af2f06c9f",
+      "index": 1.6247726136714995,
+      "resource": [
+        262,
+        5104
+      ],
+      "geo": [
+        28.934254548003647,
+        40.99759762911452
+      ]
+    },
+    {
+      "id": "f2d832741537e49f",
+      "index": 2.73027026968849,
+      "resource": [
+        6208,
+        5183
+      ],
+      "geo": [
+        29.010952124354134,
+        40.99770018534778
+      ]
+    },
+    {
+      "id": "f2fa41f7c7fcb637",
+      "index": 3.34682719802009,
+      "resource": [
+        6213,
+        296
+      ],
+      "geo": [
+        29.014427908739126,
+        41.040090940759995
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      235,
+      295
+    ],
+    [
+      253,
+      5103
+    ],
+    [
+      6233,
+      5175
+    ],
+    [
+      6224,
+      278
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/956e8ab023b86058",
+    "version": "https://api.allmaps.org/maps/956e8ab023b86058@0089114b84d5c820",
+    "image": {
+      "id": "https://api.allmaps.org/images/f15cc2bc4c6f3ab1",
+      "version": "https://api.allmaps.org/images/f15cc2bc4c6f3ab1@90b5ff845171baa3",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [
+        "constructingtriangulatedwarpedmapfailed",
+        "constructingwarpedmapfailed",
+        "gcpincompleteresource"
+      ],
+      "warnings": [
+        "gcpoutsidemask"
+      ]
+    },
+    "scale": 0.941496,
+    "area": 32760559.06
+  }
+}

@@ -1,0 +1,532 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/60d831d5419010e2",
+  "type": "GeoreferencedMap",
+  "created": "2026-12-13T12:51:16.565Z",
+  "modified": "2026-12-13T12:51:16.565Z",
+  "resource": {
+    "id": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330984~90099400",
+    "uri": "https://www.davidrumsey.com/luna/servlet/iiif/RUMSEY~8~1~330984~90099400",
+    "type": "ImageService2",
+    "width": 14870,
+    "height": 26206,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330984~90099400/canvas/c1",
+        "label": {
+          "none": [
+            "1.2 Istanbul Ayvansaray"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~330984~90099400/manifest",
+            "label": {
+              "none": [
+                "1.2 Istanbul Ayvansaray"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "David Rumsey Map Collection"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://www.davidrumsey.com/luna/servlet/view/all"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "021251e675bd4485",
+      "index": 1,
+      "resource": [
+        13782,
+        3742
+      ],
+      "geo": [
+        28.926427105080425,
+        41.02161946206786
+      ]
+    },
+    {
+      "id": "0e079991bd570daf",
+      "index": 14,
+      "resource": [
+        9672,
+        14359
+      ],
+      "geo": [
+        28.93815330156609,
+        41.00126123550143
+      ]
+    },
+    {
+      "id": "11ab423d83dc50aa",
+      "index": 27,
+      "resource": [
+        2944,
+        9913
+      ],
+      "geo": [
+        28.917551256908638,
+        40.9988453852487
+      ]
+    },
+    {
+      "id": "1eee0772e0e8a7d0",
+      "index": 5,
+      "resource": [
+        13945,
+        16256
+      ],
+      "geo": [
+        28.95050860735543,
+        41.004434666908594
+      ]
+    },
+    {
+      "id": "29abb443c4fd227e",
+      "index": 2,
+      "resource": [
+        11988,
+        10119
+      ],
+      "geo": [
+        28.934494562161795,
+        41.010437375640635
+      ]
+    },
+    {
+      "id": "301c25e722de66a8",
+      "index": 12,
+      "resource": [
+        7103,
+        8347
+      ],
+      "geo": [
+        28.921898640088884,
+        41.00607288027777
+      ]
+    },
+    {
+      "id": "36ec88eda452f4ae",
+      "index": 20,
+      "resource": [
+        10126,
+        4332
+      ],
+      "geo": [
+        28.92043622403675,
+        41.01645396943408
+      ]
+    },
+    {
+      "id": "370a5fee231cc6e3",
+      "index": 31,
+      "resource": [
+        4522,
+        5953
+      ],
+      "geo": [
+        28.91365138241835,
+        41.006546394058944
+      ]
+    },
+    {
+      "id": "3ff31b5a6c87b5fa",
+      "index": 22,
+      "resource": [
+        12503,
+        6921
+      ],
+      "geo": [
+        28.92933896878024,
+        41.01530259165952
+      ]
+    },
+    {
+      "id": "449d9777e79c1511",
+      "index": 23,
+      "resource": [
+        4349,
+        10458
+      ],
+      "geo": [
+        28.920409830971373,
+        40.999824369849364
+      ]
+    },
+    {
+      "id": "52de8d4f3e6d186d",
+      "index": 19,
+      "resource": [
+        2713,
+        12947
+      ],
+      "geo": [
+        28.922353503311026,
+        40.99373368925416
+      ]
+    },
+    {
+      "id": "568eaeba3ebabc78",
+      "index": 15,
+      "resource": [
+        13446,
+        17049
+      ],
+      "geo": [
+        28.951233840016577,
+        41.00288189472997
+      ]
+    },
+    {
+      "id": "5835a93fb6c412d0",
+      "index": 7,
+      "resource": [
+        8933,
+        5438
+      ],
+      "geo": [
+        28.920562567462177,
+        41.01322605265207
+      ]
+    },
+    {
+      "id": "5c96a5f2dee4f91a",
+      "index": 18,
+      "resource": [
+        3213,
+        13175
+      ],
+      "geo": [
+        28.923492901108286,
+        40.994010824166054
+      ]
+    },
+    {
+      "id": "7866dba1adeb527e",
+      "index": 17,
+      "resource": [
+        8492,
+        13383
+      ],
+      "geo": [
+        28.933922124829508,
+        41.001073810009245
+      ]
+    },
+    {
+      "id": "92c99618e80d8ab1",
+      "index": 29,
+      "resource": [
+        1409,
+        4846
+      ],
+      "geo": [
+        28.904467498751337,
+        41.00390693074556
+      ]
+    },
+    {
+      "id": "9c5d1efe690cf2b4",
+      "index": 8,
+      "resource": [
+        6876,
+        6290
+      ],
+      "geo": [
+        28.91848117326662,
+        41.00911339488442
+      ]
+    },
+    {
+      "id": "9e42f287baea51e3",
+      "index": 26,
+      "resource": [
+        7281,
+        2212
+      ],
+      "geo": [
+        28.910584081934864,
+        41.015714483202316
+      ]
+    },
+    {
+      "id": "9f488ed2d773543d",
+      "index": 6,
+      "resource": [
+        9349,
+        5055
+      ],
+      "geo": [
+        28.920455279101585,
+        41.01411655496997
+      ]
+    },
+    {
+      "id": "a286fe904346c3fa",
+      "index": 30,
+      "resource": [
+        4157,
+        6552
+      ],
+      "geo": [
+        28.914230739565557,
+        41.00544528111175
+      ]
+    },
+    {
+      "id": "a37cda1567a3233e",
+      "index": 21,
+      "resource": [
+        9245,
+        11881
+      ],
+      "geo": [
+        28.932444902616048,
+        41.0041000759019
+      ]
+    },
+    {
+      "id": "a674a0fcd74ade83",
+      "index": 25,
+      "resource": [
+        4433,
+        3881
+      ],
+      "geo": [
+        28.90960654376111,
+        41.009356625841605
+      ]
+    },
+    {
+      "id": "c665e0021900211c",
+      "index": 9,
+      "resource": [
+        4982,
+        6612
+      ],
+      "geo": [
+        28.915539657564818,
+        41.00670022455
+      ]
+    },
+    {
+      "id": "ccc4de6ab9faced8",
+      "index": 0,
+      "resource": [
+        9844,
+        5378
+      ],
+      "geo": [
+        28.922120764034208,
+        41.014071202703605
+      ]
+    },
+    {
+      "id": "d5a0424a5b489b0c",
+      "index": 13,
+      "resource": [
+        7837,
+        7892
+      ],
+      "geo": [
+        28.922714031629415,
+        41.008607007649346
+      ]
+    },
+    {
+      "id": "d9795cf89c85b5fc",
+      "index": 10,
+      "resource": [
+        2712,
+        14010
+      ],
+      "geo": [
+        28.923930642211783,
+        40.99248254795086
+      ]
+    },
+    {
+      "id": "da14c4df576d782b",
+      "index": 3,
+      "resource": [
+        13759,
+        14455
+      ],
+      "geo": [
+        28.947011006800015,
+        41.00683122004975
+      ]
+    },
+    {
+      "id": "dc1adb4c6a8055b4",
+      "index": 4,
+      "resource": [
+        12130,
+        14945
+      ],
+      "geo": [
+        28.943770898310014,
+        41.0035683238865
+      ]
+    },
+    {
+      "id": "e862439d26a199c4",
+      "index": 28,
+      "resource": [
+        2442,
+        10366
+      ],
+      "geo": [
+        28.91729376484321,
+        40.99747692781662
+      ]
+    },
+    {
+      "id": "edf95d8a7cc9e60f",
+      "index": 16,
+      "resource": [
+        10377,
+        13844
+      ],
+      "geo": [
+        28.938802396147686,
+        41.0027267762822
+      ]
+    },
+    {
+      "id": "ef880b81afc509db",
+      "index": 11,
+      "resource": [
+        2269,
+        13651
+      ],
+      "geo": [
+        28.92267000397479,
+        40.992150525883915
+      ]
+    },
+    {
+      "id": "efd4a410c811eee4",
+      "index": 24,
+      "resource": [
+        3771,
+        6556
+      ],
+      "geo": [
+        28.91320941723398,
+        41.00491395182004
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      14870,
+      0
+    ],
+    [
+      14870,
+      26206
+    ],
+    [
+      0,
+      26206
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      14870,
+      0
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/60d831d5419010e2",
+    "version": "https://api.allmaps.org/maps/60d831d5419010e2@8a367c7c006a0fab",
+    "image": {
+      "id": "https://api.allmaps.org/images/262c972cda6fa256",
+      "version": "https://api.allmaps.org/images/262c972cda6fa256@e5e31657bfacba62",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/262c972cda6fa256/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 145,
+          "height": 256
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/262c972cda6fa256/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 291,
+          "height": 512
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/262c972cda6fa256/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 581,
+          "height": 1023
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/ee0d135382c514c7",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/d83f4343da23eaf7"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [
+        "maskrepeatedpoint"
+      ],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          213,
+          210,
+          181
+        ],
+        "share": 0.617
+      },
+      {
+        "rgb": [
+          244,
+          230,
+          204
+        ],
+        "share": 0.114
+      }
+    ],
+    "year": 1918,
+    "scale": 4.533206,
+    "area": 18962725.02
+  }
+}

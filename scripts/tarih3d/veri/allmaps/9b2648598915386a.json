@@ -1,0 +1,153 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/9b2648598915386a",
+  "type": "GeoreferencedMap",
+  "created": "2022-07-10T08:04:05.524Z",
+  "modified": "2022-07-10T08:04:05.524Z",
+  "resource": {
+    "id": "https://cdm21033.contentdm.oclc.org/digital/iiif/krt/4856",
+    "uri": "https://cdm21033.contentdm.oclc.org/digital/iiif/krt/4856",
+    "type": "ImageService2",
+    "width": 2956,
+    "height": 2537,
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Universiteitsbibliotheek VU"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://researchworks.oclc.org/iiif-explorer/search?q=collection.id%3Ahttps%3A%2F%2Fresearchworks.oclc.org%2Fdigital%2Fdataset%2F21033_krt"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "135ede9dfbdc3c5f",
+      "resource": [
+        961,
+        497
+      ],
+      "geo": [
+        28.93617014636728,
+        41.031441810312685
+      ],
+      "index": 0
+    },
+    {
+      "id": "2623c02a7f5915b5",
+      "resource": [
+        525,
+        1070
+      ],
+      "geo": [
+        28.92025920579787,
+        41.015867032086334
+      ],
+      "index": 1
+    },
+    {
+      "id": "61e276bffefd0291",
+      "resource": [
+        2140,
+        837
+      ],
+      "geo": [
+        28.974529499307657,
+        41.021771323148016
+      ],
+      "index": 2
+    },
+    {
+      "id": "7508d00d51993570",
+      "resource": [
+        2100,
+        1001
+      ],
+      "geo": [
+        28.97193312098124,
+        41.018128706339894
+      ],
+      "index": 3
+    },
+    {
+      "id": "77d8a491424dbcaa",
+      "resource": [
+        1047,
+        362
+      ],
+      "geo": [
+        28.93906429662881,
+        41.03496420049211
+      ],
+      "index": 4
+    },
+    {
+      "id": "aa1a7219dc01c764",
+      "resource": [
+        2293,
+        1383
+      ],
+      "geo": [
+        28.977314228032796,
+        41.00658261160004
+      ],
+      "index": 5
+    },
+    {
+      "id": "b96cb4f069635f4d",
+      "resource": [
+        2472,
+        996
+      ],
+      "geo": [
+        28.985794777170202,
+        41.01756205895282
+      ],
+      "index": 6
+    }
+  ],
+  "resourceMask": [
+    [
+      2714,
+      160
+    ],
+    [
+      2708,
+      2188
+    ],
+    [
+      257,
+      2194
+    ],
+    [
+      273,
+      168
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/9b2648598915386a",
+    "version": "https://api.allmaps.org/maps/9b2648598915386a@20e699fd9db56b82",
+    "image": {
+      "id": "https://api.allmaps.org/images/a38acd9d6a90e77d",
+      "version": "https://api.allmaps.org/images/a38acd9d6a90e77d@940499e91abe67bf",
+      "canvases": []
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "scale": 0.342425,
+    "area": 42283595.02
+  }
+}

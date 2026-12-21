@@ -1,0 +1,178 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/c45eecd9f1bf4506",
+  "type": "GeoreferencedMap",
+  "created": "2026-05-27T16:52:53.711Z",
+  "modified": "2026-05-27T16:52:53.711Z",
+  "resource": {
+    "id": "https://iiif-cloud.princeton.edu/iiif/2/46%2F80%2Ff9%2F4680f9ace97f4686a8034ffc3fee0325%2Fintermediate_file",
+    "uri": "https://iiif-cloud.princeton.edu/iiif/2/46%2F80%2Ff9%2F4680f9ace97f4686a8034ffc3fee0325%2Fintermediate_file",
+    "type": "ImageService2",
+    "width": 5708,
+    "height": 4251,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://figgy.princeton.edu/concern/scanned_maps/77a8a583-3ab9-4fcb-a247-50e13beadf05/manifest/canvas/7ea31185-51c5-4819-8e9d-7db331d50c7b",
+        "label": {
+          "eng": [
+            "PUmap_7134"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://figgy.princeton.edu/concern/scanned_maps/77a8a583-3ab9-4fcb-a247-50e13beadf05/manifest",
+            "label": {
+              "eng": [
+                "Constantinople"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Princeton University Library"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://maps.princeton.edu"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "06c769357333eca9",
+      "index": 2.3284876416978513,
+      "resource": [
+        1127,
+        585
+      ],
+      "geo": [
+        28.936264678789886,
+        41.05132496290176
+      ]
+    },
+    {
+      "id": "144b5c4b667bb58c",
+      "index": 0.09044624982244243,
+      "resource": [
+        3335,
+        2471
+      ],
+      "geo": [
+        28.98617497501996,
+        41.01751012808191
+      ]
+    },
+    {
+      "id": "14b6f18fce021676",
+      "index": 1.9397648177182427,
+      "resource": [
+        4088,
+        2255
+      ],
+      "geo": [
+        29.004048241048565,
+        41.02108356987762
+      ]
+    }
+  ],
+  "resourceMask": [
+    [
+      119,
+      255
+    ],
+    [
+      107,
+      4184
+    ],
+    [
+      5594,
+      4150
+    ],
+    [
+      5579,
+      255
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/c45eecd9f1bf4506",
+    "version": "https://api.allmaps.org/maps/c45eecd9f1bf4506@6fbd9960dbb6d9c8",
+    "image": {
+      "id": "https://api.allmaps.org/images/5cd730d8fce79b2c",
+      "version": "https://api.allmaps.org/images/5cd730d8fce79b2c@63e23ec61911d9e4",
+      "thumbnail": [
+        {
+          "id": "https://thumbnails.allmaps.org/5cd730d8fce79b2c/256.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 256,
+          "height": 191
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/5cd730d8fce79b2c/512.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 512,
+          "height": 381
+        },
+        {
+          "id": "https://thumbnails.allmaps.org/5cd730d8fce79b2c/1024.webp",
+          "type": "Image",
+          "format": "image/webp",
+          "width": 1024,
+          "height": 762
+        }
+      ],
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/5c3fa74270502dc2",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/34ddf3ad9d31b86d"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "prominentColors": [
+      {
+        "rgb": [
+          221,
+          215,
+          181
+        ],
+        "share": 0.661
+      },
+      {
+        "rgb": [
+          225,
+          188,
+          153
+        ],
+        "share": 0.177
+      }
+    ],
+    "year": 1890,
+    "scale": 0.50936,
+    "area": 82530688.53
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "@context": "https://schemas.allmaps.org/map/2/context.json",
+  "id": "https://api.allmaps.org/maps/c5273ef30f8ad63a",
+  "type": "GeoreferencedMap",
+  "created": "2024-02-23T13:28:42.421Z",
+  "modified": "2024-02-23T13:30:40.542Z",
+  "resource": {
+    "id": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639547",
+    "uri": "https://iiif.universiteitleiden.nl/iiif/2/hdl:1887.1%252Fitem:3639547",
+    "type": "ImageService2",
+    "width": 4457,
+    "height": 3118,
+    "partOf": [
+      {
+        "type": "Canvas",
+        "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639547/canvas/default",
+        "label": {
+          "none": [
+            "Grondtekening der Steden Constantinopel, Galata en Scudar - COLLBN Port 168 N 159"
+          ]
+        },
+        "partOf": [
+          {
+            "type": "Manifest",
+            "id": "https://digitalcollections.universiteitleiden.nl/iiif_manifest/item:3639547/manifest",
+            "label": {
+              "none": [
+                "Grondtekening der Steden Constantinopel, Galata en Scudar - COLLBN Port 168 N 159"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "provider": [
+      {
+        "label": {
+          "none": [
+            "Universitaire Bibliotheken Leiden"
+          ]
+        },
+        "homepage": [
+          {
+            "id": "https://digitalcollections.universiteitleiden.nl/islandora/search"
+          }
+        ]
+      }
+    ]
+  },
+  "gcps": [
+    {
+      "id": "61109312813abd26",
+      "resource": [
+        2898,
+        1085
+      ],
+      "geo": [
+        29.0094088,
+        41.025716
+      ],
+      "index": 0
+    },
+    {
+      "id": "6571885c1914249a",
+      "resource": [
+        2117,
+        1379
+      ],
+      "geo": [
+        28.9753975,
+        41.0216735
+      ],
+      "index": 1
+    },
+    {
+      "id": "9ca3a5450a3df16b",
+      "resource": [
+        3258,
+        2245
+      ],
+      "geo": [
+        29.0190186,
+        40.9906518
+      ],
+      "index": 2
+    },
+    {
+      "id": "f780275f7c3e52d1",
+      "resource": [
+        2420,
+        1502
+      ],
+      "geo": [
+        28.9852681,
+        41.0176732
+      ],
+      "index": 3
+    }
+  ],
+  "resourceMask": [
+    [
+      554,
+      2473
+    ],
+    [
+      624,
+      2468
+    ],
+    [
+      720,
+      2617
+    ],
+    [
+      855,
+      2586
+    ],
+    [
+      1051,
+      2455
+    ],
+    [
+      3934,
+      2425
+    ],
+    [
+      3921,
+      345
+    ],
+    [
+      1496,
+      371
+    ],
+    [
+      1321,
+      279
+    ],
+    [
+      1252,
+      318
+    ],
+    [
+      1186,
+      336
+    ],
+    [
+      1077,
+      349
+    ],
+    [
+      541,
+      541
+    ]
+  ],
+  "transformation": {
+    "type": "polynomial",
+    "options": {
+      "order": 1
+    }
+  },
+  "_allmaps": {
+    "id": "https://api.allmaps.org/maps/c5273ef30f8ad63a",
+    "version": "https://api.allmaps.org/maps/c5273ef30f8ad63a@ba5bbad0ebdd7707",
+    "image": {
+      "id": "https://api.allmaps.org/images/dd898ddc5ce9fc84",
+      "version": "https://api.allmaps.org/images/dd898ddc5ce9fc84@8290b4e0f8bd2bac",
+      "canvases": [
+        {
+          "id": "https://api.allmaps.org/canvases/4d0360f1c165fec3",
+          "manifests": [
+            {
+              "id": "https://api.allmaps.org/manifests/41fc578f225dca7a"
+            }
+          ]
+        }
+      ]
+    },
+    "analysis": {
+      "errors": [],
+      "warnings": []
+    },
+    "year": 2023,
+    "scale": 0.293909,
+    "area": 81675207.28
+  }
+}
