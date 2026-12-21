@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { HAL_KAYNAKLARI, YAPILAR, halAt, yapiAl, type YapiTanim } from '@/lib/tarih3d/haller';
 import { KONUT_TURLERI } from '@/lib/tarih3d/konut';
+import { toXZ } from '@/lib/tarih3d/geo';
+import { INST_STRIDE, type Lines } from '@/lib/tarih3d/uret';
+import { zamanUret, type ZamanEvGrubu } from '@/lib/tarih3d/zamanUret';
 import {
   COKME,
   IZLER,
@@ -235,5 +238,116 @@ describe('izler, duraklar, geçiş', () => {
     expect(gecisSuresi(1453, 1900, true)).toBe(0);
     expect(gecisSuresi(1453, 1454, false)).toBeLessThan(800);
     expect(gecisSuresi(-700, 2026, false)).toBeLessThanOrEqual(2600);
+  });
+});
+
+describe('zaman şehri üreticisi', () => {
+  // Yapay arazi: her yer 20 m kara (deniz yok); sur içi ve Galata büyük dikdörtgenler (tarih3d.test.ts ile aynı).
+  const W = 64;
+  const H = 56;
+  const rect = (lat0: number, lon0: number, lat1: number, lon1: number) => [toXZ(lat0, lon0), toXZ(lat0, lon1), toXZ(lat1, lon1), toXZ(lat1, lon0)].map(([x, z]) => [x, z]);
+  const line = (a: [number, number], b: [number, number]) => [[toXZ(...a), toXZ(...b)].map(([x, z]) => [x, z])];
+  const lines: Lines = {
+    kara_ic: line([41.0, 28.925], [41.04, 28.93]),
+    kara_dis: line([41.0, 28.923], [41.04, 28.928]),
+    hendek: line([41.0, 28.922], [41.04, 28.927]),
+    blakherna: line([41.04, 28.93], [41.042, 28.935]),
+    deniz: line([41.0, 28.99], [41.03, 28.99]),
+    galata: line([41.02, 28.97], [41.03, 28.98]),
+    zincir: line([41.016, 28.978], [41.022, 28.978]),
+    sur_ici: rect(40.995, 28.93, 41.04, 28.988),
+    galata_ici: rect(41.019, 28.968, 41.03, 28.982),
+  };
+  const run = (density: number) => zamanUret({ heights: new Float32Array(W * H).fill(20), w: W, h: H, lines, density, kiyi: [] });
+  const o = run(0.45);
+  const evler = (f: (g: ZamanEvGrubu) => boolean = () => true) => o.evler.filter(f).reduce((n, g) => n + g.yillar.length / 2, 0);
+
+  it('aynı girdi aynı şehir', () => {
+    const b = run(0.45);
+    expect(b.stats.evler).toBe(o.stats.evler);
+    expect(b.evler.map((g) => g.yillar)).toEqual(o.evler.map((g) => g.yillar));
+  });
+
+  it('her grup yapım yılına göre sıralı; her ev en az iki yıl ayakta', () => {
+    expect(evler()).toBe(o.stats.evler);
+    expect(evler()).toBeGreaterThan(5000);
+    for (const g of o.evler) {
+      expect(g.dizi.length / INST_STRIDE).toBe(g.yillar.length / 2);
+      for (let i = 0; i < g.yillar.length; i += 2) {
+        expect(g.yillar[i + 1] - g.yillar[i]).toBeGreaterThanOrEqual(2);
+        if (i) expect(g.yillar[i]).toBeGreaterThanOrEqual(g.yillar[i - 2]);
+      }
+      expect(g.ilk).toBe(g.yillar[0]);
+    }
+  });
+
+  it('Osmanlı evi 1352’den, kâgir sıra ev 1865’ten, apartman 1870’ten önce yok', () => {
+    for (const g of o.evler) {
+      if (g.tur.startsWith('osmanli')) expect(g.ilk, g.evre).toBeGreaterThanOrEqual(1352);
+      if (g.tur === 'kagir-sira') expect(g.ilk, g.evre).toBeGreaterThan(1865);
+      if (g.tur === 'apartman') expect(g.ilk, g.evre).toBeGreaterThanOrEqual(1870);
+    }
+  });
+
+  it('simge yapı ayaktayken alanına ev girmez (Hipodrom 390’dan, Süleymaniye 1557’den)', () => {
+    for (const [id, yil] of [
+      ['hipodrom', 390],
+      ['suleymaniye', 1557],
+    ] as const) {
+      const y = yapi(id);
+      const [hx, hz] = toXZ(y.lat, y.lon);
+      for (const g of o.evler)
+        for (let i = 0, k = 0; i < g.dizi.length; i += INST_STRIDE, k += 2) {
+          if (Math.hypot(g.dizi[i] - hx, g.dizi[i + 2] - hz) > 40) continue;
+          // yapıdan önce yıkılmış ya da yapıdan sonra kurulmamış
+          expect(g.yillar[k + 1] <= yil || g.yillar[k] < yil, `${id} ${g.evre}`).toBe(true);
+          expect(g.yillar[k + 1]).toBeLessThanOrEqual(yil);
+        }
+    }
+  });
+
+  it('yangın: bandın evleri yangın yılında çöker, bant yangından sonraki on iki yılda yeniden kurulur', () => {
+    for (const f of YANGINLAR.filter((y) => y.yeniden > 0.5 && y.id !== 'nika')) {
+      const m = toXZ(f.lat, f.lon);
+      let yanan = 0;
+      for (const g of o.evler)
+        for (let i = 0, k = 0; i < g.dizi.length; i += INST_STRIDE, k += 2)
+          if (bantta(f, m, g.dizi[i], g.dizi[i + 2]) && Math.abs(g.yillar[k + 1] - f.yil) < 1) yanan++;
+      expect(yanan, f.id).toBeGreaterThan(50);
+      const yeni = o.evler.filter((g) => g.evre === `yangin-${f.id}`);
+      expect(yeni.length, f.id).toBeGreaterThan(0);
+      for (const g of yeni)
+        for (let k = 0; k < g.yillar.length; k += 2) {
+          expect(g.yillar[k]).toBeGreaterThan(f.yil);
+          expect(g.yillar[k]).toBeLessThanOrEqual(f.yil + 12);
+        }
+    }
+  });
+
+  it('surlar yıllarıyla; Galata suru 1864’te yıkılır', () => {
+    const s = Object.fromEntries(o.surlar.map((x) => [x.key, x]));
+    expect(s.kara_ic.from).toBe(413);
+    expect(s.galata.to).toBe(1864);
+    for (const x of o.surlar) {
+      expect(x.zemin.length).toBe(x.geo.position.length / 3);
+      expect(x.geo.position.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('simge yapı hâlleri: kütlesi olan her hâl bir kez; ilk hâl yükselir, kütlesiz hâlden önceki çöker', () => {
+    for (const y of YAPILAR) {
+      const kendi = o.yapilar.filter((q) => q.id === `yapi:${y.id}`);
+      expect(kendi.length, y.id).toBe(y.haller.filter((h) => h.uret).length);
+      expect(kendi[0].ilk).toBe(true);
+    }
+    const forum = o.yapilar.filter((q) => q.id === 'yapi:forum');
+    expect(forum[forum.length - 1].son).toBe(true);
+    expect(forum[forum.length - 1].to).toBe(1499);
+    expect(o.yapilar.filter((q) => q.id.startsWith('ek:')).length).toBe(6);
+    expect(o.izler.map((z) => z.id)).toEqual(IZLER.map((z) => `iz:${z.id}`));
+  });
+
+  it('yoğunluk ev sayısını azaltır', () => {
+    expect(run(1).stats.evler).toBeGreaterThan(o.stats.evler * 1.6);
   });
 });

@@ -3,6 +3,8 @@
 import { Heightfield } from '@/lib/tarih3d/geo';
 import type { SahneTanim } from '@/lib/tarih3d/sahne';
 import type { Lines, UretInput, UretOutput } from '@/lib/tarih3d/uret';
+import type { ZamanCikti, ZamanGirdi } from '@/lib/tarih3d/zamanUret';
+import type { Kiyilar } from '@/lib/tarih3d/katmanlar';
 import { varlikUrl } from '@/lib/tarih3d/varlik';
 
 export type Ham = { hf: Heightfield; lines: Lines; renk: ImageBitmap | HTMLImageElement };
@@ -107,6 +109,72 @@ export function yukle(s: SahneTanim, density: number, evSayisi?: number): Promis
     })();
     p.catch(() => sehirler.delete(key));
     sehirler.set(key, p);
+  }
+  return p;
+}
+
+// ---------------------------------------------------------------- zaman şehri (Faz 7, K-68)
+
+export type ZamanYuklenen = Ham & { zaman: ZamanCikti; kiyilar: Kiyilar; ms: number; worker: boolean };
+
+function zamanIscisi(input: ZamanGirdi): Promise<ZamanCikti> {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL('../../lib/tarih3d/zaman.worker.ts', import.meta.url), { type: 'module' });
+    const timer = setTimeout(() => {
+      w.terminate();
+      reject(new Error('işçi zaman aşımı'));
+    }, 45000);
+    w.onmessage = (e: MessageEvent<{ ok: true; out: ZamanCikti } | { ok: false; error: string }>) => {
+      clearTimeout(timer);
+      w.terminate();
+      if (e.data.ok) resolve(e.data.out);
+      else reject(new Error(e.data.error));
+    };
+    w.onerror = (e) => {
+      clearTimeout(timer);
+      w.terminate();
+      reject(new Error(e.message || 'işçi hatası'));
+    };
+    w.postMessage(input);
+  });
+}
+
+const zamanlar = new Map<number, Promise<ZamanYuklenen>>();
+
+/** Zaman şehri: 1453 sahnesinin arazisi ve çizgileri + kıyı parçaları; bütün dönemlerin evleri işçide üretilir. */
+export function zamanYukle(s: SahneTanim, density: number): Promise<ZamanYuklenen> {
+  let p = zamanlar.get(density);
+  if (!p) {
+    p = (async () => {
+      const t0 = performance.now();
+      const [ham, kiyilar] = await Promise.all([
+        hamVeri(s),
+        fetch(varlikUrl('katman', 'kiyilar.json')).then((r) => {
+          if (!r.ok) throw new Error(`kıyılar: ${r.status}`);
+          return r.json() as Promise<Kiyilar>;
+        }),
+      ]);
+      const input: ZamanGirdi = {
+        heights: new Float32Array(ham.hf.data),
+        w: ham.hf.w,
+        h: ham.hf.h,
+        lines: ham.lines,
+        density,
+        kiyi: kiyilar.parcalar.map((q) => ({ id: q.id, halkalar: q.halkalar })),
+      };
+      let zaman: ZamanCikti;
+      let worker = true;
+      try {
+        zaman = await zamanIscisi(input);
+      } catch {
+        worker = false;
+        const { zamanUret } = await import('@/lib/tarih3d/zamanUret');
+        zaman = zamanUret(input);
+      }
+      return { ...ham, zaman, kiyilar, ms: Math.round(performance.now() - t0), worker };
+    })();
+    p.catch(() => zamanlar.delete(density));
+    zamanlar.set(density, p);
   }
   return p;
 }

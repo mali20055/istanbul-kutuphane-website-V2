@@ -11,7 +11,8 @@
 // belgeli, bantların sınırı temsilî.
 import type { Card, Claim, Evidence, SourceRef } from './kanit';
 import { KONUT_KAYNAKLARI, type Karisim } from './konut';
-import { CLUSTERS_SUR_ICI as KAYNAK_KUMELER, SOURCES as KAYNAK_1453 } from './sahne1453';
+import { CLUSTERS_SUR_ICI as KAYNAK_KUMELER, SAHNE_1453, SOURCES as KAYNAK_1453 } from './sahne1453';
+import { SUR_YILLARI } from './katmanlar';
 
 /** Kaydırıcının uçları: Faz 5 haritasıyla aynı (MÖ 700: Byzantion'dan önce; bugün). */
 export const ZAMAN_ILK = -700;
@@ -33,9 +34,8 @@ const wp = (id: string, title: string, slug: string): SourceRef => ({
 });
 
 export const ZAMAN_KAYNAKLARI: Record<string, SourceRef> = {
+  ...KAYNAK_1453,
   ...KONUT_KAYNAKLARI,
-  a03: KAYNAK_1453.a03,
-  clavijo: KAYNAK_1453.clavijo,
   a03n: {
     id: 'a03n',
     kind: 'modern araştırma',
@@ -933,4 +933,46 @@ export function gecisSuresi(a: number, b: number, azalt: boolean): number {
   if (azalt) return 0;
   const d = Math.abs(b - a);
   return Math.round(Math.min(2600, 500 + 260 * Math.log2(1 + d / 5)));
+}
+
+// ---------------------------------------------------------------- 1453 sahnesinin öteki yapıları ve surlar
+
+/**
+ * 1453 sahnesinde olup hâl anahtarı olmayan yapılar: 1453 biçimleriyle yapım yıllarından bugüne. Osmanlı dönemindeki
+ * ekleri (minareler) henüz çizilmedi; kartları bunu söyler (Faz 12'de hâl anahtarına geçecekler).
+ */
+export type EkYapi = { id: string; not: string };
+
+export const EK_YAPILAR: readonly EkYapi[] = [
+  { id: 'ayairini', not: 'Fetihten sonra cephanelik oldu; dış biçimi büyük ölçüde aynı kaldı.' },
+  { id: 'kucukayasofya', not: 'Osmanlı döneminde camiye çevrildi; minaresi ve eklerinin hiçbiri bu sahnede çizilmedi.' },
+  { id: 'pantokrator', not: 'Fetihten sonra Zeyrek Camii oldu; minaresi bu sahnede çizilmedi.' },
+  { id: 'kariye', not: '16. yüzyıl başında camiye çevrildi; minaresi bu sahnede çizilmedi.' },
+  { id: 'pammakaristos', not: '16. yüzyıl sonunda Fethiye Camii oldu; minaresi ve değişiklikleri bu sahnede çizilmedi.' },
+  { id: 'tekfur', not: 'Osmanlı döneminde saray olarak kullanılmadı, harap kaldı.' },
+];
+
+/** Ek yapının zaman sahnesindeki kartı: 1453 kartı, yılları yapımdan bugüne, eksik ekler özette. */
+export function ekYapiKarti(id: string): Card | null {
+  const c = SAHNE_1453.cards[id];
+  const e = EK_YAPILAR.find((x) => x.id === id);
+  if (!c || !e) return null;
+  return { ...c, id: `ek:${id}`, period: { from: c.period.from, to: ZAMAN_SON }, summary: `${c.summary} ${e.not}` };
+}
+
+/** Sur hatları: çizgi anahtarı → 1453 kartı ve ayakta olduğu yıllar (katmanlar.ts SUR_YILLARI). */
+export const SUR_KARTI: Record<string, string> = {
+  kara_ic: 'karasurlari',
+  kara_dis: 'karasurlari',
+  blakherna: 'blakherna',
+  deniz: 'denizsurlari',
+  galata: 'galatasurlari',
+};
+
+export function surKarti(key: string): Card | null {
+  const c = SAHNE_1453.cards[SUR_KARTI[key]];
+  const y = SUR_YILLARI[key];
+  if (!c || !y) return null;
+  const to = y[1] == null ? ZAMAN_SON : y[1] - 1;
+  return { ...c, id: `sur:${key}`, period: { from: y[0], to } };
 }
