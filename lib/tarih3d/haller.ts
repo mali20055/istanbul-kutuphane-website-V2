@@ -500,6 +500,7 @@ const FATIH: YapiTanim = {
   lat: 41.01937,
   lon: 28.94966,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 550,
@@ -1102,6 +1103,7 @@ const SEHZADE: YapiTanim = {
   lat: 41.01379,
   lon: 28.95718,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 1548,
@@ -1148,6 +1150,7 @@ const MIHRIMAH: YapiTanim = {
   lat: 41.02916,
   lon: 28.93584,
   bearing: 151,
+  yakinPlan: true,
   haller: [
     {
       yil: 1570,

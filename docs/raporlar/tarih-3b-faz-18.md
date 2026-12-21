@@ -9,7 +9,8 @@ Faz 18'in üç seçeneğinden **(a) kendi yüksek ayrıntı modellerimiz** yapı
 sanatçıya yaptırma, (c) satın alma ve Faz 16–17 (kiralık GPU ile Blender videoları) yapılmadı. Onlar para ister
 ve sana sorulmadan başlanmaz (⛳ KN-5).
 
-- **Beş yapının yakın plan modeli:** Ayasofya, Süleymaniye, Sultanahmet, Yeni Cami ve Galata Kulesi.
+- **Beş yapının yakın plan modeli:** Ayasofya, Süleymaniye, Sultanahmet, Yeni Cami ve Galata Kulesi. Sonra üç cami
+  daha: Fatih, Şehzade, Mihrimah (§2a).
   Yakın ayrıntının üstüne şunlar eklendi:
   - pencereler: kasnakta, alınlıklarda, yarım kubbelerde ve dış duvarlarda;
   - kasnak payandaları;
@@ -38,6 +39,9 @@ ve sana sorulmadan başlanmaz (⛳ KN-5).
 | Sultanahmet | 1617 | 6.756 | 25.956 | 20 ms |
 | Yeni Cami | 1663 | 5.284 | 20.868 | 17 ms |
 | Galata Kulesi | 1832, 1967 | 336 | 1.600 | 2 ms |
+| Fatih Camii (§2a) | 1771 | 4.324 | 18.728 | — |
+| Şehzade Camii (§2a) | 1548 | 4.324 | 17.980 | — |
+| Mihrimah Sultan Camii (§2a) | 1570 | 1.716 | 8.560 | — |
 
 - Bütçe: yakın plan ≤ 40.000 üçgen (test). En ağırı Sultanahmet, 26 bin.
 - Kütle yerinde kalır. Kutu yakın ayrıntıyla 1 m içinde aynı. Tepe, alem hariç, %1 içinde. Alem kubbeyi 2–4 m aşar.
@@ -46,6 +50,41 @@ ve sana sorulmadan başlanmaz (⛳ KN-5).
 - Sayılar sadeleştirildi. Süleymaniye kasnağında 32, Sultanahmet'te 28 pencere: çapın 1,2 katı, çift sayıya
   yuvarlandı; ikisi de gerçek sayıyla tutuyor. Duvar pencerelerinin sayısı ve alınlıkların düzeni ölçülü değil,
   sıklığı bugünkü cephelerden.
+
+### 2a. Genişletme: üç cami daha
+
+Faz 18'in ilk teslimatından sonra (aynı gün) yakın plan, cami kitini kullanan ve kanıt sınırından geçen öbür
+yapılara açıldı. Yeni model yazılmadı: cami kitinin yakın plan ayrıntısı (pencereler, alemler, şerefe çıkmaları,
+revaklı avlu, şadırvan) bu üç yapıya da uyuyor.
+
+- **Eklenenler:**
+  - **Fatih Camii**, 1771 hâli: biçim “ayakta”.
+  - **Şehzade Camii**, 1548: biçim “belgeli”.
+  - **Mihrimah Sultan Camii** (Edirnekapı), ~1570: biçim “belgeli”.
+- **Kanıt sınırı yüzünden eklenmeyenler** (iddialar yükseltilmedi):
+  - Bayezid, biçim “güçlü tahmin”.
+  - Rüstem Paşa, biçim “temsilî”: köşegendeki yarım kubbeler kitte yok.
+  - Eyüp, biçim “temsilî”.
+  - Fatih'in 1470 ilk camisi, “güçlü tahmin”.
+- **Kanıt sınırı yüzünden eklenmeyen öbür yapılar** (cami dışı; ayrıca kendi ayrıntılarını isterdi):
+  - Rumeli Hisarı: 1452 güçlü tahmin; 1958 hâlinde biçim iddiası yok.
+  - Kız Kulesi, Beyazıt Kulesi, Sirkeci: temsilî.
+  - Haydarpaşa: güçlü tahmin.
+  - Dolmabahçe, Topkapı: biçimleri belgeli değil.
+- **Sahnede:** zaman sayfasında, 1900, Yüksek. Aday sayısı 8 → 11. Kamera yaklaşınca üçü de yakın plana geçti:
+
+  | Yapı | Uzaklık | Ek üçgen |
+  |---|---|---|
+  | Şehzade | 420 m | +18.0 bin |
+  | Mihrimah | 380 m | +8.6 bin |
+  | Fatih | 450 m | +18.7 bin |
+
+  Konsolda hata yok; yalnız SwiftShader sürücü uyarıları vardı, onlar öncekiyle aynı. En ağır çift değişmedi: Süleymaniye ile Yeni Cami.
+- **Vitrinde:** üçünde de “Yakın plan” düğmesi var. 1440'ta bakıldı.
+- **Testler:**
+  - yakın planlı yapı listesi sekiz yapı;
+  - kubbe alemi denetimi altı camide;
+  - bütçe, kütle ve pencere denetimleri her uygun hâlde (artık 11).
 
 ### 3. Vitrin
 
@@ -121,8 +160,14 @@ dinledim: yakın plan işçisi kendi kodunu değil, **zaman şehri işçisinin**
     binalar `ok, out`.
   - Birim testi `tests/unit/sw-isci.test.ts` (3 test): işçi başlatıcısı önbellekten verilmez; sıradan statik dosya yine
     önbellekten; etkinleşince yalnız işçi başlatıcıları silinir. Düzeltme geri alınınca iki test kırılıyor.
-  - Eski servis çalışanlı gerçek bir tarayıcı profiliyle canlıda hata yeniden üretildi, yeni sürüme geçiş
-    yayından sonra aynı profille sınandı (aşağıda).
+  - Canlıda, kalıcı bir tarayıcı profiliyle iki aşama:
+
+    | Aşama | Servis çalışanı | Saklı işçi başlatıcısı | Yakın plan işçisinin yanıtı |
+    |---|---|---|---|
+    | Yayından önce (#49) | `8133ad04` | 1 | `ok, error` (`kara_ic`): zaman şehrinin kodu |
+    | Yayından sonra (#50), aynı profil | `e08c877a` (açılışta devrede) | 0 (silindi) | `no, ok, geo` (196 bin köşe) |
+
+    Süleymaniye canlıda Gez'de yakın planda (pencere sıraları, alemler, avlu kubbeleri). Konsolda hata yok.
 - **Ziyaretçide:** sayfa açılışta bekleyen yeni servis çalışanını ilk dakika içinde sessizce devreye alır
   (`PwaClient`). Yani düzeltme bir sonraki ziyarette gelir. O ana kadar yakın plan ana iş parçacığında kurulur.
 
@@ -149,8 +194,8 @@ dinledim: yakın plan işçisi kendi kodunu değil, **zaman şehri işçisinin**
 ### 6. Açık kalanlar
 
 - **Gerçek cihaz:** telefonda ve gerçek ekran kartında ölçüm yok. Yüksek seviye telefonda varsayılan değil.
-- **Diğer yapılar:** yalnız beş yapının yakın planı var. Diğerlerine (Topkapı, Fatih, Rumeli Hisarı…) aynı kitle
-  eklenebilir. Her biri kanıt sınırından geçmeli.
+- **Diğer yapılar:** sekiz yapının yakın planı var (§2a). Öbürlerinin biçimi tahmin ya da temsilî. Yakın plan için
+  önce kanıtları güçlenmeli: ölçülü bir rölöve ya da yayımlanmış plan.
 - **1453 sahnesi:** Ayasofya'nın 1317 hâli ve Galata'nın 1348 hâli tahmin olduğu için 1453 sahnesinde yakın plan yok.
 - **Ücretli seçenekler:** (b) sanatçıya yaptırma, (c) satın alma ve Faz 16–17 (kiralık GPU ile Blender videoları) para
   ister. Senin kararını bekliyor (⛳ KN-5).

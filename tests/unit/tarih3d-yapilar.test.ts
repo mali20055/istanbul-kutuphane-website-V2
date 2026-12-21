@@ -348,8 +348,8 @@ describe('Faz 18: yakın plan (K-79)', () => {
   const planli = YAPILAR.filter((y) => y.yakinPlan);
   const uygunlar = planli.flatMap((y) => y.haller.map((h, i) => ({ k: `${y.id}@${h.yil}`, y, i })).filter(({ y, i }) => yakinPlanUygun(y, i)));
 
-  test('yakın plan modeli olan yapılar: Ayasofya, Galata Kulesi ve üç selatin camisi; her birinin en az bir uygun hâli var', () => {
-    expect(planli.map((y) => y.id).sort()).toEqual(['ayasofya', 'galatakulesi', 'suleymaniye', 'sultanahmet', 'yenicami']);
+  test('yakın plan modeli olan yapılar: Ayasofya, Galata Kulesi ve altı cami; her birinin en az bir uygun hâli var', () => {
+    expect(planli.map((y) => y.id).sort()).toEqual(['ayasofya', 'fatih', 'galatakulesi', 'mihrimah', 'sehzade', 'suleymaniye', 'sultanahmet', 'yenicami']);
     for (const y of planli) expect(y.haller.some((_, i) => yakinPlanUygun(y, i)), y.id).toBe(true);
   });
 
@@ -390,7 +390,7 @@ describe('Faz 18: yakın plan (K-79)', () => {
       expect(say(o, M.pencere), k).toBeGreaterThan(0);
       expect(say(halKutlesi(y, i, 'yakin')!, M.pencere), k).toBe(0);
     }
-    for (const id of ['suleymaniye', 'sultanahmet', 'yenicami']) {
+    for (const id of ['suleymaniye', 'sultanahmet', 'yenicami', 'fatih', 'sehzade', 'mihrimah']) {
       const y = yapiAl(id)!;
       const g = halKutlesi(y, y.haller.length - 1, 'ozel')!;
       const p = g.attributes.position.array as Float32Array;
