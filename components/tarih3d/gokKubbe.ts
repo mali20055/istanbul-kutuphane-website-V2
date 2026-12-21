@@ -18,9 +18,11 @@ import {
   length,
   max,
   mix,
+  normalWorld,
   normalWorldGeometry,
   normalize,
   positionView,
+  positionWorld,
   pow,
   select,
   smoothstep,
@@ -30,10 +32,11 @@ import {
   varying,
   vec3,
 } from 'three/tsl';
-import type { UniformNode } from 'three/webgpu';
+import type { Node, UniformNode } from 'three/webgpu';
 import type { GokAyari } from '@/lib/tarih3d/gokIsik';
 
 type UF = UniformNode<'float'>;
+type TslFloat = Node<'float'>;
 
 /** Ekranda Güneş ve Ay'ın açısal yarıçapı (gerçeğin iki katı; maket ölçeğinde görünsün diye). */
 const CIZIM_R = (0.53 * Math.PI) / 180;
@@ -120,6 +123,26 @@ export class GokKubbe {
     this.yari.value = a.ay.yari;
     this.yildiz.value = a.yildiz;
   }
+}
+
+/**
+ * Bugünkü şehrin pencereleri (Faz 13): birleşik ağda örnek yok, normal niteliği yok (düz gölgeleme). Dünya konumu ve
+ * düz normalden 3,2 m × 3 m ızgara; bina tohumu `tohum` (köşe niteliği), `taban` zeminden kat yüksekliği.
+ */
+export function pencereIsigiDunya(gece: UF, tohum: TslFloat, taban: TslFloat) {
+  const duvar = step(abs(normalWorld.y), float(0.35));
+  const yanX = abs(normalWorld.x).greaterThan(abs(normalWorld.z));
+  const su = select(yanX, positionWorld.z, positionWorld.x).div(3.2).add(5000.0);
+  const sv = positionWorld.y.sub(taban).div(3.0);
+  const fu = fract(su);
+  const fv = fract(sv);
+  const goz = step(0.25, fu).mul(step(fu, 0.75)).mul(step(0.4, fv)).mul(step(fv, 0.8)).mul(step(1.0, sv));
+  const ev = tohum.mul(9000.0).add(17.0);
+  const yanik = step(hash(ev.add(floor(su).mul(37.0)).add(floor(sv).mul(3.0)).add(select(yanX, float(1), float(0)))), float(0.38));
+  const uzak = smoothstep(900, 2600, positionView.z.negate());
+  const evYanik = step(hash(ev.add(2000.0)), float(0.4)).mul(0.14);
+  const k = mix(goz.mul(yanik), evYanik, uzak);
+  return vec3(1.0, 0.7, 0.36).mul(k.mul(duvar).mul(gece).mul(1.6));
 }
 
 /**

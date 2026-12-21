@@ -1,0 +1,10 @@
+public/tarih3d/bugun/ — /tarih 3B bugünkü şehir (Faz 13, K-74). Üreten betik: scripts/tarih3d/bugun.py.
+
+<bölge>.<düzey>.bin (bina izleri; ada, kaba ada ve uzak kütleler), bolge.bin (100 m bölge ızgarası)
+  © OpenStreetMap katkıcıları. Veri Open Database License (ODbL) 1.0 ile: https://www.openstreetmap.org/copyright
+  Kaynak: BBBike İstanbul özütü (download.bbbike.org, Aralık 2026). Bu dosyalar OSM'den türetilmiş bir veritabanıdır
+  ve ODbL 1.0 ile paylaşılır; sahnede çizilen görüntüler “üretilmiş eser”dir, künyede OSM atfı taşır.
+
+  Bina yükseklikleri (OSM'de etiket yoksa): GEM-15 v1.1, “This dataset is produced by Google”, CC BY 4.0.
+  https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1
+  Yükseklik = yüzey (DSM) − zemin (DTM), bina izinin içindeki 15 m hücrelerin ortancası.

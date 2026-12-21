@@ -5,6 +5,8 @@ import type { SahneTanim } from '@/lib/tarih3d/sahne';
 import type { Lines, UretInput, UretOutput } from '@/lib/tarih3d/uret';
 import type { ZamanCikti, ZamanGirdi } from '@/lib/tarih3d/zamanUret';
 import type { Kiyilar } from '@/lib/tarih3d/katmanlar';
+import { bugunDosyalari, cozIzgara, type BolgeIzgarasi, type BugunAlan, type BugunBolge, type BugunCikti, type BugunGirdi } from '@/lib/tarih3d/bugun';
+import type { Seviye } from './kalite';
 import { varlikUrl } from '@/lib/tarih3d/varlik';
 
 export type Ham = { hf: Heightfield; lines: Lines; renk: ImageBitmap | HTMLImageElement };
@@ -175,6 +177,92 @@ export function zamanYukle(s: SahneTanim, density: number): Promise<ZamanYuklene
     })();
     p.catch(() => zamanlar.delete(density));
     zamanlar.set(density, p);
+  }
+  return p;
+}
+
+// ---------------------------------------------------------------- bugünkü şehir (Faz 13, K-74)
+
+function bugunIscisi(input: BugunGirdi): Promise<BugunCikti> {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL('../../lib/tarih3d/bugun.worker.ts', import.meta.url), { type: 'module' });
+    const timer = setTimeout(() => {
+      w.terminate();
+      reject(new Error('işçi zaman aşımı'));
+    }, 45000);
+    w.onmessage = (e: MessageEvent<{ ok: true; out: BugunCikti } | { ok: false; error: string }>) => {
+      clearTimeout(timer);
+      w.terminate();
+      if (e.data.ok) resolve(e.data.out);
+      else reject(new Error(e.data.error));
+    };
+    w.onerror = (e) => {
+      clearTimeout(timer);
+      w.terminate();
+      reject(new Error(e.message || 'işçi hatası'));
+    };
+    w.postMessage(
+      input,
+      input.dosyalar.map((d) => d.buf),
+    );
+  });
+}
+
+/** `izgara` ve `bolgeler`: hangi temsilî evin bugünkü katmanla yer değiştirdiği (yüklenen bölgelerdekiler). */
+export type BugunYuklenen = BugunCikti & { bayt: number; worker: boolean; izgara: BolgeIzgarasi; bolgeler: Set<BugunBolge> };
+
+const bugunler = new Map<string, Promise<BugunYuklenen | null>>();
+
+/** Telefon: dokunmatik ve dar ekran (kalite tahminiyle aynı ölçü). */
+function darCihaz(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) < 600;
+}
+
+/**
+ * Bugünkü şehrin kütleleri (seviyenin seçtiği bölge dosyaları). Hafif'te ve veri tasarrufunda null: temsilî
+ * apartmanlar kalır. Hata da null döner (katman yoksa sahne eskisi gibi çalışır).
+ */
+export function bugunYukle(seviye: Seviye, hf: Heightfield, kiyilar: Kiyilar, alanlar: readonly BugunAlan[]): Promise<BugunYuklenen | null> {
+  const dar = darCihaz();
+  const anahtar = `${seviye}${dar ? ':dar' : ''}`;
+  let p = bugunler.get(anahtar);
+  if (!p) {
+    p = (async () => {
+      const dosyalar = bugunDosyalari(seviye, dar);
+      const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & { connection?: { saveData?: boolean } }) : null;
+      if (!dosyalar.length || nav?.connection?.saveData) return null;
+      const al = (ad: string) =>
+        fetch(varlikUrl('bugun', ad)).then((r) => {
+          if (!r.ok) throw new Error(`${ad}: ${r.status}`);
+          return r.arrayBuffer();
+        });
+      const [izBuf, ...bufs] = await Promise.all([al('bolge.bin'), ...dosyalar.map((d) => al(d.ad))]);
+      const izgara = cozIzgara(izBuf);
+      const bolgeler = new Set(dosyalar.map((d) => d.bolge));
+      const bayt = bufs.reduce((a, b) => a + b.byteLength, izBuf.byteLength);
+      const input: BugunGirdi = {
+        heights: new Float32Array(hf.data),
+        w: hf.w,
+        h: hf.h,
+        dosyalar: dosyalar.map((d, i) => ({ bolge: d.bolge, duzey: d.duzey, buf: bufs[i] })),
+        alanlar: [...alanlar],
+        kara: kiyilar.bugun.map((h) => h.map(([x, z]) => [x, z] as const)),
+      };
+      try {
+        return { ...(await bugunIscisi(input)), bayt, worker: true, izgara, bolgeler };
+      } catch {
+        // işçi yoksa ana iş parçacığında (tamponlar işçiye aktarıldıysa yeniden indir)
+        const { bugunUret } = await import('@/lib/tarih3d/bugun');
+        const yeniden = input.dosyalar.every((d) => d.buf.byteLength > 0)
+          ? input.dosyalar
+          : await Promise.all(
+              dosyalar.map(async (d) => ({ bolge: d.bolge, duzey: d.duzey, buf: await (await fetch(varlikUrl('bugun', d.ad))).arrayBuffer() })),
+            );
+        return { ...bugunUret({ ...input, dosyalar: yeniden }), bayt, worker: false, izgara, bolgeler };
+      }
+    })().catch(() => null);
+    bugunler.set(anahtar, p);
   }
   return p;
 }

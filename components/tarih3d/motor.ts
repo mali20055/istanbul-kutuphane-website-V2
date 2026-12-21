@@ -574,6 +574,23 @@ export class Motor {
     this.kick();
   }
 
+  /**
+   * Kurulmuş sahneye sonradan eklenen nesnelerin gölgelendiricilerini önceden derle (Faz 13: bugünkü şehir katmanı
+   * sonradan iner). Gizli nesneler derleme süresince görünür yapılır; ilk görünüşte takılma olmasın.
+   */
+  async derle(objs: readonly T.Object3D[]): Promise<void> {
+    if (this.disposed) return;
+    const gizli = objs.filter((o) => !o.visible);
+    for (const o of gizli) o.visible = true;
+    try {
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      /* derlenemezse ilk görünüşte derlenir */
+    }
+    for (const o of gizli) o.visible = false;
+    this.kick();
+  }
+
   /** Donuk gölgeyi bir kez yeniden çiz (zaman sahnesinde yıl değişince). */
   golgeYenile() {
     if (!this.sun.castShadow) return;

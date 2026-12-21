@@ -1,0 +1,151 @@
+{
+ "bolgeler": {
+  "fatih": {
+   "bina": {
+    "parca": 31038,
+    "kose": 152350,
+    "bayt": 540410,
+    "gzip": 392305
+   },
+   "ada": {
+    "parca": 3577,
+    "kose": 39952,
+    "bayt": 112865,
+    "gzip": 97557
+   },
+   "kaba": {
+    "parca": 785,
+    "kose": 16198,
+    "bayt": 42830,
+    "gzip": 38439
+   },
+   "yukseklik_medyan": 9,
+   "yukseklik_p95": 17
+  },
+  "beyoglu": {
+   "bina": {
+    "parca": 9858,
+    "kose": 46316,
+    "bayt": 172239,
+    "gzip": 126306
+   },
+   "ada": {
+    "parca": 1865,
+    "kose": 15297,
+    "bayt": 47773,
+    "gzip": 40389
+   },
+   "kaba": {
+    "parca": 515,
+    "kose": 6992,
+    "bayt": 20072,
+    "gzip": 17828
+   },
+   "yukseklik_medyan": 10,
+   "yukseklik_p95": 20
+  },
+  "besiktas": {
+   "bina": {
+    "parca": 13075,
+    "kose": 68729,
+    "bayt": 231627,
+    "gzip": 174588
+   },
+   "ada": {
+    "parca": 4224,
+    "kose": 26317,
+    "bayt": 85444,
+    "gzip": 71532
+   },
+   "kaba": {
+    "parca": 1816,
+    "kose": 13314,
+    "bayt": 42815,
+    "gzip": 37191
+   },
+   "yukseklik_medyan": 9,
+   "yukseklik_p95": 20
+  },
+  "uskudar": {
+   "bina": {
+    "parca": 20076,
+    "kose": 108409,
+    "bayt": 374180,
+    "gzip": 273062
+   },
+   "ada": {
+    "parca": 7914,
+    "kose": 45916,
+    "bayt": 157285,
+    "gzip": 128901
+   },
+   "kaba": {
+    "parca": 2704,
+    "kose": 22893,
+    "bayt": 72128,
+    "gzip": 62886
+   },
+   "yukseklik_medyan": 7,
+   "yukseklik_p95": 15
+  },
+  "kadikoy": {
+   "bina": {
+    "parca": 16998,
+    "kose": 84430,
+    "bayt": 305806,
+    "gzip": 222026
+   },
+   "ada": {
+    "parca": 5845,
+    "kose": 33670,
+    "bayt": 117869,
+    "gzip": 97125
+   },
+   "kaba": {
+    "parca": 2146,
+    "kose": 16611,
+    "bayt": 55081,
+    "gzip": 47949
+   },
+   "yukseklik_medyan": 11,
+   "yukseklik_p95": 24
+  },
+  "kuzey": {
+   "bina": {
+    "parca": 91129,
+    "kose": 435570,
+    "bayt": 1490224,
+    "gzip": 1088949
+   },
+   "ada": {
+    "parca": 14175,
+    "kose": 111822,
+    "bayt": 338404,
+    "gzip": 289144
+   },
+   "kaba": {
+    "parca": 4538,
+    "kose": 52115,
+    "bayt": 150484,
+    "gzip": 133268
+   },
+   "yukseklik_medyan": 11,
+   "yukseklik_p95": 18
+  }
+ },
+ "sayac": {
+  "kutu_disi": 437109,
+  "kucuk": 3084,
+  "gecersiz": 0
+ },
+ "yukseklik_kaynagi": {
+  "etiket": 10697,
+  "kat": 5074,
+  "gem": 154866,
+  "varsayilan": 11537
+ },
+ "kaynak": {
+  "osm": "Istanbul.osm.pbf",
+  "gem": "GEM-15 v1.1 w28s41"
+ }
+}

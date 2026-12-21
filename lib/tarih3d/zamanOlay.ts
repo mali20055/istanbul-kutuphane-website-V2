@@ -7,6 +7,7 @@ import { SUR_YILLARI, type Halka, type KiyiParcasi } from './katmanlar';
 import { EK_YAPILAR, EMILME, ESKI_SURLAR, IZLER, SIRALAR, YANGINLAR, ZAMAN_SON, ekYapiKarti, evreKarti, surKarti, yanginGucu, type Iz } from './zaman';
 import { SAHNE_1453 } from './sahne1453';
 import { canliKarti } from './canli';
+import { BUGUN_DUZEYLERI, BUGUN_GECIS, bugunKarti, type BugunDuzey } from './bugun';
 
 export type OlayTuru = 'evre' | 'yangin' | 'yapi' | 'kiyi' | 'sur';
 
@@ -115,6 +116,8 @@ export function zamanOlaylari(
     out.push({ yil: e.from, tur: 'sur', ad: `${e.ad} yapıldı`, kart: `sur:${e.key}`, yer });
     out.push({ yil: e.to, tur: 'sur', ad: e.sonAd, kart: null, yer });
   }
+  // bugünkü şehir (Faz 13): yapım yılı değil, veri katmanının değiştiği yıl; yeri şehrin ortası
+  out.push({ yil: BUGUN_GECIS, tur: 'yapi', ad: 'Bugünkü şehir: OpenStreetMap bina izleri', kart: 'bugun:doku', yer: yerOf(41.03, 28.985, 6000) });
   return out.sort((a, b) => a.yil - b.yil || TUR_SIRA[a.tur] - TUR_SIRA[b.tur]);
 }
 
@@ -201,6 +204,8 @@ export function zamanKarti(id: string, yil: number): Card | null {
     }
     case 'canli':
       return canliKarti(ad, yil);
+    case 'bugun':
+      return ad === 'doku' ? bugunKarti() : (BUGUN_DUZEYLERI as readonly string[]).includes(ad) ? bugunKarti(ad as BugunDuzey) : null;
     default:
       return null;
   }
@@ -232,5 +237,6 @@ export function yildakiNesneler(yil: number): string[] {
   }
   const { yangin, guc } = yanginGucu(y);
   if (yangin && guc > 0) out.push(`yangin:${yangin.id}`);
+  if (y >= BUGUN_GECIS) out.push('bugun:doku');
   return out;
 }
