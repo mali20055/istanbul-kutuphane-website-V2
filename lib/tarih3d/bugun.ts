@@ -190,12 +190,25 @@ export type BugunAg = {
   position: Float32Array;
   /** Köşe başına: [taban y, gecikme 0–1]. */
   taban: Float32Array;
-  /** Köşe başına renk (RGBA 0–255; WebGPU'da üç bileşenli unorm8 yok): sınıf ve bina başına hafif ton. */
+  /**
+   * Köşe başına renk (RGBA 0–255; WebGPU'da üç bileşenli unorm8 yok): sınıf ve bina başına hafif ton. Alfa boyanmaz;
+   * çatı köşesinde yükselişin başladığı yüksekliği taşır: tabandan `ZEMIN_ADIM` m adımlarla, binanın en yüksek köşe
+   * zemininin biraz üstü (Faz 15 ek: yamaçta bina kısa bir temel olarak belirir, yarı gömülü kıymıklar görünmez).
+   * Taban köşelerinde 0.
+   */
   renk: Uint8Array;
   index: Uint32Array;
   bina: number;
   ucgen: number;
 };
+
+/** Yükselişin başladığı yükseklik alfa kanalında bu adımla (m, tabandan): 255 adım ≈ 38 m, en dik yamaca yeter. */
+export const ZEMIN_ADIM = 0.15;
+/**
+ * Bina yükselmeye en yüksek köşesinin zemininden bu kadar yukarıda başlar (m): ilk karesinde yamaçta bile hiçbir yeri
+ * toprağın içinde kalmaz; aşağı yanda kısa bir temel gibi görünür. Yükselişi başlamamış bina gölgelendiricide gizlidir.
+ */
+const ZEMIN_USTU = 0.3;
 
 export type BugunCikti = { aglar: BugunAg[]; stats: { bina: number; atlanan: number; ucgen: number; ms: number } };
 
@@ -278,6 +291,7 @@ export function bugunAgi(
     let cx = 0;
     let cz = 0;
     let tMin = Infinity;
+    let tMax = -Infinity;
     let tSum = 0;
     for (let k = 0; k < dis.n; k++) {
       const x = c.xz[(dis.k + k) * 2];
@@ -286,6 +300,7 @@ export function bugunAgi(
       cz += z;
       const t = arazi(x, z);
       tMin = Math.min(tMin, t);
+      tMax = Math.max(tMax, t);
       tSum += t;
     }
     cx /= dis.n;
@@ -299,6 +314,8 @@ export function bugunAgi(
     const tOrt = tSum / dis.n;
     const tab = tMin - 1.2;
     const cati = tOrt + c.yukseklik[i];
+    // yükselişin başladığı çatı yüksekliği (tabandan, alfa adımlarıyla; çatıyı geçmez)
+    const basla = Math.max(0, Math.min(255, Math.floor((cati - tab) / ZEMIN_ADIM), Math.ceil((tMax + ZEMIN_USTU - tab) / ZEMIN_ADIM)));
     const gecikme = hash01(Math.round(cx / 60), Math.round(cz / 60)) * 0.7 + hash01(cx, cz) * 0.3;
     const ton = 0.94 + hash01(cz, cx) * 0.1;
     const rgb = SINIF_RENK[c.sinif[i]] ?? SINIF_RENK[0];
@@ -326,9 +343,9 @@ export function bugunAgi(
       const pts: Vector2[] = [];
       for (let q = 0; q < n; q++) {
         const [x, z] = ham[q];
-        for (const [vv, y] of [
-          [v + q, tab],
-          [v + n + q, cati],
+        for (const [vv, y, za] of [
+          [v + q, tab, 0],
+          [v + n + q, cati, basla],
         ] as const) {
           pos[vv * 3] = x;
           pos[vv * 3 + 1] = y;
@@ -338,7 +355,7 @@ export function bugunAgi(
           renk[vv * 4] = Math.min(255, rgb[0] * ton);
           renk[vv * 4 + 1] = Math.min(255, rgb[1] * ton);
           renk[vv * 4 + 2] = Math.min(255, rgb[2] * ton);
-          renk[vv * 4 + 3] = 255;
+          renk[vv * 4 + 3] = za;
         }
         pts.push(new Vector2(x, z));
       }

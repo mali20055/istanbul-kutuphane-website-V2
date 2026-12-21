@@ -86,7 +86,8 @@ Yer ve yön OpenStreetMap hatlarından (orta nokta, uçtan uca yön); ölçüler
 
 - **Galata Köprüsü yeniden yerleşti:** bugünkü köprünün OSM hattına (41,02001 / 28,97318, yön 29°; eskiden 16°).
 - **Haydarpaşa'nın dolgusu arazide yarı yarıya su:** GLO-30 arazisinde dolgu tam yok; gar kıyıya oturuyor ama
-  arkasındaki rıhtım suyun içinde kalıyor. Kıyı parçası eklemek ertelendi.
+  arkasındaki rıhtım suyun içinde kalıyor. Kıyı parçası eklemek ertelendi. *Sonra (K-78):* `haydarpasa` kıyı
+  parçası eklendi (2,3 ha, 1899–1908); gar 1908'den sonra karada. Faz 15 raporu §14.
 - Köprüler suda durur: temel eteği ve ev temizleme alanı uygulanmaz.
 
 ### 4. Belgeselde XV–XVII (13d)
@@ -151,9 +152,9 @@ Bu kapsayıcının 4 çekirdeği olduğu için ayarsız tarayıcı **Hafif** se�
   1904 paftası (0,13 km²; Gallica). Renkten bina izi çıkarmak ayrı bir veri hattı ister ve bu turda zaman yetmedi.
   1880–1990 arası şehir Faz 6–7'nin temsilî evleriyle kalıyor (kart “temsilî”).
 - **Eski fotoğrafla aynı kare (fSpy):** yapılmadı.
-- **1995–99 geçişinde** eğimli arazide çatılar kısa süre kıymık gibi görünüyor (yükselme gölgelendiricisi tabanı
-  yamaçta tek yükseklik alıyor).
-- **Haydarpaşa dolgusu** arazide eksik (§3); Marmaray ve Yenikapı aktarma merkezi çizilmedi.
+- ~~**1995–99 geçişinde** eğimli arazide çatılar kısa süre kıymık gibi görünüyor~~: düzeldi (K-78, Faz 15 raporu §14).
+- ~~**Haydarpaşa dolgusu** arazide eksik (§3)~~: kıyı parçası eklendi (K-78). Marmaray ve Yenikapı aktarma merkezi
+  çizilmedi.
 - **Telefon bütçesi** aşılıyor (§2.3); gerçek telefonda ölçülmedi.
 - Gerçek telefonda denenmedi (öbür fazlar gibi).
 
