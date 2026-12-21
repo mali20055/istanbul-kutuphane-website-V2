@@ -110,13 +110,14 @@ function accDizi(a: Acc): GeoArrays {
  * çift-tek kuralıyla deler (halkalardaMi ile aynı), parçalar birleşir. Sorgu O(1).
  */
 export class KiyiMaske {
-  private s = new Set<number>();
+  /** Hücre anahtarı → parçanın sırası (parçalar örtüşürse sonraki). */
+  private s = new Map<number, number>();
   constructor(
     parcalar: { halkalar: Halka[] }[],
     private cell = 10,
   ) {
     const c = cell;
-    for (const p of parcalar) {
+    parcalar.forEach((p, pi) => {
       let [x0, z0, x1, z1] = [Infinity, Infinity, -Infinity, -Infinity];
       for (const h of p.halkalar)
         for (const [x, z] of h) {
@@ -125,7 +126,7 @@ export class KiyiMaske {
           z0 = Math.min(z0, z);
           z1 = Math.max(z1, z);
         }
-      if (!Number.isFinite(x0)) continue;
+      if (!Number.isFinite(x0)) return;
       const i0 = Math.floor(x0 / c);
       const j0 = Math.floor(z0 / c);
       const nx = Math.floor(x1 / c) - i0 + 1;
@@ -149,8 +150,8 @@ export class KiyiMaske {
             for (let i = ia; i <= ib; i++) m[j * nx + i] ^= 1;
           }
         }
-      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (m[j * nx + i]) this.s.add(this.key(i0 + i, j0 + j));
-    }
+      for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) if (m[j * nx + i]) this.s.set(this.key(i0 + i, j0 + j), pi);
+    });
   }
   private key(i: number, j: number) {
     return ((i & 0x7fff) << 15) | (j & 0x7fff);
@@ -158,6 +159,10 @@ export class KiyiMaske {
   /** Hücre merkezi parçanın içinde mi (test ve denetim için). */
   hucre(x: number, z: number): boolean {
     return this.s.has(this.key(Math.floor(x / this.cell), Math.floor(z / this.cell)));
+  }
+  /** Noktanın bulunduğu parçanın sırası; parça yoksa −1 (motor: arazi köşelerini parçaya bağlamak için). */
+  parca(x: number, z: number): number {
+    return this.s.get(this.key(Math.floor(x / this.cell), Math.floor(z / this.cell))) ?? -1;
   }
   var(x: number, z: number): boolean {
     // ev kıyıya taşmasın: hücre ve dört komşusu

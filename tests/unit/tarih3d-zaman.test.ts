@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { HAL_KAYNAKLARI, YAPILAR, halAt, yapiAl, type YapiTanim } from '@/lib/tarih3d/haller';
 import { KONUT_TURLERI } from '@/lib/tarih3d/konut';
-import { toXZ } from '@/lib/tarih3d/geo';
+import { WORLD_H, WORLD_W, toXZ } from '@/lib/tarih3d/geo';
+import { lookOf } from '@/lib/tarih3d/kanit';
+import { sonOlay, zamanKarti, zamanOlaylari } from '@/lib/tarih3d/zamanOlay';
 import { INST_STRIDE, type Lines } from '@/lib/tarih3d/uret';
-import { zamanUret, type ZamanEvGrubu } from '@/lib/tarih3d/zamanUret';
+import { KiyiMaske, zamanUret, type ZamanEvGrubu } from '@/lib/tarih3d/zamanUret';
 import {
   COKME,
   IZLER,
@@ -12,12 +14,14 @@ import {
   YUKSELME,
   ZAMAN_ILK,
   ZAMAN_KAYNAKLARI,
+  ZAMAN_SAHNE,
   ZAMAN_SON,
   bantta,
   buyume,
   donemAt,
   evreKarti,
   gecisSuresi,
+  oynatAdimi,
   sayiAt,
   yanginGucu,
   zamanDuraklari,
@@ -239,6 +243,24 @@ describe('izler, duraklar, geçiş', () => {
     expect(gecisSuresi(1453, 1454, false)).toBeLessThan(800);
     expect(gecisSuresi(-700, 2026, false)).toBeLessThanOrEqual(2600);
   });
+
+  it('İzle: geçiş + bekleme; hareket azaltmada yalnız bekleme', () => {
+    expect(oynatAdimi(1453, 1660, false)).toBe(gecisSuresi(1453, 1660, false) + 1800);
+    expect(oynatAdimi(1453, 1660, true)).toBe(2600);
+  });
+});
+
+describe('kıyı maskesi', () => {
+  it('parça sırası: içte sıra, dışta −1; örtüşmede sonraki', () => {
+    const kare = (x0: number, z0: number, s: number) => [[x0, z0], [x0 + s, z0], [x0 + s, z0 + s], [x0, z0 + s]] as [number, number][];
+    const m = new KiyiMaske([{ halkalar: [kare(0, 0, 100)] }, { halkalar: [kare(50, 50, 100)] }]);
+    expect(m.parca(25, 25)).toBe(0);
+    expect(m.parca(75, 75)).toBe(1);
+    expect(m.parca(125, 125)).toBe(1);
+    expect(m.parca(-25, 25)).toBe(-1);
+    expect(m.hucre(25, 25)).toBe(true);
+    expect(m.var(-5, 25)).toBe(true);
+  });
 });
 
 describe('zaman şehri üreticisi', () => {
@@ -349,5 +371,76 @@ describe('zaman şehri üreticisi', () => {
 
   it('yoğunluk ev sayısını azaltır', () => {
     expect(run(1).stats.evler).toBeGreaterThan(o.stats.evler * 1.6);
+  });
+});
+
+describe('zaman olayları ve kartları', () => {
+  const parcalar = [
+    { id: 'theodosius', ad: 'Theodosius limanı', tur: 'liman' as const, karaYili: 1300 },
+    { id: 'neorion', ad: 'Neorion', tur: 'liman' as const, karaYili: null },
+    { id: 'yenikapi', ad: 'Yenikapı', tur: 'dolgu' as const, karaYili: 2013 },
+  ];
+  const olaylar = zamanOlaylari(parcalar);
+  const kaynaklar = { ...HAL_KAYNAKLARI, ...ZAMAN_KAYNAKLARI };
+
+  it('olaylar yıla göre sıralı; yangınlar, evreler, kıyı ve surlar listede', () => {
+    for (let i = 1; i < olaylar.length; i++) expect(olaylar[i].yil).toBeGreaterThanOrEqual(olaylar[i - 1].yil);
+    for (const f of YANGINLAR) expect(olaylar.some((o) => o.tur === 'yangin' && o.yil === f.yil)).toBe(true);
+    expect(olaylar.filter((o) => o.tur === 'evre').length).toBe(SIRALAR.reduce((a, s) => a + s.evreler.length, 0));
+    expect(olaylar.some((o) => o.tur === 'kiyi' && o.yil === 1300)).toBe(true);
+    // yılı bilinmeyen liman olay değil
+    expect(olaylar.some((o) => o.ad.startsWith('Neorion'))).toBe(false);
+    expect(olaylar.some((o) => o.tur === 'sur' && o.kart === 'sur:galata')).toBe(true);
+  });
+
+  it('her olayın kartı kendi yılında çözülür ve kaynakları var', () => {
+    for (const o of olaylar) {
+      if (!o.kart) continue;
+      const c = zamanKarti(o.kart, o.yil);
+      expect(c, o.kart).not.toBeNull();
+      for (const cl of c!.claims) for (const s of cl.sources) expect(kaynaklar[s], `${o.kart}: ${s}`).toBeDefined();
+    }
+  });
+
+  it('yapı kartı yılın hâlini verir; yapıdan önce ilk hâl', () => {
+    expect(zamanKarti('yapi:galatakulesi', 1900)!.name).toContain('Ahşap gözetleme katı');
+    expect(zamanKarti('yapi:galatakulesi', 1970)!.name).toContain('Bugünkü külah');
+    expect(zamanKarti('yapi:galatakulesi', 1970)!.id).toBe('yapi:galatakulesi');
+    expect(zamanKarti('yapi:suleymaniye', 1200)!.period.from).toBe(yapi('suleymaniye').haller[0].yil);
+    expect(zamanKarti('yapi:yok', 1970)).toBeNull();
+    expect(zamanKarti('bilinmeyen', 1970)).toBeNull();
+  });
+
+  it('yangın ve iz kartları', () => {
+    for (const f of YANGINLAR) {
+      const c = zamanKarti(`yangin:${f.id}`, f.yil)!;
+      expect(c.period.from).toBe(f.yil);
+      expect(lookOf(c)).toBe('alci');
+    }
+    for (const z of IZLER) {
+      const c = zamanKarti(`iz:${z.id}`, z.from)!;
+      expect(lookOf(c)).toBe('hayalet');
+      for (const cl of c.claims) for (const s of cl.sources) expect(kaynaklar[s]).toBeDefined();
+    }
+  });
+
+  it('son olay', () => {
+    expect(sonOlay(olaylar, -10000)).toBeNull();
+    expect(sonOlay(olaylar, 1660)!.yil).toBe(1660);
+    expect(sonOlay(olaylar, 1660.5)!.yil).toBe(1660);
+    expect(sonOlay(olaylar, 1659.5)!.yil).toBeLessThan(1660);
+  });
+});
+
+describe('zaman sahnesi tanımı', () => {
+  it('kameralar dünya kutusunun içinde, kimlikler tekil', () => {
+    const ids = new Set(ZAMAN_SAHNE.cameras.map((c) => c.id));
+    expect(ids.size).toBe(ZAMAN_SAHNE.cameras.length);
+    for (const c of ZAMAN_SAHNE.cameras) {
+      const [x, z] = toXZ(c.lat, c.lon);
+      expect(Math.abs(x)).toBeLessThan(WORLD_W / 2);
+      expect(Math.abs(z)).toBeLessThan(WORLD_H / 2);
+    }
+    expect(ZAMAN_SAHNE.labels).toEqual([]);
   });
 });

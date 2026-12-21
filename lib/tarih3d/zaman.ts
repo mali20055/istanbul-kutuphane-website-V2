@@ -10,6 +10,7 @@
 // Kanıt: evrelerin yeri ve sıklığı temsilî (sınıf kartı), dönem yılları araştırma 03, 04, 05'ten; yangınların yılı
 // belgeli, bantların sınırı temsilî.
 import type { Card, Claim, Evidence, SourceRef } from './kanit';
+import type { CameraPreset, SahneTanim } from './sahne';
 import { KONUT_KAYNAKLARI, type Karisim } from './konut';
 import { CLUSTERS_SUR_ICI as KAYNAK_KUMELER, SAHNE_1453, SOURCES as KAYNAK_1453 } from './sahne1453';
 import { SUR_YILLARI } from './katmanlar';
@@ -935,6 +936,11 @@ export function gecisSuresi(a: number, b: number, azalt: boolean): number {
   return Math.round(Math.min(2600, 500 + 260 * Math.log2(1 + d / 5)));
 }
 
+/** “İzle” kipi: duraktan durağa geçiş + durakta bekleme (ms). Hareket azaltmada geçiş yok, bekleme uzun. */
+export function oynatAdimi(a: number, b: number, azalt: boolean): number {
+  return gecisSuresi(a, b, azalt) + (azalt ? 2600 : 1800);
+}
+
 // ---------------------------------------------------------------- 1453 sahnesinin öteki yapıları ve surlar
 
 /**
@@ -976,3 +982,30 @@ export function surKarti(key: string): Card | null {
   const to = y[1] == null ? ZAMAN_SON : y[1] - 1;
   return { ...c, id: `sur:${key}`, period: { from: y[0], to } };
 }
+
+// ---------------------------------------------------------------- sahne tanımı
+
+/** Zaman şehrinin kameraları: bütün şehir, yarımada, Galata, Anadolu yakası, yangınların yeri. */
+export const ZAMAN_KAMERALARI: CameraPreset[] = [
+  { id: 'sehir', label: 'Bütün şehir', lat: 41.0165, lon: 28.9700, y: 0, bearing: 175, elevation: 42, dist: 9800 },
+  { id: 'yarimada', label: 'Tarihî yarımada', lat: 41.0120, lon: 28.9550, y: 0, bearing: 170, elevation: 32, dist: 5400 },
+  { id: 'surici', label: 'Sur içi yakından', lat: 41.0110, lon: 28.9650, y: 0, bearing: 150, elevation: 30, dist: 2700 },
+  { id: 'galata', label: 'Galata ve Pera', lat: 41.0300, lon: 28.9760, y: 0, bearing: 215, elevation: 26, dist: 2800 },
+  { id: 'anadolu', label: 'Üsküdar ve Kadıköy', lat: 41.0100, lon: 29.0180, y: 0, bearing: 275, elevation: 26, dist: 4600 },
+];
+
+/**
+ * Zaman şehrinin sahne tanımı: 1453 sahnesinin arazisi ve verisi (kıyı parçaları yıla göre değişir), kendi
+ * kameraları, etiketsiz. Kayıtta (sahneler.ts) değil: zaman sahnesi motorda `kurOzel` ile kurulur.
+ */
+export const ZAMAN_SAHNE: SahneTanim = {
+  ...SAHNE_1453,
+  id: 'zaman',
+  kunye: {
+    title: 'Şehrin zamanı',
+    line: 'Canlandırma · MÖ 700 – bugün · kaynaklara dayalı maket',
+    note: 'Evler temsilî: dönemin stil karışımıyla kuralla dizildi. Simge yapılar hâl anahtarından; biçimi bilinmeyenler saydam.',
+  },
+  cameras: ZAMAN_KAMERALARI,
+  labels: [],
+};

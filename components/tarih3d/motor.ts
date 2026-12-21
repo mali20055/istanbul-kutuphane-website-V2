@@ -52,6 +52,14 @@ export type MotorOpts = {
   onLost?: () => void;
 };
 
+/** Özel sahne kurulumu (zaman şehri): kök grup, kalite, bırakılacaklar, seçilebilirler. */
+export type OzelKurulum = {
+  root: T.Group;
+  seviye: Seviye;
+  birak: (...d: { dispose(): void }[]) => void;
+  sec: (o: T.Object3D, card: string) => void;
+};
+
 /** Araziye serilen çizgi (belgeselin harita katmanları): enlem/boylam çoklu çizgileri. */
 export type Cizgi = { key: string; lines: readonly (readonly (readonly [number, number])[])[]; color: number; width: number };
 
@@ -64,7 +72,7 @@ export type Etiket = { key: string; lat: number; lon: number; h: number; level: 
 const BG = 0x0e0a07;
 const WALNUT = 0x4a3020;
 const WATER = 0x1b2b31;
-const GOLD = 0xd9ae48;
+export const GOLD = 0xd9ae48;
 const SUN_AZ = 245;
 const SUN_EL = 24;
 
@@ -80,7 +88,7 @@ type Kurulu = {
   hf: Heightfield;
 };
 
-function arraysToGeometry(m: MeshArrays): T.BufferGeometry {
+export function arraysToGeometry(m: Pick<MeshArrays, 'position' | 'normal' | 'color'>): T.BufferGeometry {
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(m.position, 3));
   g.setAttribute('normal', new T.BufferAttribute(m.normal, 3));
@@ -89,8 +97,11 @@ function arraysToGeometry(m: MeshArrays): T.BufferGeometry {
   return g;
 }
 
-/** Arazi: ızgaradan, `stride` örnekte bir köşe; tamamen deniz dibindeki hücreler atlanır (su düzlemi örter). */
-function terrainGeometry(hf: Heightfield, stride: number): { land: T.BufferGeometry; skirt: T.BufferGeometry } {
+/**
+ * Arazi: ızgaradan, `stride` örnekte bir köşe; tamamen deniz dibindeki hücreler atlanır (su düzlemi örter). `tut`
+ * verilirse merkezi orada kalan hücreler deniz dibinde olsa da kalır (zaman sahnesi: sonradan dolan kıyı parçaları).
+ */
+export function terrainGeometry(hf: Heightfield, stride: number, tut?: (x: number, z: number) => boolean): { land: T.BufferGeometry; skirt: T.BufferGeometry } {
   const idx = (n: number) => {
     const out: number[] = [];
     for (let i = 0; i < n; i += stride) out.push(i);
@@ -124,7 +135,7 @@ function terrainGeometry(hf: Heightfield, stride: number): { land: T.BufferGeome
       const b = a + 1;
       const c = a + nx;
       const d = c + 1;
-      if (Math.max(hgt[a], hgt[b], hgt[c], hgt[d]) < -4.5) continue;
+      if (Math.max(hgt[a], hgt[b], hgt[c], hgt[d]) < -4.5 && !(tut && tut((pos[a * 3] + pos[d * 3]) / 2, (pos[a * 3 + 2] + pos[d * 3 + 2]) / 2))) continue;
       index.push(a, c, b, b, c, d);
     }
   const land = new T.BufferGeometry();
@@ -157,7 +168,7 @@ function terrainGeometry(hf: Heightfield, stride: number): { land: T.BufferGeome
   return { land, skirt };
 }
 
-function instanced(geo: T.BufferGeometry, mat: T.Material, data: Float32Array, tint: (ton: number) => number): T.InstancedMesh {
+export function instanced(geo: T.BufferGeometry, mat: T.Material, data: Float32Array, tint: (ton: number) => number): T.InstancedMesh {
   const n = data.length / INST_STRIDE;
   const mesh = new T.InstancedMesh(geo, mat, Math.max(n, 1));
   mesh.count = n;
@@ -251,6 +262,8 @@ export class Motor {
   private measuring: { t0: number; seconds: number; deltas: number[]; cpu: number[]; done: (r: OlcumSonucu) => void; start: Poz } | null = null;
   private dprCap: number;
   private lastStats = { triangles: 0, drawCalls: 0 };
+  /** Her karede çağrılan canlandırmalar (zaman sahnesi): true dönerse kare çizilir ve döngü sürer. */
+  private animlar = new Set<(now: number) => boolean>();
   onDprDrop?: (dpr: number) => void;
 
   private constructor(
@@ -444,6 +457,58 @@ export class Motor {
     this.kick();
   }
 
+  /**
+   * Özel sahne (zaman şehri, Faz 7): içeriği kurucu ekler; oda, kamera, seçim ve döngü ortak. Gizli nesnelerin
+   * gölgelendiricileri de önceden derlenir (yıl değişince ilk görünüşte takılmasın).
+   */
+  async kurOzel(sahne: SahneTanim, hf: Heightfield, kurucu: (k: OzelKurulum) => void): Promise<void> {
+    if (this.disposed) return;
+    this.kaldir();
+    const root = new T.Group();
+    const k: Kurulu = { sahne, root, disposables: [], pickables: [], cardOf: new Map(), objects: [], hf };
+    kurucu({
+      root,
+      seviye: this.seviye,
+      birak: (...d) => k.disposables.push(...d),
+      sec: (o, card) => {
+        k.pickables.push(o);
+        k.cardOf.set(o, card);
+      },
+    });
+    this.scene.add(root);
+    this.kurulu = k;
+    this.setLabels(sahne.labels.map(etiketOf));
+    if (this.sun.castShadow) this.sun.shadow.needsUpdate = true;
+    const gizli: T.Object3D[] = [];
+    root.traverse((o) => {
+      if (!o.visible) {
+        gizli.push(o);
+        o.visible = true;
+      }
+    });
+    try {
+      await this.renderer.compileAsync(this.scene, this.camera);
+    } catch {
+      /* derlenemezse ilk görünüşte derlenir */
+    }
+    for (const o of gizli) o.visible = false;
+    this.kick();
+  }
+
+  /** Donuk gölgeyi bir kez yeniden çiz (zaman sahnesinde yıl değişince). */
+  golgeYenile() {
+    if (!this.sun.castShadow) return;
+    this.sun.shadow.needsUpdate = true;
+    this.kick();
+  }
+
+  /** Her karede çalışacak canlandırma ekle; geri dönen işlev kaldırır. */
+  ekleAnim(fn: (now: number) => boolean): () => void {
+    this.animlar.add(fn);
+    this.kick();
+    return () => this.animlar.delete(fn);
+  }
+
   /** Sahneyi bırak: bütün geometri, malzeme ve dokular serbest (bellek başa döner). Oda kalır. */
   kaldir() {
     const k = this.kurulu;
@@ -513,8 +578,13 @@ export class Motor {
       this.dirty = true;
       more = true;
     }
+    for (const fn of this.animlar)
+      if (fn(now)) {
+        this.dirty = true;
+        more = true;
+      }
     if (this.measuring) {
-      more = this.stepMeasure(now);
+      more = this.stepMeasure(now) || more;
     } else if (this.tween) {
       const tw = this.tween;
       const k = Math.min(1, (now - tw.t0) / tw.ms);
@@ -732,6 +802,18 @@ export class Motor {
   }
 
   /** Işık: gündüz (maket odası) ya da yangın (29 Mayıs gecesi; kızıl, alçak). */
+  /** Gündüz ışığından yangın ışığına karışım (0 gündüz, 1 yangın): zaman sahnesinde yangın yılı yaklaşırken. */
+  isikKaris(k: number) {
+    const t = Math.min(1, Math.max(0, k));
+    const c = (a: number, b: number) => new T.Color(a).lerp(new T.Color(b), t);
+    this.hemi.color.copy(c(0xf4ecff, 0xb08a78));
+    this.hemi.groundColor.copy(c(0x5a4530, 0x3a2016));
+    this.hemi.intensity = 1.35 + (0.9 - 1.35) * t;
+    this.sun.color.copy(c(0xffe2b8, 0xff8a4c));
+    this.sun.intensity = 2.6 + (2.2 - 2.6) * t;
+    this.kick();
+  }
+
   setIsik(isik: Isik) {
     if (isik === 'yangin') {
       this.hemi.color.setHex(0xb08a78);
@@ -831,6 +913,10 @@ export class Motor {
     ray.setFromCamera(new T.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1), this.camera);
     const hits = ray.intersectObjects(k.pickables, false);
     for (const h of hits) {
+      // gizli nesne (başka yılın hâli, zaman sahnesi) seçilmez
+      let gorunur = true;
+      for (let o: T.Object3D | null = h.object; o; o = o.parent) if (!o.visible) gorunur = false;
+      if (!gorunur) continue;
       const card = k.cardOf.get(h.object);
       if (card === undefined) continue;
       if (card) return card;
