@@ -1,0 +1,462 @@
+/* “Şehirde gez” (Faz 8, K-69): tam ekran katman. Masaüstünde solda panel, sağ altta küçük harita ve düğmeler;
+   telefonda altta yaprak panel, sağ üstte küçük harita, düğmeler isteğe bağlı. Renkler maket sahnesinin
+   (tarih3d.css) token'larından; metin kontrastı koyu perde üstünde ≥ 4.5:1. */
+
+.gz {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--t3-bg);
+  color: var(--t3-ink);
+  font-family: var(--font-sans);
+  isolation: isolate;
+  overscroll-behavior: contain;
+  /* belgeselin okuma harfi (K-39); katman <body> altında, belgeselin değişkenlerini miras almaz */
+  --font-read: var(--font-film), var(--font-serif);
+}
+.gz-sahne {
+  position: absolute;
+  inset: 0;
+}
+/* tuval sahne kurulunca belirir (tarih3d.css'te .t3-stage[data-ready] karşılığı) */
+.gz[data-ready] .t3-canvas canvas {
+  opacity: 1;
+}
+
+/* ---------- panel ---------- */
+.gz-panel {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 46dvh;
+  padding: 12px 14px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--t3-line);
+  border-radius: 16px 16px 0 0;
+  background: rgb(22 16 11 / 0.96);
+}
+.gz-bas {
+  padding-right: 52px; /* telefonda kapat düğmesi panelin üstünde değil, ama başlık dar kalsın */
+}
+.gz-bas h2 {
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.15;
+  outline: none;
+}
+.gz-yer h3 {
+  outline: none;
+}
+.gz-bas h2:focus-visible,
+.gz-yer h3:focus-visible {
+  outline: 2px solid var(--t3-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.gz-yil {
+  margin-top: 2px;
+  color: var(--t3-ink-2);
+  font-size: 14px;
+}
+.gz-yil b {
+  color: var(--t3-gold);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+
+.gz-donemler {
+  display: flex;
+  gap: 6px;
+  margin: 10px -14px 0;
+  padding: 0 14px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gz-donemler button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--t3-line);
+  background: rgb(14 10 7 / 0.6);
+  color: var(--t3-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.gz-donemler button[aria-pressed='true'] {
+  background: var(--t3-gold);
+  border-color: var(--t3-gold);
+  color: #1b130b;
+}
+
+.gz-govde {
+  flex: 1;
+  min-height: 0;
+  margin: 10px -14px 0;
+  padding: 0 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gz-ara {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(217 174 72 / 0.55);
+  background: rgb(14 10 7 / 0.7);
+  color: var(--t3-muted);
+}
+.gz-ara:focus-within {
+  outline: 2px solid var(--t3-gold);
+  outline-offset: 1px;
+}
+.gz-ara input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  background: transparent;
+  color: var(--t3-ink);
+  font-size: 16px;
+  outline: none;
+}
+.gz-ara input::placeholder {
+  color: var(--t3-muted);
+}
+
+.gz-kaydir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 6px;
+  color: var(--t3-ink-2);
+  font-size: 14px;
+}
+.gz-kaydir input {
+  flex: 1;
+  accent-color: var(--t3-gold);
+  min-height: 32px;
+}
+
+.gz-say {
+  margin-top: 8px;
+  color: var(--t3-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gz-liste {
+  margin-top: 4px;
+}
+.gz-liste button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--t3-ink);
+}
+.gz-liste button:hover {
+  background: rgb(243 232 210 / 0.06);
+}
+.gz-liste button[aria-pressed='true'] {
+  background: rgb(217 174 72 / 0.16);
+  box-shadow: inset 3px 0 0 var(--t3-gold);
+}
+.gz-liste span {
+  font-weight: 600;
+  font-size: 15px;
+}
+.gz-liste small {
+  color: var(--t3-muted);
+  font-size: 13px;
+}
+
+.gz-yer h3 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.gz-yer > p:not(.t3-eyebrow) {
+  margin-top: 8px;
+  font-family: var(--font-read);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--t3-ink);
+}
+.gz-yer-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.gz-yer-dugmeler .t3-btn {
+  min-height: 44px;
+}
+
+.gz-kucuk {
+  color: var(--t3-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.gz-yardim {
+  margin: 10px 0 4px;
+}
+.gz-kunye {
+  display: none;
+}
+
+/* ---------- küçük harita ve düğmeler ---------- */
+.gz-alt[hidden] {
+  display: none !important;
+}
+.gz-alt {
+  position: absolute;
+  z-index: 3;
+  top: 64px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.gz-harita {
+  position: relative;
+  width: 112px;
+  aspect-ratio: 1166 / 1000;
+  border-radius: 10px;
+  border: 1px solid var(--t3-line);
+  overflow: hidden;
+  background: #1b2b31;
+  cursor: crosshair;
+  touch-action: none;
+}
+.gz-harita img,
+.gz-harita svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gz-harita img {
+  object-fit: fill;
+  opacity: 0.9;
+  user-select: none;
+}
+.gz-harita circle {
+  fill: #f3e8d2;
+  stroke: #1b130b;
+  stroke-width: 6;
+}
+.gz-harita circle[data-sec] {
+  fill: var(--t3-gold);
+}
+.gz-isaret path {
+  fill: rgb(217 174 72 / 0.9);
+  stroke: #1b130b;
+  stroke-width: 6;
+}
+.gz-isaret circle {
+  fill: var(--t3-gold);
+}
+
+.gz-kumanda {
+  display: none;
+  grid-template-areas:
+    'rl u rr'
+    'l . r'
+    'zi d zo';
+  grid-template-columns: repeat(3, 44px);
+  grid-auto-rows: 44px;
+  gap: 4px;
+}
+.gz-alt[data-kumanda] .gz-kumanda {
+  display: grid;
+}
+.gz-kumanda button {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--t3-line);
+  background: rgb(14 10 7 / 0.82);
+  color: var(--t3-ink);
+}
+.gz-kumanda button:hover:not(:disabled) {
+  border-color: var(--t3-gold);
+}
+.gz-kumanda button:disabled {
+  opacity: 0.5;
+}
+.gz-kumanda-ac {
+  min-height: 44px;
+}
+
+.gz-kapat {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--t3-line);
+  background: rgb(14 10 7 / 0.85);
+  color: var(--t3-ink);
+}
+.gz-kapat:hover {
+  border-color: var(--t3-gold);
+}
+
+.gz button:focus-visible,
+.gz-liste button:focus-visible {
+  outline: 2px solid var(--t3-gold);
+  outline-offset: 2px;
+}
+
+.gz-pin {
+  font-size: 13px;
+}
+.gz-pin[data-sec] {
+  background: var(--t3-gold);
+  color: #1b130b;
+}
+.gz-pin[data-sec]::after {
+  background: var(--t3-gold);
+}
+
+.gz-ipucu {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 120px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(14 10 7 / 0.85);
+  color: var(--t3-ink);
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+  animation: gz-ipucu 6s ease-in-out both;
+}
+@keyframes gz-ipucu {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.gz-hata {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 420px);
+  padding: 18px 20px;
+  border-radius: var(--radius-l);
+  border: 1px solid var(--t3-line);
+  background: rgb(22 16 11 / 0.96);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.gz-hata .gz-kucuk {
+  margin-top: 6px;
+}
+
+/* kaynak kartı kapat düğmesinin altında başlasın */
+.gz .t3-card {
+  z-index: 6;
+}
+
+/* ---------- masaüstü ---------- */
+@media (min-width: 900px) {
+  .gz-panel {
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    right: auto;
+    width: 348px;
+    max-height: none;
+    padding: 18px 18px 14px;
+    border: 1px solid var(--t3-line);
+    border-radius: var(--radius-l);
+  }
+  .gz-bas {
+    padding-right: 0;
+  }
+  .gz-bas h2 {
+    font-size: 30px;
+  }
+  .gz-donemler {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 14px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .gz-donemler button {
+    padding: 0 10px;
+  }
+  .gz-govde {
+    margin: 14px -18px 0;
+    padding: 0 18px;
+  }
+  .gz-kunye {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--t3-line);
+  }
+  .gz-alt {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .gz-harita {
+    width: 210px;
+  }
+  .gz-kumanda {
+    display: grid;
+  }
+  .gz-kumanda-ac {
+    display: none;
+  }
+  .gz-kapat {
+    top: 12px;
+    right: 12px;
+  }
+  .gz .t3-card {
+    top: 66px;
+    bottom: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gz-ipucu {
+    animation: none;
+  }
+}

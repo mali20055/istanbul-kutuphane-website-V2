@@ -9,6 +9,7 @@ import { parseRuns, type Item } from '@/lib/tarih/timeline';
 import { VIDEO_CREDIT } from './FilmMedia';
 import { ERAS, eraOf, placeOf, placesOf } from '@/lib/tarih/atlas';
 import { pickPlace, setEra, useAtlas } from './atlas-store';
+import { GezDugmesi } from './GezDugmesi';
 
 const TAG_HINT: Record<Tag, string> = {
   rivayet: 'Anlatılagelen ama belgeyle doğrulanmayan bilgi',
@@ -388,6 +389,7 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
             </div>
           )}
         </div>
+        <GezDugmesi onJump={onJump} />
         <div className="atlas-eras mt-6" role="group" aria-label="Dönem">
           {ERAS.map((e) => (
             <button key={e.id} type="button" aria-pressed={e.id === eraId} onClick={() => setEra(e.id)}>
