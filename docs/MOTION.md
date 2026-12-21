@@ -155,3 +155,37 @@ Uygulama içi ayar: Ayarlar → "Animasyonları azalt" (sistem ayarından bağı
   boyamadan başlar, hidrasyon onu yeniden başlatmaz. Azaltılmış hareket (sistem ya da ayar) varsa betik işareti hiç
   koymaz: son hâl doğrudan çizilir. Yeni bir tören eklerken aynı kalıp kullanılır; `useCeremony` `hydrated && play` döner.
 - Her imza an Chrome DevTools Performance'ta 4× CPU yavaşlatmada 60 fps'e yakın kalmalı. Faz 10'da ölçülür.
+
+## 8. `/tarih` 3B sahnesi (K-59 … K-76)
+
+Belgeselin arkasındaki maket, “Şehirde gez” ve zaman sayfası aynı motoru kullanır (`components/tarih3d/motor.ts`,
+three r187 `three/webgpu`, WebGL2 yedeği). K-37'nin (4) maddesi `/tarih` için K-59'la kalktı; aşağıdaki kurallar onun
+yerini tutar. Sayfanın imza anı tektir: XIII. bölümdeki minyatür (K-73); 3B sahnenin geri kalanı çerçevedir, süs değil.
+
+| Hareket | Normal | Azaltılmış hareket |
+|---|---|---|
+| Kamera, an → an | Yay; süresi uzaklığa göre, İzle'de anın süresine sığar | Kesme (ışınlanma) |
+| Uzak atlama (aradaki anlar atlandı) | Kesme | Kesme |
+| Yıl akışı (zaman şehri) | Şehir yıldan yıla akar (~1–5 sn); evler gölgelendiricide yükselir ve çöker | O yılın hâli doğrudan |
+| Canlılık (gemi, kayık, insan, martı, duman) | Ayrı döngü, Hafif ve Dengeli'de 30 fps tavanı | Döngü kurulmaz; sahne durgun |
+| Yangın korları | Titrer | Durgun |
+| Silüet ve minyatür | Kamera varınca yükseklik abartısı ve minyatür 1,8 sn'de açılır | Silüet 2B çizimde kalır; minyatür son hâliyle |
+| Kanıt katmanı (K) | 300 ms geçiş | Hemen |
+| Gök (Maket/Şafak/Öğle/Akşam/Gece) | Işık yumuşakça döner | Hemen |
+
+Kurallar:
+
+- **Yalnız gerektiğinde çiz.** Durağan sahnede kare çizilmez; kamera, yıl ya da canlılık oynarken çizilir. Sekme
+  gizliyken, görsel ve video anlarında ve sahne ekran dışındayken hiç çizilmez.
+- **Tek döngü.** Motor her karede bir kez döner; sonraki kare yalnız henüz istenmemişse istenir. Faz 15'te bulunan
+  hata: döngünün içinden `kick()` çağrılınca kare iki kez isteniyordu, canlılık açıkken kopyalar çoğalıyor ve yıl
+  akarken bir karede sahne yüzlerce kez çiziliyordu. Geliştirmede aynı karede ikinci döngü bir kez uyarı verir.
+- **Kare koruması:** sürekli çizimde 90 karenin ortancası 45 ms'yi aşarsa çözünürlük 0,25 adım düşer (en az 1×), o
+  sayfada kalıcı.
+- **Bellek başa döner** (K-62): sahneden sahneye geçerken eski motor bütün kaynaklarıyla bırakılır, WebGL bağlamı
+  hemen kapatılır. Faz 15 ölçümü: dört dönem arasında üç tur gidip gelince tampon, doku ve render tamponu sayıları her
+  durakta birebir aynı; 3B'siz bölüme dönünce sıfır (`docs/raporlar/tarih-3b-faz-15.md`).
+- **Gölgelendiriciler önceden derlenir** (`compileAsync`): sahne hazır olmadan görünmez, ilk karede takılma olmaz.
+- **Anlatım DOM'da.** Sahne `aria-hidden`; her bilginin ekran okuyucu eşdeğeri var (kanıt listesi, Gez'deki yer listesi).
+- 3B açılmazsa, GPU bağlamı kaybolursa ya da hareket azaltma/Hafif'te silüet anıysa altta duran 2B harita ve silüet
+  görünür; sayfa asla boş kalmaz.

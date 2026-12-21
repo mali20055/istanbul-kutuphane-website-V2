@@ -16,9 +16,12 @@ function sw(version: string, shell: string[]) {
   const STATIC = 'kitaplik-statik';
   const THUMBS = 'kitaplik-kapak-kucuk';
   const FULL = 'kitaplik-kapak';
+  // /tarih 3B sahne verileri (K-62): adres içerik özetini taşır (?v=), dosya hiç değişmez. Bir kez inen veri
+  // çevrimdışında ve zayıf bağlantıda da açılır (Faz 15, K-76). Sürüm değişince eski özetler budanarak gider.
+  const T3B = 'kitaplik-tarih3b';
   // Kapaklar "opaque" saklanır (bucket'ta CORS yok, A-20): tarayıcı her birini kotada şişirilmiş sayar.
   // Bu yüzden sayıyla sınırlanır; depolama %80'i aşarsa yarıya budanır. Statik dosyalar da budanır.
-  const LIMITS: Record<string, number> = { [THUMBS]: 400, [FULL]: 80, [STATIC]: 800 };
+  const LIMITS: Record<string, number> = { [THUMBS]: 400, [FULL]: 80, [STATIC]: 800, [T3B]: 60 };
 
   const self_ = self as unknown as SwScope;
 
@@ -77,6 +80,7 @@ function sw(version: string, shell: string[]) {
       if (quota && usage / quota > 0.8) {
         await trim(FULL, 0.5);
         await trim(THUMBS, 0.5);
+        await trim(T3B, 0.5);
       }
     } catch (e) {
     } finally {
@@ -178,6 +182,25 @@ function sw(version: string, shell: string[]) {
           if (hit) return hit;
           const r = await fetch(req);
           if (r.ok) c.put(req, r.clone()).catch(() => {});
+          return r;
+        }),
+      );
+      return;
+    }
+
+    // 3B sahne verisi: yalnız özetli adres (?v=) önbellekten; özetsiz adres her zaman ağdan (değişebilir)
+    if (url.pathname.startsWith('/tarih3d/') && url.searchParams.has('v')) {
+      e.respondWith(
+        caches.open(T3B).then(async (c) => {
+          const hit = await c.match(req);
+          if (hit) return hit;
+          const r = await fetch(req);
+          if (r.ok) {
+            c.put(req, r.clone())
+              .then(() => trim(T3B))
+              .then(guardQuota)
+              .catch(() => {});
+          }
           return r;
         }),
       );

@@ -39,7 +39,7 @@ export function useKanit(motor: RefObject<Motor | null>, hazir: boolean, azalt: 
 
 export function KanitDugmesi({ acik, onDegis, disabled, sinif = 't3-btn' }: { acik: boolean; onDegis: () => void; disabled?: boolean; sinif?: string }) {
   return (
-    <button type="button" className={sinif} aria-pressed={acik} aria-keyshortcuts="K" aria-controls="t3-kanit" disabled={disabled} onClick={onDegis} title="Ne biliniyor, ne tahmin? Şehri kanıt rengine boya (K)">
+    <button type="button" className={sinif} aria-pressed={acik} aria-keyshortcuts="K" aria-controls={acik ? 't3-kanit' : undefined} disabled={disabled} onClick={onDegis} title="Ne biliniyor, ne tahmin? Şehri kanıt rengine boya (K)">
       <Layers aria-hidden className="h-4 w-4" />
       <span>Kanıt</span>
     </button>

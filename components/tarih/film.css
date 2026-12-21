@@ -828,6 +828,17 @@
   color: var(--f-ink);
   letter-spacing: -0.015em;
 }
+/* Telefonda başlık tek satır ve sığacak boyda (Faz 15): yazı tipi geç gelince yedek harf (daha geniş) başlığı iki
+   satıra kırıyor, yazı tipi gelince tek satıra iniyordu; açılışın bütün bloğu 25 px kayıyordu (yavaş 4G'de CLS
+   0,082). Cormorant'ta bu başlığın genişliği yazı boyunun ~6 katı; 6,3 payla 320–540 px'te hep sığar. Yedek harfin
+   taşan birkaç pikseli bölümün kenarında kırpılır. */
+@media (max-width: 539.98px) {
+  .film-open-title {
+    white-space: nowrap;
+    font-size: min(54px, calc((100vw - 40px) / 6.3));
+  }
+  .film-title-sec:has(.film-open-title) { overflow-x: clip; }
+}
 .film-hint { font-family: var(--font-sans); font-size: 13.5px; color: var(--f-muted); }
 .film-hint kbd {
   display: inline-block;

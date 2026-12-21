@@ -36,6 +36,7 @@ type Props = {
 };
 
 type Durum = { phase: 'yukleniyor'; step: string } | { phase: 'hazir' } | { phase: 'hata'; why: string };
+const KOPTU = 'GPU bağlamı kayboldu';
 
 const KAYNAKLAR = { ...HAL_KAYNAKLARI, ...ZAMAN_KAYNAKLARI };
 const YIL = new Intl.NumberFormat('tr-TR', { useGrouping: false });
@@ -80,6 +81,8 @@ export function Gez({ onClose, onJump }: Props) {
   const yilRef = useRef(ilkYil);
   const onceki = useRef<{ era: EraId; place: string | null } | null>(null);
   const [durum, setDurum] = useState<Durum>({ phase: 'yukleniyor', step: 'Şehrin evleri diziliyor' });
+  // GPU bağlamı yolda koparsa (telefonda uzun arka plan, sürücü sıfırlanması) maket “Yeniden dene” ile baştan kurulur
+  const [deneme, setDeneme] = useState(0);
   const [yil, setYilGoster] = useState(ilkYil);
   const [kart, setKart] = useState<string | null>(null);
   // Dönem değişince açık kaynak kartı kapanır (çizim sırasında; efektle değil)
@@ -157,7 +160,7 @@ export function Gez({ onClose, onJump }: Props) {
             const [u, v] = haritaKonum(k.x, k.z);
             g.setAttribute('transform', `translate(${(u * 1166).toFixed(1)} ${(v * 1000).toFixed(1)}) rotate(${((k.bearing + 180) % 360).toFixed(1)})`);
           },
-          onLost: () => alive && setDurum({ phase: 'hata', why: 'GPU bağlamı kayboldu' }),
+          onLost: () => alive && setDurum({ phase: 'hata', why: KOPTU }),
         });
         if (!alive) {
           m.dispose();
@@ -187,7 +190,13 @@ export function Gez({ onClose, onJump }: Props) {
       z?.birak();
       m?.dispose();
     };
-  }, []);
+  }, [deneme]);
+
+  const yenidenDene = () => {
+    onceki.current = null; // kamera dönemin görünümüne yeniden otursun
+    setDurum({ phase: 'yukleniyor', step: 'Maket yeniden kuruluyor' });
+    setDeneme((d) => d + 1);
+  };
 
   /** Yıla geç: akarak (hareket azaltmada solarak ve anında). */
   const yilaGec = useCallback((hedef: number) => {
@@ -343,8 +352,20 @@ export function Gez({ onClose, onJump }: Props) {
         ) : null}
         {durum.phase === 'hata' ? (
           <div className="gz-hata" role="alert">
-            <p>Bu cihazda 3B maket açılamadı.</p>
-            <p className="gz-kucuk">Yerlerin listesi ve kısa tarihleri panelde; kapatınca 2B haritayla devam edebilirsiniz.</p>
+            {durum.why === KOPTU ? (
+              <>
+                <p>3B maket durdu: ekran kartıyla bağlantı koptu.</p>
+                <p className="gz-kucuk">Bu, uzun süre arka planda kalan sekmelerde olabilir. Yerlerin listesi panelde duruyor.</p>
+                <button type="button" className="t3-btn t3-btn-gold" onClick={yenidenDene}>
+                  Yeniden dene
+                </button>
+              </>
+            ) : (
+              <>
+                <p>Bu cihazda 3B maket açılamadı.</p>
+                <p className="gz-kucuk">Yerlerin listesi ve kısa tarihleri panelde; kapatınca 2B haritayla devam edebilirsiniz.</p>
+              </>
+            )}
           </div>
         ) : null}
       </div>
