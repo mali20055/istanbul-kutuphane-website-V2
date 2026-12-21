@@ -5,7 +5,7 @@ import { memo, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Stage as StageT } from '@/lib/tarih/film';
 import { camFromVideoEnd, dwell, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
-import { receteOf } from '@/lib/tarih3d/belgesel';
+import { receteOf, sonrakiSahne, yakinRecete } from '@/lib/tarih3d/belgesel';
 import { FilmMap } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
 import { Silhouette } from './Silhouette';
@@ -107,6 +107,11 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const [maketMounted, setMaketMounted] = useState(false);
   const wantMaket = maket && (maketDist <= 2 || (maketMounted && maketDist <= 5));
   if (wantMaket !== maketMounted) setMaketMounted(wantMaket);
+  // Hangi maket: en yakın reçetenin sahnesi (I–X zaman şehri, XI 1453); sahne değişince maket yeniden takılır
+  const ids = useMemo(() => items.map((it) => it.id), [items]);
+  const maketId = useMemo(() => yakinRecete(ids, active), [ids, active]);
+  const maketSahne = maketId ? (receteOf(maketId)?.sahne ?? null) : null;
+  const sonraki = useMemo(() => sonrakiSahne(ids, active, maketSahne), [ids, active, maketSahne]);
 
   const lastOf = useMemo(() => {
     const find = <K extends 'harita' | 'siluet'>(k: K) => {
@@ -150,8 +155,12 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           />
         </div>
       ) : null}
-      {wantMaket ? (
+      {wantMaket && maketSahne ? (
         <BelgeselMaket
+          key={maketSahne}
+          sahne={maketSahne}
+          yakinId={maketId}
+          onYukle={sonraki}
           itemId={item.id}
           on={key === 'map' && !!receteOf(item.id)}
           index={active}

@@ -1,6 +1,6 @@
 ## Tarih 3B — Faz 7 raporu: zaman geçişi (şehrin zamanı)
 
-Tarih: 21–22 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-68 · Sayfa: `/panel/tarih-3b/zaman` (yeni) ·
+Tarih: 21 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-68 · Sayfa: `/panel/tarih-3b/zaman` (yeni) ·
 Önceki teslimat: `docs/raporlar/tarih-3b-faz-6.md`
 
 ### 1. Özet

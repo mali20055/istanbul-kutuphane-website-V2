@@ -21,6 +21,7 @@ import {
   EMILME,
   IZLER,
   KONSTANTIN_SURU,
+  ESKI_SURLAR,
   SIRALAR,
   SONSUZ,
   YANGINLAR,
@@ -265,6 +266,16 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
     const y = SUR_YILLARI[key];
     surlar.push({ key, from: y[0], to: y[1] ?? SONSUZ, geo, zemin });
   }
+  // bugün izi olmayan eski surlar (Faz 11): akropol, Severus, Konstantin; hat araştırmanın tarifinden (şematik)
+  for (const e of ESKI_SURLAR) {
+    const acc = new Acc();
+    const hat = [e.hat.map(([la, lo]) => [...toXZ(la, lo)])];
+    walls(acc, hf, hat, { h: e.h, t: e.t, side: 1, every: e.every, towerR: 4, towerH: e.h + 4, sides: 4 }, 1);
+    const geo = accDizi(acc);
+    const zemin = new Float32Array(geo.position.length / 3);
+    for (let i = 0; i < zemin.length; i++) zemin[i] = Math.max(hf.at(geo.position[i * 3], geo.position[i * 3 + 2]), 0.5) - 0.6;
+    surlar.push({ key: e.key, from: e.from, to: e.to, geo, zemin });
+  }
 
   // --- simge yapılar: hâl başına uzak ayrıntılı kütle (yerel eksenlerde; motor yerine koyar)
   const yapilar: ZamanYapi[] = [];
@@ -336,6 +347,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   yasak.ciz(L.kara_ic, 20);
   yasak.ciz(L.kara_dis, 10);
   yasak.ciz(L.galata, 8);
+  for (const e of ESKI_SURLAR) yasak.ciz([e.hat.map(([la, lo]) => [...toXZ(la, lo)])], 6);
   const okLand = (x: number, z: number) => hf.at(x, z) > 1.6 && hf.slope(x, z) < 0.32;
   const uygun = (x: number, z: number) => !yasak.var(x, z) && okLand(x, z) && !kiyi.var(x, z);
   const taban = (x: number, z: number, r: number) => baseY(hf, x, z, r);

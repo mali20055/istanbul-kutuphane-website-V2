@@ -1,6 +1,6 @@
 ## Tarih 3B — Faz 9 raporu: canlılık
 
-Tarih: 22 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-70 · Önceki teslimat: `docs/raporlar/tarih-3b-faz-8.md`
+Tarih: 21 Ara 2026 · Plan: `docs/tarih-3b/PLAN.md` · Karar: K-70 · Önceki teslimat: `docs/raporlar/tarih-3b-faz-8.md`
 
 ### 1. Özet
 
