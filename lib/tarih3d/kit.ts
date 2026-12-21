@@ -19,6 +19,8 @@ export const M = {
   cadirKirmizi: 9,
   yelken: 10,
   govde: 11, // gemi gövdesi
+  pencere: 12, // ev cephesindeki pencere (yalnız biçimi güçlü tahmin olan evde)
+  cephe: 13, // ahşap ev cephesi (eskimiş tahta)
 } as const;
 export type Mat = (typeof M)[keyof typeof M];
 

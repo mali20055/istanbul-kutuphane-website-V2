@@ -67,6 +67,8 @@ const PAINTED: Record<number, number> = {
   [K.M.cadirKirmizi]: 0xa4483c,
   [K.M.yelken]: 0xeee6d4,
   [K.M.govde]: 0x6d5038,
+  [K.M.pencere]: 0x2f2822,
+  [K.M.cephe]: 0x9a7d62,
 };
 // Alçı (temsilî): hepsi boyasız; kubbe ve çatı biraz koyu ki biçim okunsun
 const PLASTER: Record<number, number> = {
@@ -75,6 +77,8 @@ const PLASTER: Record<number, number> = {
   [K.M.ahsap]: 0xcfc6b6,
   [K.M.govde]: 0xd9d0bf,
   [K.M.yelken]: 0xf2ece0,
+  [K.M.pencere]: 0xc6bdae,
+  [K.M.cephe]: 0xe2dacb,
 };
 const PLASTER_BASE = 0xece6da;
 const HENDEK = 0x2e2117;
