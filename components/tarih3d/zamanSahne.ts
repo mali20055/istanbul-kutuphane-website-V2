@@ -247,6 +247,8 @@ export class ZamanSahne {
   private yakinAg = new Map<number, { mesh: T.Mesh; dolu: boolean; ucgen: number }>();
   private yakinBekleyen = new Set<number>();
   private yakinIstenen = new Set<number>();
+  /** Kurulamayan yakın planlar (hata ya da boş sonuç): bu sahnede bir daha istenmez, uzak kütle kalır. */
+  private yakinBasarisiz = new Set<number>();
   private yakinAcik = new Set<number>();
   /** Son gösterilenler sonda (bellekten bırakma sırası). */
   private yakinSira: number[] = [];
@@ -620,7 +622,7 @@ export class ZamanSahne {
           this.yakinGoster(i, true);
           degisti = true;
         }
-      } else this.yakinIste(i);
+      } else if (!this.yakinBasarisiz.has(i)) this.yakinIste(i);
     }
     if (degisti) this.golge();
     return degisti;
@@ -642,32 +644,45 @@ export class ZamanSahne {
     if (!kur || !k || this.yakinBekleyen.has(i)) return;
     this.yakinBekleyen.add(i);
     const { parca: p, kanit } = this.yakinlar[i];
-    void kur.iste({ yapi: p.id.slice('yapi:'.length), hal: p.hal, look: p.look, dusus: p.dusus, by: p.y }).then((g) => {
-      this.yakinBekleyen.delete(i);
-      if (this.olu || !g) return;
-      const geo = geoOf(g);
-      const n = geo.getAttribute('position').count;
-      geo.setAttribute('zkanit', new T.BufferAttribute(new Float32Array(n).fill(kanit), 1));
-      geo.computeBoundingSphere();
-      let a = this.yakinAg.get(i);
-      if (a) a.mesh.geometry = geo;
-      else {
-        const mesh = new T.Mesh(geo, this.yakinMat!);
-        mesh.position.set(p.x, p.y, p.z);
-        mesh.rotation.y = p.ry;
-        mesh.castShadow = mesh.receiveShadow = this.yakinGolge;
-        mesh.visible = false;
-        mesh.name = `yakin:${p.id}`;
-        k.root.add(mesh);
-        k.secFn(mesh, () => (mesh.visible ? p.id : null));
-        a = { mesh, dolu: true, ucgen: 0 };
-        this.yakinAg.set(i, a);
-      }
-      a.dolu = true;
-      a.ucgen = (geo.index ? geo.index.count : n) / 3;
-      this.yakinBellek();
-      if (this.yakinGuncelle()) this.motor.kick();
-    });
+    void kur.iste({ yapi: p.id.slice('yapi:'.length), hal: p.hal, look: p.look, dusus: p.dusus, by: p.y }).then(
+      (g) => {
+        this.yakinBekleyen.delete(i);
+        if (this.olu) return;
+        // Boş sonuç: her karede yeniden istenmesin (işçi boşuna çalışırdı); uzak kütle kalır.
+        if (!g) {
+          this.yakinBasarisiz.add(i);
+          return;
+        }
+        const geo = geoOf(g);
+        const n = geo.getAttribute('position').count;
+        geo.setAttribute('zkanit', new T.BufferAttribute(new Float32Array(n).fill(kanit), 1));
+        geo.computeBoundingSphere();
+        let a = this.yakinAg.get(i);
+        if (a) a.mesh.geometry = geo;
+        else {
+          const mesh = new T.Mesh(geo, this.yakinMat!);
+          mesh.position.set(p.x, p.y, p.z);
+          mesh.rotation.y = p.ry;
+          mesh.castShadow = mesh.receiveShadow = this.yakinGolge;
+          mesh.visible = false;
+          mesh.name = `yakin:${p.id}`;
+          k.root.add(mesh);
+          k.secFn(mesh, () => (mesh.visible ? p.id : null));
+          a = { mesh, dolu: true, ucgen: 0 };
+          this.yakinAg.set(i, a);
+        }
+        a.dolu = true;
+        a.ucgen = (geo.index ? geo.index.count : n) / 3;
+        this.yakinBellek();
+        if (this.yakinGuncelle()) this.motor.kick();
+      },
+      (e: unknown) => {
+        // İşçide de ana iş parçacığında da kurulamadı: uzak kütle kalır, istek asılı kalmaz, bir daha denenmez.
+        this.yakinBekleyen.delete(i);
+        this.yakinBasarisiz.add(i);
+        if (!this.olu && process.env.NODE_ENV !== 'production') console.warn('[tarih3d] yakın plan kurulamadı', this.yakinlar[i]?.parca.id, e);
+      },
+    );
   }
 
   /** Kurulmuş kütle `YAKIN_ONBELLEK`ten fazlaysa en eski gösterilen ve şimdi istenmeyen bırakılır (ağ kalır, boş). */
