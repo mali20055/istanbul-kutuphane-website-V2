@@ -10,12 +10,14 @@ import {
   COKME,
   IZLER,
   SIRALAR,
+  SONSUZ,
   YANGINLAR,
   YUKSELME,
   ZAMAN_ILK,
   ZAMAN_KAYNAKLARI,
   ZAMAN_SAHNE,
   ZAMAN_SON,
+  ayaktaSayisi,
   bantta,
   buyume,
   donemAt,
@@ -24,6 +26,7 @@ import {
   oynatAdimi,
   sayiAt,
   yanginGucu,
+  yikimSirasi,
   zamanDuraklari,
   zamanGurultu,
 } from '@/lib/tarih3d/zaman';
@@ -49,6 +52,31 @@ describe('büyüme (gölgelendiricinin eşi)', () => {
     expect(c.sy).toBeCloseTo(0.5, 5);
     expect(c.karar).toBeGreaterThan(0.5);
     expect(buyume(1600 + COKME, 1500, 1600).sy).toBe(0);
+    // yapılmamış ve tümden çökmüş ev taban izi de bırakmaz (yıkım sırasında birlikte çizilebilirler)
+    expect(buyume(1500, 1500, 1600).sxz).toBe(0);
+    expect(buyume(1400, 1500, 1600).sxz).toBe(0);
+    expect(buyume(1600 + COKME, 1500, 1600).sxz).toBe(0);
+  });
+
+  it('yıkım sırası: yılda görünen evler dizinin başında, çökmüşler sonda', () => {
+    // [yapım, yıkım]: yapım sırasında (Faz 7) gelir
+    const yillar = new Float32Array([1453, 1509, 1460, SONSUZ, 1470, 1660, 1480, 1509, 1500, 1782]);
+    const sira = [...yikimSirasi(yillar)];
+    expect(sira).toEqual([1, 4, 2, 0, 3]);
+    const yikimlar = sira.map((i) => yillar[i * 2 + 1]);
+    expect(ayaktaSayisi(yikimlar, 1455)).toBe(5);
+    expect(ayaktaSayisi(yikimlar, 1509)).toBe(5); // 1509 depremi: çökmekte
+    expect(ayaktaSayisi(yikimlar, 1509 + COKME)).toBe(3);
+    expect(ayaktaSayisi(yikimlar, 1700)).toBe(2);
+    expect(ayaktaSayisi(yikimlar, 1800)).toBe(1);
+    expect(ayaktaSayisi(yikimlar, 2026)).toBe(1);
+    // her yılda: başta sayılanlar dışında kalan hiçbir ev görünmez (tam boy, çökmekte ya da yükselmekte)
+    for (let yil = 1400; yil <= 2026; yil += 3) {
+      const n = ayaktaSayisi(yikimlar, yil);
+      sira.forEach((i, k) => {
+        if (k >= n) expect(buyume(yil, yillar[i * 2], yillar[i * 2 + 1]).sy).toBe(0);
+      });
+    }
   });
 
   it('count: yapım yılına göre sıralı dizide ikili arama', () => {

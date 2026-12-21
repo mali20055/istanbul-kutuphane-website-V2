@@ -12,6 +12,7 @@ import { INST_STRIDE, renkle, type MeshArrays } from '@/lib/tarih3d/uret';
 import { konutGeo } from '@/lib/tarih3d/konutKit';
 import * as K from '@/lib/tarih3d/kit';
 import { aradaPoz, konumdanPoz, offsetFor, pozKonum, viewOffset, type Kutu, type Poz } from '@/lib/tarih3d/kamera';
+import { GEZ_SINIR, adimPoz, type GezEylem } from '@/lib/tarih3d/gezAdim';
 import type { CameraPreset, Label, SahneTanim } from '@/lib/tarih3d/sahne';
 import { SEVIYELER, yuzdelik, type Seviye } from './kalite';
 import type { Yuklenen } from './yukle';
@@ -46,6 +47,13 @@ export type MotorOpts = {
   reducedMotion: boolean;
   /** Elle döndürme, yakınlaştırma ve dokunarak seçme. Belgeselde kapalı: dokunma ve kaydırma sayfaya aittir. */
   interactive: boolean;
+  /**
+   * Gez kipi (Faz 8): harita gibi sürükleme. Tek parmak ve sol tuş kaydırır, iki parmak döndürür ve yaklaştırır,
+   * sağ tuş döndürür; kamera `GEZ_SINIR` içinde kalır.
+   */
+  gez?: boolean;
+  /** Kamera değişti (çizimden sonra; küçük harita için): hedef ve bakış yönü. */
+  onKamera?: (k: { x: number; z: number; bearing: number; dist: number }) => void;
   onPick?: (card: string | null) => void;
   onView?: (id: string | null) => void;
   /** GPU bağlamı kayboldu (sürücü sıfırlandı, bellek bitti): sayfa 2B yedeğe döner. */
@@ -296,6 +304,15 @@ export class Motor {
       c.maxPolarAngle = rad(84);
       c.screenSpacePanning = false;
       c.zoomToCursor = true;
+      if (opts.gez) {
+        c.mouseButtons = { LEFT: T.MOUSE.PAN, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.ROTATE };
+        c.touches = { ONE: T.TOUCH.PAN, TWO: T.TOUCH.DOLLY_ROTATE };
+        // pozlar sınırın içine kırpılır (sinirla); kontrolün sınırı biraz geniş: tam sınırdaki poz kırpılıp oynamasın
+        c.minDistance = GEZ_SINIR.minDist * 0.999;
+        c.maxDistance = GEZ_SINIR.maxDist * 1.001;
+        c.minPolarAngle = rad(90 - GEZ_SINIR.maxElev - 0.1);
+        c.maxPolarAngle = rad(90 - GEZ_SINIR.minElev + 0.1);
+      }
       c.addEventListener('start', () => {
         this.tween = null;
         this.active = true;
@@ -570,9 +587,12 @@ export class Motor {
     return this.controls?.target ?? this.target0;
   }
 
-  private loop = (now: number) => {
+  private loop = () => {
     this.raf = 0;
     if (!this.canDraw()) return;
+    // Saat performance.now(): kare zaman damgası GPU yetişemeyince ilerlemeyebilir (yazılımla çizen tarayıcıda
+    // görüldü); uçuşlar ve yıl geçişleri yine de süresinde biter. Uçuşun t0'ı da aynı saatten.
+    const now = performance.now();
     let more = false;
     if (this.reveal) {
       const r = this.reveal;
@@ -603,7 +623,9 @@ export class Motor {
       }
       more = true;
     } else if (this.controls) {
-      const moved = this.controls.update();
+      // OrbitControls uzaklık sınırına oturunca kayan nokta farkıyla her karede “değişti” der (14000 → 14000,000…2 →
+      // 14000); kamera gerçekten kımıldamadıysa çizim durur (yoksa sayfa durmadan çizer, telefonda pil gider)
+      const moved = this.controls.update() && this.kameraOynadi();
       if (moved) this.dirty = true;
       more = this.active || moved;
     }
@@ -611,9 +633,22 @@ export class Motor {
       this.clamp();
       this.draw(now);
       this.dirty = false;
+      if (this.opts.onKamera) {
+        const p = this.poz();
+        this.opts.onKamera({ x: p.x, z: p.z, bearing: p.bearing, dist: p.dist });
+      }
     }
     if (more || this.tween || this.measuring || this.reveal) this.raf = requestAnimationFrame(this.loop);
   };
+
+  private sonKamera = new T.Vector3(Number.NaN, 0, 0);
+  private sonHedef = new T.Vector3();
+  private kameraOynadi(): boolean {
+    const oynadi = Number.isNaN(this.sonKamera.x) || this.sonKamera.distanceToSquared(this.camera.position) > 1e-8 || this.sonHedef.distanceToSquared(this.target) > 1e-8;
+    this.sonKamera.copy(this.camera.position);
+    this.sonHedef.copy(this.target);
+    return oynadi;
+  }
 
   private clamp() {
     const t = this.target;
@@ -859,8 +894,16 @@ export class Motor {
   /** Poza hemen geç (ışınlanma; hareket azaltmada her geçiş böyle). */
   jumpTo(p: Poz) {
     this.tween = null;
-    this.applyPoz(p);
+    this.applyPoz(this.sinirla(p));
     this.kick();
+  }
+
+  /** Gez kipinde pozlar kameranın sınırları içinde kalır (uçuş bitince kontrol kamerayı sıçratmasın). */
+  private sinirla(p: Poz): Poz {
+    if (!this.opts.gez) return p;
+    const dist = Math.min(Math.max(p.dist, GEZ_SINIR.minDist), GEZ_SINIR.maxDist);
+    const elevation = Math.min(Math.max(p.elevation, GEZ_SINIR.minElev), GEZ_SINIR.maxElev);
+    return dist === p.dist && elevation === p.elevation ? p : { ...p, dist, elevation };
   }
 
   /** Poza uç: kesilebilir (yeni hedef gelirse bulunduğu yerden yeniden yönelir). */
@@ -871,7 +914,7 @@ export class Motor {
       done?.();
       return;
     }
-    this.tween = { from: this.poz(), to: p, t0: performance.now(), ms, done };
+    this.tween = { from: this.poz(), to: this.sinirla(p), t0: performance.now(), ms, done };
     this.kick();
   }
 
@@ -890,6 +933,15 @@ export class Motor {
     const a = this.camera.aspect || 1.6;
     const k = a < 1.25 ? (1.25 / a) ** 0.55 : 1;
     return Math.min(d * k, 19000);
+  }
+
+  /** Klavye ya da ekran düğmesiyle bir gezinme adımı (sürüklemenin karşılığı, WCAG 2.5.7). */
+  adim(e: GezEylem) {
+    if (this.measuring) return;
+    // süren uçuş varsa onun hedefinden devam: art arda basışlar birikir
+    const from = this.tween?.to ?? this.poz();
+    this.flyTo(adimPoz(from, e), 260);
+    this.opts.onView?.(null);
   }
 
   /** Bir yere uç (olay listesi): yön korunur, yarıçap kadraja girecek uzaklıktan, eğim makul aralıkta. */
