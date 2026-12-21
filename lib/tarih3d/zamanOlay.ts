@@ -87,7 +87,7 @@ export function zamanOlaylari(
     out.push({ yil: f.yil, tur: 'yangin', ad: f.ad, kart: `yangin:${f.id}`, yer: yerOf(f.lat, f.lon, Math.max(f.rx, f.rz)) });
   for (const y of YAPILAR) {
     if (y.sinif) continue;
-    const yer = yerOf(y.lat, y.lon, 160);
+    const yer = yerOf(y.lat, y.lon, y.yaricap ?? 160);
     y.haller.forEach((h, i) => {
       const prev = y.haller[i - 1];
       // biçimi çizilmeyen hâl (yok, yıkıldı) olay olarak kalır; kartı yapının o yıldaki kartı

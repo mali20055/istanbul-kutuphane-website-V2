@@ -314,7 +314,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   // --- simge yapılar: hâl başına uzak ayrıntılı kütle (yerel eksenlerde; motor yerine koyar)
   const yapilar: ZamanYapi[] = [];
   const alanlar: Alan[] = [];
-  const ALANSIZ = new Set(['galatakoprusu', 'kizkulesi']); // suda
+  const ALANSIZ = new Set(['galatakoprusu', 'kizkulesi', 'ataturkkoprusu', 'halicmetro', 'bogazicikoprusu', 'fsmkoprusu']); // suda (köprüler kıyıdan kıyıya)
   for (const y of YAPILAR) {
     const [x, z] = toXZ(y.lat, y.lon);
     const r = y.id === 'hipodrom' ? 60 : y.id === 'ayasofya' ? 30 : 10;

@@ -632,7 +632,7 @@ describe('Osmanlı bölümleri 3B (Faz 12, K-73)', () => {
       expect(y, id).not.toBeNull();
       expect(y!.lat > BOX.lat0 && y!.lat < BOX.lat1 && y!.lon > BOX.lon0 && y!.lon < BOX.lon1, id).toBe(true);
     }
-    expect(YAPILAR.length).toBe(26);
+    expect(YAPILAR.length).toBe(32); // Faz 12'de 26; Faz 13'te dört köprü ve iki gar
     // Eski Saray 1687'de yandı (kütle yok), 1866'da yerinde Harbiye binası
     const es = yapiAl('eskisaray')!;
     expect(halKutlesi(es, halAt(es, 1700))).toBeNull();
