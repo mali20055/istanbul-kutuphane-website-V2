@@ -290,3 +290,31 @@ Hitap "sen". Düğmeler fiil ("Kaydet", "Rafa ata", "Geri al").
 - Arka planda belirgin desen + üstünde metin
 - Rastgele dönen/zıplayan dekoratif öğeler
 - Bağlamsız "Bizans" klişeleri: her yerde haç, kartal, mozaik. Tema ima edilir, bağırılmaz
+
+## 14. `/tarih` 3B sahnesi: görünüm dili (K-59 … K-76)
+
+Belgesel sahnesi **hep koyu** (K-37). 3B maket bu sahnenin içinde durur; tema kuralları (§2, §13) ona da uyar.
+
+- **“Dersaadet maketi”** (K-60): 2B haritanın deri tonlu arazisi ve koyu denizi üstünde boyasız alçı konut; belgeli simge
+  yapılar kendi malzeme renginde; tek, sıcak, alçak güneş. Belirsizlik malzemeyle söylenir: belgeli = boyalı,
+  temsilî = alçı, bilinmeyen = hayalet + altın kontur. Ayrıntı kanıtı aşmaz: `temsilî` nesnede pencere, süs, yazı ya da
+  gerçekçi doku yok.
+- **Künye her sahnede** (“Canlandırma · yıl · kaynaklara dayalı maket”, gök hesaplıysa “gök hesap”, OSM varsa ODbL
+  atfı). Sahnenin ekran görüntüsü künyesiz alınamaz.
+- **Etiketler** DOM'da: koyu yarı saydam hap (%78), Cinzel büyük harf 12 px, alt satırı EB Garamond italik; işaretler
+  altın kenarlı. Anlatım metni sahnenin üstünde değil kendi bandında.
+- **Kanıt katmanı** (K-75): beş düzey hem renk hem desenle; renk körlüğünde ayrışır (en kötü komşu ΔE 12,7). Renkler
+  sahneye özel, sitenin token'larına girmez:
+
+  | Düzey | Renk | Desen | Nasıl kuruldu |
+  |---|---|---|---|
+  | Ayakta | `#F1D27A` altın | dolu | US (bulunan) |
+  | Belgeli | `#D76F0D` turuncu | dolu | USVs (kanıttan) |
+  | Güçlü tahmin | `#258ED8` mavi | tarama | USVs (kanıttan) |
+  | Temsilî | `#ACA8A8` gri | nokta | USVn (benzerlerinden) |
+  | Bilinmiyor | `#9D5285` mor | kafes, hayalet | kurulmadı |
+
+- **Telefonda** (≤ 640 px) sahne araç çubukları yalnız simge (44 px), lejant sahnenin kendi düğmelerini örtmez; Gez'de
+  lejant küçük haritanın solunda tek sütun.
+- **İmza anı tek:** XIII. bölümün minyatürü (K-73). Uçuşlar, yıl akışı ve canlılık imza sayılmaz, süs gibi de
+  kullanılmaz.
