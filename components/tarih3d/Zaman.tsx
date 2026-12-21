@@ -5,7 +5,7 @@
 // 3B'nin metin ikizi (3B açılmazsa da okunur).
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Gauge, Pause, Play } from 'lucide-react';
+import { Bird, ChevronLeft, ChevronRight, Gauge, Pause, Play } from 'lucide-react';
 import { HAL_KAYNAKLARI } from '@/lib/tarih3d/haller';
 import { kiyiDurumu, sonrakiDurak, tarihYaz, type Kiyilar } from '@/lib/tarih3d/katmanlar';
 import { SAHNE_1453 } from '@/lib/tarih3d/sahne1453';
@@ -14,6 +14,7 @@ import { ZAMAN_ILK, ZAMAN_KAMERALARI, ZAMAN_KAYNAKLARI, ZAMAN_SON, donemAt, geci
 import { OLAY_TURU_ADI, sonOlay, zamanKarti, zamanOlaylari, type Olay } from '@/lib/tarih3d/zamanOlay';
 import { SEVIYELER, SEVIYE_ADI, SEVIYE_IPUCU, SEVIYE_SIRASI, isSeviye, okuSeviye, tahminEt, yazSeviye, type Seviye } from './kalite';
 import type { Motor, MotorBilgi, OlcumSonucu } from './motor';
+import type { CanlilikBilgi } from './canlilik';
 import type { ZamanOlcum, ZamanSahne } from './zamanSahne';
 import { KaynakKarti, Lejant } from './parcalar';
 import './tarih3d.css';
@@ -70,6 +71,8 @@ export function Zaman() {
   const [yuk, setYuk] = useState<{ ms: number; worker: boolean; build: number; evler: number } | null>(null);
   const [olcum, setOlcum] = useState<{ kare: OlcumSonucu; yil: ZamanOlcum } | null>(null);
   const [olcuyor, setOlcuyor] = useState(false);
+  const [canli, setCanli] = useState(true);
+  const [canliB, setCanliB] = useState<CanlilikBilgi | null>(null);
   const [not, setNot] = useState('');
 
   // kıyı parçaları: olay listesi ve kıyı durumu için (3B açılmasa da)
@@ -134,7 +137,13 @@ export function Zaman() {
         setEv(z.canliEv());
         setYuk({ ms: data.ms, worker: data.worker, build: Math.round(performance.now() - t0), evler: z.toplamEv });
         setDurum({ phase: 'hazir' });
-        requestAnimationFrame(() => requestAnimationFrame(() => alive && m && setBilgi(m.info())));
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            if (!alive || !m || !z) return;
+            setBilgi(m.info());
+            setCanliB(z.canliBilgi());
+          }),
+        );
       } catch (e) {
         console.warn('Zaman maketi açılamadı:', e);
         if (alive) setDurum({ phase: 'hata', why: e instanceof Error ? e.message : String(e) });
@@ -245,11 +254,13 @@ export function Zaman() {
     z.setYil(ZAMAN_ILK);
     goster(ZAMAN_ILK);
     z.olcumSifirla();
+    z.canliOlcumSifirla();
     void z.git(ZAMAN_SON, 10000, goster);
     m.measure(10, (r) => {
       setOlcum({ kare: r, yil: z.olcum() });
       setOlcuyor(false);
       setBilgi(m.info());
+      setCanliB(z.canliBilgi());
     });
   }, [durdur, goster]);
 
@@ -261,7 +272,16 @@ export function Zaman() {
     setBilgi(null);
     setNot('');
     setOlcum(null);
+    setCanliB(null);
+    setCanli(true);
     setSeviye(s);
+  };
+
+  const canliDegistir = () => {
+    const on = !canli;
+    setCanli(on);
+    sahne.current?.setCanli(on);
+    setCanliB(sahne.current?.canliBilgi() ?? null);
   };
 
   const olaylar = useMemo(() => zamanOlaylari(kiyilar?.parcalar ?? []), [kiyilar]);
@@ -303,6 +323,10 @@ export function Zaman() {
         </header>
 
         <div className="t3-tools">
+          <button type="button" className="t3-btn" aria-pressed={canli} disabled={!hazir} onClick={canliDegistir} title="Gemiler, martılar, insanlar ve duman (temsilî)">
+            <Bird aria-hidden className="h-4 w-4" />
+            <span>Canlılık</span>
+          </button>
           <button type="button" className="t3-btn" aria-pressed={panel} aria-controls="t3-olcum" onClick={() => setPanel((v) => !v)}>
             <Gauge aria-hidden className="h-4 w-4" />
             <span>Ölçüm</span>
@@ -348,6 +372,18 @@ export function Zaman() {
                     <dt>Ev</dt>
                     <dd>
                       {SAYI.format(ev)} <small>(bütün dönemler {SAYI.format(yuk.evler)})</small>
+                    </dd>
+                  </>
+                ) : null}
+                {canliB && canli ? (
+                  <>
+                    <dt>Canlılık</dt>
+                    <dd>
+                      {SAYI.format(canliB.gemi)} gemi · {SAYI.format(canliB.kus)} martı · {SAYI.format(canliB.insan)} kişi · {SAYI.format(canliB.duman)} duman
+                      <br />
+                      <small>
+                        {SAYI.format(canliB.cagri)} çağrı · {SAYI.format(canliB.ucgen)} üçgen · CPU p95 {ms(canliB.cpuP95)} ms
+                      </small>
                     </dd>
                   </>
                 ) : null}

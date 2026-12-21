@@ -81,11 +81,12 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
     if (!el) return;
     let alive = true;
     let m: Motor | null = null;
+    let canli: { birak(): void } | null = null;
     (async () => {
       try {
         const sahne = sahneAl(sahneId);
         const seviye = okuSeviye() ?? tahminEt();
-        const [{ yukle }, { Motor }] = await Promise.all([import('./yukle'), import('./motor')]);
+        const [{ yukle }, { Motor }, { Canlilik }] = await Promise.all([import('./yukle'), import('./motor'), import('./canlilik')]);
         const data = await yukle(sahne, SEVIYELER[seviye].density);
         if (!alive) return;
         m = await Motor.create({
@@ -107,6 +108,24 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
           m.dispose();
           return;
         }
+        // Canlılık (Faz 9, K-70): Boğaz'da ve Marmara'da kayıklar ve kürekli gemiler, ordugâhta ocak dumanları,
+        // kıyıda martılar. Haliç yolu yok: ağzında zincir var. Hepsi temsilî; hareket azaltmada donar.
+        const ocaklar: [number, number, number][] = [];
+        const t = data.city.tents;
+        const adim = Math.max(1, Math.ceil(t.length / 8 / (seviye === 'hafif' ? 12 : 36))) * 8;
+        for (let i = 0; i < t.length; i += adim) ocaklar.push([t[i], t[i + 1], t[i + 2]]);
+        const c = new Canlilik({
+          motor: m,
+          seviye,
+          azalt: reduced,
+          hf: data.hf,
+          stride: SEVIYELER[seviye].stride,
+          yollar: ['bogaz', 'marmara', 'acik'],
+          turler: ['kayik', 'kurekli'],
+          ocaklar,
+        });
+        c.setYil(1453);
+        canli = c;
         m.setVisible(false);
         labelEls.current.forEach((e, k) => m!.setLabelEl(k, e));
         motor.current = m;
@@ -119,6 +138,7 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
     return () => {
       alive = false;
       motor.current = null;
+      canli?.birak();
       m?.dispose();
     };
     // Hareket azaltma ayarı değişirse motor baştan kurulur

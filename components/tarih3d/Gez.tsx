@@ -409,7 +409,7 @@ export function Gez({ onClose, onJump }: Props) {
             </>
           )}
         </div>
-        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler temsilî. Yapıya dokununca kaynak kartı açılır.</p>
+        <p className="gz-kucuk gz-kunye">Maket kaynaklara dayalı bir canlandırma; evler, gemiler, insanlar ve martılar temsilî. Yapıya dokununca kaynak kartı açılır.</p>
       </aside>
 
       <div ref={alt} className="gz-alt" data-kumanda={kumanda || undefined} hidden={durum.phase === 'hata'}>

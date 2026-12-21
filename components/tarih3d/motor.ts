@@ -276,6 +276,8 @@ export class Motor {
   private lastStats = { triangles: 0, drawCalls: 0 };
   /** Her karede çağrılan canlandırmalar (zaman sahnesi): true dönerse kare çizilir ve döngü sürer. */
   private animlar = new Set<(now: number) => boolean>();
+  /** Sürekli canlılık (Faz 9): döngü hep sürer, kare `aralik` ms'de bir istenir (kamera oynarken her kare). */
+  private canlilar = new Set<{ aralik: number; son: number; fn: (now: number) => void }>();
   onDprDrop?: (dpr: number) => void;
 
   private constructor(
@@ -534,6 +536,20 @@ export class Motor {
     return () => this.animlar.delete(fn);
   }
 
+  /**
+   * Sürekli canlandırma ekle (Faz 9, canlılık): `fps` sınırıyla kare ister; kamera ya da başka bir canlandırma kareyi
+   * zaten çizecekse o karede de çağrılır. Sahne görünmezken ya da sekme gizliyken döngü durur. Geri dönen işlev kaldırır.
+   */
+  canliEkle(fps: number, fn: (now: number) => void): () => void {
+    // 60 Hz ekranda 30 fps: iki karede bir (aralık bir kareden biraz kısa ki titreme olmasın)
+    const c = { aralik: Math.max(0, 1000 / fps - 4), son: 0, fn };
+    this.canlilar.add(c);
+    this.kick();
+    return () => {
+      this.canlilar.delete(c);
+    };
+  }
+
   /** Sahneyi bırak: bütün geometri, malzeme ve dokular serbest (bellek başa döner). Oda kalır. */
   kaldir() {
     const k = this.kurulu;
@@ -628,6 +644,14 @@ export class Motor {
       const moved = this.controls.update() && this.kameraOynadi();
       if (moved) this.dirty = true;
       more = this.active || moved;
+    }
+    for (const c of this.canlilar) {
+      more = true;
+      if (this.dirty || now - c.son >= c.aralik) {
+        c.son = now;
+        c.fn(now);
+        this.dirty = true;
+      }
     }
     if (this.dirty) {
       this.clamp();
@@ -1101,6 +1125,8 @@ export class Motor {
     if (this.disposed) return;
     this.kaldir();
     this.disposed = true;
+    this.canlilar.clear();
+    this.animlar.clear();
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.ro.disconnect();

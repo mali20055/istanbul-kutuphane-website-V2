@@ -327,7 +327,7 @@ export function otag(): BufferGeometry {
 }
 
 /** Kadırga (kürekli savaş gemisi): uzun, alçak gövde; tek direk, Latin yelkeni. Temsilî. */
-export function kadirga(sail = true): BufferGeometry {
+export function kadirga(sail = true, kurek = 0): BufferGeometry {
   const L = 38;
   const B = 5;
   const hull = new Shape();
@@ -356,8 +356,93 @@ export function kadirga(sail = true): BufferGeometry {
     sg2.rotateY(Math.PI);
     parts.push(place(sg, 2, 4, 0.15), place(sg2, 2, 4, -0.15));
   }
+  // kürekler (Faz 9): bordadan suya eğik; uzak planda yarısı
+  if (kurek > 0) parts.push(kurekler(-L / 2 + 6, L / 2 - 8, B, uzakta() ? Math.ceil(kurek / 2) : kurek, 7, 1.4));
   return merge(parts);
 }
+
+/**
+ * Kürek dizisi: iki yanda `n`'er kürek, `x0`–`x1` arasında, bordadan (`B/2`) dışa ve aşağı, uçları su yüzüne (y 0)
+ * değer. Canlılık katmanı uçları köşe gölgelendiricide indirip kaldırır (uç: bordadan uzaklık > `B/2`).
+ */
+export function kurekler(x0: number, x1: number, B: number, n: number, boy: number, y0: number): BufferGeometry {
+  const parts: BufferGeometry[] = [];
+  const egim = Math.asin(Math.min(0.9, (y0 + 0.1) / boy));
+  for (const yan of [-1, 1])
+    for (let i = 0; i < n; i++) {
+      const g = new BoxGeometry(0.16, 0.12, boy);
+      g.translate(0, 0, boy / 2);
+      g.rotateX(egim); // uç aşağı
+      if (yan < 0) g.rotateY(Math.PI);
+      g.translate(x0 + ((x1 - x0) * (i + 0.5)) / n, y0, (yan * B) / 2);
+      parts.push(part(g, M.ahsap));
+    }
+  return merge(parts);
+}
+
+/** Kayık (Faz 9): sivri iki uçlu, alçak bordalı küçük tekne, bir kürekçi ve iki kürek. ~8 m. Temsilî. */
+export function kayik(): BufferGeometry {
+  const L = 8;
+  const B = 1.6;
+  const s = new Shape();
+  s.moveTo(-L / 2, 0);
+  s.lineTo(-L / 2 + 2, -B / 2);
+  s.lineTo(L / 2 - 2.2, -B / 2);
+  s.lineTo(L / 2, 0);
+  s.lineTo(L / 2 - 2.2, B / 2);
+  s.lineTo(-L / 2 + 2, B / 2);
+  s.lineTo(-L / 2, 0);
+  const deck = new ShapeGeometry(s);
+  deck.rotateX(-Math.PI / 2);
+  deck.translate(0, 0.55, 0);
+  return merge([
+    part(deck, M.govde),
+    place(box(L - 3.6, 0.55, B - 0.3, M.govde), -0.1, 0, 0),
+    place(box(0.45, 0.85, 0.5, M.cadir), -0.4, 0.55, 0), // kürekçi
+    kurekler(-0.1, 0.1, B, 1, 3, 0.65),
+  ]);
+}
+
+/**
+ * Vapur (Faz 9): uzun gövde, iki katlı üst yapı, ince uzun baca, bir direk. `carkli`: yandan çarklı (çark
+ * kutuları iki yanda). Ölçüler Şirket-i Hayriye vapurlarının genel oranından (~50–60 m); temsilî.
+ */
+export function vapur(carkli: boolean): BufferGeometry {
+  const L = carkli ? 50 : 58;
+  const B = 8;
+  const h = new Shape();
+  h.moveTo(-L / 2, -B / 2 + 1);
+  h.lineTo(-L / 2 + 1.5, -B / 2);
+  h.lineTo(L / 2 - 8, -B / 2);
+  h.lineTo(L / 2, 0);
+  h.lineTo(L / 2 - 8, B / 2);
+  h.lineTo(-L / 2 + 1.5, B / 2);
+  h.lineTo(-L / 2, B / 2 - 1);
+  h.lineTo(-L / 2, -B / 2 + 1);
+  const deck = new ShapeGeometry(h);
+  deck.rotateX(-Math.PI / 2);
+  deck.translate(0, 2.4, 0);
+  const [bx, by] = VAPUR_BACA[carkli ? 'carkli' : 'vapur'];
+  const parts: BufferGeometry[] = [
+    part(deck, M.govde),
+    place(box(L - 7, 2.4, B - 0.2, M.govde), -2.5, 0, 0),
+    place(box(L * 0.55, 2.6, B - 1.4, M.tas), -L * 0.05, 2.4, 0), // salon katı
+    place(box(L * 0.3, 1.9, B - 3, M.tas), -L * 0.08, 5, 0), // köprü üstü
+    place(prism(0.85, by - 5, 8, M.kursun), bx, 5, 0), // baca
+    place(prism(0.16, 11, 5, M.ahsap), L / 2 - 11, 2.4, 0), // direk
+  ];
+  if (carkli)
+    for (const yan of [-1, 1]) {
+      const c = new CylinderGeometry(2.8, 2.8, 1.4, dilim(10), 1, false, 0, Math.PI);
+      c.rotateX(Math.PI / 2); // eksen z (enine)
+      c.rotateZ(Math.PI / 2); // yarım daire yukarıda
+      parts.push(place(part(c, M.govde), 0, 1.6, yan * (B / 2 + 0.6)));
+    }
+  return merge(parts);
+}
+
+/** Bacanın yerel konumu (x, tepe y): canlılıkta duman buradan çıkar. */
+export const VAPUR_BACA = { carkli: [0, 13.5], vapur: [-4, 13] } as const;
 
 /** Karaka (yuvarlak gemi): kısa, yüksek bordalı, baş ve kıçta kasaralar, iki direk, kare yelkenler. Temsilî. */
 export function karaka(): BufferGeometry {
