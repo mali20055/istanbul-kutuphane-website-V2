@@ -156,7 +156,7 @@ Uygulama içi ayar: Ayarlar → "Animasyonları azalt" (sistem ayarından bağı
   koymaz: son hâl doğrudan çizilir. Yeni bir tören eklerken aynı kalıp kullanılır; `useCeremony` `hydrated && play` döner.
 - Her imza an Chrome DevTools Performance'ta 4× CPU yavaşlatmada 60 fps'e yakın kalmalı. Faz 10'da ölçülür.
 
-## 8. `/tarih` 3B sahnesi (K-59 … K-76)
+## 8. `/tarih` 3B sahnesi (K-59 … K-79)
 
 Belgeselin arkasındaki maket, “Şehirde gez” ve zaman sayfası aynı motoru kullanır (`components/tarih3d/motor.ts`,
 three r187 `three/webgpu`, WebGL2 yedeği). K-37'nin (4) maddesi `/tarih` için K-59'la kalktı; aşağıdaki kurallar onun
@@ -172,6 +172,7 @@ yerini tutar. Sayfanın imza anı tektir: XIII. bölümdeki minyatür (K-73); 3B
 | Silüet ve minyatür | Kamera varınca yükseklik abartısı ve minyatür 1,8 sn'de açılır | Silüet 2B çizimde kalır; minyatür son hâliyle |
 | Kanıt katmanı (K) | 300 ms geçiş | Hemen |
 | Gök (Maket/Şafak/Öğle/Akşam/Gece) | Işık yumuşakça döner | Hemen |
+| Yakın plan (Yüksek, K-79) | Kesme: uzak kütle ile yakın plan aynı karede yer değiştirir (kütle aynı, yalnız ayrıntı gelir) | Aynı |
 
 Kurallar:
 
@@ -186,6 +187,8 @@ Kurallar:
   hemen kapatılır. Faz 15 ölçümü: dört dönem arasında üç tur gidip gelince tampon, doku ve render tamponu sayıları her
   durakta birebir aynı; 3B'siz bölüme dönünce sıfır (`docs/raporlar/tarih-3b-faz-15.md`).
 - **Gölgelendiriciler önceden derlenir** (`compileAsync`): sahne hazır olmadan görünmez, ilk karede takılma olmaz.
+- **Ağır iş ana iş parçacığında değil:** şehir, bugünkü binalar ve yakın plan kütleleri işçide (Worker) kurulur;
+  kamera kayarken uzun görev olmaz. Yakın planın seçimi kare başına ~0,001 ms; 700 m'de açılır, 850 m'de kapanır.
 - **Anlatım DOM'da.** Sahne `aria-hidden`; her bilginin ekran okuyucu eşdeğeri var (kanıt listesi, Gez'deki yer listesi).
 - 3B açılmazsa, GPU bağlamı kaybolursa ya da hareket azaltma/Hafif'te silüet anıysa altta duran 2B harita ve silüet
   görünür; sayfa asla boş kalmaz.

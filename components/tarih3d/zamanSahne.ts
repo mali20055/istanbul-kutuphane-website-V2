@@ -11,14 +11,15 @@ import { renkle, INST_STRIDE } from '@/lib/tarih3d/uret';
 import { konutGeo } from '@/lib/tarih3d/konutKit';
 import * as K from '@/lib/tarih3d/kit';
 import { KONUT_STILLERI, catiBoyu, duvarBoyu, nominal, type KonutTuru } from '@/lib/tarih3d/konut';
-import { KiyiMaske, type GeoArrays, type ZamanCikti } from '@/lib/tarih3d/zamanUret';
+import { KiyiMaske, type GeoArrays, type ZamanCikti, type ZamanYapi } from '@/lib/tarih3d/zamanUret';
+import { YAKIN_ONBELLEK, yakinAdayMi, yakinSec } from '@/lib/tarih3d/yakinPlan';
 import { COKME, SONSUZ, YUKSELME, ZAMAN_SAHNE, ayaktaSayisi, sayiAt, yanginGucu, yikimSirasi } from '@/lib/tarih3d/zaman';
 import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
 import { yuzdelik, SEVIYELER } from './kalite';
 import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
 import { Canlilik, type CanlilikBilgi } from './canlilik';
 import { pencereIsigi, pencereIsigiDunya } from './gokKubbe';
-import { bugunYukle, type BugunYuklenen, type ZamanYuklenen } from './yukle';
+import { bugunYukle, yakinKurucu, type BugunYuklenen, type YakinKurucu, type ZamanYuklenen } from './yukle';
 import { BUGUN_GECIS, BUGUN_SURE, ZEMIN_ADIM, izgaraBolgesi } from '@/lib/tarih3d/bugun';
 import type { OzelKurulum } from './motor';
 import { renkVec } from './motor';
@@ -237,6 +238,23 @@ export class ZamanSahne {
   private bugunAglar: T.Mesh[] = [];
   private bugunDurum: BugunBilgi = { durum: 'yok', bina: 0, ucgen: 0, bayt: 0, ms: 0, worker: false };
   private kurulum: OzelKurulum | null = null;
+  /**
+   * Yakın plan (Faz 18, K-79; yalnız Yüksek): adaylar birleşik katı ağdaki parçalardır (yuva = dizideki sıra + 1,
+   * `zyakin` niteliği). Yuvanın `yakinGizli` değeri 1 olunca uzak hâl gölgelendiricide büzülür, yakın plan ağı görünür.
+   */
+  private yakinlar: { parca: ZamanYapi; kanit: number }[] = [];
+  private yakinGizli: { array: number[] } | null = null;
+  private yakinAg = new Map<number, { mesh: T.Mesh; dolu: boolean; ucgen: number }>();
+  private yakinBekleyen = new Set<number>();
+  private yakinIstenen = new Set<number>();
+  private yakinAcik = new Set<number>();
+  /** Son gösterilenler sonda (bellekten bırakma sırası). */
+  private yakinSira: number[] = [];
+  private yakinMat: T.MeshLambertNodeMaterial | null = null;
+  private yakinBos: T.BufferGeometry | null = null;
+  private yakinGolge = false;
+  private yakinKur: YakinKurucu | null = null;
+  private yakinSil: (() => void) | null = null;
   /** Katman hazır olunca ya da kapanınca (sayfa ölçüm panelini tazeler). */
   onBugun: ((b: BugunBilgi) => void) | null = null;
   /** Evlerin toplamı ve şimdi sahnede olanlar (ölçüm paneli). */
@@ -257,6 +275,7 @@ export class ZamanSahne {
     const z = new ZamanSahne(motor, data, azalt);
     await motor.kurOzel(ZAMAN_SAHNE, data.hf, (k) => z.icerik(k, data));
     z.setYil(yil);
+    if (z.yakinlar.length) z.yakinSil = motor.ekleAnim(() => z.yakinGuncelle());
     return z;
   }
 
@@ -497,9 +516,25 @@ export class ZamanSahne {
     if (katiYapi.length) {
       const { geo, araliklar } = birlesik(katiYapi.map((y) => ({ geo: y.geo, yer: y })));
       halPos(geo, katiYapi, araliklar);
-      geo.setAttribute('zkanit', sabitNitelik(katiYapi.map((y) => [kanitNo(kartDuzeyi(yapiHalKarti(y.id, y.hal)))]), araliklar, 1));
+      const kanitlar = katiYapi.map((y) => kanitNo(kartDuzeyi(yapiHalKarti(y.id, y.hal))));
+      geo.setAttribute('zkanit', sabitNitelik(kanitlar.map((v) => [v]), araliklar, 1));
       const mat = new T.MeshLambertNodeMaterial();
       mat.positionNode = halKonum;
+      // yakın plan (Faz 18): adayın yuvası gizlenince uzak hâl merkezine büzülür (çizilmez, gölge de düşmez)
+      if (seviye === 'yuksek') {
+        const yuva = katiYapi.map((y, i) => (yakinAdayMi(y.id, y.hal) ? this.yakinlar.push({ parca: y, kanit: kanitlar[i] }) : 0));
+        if (this.yakinlar.length) {
+          geo.setAttribute('zyakin', sabitNitelik(yuva.map((v) => [v]), araliklar, 1));
+          const gizli = uniformArray(this.yakinlar.map(() => 0), 'float');
+          this.yakinGizli = gizli as unknown as { array: number[] };
+          const zy = attribute('zyakin', 'float');
+          const gz = (gizli as unknown as { element: (i: unknown) => ReturnType<typeof float> }).element(int(max(zy.sub(1), 0)));
+          const ks = hs.mul(float(1).sub(select(zy.greaterThan(0.5), gz, float(0))));
+          const kxz = select(ks.greaterThan(0.0001), float(1), float(0));
+          mat.positionNode = vec3(hm.x.add(positionLocal.x.sub(hm.x).mul(kxz)), hm.y.add(positionLocal.y.sub(hm.y).mul(ks)), hm.z.add(positionLocal.z.sub(hm.z).mul(kxz)));
+          this.yakinHazirla(k, golge);
+        }
+      }
       kanitla(mat, attribute('zkanit', 'float'), vertexColor().rgb, this.motor.kanit);
       const mesh = new T.Mesh(geo, mat);
       mesh.castShadow = mesh.receiveShadow = golge;
@@ -546,6 +581,124 @@ export class ZamanSahne {
     }
   }
 
+  /**
+   * Yakın plan ağlarının ortak malzemesi ve boş yer tutucu: tutucu sahne kurulurken gizli derlenir, ilk yakın plan
+   * gelince gölgelendirici hazırdır. Kütleler sahne boyunca açık kalan işçide kurulur.
+   */
+  private yakinHazirla(k: OzelKurulum, golge: boolean) {
+    const mat = new T.MeshLambertNodeMaterial();
+    kanitla(mat, attribute('zkanit', 'float'), vertexColor().rgb, this.motor.kanit);
+    const bos = new T.BufferGeometry();
+    for (const [ad, boy] of [['position', 3], ['normal', 3], ['color', 3], ['zkanit', 1]] as const) bos.setAttribute(ad, new T.BufferAttribute(new Float32Array(3 * boy), boy));
+    const tutucu = new T.Mesh(bos, mat);
+    tutucu.visible = false;
+    tutucu.castShadow = tutucu.receiveShadow = golge;
+    k.root.add(tutucu);
+    k.birak(mat, bos);
+    this.yakinMat = mat;
+    this.yakinBos = bos;
+    this.yakinGolge = golge;
+    this.yakinKur = yakinKurucu();
+  }
+
+  /** Kameraya ve yıla göre yakın planları aç/kapa; bir şey değiştiyse true (kare çizilir). Kare başına ucuz. */
+  private yakinGuncelle(): boolean {
+    if (this.olu || !this.yakinGizli || !Number.isFinite(this.yil)) return false;
+    const yerler = this.yakinlar.map(({ parca: p }) => ({ x: p.x, y: p.y, z: p.z, tam: halOlcegi(p, this.yil) >= 0.999 }));
+    const secilen = new Set(yakinSec(yerler, this.motor.camera.position, this.yakinIstenen));
+    this.yakinIstenen = secilen;
+    let degisti = false;
+    for (const i of [...this.yakinAcik])
+      if (!secilen.has(i)) {
+        this.yakinGoster(i, false);
+        degisti = true;
+      }
+    for (const i of secilen) {
+      const a = this.yakinAg.get(i);
+      if (a?.dolu) {
+        if (!this.yakinAcik.has(i)) {
+          this.yakinGoster(i, true);
+          degisti = true;
+        }
+      } else this.yakinIste(i);
+    }
+    if (degisti) this.golge();
+    return degisti;
+  }
+
+  private yakinGoster(i: number, acik: boolean) {
+    const a = this.yakinAg.get(i);
+    if (a) a.mesh.visible = acik;
+    this.yakinGizli!.array[i] = acik ? 1 : 0;
+    if (acik) {
+      this.yakinAcik.add(i);
+      this.yakinSira = [...this.yakinSira.filter((j) => j !== i), i];
+    } else this.yakinAcik.delete(i);
+  }
+
+  private yakinIste(i: number) {
+    const kur = this.yakinKur;
+    const k = this.kurulum;
+    if (!kur || !k || this.yakinBekleyen.has(i)) return;
+    this.yakinBekleyen.add(i);
+    const { parca: p, kanit } = this.yakinlar[i];
+    void kur.iste({ yapi: p.id.slice('yapi:'.length), hal: p.hal, look: p.look, dusus: p.dusus, by: p.y }).then((g) => {
+      this.yakinBekleyen.delete(i);
+      if (this.olu || !g) return;
+      const geo = geoOf(g);
+      const n = geo.getAttribute('position').count;
+      geo.setAttribute('zkanit', new T.BufferAttribute(new Float32Array(n).fill(kanit), 1));
+      geo.computeBoundingSphere();
+      let a = this.yakinAg.get(i);
+      if (a) a.mesh.geometry = geo;
+      else {
+        const mesh = new T.Mesh(geo, this.yakinMat!);
+        mesh.position.set(p.x, p.y, p.z);
+        mesh.rotation.y = p.ry;
+        mesh.castShadow = mesh.receiveShadow = this.yakinGolge;
+        mesh.visible = false;
+        mesh.name = `yakin:${p.id}`;
+        k.root.add(mesh);
+        k.secFn(mesh, () => (mesh.visible ? p.id : null));
+        a = { mesh, dolu: true, ucgen: 0 };
+        this.yakinAg.set(i, a);
+      }
+      a.dolu = true;
+      a.ucgen = (geo.index ? geo.index.count : n) / 3;
+      this.yakinBellek();
+      if (this.yakinGuncelle()) this.motor.kick();
+    });
+  }
+
+  /** Kurulmuş kütle `YAKIN_ONBELLEK`ten fazlaysa en eski gösterilen ve şimdi istenmeyen bırakılır (ağ kalır, boş). */
+  private yakinBellek() {
+    const dolular = [...this.yakinAg].filter(([, a]) => a.dolu).map(([i]) => i);
+    let fazla = dolular.length - YAKIN_ONBELLEK;
+    const sira = [...dolular].sort((x, y) => this.yakinSira.indexOf(x) - this.yakinSira.indexOf(y));
+    for (const i of sira) {
+      if (fazla <= 0) break;
+      if (this.yakinIstenen.has(i) || this.yakinAcik.has(i)) continue;
+      const a = this.yakinAg.get(i)!;
+      a.mesh.geometry.dispose();
+      a.mesh.geometry = this.yakinBos!;
+      a.dolu = false;
+      a.ucgen = 0;
+      fazla--;
+    }
+  }
+
+  /** Yakın plan durumu (ölçüm paneli ve denemeler): aday sayısı, açık yapılar, bellekteki kütle ve üçgen. */
+  yakinBilgi(): { aday: number; acik: string[]; dolu: number; ucgen: number } {
+    let dolu = 0;
+    let ucgen = 0;
+    for (const a of this.yakinAg.values())
+      if (a.dolu) {
+        dolu++;
+        if (a.mesh.visible) ucgen += a.ucgen;
+      }
+    return { aday: this.yakinlar.length, acik: [...this.yakinAcik].map((i) => `${this.yakinlar[i].parca.id}@${this.yakinlar[i].parca.from}`), dolu, ucgen };
+  }
+
   // ------------------------------------------------------------ yıl
 
   get yilNe(): number {
@@ -578,6 +731,7 @@ export class ZamanSahne {
 
     for (const iz of this.izler) iz.obj.visible = yil >= iz.from && yil <= iz.to;
     this.canli?.setYil(yil);
+    this.yakinGuncelle();
 
     const { yangin, guc } = yanginGucu(yil);
     if (yangin) {
@@ -849,5 +1003,14 @@ export class ZamanSahne {
     this.canli = null;
     if (this.golgeZaman) clearTimeout(this.golgeZaman);
     this.motor.isikKaris(0);
+    this.yakinSil?.();
+    this.yakinSil = null;
+    this.yakinKur?.birak();
+    this.yakinKur = null;
+    for (const a of this.yakinAg.values()) {
+      a.mesh.removeFromParent();
+      if (a.dolu) a.mesh.geometry.dispose();
+    }
+    this.yakinAg.clear();
   }
 }

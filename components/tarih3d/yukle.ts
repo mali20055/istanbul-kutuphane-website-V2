@@ -3,7 +3,8 @@
 import { Heightfield } from '@/lib/tarih3d/geo';
 import type { SahneTanim } from '@/lib/tarih3d/sahne';
 import type { Lines, UretInput, UretOutput } from '@/lib/tarih3d/uret';
-import type { ZamanCikti, ZamanGirdi } from '@/lib/tarih3d/zamanUret';
+import type { GeoArrays, ZamanCikti, ZamanGirdi } from '@/lib/tarih3d/zamanUret';
+import type { YakinIstek } from '@/lib/tarih3d/yakinPlan';
 import type { Kiyilar } from '@/lib/tarih3d/katmanlar';
 import { bugunDosyalari, cozIzgara, type BolgeIzgarasi, type BugunAlan, type BugunBolge, type BugunCikti, type BugunGirdi } from '@/lib/tarih3d/bugun';
 import type { Seviye } from './kalite';
@@ -265,4 +266,71 @@ export function bugunYukle(seviye: Seviye, hf: Heightfield, kiyilar: Kiyilar, al
     bugunler.set(anahtar, p);
   }
   return p;
+}
+
+// ---------------------------------------------------------------- yakın plan (Faz 18, K-79)
+
+export type YakinKurucu = { iste(i: YakinIstek): Promise<GeoArrays | null>; birak(): void };
+
+/**
+ * Yakın plan kütlelerini işçide kurar (her biri 15–25 ms; ana iş parçacığında kamera kayarken takılırdı). İşçi
+ * sahneyle açılır, sahneyle kapanır. İşçi kurulamazsa ya da hata verirse kütle ana iş parçacığında kurulur.
+ */
+export function yakinKurucu(): YakinKurucu {
+  let w: Worker | null = null;
+  let bozuk = false;
+  let kapali = false;
+  let no = 0;
+  const bekleyen = new Map<number, { ok: (g: GeoArrays | null) => void; hata: (e: Error) => void }>();
+  const anaIste = async (i: YakinIstek) => (await import('@/lib/tarih3d/yakinPlan')).yakinUret(i);
+  const coz = (e: Error) => {
+    for (const b of bekleyen.values()) b.hata(e);
+    bekleyen.clear();
+  };
+  const isci = (): Worker | null => {
+    if (w || bozuk || typeof Worker === 'undefined') return w;
+    try {
+      w = new Worker(new URL('../../lib/tarih3d/yakin.worker.ts', import.meta.url), { type: 'module' });
+    } catch {
+      bozuk = true;
+      return null;
+    }
+    w.onmessage = (e: MessageEvent<{ no: number; ok: true; geo: GeoArrays | null } | { no: number; ok: false; error: string }>) => {
+      const b = bekleyen.get(e.data.no);
+      if (!b) return;
+      bekleyen.delete(e.data.no);
+      if (e.data.ok) b.ok(e.data.geo);
+      else b.hata(new Error(e.data.error));
+    };
+    w.onerror = (e) => {
+      bozuk = true;
+      w?.terminate();
+      w = null;
+      coz(new Error(e.message || 'işçi hatası'));
+    };
+    return w;
+  };
+  return {
+    async iste(i) {
+      if (kapali) return null;
+      const ww = isci();
+      if (!ww) return anaIste(i);
+      const n = ++no;
+      try {
+        return await new Promise<GeoArrays | null>((ok, hata) => {
+          bekleyen.set(n, { ok, hata });
+          ww.postMessage({ ...i, no: n });
+        });
+      } catch {
+        return kapali ? null : anaIste(i);
+      }
+    },
+    birak() {
+      kapali = true;
+      w?.terminate();
+      w = null;
+      for (const b of bekleyen.values()) b.ok(null);
+      bekleyen.clear();
+    },
+  };
 }

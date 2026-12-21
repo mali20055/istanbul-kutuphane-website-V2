@@ -58,7 +58,7 @@ fazlardan sonra özellikle senin bakıp karar vermen gerekir. Süreler kabaca, b
 |---|---|---|---|
 | **16** | Aynı şehirden sinematik uçuş videoları (Blender) | Film kalitesinde kısa geçişler | 5–7 gün · kiralık bilgisayar ~10–50 $ (önce sorulur) |
 | **17** | Videoların kaydırmayla akıcı oynaması | Kaydırdıkça ileri-geri akan uçuşlar | 4–6 gün |
-| **18** ⛳ 🟡 | Birkaç önemli yapıya yakın plan ayrıntı | Ayasofya'ya yaklaşınca zengin ayrıntı · (a) kendi modellerimiz yapıldı: 5 yapı, pencere ve alem, kanıt sınırlı, vitrinde (K-79); (b), (c) para ister | 10–15 gün |
+| **18** ⛳ 🟡 | Birkaç önemli yapıya yakın plan ayrıntı | Ayasofya'ya yaklaşınca zengin ayrıntı · (a) kendi modellerimiz yapıldı: 5 yapı, pencere ve alem, kanıt sınırlı, vitrinde ve Yüksek'te şehirde yaklaşınca (K-79); (b), (c) para ister | 10–15 gün |
 
 ### C — Yapay zekâ sahneleri (yalnız sen istersen; şimdilik planda bekliyor)
 
