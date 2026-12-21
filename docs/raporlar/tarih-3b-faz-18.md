@@ -121,8 +121,14 @@ dinledim: yakın plan işçisi kendi kodunu değil, **zaman şehri işçisinin**
     binalar `ok, out`.
   - Birim testi `tests/unit/sw-isci.test.ts` (3 test): işçi başlatıcısı önbellekten verilmez; sıradan statik dosya yine
     önbellekten; etkinleşince yalnız işçi başlatıcıları silinir. Düzeltme geri alınınca iki test kırılıyor.
-  - Eski servis çalışanlı gerçek bir tarayıcı profiliyle canlıda hata yeniden üretildi, yeni sürüme geçiş
-    yayından sonra aynı profille sınandı (aşağıda).
+  - Canlıda, kalıcı bir tarayıcı profiliyle iki aşama:
+
+    | Aşama | Servis çalışanı | Saklı işçi başlatıcısı | Yakın plan işçisinin yanıtı |
+    |---|---|---|---|
+    | Yayından önce (#49) | `8133ad04` | 1 | `ok, error` (`kara_ic`): zaman şehrinin kodu |
+    | Yayından sonra (#50), aynı profil | `e08c877a` (açılışta devrede) | 0 (silindi) | `no, ok, geo` (196 bin köşe) |
+
+    Süleymaniye canlıda Gez'de yakın planda (pencere sıraları, alemler, avlu kubbeleri). Konsolda hata yok.
 - **Ziyaretçide:** sayfa açılışta bekleyen yeni servis çalışanını ilk dakika içinde sessizce devreye alır
   (`PwaClient`). Yani düzeltme bir sonraki ziyarette gelir. O ana kadar yakın plan ana iş parçacığında kurulur.
 
