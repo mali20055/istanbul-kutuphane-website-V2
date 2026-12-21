@@ -5,6 +5,9 @@ import { ayrintiyla, M } from '@/lib/tarih3d/kit';
 import { DOKU_DONEMLERI, KONUT_KAYNAKLARI, KONUT_STILLERI, KONUT_TURLERI, dokuDonemi, nominal, turSec, type KonutTuru } from '@/lib/tarih3d/konut';
 import { dokuKutlesi, konutGeo, konutTepe } from '@/lib/tarih3d/konutKit';
 import { DOKU_STRIDE, dokuUret, sat, type DokuGirdi } from '@/lib/tarih3d/doku';
+import { lookOf } from '@/lib/tarih3d/kanit';
+import { HAL_KAYNAKLARI, SINIFLAR, YAPILAR, halKarti, halKutlesi, yapiAl } from '@/lib/tarih3d/haller';
+import { mahalleKutlesi } from '@/lib/tarih3d/siniflar';
 
 const tri = (g: BufferGeometry) => g.attributes.position.count / 3;
 const kanallar = (g: BufferGeometry) => new Set(Array.from(g.attributes.mat.array as Float32Array));
@@ -225,5 +228,95 @@ describe('mahalle dokusu', () => {
     console.info(`[doku] 50k: ${o.sayi} ev, ${o.sokakSayisi} sokak, ${(o.sokakBoyu / 1000).toFixed(0)} km, ${o.ms} ms (${o.asamalar.join(' + ')})`);
     expect(o.sayi).toBe(50000);
     expect(o.ms).toBeLessThan(2000);
+  });
+});
+
+describe('sınıf örnekleri (vitrin: sıradan ev, mahalle dokusu)', () => {
+  const ucgen = (g: BufferGeometry) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+  const matVar = (g: BufferGeometry, m: number) => Array.from(g.attributes.mat.array as ArrayLike<number>).includes(m);
+
+  test('simge yapılardan ayrı: şehirde yerleşmez, kimlikler çakışmaz, yapiAl ikisini de bulur', () => {
+    expect(YAPILAR.length).toBe(17);
+    expect(YAPILAR.some((y) => y.sinif)).toBe(false);
+    const ids = [...YAPILAR, ...SINIFLAR].map((y) => y.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const y of SINIFLAR) {
+      expect(y.sinif).toBe(true);
+      expect(yapiAl(y.id)).toBe(y);
+      for (let i = 1; i < y.haller.length; i++) expect(y.haller[i].yil).toBeGreaterThan(y.haller[i - 1].yil);
+    }
+  });
+
+  test('her dönemin sınıf kartı var, kaynakları tanımlı', () => {
+    for (const y of SINIFLAR)
+      y.haller.forEach((h, i) => {
+        const c = halKarti(y, i);
+        expect(c.isClass, c.id).toBe(true);
+        expect(c.origin.method).toBe('kuralla');
+        expect(c.summary.length, c.id).toBeGreaterThan(20);
+        for (const cl of c.claims) for (const s of cl.sources) expect(HAL_KAYNAKLARI[s], `${c.id}: ${s}`).toBeDefined();
+        expect(h.uret, c.id).toBeDefined();
+      });
+  });
+
+  test('istenen iki doku: 1453 Bizans, 1559 erken Osmanlı', () => {
+    const m = yapiAl('mahalle')!;
+    expect(m.haller.map((h) => h.yil)).toEqual(expect.arrayContaining([1453, 1559]));
+    // 1453 hâli kuşatma günlerinin Bizans dokusu (şehir sahnesiyle aynı); 1559 o yılın dönemi
+    const tur = (id: string) => Object.keys(mahalleKutlesi(DOKU_DONEMLERI.find((d) => d.id === id)!).sonuc.evler);
+    expect(dokuDonemi(1559).id).toBe('erken-osmanli');
+    expect(tur('bizans').every((t) => t.startsWith('bizans'))).toBe(true);
+    expect(tur('erken-osmanli')).toContain('osmanli-tek');
+    expect(tur('erken-osmanli').some((t) => t === 'osmanli-iki' || t === 'osmanli-uc')).toBe(false);
+  });
+
+  test('sıklık dönemle artar: 1453 mahallesinde 1750’dekinden az ev', () => {
+    const say = (id: string) => mahalleKutlesi(DOKU_DONEMLERI.find((d) => d.id === id)!).sonuc.sayi;
+    const b = say('bizans');
+    const o = say('osmanli-18');
+    console.info(`[sınıf] mahalle evleri: 1453 ${b}, 1559 ${say('erken-osmanli')}, 1750 ${o}, 1880 ${say('osmanli-19')}, 1960 ${say('cumhuriyet')}`);
+    expect(b).toBeGreaterThan(40);
+    expect(o).toBeGreaterThan(b * 1.5);
+  });
+
+  test('üçgen bütçesi: yakın ≤ 40.000, uzak ≤ 15.000; uzakta pencere yok', () => {
+    for (const y of SINIFLAR)
+      y.haller.forEach((h, i) => {
+        const k = `${y.id}@${h.yil}`;
+        const yakin = halKutlesi(y, i, 'yakin')!;
+        const uzak = halKutlesi(y, i, 'uzak')!;
+        expect(ucgen(yakin), k).toBeLessThanOrEqual(40000);
+        expect(ucgen(uzak), k).toBeLessThanOrEqual(15000);
+        expect(ucgen(uzak), k).toBeLessThanOrEqual(ucgen(yakin));
+        expect(matVar(uzak, M.pencere), `${k}: uzakta pencere`).toBe(false);
+        yakin.dispose();
+        uzak.dispose();
+      });
+  });
+
+  test('dürüstlük: temsilî sıra alçı ve penceresiz; 18. yüzyıl sırası boyalı ve pencereli', () => {
+    const ev = yapiAl('sirada-ev')!;
+    const i1453 = ev.haller.findIndex((h) => h.yil === 1453);
+    const i1750 = ev.haller.findIndex((h) => h.yil === 1750);
+    expect(lookOf(halKarti(ev, i1453))).toBe('alci');
+    expect(matVar(halKutlesi(ev, i1453, 'yakin')!, M.pencere)).toBe(false);
+    expect(lookOf(halKarti(ev, i1750))).toBe('boyali');
+    expect(matVar(halKutlesi(ev, i1750, 'yakin')!, M.pencere)).toBe(true);
+    // mahalle dokusunun sokak ağı kuralla: her dönemi temsilî (alçı)
+    const m = yapiAl('mahalle')!;
+    m.haller.forEach((_, i) => expect(lookOf(halKarti(m, i))).toBe('alci'));
+  });
+
+  test('sıra: evlerin önü aynı hizada (z = 0), çıkma ve saçak kadar taşar', () => {
+    const ev = yapiAl('sirada-ev')!;
+    ev.haller.forEach((h, i) => {
+      const g = halKutlesi(ev, i, 'yakin')!;
+      g.computeBoundingBox();
+      const b = g.boundingBox!;
+      expect(b.max.z, `${h.yil}`).toBeLessThan(2);
+      expect(b.max.z, `${h.yil}`).toBeGreaterThan(-0.5);
+      expect(b.min.z, `${h.yil}`).toBeGreaterThan(-20);
+      expect(b.max.x - b.min.x, `${h.yil}: sıra boyu`).toBeGreaterThan(18);
+    });
   });
 });
