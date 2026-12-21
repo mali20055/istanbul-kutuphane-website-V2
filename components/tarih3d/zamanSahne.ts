@@ -12,7 +12,7 @@ import { konutGeo } from '@/lib/tarih3d/konutKit';
 import * as K from '@/lib/tarih3d/kit';
 import type { KonutTuru } from '@/lib/tarih3d/konut';
 import { KiyiMaske, type GeoArrays, type ZamanCikti } from '@/lib/tarih3d/zamanUret';
-import { COKME, SONSUZ, YUKSELME, ZAMAN_SAHNE, sayiAt, yanginGucu } from '@/lib/tarih3d/zaman';
+import { COKME, SONSUZ, YUKSELME, ZAMAN_SAHNE, ayaktaSayisi, sayiAt, yanginGucu, yikimSirasi } from '@/lib/tarih3d/zaman';
 import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
 import { yuzdelik, SEVIYELER } from './kalite';
 import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
@@ -166,7 +166,13 @@ function parcaBul(araliklar: number[], kose: number): number {
   return lo;
 }
 
-type EvAgi = { mesh: T.InstancedMesh; froms: Float32Array; yillar: Float32Array; ilk: number; son: number };
+/** Bir sıradaki örnekli ağ; `yillar` aynı sırada [yapım, yıkım]. */
+type EvSirasi = { mesh: T.InstancedMesh; yillar: Float32Array };
+/**
+ * Bir ev grubu iki sırada: `yapim` (yapım yılı artan, `froms`) ve `yikim` (yıkım yılı azalan, `yikimlar`, Faz 8).
+ * `etkin` o yıl çizilen sıra (yoksa grup görünmez).
+ */
+type EvAgi = { yapim: EvSirasi; yikim: EvSirasi; froms: Float32Array; yikimlar: Float32Array; ilk: number; etkin: EvSirasi | null };
 
 export type ZamanOlcum = { n: number; p50: number; p95: number; max: number };
 
@@ -284,7 +290,8 @@ export class ZamanSahne {
     const r = smoothstep(0, 1, clamp(yilU.sub(zy.x).div(YUKSELME), 0, 1));
     const c = clamp(yilU.sub(zy.y).div(COKME), 0, 1);
     const sy = r.mul(float(1).sub(c));
-    const sxz = select(c.lessThan(1), float(1).sub(c.mul(0.3)), float(0));
+    // yapılmamış ev (r = 0) taban izi bırakmaz: örnekler yıkım sırasında, ayakta olanlarla birlikte çizilebilir
+    const sxz = select(c.lessThan(1).and(r.greaterThan(0)), float(1).sub(c.mul(0.3)), float(0));
     const evMat = new T.MeshLambertNodeMaterial({ vertexColors: true });
     evMat.positionNode = vec3(zm.x.add(positionLocal.x.sub(zm.x).mul(sxz)), zm.y.add(positionLocal.y.sub(zm.y).mul(sy)), zm.z.add(positionLocal.z.sub(zm.z).mul(sxz)));
     // çökerken kararır (kül), yangın bandında kor gibi parlar
@@ -300,33 +307,55 @@ export class ZamanSahne {
         bazlar.set(g.tur, baz);
         birak(baz);
       }
+      // Grubun evleri iki sırada iki örnekli ağda: yapım sırası (Faz 7) ve yıkım sırası. Her yıl `count`'u küçük olan
+      // çizilir: biri henüz yapılmamışları, öteki çoktan çökmüşleri dizinin sonunda bırakır. Çizim çağrısı artmaz.
       const n = g.yillar.length / 2;
-      const geo = new T.BufferGeometry();
-      for (const [ad, at] of Object.entries(baz.attributes)) geo.setAttribute(ad, at);
-      if (baz.index) geo.setIndex(baz.index);
-      const merkez = new Float32Array(n * 3);
+      const { kartlar } = g;
+      const agKur = (sira: Uint32Array | null): EvSirasi => {
+        const geo = new T.BufferGeometry();
+        for (const [ad, at] of Object.entries(baz.attributes)) geo.setAttribute(ad, at);
+        if (baz.index) geo.setIndex(baz.index);
+        const dizi = sira ? new Float32Array(g.dizi.length) : g.dizi;
+        const yillar = sira ? new Float32Array(n * 2) : g.yillar;
+        const kart = sira ? new Uint8Array(n) : g.kart;
+        const merkez = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) {
+          const j = sira ? sira[i] : i;
+          if (sira) {
+            dizi.set(g.dizi.subarray(j * INST_STRIDE, (j + 1) * INST_STRIDE), i * INST_STRIDE);
+            yillar[i * 2] = g.yillar[j * 2];
+            yillar[i * 2 + 1] = g.yillar[j * 2 + 1];
+            kart[i] = g.kart[j];
+          }
+          merkez[i * 3] = g.dizi[j * INST_STRIDE];
+          merkez[i * 3 + 1] = g.dizi[j * INST_STRIDE + 1];
+          merkez[i * 3 + 2] = g.dizi[j * INST_STRIDE + 2];
+        }
+        geo.setAttribute('zyil', new T.InstancedBufferAttribute(yillar, 2));
+        geo.setAttribute('zmerkez', new T.InstancedBufferAttribute(merkez, 3));
+        const mesh = instanced(geo, evMat, dizi, (t) => 0.86 + t * 0.16);
+        mesh.castShadow = golge;
+        mesh.receiveShadow = golge;
+        mesh.visible = false;
+        root.add(mesh);
+        birak(geo, mesh);
+        secFn(mesh, (h) => {
+          const i = h.instanceId;
+          if (i === undefined) return null;
+          const y = this.yil;
+          return y >= yillar[i * 2] && y < yillar[i * 2 + 1] + COKME ? kartlar[kart[i]] : null;
+        });
+        return { mesh, yillar };
+      };
+      const yapim = agKur(null);
+      const yikim = agKur(yikimSirasi(g.yillar));
       const froms = new Float32Array(n);
+      const yikimlar = new Float32Array(n);
       for (let i = 0; i < n; i++) {
-        merkez[i * 3] = g.dizi[i * INST_STRIDE];
-        merkez[i * 3 + 1] = g.dizi[i * INST_STRIDE + 1];
-        merkez[i * 3 + 2] = g.dizi[i * INST_STRIDE + 2];
         froms[i] = g.yillar[i * 2];
+        yikimlar[i] = yikim.yillar[i * 2 + 1];
       }
-      geo.setAttribute('zyil', new T.InstancedBufferAttribute(g.yillar, 2));
-      geo.setAttribute('zmerkez', new T.InstancedBufferAttribute(merkez, 3));
-      const mesh = instanced(geo, evMat, g.dizi, (t) => 0.86 + t * 0.16);
-      mesh.castShadow = golge;
-      mesh.receiveShadow = golge;
-      root.add(mesh);
-      birak(geo, mesh);
-      const { yillar, kart, kartlar } = g;
-      secFn(mesh, (h) => {
-        const i = h.instanceId;
-        if (i === undefined) return null;
-        const y = this.yil;
-        return y >= yillar[i * 2] && y < yillar[i * 2 + 1] + COKME ? kartlar[kart[i]] : null;
-      });
-      this.evler.push({ mesh, froms, yillar: g.yillar, ilk: g.ilk, son: g.son });
+      this.evler.push({ yapim, yikim, froms, yikimlar, ilk: g.ilk, etkin: null });
     }
 
     // --- surlar: tek ağ; her hattın köşesinde yapım ve yıkım yılı, yükselirken duvar zemine iner
@@ -434,9 +463,13 @@ export class ZamanSahne {
     for (let i = 0; i < this.parcalar.length; i++) this.kara.array[i] = karaOrani(this.parcalar[i], yil);
 
     for (const g of this.evler) {
-      const vis = yil >= g.ilk && yil <= g.son + COKME;
-      g.mesh.visible = vis;
-      if (vis) g.mesh.count = sayiAt(g.froms, yil);
+      const nYapim = yil >= g.ilk ? sayiAt(g.froms, yil) : 0;
+      const nYikim = nYapim ? ayaktaSayisi(g.yikimlar, yil) : 0;
+      const etkin = !nYikim ? null : nYapim <= nYikim ? g.yapim : g.yikim;
+      if (etkin) etkin.mesh.count = etkin === g.yapim ? nYapim : nYikim;
+      g.yapim.mesh.visible = etkin === g.yapim;
+      g.yikim.mesh.visible = etkin === g.yikim;
+      g.etkin = etkin;
     }
 
     for (const iz of this.izler) iz.obj.visible = yil >= iz.from && yil <= iz.to;
@@ -538,16 +571,16 @@ export class ZamanSahne {
     const y = this.yil;
     let n = 0;
     for (const g of this.evler) {
-      if (!g.mesh.visible) continue;
-      const yl = g.yillar;
-      for (let i = 0; i < g.mesh.count; i++) if (y < yl[i * 2 + 1] + COKME) n++;
+      if (!g.etkin) continue;
+      const yl = g.etkin.yillar;
+      for (let i = 0; i < g.etkin.mesh.count; i++) if (y >= yl[i * 2] && y < yl[i * 2 + 1] + COKME) n++;
     }
     return n;
   }
 
   /** Görünen grup sayısı (çizim çağrısı tahmini için). */
   gorunenGrup(): number {
-    return this.evler.reduce((a, g) => a + (g.mesh.visible ? 1 : 0), 0);
+    return this.evler.reduce((a, g) => a + (g.etkin ? 1 : 0), 0);
   }
 
   birak() {

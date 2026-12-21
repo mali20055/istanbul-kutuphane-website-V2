@@ -80,10 +80,36 @@ const smooth = (x: number) => x * x * (3 - 2 * x);
 export function buyume(yil: number, from: number, to: number): { sy: number; sxz: number; karar: number } {
   const r = smooth(saturate((yil - from) / YUKSELME));
   const c = saturate((yil - to) / COKME);
-  return { sy: r * (1 - c), sxz: 1 - 0.3 * c, karar: saturate(c * 1.6) };
+  // yapılmamış (r = 0) ya da tümden çökmüş (c = 1) ev taban izi de bırakmaz: örnek çizilse bile görünmez
+  return { sy: r * (1 - c), sxz: r > 0 && c < 1 ? 1 - 0.3 * c : 0, karar: saturate(c * 1.6) };
 }
 
-/** Yapım yılına göre sıralı dizide yılı geçmeyen kaç ev var (ikili arama; `count` bu). */
+/**
+ * Bir ev grubunun çizim sırası (Faz 8): yıkım yılı büyükten küçüğe, eşitse yapım yılı küçükten büyüğe. Bu sırada bir
+ * yılda ayakta olan ya da çökmekte olan evler hep dizinin başındadır; `count` yalnız onları çizer. Yapım sırasında
+ * (`sayiAt`) yanmış evler de çizilirdi: 1880'de çizilen evin yarısına yakını çoktan çökmüştü.
+ */
+export function yikimSirasi(yillar: ArrayLike<number>): Uint32Array {
+  const n = yillar.length >> 1;
+  const sira = new Uint32Array(n);
+  for (let i = 0; i < n; i++) sira[i] = i;
+  sira.sort((a, b) => yillar[b * 2 + 1] - yillar[a * 2 + 1] || yillar[a * 2] - yillar[b * 2] || a - b);
+  return sira;
+}
+
+/** Yıkım yılına göre azalan dizide yılda hâlâ görünen (yıkılmamış ya da çökmekte olan) kaç ev var: `count` bu. */
+export function ayaktaSayisi(yikimAzalan: ArrayLike<number>, yil: number): number {
+  let lo = 0;
+  let hi = yikimAzalan.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (yil < yikimAzalan[mid] + COKME) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** Yapım yılına göre sıralı dizide yılı geçmeyen kaç ev var (ikili arama). */
 export function sayiAt(fromSirali: ArrayLike<number>, yil: number): number {
   let lo = 0;
   let hi = fromSirali.length;

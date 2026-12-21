@@ -159,6 +159,8 @@ export function Gez({ onClose, onJump }: Props) {
         }
         motor.current = m;
         sahne.current = z;
+        // yalnız geliştirmede: tarayıcı denemeleri çizim sayılarını okusun
+        if (process.env.NODE_ENV === 'development') Object.assign(window, { __gezMotor: m, __gezSahne: z });
         pinEls.current.forEach((b, k) => m!.setLabelEl(k, b));
         setDurum({ phase: 'hazir' });
       } catch (e) {
