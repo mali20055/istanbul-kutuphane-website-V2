@@ -45,11 +45,16 @@ export type ZamanGirdi = {
 
 export type GeoArrays = { position: Float32Array; normal: Float32Array; color: Float32Array; index: Uint32Array | null };
 
-/** Bir evrenin (ya da yangın sonrası yeniden kuruluşun) tek stildeki evleri; yapım yılına göre sıralı. */
+/**
+ * Bir kuşağın (yapım yılı yakın evreler ve yangın sonrası kuruluşlar) tek stildeki evleri; yapım yılına göre sıralı.
+ * Kuşaklar çizim çağrısını azaltır: bir yılda en çok iki üç kuşak ayakta.
+ */
 export type ZamanEvGrubu = {
-  evre: string;
-  sira: string;
+  kusak: number;
   tur: KonutTuru;
+  /** Grubun kartları (`evre:<id>`, `yangin:<id>`) ve her evin kartının sırası. */
+  kartlar: string[];
+  kart: Uint8Array;
   /** [x, y, z, ry, sx, sy, sz, ton] × n (uret.ts INST_STRIDE). */
   dizi: Float32Array;
   /** [yapım, yıkım] × n. */
@@ -170,6 +175,53 @@ export class KiyiMaske {
     const j = Math.floor(z / this.cell);
     return this.s.has(this.key(i, j)) || this.s.has(this.key(i + 1, j)) || this.s.has(this.key(i - 1, j)) || this.s.has(this.key(i, j + 1)) || this.s.has(this.key(i, j - 1));
   }
+}
+
+/** Kuşak sınırları (evrenin ya da yangının yılı): aynı kuşağın evleri aşağı yukarı birlikte yaşar. */
+export const KUSAKLAR = [-Infinity, 0, 600, 1000, 1300, 1500, 1650, 1800, 1900] as const;
+
+export function kusakOf(yil: number): number {
+  let k = 0;
+  for (let i = 0; i < KUSAKLAR.length; i++) if (yil >= KUSAKLAR[i]) k = i;
+  return k;
+}
+
+/** Mahalle merkezleri arası (m). */
+export const MAHALLE = 300;
+
+/**
+ * Evrenin büyük bölgesini eşit aralıklı mahallelere böler: doku her bölgeyi merkezden dışa doldurduğundan, büyük
+ * bölge az evle yalnız ortasında dolu kalır. Mahalleler bölgeye yayılır, ev sayısı merkezden uzaklaştıkça azalır;
+ * aralar bahçe ve bostan.
+ */
+export function mahallelere(
+  b: { x: number; z: number; r: number; n: number; aci: number; dusus: number },
+  icinde: (x: number, z: number) => boolean,
+  uygun: (x: number, z: number) => boolean,
+  tohum: number,
+  karisim: DokuBolge['karisim'],
+  seyreklik: number,
+): DokuBolge[] {
+  if (b.n < 1) return [];
+  const R = rng(tohum);
+  const yer: { x: number; z: number; w: number }[] = [];
+  const k = Math.ceil(b.r / MAHALLE) + 1;
+  for (let j = -k; j <= k; j++)
+    for (let i = -k; i <= k; i++) {
+      const x = b.x + (i + (j & 1) * 0.5) * MAHALLE + (R() - 0.5) * MAHALLE * 0.4;
+      const z = b.z + j * MAHALLE * 0.866 + (R() - 0.5) * MAHALLE * 0.4;
+      const d = Math.hypot(x - b.x, z - b.z) / b.r;
+      if (d > 1 || !icinde(x, z) || !uygun(x, z)) continue;
+      yer.push({ x, z, w: Math.max(0.1, 1 - 0.8 * b.dusus * d * d) });
+    }
+  if (!yer.length) return [{ x: b.x, z: b.z, r: b.r, n: b.n, aci: b.aci, karisim, dusus: b.dusus, icinde, seyreklik }];
+  const W = yer.reduce((a, m) => a + m.w, 0);
+  const out: DokuBolge[] = [];
+  for (const m of yer) {
+    const n = Math.round((b.n * m.w) / W);
+    if (n >= 1) out.push({ x: m.x, z: m.z, r: MAHALLE * 0.62, n, aci: b.aci + (R() - 0.5) * 50, karisim, dusus: 0.9, icinde, seyreklik });
+  }
+  return out;
 }
 
 /** Simge yapının alanı (döndürülmüş dikdörtgen) ve ayakta olduğu yıllar. */
@@ -306,12 +358,17 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   };
   const dens = input.density;
 
-  type Ev = { tur: KonutTuru; d: Float32Array; o: number; from: number; to: number };
-  const gruplar = new Map<string, { evre: string; sira: string; tur: KonutTuru; evler: Ev[] }>();
-  const ekle = (evre: string, sira: string, ev: Ev) => {
-    const k = `${evre}|${ev.tur}`;
+  type Ev = { tur: KonutTuru; d: Float32Array; o: number; from: number; to: number; kart?: number };
+  const gruplar = new Map<string, { kusak: number; tur: KonutTuru; kartlar: string[]; evler: Ev[] }>();
+  /** Evi kuşağının grubuna ekle; `kart` evrenin ya da yangının kartı, `yil` kuşağı belirler. */
+  const ekle = (kart: string, yil: number, ev: Ev) => {
+    const kusak = kusakOf(yil);
+    const k = `${kusak}|${ev.tur}`;
     let g = gruplar.get(k);
-    if (!g) gruplar.set(k, (g = { evre, sira, tur: ev.tur, evler: [] }));
+    if (!g) gruplar.set(k, (g = { kusak, tur: ev.tur, kartlar: [], evler: [] }));
+    let i = g.kartlar.indexOf(kart);
+    if (i < 0) i = g.kartlar.push(kart) - 1;
+    ev.kart = i;
     g.evler.push(ev);
   };
   const R = rng(1453);
@@ -347,9 +404,10 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
     };
 
     ev.forEach((e: Evre, k) => {
-      const bolgeler: DokuBolge[] = e.bolgeler.map((b) => {
+      const bolgeler: DokuBolge[] = e.bolgeler.flatMap((b, bi) => {
         const [x, z] = toXZ(b.lat, b.lon);
-        return { x, z, r: b.r, n: Math.round(b.n * dens), aci: b.aci, karisim: e.karisim, dusus: b.dusus ?? 0.7, icinde: sinirFn[b.sinir], seyreklik: e.seyreklik };
+        const bolge = { x, z, r: b.r, n: Math.round(b.n * dens), aci: b.aci, dusus: b.dusus ?? 0.7 };
+        return mahallelere(bolge, sinirFn[b.sinir], uygun, tohumOf(`${e.id}#${bi}`), e.karisim, e.seyreklik);
       });
       const doku = dokuUret({ tohum: tohumOf(e.id), bolgeler, uygun, taban, sokak: 4 });
       for (const [tur, d] of Object.entries(doku.evler) as [KonutTuru, Float32Array][])
@@ -364,7 +422,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
             dusen++;
             continue;
           }
-          ekle(e.id, s.id, { tur, d, o, from, to });
+          ekle(`evre:${e.id}`, e.yil, { tur, d, o, from, to });
           toplam++;
         }
     });
@@ -377,7 +435,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
       const icinde = (x: number, z: number) => bantta(y.f, y.m, x, z) && (s.id !== 'yarimada' || surIci.icinde(x, z));
       const doku = dokuUret({
         tohum: tohumOf(y.f.id),
-        bolgeler: [{ x: y.m[0], z: y.m[1], r: Math.max(y.f.rx, y.f.rz), n, aci: 25, karisim: y.f.karisim, dusus: 0, icinde, seyreklik: y.f.yeniden < 0.5 ? 0.6 : 0.1 }],
+        bolgeler: mahallelere({ x: y.m[0], z: y.m[1], r: Math.max(y.f.rx, y.f.rz), n, aci: 25, dusus: 0 }, icinde, uygun, tohumOf(`${y.f.id}#m`), y.f.karisim, y.f.yeniden < 0.5 ? 0.6 : 0.1),
         uygun,
         taban,
         sokak: 4,
@@ -398,7 +456,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
           to = yak(x, z, from, to, y.f.id);
           if (to !== null) to = alanUygula(x, z, from, to);
           if (to === null || to - from < 2) continue;
-          ekle(`yangin-${y.f.id}`, s.id, { tur, d, o, from, to });
+          ekle(`yangin:${y.f.id}`, y.f.yil, { tur, d, o, from, to });
           toplam++;
         }
       st[`yeniden_${y.f.id}`] = doku.sayi;
@@ -408,19 +466,21 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
   // gruplar: yapım yılına göre sırala, düz dizilere yaz
   const evler: ZamanEvGrubu[] = [];
   const turSira = Object.fromEntries(KONUT_TURLERI.map((t, i) => [t, i])) as Record<KonutTuru, number>;
-  for (const g of [...gruplar.values()].sort((a, b) => a.evre.localeCompare(b.evre) || turSira[a.tur] - turSira[b.tur])) {
+  for (const g of [...gruplar.values()].sort((a, b) => a.kusak - b.kusak || turSira[a.tur] - turSira[b.tur])) {
     g.evler.sort((a, b) => a.from - b.from);
     const n = g.evler.length;
     const dizi = new Float32Array(n * INST_STRIDE);
     const yillar = new Float32Array(n * 2);
+    const kart = new Uint8Array(n);
     let son = -Infinity;
     g.evler.forEach((e, i) => {
       dizi.set(e.d.subarray(e.o, e.o + INST_STRIDE), i * INST_STRIDE);
       yillar[i * 2] = e.from;
       yillar[i * 2 + 1] = e.to;
+      kart[i] = e.kart ?? 0;
       son = Math.max(son, e.to);
     });
-    evler.push({ evre: g.evre, sira: g.sira, tur: g.tur, dizi, yillar, ilk: yillar[0], son });
+    evler.push({ kusak: g.kusak, tur: g.tur, kartlar: g.kartlar, kart, dizi, yillar, ilk: yillar[0], son });
   }
   st.evler = toplam;
   st.yanan = yanan;
@@ -438,7 +498,7 @@ export function aktarilacaklar(c: ZamanCikti): Transferable[] {
     tr.push(g.position.buffer, g.normal.buffer, g.color.buffer);
     if (g.index) tr.push(g.index.buffer);
   };
-  for (const e of c.evler) tr.push(e.dizi.buffer, e.yillar.buffer);
+  for (const e of c.evler) tr.push(e.dizi.buffer, e.yillar.buffer, e.kart.buffer);
   for (const s of c.surlar) {
     geo(s.geo);
     tr.push(s.zemin.buffer);

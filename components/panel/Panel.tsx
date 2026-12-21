@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useMemo, useState, type ReactNode } from 'react';
-import { ArrowRight, Barcode, BookmarkPlus, BookPlus, Box, Castle, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, ImageOff, Landmark, Layers, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Barcode, BookmarkPlus, BookPlus, Box, Castle, ChartColumn, CheckCircle2, ClipboardCheck, CloudOff, DatabaseBackup, Download, FlaskConical, Globe, Hourglass, ImageOff, Landmark, Layers, Library, LogOut, Map as MapIcon, PlayCircle, RefreshCw, ScanBarcode, TriangleAlert } from 'lucide-react';
 import { useBooks, useShelves, useShelvesMap, booksStore } from '@/lib/books/store';
 import { useWishes, useWishStatus } from '@/lib/wishlist/store';
 import { publishNow, usePublishState } from '@/lib/books/public-sync';
@@ -158,6 +158,7 @@ export function Panel() {
         <Row href="/panel/tarih-3b" icon={<Landmark className="h-5 w-5" aria-hidden />} title="Şehrin maketi: 1453 (deneme)" desc="Tarih sayfasının 3B şehri için ilk deneme: surlar, Ayasofya, Galata, gemiler; telefonda ölçüp sonucu bildir" />
         <Row href="/panel/tarih-3b/vitrin" icon={<Castle className="h-5 w-5" aria-hidden />} title="Yapı vitrini (deneme)" desc="Ayasofya, Galata Kulesi, Süleymaniye ve başka simge yapılar: yıl kaydırıcısıyla dönem dönem hâlleri, her hâlin kaynağı" />
         <Row href="/panel/tarih-3b/harita" icon={<Layers className="h-5 w-5" aria-hidden />} title="Katmanlı harita (deneme)" desc="Yıl kaydırıcısıyla kıyı nasıl değişti, hangi yapı ne zaman vardı; eski haritaların kapladığı alanlar ve oturtma hataları" />
+        <Row href="/panel/tarih-3b/zaman" icon={<Hourglass className="h-5 w-5" aria-hidden />} title="Şehrin zamanı (deneme)" desc="MÖ 700’den bugüne yıl kaydırıcısı: evler dönemine göre yükselip çöküyor, yangınlar, dolgular, yapıların hâlleri; telefonda ölçüp sonucu bildir" />
         <Row href="/mekan" icon={<MapIcon className="h-5 w-5" aria-hidden />} title="Rafları düzenle" desc={shelves.length ? `${formatNumber(shelves.length)} raf · adı, notu, sırası; yeni raf 3D planda eklenir` : 'Raflar 3D kütüphane planında oluşturulur'} />
         <Row href="/katalog" icon={<Library className="h-5 w-5" aria-hidden />} title="Katalogda toplu işlem" desc="Kitaba uzun bas ya da işaretle: rafa ata, etiketle, çöp kutusuna taşı" />
         <Row

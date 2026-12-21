@@ -58,6 +58,8 @@ export type OzelKurulum = {
   seviye: Seviye;
   birak: (...d: { dispose(): void }[]) => void;
   sec: (o: T.Object3D, card: string) => void;
+  /** Seçimi isabete göre çöz (birleşik ağ: hangi parça, o yılda görünüyor mu); null: bu isabeti geç. */
+  secFn: (o: T.Object3D, fn: (h: T.Intersection) => string | null) => void;
 };
 
 /** Araziye serilen çizgi (belgeselin harita katmanları): enlem/boylam çoklu çizgileri. */
@@ -86,6 +88,8 @@ type Kurulu = {
   cardOf: Map<T.Object3D, string>;
   objects: { id: string; card: string }[];
   hf: Heightfield;
+  /** Özel sahnede isabetten kart çözen işlevler. */
+  secFns?: Map<T.Object3D, (h: T.Intersection) => string | null>;
 };
 
 export function arraysToGeometry(m: Pick<MeshArrays, 'position' | 'normal' | 'color'>): T.BufferGeometry {
@@ -465,7 +469,7 @@ export class Motor {
     if (this.disposed) return;
     this.kaldir();
     const root = new T.Group();
-    const k: Kurulu = { sahne, root, disposables: [], pickables: [], cardOf: new Map(), objects: [], hf };
+    const k: Kurulu = { sahne, root, disposables: [], pickables: [], cardOf: new Map(), objects: [], hf, secFns: new Map() };
     kurucu({
       root,
       seviye: this.seviye,
@@ -473,6 +477,10 @@ export class Motor {
       sec: (o, card) => {
         k.pickables.push(o);
         k.cardOf.set(o, card);
+      },
+      secFn: (o, fn) => {
+        k.pickables.push(o);
+        k.secFns!.set(o, fn);
       },
     });
     this.scene.add(root);
@@ -917,6 +925,12 @@ export class Motor {
       let gorunur = true;
       for (let o: T.Object3D | null = h.object; o; o = o.parent) if (!o.visible) gorunur = false;
       if (!gorunur) continue;
+      const fn = k.secFns?.get(h.object);
+      if (fn) {
+        const c = fn(h);
+        if (c) return c;
+        continue;
+      }
       const card = k.cardOf.get(h.object);
       if (card === undefined) continue;
       if (card) return card;

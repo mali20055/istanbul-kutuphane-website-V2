@@ -668,7 +668,8 @@ export const SIRALAR: readonly Sira[] = [
         ad: '19. yüzyıl',
         yil: 1860,
         dalga: 50,
-        karisim: OSMANLI_19,
+        // kâgir sıra ev 1865 yangınından sonra yaygınlaştı (anakronizm listesi): burada yalnız ahşap evler
+        karisim: { 'osmanli-iki': 0.45, 'osmanli-uc': 0.55 },
         seyreklik: 0.15,
         bolgeler: [{ lat: 41.043, lon: 29.006, r: 750, n: 400, aci: 40, sinir: 'daire' }],
         kanit: 'temsilî',

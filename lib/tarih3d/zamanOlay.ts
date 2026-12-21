@@ -29,6 +29,12 @@ const SUR_ADI: Record<string, string> = {
 const TUR_SIRA: Record<OlayTuru, number> = { yangin: 0, kiyi: 1, sur: 2, yapi: 3, evre: 4 };
 
 /** Bütün olaylar, yıla göre sıralı (aynı yılda yangın önce). */
+/** Kıyı olayının adı: “Yenikapı dolgusu dolgusu” gibi tekrarlara düşmeden. */
+export function kiyiOlayAdi(p: { ad: string; tur: string }): string {
+  if (p.tur === 'liman') return `${p.ad} doldu, karaya döndü`;
+  return /dolgusu$/u.test(p.ad) ? `${p.ad} yapıldı` : `${p.ad} doldurularak genişledi`;
+}
+
 export function zamanOlaylari(parcalar: readonly Pick<KiyiParcasi, 'id' | 'ad' | 'tur' | 'karaYili'>[]): Olay[] {
   const out: Olay[] = [];
   for (const s of SIRALAR) for (const e of s.evreler) out.push({ yil: e.yil, tur: 'evre', ad: `${s.ad}: ${e.ad}`, kart: `evre:${e.id}` });
@@ -47,7 +53,7 @@ export function zamanOlaylari(parcalar: readonly Pick<KiyiParcasi, 'id' | 'ad' |
     if (c) out.push({ yil: c.period.from, tur: 'yapi', ad: c.name, kart: `ek:${e.id}` });
   }
   for (const p of parcalar)
-    if (p.karaYili != null) out.push({ yil: p.karaYili, tur: 'kiyi', ad: p.tur === 'liman' ? `${p.ad} doldu, karaya döndü` : `${p.ad} dolgusu`, kart: null });
+    if (p.karaYili != null) out.push({ yil: p.karaYili, tur: 'kiyi', ad: kiyiOlayAdi(p), kart: null });
   for (const [k, [from, to]] of Object.entries(SUR_YILLARI)) {
     const ad = SUR_ADI[k] ?? k;
     out.push({ yil: from, tur: 'sur', ad: `${ad} yapıldı`, kart: `sur:${k}` });

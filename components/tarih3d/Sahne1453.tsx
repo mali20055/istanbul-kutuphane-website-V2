@@ -314,6 +314,10 @@ export function Sahne1453() {
           <Link href="/panel/tarih-3b/vitrin" className="underline underline-offset-4">
             Yapı vitrini
           </Link>
+          {' · '}Şehrin bütün dönemleri:{' '}
+          <Link href="/panel/tarih-3b/zaman" className="underline underline-offset-4">
+            Şehrin zamanı
+          </Link>
         </p>
         <ul>
           {LISTE.map((id) => (
