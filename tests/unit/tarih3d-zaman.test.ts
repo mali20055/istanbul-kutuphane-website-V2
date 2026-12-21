@@ -423,6 +423,9 @@ describe('zaman şehri üreticisi', () => {
     expect(forum[forum.length - 1].son).toBe(true);
     expect(forum[forum.length - 1].to).toBe(1499);
     expect(o.yapilar.filter((q) => q.id.startsWith('ek:')).length).toBe(6);
+    // temel eteğinin inişi her hâlde sayı (yakın plan kütlesi aynı eteği alır, Faz 18); eşlik eden yapılarda 0
+    for (const q of o.yapilar) expect(Number.isFinite(q.dusus), q.id).toBe(true);
+    for (const q of o.yapilar.filter((y) => y.id.startsWith('ek:'))) expect(q.dusus).toBe(0);
     expect(o.izler.map((z) => z.id)).toEqual(IZLER.map((z) => `iz:${z.id}`));
   });
 

@@ -84,6 +84,8 @@ export type ZamanYapi = {
   /** Yapının ilk hâli (yükselerek gelir) / son hâli ve sonra yapı yok (çökerek gider). */
   ilk: boolean;
   son: boolean;
+  /** Temel eteğinin inişi (m; 0: etek yok): yakın plan kütlesi aynı eteği alır (Faz 18, yakinPlan.ts). */
+  dusus: number;
 };
 
 export type ZamanIz = { id: string; geo: GeoArrays; x: number; y: number; z: number; ry: number; from: number; to: number };
@@ -120,7 +122,7 @@ function tabanEnAz(hf: Heightfield, x: number, z: number, ry: number, b: { min: 
  * en alçak yerine kadar iner (en çok 40 m; kütleler zaten y = 0'dan başlar, Faz 12 silüetinde 3 kat yükseklikte
  * havada duran sur ve köşkler görünüyordu).
  */
-function etek(g: BufferGeometry, dusus: number, by: number) {
+export function etek(g: BufferGeometry, dusus: number, by: number) {
   const d = Math.min(40, dusus);
   if (!(d > 0.5) || !(by > 0)) return;
   const p = g.getAttribute('position');
@@ -130,7 +132,7 @@ function etek(g: BufferGeometry, dusus: number, by: number) {
 
 // ---------------------------------------------------------------- yardımcılar
 
-function diziler(g: BufferGeometry): GeoArrays {
+export function diziler(g: BufferGeometry): GeoArrays {
   if (!g.attributes.normal) g.computeVertexNormals();
   return {
     position: new Float32Array(g.attributes.position.array),
@@ -330,7 +332,8 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
       renkle(g, look);
       g.computeBoundingBox();
       const b = g.boundingBox!;
-      if (!ALANSIZ.has(y.id)) etek(g, by - tabanEnAz(hf, x, z, ry, b), by);
+      const dusus = ALANSIZ.has(y.id) ? 0 : by - tabanEnAz(hf, x, z, ry, b);
+      etek(g, dusus, by);
       bx0 = Math.min(bx0, b.min.x);
       bz0 = Math.min(bz0, b.min.z);
       bx1 = Math.max(bx1, b.max.x);
@@ -340,7 +343,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
       const to = next ? next.yil - 1 : (y.son ?? SONSUZ);
       ilkYil = Math.min(ilkYil, h.yil);
       sonYil = Math.max(sonYil, to);
-      yapilar.push({ id: `yapi:${y.id}`, hal: i, look, geo: diziler(g), x, y: by, z, ry, from: h.yil, to, ilk: i === 0 || !y.haller[i - 1].uret, son: sonHal && to < SONSUZ });
+      yapilar.push({ id: `yapi:${y.id}`, hal: i, look, geo: diziler(g), x, y: by, z, ry, from: h.yil, to, ilk: i === 0 || !y.haller[i - 1].uret, son: sonHal && to < SONSUZ, dusus });
       g.dispose();
     });
     if (!ALANSIZ.has(y.id) && Number.isFinite(bx0))
@@ -354,7 +357,7 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
     const look = lookOf(c);
     const g = renkle(ayrintiyla('uzak', () => buildKit(lm.kit, lm.args)), look);
     const ry = ryForBearing(lm.bearing);
-    yapilar.push({ id: `ek:${e.id}`, hal: 0, look, geo: diziler(g), x, y: baseY(hf, x, z, 10), z, ry, from: c.period.from, to: SONSUZ, ilk: true, son: false });
+    yapilar.push({ id: `ek:${e.id}`, hal: 0, look, geo: diziler(g), x, y: baseY(hf, x, z, 10), z, ry, from: c.period.from, to: SONSUZ, ilk: true, son: false, dusus: 0 });
     g.dispose();
     alanlar.push({ cx: x, cz: z, ry: 0, lx: 0, lz: 0, hx: lm.clear, hz: lm.clear, from: c.period.from, to: SONSUZ });
   }

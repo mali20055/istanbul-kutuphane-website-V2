@@ -24,7 +24,8 @@ ve sana sorulmadan başlanmaz (⛳ KN-5).
 - **Doku dosyası yok.** Plan KTX2 dokulardan söz ediyordu. Maket dili (K-60, araştırma 13) köşe rengiyle çalışıyor,
   ayrıntı geometride. İndirme yükü 0: model, tarayıcıda koddan kurulur.
 - **Vitrinde “Yakın plan” düğmesi** (`/panel/tarih-3b/vitrin`): uzak, yakın ve yakın plan karşılaştırılabilir.
-- **Sahnede yaklaşınca geçiş** (Gez ve zaman sayfası, Yüksek seviye): sonraki adım (§4).
+- **Sahnede yaklaşınca geçiş** (zaman sayfası, Gez ve belgeselin 3B anları; Yüksek seviye): kamera yapıya ~700 m
+  yaklaşınca yakın plan kütlesi işçide kurulur ve uzak kütlenin yerini alır (§4).
 
 ### 2. Yapılar ve bütçe
 
@@ -53,23 +54,73 @@ ve sana sorulmadan başlanmaz (⛳ KN-5).
 - Adres `?ayrinti=ozel|uzak`. Eski `?uzak=1` hâlâ çalışır.
 - Tarayıcıda 1440 ve 390'da bakıldı. Beş yapı yakın ve yakın planda karşılaştırıldı, konsol hatası yok.
 
-### 4. Sırada: sahnede yaklaşınca geçiş
+### 4. Sahnede yaklaşınca geçiş (ikinci adım)
 
-Gez ve zaman sahnesi simge yapıları **uzak ayrıntıyla** çiziyor (en fazla 2 bin üçgen). Gez kamerası yapıya 180 m'ye
-kadar yaklaşır. Plan:
+Zaman sahnesi simge yapıları **uzak ayrıntıyla** çiziyor, yapı başına en fazla ~2 bin üçgen. Bu sahne zaman sayfasında,
+Gez'de ve belgeselin 3B anlarında kullanılıyor. Gez kamerası yapıya 180 m'ye kadar yaklaşabiliyor.
 
-- Yüksek seviyede kamera bir yakın plan yapısına ~700 m'den yaklaşınca o yapının yakın plan ağı kurulur ve gösterilir.
-- Birleşik ağdaki uzak hâli gölgelendiricide gizlenir.
-- Uzaklaşınca geri dönülür; arada histerezis var.
-- Yıl geçişinde ve hâl değişiminde birleşik ağ gösterilir.
+**Nasıl çalışıyor (yalnız Yüksek seviye):**
+
+- **Aday:** zaman şehrindeki yakın planlı hâller; bugün 8 tane.
+  - Ayasofya 558, 562, 1849.
+  - Galata Kulesi 1832, 1967.
+  - Süleymaniye, Sultanahmet, Yeni Cami 1663.
+- **Seçim (kare başına):**
+  - Kameradan yapıya uzaklık 700 m'nin altına inince yakın plan açılır, 850 m'yi geçince kapanır. Aradaki pay,
+    sınırda gidip gelmeyi önler.
+  - Hâl tam ayakta olmalı: yükselen ya da çöken hâlde yakın plan yok.
+  - Aynı anda en çok 2 yapı, en yakın olanlar.
+  - Ölçülen maliyet: çağrı başına 0,001 ms.
+- **Kurulum:** kütle sahneyle açılan tek işçide (Worker) kurulur; ana iş parçacığı beklemez. İşçi açılamazsa ana iş
+  parçacığında kurulur. Kütle gelince birleşik ağdaki uzak hâl gölgelendiricide merkezine büzülür: çizilmez, gölge de
+  düşürmez. Yerine yakın plan ağı görünür.
+- **Ortak işlemler:** yakın plan da uzak kütlenin işlemlerinden geçer: kanıt boyası (renk ve desen), yamaçta temel
+  eteği, seçim ve kaynak kartı, gölge.
+- **Bellek:** en çok 4 kütle tutulur. Fazlası bırakılır, ağ boş kalır.
+- **Derleme:** gölgelendirici sahne kurulurken gizli bir tutucuyla önceden derlenir; ilk geçişte takılma olmaz.
+- **Hâl değişince:** yıl değişip hâl değişirse ya da yapı yıkılırsa uzak kütleye dönülür.
+- **Seviyeler:** Hafif ve Dengeli'de hiçbir şey değişmez.
+
+**Tarayıcıda denendi** (1440, yazılımla çizim, geliştirme sunucusu):
+
+| Durum | Sonuç |
+|---|---|
+| Zaman sayfası 1900, Süleymaniye'ye 520 m | Süleymaniye ve Yeni Cami yakın planda, +42,7 bin üçgen, +2 çizim çağrısı |
+| Ayasofya ile Sultanahmet arası | ikisi de yakın planda, +38,1 bin üçgen |
+| 780 m'ye çıkınca / 1400 m'ye çıkınca / yine 780 m | açık kalır / kapanır / kapalı kalır (pay çalışıyor) |
+| 1560 (Süleymaniye yükseliyor), 1450 (yok), 1700 | yakın plan yok / yok / var |
+| İlk yaklaşmadan görünmesine | 1,3 sn (işçi ve modül ilk kez yükleniyor; yazılımla çizim) |
+| Kanıt kipi (K) | yakın plan da düzeyinin rengiyle boyanır |
+| Gez, Kostantiniyye (1880), Ayasofya'ya 380 m | Ayasofya ve Sultanahmet yakın planda |
+| Gez, Galata Kulesi'ne 260 m | uzak kütle kalır: 1875 hâlinin biçimi tahmin (kanıt sınırı) |
+| Konsol | hata yok |
+
+En çok iki yapı birlikte görünüyor. En ağır çift Süleymaniye ile Yeni Cami: +43 bin üçgen. Yüksek seviyenin sahnesi zaten
+~700 bin üçgen, artış %6. Gerçek telefonda ve gerçek ekran kartında ölçülmedi.
 
 ### 5. Dosyalar
 
-- Yeni: `lib/tarih3d/yakinKit.ts` (pencere, pencere sırası ve halkası, alem, küre).
+- Yeni:
+  - `lib/tarih3d/yakinKit.ts`: pencere, pencere sırası ve halkası, alem, küre.
+  - `lib/tarih3d/yakinPlan.ts`: aday kuralı, eşikli seçim, kütle.
+  - `lib/tarih3d/yakin.worker.ts`.
+  - `tests/unit/tarih3d-yakin.test.ts`: 8 test.
 - Değişen:
   - `lib/tarih3d/kit.ts`: `ozel` ayrıntı düzeyi, `ozelde()`.
   - `lib/tarih3d/yapikit.ts`: minare, ağırlık kulesi, cami, Ayasofya, Galata.
   - `lib/tarih3d/haller.ts`: `yakinPlan`, `yakinPlanUygun`, `halKutlesi`.
   - `components/tarih3d/Vitrin.tsx`.
+  - `components/tarih3d/zamanSahne.ts`: `zyakin` niteliği, gizleme dizisi, yakın plan ağları, `yakinBilgi()`.
+  - `components/tarih3d/yukle.ts`: `yakinKurucu`, işçi ve yedek yol.
+  - `lib/tarih3d/zamanUret.ts`: hâlin temel eteği inişi `dusus`.
   - `tests/unit/tarih3d-yapilar.test.ts`: 6 yeni test.
 - Yeni npm bağımlılığı yok.
+
+### 6. Açık kalanlar
+
+- **Gerçek cihaz:** telefonda ve gerçek ekran kartında ölçüm yok. Yüksek seviye telefonda varsayılan değil.
+- **Diğer yapılar:** yalnız beş yapının yakın planı var. Diğerlerine (Topkapı, Fatih, Rumeli Hisarı…) aynı kitle
+  eklenebilir. Her biri kanıt sınırından geçmeli.
+- **1453 sahnesi:** Ayasofya'nın 1317 hâli ve Galata'nın 1348 hâli tahmin olduğu için 1453 sahnesinde yakın plan yok.
+- **Ücretli seçenekler:** (b) sanatçıya yaptırma, (c) satın alma ve Faz 16–17 (kiralık GPU ile Blender videoları) para
+  ister. Senin kararını bekliyor (⛳ KN-5).
