@@ -385,6 +385,9 @@
 .gz-hata .gz-kucuk {
   margin-top: 6px;
 }
+.gz-hata .t3-btn {
+  margin-top: 14px;
+}
 
 /* kaynak kartı kapat düğmesinin altında başlasın */
 .gz .t3-card {
