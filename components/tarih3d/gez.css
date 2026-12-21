@@ -462,3 +462,17 @@
     animation: none;
   }
 }
+
+/* gök seçimi (Faz 10): dönemlerin altında, sıkışmasın */
+.gz-panel .t3-gok {
+  flex: none;
+  margin-top: 8px;
+}
+.gz-panel .t3-gok-kip button {
+  background: rgb(14 10 7 / 0.6);
+  font-weight: 600;
+}
+.gz-panel .t3-gok-kip button[aria-pressed='true'] {
+  background: var(--t3-gold);
+  color: #1b130b;
+}

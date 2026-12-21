@@ -38,6 +38,7 @@ Kurulumda **güncel kararlı sürümler** alınır (Aralık 2026: Next.js 16.x).
 | Sunucu | `@google/genai` (mevcut), `jose` | Kâtip API'si, Firebase ID belirteci doğrulama |
 | Test | `vitest`, `@testing-library/react`, `happy-dom`, `@playwright/test` | |
 | Scriptler | `firebase-admin`, `sharp`, `tsx` (dev) | Sadece yerel scriptler |
+| Gök hesabı denetimi | `astronomy-engine` (dev, MIT) | K-71. Yalnız `scripts/tarih3d/gok.mjs` ve birim testleri; sayfaya girmez. Sayfadaki hesap kendi Meeus kodumuz (`lib/tarih3d/gok.ts`) |
 | Firebase CLI | `firebase-tools` (mevcut dev), `@firebase/rules-unit-testing` | Kurallar ve emülatör |
 
 Listede olmayan bağımlılık eklenecekse gerekçe faz raporuna yazılır.

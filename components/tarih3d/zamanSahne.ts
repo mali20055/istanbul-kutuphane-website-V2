@@ -17,6 +17,7 @@ import type { KiyiParcasi } from '@/lib/tarih3d/katmanlar';
 import { yuzdelik, SEVIYELER } from './kalite';
 import { GOLD, arraysToGeometry, instanced, terrainGeometry, type Motor } from './motor';
 import { Canlilik, type CanlilikBilgi } from './canlilik';
+import { pencereIsigi } from './gokKubbe';
 import type { ZamanYuklenen } from './yukle';
 
 const WALNUT = 0x4a3020;
@@ -313,7 +314,8 @@ export class ZamanSahne {
     // çökerken kararır (kül), yangın bandında kor gibi parlar
     const kul = float(1).sub(clamp(c.mul(1.6), 0, 1).mul(0.72));
     evMat.colorNode = vec3(kul, kul, kul);
-    evMat.emissiveNode = atesEv;
+    // gece pencereleri (Faz 10): yalnız ayakta olan evde (çökünce söner)
+    evMat.emissiveNode = atesEv.add(pencereIsigi(this.motor.gece).mul(float(1).sub(c)));
     birak(evMat);
     const bazlar = new Map<KonutTuru, T.BufferGeometry>();
     for (const g of z.evler) {

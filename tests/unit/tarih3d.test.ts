@@ -357,7 +357,8 @@ describe('belgeselde 3B (Faz 3)', () => {
     for (const [id, r] of Object.entries(BELGESEL_RECETE)) {
       const st = stageOf(items.find((i) => i.id === id)!);
       if (st.k === 'harita') expect(r.view, id).toBe(st.view);
-      expect(r.elevation, id).toBeGreaterThanOrEqual(20);
+      // göğü olan anlar ufku göstermek için alçaktan bakar (Faz 10)
+      expect(r.elevation, id).toBeGreaterThanOrEqual(r.gok ? 5 : 20);
       expect(r.elevation, id).toBeLessThanOrEqual(70);
       expect(r.bearing, id).toBeGreaterThanOrEqual(0);
       expect(r.bearing, id).toBeLessThan(360);

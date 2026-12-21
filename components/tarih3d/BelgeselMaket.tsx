@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BELGESEL_RECETE, gorunumOf, markOf, receteOf, yolToLatLon } from '@/lib/tarih3d/belgesel';
 import { receteyePoz, ucusSuresi } from '@/lib/tarih3d/kamera';
+import { kayitAyari } from '@/lib/tarih3d/gokIsik';
 import { sahneAl } from '@/lib/tarih3d/sahneler';
 import type { LayerId, MarkId } from '@/lib/tarih/film';
 import type { Rects } from '@/components/tarih/rects';
@@ -168,6 +169,8 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
     }
     last.current = { index, shown: true };
     m.setIsik(r.isik ?? 'gunduz');
+    // anın göğü (Faz 10): tutulmuş Ay, şafak; yoksa maket odası
+    m.setGok(r.gok ? kayitAyari(r.gok) : null);
 
     // etiketler: yapılar ve belgeselin işaretleri
     const s = sahneAl(r.sahne);
@@ -205,6 +208,7 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
   if (phase === 'hata') return null;
   const shown = on && phase === 'hazir' && !!receteOf(itemId);
   const tint = shown ? (receteOf(itemId)?.isik ?? '') : '';
+  const gokVar = shown && !!receteOf(itemId)?.gok;
   return (
     <div className="fmk" data-on={shown ? '' : undefined} aria-hidden>
       <div ref={host} className="fmk-canvas" />
@@ -227,7 +231,7 @@ export function BelgeselMaket({ itemId, on, index, rects, reduced, speed, dwellM
       </div>
       {/* masaüstünde sahnenin altında; telefonda metin alttan geldiği için üstte */}
       <p className="fmk-kunye" style={{ left: rects.safe.x, top: rects.desktop ? rects.safe.y + rects.safe.h - 22 : rects.safe.y }}>
-        Canlandırma · 1453 · kaynaklara dayalı maket
+        Canlandırma · 1453 · kaynaklara dayalı maket{gokVar ? ' · gök hesap' : ''}
       </p>
     </div>
   );
