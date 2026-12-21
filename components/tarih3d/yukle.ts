@@ -296,6 +296,15 @@ export function yakinKurucu(): YakinKurucu {
       return null;
     }
     w.onmessage = (e: MessageEvent<{ no: number; ok: true; geo: GeoArrays | null } | { no: number; ok: false; error: string }>) => {
+      // Numarasız yanıt: işçi başka bir kodu çalıştırıyor (ör. yanlış önbelleklenmiş başlatıcı). Bekleyenler ana
+      // iş parçacığında kurulur, işçi bir daha açılmaz; istek asılı kalmaz.
+      if (typeof e.data?.no !== 'number') {
+        bozuk = true;
+        w?.terminate();
+        w = null;
+        coz(new Error('işçi beklenmeyen yanıt verdi'));
+        return;
+      }
       const b = bekleyen.get(e.data.no);
       if (!b) return;
       bekleyen.delete(e.data.no);

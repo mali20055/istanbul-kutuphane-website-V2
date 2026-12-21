@@ -98,6 +98,34 @@ Gez'de ve belgeselin 3B anlarında kullanılıyor. Gez kamerası yapıya 180 m'y
 En çok iki yapı birlikte görünüyor. En ağır çift Süleymaniye ile Yeni Cami: +43 bin üçgen. Yüksek seviyenin sahnesi zaten
 ~700 bin üçgen, artış %6. Gerçek telefonda ve gerçek ekran kartında ölçülmedi.
 
+### 5a. Canlıda bulunan hata: servis çalışanı işçileri karıştırıyordu (K-80)
+
+İkinci adım (PR #49) canlıya çıkınca Gez'de Süleymaniye'ye yaklaştım. Yakın plan gelmedi. İşçinin mesajlarını
+dinledim: yakın plan işçisi kendi kodunu değil, **zaman şehri işçisinin** kodunu çalıştırıyordu
+(`Cannot read properties of undefined (reading 'kara_ic')`). Yanıtında istek numarası olmadığı için istek asılı kaldı.
+
+- **Neden:** Turbopack her Web Worker'ı aynı başlatıcı dosyadan (`turbopack-worker-*.js`) açar. Hangi işçinin
+  çalışacağını adresin `#params=` parçası söyler. Servis çalışanı `/_next/static/` dosyalarını önbellekten veriyordu.
+  Önbellek eşleşmesi `#` parçasını yok sayar ve saklı yanıt ilk açılan işçinin (zaman şehri) adresini taşır. Böylece
+  sonradan açılan her işçi zaman şehrinin kodunu çalıştırıyordu.
+- **Eskiden beri:** aynı hata Faz 13'ten beri **bugünkü binalar** işçisini de vuruyordu. O işçinin ana iş parçacığında
+  yedek yolu olduğu için görünür bir kusur yoktu. Ama 182 bin binanın çokgenleri işçide değil ana iş parçacığında
+  kuruluyordu (İstanbul döneminde açılışta takılma).
+- **Düzeltme:**
+  - Servis çalışanı işçi betiklerine hiç dokunmaz (`destination: worker` ya da `turbopack-worker-`). Dosya zaten
+    değişmez, tarayıcının kendi önbelleği yeter.
+  - Yeni servis çalışanı etkinleşince eski sürümlerin sakladığı başlatıcıları siler.
+  - Yakın plan kurucusu numarasız yanıtı “işçi bozuk” sayar. Bekleyen istekler ana iş parçacığında kurulur, asılı kalmaz.
+- **Sınama:**
+  - Yerel üretim derlemesinde iki işçi de kendi yanıtını veriyor: yakın plan `no, ok, geo` (196 bin köşe), bugünkü
+    binalar `ok, out`.
+  - Birim testi `tests/unit/sw-isci.test.ts` (3 test): işçi başlatıcısı önbellekten verilmez; sıradan statik dosya yine
+    önbellekten; etkinleşince yalnız işçi başlatıcıları silinir. Düzeltme geri alınınca iki test kırılıyor.
+  - Eski servis çalışanlı gerçek bir tarayıcı profiliyle canlıda hata yeniden üretildi, yeni sürüme geçiş
+    yayından sonra aynı profille sınandı (aşağıda).
+- **Ziyaretçide:** sayfa açılışta bekleyen yeni servis çalışanını ilk dakika içinde sessizce devreye alır
+  (`PwaClient`). Yani düzeltme bir sonraki ziyarette gelir. O ana kadar yakın plan ana iş parçacığında kurulur.
+
 ### 5. Dosyalar
 
 - Yeni:
@@ -114,6 +142,8 @@ En çok iki yapı birlikte görünüyor. En ağır çift Süleymaniye ile Yeni C
   - `components/tarih3d/yukle.ts`: `yakinKurucu`, işçi ve yedek yol.
   - `lib/tarih3d/zamanUret.ts`: hâlin temel eteği inişi `dusus`.
   - `tests/unit/tarih3d-yapilar.test.ts`: 6 yeni test.
+  - `app/sw.js/route.ts`: işçi betikleri servis çalışanına uğramaz, eski başlatıcılar silinir (K-80).
+  - `tests/unit/sw-isci.test.ts` (yeni): 3 test.
 - Yeni npm bağımlılığı yok.
 
 ### 6. Açık kalanlar

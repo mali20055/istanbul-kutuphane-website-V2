@@ -59,6 +59,7 @@ Mağaza yok, ücret yok.
 | `kapak_gorselleri/*` (tam kapaklar) | Cache-first, **en fazla 80 giriş** | Sadece açılan detaylar |
 | Storage meta isteği (`getDownloadURL`, `alt=media` olmayan) | **Önbelleğe alınmaz** | Önbellekten verilirse kapak değişince eski, geçersiz bağlantı kaydedilirdi (16 Ara 2026) |
 | `/_next/static/*` | Cache-first, en fazla 800 giriş | Yeni sürümde kullanılanlar sona taşınır, budama eski sürümlerden başlar |
+| Web Worker betikleri (`turbopack-worker-*`, `destination: worker`) | **SW dokunmaz** (tarayıcının kendi HTTP önbelleği) | Turbopack her işçiyi aynı başlatıcı adresinden, farklı `#params=` parçasıyla açar. Önbellek eşleşmesi parçayı yok sayar; saklı başlatıcı verilince her işçi ilk açılanın kodunu çalıştırıyordu (3B bugünkü binalar ve yakın plan işçide değil ana iş parçacığında kuruluyordu). Etkinleşen SW eski sürümlerin sakladığı başlatıcıları siler (K-80) |
 | `/tarih3d/*?v=…` (3B sahne verisi, K-62) | Cache-first, **en fazla 60 giriş** (`kitaplik-tarih3b`) | Adres içerik özetini taşır, dosya değişmez (sunucu da bir yıl `immutable` verir). Bir kez inen 3B veri çevrimdışında ve zayıf bağlantıda açılır. Özetsiz adres (`?v=` yok) her zaman ağdan. Depolama %80'i aşarsa yarıya budanır (Faz 15, K-76) |
 | Firestore / Auth / Storage API çağrıları | **Önbelleğe alınmaz** (SW dokunmaz) | Firestore'un kendi kalıcı önbelleği var |
 | `/api/katip/*` | Ağ (önbellek yok) | Çevrimdışıyken Kâtip "çevrimiçi olunca" mesajı verir |
