@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // Yalnız içeriğin özetini taşıyan bölge paketleri kalıcıdır.
+      {
+        source: '/sehir/v12/peninsula/:era/v9/:hash([0-9a-f]{24}).bin',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       // 3B sahne verileri (K-62): adres içerik özetini taşıdığında (?v=) dosya hiç değişmez, bir yıl önbellekte kalır
       {
         source: '/tarih3d/:path*',

@@ -3,7 +3,7 @@
 // (ekran okuyucu ve arama için); sahne arkada, aria-hidden. Etkin olan perde aydınlanır.
 import Link from 'next/link';
 import { Fragment, memo, type CSSProperties } from 'react';
-import { Play } from 'lucide-react';
+import { Compass, Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
 import { IMAGES } from '@/lib/tarih/images';
 import { parseRuns, type Item } from '@/lib/tarih/timeline';
@@ -195,6 +195,9 @@ const OpeningSection = memo(function OpeningSection({ item, setRef, onPlay, minu
             İzle
             <span className="font-medium opacity-70">· {minutes} dk</span>
           </button>
+          <Link href="/gez" prefetch={false} className="film-gez-link">
+            <Compass size={18} aria-hidden /> Serbest gezinme
+          </Link>
           <p className="film-hint">
             ya da kendiniz kaydırın
             <span className="hidden lg:inline">
@@ -419,6 +422,7 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
         </ul>
         <details className="atlas-credits mt-8">
           <summary>Künye: kaynaklar, harita verisi, müzik ve görseller</summary>
+          <p className="mt-4">Dört dönemin konut yerleşimleri serbest gezinme dünyalarından örneklenmiştir. Aradaki yıllar temsilîdir. 2026 kent maketi ayrı verilere dayanır. <Link prefetch={false} href="/gez">Şehirler, kaynaklar ve kullanım hakları</Link></p>
           <div className="mt-5">
             <Credits />
           </div>

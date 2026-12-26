@@ -12,6 +12,7 @@ export const NAV = [
 export function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/';
   if (href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/kitap/') || pathname.startsWith('/sahaf');
+  if (href === '/tarih' && pathname === '/gez') return true;
   if (href === '/mekan') return pathname.startsWith('/mekan') || pathname.startsWith('/panel/sayim') || pathname.startsWith('/panel/isbn');
   return pathname.startsWith(href);
 }
@@ -35,6 +36,7 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/panel/plan')) return 'Kütüphane planı';
   if (pathname.startsWith('/panel')) return 'Yönetim paneli';
   if (pathname.startsWith('/ayarlar')) return 'Ayarlar';
+  if (pathname === '/gez') return 'Serbest gezinme';
   if (pathname.startsWith('/tarih')) return 'Şehrin Hikâyesi';
   if (pathname.startsWith('/sahaf')) return 'Sahaf modu';
   if (pathname.startsWith('/istatistik')) return 'İstatistik';

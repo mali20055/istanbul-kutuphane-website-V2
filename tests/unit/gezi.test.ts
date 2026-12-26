@@ -1,0 +1,65 @@
+import sharp from 'sharp';
+import { Heightfield } from '@/lib/tarih3d/geo';
+import { INST_STRIDE, uret } from '@/lib/tarih3d/uret';
+import { zamanUret } from '@/lib/tarih3d/zamanUret';
+import { EVRELER } from '@/lib/tarih3d/yerlesim';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { SEHIRLER, geziAdresi } from '@/lib/tarih3d/sehirler';
+import { gecerliIz, yerlesim } from '@/lib/tarih3d/yerlesim';
+import { CHAPTERS } from '@/lib/tarih/film';
+
+describe('Serbest gezinme ve belgesel', () => {
+  it('her dönem kendi bölümüne bağlanır, dört arazinin kimlikleri karışmaz', () => {
+    for (const s of SEHIRLER) {
+      expect(CHAPTERS.some(c => c.id === s.bolum)).toBe(true);
+      if (s.id !== 5) expect(geziAdresi(s.id)).toMatch(new RegExp('donem=' + s.id + '#' + s.id + '$'));
+    }
+  });
+  it.each([1,2,3,4])('V12 kamu verisi %i için gerçek konutlar okunuyor', no => {
+    const data = Uint8Array.from(readFileSync('public/gezi/kent-' + no + '.bin')).buffer;
+    expect(gecerliIz(data)).toBe(true);
+    const kent = yerlesim(data, no, () => true, () => 0, Infinity);
+    expect(kent?.sayi).toBe((data.byteLength - 4) / 9);
+    expect(kent!.sayi).toBeGreaterThan(1000);
+    for (const ev of Object.values(kent!.evler)) expect(ev.every(Number.isFinite)).toBe(true);
+  });
+  it('gerçek araziye V12 konutlarını yerleştirir, aynı tipteki evleri korur', async () => {
+    const { data, info } = await sharp('public/tarih3d/1453/arazi.png').ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { width: w, height: h } = info;
+    const heights = Heightfield.decode(data, w, h).data;
+    const lines = JSON.parse(readFileSync('public/tarih3d/1453/cizgiler.json', 'utf8'));
+    const kiyi = JSON.parse(readFileSync('public/tarih3d/katman/kiyilar.json', 'utf8')).parcalar;
+    const izler = Object.fromEntries([1, 2, 3, 4].map(no =>
+      [no, Uint8Array.from(readFileSync('public/gezi/kent-' + no + '.bin')).buffer]));
+    const girdi = { heights, w, h, lines, density: 0.45 };
+    const fetih = uret({ ...girdi, sahne: '1453', iz: izler[3] });
+    expect(fetih.stats.v12).toBeGreaterThan(0);
+    expect(fetih.evler.reduce((n,g) => n + g.dizi.length / INST_STRIDE, 0)).toBe(fetih.stats.evler);
+    const kent = zamanUret({ ...girdi, kiyi, izler });
+    for (const evre of Object.keys(EVRELER)) expect(kent.stats['v12_' + evre], evre).toBeGreaterThan(0);
+  }, 30000);
+  it('eksik ya da bozuk veri belgeselin eski üretimini engellemez', () => {
+    for (const b of [undefined, new ArrayBuffer(1), new ArrayBuffer(13)]) {
+      expect(yerlesim(b, 1, () => true, () => 0, 2)).toBeNull();
+    }
+  });
+  it('yerleşim kuşbakışında konumu, yönü, zemini ve bölge sınırını korur', () => {
+    const b = new ArrayBuffer(22);
+    const d = new DataView(b);
+    d.setUint32(0, 0x4b4e5431);
+    for (const at of [4, 13]) {
+      d.setInt16(at, at === 4 ? -120 : 120, true);
+      d.setInt16(at+2, 32, true);
+      d.setInt16(at+4, 9000, true);
+      new Uint8Array(b, at+6, 3).set([30,40,32]);
+    }
+    expect(gecerliIz(b)).toBe(true);
+    const city = yerlesim(b, 4, x => x < 0, () => 17, 5)!;
+    expect(city.sayi).toBe(1);
+    const [x,y,z,yaw] = city.evler['osmanli-iki']!;
+    expect([x,z]).toEqual([-30,8]);
+    expect(y).toBeCloseTo(16.8);
+    expect(yaw).toBeCloseTo(Math.PI / 2);
+  });
+});

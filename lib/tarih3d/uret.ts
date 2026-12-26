@@ -10,6 +10,7 @@ import { sahneAl } from './sahneler';
 import { lookOf, type Look } from './kanit';
 import * as K from './kit';
 import { DOKU_DONEMLERI, type Karisim, type KonutTuru } from './konut';
+import { yerlesim } from './yerlesim';
 import { dokuUret, type DokuBolge } from './doku';
 
 export type Lines = {
@@ -25,6 +26,7 @@ export type Lines = {
 };
 
 export type UretInput = {
+  iz?: ArrayBuffer;
   /** Sahne kaydındaki kimlik (lib/tarih3d/sahneler.ts). */
   sahne: string;
   heights: Float32Array;
@@ -527,9 +529,32 @@ function uret1453(input: UretInput, sahne: SahneTanim): UretOutput {
     bolgeler.push(galataBolge());
     bolgeler.push(kume(USKUDAR, uskudarKarisim, () => true, 0.3));
   }
-  const doku = dokuUret({ tohum: 1453, bolgeler, uygun, taban: (x, z, r) => baseY(hf, x, z, r), sokak: 4 });
+  const taban = (x: number, z: number, r: number) => baseY(hf, x, z, r);
+  const ic = !input.evSayisi && yerlesim(input.iz, 3, (x,z) => inSur(x,z) && uygun(x,z), taban,
+    bolgeler.slice(0,-2).reduce((n,b) => n+b.n, 0));
+  const galata = ic && yerlesim(input.iz, 3, (x,z) => inGal(x,z) && uygun(x,z), taban, Math.round(GALATA_EV*dens), true);
+  const doku = dokuUret({ tohum: 1453, bolgeler: ic && galata ? bolgeler.slice(-1) : bolgeler, uygun, taban, sokak: 4 });
   if (input.evSayisi) st.houses_sur = doku.sayi;
-  else {
+  else if (ic && galata) {
+    st.houses_sur = ic.sayi;
+    st.houses_galata = galata.sayi;
+    st.houses_uskudar = doku.sayi;
+    // Aynı konut türünün Üsküdar ve sur içindeki örneklerini birlikte koru.
+    for (const grup of [ic, galata]) {
+      for (const [tur, yeni] of Object.entries(grup.evler) as [KonutTuru, Float32Array][]) {
+        const once = doku.evler[tur];
+        if (!once) doku.evler[tur] = yeni;
+        else {
+          const tum = new Float32Array(once.length + yeni.length);
+          tum.set(once);
+          tum.set(yeni, once.length);
+          doku.evler[tur] = tum;
+        }
+      }
+    }
+    st.v12 = ic.sayi + galata.sayi;
+    doku.sayi += ic.sayi + galata.sayi;
+  } else {
     const n = CLUSTERS_SUR_ICI.length;
     st.houses_sur = doku.bolgeSayilari.slice(0, n).reduce((a, b) => a + b, 0);
     st.houses_galata = doku.bolgeSayilari[n];

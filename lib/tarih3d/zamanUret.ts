@@ -9,6 +9,7 @@
 import type { BufferGeometry } from 'three';
 import { Heightfield, rng, toXZ } from './geo';
 import { Acc, CokgenMaske, INST_STRIDE, SeritMaske, baseY, buildKit, renkle, ribbon, walls, type Lines, type WallSpec } from './uret';
+import { EVRELER, yerlesim, type Izler } from './yerlesim';
 import { dokuUret, type DokuBolge } from './doku';
 import { KONUT_TURLERI, type KonutTuru } from './konut';
 import { YAPILAR, halKarti, halKutlesi } from './haller';
@@ -36,6 +37,7 @@ import {
 } from './zaman';
 
 export type ZamanGirdi = {
+  izler?: Izler;
   heights: Float32Array;
   w: number;
   h: number;
@@ -454,12 +456,23 @@ export function zamanUret(input: ZamanGirdi): ZamanCikti {
     };
 
     ev.forEach((e: Evre, k) => {
-      const bolgeler: DokuBolge[] = e.bolgeler.flatMap((b, bi) => {
+      const no = EVRELER[e.id];
+      const iz = no && input.izler?.[no];
+      const alanlar = e.bolgeler.map(b => {
         const [x, z] = toXZ(b.lat, b.lon);
-        const bolge = { x, z, r: b.r, n: Math.round(b.n * dens), aci: b.aci, dusus: b.dusus ?? 0.7 };
-        return mahallelere(bolge, sinirFn[b.sinir], uygun, tohumOf(`${e.id}#${bi}`), e.karisim, e.seyreklik);
+        return { x, z, r: b.r, n: Math.round(b.n * dens), aci: b.aci, dusus: b.dusus ?? 0.7, sinir: sinirFn[b.sinir] };
       });
-      const doku = dokuUret({ tohum: tohumOf(e.id), bolgeler, uygun, taban, sokak: 4 });
+      const ornek = iz ? yerlesim(
+        iz, no,
+        (x, z) => alanlar.some(b => (x - b.x) ** 2 + (z - b.z) ** 2 <= b.r ** 2 && b.sinir(x, z)) && uygun(x, z),
+        taban, alanlar.reduce((n, b) => n + b.n, 0), s.id === 'galata',
+      ) : null;
+      if (ornek) st['v12_' + e.id] = ornek.sayi;
+      const doku = ornek ?? dokuUret({
+        tohum: tohumOf(e.id), uygun, taban, sokak: 4,
+        bolgeler: alanlar.flatMap(({ sinir, ...bolge }, bi) =>
+          mahallelere(bolge, sinir, uygun, tohumOf(`${e.id}#${bi}`), e.karisim, e.seyreklik)),
+      });
       for (const [tur, d] of Object.entries(doku.evler) as [KonutTuru, Float32Array][])
         for (let o = 0; o < d.length; o += INST_STRIDE) {
           const x = d[o];

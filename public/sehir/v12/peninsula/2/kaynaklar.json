@@ -1,0 +1,209 @@
+{
+"surum": "1.1",
+"guven_olcegi": {
+"A": "arkeolojik ya da fiziksel kanıt",
+"B": "güçlü dönem belgesi",
+"C": "akademik rekonstrüksiyon",
+"D": "benzer dönem ve yapılardan çıkarım",
+"E": "bilinmiyor; temsilî"
+},
+"kaynaklar": [
+{
+"ad": "istanbul-donemler-referans: 2-nova-roma-330/veri",
+"kapsam": "kuşaklar, yollar, surlar, anıt noktaları, mese_module.json"
+},
+{
+"ad": "Zosimos 2.30–31, Malalas, Notitia urbis",
+"kapsam": "forum, sur, tapınaklar"
+},
+{
+"ad": "GEM-15 DTM (Google, CC BY 4.0), EMODnet (CC BY 4.0)",
+"kapsam": "arazi ve deniz tabanı"
+}
+],
+"bilinenler": [
+{
+"ad": "Prosphorion limanı",
+"model": "claude/2-limanlar-halic-prosphorion",
+"guven": "C",
+"hata_m": 200,
+"dayanak": "Byzantion’un eski limanı"
+},
+{
+"ad": "Neorion limanı ve tersanesi",
+"model": "claude/2-limanlar-halic-neorion",
+"guven": "C",
+"hata_m": 200,
+"dayanak": "330’da yeni ya da yapımda"
+},
+{
+"ad": "Hipodrom",
+"model": "claude/2-hipodrom",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "Bugünkü Sultanahmet Meydanı ekseni; ölçüler Dagron, Golvin"
+},
+{
+"ad": "Kathisma (imparator locası)",
+"model": "claude/2-kathisma",
+"guven": "C",
+"hata_m": 20,
+"dayanak": "Hipodromun doğu kenarındaki boşluk"
+},
+{
+"ad": "Büyük Saray (Daphne, ilk evre)",
+"model": "claude/2-buyuk-saray",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "Kostenec; biçim E"
+},
+{
+"ad": "Zeuxippos Hamamı",
+"model": "claude/2-zeuxippos-hamami",
+"guven": "A",
+"hata_m": 25,
+"dayanak": "Casson, Talbot Rice 1928 kazısı"
+},
+{
+"ad": "Bazilika (stoa ile çevrili avlu)",
+"model": "claude/2-bazilika",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "Yerebatan’ın üstü"
+},
+{
+"ad": "Augustaion – Tetrastoon",
+"model": "claude/2-augustaion-tetrastoon",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "Ayasofya’nın güneyi"
+},
+{
+"ad": "Milion",
+"model": "claude/2-milion",
+"guven": "A",
+"hata_m": 15,
+"dayanak": "Ayakta kalan taş"
+},
+{
+"ad": "Eski kilise (Aya İrini)",
+"model": "claude/2-aya-irini",
+"guven": "B",
+"hata_m": 20,
+"dayanak": "Bugünkü kilisenin yeri"
+},
+{
+"ad": "Konstantin Forumu",
+"model": "claude/2-konstantin-forumu",
+"guven": "B",
+"hata_m": 5,
+"dayanak": "Çemberlitaş"
+},
+{
+"ad": "Konstantin Sütunu",
+"model": "claude/2-konstantin-sutunu",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "Çemberlitaş, yerinde"
+},
+{
+"ad": "Senato",
+"model": "claude/2-senato",
+"guven": "B",
+"hata_m": 30,
+"dayanak": "Forumun kuzeyi"
+},
+{
+"ad": "Strategion",
+"model": "claude/2-strategion",
+"guven": "C",
+"hata_m": 200,
+"dayanak": "Eski askerî meydan, Prosphorion ardı"
+},
+{
+"ad": "Capitolium",
+"model": "claude/2-capitolium",
+"guven": "C",
+"hata_m": 150,
+"dayanak": "Philadelphion yöresi"
+},
+{
+"ad": "Havariyun: Konstantin’in mozolesi (yapımda)",
+"model": "claude/2-havariyun",
+"guven": "B",
+"hata_m": 30,
+"dayanak": "Fatih Camii’nin yeri; 337’de bitti"
+},
+{
+"ad": "Akropol: Dor tapınağı",
+"model": "claude/2-akropol-tapinaklari-dor",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Malalas: Konstantin’in dokunmadığı üç tapınak"
+},
+{
+"ad": "Akropol: Artemis tapınağı",
+"model": "claude/2-akropol-tapinaklari-prostil",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Malalas"
+},
+{
+"ad": "Akropol: Aphrodite tapınağı",
+"model": "claude/2-akropol-tapinaklari-prostil",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Malalas"
+},
+{
+"ad": "Tiyatro",
+"model": "claude/2-akropol-tapinaklari-tiyatro",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Severus dönemi tiyatrosu, akropolün doğu yamacı"
+},
+{
+"ad": "Stadyum",
+"model": "claude/2-akropol-tapinaklari-stadyum",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Dionysios §10; Sarayburnu altı"
+},
+{
+"ad": "Horreum (Prosphorion)",
+"model": "claude/2-ambar-horreum",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Liman ardı ambarları"
+},
+{
+"ad": "Horreum (Neorion)",
+"model": "claude/2-ambar-horreum",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Liman ardı ambarları"
+},
+{
+"ad": "Uzun horreum",
+"model": "claude/2-ambar-horreum-uzun",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Liman ardı ambarları"
+},
+{
+"ad": "Mese kuzey kolunun sur kapısı",
+"model": "claude/2-konstantin-suru-kapi",
+"guven": "D",
+"hata_m": 100,
+"dayanak": "Adı ve yeri bilinmiyor"
+},
+{
+"ad": "Eski Altın Kapı",
+"model": "claude/2-konstantin-suru-kapi",
+"guven": "B",
+"hata_m": 100,
+"dayanak": "İsakapı"
+}
+],
+"kural": "Kuralla dolan konut, sokak ve bitki D ya da E güvenindedir; bilinen yollar katman/yollar.geojson içinde bilinen=true taşır."
+}

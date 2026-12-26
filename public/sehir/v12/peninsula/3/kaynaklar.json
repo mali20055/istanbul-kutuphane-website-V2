@@ -1,0 +1,475 @@
+{
+"surum": "1.1",
+"guven_olcegi": {
+"A": "arkeolojik ya da fiziksel kanıt",
+"B": "güçlü dönem belgesi",
+"C": "akademik rekonstrüksiyon",
+"D": "benzer dönem ve yapılardan çıkarım",
+"E": "bilinmiyor; temsilî"
+},
+"kaynaklar": [
+{
+"ad": "istanbul-donemler-referans: 3-konstantinopolis-1453/veri",
+"kapsam": "arazi kullanımı, kuleler, kapılar, kiliseler, yıkıntılar, ordu, donanma"
+},
+{
+"ad": "OpenStreetMap (ODbL)",
+"kapsam": "Galata sokakları, anıt izleri"
+},
+{
+"ad": "GEM-15 DTM (Google, CC BY 4.0), EMODnet (CC BY 4.0)",
+"kapsam": "arazi ve deniz tabanı"
+}
+],
+"bilinenler": [
+{
+"ad": "Hipodrom",
+"model": "claude/3-hipodrom",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "Tribünler kısmen ayakta; Buondelmonti, Tafur"
+},
+{
+"ad": "Bukoleon Sarayı",
+"model": "claude/3-buyuk-saray-bukoleon",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM; van Millingen"
+},
+{
+"ad": "Büyük Saray terasları",
+"model": "claude/3-buyuk-saray-teraslar",
+"guven": "C",
+"hata_m": 80,
+"dayanak": "Tafur 1437; Kostenec"
+},
+{
+"ad": "Kontoskalion limanı: ağız ve deniz suru",
+"model": "claude/3-kontoskalion-limani-agiz-sur",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "Pachymeres; Buondelmonti"
+},
+{
+"ad": "Kontoskalion limanı: rıhtım ve tersane",
+"model": "claude/3-kontoskalion-limani-havuz",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "VIII. Mikhail’in tersanesi"
+},
+{
+"ad": "Aetios açık sarnıcı",
+"model": "claude/3-aetius-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; Tursun Bey, Gyllius"
+},
+{
+"ad": "Aspar açık sarnıcı",
+"model": "claude/3-aspar-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; Tursun Bey, Gyllius"
+},
+{
+"ad": "Mokios açık sarnıcı",
+"model": "claude/3-mokios-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; Tursun Bey, Gyllius"
+},
+{
+"ad": "Valens su kemeri",
+"model": "claude/3-valens-su-kemeri",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi (Bozdoğan Kemeri)"
+},
+{
+"ad": "Theodosius Forumu (Tauros) kalıntısı",
+"model": "claude/3-theodosius-forumu",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "1928 kazısı"
+},
+{
+"ad": "Konstantin Sütunu",
+"model": "claude/3-konstantin-sutunu",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "ayakta"
+},
+{
+"ad": "Arkadios Sütunu",
+"model": "claude/3-arkadius-sutunu",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "ayakta"
+},
+{
+"ad": "Iustinianos Sütunu (Augustaion)",
+"model": "claude/3-justinianos-sutunu",
+"guven": "B",
+"hata_m": 5,
+"dayanak": "ayakta"
+},
+{
+"ad": "Gotlar Sütunu",
+"model": "claude/3-gotlar-sutunu",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "ayakta"
+},
+{
+"ad": "Ayasofya",
+"model": "claude/3-ayasofya",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Aya İrini",
+"model": "claude/3-aya-irini",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Havariyun Kilisesi (harap)",
+"model": "claude/3-havariyun",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Pantokrator Manastırı",
+"model": "claude/3-pantokrator",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Pantepoptes",
+"model": "claude/3-pantepoptes",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Khora (Kariye)",
+"model": "claude/3-kariye",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Pammakaristos",
+"model": "claude/3-pammakaristos",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Lips Manastırı",
+"model": "claude/3-lips",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Stoudios Manastırı",
+"model": "claude/3-stoudios",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Sergios ve Bakkhos",
+"model": "claude/3-kucuk-ayasofya",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Hagia Theodosia",
+"model": "claude/3-hagia-theodosia",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Myrelaion",
+"model": "claude/3-myrelaion",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Kyriotissa (Kalenderhane)",
+"model": "claude/3-kyriotissa",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Mouchliotissa",
+"model": "claude/3-mouchliotissa",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Hagios Andreas en Krisei",
+"model": "claude/3-hagios-andreas-krisei",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Hagios Theodoros",
+"model": "claude/3-hagios-theodoros",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Peribleptos",
+"model": "claude/3-peribleptos",
+"guven": "B",
+"hata_m": 10,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Hodegon",
+"model": "claude/3-hodegon",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Blakherna Kilisesi (yanık)",
+"model": "claude/3-blakherna-kilisesi",
+"guven": "B",
+"hata_m": 10,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Pege (Balıklı) Manastırı",
+"model": "claude/3-pege-manastiri",
+"guven": "B",
+"hata_m": 8,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Mangana: Aziz Georgios",
+"model": "claude/3-mangana",
+"guven": "B",
+"hata_m": 25,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "San Domenico (Dominiken kilisesi)",
+"model": "claude/3-arap-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Porphyrogennetos (Tekfur) Sarayı",
+"model": "claude/3-tekfur-sarayi",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Palazzo Comunale",
+"model": "claude/3-galata-palazzo-comunale",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Galata Kulesi (Christea Turris)",
+"model": "claude/3-galata-kulesi",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "OSM izi, churches.json"
+},
+{
+"ad": "Ayasofya atriyumu, kuzey revak",
+"model": "claude/3-ayasofya-atrium",
+"guven": "C",
+"hata_m": 5,
+"dayanak": "kazı ve gezgin çizimleri; atriyum 19. yüzyıla dek ayakta"
+},
+{
+"ad": "Ayasofya atriyumu, güney kalıntı",
+"model": "claude/3-ayasofya-atrium-guney",
+"guven": "C",
+"hata_m": 5,
+"dayanak": "kazı ve gezgin çizimleri; atriyum 19. yüzyıla dek ayakta"
+},
+{
+"ad": "Altın Kapı",
+"model": "claude/3-altin-kapi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Ksylokerkos Kapısı (Belgrat Kapısı)",
+"model": "claude/3-sur-kapisi-sivil",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "2. Askerî Kapı (Deuteron)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Pege Kapısı (Silivrikapı)",
+"model": "claude/3-kara-surlari-kapilari-pege",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "3. Askerî Kapı (Triton; Kalagros?)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Rhegion Kapısı (Mevlanakapı)",
+"model": "claude/3-kara-surlari-kapilari-rhegion",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "4. Askerî Kapı",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Aziz Romanos Kapısı (Topkapı)",
+"model": "claude/3-kara-surlari-kapilari-romanos",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Pempton Kapısı (5. Askerî Kapı, Sulukule/Hücum Kapısı)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Harisios Kapısı (Edirnekapı)",
+"model": "claude/3-kara-surlari-kapilari-harisios",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM)"
+},
+{
+"ad": "Eğrikapı (Kaligaria)",
+"model": "claude/3-blakherna-surlari-egrikapi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": ""
+},
+{
+"ad": "Anemas kuleleri",
+"model": "claude/3-blakherna-surlari-anemas",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "OSM; wall_towers.json B13–B14"
+},
+{
+"ad": "Blakherna Kapısı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Ayakapı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Cibali Kapısı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Eugenios Kapısı / Kentenarion kulesi (zincirin güney ucu)",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Değirmenkapı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Samatya Kapısı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Mangana limanı kapısı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Ahırkapı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Mermer Kule",
+"model": "claude/3-deniz-surlari-mermer-kule",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM"
+},
+{
+"ad": "Kastellion (zincir kulesi)",
+"model": "claude/3-galata-surlari-kastellion",
+"guven": "B",
+"hata_m": 20,
+"dayanak": "Yeraltı Camii"
+},
+{
+"ad": "II. Mehmed’in otağı (Maltepe)",
+"model": "claude/3-osmanli-ordugahi-otag-toplulugu",
+"guven": "C",
+"hata_m": 300,
+"dayanak": "Emecen; Kritovoulos"
+}
+],
+"kural": "Kuralla dolan konut, sokak ve bitki D ya da E güvenindedir; bilinen yollar katman/yollar.geojson içinde bilinen=true taşır."
+}

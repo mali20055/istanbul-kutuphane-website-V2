@@ -1,0 +1,4220 @@
+{
+"surum": "1.1",
+"guven_olcegi": {
+"A": "arkeolojik ya da fiziksel kanıt",
+"B": "güçlü dönem belgesi",
+"C": "akademik rekonstrüksiyon",
+"D": "benzer dönem ve yapılardan çıkarım",
+"E": "bilinmiyor; temsilî"
+},
+"kaynaklar": [
+{
+"ad": "istanbul-donemler-referans: 4-dersaadet-1890/veri",
+"kapsam": "kıyı, semt, yangın yerleri, yollar, surlar, yapı oranları, günlük yaşam"
+},
+{
+"ad": "OpenStreetMap (ODbL)",
+"kapsam": "sokak izleri, cami, kilise, han ve hamam yerleri"
+},
+{
+"ad": "GEM-15 DTM (Google, CC BY 4.0), EMODnet (CC BY 4.0)",
+"kapsam": "arazi ve deniz tabanı"
+}
+],
+"bilinenler": [
+{
+"ad": "Altın Kapı",
+"model": "claude/3-altin-kapi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Ksylokerkos Kapısı (Belgrat Kapısı)",
+"model": "claude/3-sur-kapisi-sivil",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "2. Askerî Kapı (Deuteron)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Pege Kapısı (Silivrikapı)",
+"model": "claude/3-kara-surlari-kapilari-pege",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "3. Askerî Kapı (Triton; Kalagros?)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Rhegion Kapısı (Mevlanakapı)",
+"model": "claude/3-kara-surlari-kapilari-rhegion",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "4. Askerî Kapı",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Aziz Romanos Kapısı (Topkapı)",
+"model": "claude/3-kara-surlari-kapilari-romanos",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Pempton Kapısı (5. Askerî Kapı, Sulukule/Hücum Kapısı)",
+"model": "claude/3-sur-kapisi-askeri",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Harisios Kapısı (Edirnekapı)",
+"model": "claude/3-kara-surlari-kapilari-harisios",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "wall_towers.json (Kültür Envanteri, OSM); 1890'da ayakta, harap"
+},
+{
+"ad": "Eğrikapı",
+"model": "claude/3-blakherna-surlari-egrikapi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": ""
+},
+{
+"ad": "Anemas zindanları",
+"model": "claude/3-blakherna-surlari-anemas",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "OSM; wall_towers.json"
+},
+{
+"ad": "Samatya Kapısı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Ahırkapı",
+"model": "claude/3-deniz-surlari-kapi",
+"guven": "B",
+"hata_m": 40,
+"dayanak": "walls.geojson"
+},
+{
+"ad": "Mermer Kule",
+"model": "claude/4-deniz-surlari-mermer-kule",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM"
+},
+{
+"ad": "Topçu Kulesi (Yedikule Hisarı)",
+"model": "claude/4-yedikule-kule",
+"guven": "B",
+"hata_m": 5,
+"dayanak": "OSM izi (çap 17–19 m)"
+},
+{
+"ad": "Hazine Kulesi (Yedikule Hisarı)",
+"model": "claude/4-yedikule-kule",
+"guven": "B",
+"hata_m": 5,
+"dayanak": "OSM izi (çap 17–19 m)"
+},
+{
+"ad": "Ahmed Kulesi (Yedikule Hisarı)",
+"model": "claude/4-yedikule-kule",
+"guven": "B",
+"hata_m": 5,
+"dayanak": "OSM izi (çap 17–19 m)"
+},
+{
+"ad": "Yedikule Hisarı kapısı",
+"model": "claude/4-topkapi-sogukcesme-kapisi",
+"guven": "C",
+"hata_m": 20,
+"dayanak": ""
+},
+{
+"ad": "Ayasofya Camii",
+"model": "claude/4-ayasofya",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Aya İrini (Harbiye ambarı)",
+"model": "claude/4-aya-irini",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sultanahmet Camii",
+"model": "claude/4-sultanahmet-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Süleymaniye Camii",
+"model": "claude/4-suleymaniye-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Fatih Camii",
+"model": "claude/4-fatih-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Beyazıt Camii",
+"model": "claude/4-beyazit-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Şehzade Camii",
+"model": "claude/4-sehzade-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Yeni Cami",
+"model": "claude/4-yeni-cami",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Nuruosmaniye Camii",
+"model": "claude/4-nuruosmaniye-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Mihrimah Sultan Camii",
+"model": "claude/4-mihrimah-sultan-camii-edirnekapi",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Pertevniyal Valide Sultan Camii",
+"model": "claude/4-pertevniyal-valide-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Hırka-i Şerif Camii",
+"model": "claude/4-hirka-i-serif-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Küçük Ayasofya Camii",
+"model": "claude/4-kucuk-ayasofya",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Kariye Camii",
+"model": "claude/4-kariye",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Fethiye Camii",
+"model": "claude/4-pammakaristos",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Zeyrek (Molla) Camii",
+"model": "claude/4-pantokrator",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Arap Camii",
+"model": "claude/4-arap-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Kılıç Ali Paşa Camii",
+"model": "claude/4-kilic-ali-pasa-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Nusretiye Camii",
+"model": "claude/4-nusretiye-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Rum Ortodoks Patrikhanesi (Aya Yorgi)",
+"model": "claude/4-fener-rum-patrikhanesi",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Megali tou Genous Scholi",
+"model": "claude/4-megali-scholi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Ahrida Sinagogu",
+"model": "claude/4-balat-ahrida-sinagogu",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tekfur Sarayı (harap)",
+"model": "claude/4-tekfur-sarayi",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Mısır Çarşısı",
+"model": "claude/4-misir-carsisi",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Çemberlitaş",
+"model": "claude/4-konstantin-sutunu",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Beyazıt Yangın Kulesi",
+"model": "claude/4-beyazit-kulesi",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Harbiye Nezareti (Seraskerat)",
+"model": "claude/4-harbiye-nezareti",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Bâbıâli",
+"model": "claude/4-babiali",
+"guven": "B",
+"hata_m": 20,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sirkeci Garı (yapımı bitmek üzere)",
+"model": "claude/4-sirkeci-gari",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Cibali Tütün Fabrikası",
+"model": "claude/4-cibali-tutun-fabrikasi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Gotlar Sütunu",
+"model": "claude/4-gotlar-sutunu",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Haseki Kadın Hastanesi",
+"model": "claude/4-haseki-kadin-hastanesi",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Galata Kulesi",
+"model": "claude/4-galata-kulesi",
+"guven": "A",
+"hata_m": 3,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tünel, Pera istasyonu",
+"model": "claude/4-tunel",
+"guven": "A",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tünel, Karaköy istasyonu",
+"model": "claude/4-tunel-karakoy",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Galatasaray Mekteb-i Sultanîsi",
+"model": "claude/4-galatasaray-mektebi",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Cité de Péra",
+"model": "claude/4-cite-de-pera",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "İngiltere Elçiliği (Pera House)",
+"model": "claude/4-pera-elcilikleri-ingiltere",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Fransa Elçiliği",
+"model": "claude/4-pera-elcilikleri-fransa",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Rusya Elçiliği",
+"model": "claude/4-pera-elcilikleri-rusya",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Hollanda Elçiliği",
+"model": "claude/4-pera-elcilikleri-hollanda",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "İsveç Elçiliği",
+"model": "claude/4-pera-elcilikleri-isvec",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Almanya Elçiliği",
+"model": "claude/4-pera-elcilikleri-almanya",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Taksim Topçu Kışlası",
+"model": "claude/4-topcu-kislasi",
+"guven": "A",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane Müşirliği",
+"model": "claude/4-tophane-musiriyeti",
+"guven": "B",
+"hata_m": 20,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane-i Âmire dökümhanesi",
+"model": "claude/4-tophane-dokumhane",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane işçi kışlası",
+"model": "claude/4-tophane-isci-kislasi",
+"guven": "B",
+"hata_m": 25,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane Kasrı",
+"model": "claude/4-tophane-kasri",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane Çeşmesi",
+"model": "claude/4-tophane-cesmesi",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Tophane Saat Kulesi",
+"model": "claude/4-saat-kulesi",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Bâb-ı Hümâyun",
+"model": "claude/4-topkapi-bab-i-humayun",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "III. Ahmed Çeşmesi",
+"model": "claude/4-topkapi-ahmed-cesmesi",
+"guven": "B",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Bâbüsselâm",
+"model": "claude/4-topkapi-babusselam",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Bâbüssaâde",
+"model": "claude/4-topkapi-babussaade",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Saray Mutfakları",
+"model": "claude/4-topkapi-mutfaklar",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Harem-i Hümâyun",
+"model": "claude/4-topkapi-harem",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Kubbealtı ve Adalet Kulesi",
+"model": "claude/4-topkapi-adalet-kulesi",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Dış Hazine",
+"model": "claude/4-topkapi-dis-hazine",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Has Ahırlar",
+"model": "claude/4-topkapi-has-ahirlar",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Has Oda (Hırka-i Saadet)",
+"model": "claude/4-topkapi-has-oda",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Arz Odası",
+"model": "claude/4-topkapi-arz-odasi",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "III. Ahmed Kütüphanesi",
+"model": "claude/4-topkapi-ahmed-kutuphanesi",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Ağalar Camii",
+"model": "claude/4-topkapi-agalar-camii",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Seferli Koğuşu",
+"model": "claude/4-topkapi-seferli-kogusu",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Fatih Köşkü (Enderun Hazinesi)",
+"model": "claude/4-topkapi-hazine",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Bağdat Köşkü",
+"model": "claude/4-topkapi-bagdat-kosku",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Revan Köşkü",
+"model": "claude/4-topkapi-revan-kosku",
+"guven": "B",
+"hata_m": 10,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sofa Köşkü",
+"model": "claude/4-topkapi-sofa-kosku",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sofa Camii",
+"model": "claude/4-topkapi-sofa-camii",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Mecidiye Köşkü",
+"model": "claude/4-topkapi-mecidiye-kosku",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Hekimbaşı Odası",
+"model": "claude/4-topkapi-hekimbasi-odasi",
+"guven": "C",
+"hata_m": 15,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Saray karakolu",
+"model": "claude/4-topkapi-karakol",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Çinili Köşk (Müze-i Hümâyun)",
+"model": "claude/4-topkapi-cinili-kosk",
+"guven": "A",
+"hata_m": 4,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Müze-i Hümâyun, yeni bina (yapımda)",
+"model": "claude/4-topkapi-muze-insaati",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sanayi-i Nefise Mektebi",
+"model": "claude/4-topkapi-sanayi-i-nefise",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Darphane-i Âmire",
+"model": "claude/4-topkapi-darphane",
+"guven": "C",
+"hata_m": 30,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Sepetçiler Kasrı",
+"model": "claude/4-topkapi-sepetciler-kasri",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; landmarks.json"
+},
+{
+"ad": "Yavuz Selim Camii",
+"model": "claude/4-yavuz-selim-camii",
+"guven": "B",
+"hata_m": 3,
+"dayanak": "yeri ve izi OSM; yükseklik ve cephe ayrıntısı temsilî (D)"
+},
+{
+"ad": "Laleli Camii",
+"model": "claude/4-laleli-camii",
+"guven": "B",
+"hata_m": 3,
+"dayanak": "yeri ve izi OSM; yükseklik ve cephe ayrıntısı temsilî (D)"
+},
+{
+"ad": "Rüstem Paşa Camii",
+"model": "claude/4-rustem-pasa-camii",
+"guven": "B",
+"hata_m": 3,
+"dayanak": "yeri ve izi OSM; yükseklik ve cephe ayrıntısı temsilî (D)"
+},
+{
+"ad": "Cerrahpaşa Camii",
+"model": "claude/4-cerrahpasa-camii",
+"guven": "B",
+"hata_m": 3,
+"dayanak": "yeri ve izi OSM; yükseklik ve cephe ayrıntısı temsilî (D)"
+},
+{
+"ad": "Mahmut Paşa Camii",
+"model": "claude/4-mahmut-pasa-camii",
+"guven": "B",
+"hata_m": 3,
+"dayanak": "yeri ve izi OSM; yükseklik ve cephe ayrıntısı temsilî (D)"
+},
+{
+"ad": "Ayasofya şadırvanı, muvakkithane ve sıbyan mektebi",
+"model": "claude/4-ayasofya-kulliye",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; model yerleşim notu"
+},
+{
+"ad": "Ayasofya türbeleri",
+"model": "claude/4-ayasofya-turbeler",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; model yerleşim notu"
+},
+{
+"ad": "I. Mahmud imareti",
+"model": "claude/4-ayasofya-imaret",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi; model yerleşim notu"
+},
+{
+"ad": "At Meydanı anıtları",
+"model": "claude/4-hipodrom-meydan",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "ayakta"
+},
+{
+"ad": "Kapalıçarşı",
+"model": "claude/4-kapalicarsi",
+"guven": "A",
+"hata_m": 8,
+"dayanak": "OSM izi; Spry 1895 planı"
+},
+{
+"ad": "Divanhane (Bahriye Nezareti)",
+"model": "claude/4-divanhane",
+"guven": "A",
+"hata_m": 5,
+"dayanak": "OSM izi; LoC 3b28517"
+},
+{
+"ad": "Kalyoncu Kışlası",
+"model": "claude/4-kalyoncu-kislasi",
+"guven": "B",
+"hata_m": 10,
+"dayanak": "OSM izi; LoC 3b46880"
+},
+{
+"ad": "Tersane-i Âmire, 1. havuz",
+"model": "claude/4-tersane-havuz",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "PERA-GALATA §10 (üç havuz)"
+},
+{
+"ad": "Tersane-i Âmire, 2. havuz",
+"model": "claude/4-tersane-havuz",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "PERA-GALATA §10 (üç havuz)"
+},
+{
+"ad": "Tersane-i Âmire, 3. havuz",
+"model": "claude/4-tersane-havuz",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "PERA-GALATA §10 (üç havuz)"
+},
+{
+"ad": "Kızak hangarı 1",
+"model": "claude/4-tersane-kizak",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "Abdülhamid albümü (tersane havuzları)"
+},
+{
+"ad": "Kızak hangarı 2",
+"model": "claude/4-tersane-kizak",
+"guven": "C",
+"hata_m": 60,
+"dayanak": "Abdülhamid albümü (tersane havuzları)"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Tersane atölyesi",
+"model": "claude/4-tersane-atolye",
+"guven": "C",
+"hata_m": 25,
+"dayanak": "OSM sanayi izi; biçim tip model"
+},
+{
+"ad": "Seraskerat kapısı",
+"model": "claude/4-harbiye-nezareti-kapisi",
+"guven": "B",
+"hata_m": 15,
+"dayanak": "bugünkü üniversite kapısı"
+},
+{
+"ad": "Seraskerat köşkü",
+"model": "claude/4-harbiye-nezareti-kosku",
+"guven": "C",
+"hata_m": 40,
+"dayanak": ""
+},
+{
+"ad": "Bozdoğan Kemeri",
+"model": "claude/4-valens-su-kemeri",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi"
+},
+{
+"ad": "Bâbıâli paşa kapısı",
+"model": "claude/4-babiali-pasa-kapisi",
+"guven": "B",
+"hata_m": 20,
+"dayanak": ""
+},
+{
+"ad": "Karagümrük çukurbostanı (Aetios sarnıcı)",
+"model": "claude/3-aetius-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi"
+},
+{
+"ad": "Sultanselim çukurbostanı (Aspar sarnıcı)",
+"model": "claude/3-aspar-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi"
+},
+{
+"ad": "Altımermer çukurbostanı (Mokios sarnıcı)",
+"model": "claude/3-mokios-sarnici",
+"guven": "A",
+"hata_m": 6,
+"dayanak": "OSM izi"
+},
+{
+"ad": "Soğukçeşme Kapısı",
+"model": "claude/4-topkapi-sogukcesme-kapisi",
+"guven": "B",
+"hata_m": 15,
+"dayanak": ""
+},
+{
+"ad": "Alay Köşkü",
+"model": "claude/4-topkapi-alay-kosku",
+"guven": "B",
+"hata_m": 12,
+"dayanak": ""
+},
+{
+"ad": "Galata Köprüsü (1875)",
+"model": "claude/4-galata-koprusu",
+"guven": "A",
+"hata_m": 10,
+"dayanak": "OSM (eski köprü izi); Goad"
+},
+{
+"ad": "Unkapanı Köprüsü (Cisr-i Atik)",
+"model": "claude/4-galata-koprusu",
+"guven": "D",
+"hata_m": 25,
+"dayanak": "Stolpe 1882, yeri"
+},
+{
+"ad": "Sultan Ahmet Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hasan Paşa Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ekmekçizade Ahmet Paşa Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "KuyucuMurat Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cedid Mehmet Efendi Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Siyavuş Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Nuruosmaniye Medresesi ve İmareti",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Türkiye Yazarlar Birliği Derneği (Kızlarağası Medresesi)",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cafer Ağa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haseski Hürrem Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aziz Mahmud Hüdayi Vakfı Gazanfer Ağa Medresesi Eğitim ve Kültür Merkezi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Semiz Ali Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ankaravi Mehmet Efendi Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Halil Efendi Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hafız Ahmet Paşa Camii ve Medresesi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sokullu Mehmet Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hadım Hasan Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İsmail Ağa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Eftalzade Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cedid Abdürrahim Efendi Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sultan 1. Abdülhamit Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Davutpaşa Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Esekapı Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zal Mahmut Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şah Sultan Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sultan 1. Abdülhamit Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Rüstem Paşa Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Atik Ali Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şehzade Mehmed Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Caferpaşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Fatih Tabhane Medresesi",
+"model": "claude/4-medrese",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Nişancı Mehmet Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Koca Mustafa Paşa Medresesi",
+"model": "claude/4-medrese-kucuk",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mehmet Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Alman Protestan Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Elpida Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tavaşı-Süleymanağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeyh Raşid Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İbrahim Çavuş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Geylani Tekke Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mustafa Çavuş Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Helvacıbaşı İskenderağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zeynep Sultan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kurt Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Güzelce Kasımpaşa Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kücük Piyale Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sinan Pasa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ahi Çelebi Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bayezit Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mimar Mehmet Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Hüsrev Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Damat İbrahim Paşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kalenderhane Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kirazlı Mescit",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Vefa Kilise Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Gazi Atik Ali Paşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Katip Şemsettin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aynül Hayat Hatun Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Behram Çavuş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İshak Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Akbıyık Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sanasaryan Han",
+"model": "claude/4-han",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Samanveren Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Üç Kapılı Suhulet Han",
+"model": "claude/4-han",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tahtakale Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Timurtaş Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Hovhan Vosgeperan Ermeni Katolik Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saraç Doğan Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kamer Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Firuz Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haseki Hürrem Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kemankeş Karamustafa Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saint Benoît Latin Katolik Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Makbul İbrahim Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Müeyyetzade Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Crimea Memorial Church",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Nikola Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bodrum Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kızılminare Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cihangir Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ioanes Prodromos Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Yerrortutyun",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Beyazid-i Cedid Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Fatma Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Eyyuhumahmet Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çorlulu Ali Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Canfeda Hatun Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yarhisar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hızır Çavuş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İlyas Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Firuzağa Camisi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sirkeci Mustafa Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ekmekçibaşı Ali Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Muhyiddin Molla Fenari Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Galatasaray Hamam",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Valide Hanı Mescidi",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yavaşçı Şahin Mehmet Ali Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bezzazi Cedit Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kürkçü Hanı",
+"model": "claude/4-han",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Beşir Ağa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şengül Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Fenari Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cezeri Kasımpaşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Selime Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tomtom Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Evangelistra Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yerebatan Üskübi İbrahim Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hadım İbrahim Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kurtuluş Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Taht Kadısı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mosque Sururi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Beyoğlu Emin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Rum Ortodoks Aya Konstantin Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aşık Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Adile Şah Kadın Hatice Sultan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı İlyas Yatağan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Balat Surp Hireşdagabet Ermeni Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Ali Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yusuf Secaattin Ambarı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cafer Subaşı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kovacı Dede Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hace-i Rakım Musta Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mesih Ali Paşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Altay Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bali Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kadı Asker Mehmet Efendi Parmakkapı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Beyceğiz Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cezer-i Kasım Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cağaloğlu Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Seyyid Ömer Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hüseyin Kethüda Sormagir Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hekimoğlu Alipaşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Davutpaşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Başçı Mahmut Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İskender Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeb Sefa Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bala Süleyman Ağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Atik Ali Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Pirinççi Sinan Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tercüman Yunus Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Öküz Mehmet Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Macuncu Kasım Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Koruk Mahmudağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Odabaşı Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Muratpasa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Selçuk Sultan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sokullu Şehit Mehmed Paşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sümbül Efendi Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Küçük Mustafa Paşa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kumrulu Mescid",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Üç Mihraplı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yavuz Ersinan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sultan Selim Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Fenari İsa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Asdvadzadzin Ermeni Patriklik Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kantarcılar Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hz. Cabir Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Θεοτόκος των Βλαχερνών",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hirami Ahmet Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mehmet Ağa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kazasker İvaz Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeyh Süleyman Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sancaktar Hayrettin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mimar Acem Örümceksiz Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İshakpaşa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kapıağası Mahmutağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çardaklı Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hasan Ağa Nakilbent Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Dizdariye Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tarakçılar Daye Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kepenekçi Sinan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Gıyasettin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haraççı Karamehmet Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bıçakçı Alaattin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Divitler Keklik Mehmet Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Hasan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Keçeçizade Fuat Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kasap Demirhun Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ümmü Gülsüm Cami Çivizade Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Manisali Mehmet Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sanki Yedim Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sinan Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Gül Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Debbağ Yunus Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mismarcı Sucaattin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ali Yazıcı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tarihi Tahta Minare Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı İsa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hz. Kab Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Oduncu Yarıcızade Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Kasım Günani Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hammami Muhiyiddin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karaali Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Derviş Ali Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sekbanbaşı Yakup Ağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Katip Sinan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Katip Kasım Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Nalbant Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Nişancı Mehmet Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kazgancı Sadi Mehmet Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bezmialem Valide Sultan Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Katip Muslihuddin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bayezid Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kürkçübaşı Ahmet Şemsettin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Hovannes Ermeni Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ali Fakih Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Duhani Mustfabey Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Arakiyeci Ahmet Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sitte-i Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cambaziye Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Evliya Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hasırcı Melek Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Melek Hatun Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çivicizade Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Caferağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Nikola Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Mina Rum Ortodoks Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Yorgi Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Bayram Kaftani Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şemi Molla Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sofular Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Akseki Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Akşemsettin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tuti Abdüllatif Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mimar Sinan Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Emir Buhari Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karabaş Veli Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Muhtesip İskender Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mesih Mehmet Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Keçeçi Piri Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Neslişah Sultan Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sarmaşık Rum Ortodoks Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tekfur Saray Hançerli Panagia Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Panayasude Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hz. Ebuzer Gifari Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "K. Muslihittin Yazıcı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mustafa İsmet Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aytodori Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İbrahim Paşa Muhsine Hatum Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hüseyin Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ramazan Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Vezir Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Vilayet Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Paşa Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hidayet Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çelebioğlu Hoca Alaaddin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Küçük Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Divanı Ali Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Dibekli Eminbey Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kasap İlyas Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haydar Kethüda Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aydın Kethüda Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Arakiyeci Mehmed Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kemalettin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Hovannes Ermeni Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şehsuvarbey Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Aşkı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Nikola Ayazması",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bıçakçı Alaaddin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ahmet Çavuşoğlu Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoşkadem Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kemalpaşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zenbilli Ali Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Burmalı Mescid",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zal Mahmut Paşa Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İsmailağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mimar Hayrettin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Köprülü Mehmet Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kadırga Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bostani Ali Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şahu Geda Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Asdvadzadzin Ermeni Katolik Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bereketzade Ali Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hobyar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çorlulu Ali Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bereketzade Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Gedikpaşa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mihrimah Sultan Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "H. Ahmet Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sahaf Muhittin Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kapıüstü Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Nişancı Mehmetpaşa Camii",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İskender Ağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Pişmaniye Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kasap Halil Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Husambey Tezgahcilar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kulaklsız Çarşı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Okçular Mescidi",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mescid",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ferruh Kethuda Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Çelebi Cami (Fındıklı Camii)",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ebul Fadıl Mehmet Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Azapkapı Sokullu Mehmet Paşa Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Piri Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kara Ahmet Paşa Cami",
+"model": "claude/4-vezir-camii",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeyh Ebül Vefa Cami",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Kiryaki Rum Ortodoks Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mehmet Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şah Sultan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bayezid-i Cedid Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çavuşzade Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mercan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Alipaşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haseki Sultan Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zeyrek Çinili Hamam",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karanohut Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aynalı Çeşme Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Fındıkzade Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kazasker Abdurrahman Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Şeref Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Softa Sinan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Lütfü Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Süryani Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çadırcı Ahmet Çelebi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kaliçeçi Hasanağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Gedikpaşa Ermeni Protestan Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Esir Kemal Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Veledi Karabaş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çoban Çavuş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karamani Piri Mehmet Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Keyci Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haci Huseyin Aga Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Analipsi Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ermeni Katolik Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mihrişah Hacı Kadın Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Abdi Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ağa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Üveyz Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Dibek Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Horhor Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ahmediye Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yayla Kambur Mustafa Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Dülgerzade Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sofular Molla Hüsrev Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ali Paşa Hanı",
+"model": "claude/4-han",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Hamza Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saatci Yokusu Softa Hatip Camiİ",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Zehrakiri Kemal Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şevket Dokur Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Lalezar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Atlamataşı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tarihi Rum Ortodoks Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Seyh Husamettin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Bekir Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Akbaba Mehmet Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Soğan Ağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saraç İshak Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Üçbaş Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ayın Biri Rum Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hızır Bey Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Eski İmaret Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tahirağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tarihi Hacı Ferhat Ağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Piri Mehmet Paşa Camii, Zeyrek",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Surp Tateos – Surp Partoğomeos Ermeni Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Salih Paşa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şazeli Tekke Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Üsküplü Çakırağa Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Emin Sinan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şah Habun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Altıpoğaça Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Seferikoz Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yakup Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kocamustafapaşa Hamamı",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Arpacılar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Panagia Paramythia Church",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Rum Ortodoks Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Uşşaki Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Harbi Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cebeci Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karaki Hüseyin Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Ilyas bey camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aya Dimitri Kilisesi",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Emir Buhari Tekkesi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saçlı Abdülkadir Efendi Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çatmalı Mescit",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacimimi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Hüsrev Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Gedik Abdi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Emekyemez Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şehsuvar Bey Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yeni Hamam",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kadı Mehmet Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Büyük Hamam",
+"model": "claude/4-hamam",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Biserica Sf. Paraskieva",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeyhülislâm Mustafa Efendi Tekkesi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Süleyman Subaşı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sofular Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "St Paul Coptic Orthodox Church in Surp Pirgiç",
+"model": "claude/4-mahalle-kilisesi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kaptanpaşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Ferhat Ağa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Büyük Ticaret Han",
+"model": "claude/4-han",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şeyhülislam Mehmed Cemaleddin Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sivasi Tekke Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haci Şaban Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Muhammed Bedrettin Türbesi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hürrem Çavuş Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Molla Hüsrev Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Arpa Emini Mescidi",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "18 Sekbanlar Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çandarlızade Atik İbrahim Paşa Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Arpacı Hayrettin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Selahi Mehmet Efendi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Çeribaşı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haşimi Emir Osman Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Tevkii Câfer Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karagöz Mehmet Paşa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Uzun Yusuf Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yolcuzade camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Saribeyazit Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kırmızı Minare Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Koca Sinan Paşa Külliyesi",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yolgeçen Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şüca Mehmet Çavuş Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Aksaray Katip Müslihiddin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kürkçübaşı Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Kefeli Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Haydarhane Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Okçu Musa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cambaziye Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Ali Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hoca Kasım Günani Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sururi Daye Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı Piri Camii",
+"model": "claude/4-kubbeli-cami",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sultan Mustafa Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sefer Kethüda Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Acemoğlu Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Avcı Bey Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Camcılar Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Güngörmez Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Hacı İlyas Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karabaş Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Samani Virani Sani Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Seyid Ali Çelebi Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Sirkeci Muslihiddin Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şaban Kaptan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Şahkulu Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yahya Kethüda Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yeldeğirmeni Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Cankurtaran Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Üçler Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Katip Sinan Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Beşerler Mescidi",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Yenikapı Yalı Cami",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Mihrinaz Hatun Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "İtfaiye Şehitleri Camii",
+"model": "claude/4-mahalle-mescidi",
+"guven": "D",
+"hata_m": 8,
+"dayanak": "yeri OSM izinden; 1890'daki biçimi temsilî"
+},
+{
+"ad": "Karaköy (Köprü başı) iskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Şarap İskelesi (Galata)",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Vapur acenteleri iskelesi (Galata)",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Sirkeci İskelesi (Galata yakası)",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Tophane İskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Yağkapanı İskelesi",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Balıkpazarı İskelesi",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Üsküdar İskelesi (Eminönü)",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Sirkeci İskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Eminönü vapur iskelesi (Haliç vapurları)",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Liman İskelesi (Eminönü)",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Kasımpaşa iskelesi",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Hasköy iskelesi",
+"model": "claude/4-iskele-kayik",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Fener iskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Balat iskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Ayvansaray iskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+},
+{
+"ad": "Sütlüce iskelesi",
+"model": "claude/4-iskele",
+"guven": "C",
+"hata_m": 40,
+"dayanak": "districts.geojson"
+}
+],
+"kural": "Kuralla dolan konut, sokak ve bitki D ya da E güvenindedir; bilinen yollar katman/yollar.geojson içinde bilinen=true taşır."
+}

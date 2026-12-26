@@ -215,6 +215,13 @@ export function Home() {
               </span>
             </span>
           </LazyLink>
+          <LazyLink href="/gez" className="mt-2 flex min-h-14 items-center justify-between gap-4 rounded-l border border-line px-6 py-4 hover:border-gold">
+            <span>
+              <span className="block font-display text-2xl font-semibold">Serbest gezinme</span>
+              <span className="text-muted">Dört dönemde sokakları dolaş, 2026 İstanbul’unu makette incele.</span>
+            </span>
+            <ArrowRight className="shrink-0 text-gold" aria-hidden />
+          </LazyLink>
         </section>
 
         <div className="mt-16 grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">

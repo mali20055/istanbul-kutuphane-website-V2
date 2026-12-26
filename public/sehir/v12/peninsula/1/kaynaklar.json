@@ -1,0 +1,122 @@
+{
+"surum": "1.1",
+"guven_olcegi": {
+"A": "arkeolojik ya da fiziksel kanıt",
+"B": "güçlü dönem belgesi",
+"C": "akademik rekonstrüksiyon",
+"D": "benzer dönem ve yapılardan çıkarım",
+"E": "bilinmiyor; temsilî"
+},
+"kaynaklar": [
+{
+"ad": "istanbul-donemler-referans: byzantion_340.json, *_340.geojson",
+"kapsam": "sur hattı, meydan, kutsal alan, yoğunluk"
+},
+{
+"ad": "Ksenophon, Anabasis 7.1 ve Hellenika 1.3",
+"kapsam": "Trak kapısı, Thrakion, liman"
+},
+{
+"ad": "Dionysios Byzantios, Anaplous Bosporou",
+"kapsam": "kutsal alanlar, burunlar"
+},
+{
+"ad": "GEM-15 DTM (Google, CC BY 4.0), EMODnet (CC BY 4.0)",
+"kapsam": "arazi ve deniz tabanı"
+}
+],
+"bilinenler": [
+{
+"ad": "Akropol tapınağı",
+"model": "claude/1-akropol-tapinagi",
+"guven": "D",
+"hata_m": 150,
+"dayanak": "Her polisin akropolünde beklenir; yeri ve tanrısı bilinmiyor"
+},
+{
+"ad": "Akropol sunağı",
+"model": "claude/1-akropol-sunagi",
+"guven": "D",
+"hata_m": 150,
+"dayanak": "Tapınak önü sunağı"
+},
+{
+"ad": "Poseidon tapınağı ve burun kutsal alanı",
+"model": "claude/1-burun-kutsal-alani",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Dionysios, Anaplous §9"
+},
+{
+"ad": "Athena Ekbasia sunağı",
+"model": "claude/1-burun-kutsal-alani-sunak",
+"guven": "D",
+"hata_m": 250,
+"dayanak": "Dionysios, Anaplous §8"
+},
+{
+"ad": "Artemis Orthosia sunağı",
+"model": "claude/1-artemis-orthosia-sunagi",
+"guven": "E",
+"hata_m": 800,
+"dayanak": "Herodotos 4.87 (varlık B, yer E)"
+},
+{
+"ad": "Dionysos tapınağı",
+"model": "claude/1-dionysos-tapinagi",
+"guven": "E",
+"hata_m": 800,
+"dayanak": "Herodotos 4.87 (varlık B, yer E)"
+},
+{
+"ad": "Plouton tapınağı",
+"model": "claude/1-plouton-tapinagi",
+"guven": "C",
+"hata_m": 200,
+"dayanak": "Dionysios, Anaplous §14; Philippos kuşatmada malzemesi için söktü"
+},
+{
+"ad": "Hera tapınağı (513 yangınından sonraki küçük yapı)",
+"model": "claude/1-burun-kutsal-alani-oikos",
+"guven": "E",
+"hata_m": 200,
+"dayanak": "Dionysios, Anaplous §13; 340 hâli bilinmiyor"
+},
+{
+"ad": "Agora stoası kuzey",
+"model": "claude/1-agora-stoa",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Agora için 1–2 taş stoa önerisi"
+},
+{
+"ad": "Agora stoası batı",
+"model": "claude/1-agora-stoa",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Agora için 1–2 taş stoa önerisi"
+},
+{
+"ad": "Gemi barınakları (neosoikoi)",
+"model": "claude/1-neosoikoi",
+"guven": "D",
+"hata_m": 300,
+"dayanak": "Ksenophon, Anabasis 7.1.19 (gemiler kızakta)"
+},
+{
+"ad": "Trak kapısı",
+"model": "claude/1-akropol-kapisi",
+"guven": "D",
+"hata_m": 200,
+"dayanak": "Ksenophon, Anabasis 7.1.12–37"
+},
+{
+"ad": "Haliç (liman) kapısı",
+"model": "claude/1-akropol-kapisi",
+"guven": "E",
+"hata_m": 200,
+"dayanak": "Ksenophon, Anabasis 7.1.12–37"
+}
+],
+"kural": "Kuralla dolan konut, sokak ve bitki D ya da E güvenindedir; bilinen yollar katman/yollar.geojson içinde bilinen=true taşır."
+}

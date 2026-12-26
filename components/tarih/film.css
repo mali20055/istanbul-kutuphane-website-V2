@@ -1065,3 +1065,14 @@
 @media (hover: hover) {
   .atlas-credits summary:hover { color: var(--f-ink); }
 }
+
+.film-gez-link {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  gap:.55rem;
+  font:700 17px var(--font-sans);
+  color:#f1d495;
+}
+.film-gez-link:hover { text-decoration:underline; text-underline-offset:5px; }
+.film-sehir { background-position:center; background-size:cover; }

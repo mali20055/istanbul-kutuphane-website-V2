@@ -30,4 +30,4 @@ export function LazyLink({ onPointerEnter, onFocus, onTouchStart, ...props }: Co
 }
 
 /** Bu adrese giden bağlantı önceden indirilmesin mi? */
-export const isHeavyRoute = (href: string) => href === '/tarih';
+export const isHeavyRoute = (href: string) => href === '/tarih' || href === '/gez';

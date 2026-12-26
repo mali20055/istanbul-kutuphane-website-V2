@@ -1,0 +1,20 @@
+--- a/production/codex/atlas/cesit12.py
++++ b/production/codex/atlas/cesit12.py
+@@ -99,7 +99,16 @@
+     """Kayıttaki commit'ten: tablo yoksa çeşitsiz (V11 ile aynı) paket."""
+     kok=Path(__file__).resolve().parents[3];git=lambda *a:subprocess.check_output(['git','-C',str(kok),*a],text=True)
+     y=[p[11:] for p in git('-c','core.quotepath=off','ls-tree','-r','--name-only',sha,'production/claude').splitlines() if p.endswith(('.glb','cesit12.json'))]
+-    return Cesit(json.loads(oku(TABLO)) if TABLO in y else {},reg,oku,set(y))
++    tablo=json.loads(oku(TABLO)) if TABLO in y else {}
++    kaynak=Path(__file__).resolve().parent/'kaynak/v11'
++    if sha==json.loads((kaynak/'surum.json').read_text())['kamu']:
++        yasak=set(json.loads((kaynak/'kamu.json').read_text())['dislanan'])
++        # Kamu ikizinin çıkardığı yapı için asıl kayda ihtiyaç yok.
++        for asil in yasak:
++            if asil not in reg:tablo.pop(asil,None)
++        if any(r['model'] in yasak for satir in tablo.values() for r in satir):
++            raise ValueError('kamu tablosunda izin dışı çeşit')
++    return Cesit(tablo,reg,oku,set(y))
+
+ if __name__=='__main__':
+     ref=sys.argv[1] if len(sys.argv)>1 else 'HEAD';kok=Path(__file__).resolve().parents[3];oku=lambda y:subprocess.check_output(['git','-C',str(kok),'show',f'{ref}:production/{y}'])

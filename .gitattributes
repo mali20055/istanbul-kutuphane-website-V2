@@ -1,0 +1,7 @@
+# Dağıtılmış motor ve içerik özetli ikili parçalar bayt düzeyinde korunur.
+public/sehir/v12/** -text linguist-generated=true
+public/sehir/v12/**/*.js -diff
+public/sehir/v12/**/*.bin -diff
+public/sehir/v12/peninsula/index.html -diff
+public/gezi/*.bin -text -diff
+public/sehir/v12/lisans/*.txt -whitespace

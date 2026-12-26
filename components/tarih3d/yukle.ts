@@ -1,5 +1,6 @@
 // Bir sahnenin verisini indirir ve şehri üretir (işçide; açılamazsa ana iş parçacığında). Sonuç bellekte
 // saklanır: aynı sahneye dönmek (belgeselde ileri-geri, kalite değiştirmek) indirme ve üretimi tekrarlamaz.
+import { gecerliIz } from '@/lib/tarih3d/yerlesim';
 import { Heightfield } from '@/lib/tarih3d/geo';
 import type { SahneTanim } from '@/lib/tarih3d/sahne';
 import type { Lines, UretInput, UretOutput } from '@/lib/tarih3d/uret';
@@ -12,6 +13,22 @@ import { varlikUrl } from '@/lib/tarih3d/varlik';
 
 export type Ham = { hf: Heightfield; lines: Lines; renk: ImageBitmap | HTMLImageElement };
 export type Yuklenen = Ham & { city: UretOutput; ms: number; worker: boolean };
+
+// Bir dönem indirilemezse o dönemin mevcut usule göre üretilen sokakları korunur.
+const izler = new Map<number, Promise<ArrayBuffer | undefined>>();
+function izAl(no: number) {
+  let istek = izler.get(no);
+  if (!istek) {
+    istek = fetch('/gezi/kent-' + no + '.bin', { signal: AbortSignal.timeout?.(8000) })
+      .then(async r => {
+        if (!r.ok) return;
+        const b = await r.arrayBuffer();
+        return gecerliIz(b) ? b : undefined;
+      }).catch(() => undefined);
+    izler.set(no, istek);
+  }
+  return istek;
+}
 
 async function image(url: string): Promise<ImageBitmap | HTMLImageElement> {
   const res = await fetch(url);
@@ -97,8 +114,8 @@ export function yukle(s: SahneTanim, density: number, evSayisi?: number): Promis
   if (!p) {
     p = (async () => {
       const t0 = performance.now();
-      const ham = await hamVeri(s);
-      const input: UretInput = { sahne: s.id, heights: new Float32Array(ham.hf.data), w: ham.hf.w, h: ham.hf.h, lines: ham.lines, density, evSayisi };
+      const [ham, iz] = await Promise.all([hamVeri(s), evSayisi ? undefined : izAl(3)]);
+      const input: UretInput = { sahne: s.id, iz, heights: new Float32Array(ham.hf.data), w: ham.hf.w, h: ham.hf.h, lines: ham.lines, density, evSayisi };
       let city: UretOutput;
       let worker = true;
       try {
@@ -150,14 +167,16 @@ export function zamanYukle(s: SahneTanim, density: number): Promise<ZamanYuklene
   if (!p) {
     p = (async () => {
       const t0 = performance.now();
-      const [ham, kiyilar] = await Promise.all([
+      const [ham, kiyilar, evler] = await Promise.all([
         hamVeri(s),
         fetch(varlikUrl('katman', 'kiyilar.json')).then((r) => {
           if (!r.ok) throw new Error(`kıyılar: ${r.status}`);
           return r.json() as Promise<Kiyilar>;
         }),
+        Promise.all([1,2,3,4].map(izAl)),
       ]);
       const input: ZamanGirdi = {
+        izler: { 1: evler[0], 2: evler[1], 3: evler[2], 4: evler[3] },
         heights: new Float32Array(ham.hf.data),
         w: ham.hf.w,
         h: ham.hf.h,

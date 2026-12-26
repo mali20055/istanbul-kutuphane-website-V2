@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import type { Stage as StageT } from '@/lib/tarih/film';
 import { camFromVideoEnd, dwell, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
 import { receteOf, sonrakiSahne, yakinRecete } from '@/lib/tarih3d/belgesel';
+import { SEHIRLER } from '@/lib/tarih3d/sehirler';
 import { FilmMap } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
 import { Silhouette } from './Silhouette';
@@ -41,7 +42,7 @@ function OpeningLayer({ dark }: { dark: boolean }) {
   return (
     <div className="absolute inset-0">
       <picture>
-        <source type="image/avif" srcSet="/tarih/video/ucus-0.avif" />
+        <source type="image/webp" srcSet="/gezi/yarimada.webp" />
         <img
           src="/tarih/video/ucus-0.avif"
           alt=""
@@ -198,6 +199,13 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
             </div>
           );
         })}
+      {/* Yalnız ilgili bölüm kartının komşuluğunda. Harita ve kanıt katmanının üstünü anlatımda örtmez. */}
+      {maket && SEHIRLER.map(d => {
+        const id = 'bolum-' + d.bolum;
+        if (!items.slice(Math.max(0, active - 1), active + 2).some(t => t.id === id)) return null;
+        return <div key={id} className="film-layer film-sehir" data-on={item.id === id ? '' : undefined}
+          style={{ backgroundImage: `url(/gezi/${d.id}.webp)` }} />;
+      })}
       <div className="film-scrim" />
       <div className="film-dim" data-on={dim ? '' : undefined} />
     </div>
