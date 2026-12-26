@@ -1,6 +1,6 @@
 # Serbest gezi V13: performans ve görüntü düzeltmesi (26 Aralık 2026)
 
-Motor `istanbul-3d` deposunda (`001b6144`), paket `public/sehir/v13/peninsula` klasöründe. V12 dosyaları değişmedi; V13 onlara dayanır.
+Motor `istanbul-3d` deposunda (ilk paket `001b6144`, görüntü düzeltmesi `7ca60a07`), paket `public/sehir/v13/peninsula` klasöründe. V12 dosyaları değişmedi; V13 onlara dayanır.
 
 ## Şikâyet, neden, düzeltme
 
@@ -38,3 +38,16 @@ Fiziksel ekran kartı olmayan bir makinede, tek koşu. Süreler çizim kapalı �
 - Açılıştan sonra çevrenin tamamlanması önceki V13 paketine göre hızlanmadı (çizimsiz 4,3 s yerine 5,5 s).
 - Bazı kişilerin yüz ve sakal görünüşüne dokunulmadı.
 - Başka yerlerde de yerden yüksek duran parçalar var: iki 1890 çeşmesi, Topkapı Bâbüssaâde, Mısır Çarşısı ve Kapalıçarşı. Bir kısmı bilerek yapılmış taban olabilir; tek tek bakılmadı.
+
+## Görüntü düzeltmesi (aynı gün, K-82)
+
+İlk paket canlıya alınınca kullanıcı açılışta ve uçuşta bozuk görüntü bildirdi. Canlı paketle yeni paket aynı noktalarda gerçek çizimle yan yana alındı; şikâyet görüntüsü canlı pakette birebir çıktı.
+
+| Görünen | Neden | Düzeltme |
+| --- | --- | --- |
+| Basamaklı, pürüzlü kenarlar | V13 dalında “Dengeli” ayarda kenar yumuşatma kapatılmıştı | Yeniden açık |
+| Uçarken bulanık, iri piksel | Yükleme takılınca çözünürlük 0,71'e iniyordu (1280×720 yerine 908×511) | Yalnız ekran kartının süresine bakar, en az 0,86 |
+| Gri, penceresi siyah kutu binalar | Açılışta 22 m'den ötesi uzak şehir kutusuyla çiziliyordu | 80 m; bakılan yön tam ayrıntılı |
+| Yanı başında dokusuz küp, tuğla, hasır | Yakın model eşiği, seçimin yenilenme aralığı kadardı (V12'den beri) | Eşikler genişledi, seçim daha sık |
+
+Bedeli: 1890 açılışında 25 yerine 34 MB iner (V12: 70 MB), açılış ilk pakete göre uzar. Yukarıdaki ölçüm tablosu ilk pakete aittir. Gerçek ekran kartında kare hızı yine ölçülmedi.
