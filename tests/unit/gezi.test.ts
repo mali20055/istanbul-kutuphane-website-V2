@@ -3,7 +3,8 @@ import { Heightfield } from '@/lib/tarih3d/geo';
 import { INST_STRIDE, uret } from '@/lib/tarih3d/uret';
 import { zamanUret } from '@/lib/tarih3d/zamanUret';
 import { EVRELER } from '@/lib/tarih3d/yerlesim';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { SEHIRLER, geziAdresi } from '@/lib/tarih3d/sehirler';
 import { gecerliIz, yerlesim } from '@/lib/tarih3d/yerlesim';
@@ -14,6 +15,26 @@ describe('Serbest gezinme ve belgesel', () => {
     for (const s of SEHIRLER) {
       expect(CHAPTERS.some(c => c.id === s.bolum)).toBe(true);
       if (s.id !== 5) expect(geziAdresi(s.id)).toMatch(new RegExp('donem=' + s.id + '#' + s.id + '$'));
+    }
+  });
+  it('V13 motoru ve içerik adresli başlangıç dosyaları kamu paketinde mevcut', () => {
+    const adres = geziAdresi(4).split('?')[0];
+    expect(adres).toBe('/sehir/v13/peninsula/index.html');
+    const html = readFileSync('public' + adres, 'utf8');
+    expect(html).toContain('<base href="/sehir/v12/peninsula/">');
+    for (const i of [1,2,3,4]) expect(html).toContain('href="' + geziAdresi(i) + '"');
+    const engine = html.match(/<script src="(\/sehir\/v13\/peninsula\/[a-f0-9]{24}\.js)"/)?.[1];
+    expect(engine).toBeTruthy();
+    const code = readFileSync('public' + engine, 'utf8');
+    const packets = new Set(code.match(/\/sehir\/v13\/peninsula\/[a-f0-9]{24}\.(?:bin|webp)/g));
+    expect(packets.size).toBeGreaterThan(12);
+    const paths = [engine!, ...packets];
+    expect(readdirSync('public/sehir/v13/peninsula').sort()).toEqual(
+      ['index.html', ...paths.map(pathname => pathname.split('/').at(-1))].sort(),
+    );
+    for (const pathname of paths) {
+      const digest = createHash('sha256').update(readFileSync('public' + pathname)).digest('hex');
+      expect(pathname).toContain('/' + digest.slice(0, 24) + '.');
     }
   });
   it.each([1,2,3,4])('V12 kamu verisi %i için gerçek konutlar okunuyor', no => {

@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
         source: '/sehir/v12/peninsula/:era/v9/:hash([0-9a-f]{24}).bin',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
+      // Motor ve başlangıç paketleri içerik özetiyle sürümlenir. HTML her girişte doğrulanır.
+      {
+        source: '/sehir/v13/peninsula/:hash([0-9a-f]{24}).:ext(js|bin|webp)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       // 3B sahne verileri (K-62): adres içerik özetini taşıdığında (?v=) dosya hiç değişmez, bir yıl önbellekte kalır
       {
         source: '/tarih3d/:path*',

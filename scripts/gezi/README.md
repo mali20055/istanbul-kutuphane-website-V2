@@ -32,4 +32,21 @@ npm run build
 
 Kurucu dışlanmış modelleri ve paket bütünlüğünü denetler. İçerik özeti taşıyan bölge dosyaları uzun süre önbelleğe alınabilir. Motor seçilen dönemin dosyalarını HTTP üzerinden isteğe göre alır. Siteye gelen herkese bütün paketi indirmeyin.
 
-V13 hazırlığında yeni sürümü ayrı bir yolda doğrulayın. Dört dönem için yürüyüş, F ile uçuş, iniş, M ile harita, dönemler arası geçiş ve 2026 maketini deneyin. Atıf ve veri bağlantılarıyla birlikte kontrol edin. Görselleri ilgili kamu sürümünden alın. Yeni giriş adresini `lib/tarih3d/sehirler.ts` içinde değiştirin ve önbellek kuralını uyarlayın.
+## V13 performans paketi
+
+Motor kaynağı `istanbul-3d` deposundaki `3b0fb71ac6133a30064743d69b2e8b1b24c1bafb` kaydıdır. `production/codex/atlas/V13-PERFORMANS.md` dosyasında ölçüm koşulları ve sınırlar yer alır. `/gez` girişleri `public/sehir/v13/peninsula` klasörünü kullanır. Bölge ve model arşivleri, atıflar, veri ve lisanslar için `public/sehir/v12` dizinini koruyun. V13 dosyalarını tek başına taşımayın.
+
+Mevcut V12 kamu paketiyle çalışın. SITE site deposunun, ATLAS motorun `production/codex/atlas` klasörünün mutlak yoludur. Temiz bir çıktı için ayrı çalışma ağacında eski V13 klasörünü site dışına taşıyın. Node ve Python Pillow gerekir.
+
+```sh
+cd "$ATLAS"
+npm ci
+node city-web13.js "$SITE/public/sehir"
+cd "$SITE"
+npm ci
+npm run typecheck
+npx vitest run tests/unit/gezi.test.ts --testTimeout=30000
+npm run build
+```
+
+İçerik özeti taşıyan JS, WebP ve ikili dosyalar kalıcı olarak önbelleğe alınır. Giriş HTML dosyası yeniden doğrulanır. Yayından önce dört dönem için yürüyüş, F ile uçuş ve iniş, M ile harita ve bölge değişimini sınayın. Gezinti sayfasının 2026 seçeneği mevcut makete gider. Geri dönüş için `lib/tarih3d/sehirler.ts` içindeki `geziAdresi` yolunu V12'ye alın ve adres testini eşleyin. Açık sekmeler için iki sürümün dosyalarını da saklayın.
