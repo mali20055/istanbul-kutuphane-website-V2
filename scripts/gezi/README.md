@@ -34,7 +34,7 @@ Kurucu dışlanmış modelleri ve paket bütünlüğünü denetler. İçerik öz
 
 ## V13 performans paketi
 
-Motor kaynağı `istanbul-3d` deposundaki `d9013cf76830d7face54a636340e3b9a713102ea` kaydıdır. `production/codex/atlas/V13-PERFORMANS.md` dosyasında ölçüm koşulları ve sınırlar yer alır. `/gez` girişleri `public/sehir/v13/peninsula` klasörünü kullanır. Bölge ve model arşivleri, atıflar, veri ve lisanslar için `public/sehir/v12` dizinini koruyun. V13 dosyalarını tek başına taşımayın.
+Motor kaynağı `istanbul-3d` deposundaki `001b6144728696f36a59f34f7285bb8f9c54acbe` kaydıdır. `production/codex/atlas/V13-PERFORMANS.md` dosyasında ölçüm koşulları ve sınırlar yer alır. `/gez` girişleri `public/sehir/v13/peninsula` klasörünü kullanır. Bölge ve model arşivleri, atıflar, veri ve lisanslar için `public/sehir/v12` dizinini koruyun. V13 dosyalarını tek başına taşımayın.
 
 Mevcut V12 kamu paketiyle çalışın. SITE site deposunun, ATLAS motorun `production/codex/atlas` klasörünün mutlak yoludur. Temiz bir çıktı için ayrı çalışma ağacında eski V13 klasörünü site dışına taşıyın. Node ve Python Pillow gerekir.
 
@@ -62,4 +62,4 @@ python city-web13-check.py http://127.0.0.1:3000
 python city-web13-check.py http://127.0.0.1:3000 --draw --motion --first-only --eras 4 --max-start-ms 10000
 ```
 
-Yazılımsal çizicide ikinci denetim başarısız oldu. Donanım hızlandırmalı tarayıcı ve gerçek telefon henüz ölçülmedi. 10 saniye hedefi ve kesintisiz uçuş doğrulanana kadar canlı V12 korunuyor.
+Donanım hızlandırmalı tarayıcı ve gerçek telefon henüz ölçülmedi. Son turun nedenleri, ölçümleri ve sınırları `docs/raporlar/gezi-v13-performans.md` dosyasındadır.
