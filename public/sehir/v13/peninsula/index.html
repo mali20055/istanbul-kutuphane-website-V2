@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
-<meta charset="UTF-8"><base href="/sehir/v12/peninsula/">
+<meta charset="UTF-8"><base href="/sehir/v12/peninsula/"><script>(()=>{const q=new URLSearchParams(location.search),key=location.hash.slice(1)||q.get("donem")
+if(!/^[1-4]$/.test(key)||q.has('paket')||q.has('konum')||navigator.connection?.saveData)return
+const [boot,maps,terrain]={"1":["/sehir/v13/peninsula/4116c661ce31286f0a2010b3.bin","/sehir/v13/peninsula/8b84b7beceeeb595b1ef130e.bin","/sehir/v13/peninsula/d714bbe527f38d292f608299.bin"],"2":["/sehir/v13/peninsula/2baf9ab93785327e823c76c7.bin","/sehir/v13/peninsula/f8259d40b7c77b8fac934a15.bin","/sehir/v13/peninsula/1366ddac01622d6568cdc876.bin"],"3":["/sehir/v13/peninsula/77b3db45a79f0ba24cb94be6.bin","/sehir/v13/peninsula/46bff883c35c59b0e8303725.bin","/sehir/v13/peninsula/e12a8819002a48386ff8938f.bin"],"4":["/sehir/v13/peninsula/f6fb4547fe961f76f2a2eb2e.bin","/sehir/v13/peninsula/a15b46cc9b31cd5078568128.bin","/sehir/v13/peninsula/7dc40d39ea6cee1bb50ccca8.bin"]}[key],ground=matchMedia('(pointer:coarse)').matches?'/sehir/v13/peninsula/85935f9407f2cacc9135e4d8.bin':'/sehir/v13/peninsula/6169d42929cd28e79566d925.bin'
+for(const url of [maps,boot,ground,terrain]){
+const link=document.createElement('link')
+link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=url
+document.head.appendChild(link)
+}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yarımada · İstanbul Arşivi</title>
 <link rel="icon" href="data:,">
@@ -129,5 +136,5 @@ if (/^[1-4]$/.test(donem)) {
   document.querySelector('#loading').style.setProperty('--manzara','url(/gezi/' + donem + '.webp)');
 }
 </script><script id="walks" type="application/json">{}</script>
-<script src="/sehir/v13/peninsula/af94910ca38c5915a3161230.js"></script>
+<script src="/sehir/v13/peninsula/e1fb81b369974b52345b2fa4.js"></script>
 </html>

@@ -34,7 +34,7 @@ Kurucu dışlanmış modelleri ve paket bütünlüğünü denetler. İçerik öz
 
 ## V13 performans paketi
 
-Motor kaynağı `istanbul-3d` deposundaki `3b0fb71ac6133a30064743d69b2e8b1b24c1bafb` kaydıdır. `production/codex/atlas/V13-PERFORMANS.md` dosyasında ölçüm koşulları ve sınırlar yer alır. `/gez` girişleri `public/sehir/v13/peninsula` klasörünü kullanır. Bölge ve model arşivleri, atıflar, veri ve lisanslar için `public/sehir/v12` dizinini koruyun. V13 dosyalarını tek başına taşımayın.
+Motor kaynağı `istanbul-3d` deposundaki `d9013cf76830d7face54a636340e3b9a713102ea` kaydıdır. `production/codex/atlas/V13-PERFORMANS.md` dosyasında ölçüm koşulları ve sınırlar yer alır. `/gez` girişleri `public/sehir/v13/peninsula` klasörünü kullanır. Bölge ve model arşivleri, atıflar, veri ve lisanslar için `public/sehir/v12` dizinini koruyun. V13 dosyalarını tek başına taşımayın.
 
 Mevcut V12 kamu paketiyle çalışın. SITE site deposunun, ATLAS motorun `production/codex/atlas` klasörünün mutlak yoludur. Temiz bir çıktı için ayrı çalışma ağacında eski V13 klasörünü site dışına taşıyın. Node ve Python Pillow gerekir.
 
@@ -50,3 +50,16 @@ npm run build
 ```
 
 İçerik özeti taşıyan JS, WebP ve ikili dosyalar kalıcı olarak önbelleğe alınır. Giriş HTML dosyası yeniden doğrulanır. Yayından önce dört dönem için yürüyüş, F ile uçuş ve iniş, M ile harita ve bölge değişimini sınayın. Gezinti sayfasının 2026 seçeneği mevcut makete gider. Geri dönüş için `lib/tarih3d/sehirler.ts` içindeki `geziAdresi` yolunu V12'ye alın ve adres testini eşleyin. Açık sekmeler için iki sürümün dosyalarını da saklayın.
+
+### V13 hız ve görüntü denetimi
+
+Gezintide P ile ölçüm başlatıp tekrar P ile durdurun. Raporu yerel JSON dosyası olarak indirebilirsiniz. İlk çizimin gönderimi, WebGL işlerinin tamamlandığının gözlendiği an ve çevrenin yüklenmesi ayrı zamanlardır. Tarayıcının görüntüyü gösterme anı bunlardan daha geç olabilir. Kamera hareketi sırasında rapordaki en uzun kareleri ve koordinatları kontrol edin.
+
+Atlas klasöründe Playwright ve Chromium ile şu komutları çalıştırın. İlk komut dört dönemde veri akışını çizim kapalıyken sınar. İkincisi 1890’da WebGL işlerinin ilk 10 saniye içinde bittiğini, kameranın ilerlediğini ve ölçüm raporu üretildiğini denetler.
+
+```sh
+python city-web13-check.py http://127.0.0.1:3000
+python city-web13-check.py http://127.0.0.1:3000 --draw --motion --first-only --eras 4 --max-start-ms 10000
+```
+
+Yazılımsal çizicide ikinci denetim başarısız oldu. Donanım hızlandırmalı tarayıcı ve gerçek telefon henüz ölçülmedi. 10 saniye hedefi ve kesintisiz uçuş doğrulanana kadar canlı V12 korunuyor.
