@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
       },
       // Motor ve başlangıç paketleri içerik özetiyle sürümlenir. HTML her girişte doğrulanır.
       {
+        source: '/sehir/v14/peninsula/:hash([0-9a-f]{24}).:ext(js|bin|webp)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+
+      {
         source: '/sehir/v13/peninsula/:hash([0-9a-f]{24}).:ext(js|bin|webp)',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },

@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { Heightfield } from '@/lib/tarih3d/geo';
 import { INST_STRIDE, uret } from '@/lib/tarih3d/uret';
@@ -18,11 +19,10 @@ describe('Serbest gezinme ve belgesel', () => {
     }
   });
   it('V13 motoru ve içerik adresli başlangıç dosyaları kamu paketinde mevcut', () => {
-    const adres = geziAdresi(4).split('?')[0];
-    expect(adres).toBe('/sehir/v13/peninsula/index.html');
+    const adres = '/sehir/v13/peninsula/index.html';
     const html = readFileSync('public' + adres, 'utf8');
     expect(html).toContain('<base href="/sehir/v12/peninsula/">');
-    for (const i of [1,2,3,4]) expect(html).toContain('href="' + geziAdresi(i) + '"');
+    for (const i of [1,2,3,4]) expect(html).toContain('href="' + adres + '?donem=' + i + '#' + i + '"');
     const engine = html.match(/<script src="(\/sehir\/v13\/peninsula\/[a-f0-9]{24}\.js)"/)?.[1];
     expect(engine).toBeTruthy();
     const code = readFileSync('public' + engine, 'utf8');
@@ -37,6 +37,55 @@ describe('Serbest gezinme ve belgesel', () => {
       expect(pathname).toContain('/' + digest.slice(0, 24) + '.');
     }
   });
+  it('V14 tüm dönemleri, modelleri ve paylaşılan dokuları eksiksiz taşıyor', () => {
+    const root = '/sehir/v14/peninsula/';
+    const html = readFileSync('public' + root + 'index.html', 'utf8');
+    for (const i of [1, 2, 3, 4]) {
+      expect(geziAdresi(i)).toBe(root + 'index.html?donem=' + i + '#' + i);
+      expect(html).toContain('href="' + geziAdresi(i) + '"');
+    }
+    expect(html).toContain('<base href="/sehir/v12/peninsula/">');
+    expect(html).toContain('href="/sehir/v13/peninsula/index.html"');
+    const used = new Set<string>();
+    const names = new Map<string, Set<string>>();
+    const refs: [string, string][] = [];
+    const link = (source: string) => {
+      for (const path of source.match(/\/sehir\/v14\/peninsula\/[a-f0-9]{24}\.(?:js|bin)/g) ?? [])
+        used.add(path.slice(root.length));
+    };
+    link(html);
+    let eras = 0, models = 0;
+    const dir = 'public' + root;
+    for (const file of readdirSync(dir)) {
+      if (file === 'index.html') continue;
+      const data = readFileSync(dir + file);
+      const hash = createHash('sha256').update(data).digest('hex').slice(0, 24);
+      if (!file.startsWith(hash + '.')) throw Error('Hatalı dosya özeti ' + file);
+      if (file.endsWith('.js')) { link(data.toString('utf8')); continue; }
+      const packet = gunzipSync(data);
+      const payload = 4 + packet.readUInt32LE();
+      const index: Record<string, [number, number]> = JSON.parse(packet.toString('utf8', 4, payload));
+      names.set(file, new Set(Object.keys(index)));
+      for (const [at, size] of Object.values(index))
+        if (at < 0 || size <= 0 || payload + at + size > packet.length) throw Error('Bozuk paket ' + file);
+      if (!index.v9) continue;
+      eras++;
+      const [at, size] = index.v9;
+      const manifest = JSON.parse(packet.toString('utf8', payload + at, payload + at + size));
+      expect(Object.keys(manifest.compact).sort()).toEqual(Object.keys(manifest.models).sort());
+      models += Object.keys(manifest.models).length;
+      for (const dict of [manifest.compact, manifest.shared] as Record<string, string>[])
+        for (const [key, id] of Object.entries(dict)) {
+          refs.push([key, id + '.bin']);
+          used.add(id + '.bin');
+        }
+    }
+    for (const [key, file] of refs)
+      if (!names.get(file)?.has(key)) throw Error('Kayıp kayıt ' + key + ' / ' + file);
+    expect(eras).toBe(4);
+    expect(models).toBe(5311);
+    expect(readdirSync(dir).sort()).toEqual(['index.html', ...used].sort());
+  }, 30000);
   it.each([1,2,3,4])('V12 kamu verisi %i için gerçek konutlar okunuyor', no => {
     const data = Uint8Array.from(readFileSync('public/gezi/kent-' + no + '.bin')).buffer;
     expect(gecerliIz(data)).toBe(true);

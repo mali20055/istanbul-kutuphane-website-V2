@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowUpRight, BookOpen, Compass, Map, Footprints, Plane } from 'lucide-react';
 import { SEHIR_KOK, SEHIRLER, geziAdresi } from '@/lib/tarih3d/sehirler';
 import { setEra } from '@/components/tarih/atlas-store';
@@ -37,13 +37,30 @@ export function SehirSecimi() {
   }, []);
   const donem = SEHIRLER[secim];
   const bugun = donem.id === 5;
+  // Açılışta yalnızca seçili kapağı indir. Yeni resim çözülene kadar önceki
+  // kapak yerinde kalsın, hızlı seçimde geç ulaşan resim öne geçmesin.
+  const [kapak, goster] = useState(donem.id);
+  const [hazir, sakla] = useState<number[]>([donem.id]);
+  useEffect(() => {
+    if (donem.id === kapak) return;
+    let gecerli = true;
+    const resim = new Image();
+    const id = donem.id;
+    resim.src = '/gezi/' + id + '.webp';
+    resim.decode().then(() => {
+      if (!gecerli) return;
+      sakla(once => once.includes(id) ? once : [...once, id]);
+      goster(id);
+    }).catch(() => { /* Eski kapak kullanılabilir. */ });
+    return () => { gecerli = false; };
+  }, [donem.id, kapak]);
 
   return (
     <div className="sehir-sec">
       <section aria-labelledby="gezi-baslik" className="sehir-sahne">
         <div className="sehir-fon" aria-hidden>
-          {SEHIRLER.map(s => (
-            <div key={s.id} data-aktif={s.id === donem.id} style={{ backgroundImage: `url(/gezi/${s.id}.webp)` }} />
+          {SEHIRLER.filter(s => hazir.includes(s.id)).map(s => (
+            <div key={s.id} data-aktif={s.id === kapak} style={{ backgroundImage: `url(/gezi/${s.id}.webp)` }} />
           ))}
         </div>
         <div className="sehir-icerik">

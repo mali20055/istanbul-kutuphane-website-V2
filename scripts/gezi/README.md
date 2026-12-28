@@ -2,7 +2,33 @@
 
 `/gez` dönem seçimini adreste saklar. `#340`, `#330`, `#1453` ve `#1890` yürüyüş ve uçuş sunar. `#2026` mevcut OSM tabanlı maketi açma seçeneğini gösterir. `/tarih` belgeselinde dört tarihî dönemin konut konumları, boyutları ve yönleri aynı kamu verisinden gelir. Ev tipleri ve örnekleme sıklığı kuşbakışı için sadeleştirilir. Ara tarihler, anıtlar, yangınlar ve 2026 için belgeselin zaman çizgisi korunur. Yerleşim yüklenemezse önceki üretici devreye girer.
 
-## Kamu paketini yenileme
+## Akıcı gezinti V14
+
+Dört tarihî dönemin giriş noktası `/sehir/v14/peninsula/index.html?donem=4#4` biçimindedir. Dönem numarası 1–4 arasındadır. 2026 maketi değişmez. Haritadaki görüntü seçenekleri ile önceki V13 görünümü ve yeni çizim yöntemleri arasında geçiş yapılabilir. Yürürken konum ve bakış, uçarken son yürüyüş noktası taşınır.
+
+Motorun kaynağı `istanbul-3d/production/codex/atlas` altındadır. Paketleyici bu sitenin V12 ve V13 kamu arşivlerini okur. İki arşivi de yayında tutun. Gezinti bölge geçişlerinde V12 arazisini kullanır. V13 başlangıç haritaları ve eski çizim motoru da kullanılmaya devam eder. V14 dosya adları SHA-256 özetinin ilk 24 hanesini taşır. Üretilmiş dosyaları elle düzenlemek yerine boş bir çıkış dizinine yeniden derleyin.
+
+```sh
+# Motor deposunda. SITE, sitenin kök dizininin mutlak yoludur.
+cd production/codex/atlas
+npm ci
+node --test city-quick.test.js
+OUT=$(mktemp -d)
+node city-quick-pack.mjs "$SITE/public/sehir" "$OUT"
+# Yeni dizini kontrol edin. Yayındaki klasörün yedeğini public dışında tutun.
+diff -qr "$SITE/public/sehir/v14/peninsula" "$OUT"
+```
+
+Node.js 22+, Python 3 ve WebP destekli Pillow gerekir. Derlenmiş Wasm dosyası motor deposundadır. Yalnızca yazılım çizicisi değişirse Zig 0.14.1 ile `sh quick/build.sh` çalıştırın. Paket değişiminden sonra sitede `npx vitest run tests/unit/gezi.test.ts` çalıştırın. Bu kontrol her paketin içerik özetini, model ve ortak doku kayıtlarını, giriş sayfalarını ve dönemleri karşılaştırır. Paketleri başka bir özel arşivle birleştirmeyin.
+
+Aşağıdaki ölçümler yerel üretim sunucusunu ve Python Playwright ile Chromium kurulumunu kullanır. Çıktıda her satır tek JSON kaydıdır. `--browser no-gpu` ekran kartı olmayan profili seçer. `--phone` tarayıcı öykünmesidir. GPU süresi ve gerçek cihaz verisi yerine kullanmayın.
+
+```sh
+python3 quick/perf.py http://localhost:3000/sehir/v14/peninsula/index.html --seconds 12
+python3 quick/perf.py http://localhost:3000/sehir/v14/peninsula/index.html --browser no-gpu --width 390 --height 844 --phone --dpr 3
+```
+
+## V12 taban paketini yenileme
 
 Motor kaynağı `istanbul-3d` deposunun `fdb9b74575d3bca508b25be2496191dfdddd5870` kaydı. Motor içindeki V11 dosya adları bu V12 sürümünde de kullanılıyor. Kamu mimarisi `94058580b7a2cbf98e9aa241e948197d50fa4352`. Bu kaydı üretmek için mimari kaydının tüm Git nesneleri gerekir. Ayrı bir çalışma ağacında, Atlas'ın Python, Chromium ve Embree bağımlılıklarını kurduktan sonra çalıştırın.
 

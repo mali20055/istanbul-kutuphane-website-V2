@@ -9,4 +9,4 @@ export const SEHIRLER = [
 
 export const SEHIR_KOK = '/sehir/v12';
 // Atıflar ve arazi arşivi V12 kamu paketinde kalır.
-export const geziAdresi = (id: number) => `/sehir/v13/peninsula/index.html?donem=${id}#${id}`;
+export const geziAdresi = (id: number) => `/sehir/v14/peninsula/index.html?donem=${id}#${id}`;
