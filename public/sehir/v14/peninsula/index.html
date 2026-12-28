@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <meta charset="UTF-8"><base href="/sehir/v12/peninsula/"><script>(()=>{const q=new URLSearchParams(location.search),key=location.hash.slice(1)||q.get('donem')
-if(!/^[1-4]$/.test(key)||navigator.connection?.saveData)return
-for(const url of {"1":["/sehir/v14/peninsula/c6fba75053fe07ce9e25a870.bin","/sehir/v14/peninsula/cef5ffdb873e2fb4fdbb14f2.bin","/sehir/v13/peninsula/4bc22d2bc329b49c57bdc4d7.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"2":["/sehir/v14/peninsula/472c6edf75b3d2275aec4540.bin","/sehir/v14/peninsula/39a5579522f2fb7251108cec.bin","/sehir/v13/peninsula/fa2d167965231a564b7e9326.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"3":["/sehir/v14/peninsula/b54d27a08d0cf0fd1f74e8e5.bin","/sehir/v14/peninsula/8df0eebd438cbcb3f42e0b4a.bin","/sehir/v13/peninsula/c55ed42957608f95497a59aa.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"4":["/sehir/v14/peninsula/0ceda415d3a105534e8d75c2.bin","/sehir/v14/peninsula/6de56c1aaac48b58d284daa0.bin","/sehir/v13/peninsula/beefc3a0c77520dda0187816.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"]}[key]){
+if(!/^[1-4]$/.test(key)||navigator.connection?.saveData||q.has('konum'))return
+for(const url of {"1":["/sehir/v14/peninsula/ca03f8f13d6a310af7e6b37a.bin","/sehir/v14/peninsula/cef5ffdb873e2fb4fdbb14f2.bin","/sehir/v14/peninsula/3f44ff6f7bf9fbfbaec5aac5.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"2":["/sehir/v14/peninsula/10dad660b8ac482f12f77b0c.bin","/sehir/v14/peninsula/39a5579522f2fb7251108cec.bin","/sehir/v14/peninsula/d0f897321160b0b893abb450.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"3":["/sehir/v14/peninsula/1ff33a9931011b731967c1ec.bin","/sehir/v14/peninsula/8df0eebd438cbcb3f42e0b4a.bin","/sehir/v14/peninsula/6c7ee008b8633f019a514d16.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"],"4":["/sehir/v14/peninsula/ce69ab39542e12a248dd8033.bin","/sehir/v14/peninsula/6de56c1aaac48b58d284daa0.bin","/sehir/v14/peninsula/58256509d77b845d0156ba0a.bin","/sehir/v14/peninsula/c68c555501d24681f79d8d14.bin"]}[key]){
  const link=document.createElement('link')
  link.rel='preload';link.as='fetch';link.crossOrigin='anonymous';link.href=url
  document.head.appendChild(link)
@@ -147,5 +147,5 @@ if (/^[1-4]$/.test(donem)) {
   document.querySelector('#loading').style.setProperty('--manzara','url(/gezi/' + donem + '.webp)');
 }
 </script><script id="walks" type="application/json">{}</script>
-<script src="/sehir/v14/peninsula/a87c1246dd569a7ecd901643.js"></script>
+<script src="/sehir/v14/peninsula/1589f896c31c73a1124b8a5b.js"></script>
 </html>

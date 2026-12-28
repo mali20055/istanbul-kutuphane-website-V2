@@ -19,6 +19,10 @@ node city-quick-pack.mjs "$SITE/public/sehir" "$OUT"
 diff -qr "$SITE/public/sehir/v14/peninsula" "$OUT"
 ```
 
+Yeni V14 paketini geçirirken eski giriş dosyasını yenisiyle değiştirin. Önceki sürümdeki karma adlı dosyalardan açık sekmelerin isteyeceği bağımlılıkları da tutun. Şu an site iki V14 sürümünün birleşimini barındırıyor. `tests/unit/gezi.test.ts` her iki sürüm için dosya özetlerini ve dört dönemle 5.311 model kaydının bağlantılarını doğrular. Sonraki sürümde bu testteki `previous` değerini o an yayında olan motor dosyasının adıyla güncelleyin. Ağır testleri yerel kopyada çalıştırın.
+
+Görüntüleme yöntemi cihazın çizim süresine göre ayarlanır. Hareket sırasında düşük çözünürlük, durunca daha keskin görüntü ve daha düşük kare hızı normaldir. Donanım hızlandırması yoksa WebAssembly kullanılabilir. Çok yavaş WebGL sürücülerinde aynı manzara işlemciyle de ölçülür. Yeterli kazanç varsa sayfa yeniden yüklenmeden geçiş yapılır. M ile açılan haritada elle seçim de mümkündür.
+
 Node.js 22+, Python 3 ve WebP destekli Pillow gerekir. Derlenmiş Wasm dosyası motor deposundadır. Yalnızca yazılım çizicisi değişirse Zig 0.14.1 ile `sh quick/build.sh` çalıştırın. Paket değişiminden sonra sitede `npx vitest run tests/unit/gezi.test.ts` çalıştırın. Bu kontrol her paketin içerik özetini, model ve ortak doku kayıtlarını, giriş sayfalarını ve dönemleri karşılaştırır. Paketleri başka bir özel arşivle birleştirmeyin.
 
 Aşağıdaki ölçümler yerel üretim sunucusunu ve Python Playwright ile Chromium kurulumunu kullanır. Çıktıda her satır tek JSON kaydıdır. `--browser no-gpu` ekran kartı olmayan profili seçer. `--phone` tarayıcı öykünmesidir. GPU süresi ve gerçek cihaz verisi yerine kullanmayın.
