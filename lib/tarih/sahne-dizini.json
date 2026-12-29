@@ -53,6 +53,44 @@
    ],
    "ic": false
   },
+  "forum-330": {
+   "ad": "Konstantin Forumu",
+   "tarih": "11 Mayıs 330",
+   "duzey": "tahmin",
+   "ozet": "Şehrin açılış günü, 11 Mayıs 330. Kroniklerin anlattığı heykelli alay Konstantin Forumu’ndan geçiyor. Forumun daire planı, iki katlı revakları ve iki takı yazılı kaynaklardan; ölçülerin çoğu tahmindir.",
+   "kaynaklar": [
+    {
+     "ad": "A. Kaldellis, “The Forum of Constantine in Constantinople”, GRBS 56 (2016)",
+     "url": "https://grbs.library.duke.edu/index.php/grbs/article/view/15755"
+    },
+    {
+     "ad": "The Byzantine Legacy, Column of Constantine",
+     "url": "https://www.thebyzantinelegacy.com/constantine-column"
+    },
+    {
+     "ad": "Livius, Constantine’s city",
+     "url": "https://www.livius.org/articles/place/constantinople-istanbul/constantines-city/"
+    },
+    {
+     "ad": "P. Magdalino, “Byzantine Constantinople: Topography and Settlement”, İstanbul Tarihi (İBB)",
+     "url": "https://istanbultarihi.ist/389-byzantine-constantinople-topography-and-settlement"
+    }
+   ],
+   "temsili": [
+    "Alayın meydandaki yolu ve sırası",
+    "Tören arabasının biçimi ve atlar",
+    "Konstantin’in ve maiyetinin yeri",
+    "Revaklardaki heykellerin kimliği",
+    "Bayraklar ve defne süsleri",
+    "Forum çevresindeki evler ve arazinin eğimi"
+   ],
+   "gez": true,
+   "anlar": [
+    "acilis330",
+    "anitlar"
+   ],
+   "ic": false
+  },
   "dikilitas-390": {
    "ad": "Dikilitaş dikiliyor",
    "tarih": "390",
@@ -192,6 +230,46 @@
    "gez": true,
    "anlar": [
     "rum-atesi"
+   ],
+   "ic": false
+  },
+  "karadan-gemiler": {
+   "ad": "Karadan yürütülen gemiler",
+   "tarih": "22 Nisan 1453",
+   "duzey": "tahmin",
+   "ozet": "Gemilerin karadan geçirildiğini kuşatmayı gören ya da görenlerden dinleyen yazarlar anlatır: yağlanmış kütükler, kızaklı beşikler, halatlar, açık yelkenler, davullar. Yolun yeri ve gemi sayısı tartışmalıdır. Arazi bugünkü yükseltiden, kıyı 1453 kıyısından alınmıştır.",
+   "kaynaklar": [
+    {
+     "ad": "Kritoboulos 1.42 (§173–176)",
+     "url": "https://deremilitari.org/?p=2852"
+    },
+    {
+     "ad": "Pears, The Destruction of the Greek Empire, s. 238–247",
+     "url": "https://www.gutenberg.org/ebooks/58119"
+    },
+    {
+     "ad": "Emecen, Konstantinopolis’in Son Kuşatması ve Düşüşü",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/konstantinopolisin-son-kusatmasi-ve-dususu-55.pdf"
+    },
+    {
+     "ad": "Capulli vd. 2023, Heritage 6/2",
+     "url": "https://www.mdpi.com/2571-9408/6/2/85"
+    }
+   ],
+   "temsili": [
+    "Güzergâh (Tophane–Kasımpaşa yolu seçildi)",
+    "Gemiler arasındaki mesafe ve çeken kişi sayısı",
+    "Asker giysileri: dönemin Galata ve şehir figürlerinden uyarlandı",
+    "Meşalelerin, ırgatların ve çadırların yeri",
+    "Sancakların rengi ve biçimi",
+    "Kıyıda ve sırtta duran beyler: kaynak kimin nerede durduğunu söylemez",
+    "Gök ve hava"
+   ],
+   "gez": true,
+   "anlar": [
+    "gemiler-karadan",
+    "gemiler-harita",
+    "zonaro"
    ],
    "ic": false
   },

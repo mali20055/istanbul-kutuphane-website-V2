@@ -1,0 +1,46 @@
+{
+ "stage": {
+  "ayasofya": "ayasofya-537",
+  "ayasofya-ic": "ayasofya-ic",
+  "hisarlar": "rumeli-hisari",
+  "nika": "nika",
+  "haclilar": "hacli-1204",
+  "atlar": "atlar-1204",
+  "son-saldiri": "son-saldiri"
+ },
+ "ekle": [
+  {
+   "sonra": "sarnic",
+   "id": "veba",
+   "sahne": "veba-542",
+   "text": "542 baharında şehre veba ulaştı. O günleri burada yaşayan Prokopios, sokakların boşaldığını, her işin durduğunu, dışarıda en çok ölü taşıyanlara rastlandığını yazar. Justinianus cenazeler için Theodoros adlı görevlisine para verdi. Mezar yeri kalmayınca ölüler karşı kıyıya, Sykai (bugünkü Galata) surlarının kulelerine götürüldü. İmparator da hastalandı ama iyileşti. Prokopios en ağır günlerde günde beş bin, hatta on binden fazla kişinin öldüğünü söyler. Bugünün tarihçileri bu sayılara ihtiyatla yaklaşıyor; salgının etkisi hâlâ tartışılıyor.",
+   "card": "Hastalığın adını 2013’te bir mezarlık doğruladı. Bavyera’daki Aschheim’da 6. yüzyılda birlikte gömülen kişilerin dişlerinde veba bakterisi *Yersinia pestis*’in izi bulundu.",
+   "cardSrc": "M. Harbeck ve ark., *PLoS Pathogens* 9 (2013)",
+   "tag": "tartışmalı"
+  },
+  {
+   "sonra": "rum-atesi",
+   "id": "theodosius-limani",
+   "sahne": "theodosius-limani",
+   "text": "Bu yüzyıllarda şehrin en önemli limanlarından biri Marmara kıyısında, bugünkü Yenikapı’daydı. I. Theodosius’un yaptırdığı liman zamanla dere çamuruyla doldu ve karaya karıştı. 2004’te başlayan kazılarda dolgusundan binlerce amfora ile 5. yüzyıldan 11. yüzyıl başına uzanan 37 batık çıktı. Biri, 9. yüzyıldan kalma, dokuz buçuk metrelik küçük bir yük teknesiydi. Gemilerin kiminin fırtınada battığı, kiminin de eskidiği için limana bırakıldığı düşünülüyor.",
+   "card": "O küçük teknenin, Yenikapı 12’nin, yelkenli bir eşi gerçek boyunda yeniden yapıldı ve denizde denendi. Bugün Haliç’teki Rahmi M. Koç Müzesi’nde duruyor.",
+   "cardSrc": "*Hürriyet Daily News*, “Replica of ancient shipwreck at Rahmi Koç Museum”; Koç Üniversitesi, YK12 panosu"
+  },
+  {
+   "sonra": "runler",
+   "id": "aforoz",
+   "sahne": "aforoz-1054",
+   "text": "16 Temmuz 1054 Cumartesi, Ayasofya’da ayin başlarken Kardinal Humbert ile iki papalık elçisi sunağa yürüdü, üstüne bir aforoz belgesi bıraktı ve çıktı. Bir altdiyakon peşlerinden koşup belgeyi geri vermek istedi; almadılar, belge yere düştü. Metin iki kiliseyi değil, Patrik Mihail Kerularios’u ve yandaşlarını hedef alıyordu. Birkaç gün sonra patriğin sinodu da elçileri aforoz etti. O gün kimse Hristiyanlığın ikiye bölündüğünü düşünmedi; kopuş, 1204’ün de ağırlığıyla, zamanla yerleşti.",
+   "card": "Elçileri gönderen Papa IX. Leo nisanda ölmüştü; yetkilerinin o gün hâlâ geçerli olup olmadığı bugün de tartışılır. Karşılıklı aforozları Papa VI. Paulus ile Patrik Athenagoras ancak 7 Aralık 1965’te kaldırdı.",
+   "cardSrc": "The Great Schism: Medieval Myth?, Medievalists.net, 2026; Katolik-Ortodoks Ortak Bildirisi, 7 Aralık 1965"
+  },
+  {
+   "sonra": "zonaro",
+   "id": "lagim",
+   "sahne": "lagim-savasi",
+   "text": "Savaş yer altında da sürdü. Zağanos Paşa’nın emrindeki madenciler, Sırbistan’ın Novo Brdo gümüş ocaklarından getirilmişti; Kaligaria’da, bugünkü Eğrikapı yakınında surun altına tünel kazıyorlardı. İlk lağım 16 Mayıs’ta bulundu. Savunmada bu işi Johannes Grant yönetiyordu: adamları toprağı dinleyip karşı tünel açtı, içeri girip direkleri ateşe verdi. Tavan, kazanların üstüne çöktü. 25 Mayıs’a kadar yeni lağımlar bulundu, hiçbiri suru yıkamadı.",
+   "card": "Savunmada bulunan Jacopo Tetaldi on dört lağım sayar. Savunucuların tünellere duman verdiğini, su saldığını, kimi zaman da yer altında göğüs göğüse dövüştüğünü anlatır.",
+   "cardSrc": "E. Pears, *The Destruction of the Greek Empire* (1903), Tetaldi’den"
+  }
+ ]
+}

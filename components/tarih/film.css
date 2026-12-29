@@ -430,6 +430,10 @@
 /* Telefonda canlı sahne önce görünür: metin görüntünün alt kenarından başlar, okurken üstüne kayar */
 @media (max-width: 1023.98px) and (orientation: portrait) {
   .film-sec[data-sahne] { padding-top: calc(var(--f-top) + 44svh); }
+  /* Giriş düğmesi metnin üstünde: altta kalınca oynatma çubuğu örtüyordu */
+  .film-sec[data-sahne] .film-card { display: flex; flex-direction: column; }
+  .film-sec[data-sahne] .film-card > :first-child { order: -2; }
+  .film-sec[data-sahne] .sahne-giris { order: -1; margin: 0 0 16px; }
 }
 /* Etkin olmayan perde soluk durur; etkin olan yükselerek aydınlanır. Yalnız opacity ve transform (K-39): bulanıklık
    filtresi geçiş sonunda yazıyı yeniden boyatıyor, harfler "kasarak" netleşiyordu. */

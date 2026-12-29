@@ -33,7 +33,7 @@ export default {
     // Ambonun önünde: imparator, patrik, yanlarında saray ve muhafızlar
     { ad: 'imparator', kim: ['2-memur'], yerler: [[0.75, 1.2, 180]], yap: 'dua', aksesuar: ['tac'], renk: '#c89ad0' },
     { ad: 'patrik', kim: ['3-papaz'], yerler: [[-0.75, 1.0, 180]], yap: 'dua' },
-    { ad: 'saray', kim: ['2-memur', '2-muhasebeci', '2-senator-varlikli-kadin'], yerler: [[2.3, 2.7, 190], [3.3, 3.7, 200], [2.2, 4.4, 182], [3.5, 5.4, 188], [2.4, 6.4, 180]], yap: 'dur' },
+    { ad: 'saray', kim: ['2-memur', '2-muhasebeci'], yerler: [[2.3, 2.7, 190], [3.3, 3.7, 200], [2.2, 4.4, 182], [3.5, 5.4, 188], [2.4, 6.4, 180]], yap: 'dur' },
     { ad: 'muhafiz', kim: ['2-candidatus'], yerler: [[4.1, 0.6, 180], [4.3, 8.2, 192], [-4.3, 8.2, 168], [-4.1, 0.6, 180]], yap: 'dur', aksesuar: ['mizrak'] },
     { ad: 'ruhban', kim: ['3-papaz'], yerler: [[-2.3, 2.5, 172], [-3.2, 3.6, 166], [-2.2, 4.5, 178], [-3.3, 5.6, 172]], yap: 'dua', aksesuar: ['mum'], oran: 0.6, renk: '#fff4e0' },
     { ad: 'okuyucu', kim: ['3-papaz'], yerler: [[0, -6.05, 0, 2.6]], yap: 'dua', renk: '#fffaf0' },
@@ -44,7 +44,7 @@ export default {
     { ad: 'koro', kim: ['3-papaz'], yerler: [0, 2, 4].flatMap((i) => [[2.75, -13.6 - 1.55 * i, -78 - 3 * i], [-2.75, -15.6 - 1.4 * i, 78 + 3 * i]]), yap: 'dua', aksesuar: ['mum'], oran: 0.7, renk: '#fff0dc' },
     { ad: 'koro-2', kim: ['2-din-adami', '2-kole-hizmetci'], yerler: [[2.95, -15.2, -84], [2.7, -18.2, -92], [-2.95, -14.1, 80], [-2.7, -17.1, 96]], yap: 'dua', renk: '#f4ecff', tohum: 5 },
     { ad: 'dogu-g', kim: ['2-zanaatkar-dukkanci', '2-muhasebeci', '!2-kisi-tunika'], yerler: DOGU_G, yap: 'dur' },
-    { ad: 'dogu-k', kim: ['2-sucu', '2-forum-hatibi', '2-kumas-saticisi'], yerler: DOGU_K, yap: 'dur' },
+    { ad: 'dogu-k', kim: ['2-sucu', '2-forum-hatibi', '!2-kisi-paenula'], yerler: DOGU_K, yap: 'dur' },
     { ad: 'halk-g', kim: ['2-satici-seyyar', '2-sucu', '2-din-adami'], yerler: parca(SAG, 3, 0), yap: 'dur' },
     { ad: 'halk-g2', kim: ['2-zanaatkar-dukkanci', '!2-kisi-tunika', '2-forum-hatibi'], yerler: parca(SAG, 3, 1), yap: 'dua' },
     { ad: 'halk-g3', kim: ['2-muhasebeci', '!2-kisi-paenula', '2-kole-hizmetci'], yerler: parca(SAG, 3, 2), yap: 'dur' },

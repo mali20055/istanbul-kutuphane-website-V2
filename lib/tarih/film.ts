@@ -445,13 +445,13 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'acilis330',
-        stage: { k: 'gorsel', img: 'mozaik', kb: 'in', pos: '30% 50%' },
-        note: 'Konstantin şehri, Justinianus Ayasofya’yı Meryem’e sunar: Ayasofya’nın güneybatı girişindeki 10. yüzyıl mozaiği.',
+        stage: { k: 'sahne', id: 'forum-330', an: 'acilis330' },
+        eser: { img: 'mozaik', note: 'Konstantin şehri, Justinianus Ayasofya’yı Meryem’e sunar: Ayasofya’da 10. yüzyıl mozaiği.' },
         text: 'Şehir 11 Mayıs 330’da büyük törenlerle açıldı. Resmî adı *Nova Roma*, yani “Yeni Roma”ydı. Ne var ki halk şehri kurucusunun adıyla anmayı tercih etti: *Konstantinopolis*, “Konstantin’in şehri”. Bu ad, farklı dillerde bin altı yüz yıl yaşayacaktı.',
       },
       {
         id: 'anitlar',
-        stage: { k: 'harita', view: 'severus', layers: ['konstantin', 'yollar'], draw: ['yollar'], marks: ['cemberlitas', 'milion', 'hipodrom', 'ayasofya'] },
+        stage: { k: 'sahne', id: 'forum-330', an: 'anitlar' },
         text: 'Konstantin yeni başkenti bir imparatorluk merkezine yaraşır anıtlarla donattı. Forumunun ortasına, tepesinde kendi heykelinin durduğu porfir bir sütun diktirdi: bugün Çemberlitaş diye bilinen sütun. İmparatorluğun bütün yollarının ölçüldüğü sıfır noktası Milion da bu dönemde kuruldu. Şehrin ana caddesi Mese, bugünkü Divanyolu’nun izinden giderdi.',
       },
       {
@@ -681,21 +681,20 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'gemiler-karadan',
-        stage: { k: 'video', v: 'gemiler' },
+        stage: { k: 'sahne', id: 'karadan-gemiler', an: 'gemiler-karadan' },
         text: 'Zinciri aşamayan II. Mehmed cesur bir çözüme başvurdu. 21’i 22 Nisan’a bağlayan gece Osmanlı gemileri Boğaz kıyısında karaya çekildi, yağlanmış kızaklar üzerinde Galata’nın arkasındaki tepelerden aşırıldı ve Kasımpaşa’dan Haliç’e indirildi. Sabah olduğunda zincirin ardındaki limanda yetmiş kadar Osmanlı gemisi vardı.',
-        tag: 'şematik',
         hold: 13000,
       },
       {
         id: 'gemiler-harita',
-        stage: { k: 'harita', view: 'gemiler', layers: ['galata', 'zincir', 'gemiler', 'denizsurlari'], marks: ['dolmabahce', 'taksim', 'kasimpasa'] },
+        stage: { k: 'sahne', id: 'karadan-gemiler', an: 'gemiler-harita' },
         text: 'Gemilerin hangi yoldan geçtiği tam olarak bilinmiyor; kaynaklar genellikle Beşiktaş–Dolmabahçe kıyısından başlayıp Kasımpaşa’da biten bir güzergâhtan söz eder. Bugünkü arazi verilerine göre Boğaz’dan Haliç’e Galata surlarının dışından inen her yol, en az 70 metre yüksekliğinde bir sırtı aşmak zorundadır. Bu, yirmi katlı bir binanın yüksekliğine denk gelir.',
         tag: 'hesap',
       },
       {
         id: 'zonaro',
-        stage: { k: 'gorsel', img: 'zonaro_gemiler', kb: 'sag' },
-        note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908.',
+        stage: { k: 'sahne', id: 'karadan-gemiler', an: 'zonaro' },
+        eser: { img: 'zonaro_gemiler', note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908.' },
         text: 'Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; kuşatılmışlar her olağandışı olayı bir alamet gibi okumaya başladı.',
       },
       {
