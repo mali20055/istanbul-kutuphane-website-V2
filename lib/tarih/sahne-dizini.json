@@ -242,6 +242,32 @@
    ],
    "ic": true
   },
+  "veba-542": {
+   "ad": "Justinianus vebası",
+   "tarih": "542 baharı",
+   "duzey": "tahmin",
+   "ozet": "542 baharında Konstantinopolis’te veba. Boş cadde, kıyıya taşınan ölüler, para dağıtan Theodoros ve Sykai kuleleri Prokopios’un anlatımına dayanır; bu cadde ile iskelenin yan yana kuruluşu temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Prokopios, Savaşlar 2.22–23"
+    },
+    {
+     "ad": "L. Mordechai, M. Eisenberg ve ark., PNAS 116 (2019)",
+     "url": "https://doi.org/10.1073/pnas.1903797116"
+    }
+   ],
+   "temsili": [
+    "Caddenin ve iskelenin yeri, yapıların tek tek biçimi",
+    "Yapı ve giysi modelleri 4. yüzyıldan; rahip ile keşişin giysisi ve karşı kıyıdaki surun modeli 15. yüzyıldan uyarlandı",
+    "Sedye, mavna, araba ve para masasının biçimi; karşı kıyının uzaklığı",
+    "Kapıda bekleyen aile, dua eden rahip ve tütsü"
+   ],
+   "gez": true,
+   "anlar": [
+    "veba"
+   ],
+   "ic": false
+  },
   "rum-atesi": {
    "ad": "Rum ateşi",
    "tarih": "717–718 kuşatması dolayları",
@@ -273,6 +299,36 @@
     "rum-atesi"
    ],
    "ic": false
+  },
+  "aforoz-1054": {
+   "ad": "Aforoz fermanı",
+   "tarih": "16 Temmuz 1054",
+   "duzey": "belgeli",
+   "ozet": "Yapının ölçüleri bugün ayakta olan binadan alındı. Elçilerin belgeyi sunağa bırakıp çıktığı, arkalarından gidildiği iki tarafın yazdıklarından bilinir.",
+   "kaynaklar": [
+    {
+     "ad": "R. Mayne, East and West in 1054, Cambridge Historical Journal 11/2, 1954"
+    },
+    {
+     "ad": "Christian History Institute, The great divorce",
+     "url": "https://christianhistoryinstitute.org/magazine/article/great-divorce-schism"
+    },
+    {
+     "ad": "B. Whalen, Rethinking the Schism of 1054, Traditio 62, 2007"
+    }
+   ],
+   "temsili": [
+    "Altdiyakonun elçilere yetiştiği yer: anlatılarda kapıda ve sokakta, burada nefin içinde",
+    "Belgenin biçimi ve elçilerin giysileri",
+    "Ambon, templon ve kandiller 562–563 betimlemesinden; 1054’teki durumları bilinmiyor",
+    "Kubbedeki haç ve bezeme (o günkü kubbe mozaiği kayıp)",
+    "Halkın ve ruhbanın dizilişi"
+   ],
+   "gez": true,
+   "anlar": [
+    "aforoz"
+   ],
+   "ic": true
   },
   "karadan-gemiler": {
    "ad": "Karadan yürütülen gemiler",
@@ -313,6 +369,41 @@
     "zonaro"
    ],
    "ic": false
+  },
+  "lagim-savasi": {
+   "ad": "Yer altında savaş",
+   "tarih": "Mayıs 1453",
+   "duzey": "tahmin",
+   "ozet": "Olaylar ve günler Barbaro, Sphrantzes ve Tetaldi’ye dayanır. Bir kare içine 16–25 Mayıs arasındaki birkaç lağımın olayları toplandı; tünellerin planı ve ölçüsü bilinmiyor.",
+   "kaynaklar": [
+    {
+     "ad": "Nicolò Barbaro, Giornale dell’assedio di Costantinopoli, 16 ve 21–25 Mayıs 1453"
+    },
+    {
+     "ad": "E. Pears, The Destruction of the Greek Empire (1903), XIII. bölüm (Barbaro, Sphrantzes ve Tetaldi’den)",
+     "url": "https://www.gutenberg.org/ebooks/58119"
+    },
+    {
+     "ad": "F. Emecen, Konstantinopolis’in son kuşatması ve düşüşü, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/"
+    },
+    {
+     "ad": "G. Agricola, De re metallica (1556)",
+     "url": "https://commons.wikimedia.org/wiki/Category:Illustrations_from_De_re_metallica"
+    }
+   ],
+   "temsili": [
+    "Tünellerin planı, boyu ve eni (yürünebilsin diye 1,9 m yüksek)",
+    "Kuyu ağızları ve lağımın kısaltılmış uzunluğu",
+    "Dayakların biçimi (Agricola’nın 16. yüzyıl maden resimlerinden)",
+    "Kişilerin yüzü, giysisi ve yeri",
+    "Davul ve su leğeniyle dinleme"
+   ],
+   "gez": true,
+   "anlar": [
+    "lagim"
+   ],
+   "ic": true
   },
   "vaka-i-hayriye": {
    "ad": "Vaka-i Hayriye",

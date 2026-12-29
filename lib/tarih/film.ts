@@ -528,6 +528,16 @@ export const CHAPTERS: readonly Chapter[] = [
         },
       },
       {
+        id: 'veba',
+        stage: { k: 'sahne', id: 'veba-542', an: 'veba' },
+        text: '542 baharında şehre veba ulaştı. O günleri burada yaşayan Prokopios, sokakların boşaldığını, her işin durduğunu, dışarıda en çok ölü taşıyanlara rastlandığını yazar. Justinianus cenazeler için Theodoros adlı görevlisine para verdi. Mezar yeri kalmayınca ölüler karşı kıyıya, Sykai (bugünkü Galata) surlarının kulelerine götürüldü. İmparator da hastalandı ama iyileşti. Prokopios en ağır günlerde günde beş bin, hatta on binden fazla kişinin öldüğünü söyler. Bugünün tarihçileri bu sayılara ihtiyatla yaklaşıyor; salgının etkisi hâlâ tartışılıyor.',
+        tag: 'tartışmalı',
+        card: {
+          t: 'Hastalığın adını 2013’te bir mezarlık doğruladı. Bavyera’daki Aschheim’da 6. yüzyılda birlikte gömülen kişilerin dişlerinde veba bakterisi *Yersinia pestis*’in izi bulundu.',
+          src: 'M. Harbeck ve ark., *PLoS Pathogens* 9 (2013)',
+        },
+      },
+      {
         id: 'belisarius',
         stage: { k: 'gorsel', img: 'belisariuskule', kb: 'in', pos: '12% 46%' },
         note: 'Nicolas de Fer, 1696: solda, Marmara kıyısının önünde denizde “Tour de Belisaire”.',
@@ -576,6 +586,15 @@ export const CHAPTERS: readonly Chapter[] = [
         card: {
           t: '949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’ndaki tahtı anlatır: tahtın yanında mekanik aslanlar kükrüyor, altın kuşlar ötüyordu.',
           src: 'Araştırma §8 [K59]',
+        },
+      },
+      {
+        id: 'aforoz',
+        stage: { k: 'sahne', id: 'aforoz-1054', an: 'aforoz' },
+        text: '16 Temmuz 1054 Cumartesi, Ayasofya’da ayin başlarken Kardinal Humbert ile iki papalık elçisi sunağa yürüdü, üstüne bir aforoz belgesi bıraktı ve çıktı. Bir altdiyakon peşlerinden koşup belgeyi geri vermek istedi; almadılar, belge yere düştü. Metin iki kiliseyi değil, Patrik Mihail Kerularios’u ve yandaşlarını hedef alıyordu. Birkaç gün sonra patriğin sinodu da elçileri aforoz etti. O gün kimse Hristiyanlığın ikiye bölündüğünü düşünmedi; kopuş, 1204’ün de ağırlığıyla, zamanla yerleşti.',
+        card: {
+          t: 'Elçileri gönderen Papa IX. Leo nisanda ölmüştü; yetkilerinin o gün hâlâ geçerli olup olmadığı bugün de tartışılır. Karşılıklı aforozları Papa VI. Paulus ile Patrik Athenagoras ancak 7 Aralık 1965’te kaldırdı.',
+          src: 'The Great Schism: Medieval Myth?, Medievalists.net, 2026; Katolik-Ortodoks Ortak Bildirisi, 7 Aralık 1965',
         },
       },
     ],
@@ -696,6 +715,15 @@ export const CHAPTERS: readonly Chapter[] = [
         stage: { k: 'sahne', id: 'karadan-gemiler', an: 'zonaro' },
         eser: { img: 'zonaro_gemiler', note: 'Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908.' },
         text: 'Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; kuşatılmışlar her olağandışı olayı bir alamet gibi okumaya başladı.',
+      },
+      {
+        id: 'lagim',
+        stage: { k: 'sahne', id: 'lagim-savasi', an: 'lagim' },
+        text: 'Savaş yer altında da sürdü. Zağanos Paşa’nın emrindeki madenciler, Sırbistan’ın Novo Brdo gümüş ocaklarından getirilmişti; Kaligaria’da, bugünkü Eğrikapı yakınında surun altına tünel kazıyorlardı. İlk lağım 16 Mayıs’ta bulundu. Savunmada bu işi Johannes Grant yönetiyordu: adamları toprağı dinleyip karşı tünel açtı, içeri girip direkleri ateşe verdi. Tavan, kazanların üstüne çöktü. 25 Mayıs’a kadar yeni lağımlar bulundu, hiçbiri suru yıkamadı.',
+        card: {
+          t: 'Savunmada bulunan Jacopo Tetaldi on dört lağım sayar. Savunucuların tünellere duman verdiğini, su saldığını, kimi zaman da yer altında göğüs göğüse dövüştüğünü anlatır.',
+          src: 'E. Pears, *The Destruction of the Greek Empire* (1903), Tetaldi’den',
+        },
       },
       {
         id: 'tutulma',

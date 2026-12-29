@@ -18,4 +18,7 @@ export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
   'karadan-gemiler': () => import('./karadan-gemiler'),
   'tunel-1875': () => import('./tunel-1875'),
   'vaka-i-hayriye': () => import('./vaka-i-hayriye'),
+  'lagim-savasi': () => import('./lagim-savasi'),
+  'veba-542': () => import('./veba-542'),
+  'aforoz-1054': () => import('./aforoz-1054'),
 };

@@ -17,23 +17,23 @@ const parca = (L, k, i) => L.filter((_, n) => n % k === i);
 const SOL = [...yan(30, -13.8, -4.4, -20, -7, 9, eksIc), ...yan(26, -14.2, -4.0, -3, 18, 10)], SAG = [...yan(20, 4.6, 13.4, -20, -6, 7, eksIc), ...yan(14, 4.4, 13.4, -3, 14, 8)];
 const kuzey = (() => { const r = rastgele(6), L = []; for (let i = 0; i < 7; i++) { const z0 = -11 + 3.143 * i; for (const dz of [1.0, 2.05]) if (r() < 0.55) L.push([-16.75, z0 + dz + r.ara(-0.15, 0.15), 115 + r.ara(-22, 22), GALERI]); } return L; })();
 export default {
-  id: 'runler', ad: 'Galerideki run yazısı', tarih: '11. yüzyıl', odak: [17.4, 0], yaricap: 5, yakinMenzil: 200, ortaMenzil: 300,
-  gok: { hdr: 'ogleden', gunes: { az: AZ, yuk: YUK, guc: 40, renk: '#ffd49a' }, siddet: 2.2, pozlama: 1.35, ic: true, titresim: 0.03, sis: { renk: '#3a2c1a', uzak: 260 } },
+  id: 'runler', ad: 'Galerideki run yazısı', tarih: '11. yüzyıl', odak: [16.6, 0], yaricap: 2.5, yakinMenzil: 200, ortaMenzil: 300,
+  gok: { hdr: 'ogleden', gunes: { az: AZ, yuk: YUK, guc: 17, renk: '#ffd49a' }, siddet: 2.2, pozlama: 1.35, ic: true, titresim: 0.03, sis: { renk: '#3a2c1a', uzak: 260 } },
   zemin: null,
-  yapilar: () => [...ayasofya({ kubbe: 562, apsis: 'meryem' }), { m: '#runler/yazi', x: 0, y: 0, z: 0, r: 0, modul: false, lod: 'yakin' }],
+  yapilar: () => ayasofya({ kubbe: 562, apsis: 'meryem' }),
   esya: () => [
     ...HALKA.map(([x, y, z]) => ({ m: '#ayasofya-ic/polikandil-562', x, y, z, golgesiz: true })), ...[...NEF, ...GAL, ...GAL2, ...EKS].map(([x, y, z]) => ({ m: '#ayasofya-ic/polikandil-kisa', x, y, z, golgesiz: true })),
     ...[[-2.8, -27.4], [-2.6, -32.6], [-3.4, -12.4], [4.9, -13.4]].map(([x, z]) => ({ m: '#ayasofya-ic/samdan', x, y: z < -20 ? BEMA : 0, z })),
     { m: '#ayasofya-ic/kursu', x: 0, y: 2.6, z: -6.6, r: 0 },
-    { m: '#runler/balta', x: 0, y: 0, z: 0, r: 0, golgesiz: true }, { m: '#runler/kalkan', x: 0, y: 0, z: 0, r: 0, golgesiz: true },
+    { m: '#runler/yazi', x: 0, y: 0, z: 0, r: 0, golgesiz: true }, { m: '#runler/balta', x: 0, y: 0, z: 0, r: 0, golgesiz: true }, { m: '#runler/kalkan', x: 0, y: 0, z: 0, r: 0, golgesiz: true },
     { m: '#ayasofya-ic/samdan', x: 27.0, y: GALERI, z: -9.6 }, { m: '#ayasofya-ic/samdan', x: 27.0, y: GALERI, z: 9.9 },
   ],
   hareketli: [{ m: '#runler/bicak', ad: 'bicak', x: 16.2, y: 13.52, z: 0.21 }],
   aksesuar: { mum: { sekil: 'mum', kemik: 'elSag' }, hac: { sekil: 'hac', kemik: 'elSag' }, kitap: { sekil: 'kitap', kemik: 'elSol' } },
   kalabalik: () => [
     // Yazıyı kazıyan ve arkadaşı: duruşları ozel/runler.ts verir
-    { ad: 'halfdan', kim: ['3-savunucu-rum-piyade'], yerler: [[16.64, 0.32, -90, GALERI]], yap: 'tut', renk: '#d98a78' },
-    { ad: 'arkadas', kim: ['2-candidatus'], yerler: [[16.7, -0.62, -90, GALERI]], yap: 'tut', renk: '#93a6bd' },
+    { ad: 'halfdan', kim: ['3-savunucu-rum-okcu'], yerler: [[16.64, 0.22, -90, GALERI]], yap: 'tut' },
+    { ad: 'arkadas', kim: ['3-savunucu-rum-piyade'], yerler: [[16.68, -0.68, -90, GALERI]], yap: 'tut', renk: '#e9dfd2' },
     // Galeri: öbür açıklıklardan ayini izleyenler, arkada konuşan iki kadın, dolaşan rahip
     { ad: 'galeri-g', kim: ['3-soylu-kadin'], yerler: [[16.78, -3.6, -112, GALERI], [16.8, 6.9, -128, GALERI], [21.6, -5.3, 60, GALERI]], yap: 'dua' },
     { ad: 'galeri-g2', kim: ['3-soylu-erkek', '3-galata-tuccari'], yerler: [[16.8, -6.7, -118, GALERI], [16.8, 3.7, -126, GALERI]], yap: 'dur', tohum: 5 },
@@ -58,7 +58,7 @@ export default {
   hava: [
     { tur: 'ates', yerler: [...HALKA, ...GAL, ...GAL2].flatMap(([x, y, z]) => [0, 1, 2, 3].map((k) => [x + 0.54 * Math.cos(k * 1.571), y + 0.01, z + 0.54 * Math.sin(k * 1.571)])), boy: 0.09 }, { tur: 'halka', yerler: kandil, boy: 1.5, renk: '#ffb060', parlak: 0.12 },
     // Galerinin güney pencerelerinden giren ikindi ışığı
-    { tur: 'isin', yerler: [2.6, 6.8, 11.0, -2.6, -6.8].map((z) => [29.6, 15.4, z]), yon: GUN, boyut: [1.7, 3.0], uzun: 17, renk: '#ffd9a0', parlak: 0.2 },
+    { tur: 'isin', yerler: [2.6, 6.8, 11.0, -2.6, -6.8].map((z) => [29.6, 15.4, z]), yon: GUN, boyut: [1.7, 3.0], uzun: 17, renk: '#ffd9a0', parlak: 0.08 },
     { tur: 'toz', kutu: [16.5, 12.6, -5, 26, 16.5, 6], n: 420, renk: '#ffdca0' }, { tur: 'toz', kutu: [-12, 1, -22, 14, 20, 12], n: 500, renk: '#ffdca0' },
     { tur: 'duman', yerler: [[0.3, 1.6, SUNAK_Z - 2.2]], n: 16, boyut: [0.2, 2.0], omur: 9, hiz: 0.45, yogun: 0.2, koz: 0, renk: '#d8d0c0', ruzgar: [0.05, 0, 0.1] },
   ],
@@ -67,7 +67,7 @@ export default {
     { baslik: 'Ne zaman kazındı?', metin: 'Kesin tarih yok. Harflerin kısa dallı biçimi 10. yüzyıla ya da 11. yüzyılın ilk yarısına da uyar; Svärdström ise 11. yüzyılın sonunu ya da daha sonrasını olası bulur. Uzun bir ayinde sıkılan bir nöbetçinin kazıdığı düşüncesi Westholm’ün tahminidir.', yer: [18.4, 14.1, 4.6], duzey: 'tahmin', kaynak: [{ ad: 'E. Svärdström, Runorna i Hagia Sofia, Fornvännen 65 (1970)', url: 'http://kulturarvsdata.se/raa/fornvannen/html/1970_247' }], menzil: 10 },
     { baslik: 'Baltalı muhafızlar', metin: 'Vareg birliği 988 dolayında, Kiev prensi Vladimir’in II. Basileios’a gönderdiği savaşçılarla doğdu. Bizans yazarları onları omuzlarında taşıdıkları baltalarla anlatır. Çoğu İskandinavya ve Rus topraklarındandı; 1066’dan sonra aralarına İngilizler de katıldı.', yer: [17.0, 13.9, 1.75], duzey: 'belgeli', kaynak: [{ ad: 'S. Blöndal ve B. S. Benedikz, The Varangians of Byzantium, Cambridge, 1978' }, { ad: 'Mihail Psellos, Khronographia' }], menzil: 9 },
     { baslik: 'Korkuluğun üstü', metin: 'Yazı güney galerisinin orta açıklığında, 1,20 metre yüksekliğindeki korkuluğun üst yüzündedir; boyu 23 santimetre, harfler en çok 5 santimetre. Aynı mermerde yüzyıllar boyunca gelip geçenlerin başka dillerde, başka alfabelerle kazıdığı sayısız iz vardır.', yer: [17.2, 14.0, -4.7], duzey: 'belgeli', kaynak: [{ ad: 'E. Svärdström, Runorna i Hagia Sofia, Fornvännen 65 (1970)', url: 'http://kulturarvsdata.se/raa/fornvannen/html/1970_247' }], menzil: 10 },
-    { baslik: 'İkinci yazı', metin: '1975’te aynı galerideki bir nişte ikinci bir run yazısı görüldü, 1989’da Mats G. Larsson yayımladı. Orada da kısa bir ad okunuyor: Ári ya da Árni.', yer: [26.0, 14.1, 8.8], duzey: 'belgeli', kaynak: [{ ad: 'M. G. Larsson, Nyfunna runor i Hagia Sofia, Fornvännen 84 (1989)' }], menzil: 10 },
+    { baslik: 'İkinci yazı', metin: '1975’te karşıdaki kuzey galerisinin bir nişinde ikinci bir run yazısı görüldü, 1989’da Mats G. Larsson yayımladı. Orada da kısa bir ad okunuyor: Ári ya da Árni.', yer: [26.0, 14.1, 8.8], duzey: 'belgeli', kaynak: [{ ad: 'M. G. Larsson, Nyfunna runor i Hagia Sofia, Fornvännen 84 (1989)' }], menzil: 10 },
   ],
   gez: { baslangic: [18.9, 2.5, 222, GALERI], alan: [16.4, -10.9, 29.4, 10.9], adim: 0.2, tavan: 15.4 },
   pisir: { boy: 3072, ornek: 14, ortam: [-17, -34, 30, 22] },
@@ -75,13 +75,14 @@ export default {
   cekim: {
     runler: {
       yol: [
-        { p: [18.3, 14.8, 2.7], b: [15.9, 13.6, -1.2], a: 48 },
-        { p: [16.78, 14.32, 1.12], b: [16.0, 13.55, -0.15], a: 48 },
-        { p: [16.5, 14.02, 0.72], b: [16.12, 13.52, 0.26], a: 40 },
-        { p: [17.0, 15.2, 1.7], b: [7, 7.2, -16], a: 50 },
+        { p: [18.4, 14.7, 2.75], b: [15.9, 13.8, -1.1], a: 46 },
+        { p: [16.74, 14.26, 1.08], b: [15.98, 13.62, -0.25], a: 48 },
+        { p: [16.48, 14.12, 0.84], b: [16.13, 13.53, 0.28], a: 36 },
+        { p: [15.4, 13.98, 0.78], b: [16.5, 13.74, -0.12], a: 48 },
+        { p: [13.1, 14.7, 2.5], b: [16.6, 14.05, -0.5], a: 42 },
       ],
       sure: 42, gelis: 6,
-      dar: [{ p: [18.0, 14.8, 2.7], b: [16.2, 13.5, 0], a: 56 }, { p: [16.8, 14.4, 1.15], b: [16.2, 13.5, 0.05], a: 56 }, { p: [16.5, 14.05, 0.72], b: [16.14, 13.5, 0.28], a: 48 }, { p: [17.0, 15.2, 1.7], b: [6, 7.2, -16], a: 58 }],
+      dar: [{ p: [18.0, 14.8, 2.7], b: [16.2, 13.5, 0], a: 56 }, { p: [16.8, 14.4, 1.12], b: [16.25, 13.55, -0.05], a: 56 }, { p: [16.48, 14.14, 0.84], b: [16.17, 13.52, 0.3], a: 46 }, { p: [15.2, 14.05, 0.7], b: [16.5, 13.65, -0.1], a: 56 }, { p: [12.4, 14.9, 3.2], b: [16.6, 14.0, -0.2], a: 52 }],
     },
   },
   ses: { ilahi: 0.7, yanki: 0.85, kalabalik: 0.2 },
