@@ -91,6 +91,46 @@
    ],
    "ic": false
   },
+  "hipodrom": {
+   "ad": "Porphyrios’un yarışı",
+   "tarih": "500 dolayları",
+   "duzey": "tahmin",
+   "ozet": "Konstantinopolis Hipodromu’nda dört atlı araba yarışı ve sürücü Porphyrios’un zafer turu, 500 dolayları.",
+   "kaynaklar": [
+    {
+     "ad": "E. Akyürek, The Hippodrome of Constantinople (Cambridge, 2021)",
+     "url": "https://doi.org/10.1017/9781108942959"
+    },
+    {
+     "ad": "A. Cameron, Porphyrius the Charioteer (Oxford, 1973)"
+    },
+    {
+     "ad": "A. A. Vasiliev, “The Monument of Porphyrius in the Hippodrome at Constantinople”, Dumbarton Oaks Papers 4 (1948)"
+    },
+    {
+     "ad": "Encyclopaedia Romana, “Porphyrius the Charioteer”",
+     "url": "https://penelope.uchicago.edu/encyclopaedia_romana/circusmaximus/porphyrius.html"
+    },
+    {
+     "ad": "The Byzantine Legacy, “Obelisk of Theodosius”",
+     "url": "https://www.thebyzantinelegacy.com/theodosius-obelisk"
+    }
+   ],
+   "temsili": [
+    "Tribünlerin, imparator locasının ve başlangıç kapılarının ayrıntısı",
+    "Spinadaki havuzların, heykellerin ve Porphyrios anıtlarının sırası ve yeri",
+    "Taraftar bölümlerinin sınırı ve yoğunluğu; kıyafetlerin mavi ve yeşil tonları",
+    "Arabaların ve koşumların biçimi, sürücülerin yüzü",
+    "Örme Dikilitaş (yapım tarihi bilinmiyor)",
+    "Zafer turunun izlediği yol"
+   ],
+   "gez": true,
+   "anlar": [
+    "hipodrom",
+    "porphyrios"
+   ],
+   "ic": false
+  },
   "dikilitas-390": {
    "ad": "Dikilitaş dikiliyor",
    "tarih": "390",
@@ -216,6 +256,38 @@
     "ayasofya"
    ],
    "ic": false
+  },
+  "ayasofya-ic": {
+   "ad": "Ayasofya’nın içi",
+   "tarih": "27 Aralık 537",
+   "duzey": "belgeli",
+   "ozet": "Yapının ölçüleri bugün ayakta olan binadan ve ölçülü çizimlerden alındı. Açılış günü yazılı kaynaklardan bilinir.",
+   "kaynaklar": [
+    {
+     "ad": "Prokopios, Yapılar 1.1"
+    },
+    {
+     "ad": "Paulos Silentiarios, Ayasofya’nın Betimlenmesi, 562–563 (çev. Lethaby ve Swainson, 1894)"
+    },
+    {
+     "ad": "R. J. Mainstone, Hagia Sophia, 1988"
+    },
+    {
+     "ad": "W. R. Lethaby ve H. Swainson, The Church of Sancta Sophia, 1894"
+    }
+   ],
+   "temsili": [
+    "İlk kubbenin eğrisi ve bezemesi (558’de çöktü, biçimi bilinmiyor)",
+    "Ambon, templon, sunak ve kandiller (562–563 betimlemesinden)",
+    "Yan sahınlar ve galeriler sadeleştirildi",
+    "Törenin düzeni, giysiler ve kişilerin yeri",
+    "Işığın saati"
+   ],
+   "gez": true,
+   "anlar": [
+    "ayasofya-ic"
+   ],
+   "ic": true
   },
   "yerebatan": {
    "ad": "Yerebatan Sarnıcı",

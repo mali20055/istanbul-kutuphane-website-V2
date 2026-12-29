@@ -456,7 +456,7 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'hipodrom',
-        stage: { k: 'hipodrom' },
+        stage: { k: 'sahne', id: 'hipodrom', an: 'hipodrom' },
         text: 'Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 430 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.',
         card: {
           t: 'Sultanahmet’teki Dikilitaş, şehrin kendisinden yaklaşık 800 yıl daha yaşlıdır: Firavun III. Thutmose onu MÖ 1450 dolaylarında Karnak’taki tapınağın önüne diktirmişti.',
@@ -501,6 +501,15 @@ export const CHAPTERS: readonly Chapter[] = [
         },
       },
       {
+        id: 'porphyrios',
+        stage: { k: 'sahne', id: 'hipodrom', an: 'porphyrios' },
+        text: 'Yarış sürücüleri bu şehrin yıldızlarıydı. En ünlüleri Porphyrios, 500 dolaylarında hem Maviler hem Yeşiller için yarıştı ve altmış yaşında hâlâ pistteydi. Hipodrom’un ortasına onun için birkaç bronz heykel dikildi. Heykeller kayboldu, ama ikisinin mermer kaidesi bugün İstanbul Arkeoloji Müzeleri’nde: üzerlerinde arabasıyla Porphyrios, onu selamlayan taraftarlar ve atlarının adları görülür.',
+        card: {
+          t: 'Kazanan sürücünün, yendiği rakibinin atlarını alıp yeniden yarışmasına ve bir daha kazanmasına *diversium* denirdi. Kaidelerdeki şiirler Porphyrios’un bunu tek günde iki kez başardığını söyler.',
+          src: 'A. Cameron, *Porphyrius the Charioteer* (1973)',
+        },
+      },
+      {
         id: 'nika',
         stage: { k: 'harita', view: 'severus', layers: ['konstantin', 'yollar'], marks: ['hipodrom', 'ayasofya'], tint: 'yangin' },
         text: 'Ocak 532’de Hipodrom’daki yarışlar bir isyana dönüştü. Normalde birbirine rakip olan Maviler ve Yeşiller, İmparator I. Justinianus’a karşı birleşip “Nika!”, yani “Yen!” diye bağırarak sokaklara döküldü. Günlerce süren yangınlarda şehrin merkezi ve Ayasofya kül oldu. Çağın tarihçisi Prokopios’a göre isyan, Hipodrom’da otuz bin kişinin öldürülmesiyle bastırıldı.',
@@ -513,8 +522,8 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'ayasofya-ic',
-        stage: { k: 'gorsel', img: 'fossati_ic', kb: 'yukari' },
-        note: 'Ayasofya’nın içi, Fossati’nin 1852 litografisinde.',
+        stage: { k: 'sahne', id: 'ayasofya-ic', an: 'ayasofya-ic' },
+        eser: { img: 'fossati_ic', note: 'Ayasofya’nın içi, Fossati’nin 1852 litografisinde.' },
         text: 'Kubbenin dibindeki pencerelerden giren ışık, onu boşlukta asılı duruyormuş gibi gösterir. Ayasofya’nın kubbesi, 16. yüzyılın sonunda Roma’daki Aziz Petrus Bazilikası’nınki tamamlanana kadar bin yıldan uzun bir süre dünyanın en büyük pandantifli kubbesi olarak kaldı. Justinianus’un açılışta “Süleyman, seni geçtim!” dediği ise ancak 9. yüzyıl dolaylarında yazılmış bir efsane metninde geçer.',
         tag: 'rivayet',
       },

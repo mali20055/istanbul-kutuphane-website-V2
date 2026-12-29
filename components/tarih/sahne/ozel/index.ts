@@ -13,6 +13,7 @@ export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
   'ayasofya-537': () => import('./ayasofya-537'),
   'rum-atesi': () => import('./rum-atesi'),
   'kara-surlari-447': () => import('./kara-surlari-447'),
+  hipodrom: () => import('./hipodrom'),
   'dikilitas-390': () => import('./dikilitas-390'),
   'yenikapi-koyu': () => import('./yenikapi-koyu'),
   'karadan-gemiler': () => import('./karadan-gemiler'),
