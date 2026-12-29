@@ -1,0 +1,547 @@
+{
+ "kilise": {
+  "id": "kilise",
+  "ad": "Ayasofya, 537",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 30769,
+    "dugum": [
+     "apsis",
+     "eksedra",
+     "giris",
+     "govde",
+     "kare",
+     "kubbe",
+     "merdiven-kulesi",
+     "narteks",
+     "payanda",
+     "skeuophylakion",
+     "timpan",
+     "vaftizhane",
+     "yarim-kubbe"
+    ],
+    "boyut_m": {
+     "en": 112.2,
+     "derinlik": 101.73,
+     "yukseklik": 54.35
+    },
+    "taban": 0.0,
+    "malzeme": 18,
+    "doku": 26,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.16,
+    "cakisan_yuzde": 0.03,
+    "mb": 4.82,
+    "ters_ornek": [
+     [
+      30.6,
+      -38.6,
+      21.7
+     ],
+     [
+      27.9,
+      -19.2,
+      25.6
+     ],
+     [
+      -15.4,
+      -47.8,
+      14.2
+     ],
+     [
+      24.6,
+      -54.0,
+      4.6
+     ],
+     [
+      14.1,
+      -33.2,
+      25.2
+     ],
+     [
+      45.5,
+      -32.8,
+      11.3
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 5801,
+    "dugum": [
+     "apsis",
+     "eksedra",
+     "giris",
+     "govde",
+     "kare",
+     "kubbe",
+     "merdiven-kulesi",
+     "narteks",
+     "payanda",
+     "skeuophylakion",
+     "timpan",
+     "vaftizhane",
+     "yarim-kubbe"
+    ],
+    "boyut_m": {
+     "en": 112.11,
+     "derinlik": 101.73,
+     "yukseklik": 53.44
+    },
+    "taban": -0.25,
+    "malzeme": 18,
+    "doku": 13,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.26,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.02,
+    "ters_ornek": [
+     [
+      20.4,
+      -48.3,
+      16.3
+     ],
+     [
+      -30.6,
+      -41.6,
+      16.3
+     ],
+     [
+      -31.6,
+      -11.6,
+      33.9
+     ],
+     [
+      -35.7,
+      25.7,
+      26.1
+     ],
+     [
+      25.5,
+      11.8,
+      34.3
+     ],
+     [
+      -30.8,
+      19.4,
+      33.9
+     ]
+    ],
+    "butce": 16000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 941,
+    "dugum": [
+     "apsis",
+     "eksedra",
+     "govde",
+     "kare",
+     "kubbe",
+     "merdiven-kulesi",
+     "narteks",
+     "payanda",
+     "skeuophylakion",
+     "timpan",
+     "vaftizhane",
+     "yarim-kubbe"
+    ],
+    "boyut_m": {
+     "en": 111.75,
+     "derinlik": 101.61,
+     "yukseklik": 50.3
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 8,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.77,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.21,
+    "ters_ornek": [
+     [
+      -2.2,
+      -17.2,
+      40.4
+     ],
+     [
+      -28.3,
+      -11.7,
+      22.7
+     ],
+     [
+      -18.0,
+      -26.6,
+      27.5
+     ],
+     [
+      -35.5,
+      33.6,
+      24.4
+     ],
+     [
+      -3.2,
+      18.6,
+      33.3
+     ],
+     [
+      16.1,
+      -3.4,
+      40.4
+     ]
+    ],
+    "butce": 3500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "atrium": {
+  "id": "atrium",
+  "ad": "Ayasofya atriumu, 537",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 20988,
+    "dugum": [
+     "dam",
+     "doseme",
+     "duvar",
+     "phiale",
+     "revak"
+    ],
+    "boyut_m": {
+     "en": 63.3,
+     "derinlik": 47.03,
+     "yukseklik": 9.42
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 20,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 2.69,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.44,
+    "ters_ornek": [
+     [
+      -22.4,
+      -80.6,
+      0.0
+     ],
+     [
+      -12.9,
+      -93.7,
+      5.0
+     ],
+     [
+      -19.8,
+      -83.3,
+      0.0
+     ],
+     [
+      -16.9,
+      -99.1,
+      6.5
+     ],
+     [
+      -9.4,
+      -55.4,
+      0.0
+     ],
+     [
+      27.4,
+      -90.3,
+      0.0
+     ]
+    ],
+    "butce": 45000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 5952,
+    "dugum": [
+     "dam",
+     "doseme",
+     "duvar",
+     "phiale",
+     "revak"
+    ],
+    "boyut_m": {
+     "en": 63.3,
+     "derinlik": 47.0,
+     "yukseklik": 9.42
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 10,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.81,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.87,
+    "ters_ornek": [
+     [
+      -22.4,
+      -80.6,
+      0.0
+     ],
+     [
+      -13.7,
+      -93.7,
+      5.1
+     ],
+     [
+      -12.9,
+      -93.7,
+      5.0
+     ],
+     [
+      -19.8,
+      -83.3,
+      0.0
+     ],
+     [
+      -16.9,
+      -99.1,
+      6.5
+     ],
+     [
+      -9.4,
+      -55.4,
+      0.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1874,
+    "dugum": [
+     "dam",
+     "doseme",
+     "duvar",
+     "phiale",
+     "revak"
+    ],
+    "boyut_m": {
+     "en": 63.3,
+     "derinlik": 47.0,
+     "yukseklik": 9.42
+    },
+    "taban": 0.0,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "ters_ornek": [
+     [
+      -22.4,
+      -80.6,
+      0.0
+     ],
+     [
+      -13.7,
+      -93.7,
+      5.1
+     ],
+     [
+      -12.9,
+      -93.7,
+      5.0
+     ],
+     [
+      -19.8,
+      -83.3,
+      0.0
+     ],
+     [
+      -16.9,
+      -99.1,
+      6.5
+     ],
+     [
+      -9.4,
+      -55.4,
+      0.0
+     ]
+    ],
+    "butce": 2500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "araba": {
+  "id": "araba",
+  "ad": "İmparatorun arabası",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 6968,
+    "dugum": [
+     "govde",
+     "patrik"
+    ],
+    "boyut_m": {
+     "en": 2.28,
+     "derinlik": 6.47,
+     "yukseklik": 2.46
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 15,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.6,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.45,
+    "ters_ornek": [
+     [
+      -0.1,
+      1.5,
+      0.7
+     ],
+     [
+      0.9,
+      1.3,
+      1.5
+     ],
+     [
+      0.8,
+      0.2,
+      1.0
+     ],
+     [
+      -0.8,
+      -0.6,
+      1.0
+     ],
+     [
+      0.8,
+      -0.9,
+      1.0
+     ],
+     [
+      -0.8,
+      1.1,
+      1.2
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2090,
+    "dugum": [
+     "govde",
+     "patrik"
+    ],
+    "boyut_m": {
+     "en": 2.28,
+     "derinlik": 6.46,
+     "yukseklik": 2.43
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 6.01,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.3,
+    "ters_ornek": [
+     [
+      0.9,
+      -1.0,
+      1.0
+     ],
+     [
+      -0.0,
+      1.5,
+      0.7
+     ],
+     [
+      0.8,
+      1.3,
+      1.5
+     ],
+     [
+      0.8,
+      0.2,
+      1.0
+     ],
+     [
+      -0.8,
+      -0.6,
+      1.0
+     ],
+     [
+      0.8,
+      -0.9,
+      1.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1642,
+    "dugum": [
+     "govde",
+     "patrik"
+    ],
+    "boyut_m": {
+     "en": 2.06,
+     "derinlik": 3.63,
+     "yukseklik": 2.43
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 7.87,
+    "cakisan_yuzde": 0.22,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.8,
+      0.2,
+      1.0
+     ],
+     [
+      0.9,
+      1.2,
+      1.6
+     ],
+     [
+      -0.8,
+      -0.2,
+      0.8
+     ],
+     [
+      0.9,
+      -0.4,
+      1.2
+     ],
+     [
+      -0.8,
+      1.5,
+      1.4
+     ],
+     [
+      0.8,
+      -0.7,
+      0.9
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": false
+   }
+  },
+  "gecti": false
+ }
+}

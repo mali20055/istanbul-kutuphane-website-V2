@@ -3,14 +3,15 @@
 // (ekran okuyucu ve arama için); sahne arkada, aria-hidden. Etkin olan perde aydınlanır.
 import Link from 'next/link';
 import { Fragment, memo, type CSSProperties } from 'react';
-import { Compass, Play } from 'lucide-react';
+import { DoorOpen, Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
 import { IMAGES } from '@/lib/tarih/images';
 import { parseRuns, type Item } from '@/lib/tarih/timeline';
 import { VIDEO_CREDIT } from './FilmMedia';
 import { ERAS, eraOf, placeOf, placesOf } from '@/lib/tarih/atlas';
 import { pickPlace, setEra, useAtlas } from './atlas-store';
-import { GezDugmesi } from './GezDugmesi';
+import { SAHNELER } from '@/lib/tarih/sahneler';
+import { SahneListesi } from './SahneListesi';
 
 const TAG_HINT: Record<Tag, string> = {
   rivayet: 'Anlatılagelen ama belgeyle doğrulanmayan bilgi',
@@ -116,7 +117,53 @@ const TitleSection = memo(function TitleSection({ item, setRef }: SecProps) {
   );
 });
 
-function Card({ b, label }: { b: Beat; label: string | null }) {
+type Iceri = (id: string, an: string) => void;
+const DUZEY: Record<string, string> = { belgeli: 'Belgeli', tahmin: 'Kaynağa dayalı tahmin', temsili: 'Temsilî' };
+
+/** Canlı sahnenin künyesi ve giriş düğmesi. */
+function SahneGiris({ id, an, onIceri }: { id: string; an: string; onIceri: Iceri }) {
+  const s = SAHNELER[id];
+  if (!s) return null;
+  return (
+    <>
+      <div className="sahne-giris">
+        {s.gez ? (
+          <button type="button" className="sahne-gir" onClick={() => onIceri(id, an)}>
+            <DoorOpen size={18} aria-hidden />
+            İçeri gir
+            <span className="sr-only">: {s.ad}</span>
+          </button>
+        ) : null}
+        <span className="gezi-duzey" data-d={s.duzey}>
+          {DUZEY[s.duzey]}
+        </span>
+      </div>
+      <p className="sahne-not">
+        Canlandırma: {s.ad}, {s.tarih}. {s.ozet}
+      </p>
+    </>
+  );
+}
+
+/** Sahnenin yanında olayın eski bir resmi, fotoğrafı ya da buluntusu: canlandırma ile kanıt yan yana. */
+function Eser({ img, note }: { img: string; note: string }) {
+  const m = IMAGES[img];
+  if (!m) return null;
+  return (
+    <figure className="film-eser">
+      {/* eslint-disable-next-line @next/next/no-img-element -- hazır AVIF; next/image kapalı */}
+      <img src={`/tarih/img/${m.id}-${m.sizes[0]}.avif`} width={96} height={72} loading="lazy" decoding="async" alt={m.alt} />
+      <figcaption>
+        <Rich s={note} />
+        <span>
+          {m.by}, {m.year} · {m.lic}
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Card({ b, label, onIceri }: { b: Beat; label: string | null; onIceri: Iceri }) {
   const img = b.stage.k === 'gorsel' ? IMAGES[b.stage.img] : null;
   return (
     <div className="film-card">
@@ -162,6 +209,8 @@ function Card({ b, label }: { b: Beat; label: string | null }) {
       ) : b.stage.k === 'video' ? (
         <p className="film-credit-flow lg:hidden">{VIDEO_CREDIT[b.stage.v]}</p>
       ) : null}
+      {b.eser && b.stage.k === 'sahne' ? <Eser img={b.eser.img} note={b.eser.note} /> : null}
+      {b.stage.k === 'sahne' ? <SahneGiris id={b.stage.id} an={b.stage.an} onIceri={onIceri} /> : null}
       {b.card ? (
         <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
@@ -195,9 +244,6 @@ const OpeningSection = memo(function OpeningSection({ item, setRef, onPlay, minu
             İzle
             <span className="font-medium opacity-70">· {minutes} dk</span>
           </button>
-          <Link href="/gez" prefetch={false} className="film-gez-link">
-            <Compass size={18} aria-hidden /> Serbest gezinme
-          </Link>
           <p className="film-hint">
             ya da kendiniz kaydırın
             <span className="hidden lg:inline">
@@ -296,15 +342,13 @@ function Credits() {
             Yılanlı Sütun çizimi, Sinan minyatürü); özgünleri künyedeki Commons sayfalarında.
           </p>
           <p className="mt-3">
-            Üç boyutlu maket bir canlandırmadır: arazi aynı Copernicus yükseltisinden, kıyı ve sur çizgileri Sémhur haritasından; anıtlar ve ev dokusu
-            kaynaklara dayanarak kuralla kuruldu, bugünkü binalar OpenStreetMap katkıcılarının izlerinden (ODbL). Boyalı yapılar belgeli, alçı renkli olanlar
-            temsilî, saydam olanların biçimi bilinmiyor. Maket görünürken oynatma çubuğundaki Kanıt düğmesi (K) şehri neyin bilindiğine göre boyar. Yöntem,
-            tartışmalı yerler ve maketin bütün kaynakları:{' '}
+            Canlı sahneler birer canlandırmadır. Mekânlar ve olaylar kaynaklardan kuruldu; bilinmeyen yerler tahminle ya da temsilî olarak tamamlandı.
+            Her sahnenin künyesinde neyin belgeli, neyin temsilî olduğu yazar. Kaynaklar ve bütün modellerin künyesi:{' '}
             <Link
               href="/tarih/nasil-yapildi"
               className="underline decoration-[var(--f-line)] underline-offset-4 transition-colors hover:text-[var(--f-ink)] hover:decoration-[var(--f-gold)]"
             >
-              Bu sahne nasıl yapıldı
+              Bu sahneler nasıl yapıldı
             </Link>
             .
           </p>
@@ -401,7 +445,6 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
             </div>
           )}
         </div>
-        <GezDugmesi onJump={onJump} />
         <div className="atlas-eras mt-6" role="group" aria-label="Dönem">
           {ERAS.map((e) => (
             <button key={e.id} type="button" aria-pressed={e.id === eraId} onClick={() => setEra(e.id)}>
@@ -420,9 +463,9 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
             </li>
           ))}
         </ul>
+        <SahneListesi onJump={onJump} />
         <details className="atlas-credits mt-8">
           <summary>Künye: kaynaklar, harita verisi, müzik ve görseller</summary>
-          <p className="mt-4">Dört dönemin konut yerleşimleri serbest gezinme dünyalarından örneklenmiştir. Aradaki yıllar temsilîdir. 2026 kent maketi ayrı verilere dayanır. <Link prefetch={false} href="/gez">Şehirler, kaynaklar ve kullanım hakları</Link></p>
           <div className="mt-5">
             <Credits />
           </div>
@@ -435,18 +478,18 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
   );
 });
 
-const BeatSection = memo(function BeatSection({ item, setRef }: SecProps) {
+const BeatSection = memo(function BeatSection({ item, setRef, onIceri }: SecProps & { onIceri: Iceri }) {
   if (item.kind !== 'beat') return null;
   const ch = item.chapter;
   const label = ch ? `${ch.num} · ${ch.short}` : null;
   return (
-    <section ref={setRef} id={item.id} className="film-sec" data-on={firstOn(item)}>
-      <Card b={item.beat} label={label} />
+    <section ref={setRef} id={item.id} className="film-sec" data-on={firstOn(item)} data-sahne={item.beat.stage.k === 'sahne' ? '' : undefined}>
+      <Card b={item.beat} label={label} onIceri={onIceri} />
     </section>
   );
 });
 
-export const FilmSection = memo(function FilmSection(props: SecProps & { onPlay: () => void; onJump: (id: string) => void; minutes: number }) {
+export const FilmSection = memo(function FilmSection(props: SecProps & { onPlay: () => void; onJump: (id: string) => void; onIceri: Iceri; minutes: number }) {
   const { item } = props;
   if (item.kind === 'title') return <TitleSection {...props} />;
   if (item.id === 'acilis') return <OpeningSection {...props} />;

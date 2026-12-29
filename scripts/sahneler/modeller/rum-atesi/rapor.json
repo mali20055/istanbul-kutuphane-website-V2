@@ -1,0 +1,1071 @@
+{
+ "halat": {
+  "id": "halat",
+  "ad": "Halat kangalı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 880,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 0.8,
+     "yukseklik": 0.18
+    },
+    "taban": -0.003,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.57,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.33,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.3,
+      -0.1,
+      0.0
+     ],
+     [
+      0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.3,
+      0.0,
+      0.0
+     ],
+     [
+      0.7,
+      0.4,
+      0.0
+     ],
+     [
+      0.7,
+      0.4,
+      0.0
+     ]
+    ],
+    "butce": 1600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 704,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 0.8,
+     "yukseklik": 0.18
+    },
+    "taban": -0.002,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.38,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.09,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.3,
+      0.0,
+      0.2
+     ],
+     [
+      0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.7,
+      0.4,
+      0.0
+     ],
+     [
+      0.3,
+      -0.0,
+      0.2
+     ]
+    ],
+    "butce": 800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.66,
+     "derinlik": 0.57,
+     "yukseklik": 0.17
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "dromon": {
+  "id": "dromon",
+  "ad": "Bizans dromonu (yürünür güverte)",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 9828,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "dumen",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic",
+     "oturaklar"
+    ],
+    "boyut_m": {
+     "en": 5.95,
+     "derinlik": 35.53,
+     "yukseklik": 15.82
+    },
+    "taban": -1.176,
+    "malzeme": 13,
+    "doku": 26,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.54,
+    "ters_ornek": [
+     [
+      0.3,
+      -15.3,
+      3.1
+     ]
+    ],
+    "butce": 16000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1416,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "dumen",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic",
+     "oturaklar"
+    ],
+    "boyut_m": {
+     "en": 5.78,
+     "derinlik": 35.53,
+     "yukseklik": 15.82
+    },
+    "taban": -1.176,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 8.88,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.31,
+    "ters_ornek": [
+     [
+      2.5,
+      3.7,
+      1.4
+     ],
+     [
+      -2.6,
+      -3.7,
+      1.9
+     ],
+     [
+      0.4,
+      -15.1,
+      2.6
+     ],
+     [
+      2.5,
+      -5.0,
+      1.5
+     ],
+     [
+      1.5,
+      12.5,
+      2.1
+     ],
+     [
+      -1.7,
+      -10.9,
+      2.2
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 348,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic"
+    ],
+    "boyut_m": {
+     "en": 5.49,
+     "derinlik": 35.32,
+     "yukseklik": 13.37
+    },
+    "taban": -1.17,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "dromon-kurekli": {
+  "id": "dromon-kurekli",
+  "ad": "Bizans dromonu, kürekleriyle",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 12412,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "dumen",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic",
+     "kurekler",
+     "oturaklar"
+    ],
+    "boyut_m": {
+     "en": 17.25,
+     "derinlik": 35.53,
+     "yukseklik": 15.82
+    },
+    "taban": -1.176,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.51,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.63,
+    "ters_ornek": [
+     [
+      -6.0,
+      -8.0,
+      -0.1
+     ],
+     [
+      -7.8,
+      -7.5,
+      0.1
+     ],
+     [
+      7.8,
+      3.0,
+      0.1
+     ],
+     [
+      8.0,
+      3.1,
+      0.1
+     ],
+     [
+      6.0,
+      1.3,
+      0.0
+     ],
+     [
+      7.8,
+      6.2,
+      0.1
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1776,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "dumen",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic",
+     "kurekler",
+     "oturaklar"
+    ],
+    "boyut_m": {
+     "en": 17.24,
+     "derinlik": 35.53,
+     "yukseklik": 15.82
+    },
+    "taban": -1.176,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 10.11,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.34,
+    "ters_ornek": [
+     [
+      2.6,
+      1.5,
+      1.4
+     ],
+     [
+      0.4,
+      -15.1,
+      2.6
+     ],
+     [
+      0.3,
+      -15.3,
+      2.7
+     ],
+     [
+      -1.8,
+      11.8,
+      2.5
+     ],
+     [
+      -2.1,
+      9.1,
+      1.3
+     ],
+     [
+      -2.5,
+      -6.1,
+      1.7
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 348,
+    "dugum": [
+     "bas-siperi",
+     "direk",
+     "govde",
+     "guverte",
+     "kastelloma",
+     "kic"
+    ],
+    "boyut_m": {
+     "en": 5.49,
+     "derinlik": 35.32,
+     "yukseklik": 13.37
+    },
+    "taban": -1.17,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kurekler": {
+  "id": "kurekler",
+  "ad": "Dromon kürekleri",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2584,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.25,
+     "derinlik": 19.16,
+     "yukseklik": 2.65
+    },
+    "taban": -0.172,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 3.78,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.47,
+    "ters_ornek": [
+     [
+      5.9,
+      -0.8,
+      0.0
+     ],
+     [
+      2.2,
+      8.3,
+      0.9
+     ],
+     [
+      -8.5,
+      3.1,
+      -0.1
+     ],
+     [
+      7.7,
+      -8.5,
+      0.0
+     ],
+     [
+      -6.5,
+      4.6,
+      -0.1
+     ],
+     [
+      8.4,
+      -6.3,
+      -0.2
+     ]
+    ],
+    "butce": 4500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 360,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.24,
+     "derinlik": 19.07,
+     "yukseklik": 2.63
+    },
+    "taban": -0.16,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.85,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      6.2,
+      4.4,
+      -0.0
+     ],
+     [
+      6.0,
+      2.4,
+      0.0
+     ],
+     [
+      7.9,
+      5.1,
+      0.1
+     ],
+     [
+      -6.3,
+      6.7,
+      -0.1
+     ],
+     [
+      8.1,
+      7.3,
+      0.0
+     ],
+     [
+      8.6,
+      5.2,
+      -0.1
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 360,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.24,
+     "derinlik": 19.07,
+     "yukseklik": 2.63
+    },
+    "taban": -0.16,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sifon": {
+  "id": "sifon",
+  "ad": "Rum ateşi sifonu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3010,
+    "dugum": [
+     "ayak",
+     "boru",
+     "kap",
+     "koruk"
+    ],
+    "boyut_m": {
+     "en": 3.19,
+     "derinlik": 5.78,
+     "yukseklik": 1.7
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.15,
+    "ters_ornek": [
+     [
+      1.6,
+      2.8,
+      0.1
+     ],
+     [
+      1.0,
+      1.1,
+      0.1
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1126,
+    "dugum": [
+     "ayak",
+     "boru",
+     "kap",
+     "koruk"
+    ],
+    "boyut_m": {
+     "en": 3.19,
+     "derinlik": 5.78,
+     "yukseklik": 1.63
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.52,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "ters_ornek": [
+     [
+      1.4,
+      1.1,
+      0.4
+     ],
+     [
+      1.4,
+      1.1,
+      0.4
+     ],
+     [
+      0.7,
+      1.6,
+      0.6
+     ],
+     [
+      0.7,
+      1.3,
+      0.4
+     ],
+     [
+      1.6,
+      2.8,
+      0.1
+     ],
+     [
+      -1.0,
+      2.6,
+      1.2
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 802,
+    "dugum": [
+     "ayak",
+     "boru",
+     "kap",
+     "koruk"
+    ],
+    "boyut_m": {
+     "en": 3.19,
+     "derinlik": 5.78,
+     "yukseklik": 1.65
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 1000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kent": {
+  "id": "kent",
+  "ad": "Uzak şehir silüeti, 8. yüzyıl",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 6958,
+    "dugum": [
+     "ayasofya",
+     "hipodrom",
+     "irini",
+     "saray",
+     "sutunlar"
+    ],
+    "boyut_m": {
+     "en": 864.5,
+     "derinlik": 790.51,
+     "yukseklik": 58.5
+    },
+    "taban": -54.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.63,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.14,
+    "ters_ornek": [
+     [
+      -195.3,
+      -391.8,
+      12.4
+     ],
+     [
+      -501.4,
+      -463.0,
+      7.1
+     ],
+     [
+      -551.5,
+      -176.9,
+      7.9
+     ]
+    ],
+    "butce": 8000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2614,
+    "dugum": [
+     "ayasofya",
+     "hipodrom",
+     "irini",
+     "saray",
+     "sutunlar"
+    ],
+    "boyut_m": {
+     "en": 864.5,
+     "derinlik": 790.51,
+     "yukseklik": 58.5
+    },
+    "taban": -54.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.43,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.34,
+    "ters_ornek": [
+     [
+      -195.4,
+      -391.8,
+      12.4
+     ],
+     [
+      -551.5,
+      -176.9,
+      7.9
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 2042,
+    "dugum": [
+     "ayasofya",
+     "hipodrom",
+     "irini",
+     "saray",
+     "sutunlar"
+    ],
+    "boyut_m": {
+     "en": 864.5,
+     "derinlik": 790.51,
+     "yukseklik": 58.5
+    },
+    "taban": -54.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.21,
+    "butce": 2200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "arap": {
+  "id": "arap",
+  "ad": "Arap gemisi, yelkenli",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2202,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 6.6,
+     "derinlik": 26.55,
+     "yukseklik": 17.18
+    },
+    "taban": -1.78,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.43,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      -0.8,
+      11.0,
+      1.3
+     ],
+     [
+      -0.5,
+      -11.7,
+      3.3
+     ],
+     [
+      0.4,
+      12.5,
+      3.9
+     ],
+     [
+      0.2,
+      12.8,
+      3.4
+     ],
+     [
+      0.6,
+      12.1,
+      3.1
+     ],
+     [
+      0.3,
+      11.1,
+      0.4
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 494,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 6.46,
+     "derinlik": 26.55,
+     "yukseklik": 17.17
+    },
+    "taban": -1.78,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.95,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      1.0,
+      11.3,
+      3.4
+     ],
+     [
+      1.4,
+      11.2,
+      3.7
+     ],
+     [
+      0.1,
+      -11.6,
+      1.9
+     ],
+     [
+      -0.7,
+      11.0,
+      1.4
+     ],
+     [
+      0.7,
+      11.6,
+      3.3
+     ],
+     [
+      -1.1,
+      -10.8,
+      3.4
+     ]
+    ],
+    "butce": 2500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 462,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 6.46,
+     "derinlik": 26.55,
+     "yukseklik": 17.17
+    },
+    "taban": -1.78,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "arap-yanik": {
+  "id": "arap-yanik",
+  "ad": "Arap gemisi, yanan",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1936,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 8.98,
+     "derinlik": 26.55,
+     "yukseklik": 14.28
+    },
+    "taban": -1.78,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.36,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.35,
+    "ters_ornek": [
+     [
+      0.5,
+      12.4,
+      4.2
+     ],
+     [
+      0.6,
+      10.6,
+      0.3
+     ],
+     [
+      0.3,
+      -11.1,
+      0.8
+     ],
+     [
+      0.7,
+      11.9,
+      2.9
+     ],
+     [
+      -0.5,
+      -11.6,
+      2.9
+     ],
+     [
+      0.6,
+      12.0,
+      3.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 445,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 8.9,
+     "derinlik": 26.55,
+     "yukseklik": 14.27
+    },
+    "taban": -1.78,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 3.99,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      -0.6,
+      -11.2,
+      3.0
+     ],
+     [
+      -2.3,
+      8.0,
+      2.6
+     ],
+     [
+      0.7,
+      11.1,
+      1.5
+     ],
+     [
+      -0.1,
+      12.4,
+      3.7
+     ],
+     [
+      -1.1,
+      -10.4,
+      2.6
+     ],
+     [
+      0.9,
+      11.5,
+      3.4
+     ]
+    ],
+    "butce": 2500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 413,
+    "dugum": [
+     "direk0",
+     "direk1",
+     "dumen",
+     "govde",
+     "kosk"
+    ],
+    "boyut_m": {
+     "en": 8.9,
+     "derinlik": 26.55,
+     "yukseklik": 14.27
+    },
+    "taban": -1.78,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.05,
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

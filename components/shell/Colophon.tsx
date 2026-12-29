@@ -17,7 +17,6 @@ const LINKS = [
   { href: '/mekan', label: 'Kütüphane' },
   { href: '/istatistik', label: 'İstatistik' },
   { href: '/tarih', label: 'Şehrin Hikâyesi' },
-  { href: '/gez', label: 'Serbest gezinme' },
   { href: '/ayarlar', label: 'Ayarlar' },
 ] as const;
 

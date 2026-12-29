@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { NasilYapildi } from '@/components/tarih3d/NasilYapildi';
+import { SahneKaynaklari } from '@/components/tarih/SahneKaynaklari';
 
 export const metadata: Metadata = {
-  title: 'Bu sahne nasıl yapıldı',
-  description: 'Şehrin Hikâyesi’ndeki üç boyutlu maketin yöntemi: veriler, beş kanıt düzeyi, tartışmalı yerler ve bütün kaynaklar.',
+  title: 'Bu sahneler nasıl yapıldı',
+  description: 'Şehrin Hikâyesi’ndeki canlı sahnelerin yöntemi, kanıt düzeyi, kaynakları ve model atıfları.',
 };
 
 export default function NasilYapildiPage() {
-  return <NasilYapildi />;
+  return <SahneKaynaklari />;
 }

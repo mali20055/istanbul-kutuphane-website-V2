@@ -1,0 +1,800 @@
+{
+ "merdiven": {
+  "id": "merdiven",
+  "ad": "Podyumdan piste inen basamak",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 164,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.84,
+     "derinlik": 5.1,
+     "yukseklik": 3.0
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      3.0,
+      -0.1,
+      2.6
+     ],
+     [
+      -3.0,
+      0.1,
+      2.3
+     ],
+     [
+      3.0,
+      0.0,
+      1.7
+     ],
+     [
+      3.0,
+      -0.8,
+      0.2
+     ],
+     [
+      -3.4,
+      -0.9,
+      2.8
+     ],
+     [
+      3.0,
+      0.0,
+      1.4
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 94,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.84,
+     "derinlik": 5.1,
+     "yukseklik": 3.0
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      3.0,
+      -0.1,
+      2.6
+     ],
+     [
+      -3.0,
+      0.1,
+      2.3
+     ],
+     [
+      -3.4,
+      -0.9,
+      2.8
+     ],
+     [
+      3.0,
+      0.1,
+      2.6
+     ],
+     [
+      -3.0,
+      -0.1,
+      1.8
+     ],
+     [
+      3.0,
+      -0.1,
+      2.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 94,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.84,
+     "derinlik": 5.1,
+     "yukseklik": 3.0
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      3.0,
+      -0.1,
+      2.6
+     ],
+     [
+      -3.0,
+      0.1,
+      2.3
+     ],
+     [
+      -3.4,
+      -0.9,
+      2.8
+     ],
+     [
+      3.0,
+      0.1,
+      2.6
+     ],
+     [
+      -3.0,
+      -0.1,
+      1.8
+     ],
+     [
+      3.0,
+      -0.1,
+      2.5
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "nekra": {
+  "id": "nekra",
+  "ad": "Nekra kapısı (temsilî)",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 251,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.56,
+     "derinlik": 6.18,
+     "yukseklik": 4.51
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 8.71,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.74,
+    "ters_ornek": [
+     [
+      2.6,
+      4.5,
+      0.4
+     ],
+     [
+      -2.6,
+      4.7,
+      2.5
+     ],
+     [
+      -1.3,
+      2.6,
+      4.5
+     ],
+     [
+      -2.6,
+      4.1,
+      3.7
+     ],
+     [
+      -2.6,
+      4.9,
+      3.0
+     ],
+     [
+      -2.6,
+      3.4,
+      1.2
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 110,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.56,
+     "derinlik": 6.18,
+     "yukseklik": 4.51
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 8.71,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      2.6,
+      4.5,
+      0.4
+     ],
+     [
+      -2.6,
+      4.7,
+      2.5
+     ],
+     [
+      -1.3,
+      2.6,
+      4.5
+     ],
+     [
+      -2.6,
+      4.1,
+      3.7
+     ],
+     [
+      -2.6,
+      4.9,
+      3.0
+     ],
+     [
+      -2.6,
+      3.4,
+      1.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 68,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.2,
+     "derinlik": 6.06,
+     "yukseklik": 4.5
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 8.75,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      2.6,
+      4.4,
+      0.3
+     ],
+     [
+      -2.6,
+      4.7,
+      2.2
+     ],
+     [
+      -1.2,
+      2.6,
+      4.5
+     ],
+     [
+      -2.6,
+      4.0,
+      3.7
+     ],
+     [
+      -2.6,
+      4.8,
+      2.9
+     ],
+     [
+      -2.6,
+      2.6,
+      1.1
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kilise": {
+  "id": "kilise",
+  "ad": "Yanan eski Ayasofya, 532",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 7659,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 83.0,
+     "derinlik": 53.04,
+     "yukseklik": 32.0
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 3.27,
+    "cakisan_yuzde": 0.02,
+    "mb": 1.24,
+    "ters_ornek": [
+     [
+      32.7,
+      -8.5,
+      21.2
+     ],
+     [
+      18.1,
+      7.5,
+      23.5
+     ],
+     [
+      2.1,
+      8.5,
+      24.9
+     ],
+     [
+      -12.0,
+      7.5,
+      24.1
+     ],
+     [
+      33.8,
+      -7.5,
+      24.9
+     ],
+     [
+      10.5,
+      -25.5,
+      5.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2051,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 83.04,
+     "derinlik": 53.04,
+     "yukseklik": 32.0
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 3.21,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.28,
+    "ters_ornek": [
+     [
+      32.7,
+      -8.5,
+      21.2
+     ],
+     [
+      18.1,
+      7.5,
+      23.5
+     ],
+     [
+      2.1,
+      8.5,
+      24.9
+     ],
+     [
+      -12.0,
+      7.5,
+      24.1
+     ],
+     [
+      33.7,
+      -7.5,
+      24.9
+     ],
+     [
+      10.5,
+      -26.0,
+      4.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1005,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 75.1,
+     "derinlik": 53.04,
+     "yukseklik": 32.0
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      12.5,
+      7.5,
+      23.5
+     ],
+     [
+      36.5,
+      -5.2,
+      26.8
+     ],
+     [
+      35.1,
+      26.0,
+      10.4
+     ],
+     [
+      -1.8,
+      8.5,
+      24.9
+     ],
+     [
+      -4.4,
+      26.0,
+      0.6
+     ],
+     [
+      -13.4,
+      7.5,
+      24.2
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "barikat": {
+  "id": "barikat",
+  "ad": "Sıralardan barikat",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 624,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.3,
+     "derinlik": 3.69,
+     "yukseklik": 2.31
+    },
+    "taban": -0.343,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.61,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 360,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.3,
+     "derinlik": 3.41,
+     "yukseklik": 2.29
+    },
+    "taban": -0.329,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.12,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 144,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.62,
+     "derinlik": 2.63,
+     "yukseklik": 2.14
+    },
+    "taban": -0.277,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sira": {
+  "id": "sira",
+  "ad": "Devrik sıra",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.73,
+     "derinlik": 1.82,
+     "yukseklik": 0.42
+    },
+    "taban": 0.007,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.57,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.73,
+     "derinlik": 1.82,
+     "yukseklik": 0.42
+    },
+    "taban": 0.007,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.73,
+     "derinlik": 1.82,
+     "yukseklik": 0.42
+    },
+    "taban": 0.007,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kursu": {
+  "id": "kursu",
+  "ad": "Loca kürsüsü",
+  "guven": null,
+  "kaynak": "Prokopios, Savaşlar 1.24",
+  "lod": {
+   "yakin": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.04,
+     "derinlik": 2.15,
+     "yukseklik": 0.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      -1.5,
+      -0.8,
+      0.0
+     ],
+     [
+      1.5,
+      -0.9,
+      0.2
+     ],
+     [
+      0.6,
+      -0.9,
+      0.1
+     ],
+     [
+      0.2,
+      0.9,
+      0.0
+     ],
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      1.5,
+      -0.6,
+      0.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.04,
+     "derinlik": 2.15,
+     "yukseklik": 0.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -1.5,
+      -0.8,
+      0.0
+     ],
+     [
+      1.5,
+      -0.9,
+      0.2
+     ],
+     [
+      0.6,
+      -0.9,
+      0.1
+     ],
+     [
+      0.2,
+      0.9,
+      0.0
+     ],
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      1.5,
+      -0.6,
+      0.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.04,
+     "derinlik": 2.15,
+     "yukseklik": 0.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -1.5,
+      -0.8,
+      0.0
+     ],
+     [
+      1.5,
+      -0.9,
+      0.2
+     ],
+     [
+      0.6,
+      -0.9,
+      0.1
+     ],
+     [
+      0.2,
+      0.9,
+      0.0
+     ],
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      1.5,
+      -0.6,
+      0.1
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

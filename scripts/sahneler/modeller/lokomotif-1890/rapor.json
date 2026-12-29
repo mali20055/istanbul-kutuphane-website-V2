@@ -1,0 +1,167 @@
+{
+ "lokomotif": {
+  "id": "lokomotif",
+  "ad": "Şark Demiryolları 2B yolcu lokomotifi ve tenderi, 1890",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 23988,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.31,
+     "derinlik": 2.92,
+     "yukseklik": 4.07
+    },
+    "taban": -0.028,
+    "malzeme": 13,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.51,
+    "cakisan_yuzde": 0.33,
+    "mb": 1.99,
+    "ters_ornek": [
+     [
+      -1.9,
+      -0.8,
+      0.3
+     ],
+     [
+      4.1,
+      1.3,
+      1.6
+     ],
+     [
+      6.8,
+      -0.8,
+      0.5
+     ],
+     [
+      2.8,
+      1.5,
+      3.3
+     ],
+     [
+      9.0,
+      -0.8,
+      0.5
+     ],
+     [
+      5.0,
+      1.4,
+      2.4
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 11248,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.31,
+     "derinlik": 2.92,
+     "yukseklik": 4.04
+    },
+    "taban": 0.0,
+    "malzeme": 13,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.86,
+    "cakisan_yuzde": 0.02,
+    "mb": 1.01,
+    "ters_ornek": [
+     [
+      -1.9,
+      -0.8,
+      0.3
+     ],
+     [
+      2.7,
+      -0.4,
+      3.5
+     ],
+     [
+      2.7,
+      -0.9,
+      3.3
+     ],
+     [
+      3.6,
+      1.4,
+      1.8
+     ],
+     [
+      2.7,
+      0.9,
+      1.9
+     ],
+     [
+      2.7,
+      0.7,
+      2.5
+     ]
+    ],
+    "butce": 14000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 2157,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.31,
+     "derinlik": 2.92,
+     "yukseklik": 4.0
+    },
+    "taban": 0.044,
+    "malzeme": 12,
+    "doku": 8,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 3.64,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "ters_ornek": [
+     [
+      2.7,
+      -1.3,
+      1.8
+     ],
+     [
+      2.7,
+      -0.3,
+      2.5
+     ],
+     [
+      2.7,
+      -0.4,
+      3.5
+     ],
+     [
+      2.7,
+      -0.3,
+      2.7
+     ],
+     [
+      2.7,
+      0.4,
+      1.5
+     ],
+     [
+      2.7,
+      -0.1,
+      1.5
+     ]
+    ],
+    "butce": 2600,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

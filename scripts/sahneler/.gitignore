@@ -1,0 +1,6 @@
+node_modules/
+.ara/
+__pycache__/
+*.pyc
+doku-cache/
+taslak/

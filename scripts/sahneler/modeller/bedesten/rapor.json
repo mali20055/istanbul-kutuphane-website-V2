@@ -1,0 +1,1982 @@
+{
+ "silah": {
+  "id": "silah",
+  "ad": "Cevahir Bedesteni, silahçı dolabı: kalkan, kılıç, yatağan, tüfek",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 3030,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 18,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 48.45,
+    "cakisan_yuzde": 0.46,
+    "mb": 2.32,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 496,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 45.55,
+    "cakisan_yuzde": 0.38,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 296,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 42.64,
+    "cakisan_yuzde": 0.1,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "silah-2": {
+  "id": "silah-2",
+  "ad": "Cevahir Bedesteni, silahçı dolabı: tüfek dizisi",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 3286,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 48.33,
+    "cakisan_yuzde": 0.48,
+    "mb": 2.03,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 684,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 45.48,
+    "cakisan_yuzde": 0.47,
+    "mb": 0.4,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 214,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 42.62,
+    "cakisan_yuzde": 0.18,
+    "mb": 0.09,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kitap": {
+  "id": "kitap",
+  "ad": "Cevahir Bedesteni, sahaf dolabı",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 2750,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.16,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 50.07,
+    "cakisan_yuzde": 0.18,
+    "mb": 1.4,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 246,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.15,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 46.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 70,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 44.25,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.5
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "mucevher": {
+  "id": "mucevher",
+  "ad": "Cevahir Bedesteni, mücevherci dolabı: çekmeceler, açık kutular, terazi",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 3102,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 18,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 49.64,
+    "cakisan_yuzde": 0.25,
+    "mb": 2.02,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 374,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 46.46,
+    "cakisan_yuzde": 0.09,
+    "mb": 0.28,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 68,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 44.23,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "antika": {
+  "id": "antika",
+  "ad": "Cevahir Bedesteni, antika dolabı: bakır, pirinç, cam",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 2609,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 49.95,
+    "cakisan_yuzde": 0.18,
+    "mb": 1.76,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      1.3,
+      -0.1,
+      1.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 390,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 46.23,
+    "cakisan_yuzde": 0.1,
+    "mb": 0.32,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 66,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 44.28,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "antika-2": {
+  "id": "antika-2",
+  "ad": "Cevahir Bedesteni, antika dolabı, bordo",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 2771,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 18,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 49.8,
+    "cakisan_yuzde": 0.18,
+    "mb": 2.24,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      1.3,
+      -0.1,
+      1.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 506,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.17,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 46.11,
+    "cakisan_yuzde": 0.1,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 68,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 44.37,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      -0.5,
+      0.0,
+      0.4
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hali": {
+  "id": "hali",
+  "ad": "Cevahir Bedesteni, halıcı dolabı",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 772,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 49.35,
+    "cakisan_yuzde": 0.2,
+    "mb": 1.97,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      1.3,
+      -0.1,
+      1.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 148,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 45.58,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 54,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 43.47,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.5
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hali-2": {
+  "id": "hali-2",
+  "ad": "Cevahir Bedesteni, halıcı dolabı, istifli",
+  "guven": "C (düzen), D (tek tek mallar)",
+  "kaynak": "Grosvenor 1895; De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 806,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 49.29,
+    "cakisan_yuzde": 0.2,
+    "mb": 1.68,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      1.3,
+      -0.1,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      1.3,
+      -0.1,
+      1.4
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 162,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.63
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 45.54,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.34,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.2
+     ],
+     [
+      0.2,
+      0.4,
+      0.6
+     ],
+     [
+      0.4,
+      0.4,
+      2.1
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.1,
+      0.2,
+      2.4
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.81,
+     "derinlik": 1.15,
+     "yukseklik": 3.42
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 43.4,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      1.0,
+      0.4,
+      2.1
+     ],
+     [
+      0.2,
+      0.4,
+      0.5
+     ],
+     [
+      0.4,
+      0.4,
+      1.9
+     ],
+     [
+      -0.8,
+      0.4,
+      1.7
+     ],
+     [
+      0.6,
+      0.4,
+      1.1
+     ],
+     [
+      0.4,
+      0.1,
+      2.3
+     ]
+    ],
+    "butce": 340,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "takim": {
+  "id": "takim",
+  "ad": "Ayağa asılı silah takımı",
+  "guven": "C",
+  "kaynak": "De Amicis 1883",
+  "lod": {
+   "yakin": {
+    "ucgen": 624,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.27,
+     "derinlik": 0.23,
+     "yukseklik": 1.22
+    },
+    "taban": -0.548,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 19.24,
+    "cakisan_yuzde": 0.55,
+    "mb": 1.12,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      0.2
+     ],
+     [
+      0.3,
+      -0.0,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.2
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.0
+     ],
+     [
+      0.1,
+      -0.2,
+      0.0
+     ],
+     [
+      -0.5,
+      -0.0,
+      -0.4
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 177,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.27,
+     "derinlik": 0.21,
+     "yukseklik": 1.22
+    },
+    "taban": -0.548,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 25.95,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.23,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      0.2
+     ],
+     [
+      0.3,
+      -0.0,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.2
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.3
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.0
+     ],
+     [
+      0.2,
+      -0.0,
+      0.3
+     ]
+    ],
+    "butce": 600,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 42,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.27,
+     "derinlik": 0.03,
+     "yukseklik": 1.22
+    },
+    "taban": -0.548,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 47.24,
+    "cakisan_yuzde": 0.15,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      0.4,
+      -0.0,
+      -0.3
+     ],
+     [
+      0.2,
+      -0.0,
+      0.2
+     ],
+     [
+      -0.6,
+      -0.0,
+      -0.4
+     ],
+     [
+      0.5,
+      -0.0,
+      -0.4
+     ],
+     [
+      -0.3,
+      -0.0,
+      0.1
+     ],
+     [
+      0.3,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hali-sarkan": {
+  "id": "hali-sarkan",
+  "ad": "Korkuluğa asılı halı",
+  "guven": "C",
+  "kaynak": "Grosvenor 1895",
+  "lod": {
+   "yakin": {
+    "ucgen": 84,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.07,
+     "yukseklik": 0.3
+    },
+    "taban": -1.915,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 30.85,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.59,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.4,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.5,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.4,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.06,
+     "yukseklik": 0.3
+    },
+    "taban": -1.85,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 22.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      0.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.3,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 60,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.06,
+     "yukseklik": 0.3
+    },
+    "taban": -1.85,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 22.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.3,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 20,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hali-sarkan-2": {
+  "id": "hali-sarkan-2",
+  "ad": "Korkuluğa asılı halı",
+  "guven": "C",
+  "kaynak": "Grosvenor 1895",
+  "lod": {
+   "yakin": {
+    "ucgen": 84,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.07,
+     "yukseklik": 0.3
+    },
+    "taban": -1.915,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 30.85,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.57,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.4,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.4,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.5,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.4,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.06,
+     "yukseklik": 0.3
+    },
+    "taban": -1.85,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 22.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      0.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.3,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 60,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.06,
+     "yukseklik": 0.3
+    },
+    "taban": -1.85,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 22.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.5,
+      0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      0.3,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.3,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 20,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sergi": {
+  "id": "sergi",
+  "ad": "Müzayede sergisi",
+  "guven": "D",
+  "kaynak": "temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 792,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.1,
+     "derinlik": 3.2,
+     "yukseklik": 0.86
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.34,
+    "cakisan_yuzde": 0.09,
+    "mb": 1.51,
+    "ters_ornek": [
+     [
+      0.6,
+      1.3,
+      0.1
+     ],
+     [
+      -0.3,
+      0.1,
+      0.0
+     ],
+     [
+      0.2,
+      0.5,
+      0.2
+     ],
+     [
+      0.4,
+      1.0,
+      0.2
+     ],
+     [
+      0.0,
+      0.5,
+      0.0
+     ],
+     [
+      0.6,
+      1.2,
+      0.3
+     ]
+    ],
+    "butce": 2500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 69,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.1,
+     "derinlik": 3.2,
+     "yukseklik": 0.5
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 7.2,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.1,
+      0.3
+     ],
+     [
+      0.5,
+      0.9,
+      0.3
+     ],
+     [
+      -0.3,
+      1.1,
+      0.1
+     ],
+     [
+      -0.1,
+      1.1,
+      0.0
+     ],
+     [
+      -0.8,
+      -0.4,
+      0.0
+     ],
+     [
+      -0.1,
+      1.1,
+      0.2
+     ]
+    ],
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 28,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.1,
+     "derinlik": 3.2,
+     "yukseklik": 0.31
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 7.6,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.1,
+      0.2
+     ],
+     [
+      -0.3,
+      1.1,
+      0.1
+     ],
+     [
+      -0.3,
+      1.1,
+      0.3
+     ],
+     [
+      -0.9,
+      -0.5,
+      0.0
+     ],
+     [
+      -0.5,
+      1.1,
+      0.2
+     ],
+     [
+      -0.3,
+      0.6,
+      0.3
+     ]
+    ],
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

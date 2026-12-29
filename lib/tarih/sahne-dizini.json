@@ -1,0 +1,202 @@
+{
+ "sahneler": {
+  "pers-koprusu": {
+   "ad": "Dareios’un gemi köprüsü",
+   "tarih": "MÖ 513",
+   "duzey": "tahmin",
+   "ozet": "Köprü, Herodotos’un anlatımına göre yan yana bağlanmış gemilerin üstüne kuruldu. Gemi sayısı ve bağlama biçimi kaynakta yazmaz; sahne aynı kitaptaki Çanakkale köprüsü tarifinden uyarlanmıştır.",
+   "kaynaklar": [
+    {
+     "ad": "Herodotos, Tarih 4.83–89, 7.36"
+    }
+   ],
+   "temsili": [
+    "Yakaların yükseltisi ve bitki örtüsü",
+    "Askerlerin giysisi",
+    "Kralın seyir yeri"
+   ],
+   "gez": true,
+   "anlar": [
+    "gemi-koprusu",
+    "dareios-resim",
+    "mandrokles"
+   ],
+   "ic": false
+  },
+  "dikilitas-390": {
+   "ad": "Dikilitaş dikiliyor",
+   "tarih": "390",
+   "duzey": "tahmin",
+   "ozet": "Karnak’tan gelen dikilitaşın 390’da Hipodrom’un ortasında kaldırılışı.",
+   "kaynaklar": [
+    {
+     "ad": "L. Safran, “Points of View: The Theodosian Obelisk Base in Context”, GRBS 34 (1993)",
+     "url": "https://grbs.library.duke.edu/article/viewFile/3381/5747"
+    },
+    {
+     "ad": "The Byzantine Legacy, “Obelisk of Theodosius”",
+     "url": "https://www.thebyzantinelegacy.com/theodosius-obelisk"
+    },
+    {
+     "ad": "Livius.org, “Constantinople, Hippodrome, Obelisk of Theodosius”",
+     "url": "https://www.livius.org/articles/place/constantinople-istanbul/constantinople-photos/constantinople-hippodrome/constantinople-hippodrome-obelisk-of-theodosius/"
+    },
+    {
+     "ad": "Vikipedi (İngilizce), “Proculus (prefect of Constantinople)”",
+     "url": "https://en.wikipedia.org/wiki/Proculus_(prefect_of_Constantinople)"
+    },
+    {
+     "ad": "Livius.org, “Theodosius I”",
+     "url": "https://www.livius.org/articles/person/theodosius-i/"
+    }
+   ],
+   "temsili": [
+    "Kaldırma kulesi, toprak rampa ve bocurgatların sayısı, ölçüsü, yeri",
+    "İmparatorun törende bulunması (kaidedeki kabartmaya göre)",
+    "İşçilerin, memurların ve seyircilerin sayısı",
+    "Kaidenin taş dikilmeden önce kabartmalı ve bitmiş olması",
+    "Tribünlerin ve locanın ayrıntısı"
+   ],
+   "gez": true,
+   "anlar": [
+    "dikilitas"
+   ],
+   "ic": false
+  },
+  "kara-surlari-447": {
+   "ad": "Altmış günde onarılan surlar",
+   "tarih": "447 baharı",
+   "duzey": "tahmin",
+   "ozet": "Kronikler ve Rhegion Kapısı’ndaki (Mevlanakapı) yazıtlar, surların 447 depreminden sonra altmış günde onarıldığını söyler. Sahne bu kapının kuzeyinde bir onarım gününü kurar.",
+   "kaynaklar": [
+    {
+     "ad": "A. van Millingen, Byzantine Constantinople: The Walls of the City, 1899",
+     "url": "https://www.gutenberg.org/ebooks/61475"
+    },
+    {
+     "ad": "The Byzantine Legacy, Theodosian Walls",
+     "url": "https://www.thebyzantinelegacy.com/theodosian-walls"
+    },
+    {
+     "ad": "Livius, Constantinople: Theodosian Walls",
+     "url": "https://livius.org/articles/place/constantinople-istanbul/constantinople-photos/constantinople-theodosian-walls"
+    },
+    {
+     "ad": "Wikipedia, Walls of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Walls_of_Constantinople"
+    },
+    {
+     "ad": "Wikipedia, 447 Constantinople earthquake",
+     "url": "https://en.wikipedia.org/wiki/447_Constantinople_earthquake"
+    }
+   ],
+   "temsili": [
+    "Yıkılan kulenin ve gediğin yeri",
+    "Dış surun o gün ne kadar yükseldiği",
+    "Vinç, iskele ve kemer kalıpları: Roma dönemi yapı işlerinden uyarlandı",
+    "Mavilerin iç surda, Yeşillerin dış surda çalışması; mavi ve yeşil tunikler ile sancaklar",
+    "Giysiler 4. yüzyıl modellerinden",
+    "Hendek köprüsünün biçimi",
+    "Surun ayrıntı ölçüleri 1453’te ayakta olan kesimden alındı",
+    "Ufuktaki duman, iki sur arasındaki evler ve bahçeler",
+    "Mevsim ve saat: ilkyaz öğleden sonrası"
+   ],
+   "gez": true,
+   "anlar": [
+    "kara-surlari",
+    "surlar-bugun"
+   ],
+   "ic": false
+  },
+  "yerebatan": {
+   "ad": "Yerebatan Sarnıcı",
+   "tarih": "MS 541 dolayları",
+   "duzey": "belgeli",
+   "ozet": "Ölçüler, sütun sayısı ve sıra düzeni bugün ayakta olan yapıdan alındı. Yapım günlerinin iskelesi, kandilleri ve işçileri temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Prokopios, Yapılar 1.11"
+    },
+    {
+     "ad": "The Byzantine Legacy, Basilica Cistern",
+     "url": "https://www.thebyzantinelegacy.com/basilica-cistern"
+    }
+   ],
+   "temsili": [
+    "Tahta iskele, kandiller ve sandal",
+    "İşçiler",
+    "Kuyu ağızlarının yeri"
+   ],
+   "gez": true,
+   "anlar": [
+    "sarnic"
+   ],
+   "ic": true
+  },
+  "rum-atesi": {
+   "ad": "Rum ateşi",
+   "tarih": "717–718 kuşatması dolayları",
+   "duzey": "tahmin",
+   "ozet": "Anlatının çerçevesi Theophanes’ten: 717–718 kuşatmasında surlara doğru sürüklenen gemiler Rum ateşiyle yakıldı. Silahın kendisi ve gemiler, yazılı kaynaklardan ve çağdaş denemelerden çıkarılmış canlandırmalardır.",
+   "kaynaklar": [
+    {
+     "ad": "Theophanes Confessor, Chronographia, AM 6209–6210 (çev. Mango ve Scott, 1997)"
+    },
+    {
+     "ad": "J. H. Pryor ve E. M. Jeffreys, The Age of the ΔΡΟΜΩΝ, 2006"
+    },
+    {
+     "ad": "J. Haldon, “Greek fire revisited: recent and current research”, 2006"
+    },
+    {
+     "ad": "Madrid Skylitzes, 12. yüzyıl, vr. 34v"
+    }
+   ],
+   "temsili": [
+    "Sifonun, kabın ve tulumbanın biçimi",
+    "Dromonun ve Arap gemilerinin ayrıntıları, kalkan desenleri",
+    "Giysi ve silahlar (daha geç dönem modellerinden uyarlandı)",
+    "Gemilerin yeri, sayısı ve günün saati",
+    "Şehirdeki evler; Ayasofya ve surlar sonraki yüzyılların onarımlarıyla görünür"
+   ],
+   "gez": true,
+   "anlar": [
+    "rum-atesi"
+   ],
+   "ic": false
+  },
+  "vaka-i-hayriye": {
+   "ad": "Vaka-i Hayriye",
+   "tarih": "15 Haziran 1826",
+   "duzey": "tahmin",
+   "ozet": "Kışlaların topa tutulup yakıldığı, saldırıya halkın ve medrese öğrencilerinin katıldığı belgelidir. Yapıların hiçbiri ayakta olmadığı için kapı, duvar ve odalar yazılı tariflere göre temsilî kuruldu.",
+   "kaynaklar": [
+    {
+     "ad": "K. Beydilli, “Vak‘a-i Hayriyye”, TDV İslâm Ansiklopedisi 42",
+     "url": "https://islamansiklopedisi.org.tr/vaka-i-hayriyye"
+    },
+    {
+     "ad": "F. Yeşil, “Vak’a-i Hayriye”, TÜBİTAK Ansiklopedi",
+     "url": "https://ansiklopedi.tubitak.gov.tr/ansiklopedi/vaka_i_hayriye"
+    },
+    {
+     "ad": "M. M. Sunar, “Eski ve Yeni Odalar”, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/416-janissary-sites-in-istanbul-old-and-new-chambers"
+    }
+   ],
+   "temsili": [
+    "Kapının biçimi, yönü ve parçalanışı",
+    "Kışlaların dizilişi ve cepheleri",
+    "Çevredeki evler (19. yüzyıl sonu modelleri)",
+    "Kişilerin giysileri",
+    "Sancaklar"
+   ],
+   "gez": true,
+   "anlar": [
+    "vaka-i-hayriye"
+   ],
+   "ic": false
+  }
+ },
+ "atif": []
+}

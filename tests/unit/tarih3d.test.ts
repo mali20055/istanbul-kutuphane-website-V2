@@ -354,9 +354,9 @@ describe('belgeselde 3B (Faz 3, Faz 11, Faz 12, Faz 13)', () => {
       const it = items.find((i) => i.id === id);
       expect(it, id).toBeDefined();
       expect(BELGESEL_BOLUMLER as readonly string[], id).toContain(it!.chapter?.id);
-      // harita anları; Faz 12'den silüet anları da (Salacak'tan bakışla)
+      // harita anları; Faz 12'den silüet anları da (Salacak'tan bakışla); K-83'ten beri kimi anın yeri canlı sahne
       const k = stageOf(it!).k;
-      expect(['harita', 'siluet'], id).toContain(k);
+      expect(['harita', 'siluet', 'sahne'], id).toContain(k);
       if (k === 'siluet') expect(r.bakis, id).toBeDefined();
       if (it!.chapter?.id === BELGESEL_BOLUM) {
         expect(r.sahne, id).toBe('1453');

@@ -6,6 +6,6 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig([globalIgnores(["public/sehir/**"]), {
+export default defineConfig([globalIgnores(["scripts/sahneler/kit/**", "scripts/sahneler/node_modules/**", "scripts/sahneler/.ara/**"]), {
     extends: [...next],
 }]);

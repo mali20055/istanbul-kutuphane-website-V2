@@ -1,0 +1,3352 @@
+{
+ "spina-havuz": {
+  "id": "spina-havuz",
+  "ad": "Spina havuzu, 10 m",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 62,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 10.0,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 4.91,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.42,
+    "ters_ornek": [
+     [
+      0.5,
+      3.6,
+      1.2
+     ],
+     [
+      -3.0,
+      2.6,
+      0.2
+     ],
+     [
+      -3.0,
+      -3.8,
+      0.1
+     ],
+     [
+      -3.0,
+      -1.9,
+      0.1
+     ],
+     [
+      -1.6,
+      3.6,
+      1.2
+     ],
+     [
+      3.0,
+      3.4,
+      1.2
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 42,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 10.0,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.91,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      0.5,
+      3.6,
+      1.2
+     ],
+     [
+      -3.0,
+      2.6,
+      0.2
+     ],
+     [
+      -3.0,
+      -3.8,
+      0.1
+     ],
+     [
+      -3.0,
+      -1.9,
+      0.1
+     ],
+     [
+      -1.6,
+      3.6,
+      1.2
+     ],
+     [
+      3.0,
+      3.4,
+      1.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 14,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.0,
+     "derinlik": 10.0,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.9,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.5,
+      3.6,
+      1.2
+     ],
+     [
+      -3.0,
+      2.5,
+      0.2
+     ],
+     [
+      -3.0,
+      -4.1,
+      0.0
+     ],
+     [
+      -3.0,
+      -2.1,
+      0.1
+     ],
+     [
+      -1.6,
+      3.6,
+      1.2
+     ],
+     [
+      3.0,
+      3.6,
+      1.2
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "spina-dolu": {
+  "id": "spina-dolu",
+  "ad": "Spina platformu, 5,2 m",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 54,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 5.2,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 6.77,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.55,
+    "ters_ornek": [
+     [
+      -3.0,
+      0.8,
+      0.1
+     ],
+     [
+      0.9,
+      2.6,
+      1.3
+     ],
+     [
+      -3.0,
+      1.3,
+      0.2
+     ],
+     [
+      -3.0,
+      -1.2,
+      0.1
+     ],
+     [
+      3.0,
+      2.0,
+      1.2
+     ],
+     [
+      -3.0,
+      2.5,
+      1.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 38,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 5.2,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 6.77,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -3.0,
+      0.8,
+      0.1
+     ],
+     [
+      0.9,
+      2.6,
+      1.3
+     ],
+     [
+      -3.0,
+      1.3,
+      0.2
+     ],
+     [
+      -3.0,
+      -1.2,
+      0.1
+     ],
+     [
+      3.0,
+      2.0,
+      1.2
+     ],
+     [
+      -3.0,
+      2.5,
+      1.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.0,
+     "derinlik": 5.2,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 6.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -3.0,
+      0.8,
+      0.1
+     ],
+     [
+      0.9,
+      2.6,
+      1.3
+     ],
+     [
+      -3.0,
+      1.2,
+      0.2
+     ],
+     [
+      -3.0,
+      -1.3,
+      0.1
+     ],
+     [
+      -1.4,
+      0.7,
+      1.6
+     ],
+     [
+      3.0,
+      2.1,
+      1.2
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "spina-uc": {
+  "id": "spina-uc",
+  "ad": "Spina ucu",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 1.34,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 14.3,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.35,
+    "ters_ornek": [
+     [
+      1.0,
+      -0.6,
+      0.9
+     ],
+     [
+      -2.3,
+      -0.6,
+      0.1
+     ],
+     [
+      2.1,
+      -0.6,
+      0.9
+     ],
+     [
+      0.9,
+      -0.6,
+      0.8
+     ],
+     [
+      -3.0,
+      0.2,
+      0.2
+     ],
+     [
+      2.3,
+      -0.6,
+      0.7
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.28,
+     "derinlik": 1.34,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 14.3,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      1.0,
+      -0.6,
+      0.9
+     ],
+     [
+      -2.3,
+      -0.6,
+      0.1
+     ],
+     [
+      2.1,
+      -0.6,
+      0.9
+     ],
+     [
+      0.9,
+      -0.6,
+      0.8
+     ],
+     [
+      -3.0,
+      0.2,
+      0.2
+     ],
+     [
+      2.3,
+      -0.6,
+      0.7
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.0,
+     "derinlik": 1.2,
+     "yukseklik": 1.6
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 14.4,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.9,
+      -0.6,
+      0.8
+     ],
+     [
+      -2.4,
+      -0.6,
+      0.1
+     ],
+     [
+      2.0,
+      -0.6,
+      0.9
+     ],
+     [
+      1.0,
+      -0.6,
+      0.7
+     ],
+     [
+      -3.0,
+      0.1,
+      0.2
+     ],
+     [
+      2.4,
+      -0.6,
+      0.7
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-tripod": {
+  "id": "anit-tripod",
+  "ad": "Spina anıtı: tripod",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 668,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.24,
+     "derinlik": 2.24,
+     "yukseklik": 4.72
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.37,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      -0.7,
+      -0.3,
+      3.4
+     ],
+     [
+      0.6,
+      -0.3,
+      3.5
+     ],
+     [
+      -0.7,
+      -0.3,
+      3.5
+     ],
+     [
+      -0.6,
+      -0.4,
+      3.3
+     ],
+     [
+      0.5,
+      -0.3,
+      3.4
+     ],
+     [
+      -0.6,
+      -0.4,
+      3.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.16,
+     "derinlik": 2.16,
+     "yukseklik": 4.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.27,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.7,
+      3.5
+     ],
+     [
+      0.6,
+      -0.4,
+      3.4
+     ],
+     [
+      -0.6,
+      -0.3,
+      3.5
+     ],
+     [
+      0.6,
+      -0.4,
+      3.5
+     ],
+     [
+      0.0,
+      0.7,
+      3.2
+     ],
+     [
+      -0.6,
+      -0.4,
+      3.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 20,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 1.9,
+     "yukseklik": 4.5
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-yumurta": {
+  "id": "anit-yumurta",
+  "ad": "Spina anıtı: yumurta",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 388,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      -1.7,
+      1.3,
+      3.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 220,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.05
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-yunus": {
+  "id": "anit-yunus",
+  "ad": "Spina anıtı: yunus",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 388,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.5
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.44,
+    "ters_ornek": [
+     [
+      -0.5,
+      -0.4,
+      4.1
+     ],
+     [
+      -0.5,
+      -1.2,
+      4.2
+     ],
+     [
+      0.4,
+      -1.2,
+      4.4
+     ],
+     [
+      0.5,
+      -0.4,
+      4.4
+     ],
+     [
+      -1.3,
+      -1.2,
+      3.3
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 276,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.49
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.08,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.2,
+      4.2
+     ],
+     [
+      0.5,
+      -1.2,
+      4.5
+     ],
+     [
+      0.5,
+      -0.4,
+      4.4
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.8,
+     "derinlik": 3.0,
+     "yukseklik": 4.05
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-sutun": {
+  "id": "anit-sutun",
+  "ad": "Spina anıtı: sutun",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 1324,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.77,
+     "derinlik": 1.77,
+     "yukseklik": 11.24
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.41,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.13,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.5,
+      8.5
+     ],
+     [
+      0.5,
+      -0.2,
+      8.5
+     ],
+     [
+      0.3,
+      0.5,
+      8.5
+     ],
+     [
+      0.1,
+      -0.6,
+      8.5
+     ],
+     [
+      -0.5,
+      0.2,
+      8.5
+     ],
+     [
+      0.2,
+      0.4,
+      8.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 270,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 1.5,
+     "yukseklik": 11.21
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.08,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.18,
+    "ters_ornek": [
+     [
+      0.4,
+      0.1,
+      8.6
+     ],
+     [
+      0.6,
+      -0.5,
+      8.6
+     ],
+     [
+      0.1,
+      0.3,
+      7.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 36,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 1.5,
+     "yukseklik": 11.2
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.1,
+      0.3,
+      7.2
+     ],
+     [
+      0.4,
+      -0.1,
+      8.5
+     ],
+     [
+      0.1,
+      0.3,
+      8.1
+     ],
+     [
+      -0.2,
+      0.2,
+      8.3
+     ],
+     [
+      0.3,
+      -0.2,
+      8.6
+     ],
+     [
+      0.3,
+      -0.1,
+      8.6
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-kaide": {
+  "id": "anit-kaide",
+  "ad": "Spina anıtı: kaide",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 92,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.77,
+     "derinlik": 2.83,
+     "yukseklik": 1.7
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 2.4,
+     "yukseklik": 1.7
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 2.4,
+     "yukseklik": 1.7
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "anit-kaide-kucuk": {
+  "id": "anit-kaide-kucuk",
+  "ad": "Spina anıtı: kaide-kucuk",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 92,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 1.24,
+     "yukseklik": 1.35
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 1.05,
+     "yukseklik": 1.35
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 1.05,
+     "yukseklik": 1.35
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "porphyrios": {
+  "id": "porphyrios",
+  "ad": "Porphyrios anıtı",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 1716,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 1.4,
+     "yukseklik": 4.89
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.1,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.88,
+    "ters_ornek": [
+     [
+      0.4,
+      -0.5,
+      2.3
+     ],
+     [
+      -0.1,
+      -0.0,
+      4.8
+     ],
+     [
+      0.4,
+      -0.5,
+      2.0
+     ],
+     [
+      -0.5,
+      -0.1,
+      1.7
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 534,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 1.4,
+     "yukseklik": 4.87
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.11,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 58,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 1.4,
+     "yukseklik": 4.86
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "carceres": {
+  "id": "carceres",
+  "ad": "Carceres, bütün",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 12194,
+    "dugum": [
+     "carceres",
+     "carceres-orta",
+     "kuleler"
+    ],
+    "boyut_m": {
+     "en": 91.56,
+     "derinlik": 11.98,
+     "yukseklik": 17.12
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 20,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.82,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.16,
+    "ters_ornek": [
+     [
+      -34.8,
+      -207.6,
+      4.8
+     ],
+     [
+      -35.0,
+      -206.7,
+      4.4
+     ],
+     [
+      35.2,
+      -206.5,
+      3.8
+     ],
+     [
+      29.1,
+      -208.5,
+      12.7
+     ],
+     [
+      10.8,
+      -214.3,
+      10.4
+     ],
+     [
+      -24.9,
+      -210.0,
+      3.6
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1402,
+    "dugum": [
+     "carceres",
+     "carceres-orta",
+     "kuleler"
+    ],
+    "boyut_m": {
+     "en": 91.4,
+     "derinlik": 11.73,
+     "yukseklik": 17.02
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.51,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.44,
+    "ters_ornek": [
+     [
+      0.2,
+      -215.7,
+      12.4
+     ],
+     [
+      -20.0,
+      -214.1,
+      0.3
+     ],
+     [
+      8.9,
+      -214.8,
+      10.3
+     ],
+     [
+      4.2,
+      -210.5,
+      12.5
+     ],
+     [
+      5.9,
+      -214.9,
+      3.5
+     ],
+     [
+      -35.6,
+      -205.2,
+      9.8
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 84,
+    "dugum": [
+     "carceres"
+    ],
+    "boyut_m": {
+     "en": 91.4,
+     "derinlik": 11.68,
+     "yukseklik": 17.2
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.4,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -20.1,
+      -214.1,
+      0.3
+     ],
+     [
+      28.5,
+      -208.5,
+      12.7
+     ],
+     [
+      9.4,
+      -214.7,
+      10.4
+     ],
+     [
+      5.9,
+      -214.9,
+      3.5
+     ],
+     [
+      -35.6,
+      -205.1,
+      9.9
+     ],
+     [
+      4.2,
+      -213.2,
+      0.1
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "araba-mavi": {
+  "id": "araba-mavi",
+  "ad": "Yarış arabası (mavi)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 758,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.04
+    },
+    "taban": 0.331,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.09,
+    "mb": 1.3,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 564,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.03
+    },
+    "taban": 0.339,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.36,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.8,
+     "derinlik": 0.76,
+     "yukseklik": 0.71
+    },
+    "taban": 0.42,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      1.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.9
+     ],
+     [
+      0.4,
+      0.2,
+      0.7
+     ],
+     [
+      -0.4,
+      0.1,
+      0.8
+     ],
+     [
+      0.4,
+      0.3,
+      0.5
+     ],
+     [
+      0.4,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "araba-yesil": {
+  "id": "araba-yesil",
+  "ad": "Yarış arabası (yesil)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 758,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.04
+    },
+    "taban": 0.331,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.09,
+    "mb": 1.29,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 564,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.03
+    },
+    "taban": 0.339,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.36,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.8,
+     "derinlik": 0.76,
+     "yukseklik": 0.71
+    },
+    "taban": 0.42,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      1.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.9
+     ],
+     [
+      0.4,
+      0.2,
+      0.7
+     ],
+     [
+      -0.4,
+      0.1,
+      0.8
+     ],
+     [
+      0.4,
+      0.3,
+      0.5
+     ],
+     [
+      0.4,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "araba-beyaz": {
+  "id": "araba-beyaz",
+  "ad": "Yarış arabası (beyaz)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 758,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.04
+    },
+    "taban": 0.331,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.09,
+    "mb": 1.3,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 564,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.03
+    },
+    "taban": 0.339,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.36,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.8,
+     "derinlik": 0.76,
+     "yukseklik": 0.71
+    },
+    "taban": 0.42,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      1.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.9
+     ],
+     [
+      0.4,
+      0.2,
+      0.7
+     ],
+     [
+      -0.4,
+      0.1,
+      0.8
+     ],
+     [
+      0.4,
+      0.3,
+      0.5
+     ],
+     [
+      0.4,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "araba-kirmizi": {
+  "id": "araba-kirmizi",
+  "ad": "Yarış arabası (kirmizi)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 758,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.04
+    },
+    "taban": 0.331,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.09,
+    "mb": 1.31,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 564,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.21,
+     "derinlik": 3.4,
+     "yukseklik": 1.03
+    },
+    "taban": 0.339,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.36,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      0.2,
+      -2.6,
+      1.1
+     ],
+     [
+      0.2,
+      -2.6,
+      1.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.8,
+     "derinlik": 0.76,
+     "yukseklik": 0.71
+    },
+    "taban": 0.42,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      1.1
+     ],
+     [
+      -0.4,
+      0.1,
+      0.9
+     ],
+     [
+      0.4,
+      0.2,
+      0.7
+     ],
+     [
+      -0.4,
+      0.1,
+      0.8
+     ],
+     [
+      0.4,
+      0.3,
+      0.5
+     ],
+     [
+      0.4,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekerlek": {
+  "id": "tekerlek",
+  "ad": "Araba tekerleği",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 364,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.18,
+     "derinlik": 0.72,
+     "yukseklik": 0.71
+    },
+    "taban": -0.355,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 32.62,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.47,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.2,
+      -0.2
+     ],
+     [
+      -0.0,
+      0.2,
+      0.2
+     ],
+     [
+      -0.0,
+      -0.3,
+      -0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.1
+     ],
+     [
+      0.0,
+      -0.1,
+      -0.3
+     ],
+     [
+      0.0,
+      -0.2,
+      0.2
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 220,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.18,
+     "derinlik": 0.72,
+     "yukseklik": 0.68
+    },
+    "taban": -0.342,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 33.56,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.2,
+      -0.2
+     ],
+     [
+      -0.0,
+      0.2,
+      0.2
+     ],
+     [
+      -0.0,
+      -0.3,
+      -0.0
+     ],
+     [
+      0.0,
+      0.3,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.2,
+      -0.2
+     ],
+     [
+      -0.0,
+      0.3,
+      0.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 160,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.05,
+     "derinlik": 0.72,
+     "yukseklik": 0.68
+    },
+    "taban": -0.342,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 61.32,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.3,
+      0.0
+     ],
+     [
+      0.0,
+      -0.2,
+      -0.2
+     ],
+     [
+      -0.0,
+      0.2,
+      -0.2
+     ],
+     [
+      -0.0,
+      0.2,
+      0.2
+     ],
+     [
+      0.0,
+      -0.3,
+      -0.0
+     ],
+     [
+      0.0,
+      0.3,
+      -0.1
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-mavi": {
+  "id": "seyirci-mavi",
+  "ad": "Uzak seyirci dilimi (mavi)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 7071,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.26,
+     "derinlik": 14.07,
+     "yukseklik": 8.92
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.26,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.66,
+    "ters_ornek": [
+     [
+      -2.1,
+      13.4,
+      9.9
+     ],
+     [
+      1.7,
+      12.9,
+      9.7
+     ],
+     [
+      1.5,
+      10.6,
+      8.1
+     ],
+     [
+      -1.9,
+      11.2,
+      8.5
+     ],
+     [
+      -1.7,
+      10.5,
+      8.1
+     ],
+     [
+      1.3,
+      11.9,
+      8.7
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 5424,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.26,
+     "derinlik": 14.05,
+     "yukseklik": 8.92
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 19.84,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.48,
+    "ters_ornek": [
+     [
+      1.5,
+      8.9,
+      7.4
+     ],
+     [
+      -1.2,
+      9.6,
+      8.1
+     ],
+     [
+      1.9,
+      7.7,
+      6.3
+     ],
+     [
+      -2.5,
+      2.6,
+      3.5
+     ],
+     [
+      -3.2,
+      14.5,
+      10.7
+     ],
+     [
+      2.0,
+      9.8,
+      7.8
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1584,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.12,
+     "derinlik": 13.22,
+     "yukseklik": 8.48
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 18.02,
+    "cakisan_yuzde": 0.38,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      -1.2,
+      4.1,
+      5.2
+     ],
+     [
+      2.1,
+      8.4,
+      7.5
+     ],
+     [
+      -1.4,
+      14.0,
+      10.0
+     ],
+     [
+      -1.1,
+      9.3,
+      7.8
+     ],
+     [
+      -3.4,
+      9.8,
+      8.3
+     ],
+     [
+      -3.0,
+      13.9,
+      10.3
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-yesil": {
+  "id": "seyirci-yesil",
+  "ad": "Uzak seyirci dilimi (yesil)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 7227,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.28,
+     "derinlik": 14.09,
+     "yukseklik": 8.9
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 4.48,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      2.2,
+      9.8,
+      7.4
+     ],
+     [
+      -2.0,
+      13.4,
+      9.9
+     ],
+     [
+      1.7,
+      7.8,
+      6.6
+     ],
+     [
+      1.7,
+      12.9,
+      9.7
+     ],
+     [
+      1.6,
+      10.6,
+      8.1
+     ],
+     [
+      -1.8,
+      11.3,
+      8.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 5526,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.28,
+     "derinlik": 14.06,
+     "yukseklik": 8.9
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 19.82,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.49,
+    "ters_ornek": [
+     [
+      -1.5,
+      9.6,
+      7.8
+     ],
+     [
+      -1.5,
+      14.7,
+      10.4
+     ],
+     [
+      0.7,
+      10.3,
+      8.1
+     ],
+     [
+      -3.0,
+      13.2,
+      9.7
+     ],
+     [
+      -1.1,
+      10.2,
+      8.1
+     ],
+     [
+      2.1,
+      6.9,
+      5.8
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1536,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.13,
+     "derinlik": 13.22,
+     "yukseklik": 8.48
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 18.2,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      -1.1,
+      4.0,
+      5.1
+     ],
+     [
+      -2.0,
+      12.3,
+      9.7
+     ],
+     [
+      -0.8,
+      9.5,
+      8.1
+     ],
+     [
+      -3.0,
+      12.5,
+      9.4
+     ],
+     [
+      -1.1,
+      9.3,
+      7.8
+     ],
+     [
+      3.5,
+      5.5,
+      5.0
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-karma": {
+  "id": "seyirci-karma",
+  "ad": "Uzak seyirci dilimi (karma)",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 5950,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.15,
+     "derinlik": 14.05,
+     "yukseklik": 8.85
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.15,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.56,
+    "ters_ornek": [
+     [
+      2.7,
+      5.7,
+      5.6
+     ],
+     [
+      1.8,
+      12.8,
+      9.7
+     ],
+     [
+      -2.5,
+      8.5,
+      7.1
+     ],
+     [
+      1.4,
+      12.0,
+      8.7
+     ],
+     [
+      1.3,
+      4.0,
+      4.8
+     ],
+     [
+      0.9,
+      10.5,
+      7.8
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4474,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.15,
+     "derinlik": 14.03,
+     "yukseklik": 8.85
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 20.21,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.4,
+    "ters_ornek": [
+     [
+      1.4,
+      9.1,
+      7.6
+     ],
+     [
+      -1.4,
+      9.6,
+      7.8
+     ],
+     [
+      -1.5,
+      14.7,
+      10.2
+     ],
+     [
+      -3.0,
+      13.2,
+      9.7
+     ],
+     [
+      2.1,
+      7.0,
+      5.8
+     ],
+     [
+      2.3,
+      13.8,
+      10.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1584,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.14,
+     "derinlik": 13.22,
+     "yukseklik": 8.48
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 18.96,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      -1.1,
+      4.0,
+      5.1
+     ],
+     [
+      -1.1,
+      9.3,
+      7.8
+     ],
+     [
+      -3.4,
+      9.8,
+      8.3
+     ],
+     [
+      2.5,
+      6.9,
+      5.8
+     ],
+     [
+      2.6,
+      12.5,
+      10.0
+     ],
+     [
+      -2.0,
+      12.1,
+      9.3
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-mavi-ust": {
+  "id": "seyirci-mavi-ust",
+  "ad": "Uzak seyirci dilimi (mavi), 8. sıradan yukarısı",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 4394,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.12,
+     "derinlik": 9.17,
+     "yukseklik": 6.07
+    },
+    "taban": 5.3,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 4.94,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.42,
+    "ters_ornek": [
+     [
+      1.2,
+      11.9,
+      8.5
+     ],
+     [
+      -3.3,
+      12.0,
+      9.1
+     ],
+     [
+      -1.8,
+      14.2,
+      10.3
+     ],
+     [
+      -2.0,
+      14.2,
+      10.2
+     ],
+     [
+      -1.1,
+      6.1,
+      6.1
+     ],
+     [
+      -2.1,
+      6.4,
+      5.8
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 3332,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.11,
+     "derinlik": 9.15,
+     "yukseklik": 6.07
+    },
+    "taban": 5.3,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 18.7,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.3,
+    "ters_ornek": [
+     [
+      1.6,
+      12.7,
+      9.0
+     ],
+     [
+      -3.0,
+      11.8,
+      9.1
+     ],
+     [
+      -1.5,
+      11.7,
+      8.9
+     ],
+     [
+      -1.8,
+      13.9,
+      10.4
+     ],
+     [
+      -1.1,
+      11.7,
+      9.1
+     ],
+     [
+      3.4,
+      8.9,
+      7.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 912,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.12,
+     "derinlik": 7.62,
+     "yukseklik": 5.28
+    },
+    "taban": 5.7,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 16.73,
+    "cakisan_yuzde": 0.23,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      0.8,
+      10.8,
+      8.7
+     ],
+     [
+      -1.7,
+      10.9,
+      8.8
+     ],
+     [
+      -1.8,
+      13.5,
+      10.1
+     ],
+     [
+      -1.2,
+      11.0,
+      9.0
+     ],
+     [
+      -3.5,
+      8.2,
+      7.1
+     ],
+     [
+      -1.0,
+      11.1,
+      8.4
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-yesil-ust": {
+  "id": "seyirci-yesil-ust",
+  "ad": "Uzak seyirci dilimi (yesil), 8. sıradan yukarısı",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 4811,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.34,
+     "derinlik": 9.16,
+     "yukseklik": 6.07
+    },
+    "taban": 5.3,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.4,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.46,
+    "ters_ornek": [
+     [
+      -3.3,
+      12.0,
+      9.1
+     ],
+     [
+      -1.5,
+      12.0,
+      8.9
+     ],
+     [
+      -1.9,
+      14.2,
+      10.3
+     ],
+     [
+      -2.2,
+      14.1,
+      10.2
+     ],
+     [
+      -1.0,
+      9.8,
+      7.5
+     ],
+     [
+      -0.6,
+      9.9,
+      7.8
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 3668,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.34,
+     "derinlik": 9.14,
+     "yukseklik": 6.07
+    },
+    "taban": 5.3,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 19.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.33,
+    "ters_ornek": [
+     [
+      -0.5,
+      7.5,
+      6.9
+     ],
+     [
+      1.6,
+      12.7,
+      9.0
+     ],
+     [
+      1.5,
+      11.0,
+      8.6
+     ],
+     [
+      -3.1,
+      11.8,
+      9.1
+     ],
+     [
+      -1.5,
+      11.9,
+      8.9
+     ],
+     [
+      -1.9,
+      13.8,
+      10.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 944,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.14,
+     "derinlik": 7.62,
+     "yukseklik": 5.28
+    },
+    "taban": 5.7,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 19.82,
+    "cakisan_yuzde": 0.27,
+    "mb": 0.09,
+    "ters_ornek": [
+     [
+      0.8,
+      10.8,
+      8.7
+     ],
+     [
+      -1.8,
+      13.5,
+      10.1
+     ],
+     [
+      -1.3,
+      11.0,
+      9.2
+     ],
+     [
+      -1.1,
+      14.0,
+      9.8
+     ],
+     [
+      -1.2,
+      11.0,
+      9.0
+     ],
+     [
+      -1.3,
+      9.7,
+      8.6
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "seyirci-yay": {
+  "id": "seyirci-yay",
+  "ad": "Uzak seyirci, sphendone dilimi",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 4462,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.69,
+     "derinlik": 14.07,
+     "yukseklik": 8.87
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.34,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      -0.6,
+      10.7,
+      8.4
+     ],
+     [
+      -0.9,
+      14.1,
+      10.3
+     ],
+     [
+      -2.7,
+      8.5,
+      7.1
+     ],
+     [
+      1.4,
+      10.5,
+      8.1
+     ],
+     [
+      0.8,
+      10.6,
+      7.8
+     ],
+     [
+      1.3,
+      6.5,
+      5.8
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 3364,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.69,
+     "derinlik": 14.05,
+     "yukseklik": 8.87
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 21.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.3,
+    "ters_ornek": [
+     [
+      1.3,
+      9.0,
+      7.5
+     ],
+     [
+      -1.2,
+      14.7,
+      10.5
+     ],
+     [
+      -1.2,
+      9.6,
+      8.0
+     ],
+     [
+      2.3,
+      7.0,
+      5.9
+     ],
+     [
+      -2.5,
+      2.6,
+      3.5
+     ],
+     [
+      2.1,
+      13.8,
+      10.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1216,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.56,
+     "derinlik": 13.22,
+     "yukseklik": 8.48
+    },
+    "taban": 2.5,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 19.78,
+    "cakisan_yuzde": 0.47,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -1.2,
+      4.1,
+      5.2
+     ],
+     [
+      -1.5,
+      8.2,
+      7.5
+     ],
+     [
+      2.0,
+      8.3,
+      7.4
+     ],
+     [
+      -1.0,
+      14.0,
+      10.3
+     ],
+     [
+      -1.8,
+      12.3,
+      9.7
+     ],
+     [
+      -2.7,
+      12.6,
+      9.4
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "celenk": {
+  "id": "celenk",
+  "ad": "Zafer çelengi",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 232,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.41,
+     "derinlik": 0.04,
+     "yukseklik": 0.56
+    },
+    "taban": -0.2,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 24.73,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.64,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.3
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ],
+     [
+      -0.1,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 204,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.41,
+     "derinlik": 0.04,
+     "yukseklik": 0.56
+    },
+    "taban": -0.2,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 25.35,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.3
+     ],
+     [
+      0.2,
+      0.0,
+      0.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 92,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.41,
+     "derinlik": 0.04,
+     "yukseklik": 0.56
+    },
+    "taban": -0.2,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 44.68,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.3
+     ],
+     [
+      0.2,
+      0.0,
+      0.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "palmiye": {
+  "id": "palmiye",
+  "ad": "Hurma dalı",
+  "guven": null,
+  "kaynak": "donemler/2-nova-roma-330/yapilar/hipodrom/YAKIN-PLAN.md",
+  "lod": {
+   "yakin": {
+    "ucgen": 130,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.37,
+     "derinlik": 0.13,
+     "yukseklik": 1.24
+    },
+    "taban": -0.15,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 43.3,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.49,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.5
+     ],
+     [
+      0.1,
+      0.0,
+      0.4
+     ],
+     [
+      0.1,
+      0.0,
+      0.6
+     ],
+     [
+      0.1,
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0,
+      0.4
+     ],
+     [
+      0.1,
+      0.0,
+      0.4
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 120,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.37,
+     "derinlik": 0.12,
+     "yukseklik": 1.24
+    },
+    "taban": -0.15,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 43.1,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.5
+     ],
+     [
+      0.1,
+      0.0,
+      0.4
+     ],
+     [
+      0.1,
+      0.0,
+      0.6
+     ],
+     [
+      0.1,
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0,
+      0.4
+     ],
+     [
+      0.1,
+      0.0,
+      0.4
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.37,
+     "derinlik": 0.12,
+     "yukseklik": 0.97
+    },
+    "taban": 0.12,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 49.52,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.6
+     ],
+     [
+      0.1,
+      0.0,
+      0.7
+     ],
+     [
+      -0.1,
+      0.0,
+      0.6
+     ],
+     [
+      0.1,
+      0.0,
+      0.6
+     ],
+     [
+      0.1,
+      0.0,
+      0.6
+     ],
+     [
+      -0.1,
+      0.0,
+      0.5
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

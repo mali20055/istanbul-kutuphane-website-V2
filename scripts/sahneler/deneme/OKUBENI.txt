@@ -1,0 +1,37 @@
+﻿ŞEHRİN HİKÂYESİ DENEMESİ
+
+Tarih sayfasının yeni hâli: olaylar arkada canlı kurulur, "İçeri gir" deyince
+o anın içinde yürürsün. Canlı site değişmedi; bu yalnız senin bilgisayarında.
+İnternet gerekmez, hiçbir şey kurulmaz, dışarıya veri gitmez.
+
+AÇMAK
+1. ZIP dosyasına sağ tıkla, "Tümünü ayıkla" de.
+2. Çıkan klasördeki BASLAT dosyasına çift tıkla.
+3. Tarayıcı kendiliğinden açılır. Chrome ya da Edge kullan.
+Küçük siyah pencere açık kalsın. Onu kapatınca deneme de kapanır.
+
+WINDOWS UYARIRSA
+"Windows kişisel bilgisayarınızı korudu" derse: Ek bilgi, sonra Yine de çalıştır.
+"Yayımcı doğrulanamadı" derse: Çalıştır.
+Uyarı, dosya internetten indiği için çıkar. BASLAT yalnız bu bilgisayardan
+erişilen küçük bir sunucu açar; yönetici izni istemez.
+
+BELGESELDE
+Kaydırarak ilerle ya da "İzle"ye bas.
+Canlı sahnelerde kartın altında "İçeri gir" düğmesi çıkar.
+En sonda bütün sahnelerin listesi var, istediğine oradan geçebilirsin.
+
+SAHNENİN İÇİNDE
+W A S D      yürü (ok tuşları da olur)
+Sürükle      etrafına bak
+Shift        hızlan
+Tıkla        yere tıklarsan oraya yürür
+Altın nokta  o şeyin ne olduğunu ve kaynağını anlatır
+Esc          belgesele dön
+
+AÇILMAZSA
+Siyah penceredeki yazının ekran görüntüsünü gönder.
+Mac ya da Linux'ta: uçbirimde  sh dosyalar/baslat.sh
+
+SİLMEK
+Klasörü sil. Başka yere bir şey yazılmaz.

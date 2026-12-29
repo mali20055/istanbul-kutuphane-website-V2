@@ -1,0 +1,3054 @@
+# Model kataloğu (katalog.mjs üretir)
+
+Ölçü: en(X) × derinlik(Z) × yükseklik(Y) metre. Ön yüz +Z. `iskelet` yazan figür yürür ve kıpırdar.
+
+## Yapılar ve ortak varlıklar (production/claude): `dönem/ad`
+
+- `1/agora-stoa` 46.4×10.1×8.2 (taban -0.6) 14502üç · Agora revağı (stoa), ~MÖ 340
+- `1/akropol-kapisi` 22.7×9.1×15.1 (taban -1.0) 8512üç · Trak kapısı (akropolün kara kapısı), ~MÖ 340
+- `1/akropol-sunagi` 9.7×5.4×2.1 2434üç · Akropol sunağı, ~MÖ 340
+- `1/akropol-suru-deniz` 10.0×4.0×9.8 (taban -3.0) 456üç · Akropol suru ~MÖ 340: deniz suru perdesi
+- `1/akropol-suru-kose-25` 4.2×3.4×11.8 (taban -1.0) 532üç · Akropol suru ~MÖ 340: dış köşe 25°
+- `1/akropol-suru-kose-40` 4.4×3.6×11.8 (taban -1.0) 532üç · Akropol suru ~MÖ 340: dış köşe 40°
+- `1/akropol-suru-kule` 8.7×8.9×15.1 (taban -1.0) 3000üç · Akropol suru ~MÖ 340: kule 7 × 7,35 m
+- `1/akropol-suru-merdiven` 10.0×4.4×11.8 (taban -1.0) 615üç · Akropol suru ~MÖ 340: iç merdivenli perde
+- `1/akropol-suru-perde` 10.0×3.3×11.8 (taban -1.0) 398üç · Akropol suru ~MÖ 340: perde modülü 10 m
+- `1/akropol-suru-poterna` 10.0×3.5×12.4 (taban -1.6) 606üç · Akropol suru ~MÖ 340: yaya geçidi (bindirme açıklık)
+- `1/akropol-tapinagi` 16.2×35.6×11.4 31004üç · Akropol tapınağı, ~MÖ 340
+- `1/ambar` 24.8×15.3×6.3 2738üç · Liman ambarı (~MÖ 340)
+- `1/amfora-ve-ticaret` 2.2×1.2×0.8 1163üç · Kumda dik amfora kümesi, 15 adet (~MÖ 340)
+- `1/amfora-ve-ticaret-cuval` 3.5×1.1×0.8 979üç · Tahıl çuvalı yığını (~MÖ 340)
+- `1/amfora-ve-ticaret-herakleia` 0.3×0.3×0.8 346üç · Herakleia Pontike amforası (~MÖ 340)
+- `1/amfora-ve-ticaret-karisik` 3.2×1.2×1.2 1180üç · Balya, çuval ve amfora kümesi (~MÖ 340)
+- `1/amfora-ve-ticaret-korinth` 0.4×0.4×0.7 346üç · Korinth amforası (~MÖ 340)
+- `1/amfora-ve-ticaret-sakiz` 0.3×0.3×0.8 346üç · Sakız amforası (~MÖ 340)
+- `1/amfora-ve-ticaret-sinope` 0.3×0.3×0.8 346üç · Sinope amforası (~MÖ 340)
+- `1/amfora-ve-ticaret-thasos` 0.3×0.3×0.8 346üç · Thasos amforası (~MÖ 340)
+- `1/amfora-ve-ticaret-yatik` 2.0×0.9×0.7 1188üç · Yatık amfora yığını, 9 adet (~MÖ 340)
+- `1/balik-tuzlama` 6.2×1.9×1.9 1000üç · Balık kurutma sehpası, dolu (~MÖ 340)
+- `1/balik-tuzlama-bos` 6.8×2.0×1.9 611üç · Balık kurutma sehpası, boş, üstünde ağ (~MÖ 340)
+- `1/balik-tuzlama-tutsu` 4.0×2.0×1.4 1003üç · Tütsü çukuru (~MÖ 340)
+- `1/balik-tuzlama-tuzlama` 6.0×3.6×2.6 1243üç · Tuzlama yeri: sundurma, küpler, tuz, tekne (~MÖ 340)
+- `1/balikci-kayigi` 1.8×8.0×1.6 (taban -0.3) 1245üç · Balıkçı kayığı, demirli (~MÖ 340)
+- `1/balikci-kayigi-avda` 5.8×7.0×1.6 (taban -0.3) 1461üç · Balıkçı kayığı, avdan dönen (~MÖ 340)
+- `1/balikci-kayigi-kumsalda` 3.2×6.7×1.7 1136üç · Balıkçı kayığı, kumsala çekili (~MÖ 340)
+- `1/balikci-kayigi-yelkenli` 3.0×7.0×4.6 (taban -0.3) 1208üç · Balıkçı kayığı, yelkenli (~MÖ 340)
+- `1/burun-kutsal-alani` 29.4×21.1×5.4 (taban -0.5) 6258üç · Burun kutsal alanı: Athena Ekbasia sunağı ve Poseidon tapınakçığı, ~MÖ 340
+- `1/burun-kutsal-alani-oikos` 5.9×8.8×5.4 (taban -0.5) 1676üç · Küçük tapınakçık (oikos)
+- `1/burun-kutsal-alani-sunak` 2.7×1.9×1.6 263üç · Küçük blok sunak
+- `1/comlekci-firini` 13.4×6.9×2.8 1474üç · Çömlekçi fırını ve atölyesi (~MÖ 340)
+- `1/dareios-koprusu-aciklik` 14.0×38.5×5.1 (taban -0.9) 2988üç · Dareios köprüsü, 14 m açıklık (MÖ 513, belgesel)
+- `1/dareios-koprusu-kiyi` 14.1×16.0×5.6 (taban -1.2) 638üç · Dareios köprüsü, kıyı ucu (MÖ 513, belgesel)
+- `1/depo7-acik` 10.6×6.7×4.5 2383üç · Açık liman sundurması (~MÖ 340)
+- `1/depo7-liman` 9.3×12.8×5.7 2869üç · Liman deposu (~MÖ 340)
+- `1/dukkan-atolye` 13.7×7.2×4.5 2745üç · Dükkân sırası, kiremitli, dört birim (~MÖ 340)
+- `1/dukkan-atolye-toprak` 11.5×7.5×3.6 1975üç · Dükkân ve atölye sırası, düz damlı, saz sundurmalı (~MÖ 340)
+- `1/dukkan7-balikci` 5.0×8.0×4.6 1393üç · Balıkçı dükkânı (~MÖ 340)
+- `1/dukkan7-comlekci` 7.1×8.3×4.6 2881üç · Çömlekçi (~MÖ 340)
+- `1/dukkan7-demirci` 5.6×8.4×5.3 1321üç · Demirci (~MÖ 340)
+- `1/dukkan7-dokumaci` 4.8×8.1×6.4 1132üç · Dokumacı (~MÖ 340)
+- `1/ev-avlulu` 14.5×14.3×6.6 1554üç · Avlulu ev, kiremitli (~MÖ 340)
+- `1/ev-avlulu-ikikat` 13.1×16.4×6.7 1506üç · Avlulu ev, iki katlı ve galerili (~MÖ 340)
+- `1/ev-avlulu-toprak` 12.0×13.1×4.0 1504üç · Avlulu ev, düz toprak damlı (~MÖ 340)
+- `1/ev-megaron` 8.8×17.4×6.9 1679üç · Megaron, eski saz damlı ev (~MÖ 340)
+- `1/ev-megaron-cifte` 10.2×17.2×5.1 1520üç · Çifte megaron, kiremitli, ortak sundurmalı (~MÖ 340)
+- `1/ev-pastas` 17.1×18.6×6.8 1602üç · Pastas evi, Olynthos tipi (~MÖ 340)
+- `1/ev-tek-odali` 8.2×6.1×3.6 1675üç · Tek odalı ev, düz toprak dam (~MÖ 340)
+- `1/ev-tek-odali-kiremit` 6.1×8.7×3.9 1405üç · Tek odalı ev, kiremitli ve avlucuklu (~MÖ 340)
+- `1/ev-tek-odali-saz` 7.9×7.5×5.3 1373üç · Tek odalı ev, saz dam (~MÖ 340)
+- `1/ev7-balkonlu` 8.4×9.5×6.8 1542üç · Ahşap balkonlu ev (~MÖ 340)
+- `1/ev7-dar` 4.6×9.1×6.9 1246üç · Dar iki katlı sokak evi (~MÖ 340)
+- `1/ev7-dis-merdiven` 8.0×9.3×6.8 1687üç · İki katlı ev, taş dış merdivenli (~MÖ 340)
+- `1/ev7-yamac` 7.5×10.7×6.6 1496üç · Yamaç evi (~MÖ 340)
+- `1/hieron-zeus-ourios` 60.7×41.2×10.9 (taban -0.5) 14557üç · Hieron kutsal alanı (Boğaz ağzı), ~MÖ 340
+- `1/hieron-zeus-ourios-kazan-adak` 2.1×2.1×2.3 832üç · Hieron: Pausanias'ın tunç kabı
+- `1/hieron-zeus-ourios-stel-antlasma` 1.0×0.5×2.4 64üç · Hieron: antlaşma steli (yazısız)
+- `1/hieron-zeus-ourios-tapinak` 9.7×20.5×10.7 8558üç · Hieron: İon prostylos tapınak
+- `1/iki-odali-sira` 10.2×6.8×4.1 1690üç · İki odalı sıra ev, kiremitli (~MÖ 340)
+- `1/iki-odali-sira-ikikat` 7.0×8.3×6.8 1653üç · Dar iki katlı sokak evi (~MÖ 340)
+- `1/iki-odali-sira-toprak` 10.4×6.1×3.8 1624üç · İki odalı sıra ev, düz toprak dam (~MÖ 340)
+- `1/kalkhedon` 520.0×343.0×34.4 (taban -4.0) 4973üç · Kalkhedon uzak silüeti, ~MÖ 340
+- `1/kayik` 5.7×6.7×1.6 (taban -0.4) 1840üç · Aktarma kayığı, yüklü (~MÖ 340)
+- `1/kayik-gecis` 6.7×9.1×5.2 (taban -0.5) 1498üç · Geçiş teknesi, yelkeni toplu (~MÖ 340)
+- `1/kayik-gecis-yelkenli` 3.6×9.1×5.2 (taban -0.5) 1352üç · Geçiş teknesi, yelken açık (~MÖ 340)
+- `1/kayik-sandal` 1.5×5.6×1.3 921üç · Gemi sandalı (~MÖ 340)
+- `1/kiyi-yolu` 20.0×16.0×2.4 (taban -0.8) 692üç · Kıyı yolu ve kumsal modülü, 20 m (~MÖ 340)
+- `1/kiyi-yolu-ates` 1.4×1.4×0.3 318üç · Kıyı ateş yeri (~MÖ 340)
+- `1/kiyi-yolu-balikci` 20.0×16.0×2.4 (taban -0.8) 1905üç · Balıkçı kumsalı modülü, 20 m (~MÖ 340)
+- `1/kiyi-yolu-kurek` 4.2×0.9×0.2 160üç · Kürek ve sırık yığını (~MÖ 340)
+- `1/kup-amfora` 1.1×1.0×1.4 748üç · Pithos, kabartma kuşaklı (~MÖ 340)
+- `1/kup-amfora-comlek` 0.7×0.7×0.4 382üç · Ateşte pişirme kabı (~MÖ 340)
+- `1/kup-amfora-hydria` 0.4×0.3×0.5 534üç · Hydria, siyah firnisli (~MÖ 340)
+- `1/kup-amfora-kirik` 1.0×1.1×0.3 254üç · Kırık çanak yığını (~MÖ 340)
+- `1/kup-amfora-sehpa` 0.5×0.4×0.8 466üç · Üç ayaklı sehpada amfora (~MÖ 340)
+- `1/kup-amfora-sepet` 1.1×0.9×0.6 562üç · Sepetler (~MÖ 340)
+- `1/kup-amfora-sofra` 0.7×0.7×0.3 777üç · Sofra kapları: sürahi, kâse, çanaklar (~MÖ 340)
+- `1/kutsal-yerler-artemis-orthosia-sunagi` 7.5×4.6×2.6 406üç · Artemis Orthosia sunağı (Dareios'un stelleriyle), ~MÖ 340
+- `1/kutsal-yerler-dionysos-tapinagi` 11.7×16.9×7.9 (taban -0.3) 6906üç · Dionysos tapınağı ve Dareios'un steli, ~MÖ 340
+- `1/kutsal-yerler-plouton-tapinagi` 15.1×17.8×7.9 (taban -0.3) 6042üç · Plouton tapınağı (sur dışı burun), ~MÖ 340
+- `1/kuyu-ve-pinar` 4.3×3.5×2.4 1329üç · Kamu kuyusu (~MÖ 340)
+- `1/kuyu-ve-pinar-avlu` 1.4×1.7×0.8 752üç · Avlu kuyusu, pişmiş toprak bilezikli (~MÖ 340)
+- `1/kuyu-ve-pinar-pinar` 7.1×4.1×1.9 1032üç · Pınar başı: iki oluklu taş tekne (~MÖ 340)
+- `1/kuyu-ve-pinar-sarnic` 1.5×1.6×0.8 684üç · Sarnıç ağzı, taş levha ve kapak (~MÖ 340)
+- `1/liman9-depo` 9.4×5.5×4.4 3650üç · Rıhtım sundurması (~MÖ 340)
+- `1/liman9-dip` 4.0×0.8×0.9 (taban -0.6) 261üç · Kıyı döküntüsü, 4 m (~MÖ 340)
+- `1/liman9-istif` 4.4×2.1×1.5 2149üç · Amfora istifi (~MÖ 340)
+- `1/liman9-tente` 3.5×2.5×2.6 959üç · Rıhtım satıcısı gölgeliği (~MÖ 340)
+- `1/liman9-yuk` 3.5×2.0×1.2 1070üç · Boşaltılmış yük (~MÖ 340)
+- `1/nekropol-aile-mezari` 8.5×5.0×4.0 (taban -0.5) 4066üç · Nekropol: yol boyu aile mezarı
+- `1/nekropol-kup-mezar` 2.7×1.9×1.0 554üç · Nekropol: küp mezar
+- `1/nekropol-lahit` 2.8×1.5×2.2 268üç · Nekropol: taş lahit
+- `1/nekropol-sanduka` 2.0×3.1×0.6 442üç · Nekropol: taş sanduka
+- `1/nekropol-sema` 0.9×0.7×1.6 185üç · Nekropol: dikili taş
+- `1/nekropol-stel-alinlik` 1.5×0.8×2.6 1174üç · Nekropol: alınlıklı stel
+- `1/nekropol-stel-palmet` 1.1×0.8×2.9 440üç · Nekropol: palmet taçlı stel
+- `1/nekropol-sutunce` 0.9×0.9×3.2 456üç · Nekropol: mezar sütuncuğu
+- `1/nekropol-tumulus` 9.4×9.5×4.0 (taban -0.4) 1103üç · Nekropol: toprak höyük
+- `1/neosoikoi` 55.5×41.1×13.6 (taban -1.4) 14856üç · Gemi barınakları (neosoikoi), 8 göz, ~MÖ 340
+- `1/neosoikoi-goz` 7.0×41.1×13.6 (taban -1.4) 1854üç · Gemi barınağı: tek göz modülü
+- `1/neosoikoi-uc-duvar` 1.8×36.1×11.5 (taban -1.0) 16üç · Gemi barınağı: uç yan duvar
+- `1/pentekontor` 9.3×30.6×4.8 (taban -0.9) 2694üç · Pentekontor, kürekte (~MÖ 340)
+- `1/pentekontor-seyir` 9.1×30.6×10.6 (taban -0.9) 2617üç · Pentekontor, yelkenle seyirde (~MÖ 340)
+- `1/philippos-kusatmasi-kazik-cit` 10.0×4.0×3.1 952üç · Philippos kuşatması: kazık çit modülü 10 m
+- `1/philippos-kusatmasi-kocbasi` 14.7×17.4×9.3 2266üç · Philippos kuşatması: koçbaşı kaplumbağası
+- `1/philippos-kusatmasi-kule` 10.5×14.7×32.5 5282üç · Philippos kuşatması: kuşatma kulesi
+- `1/philippos-kusatmasi-mancinik` 2.9×3.1×1.6 628üç · Philippos kuşatması: yaylı ok mancınığı
+- `1/prosphorion-koyu-ag-sehpasi` 5.0×0.9×2.3 (taban -0.4) 880üç · Prosphorion koyu: ağ kurutma sehpası
+- `1/prosphorion-koyu-baba` 0.5×0.5×0.8 394üç · Prosphorion koyu: taş bağlama babası
+- `1/prosphorion-koyu-barinak` 7.0×5.1×4.8 (taban -0.4) 494üç · Prosphorion koyu: ağ ve kürek barınağı
+- `1/prosphorion-koyu-iskele` 3.2×10.0×3.8 (taban -2.2) 2052üç · Prosphorion koyu: ahşap iskele modülü 10 m
+- `1/prosphorion-koyu-iskele-bas` 7.2×10.1×4.2 (taban -2.4) 3676üç · Prosphorion koyu: iskele ucu (T)
+- `1/prosphorion-koyu-kizak` 4.3×26.9×3.6 (taban -0.5) 1176üç · Prosphorion koyu: kumsal kızağı 25 m
+- `1/prosphorion-koyu-mendirek` 8.5×10.1×5.5 (taban -3.0) 1138üç · Prosphorion koyu: mendirek modülü 10 m
+- `1/prosphorion-koyu-mendirek-bas` 10.8×13.3×7.2 (taban -3.0) 3396üç · Prosphorion koyu: mendirek ucu
+- `1/prosphorion-koyu-rihtim` 10.0×5.5×4.6 (taban -2.5) 1156üç · Prosphorion koyu: taş rıhtım 10 m
+- `1/prosphorion-koyu-rihtim-merdiven` 10.0×5.5×4.6 (taban -2.5) 1184üç · Prosphorion koyu: basamaklı rıhtım 10 m
+- `1/prosphorion-koyu-vinc` 2.8×6.5×6.5 (taban -0.3) 398üç · Prosphorion koyu: liman vinci
+- `1/sokak-patika` 5.9×10.0×0.4 540üç · Ana yol modülü, 5,6 × 10 m (~MÖ 340)
+- `1/sokak-patika-basamak` 3.9×10.1×3.1 (taban -0.6) 392üç · Basamaklı sokak modülü, 10 m, 2 m çıkış (~MÖ 340)
+- `1/sokak-patika-dar` 3.7×10.0×0.4 396üç · Ara sokak modülü, 3,4 × 10 m (~MÖ 340)
+- `1/sokak-patika-doseme` 6.1×10.0×0.4 350üç · Yassı taş döşeme modülü, 5,4 × 10 m (~MÖ 340)
+- `1/sokak-patika-istinat` 4.0×1.2×1.7 (taban -0.4) 376üç · Kuru taş istinat duvarı modülü, 4 m (~MÖ 340)
+- `1/sokak-patika-sinir-tasi` 0.7×0.4×1.3 (taban -0.3) 95üç · Sınır taşı (horos) (~MÖ 340)
+- `1/tarla-bag-bahce` 10.1×16.1×1.9 1149üç · Çitli sebze bahçesi, 10 × 15 m (~MÖ 340)
+- `1/tarla-bag-bahce-agil` 10.6×15.6×2.1 971üç · Kuru taş ağıl, 10 × 15 m (~MÖ 340)
+- `1/tarla-bag-bahce-cit` 4.0×0.1×1.4 82üç · Örme dal çit modülü, 4 m (~MÖ 340)
+- `1/tarla-bag-bahce-duvar` 4.0×1.2×1.2 247üç · Kuru taş tarla duvarı modülü, 4 m (~MÖ 340)
+- `1/tarla-bag-bahce-harman` 10.5×10.4×1.7 980üç · Harman yeri, Ø 10 m (~MÖ 340)
+- `1/ticaret-gemisi` 10.2×14.6×12.2 (taban -1.5) 3944üç · Ticaret gemisi (Kyrenia tipi), demirli (~MÖ 340)
+- `1/ticaret-gemisi-yelkenli` 10.2×14.6×12.2 (taban -1.5) 3794üç · Ticaret gemisi (Kyrenia tipi), yelken açık (~MÖ 340)
+- `1/ton-balikciligi` 5.1×2.3×2.5 865üç · Orkinos satış tezgâhı (~MÖ 340)
+- `1/ton-balikciligi-ag` 8.0×3.0×0.3 1703üç · Kumsala serilmiş çevirme ağı ve av (~MÖ 340)
+- `1/ton-balikciligi-gozcu` 4.2×3.3×6.1 (taban -0.3) 635üç · Gözcü direği (~MÖ 340)
+- `1/trireme` 9.9×36.1×6.5 (taban -1.3) 3916üç · Trieres, savaş düzeninde kürekte (~MÖ 340)
+- `1/trireme-barinakta` 6.0×36.1×6.5 (taban -1.3) 2472üç · Trieres gövdesi, barınak için küreksiz, dümensiz, direksiz (~MÖ 340)
+- `1/trireme-seyir` 10.6×36.1×14.6 (taban -1.3) 3196üç · Trieres, yelkenle seyirde (~MÖ 340)
+- `2/akropol-tapinaklari-dor` 16.7×33.9×11.8 8276üç · Akropol tapınağı, Dor peripteros, 330
+- `2/akropol-tapinaklari-prostil` 12.7×23.2×11.9 2923üç · Akropol tapınağı, İon prostil, 330
+- `2/akropol-tapinaklari-stadyum` 59.8×194.9×4.2 2420üç · Eski stadyum, 330
+- `2/akropol-tapinaklari-tiyatro` 71.4×57.3×13.5 9809üç · Eski tiyatro, 330
+- `2/ambar-horreum` 61.2×41.8×11.1 1263üç · Ambar (horreum), avlulu, 330
+- `2/ambar-horreum-uzun` 80.1×17.6×9.6 1274üç · Uzun kıyı ambarı, 330
+- `2/atolye` 12.1×15.4×5.5 2509üç · Fırın ve değirmen atölyesi, 330
+- `2/atolye-comlekci` 16.1×14.5×4.4 2537üç · Çömlekçi ve kiremitçi atölyesi, 330
+- `2/augustaion-tetrastoon` 68.8×87.8×18.3 14646üç · Tetrastoon ve Augustaion, 330
+- `2/aya-irini` 26.0×58.0×17.8 6641üç · Aya İrini, ilk bazilika, 330
+- `2/bahce-bag` 24.1×18.1×5.9 1276üç · Bağ parseli, 24 × 18 m, 330
+- `2/bahce-bag-bostan` 24.1×18.0×5.1 1198üç · Bostan parseli, 24 × 18 m, 330
+- `2/bazilika` 66.1×154.6×20.9 14560üç · Bazilika (yukarı agora), 330
+- `2/buyuk-saray` 321.9×214.4×27.3 38612üç · Büyük Saray (ilk evre, temsilî), 330
+- `2/capitolium` 70.0×81.2×24.1 13415üç · Capitolium, 330
+- `2/cesme-nymphaeum` 20.2×7.5×11.9 2804üç · Anıtsal çeşme (nymphaeum), 330
+- `2/cesme-nymphaeum-sokak` 2.4×1.8×1.8 160üç · Sokak çeşmesi (lacus), 330
+- `2/domus` 30.6×33.4×9.7 1462üç · Domus (peristilli varlıklı ev), 330
+- `2/dukkan-sirasi` 24.1×8.9×10.1 3724üç · Dükkân sırası (revaksız), 330
+- `2/dukkan7-demirci` 6.3×8.4×6.5 1477üç · Demirci (330)
+- `2/dukkan7-dokumaci` 5.4×8.7×7.5 1640üç · Dokumacı ve kumaşçı (330)
+- `2/dukkan7-firin` 5.8×9.2×6.7 2002üç · Fırın ve ekmekçi (330)
+- `2/dukkan7-sarapci` 5.1×8.8×7.6 2913üç · Şarapçı (330)
+- `2/dukkan7-tasci` 8.5×7.6×4.0 1359üç · Taşçı işliği (330)
+- `2/ev7-almasik` 7.0×9.7×7.7 1534üç · Almaşık örgülü ev (330)
+- `2/ev7-avlu` 10.5×11.8×6.7 1599üç · Avlulu ev (330)
+- `2/ev7-dar-katli` 5.0×9.5×10.3 1636üç · Üç katlı dar ev (330)
+- `2/ev7-yarim` 7.5×11.8×7.5 1509üç · İnşaatı süren ev (330)
+- `2/havariyun` 90.1×90.1×17.6 5623üç · Konstantin'in mozolesi (Havariyun), 330, yapımda
+- `2/havariyun-bitmis` 90.7×90.8×29.8 12876üç · Konstantin'in mozolesi, bitmiş hâl (337 sonrası)
+- `2/hipodrom` 120.8×431.9×27.2 (taban -10.0) 39627üç · Hipodrom, 11 Mayıs 330
+- `2/hipodrom-carceres` 6.4×8.2×13.1 880üç · Hipodrom carceres kapı modülü
+- `2/hipodrom-meta` 6.4×3.9×7.4 834üç · Hipodrom dönüş direkleri (meta)
+- `2/hipodrom-sphendone-dilimi` 8.0×22.5×27.2 (taban -10.0) 1136üç · Hipodrom sphendone dilimi (7,2°)
+- `2/hipodrom-tribun-dilimi` 7.5×21.0×17.2 1034üç · Hipodrom düz tribün dilimi (7 m)
+- `2/insula` 29.1×17.1×16.8 2303üç · Dükkânlı kira bloğu (insula), dört katlı, 330
+- `2/insula-avlulu` 30.9×32.3×12.3 2536üç · Avlulu kira bloğu, üç katlı, 330
+- `2/insula-balkonlu` 21.0×15.1×13.6 2442üç · Balkonlu kira bloğu, üç katlı, 330
+- `2/kaldirim-sokak` 24.0×13.0×0.5 70üç · Mese taşıt yolu, 24 m modül, 330
+- `2/kaldirim-sokak-ara` 12.0×4.0×0.5 145üç · Ara sokak, taş parçalı toprak, 12 m modül, 330
+- `2/kaldirim-sokak-basamakli` 4.0×12.0×3.5 (taban -0.4) 140üç · Basamaklı yokuş, 12 m modül, 330
+- `2/kaldirim-sokak-mahalle` 24.0×7.6×0.6 140üç · Mahalle caddesi, iki yanı kaldırımlı, 24 m modül, 330
+- `2/kathisma` 31.7×27.0×16.1 15042üç · Kathisma, imparator locası, 330
+- `2/kayik` 5.6×7.2×4.8 (taban -0.8) 1217üç · Balıkçı kayığı, 7 m, 330
+- `2/kayik-gecis` 8.4×10.2×6.7 (taban -1.1) 1316üç · Geçiş teknesi, 10 m, 330
+- `2/kayik-mavna` 8.6×14.8×2.6 (taban -0.8) 448üç · Taş mavnası, 12 m, 330
+- `2/kayik-sandal` 4.9×5.2×1.6 (taban -0.4) 736üç · Sandal, 5 m, 330
+- `2/konstantin-forumu` 169.5×164.0×16.1 50835üç · Konstantin Forumu, 11 Mayıs 330
+- `2/konstantin-suru-kapi` 27.0×15.0×20.5 (taban -2.0) 3984üç · Konstantin Suru ana kapısı, 330
+- `2/konstantin-sutunu` 11.3×11.3×47.5 19463üç · Konstantin Sütunu, 11 Mayıs 330
+- `2/kucuk-ev` 12.1×13.6×8.0 1560üç · Küçük ev, iki katlı, avlusu arkada, 330
+- `2/kucuk-ev-dukkanli` 10.0×11.3×9.0 1573üç · Dükkân-ev, iki dükkânlı, 330
+- `2/kucuk-ev-kulube` 9.8×6.4×5.0 1138üç · Kulübe, saz örtülü, 330
+- `2/kucuk-ev-tek-kat` 10.1×13.1×5.0 1467üç · Küçük ev, tek katlı, sıvasız, 330
+- `2/kucuk-ev-yan-avlulu` 13.4×12.3×8.0 1549üç · Küçük ev, iki katlı, avlusu yanda, 330
+- `2/liburna` 9.4×24.6×9.4 (taban -1.0) 2984üç · Liburna, 30 kürekli, kürek çeker, 330
+- `2/liburna-kizakta` 4.1×24.6×5.1 (taban -1.0) 2294üç · Liburna, kızağa çekili, direksiz, 330
+- `2/liburna-yelkenli` 8.0×24.6×9.4 (taban -1.0) 2766üç · Liburna, yelkenle, kürekler içeride, 330
+- `2/liman-rihtimi` 24.0×8.3×3.7 (taban -1.2) 358üç · Liman rıhtımı, düz modül 24 m, 330
+- `2/liman-rihtimi-iskele` 3.8×30.0×3.6 (taban -1.6) 842üç · Ahşap liman iskelesi, 30 m, 330
+- `2/liman-rihtimi-merdiven` 24.0×8.1×3.7 (taban -1.2) 388üç · Liman rıhtımı, denize inen basamaklı modül 24 m, 330
+- `2/liman-rihtimi-rampa` 24.0×24.0×3.8 (taban -1.3) 472üç · Neorion çekme rampası, 24 m modül, 330
+- `2/liman-rihtimi-yuk` 12.1×4.3×2.0 1783üç · Rıhtım yükü: amfora, mermer blok, kereste, tartı, 330
+- `2/limanlar-halic-cekek` 53.0×52.7×12.1 (taban -1.1) 4212üç · Neorion tersanesi: hangar ve kızaklar, 330
+- `2/limanlar-halic-mendirek` 71.8×12.2×4.2 (taban -1.5) 3374üç · Kısa taş mendirek (seçenek), 330
+- `2/limanlar-halic-neorion` 225.7×167.8×12.6 (taban -1.5) 12292üç · Neorion limanı ve tersanesi, 330
+- `2/limanlar-halic-prosphorion` 342.2×138.0×12.8 (taban -1.5) 14636üç · Prosphorion limanı, 330
+- `2/mese-tas-istifi` 4.6×2.7×1.2 1580üç · Mese döşeme taşı istifi, 330
+- `2/mese-yol-kenari` 6.0×3.0×1.2 1470üç · Mese yol kenarı: bordür ve eksik döşeme, 330
+- `2/mese9/dip` 4.0×0.7×0.1 440üç · Duvar dibi taş tozu ve yonga, 4 m, 330
+- `2/mese9/kereste` 4.5×2.0×0.7 414üç · Kereste istifi, 330
+- `2/mese9/kiremit` 4.0×1.8×1.0 742üç · Kiremit ve tuğla istifi, 330
+- `2/mese9/mermer` 4.3×2.4×1.2 706üç · Mermer blok istifi, 330
+- `2/mese9/tente` 3.2×2.3×2.5 1062üç · Revak önü satıcı gölgeliği, 330
+- `2/milion` 16.7×16.7×20.2 8821üç · Milion, 330
+- `2/revakli-cadde` 24.0×11.8×12.4 6434üç · Revaklı cadde (Mese), düz modül, 330
+- `2/revakli-cadde-iskele` 24.0×14.5×12.3 5865üç · Revaklı cadde (Mese), yapım hâlinde modül, 330
+- `2/revakli-cadde-kose` 13.7×13.5×12.4 5594üç · Revaklı cadde (Mese), dönen köşe, 330
+- `2/revakli-cadde-uc` 10.6×11.8×12.4 3340üç · Revaklı cadde (Mese), uç parçası, 330
+- `2/santiye-ev` 12.1×12.7×5.3 672üç · Yapım hâlinde ev, yarım duvarlı ve iskeleli (H2), 330
+- `2/santiye-insula` 17.8×16.4×13.1 1370üç · Yapım hâlinde kira bloğu, çatısı çatılırken (H3), 330
+- `2/santiye-iskele` 12.8×2.6×9.5 2795üç · Yapı iskelesi, 12 m modül, dört kat, 330
+- `2/santiye-vinc` 11.2×13.8×10.4 2236üç · Ayak çarklı yapı vinci, 330
+- `2/santiye-yigin` 9.8×6.8×2.0 1974üç · Şantiye yığınları (blok, tuğla, kum, harç, kereste, kiremit), 330
+- `2/senato` 25.8×40.5×22.2 12323üç · Senato Binası, 330
+- `2/sokak-esyasi-eksedra` 6.6×3.9×1.5 569üç · Eksedra (yarım daire oturma sırası), 330
+- `2/sokak-esyasi-kaide` 1.4×1.4×1.6 110üç · Heykel kaidesi, boş yazıtlı, 330
+- `2/sokak-esyasi-mil-tasi` 0.8×0.8×2.2 108üç · Mil taşı (miliarium), 330
+- `2/sokak-esyasi-puteal` 2.1×2.0×1.8 398üç · Kuyu ağzı (puteal), ahşap çıkrıklı, 330
+- `2/sokak-esyasi-sira` 2.5×0.5×0.5 68üç · Mermer oturma sırası, 330
+- `2/sokak-esyasi-suluk` 2.5×0.7×0.9 48üç · Hayvan suluğu ve bağlama taşı, 330
+- `2/sokak-esyasi-tezgah` 3.3×2.6×2.8 753üç · Pazar tezgâhı ve keten tente, 330
+- `2/strategion` 131.6×88.9×12.8 11939üç · Strategion, 330
+- `2/sur-modulu-kule` 9.8×9.8×19.8 (taban -2.0) 1060üç · Konstantin Suru kulesi, 330
+- `2/sur-modulu-perde` 40.0×4.3×14.0 (taban -2.0) 534üç · Konstantin Suru perde duvarı, 330
+- `2/sur-modulu-posterna` 40.0×4.3×12.0 579üç · Konstantin Suru perde duvarı, küçük kapılı, 330
+- `2/sur-modulu-yapim` 40.0×11.8×9.4 (taban -2.0) 1043üç · Konstantin Suru yapım hâli, 330
+- `2/tetrapylon` 13.6×13.6×16.0 5350üç · Kavşak kemeri (tetrapylon), 330
+- `2/ticaret-gemisi` 14.0×21.2×14.7 (taban -2.1) 3808üç · Roma ticaret gemisi (corbita), yelken açık, 330
+- `2/ticaret-gemisi-demirli` 14.0×20.9×14.7 (taban -2.1) 3636üç · Roma ticaret gemisi, yelken toplanmış, 330
+- `2/ticaret-gemisi-kabotaj` 8.8×12.3×9.2 (taban -1.3) 2980üç · Küçük kıyı teknesi (kabotaj), 12 m, 330
+- `2/villa-suburbana` 48.3×30.9×8.8 2338üç · Banliyö villası, 330
+- `2/villa-suburbana-ciftlik` 24.5×18.6×7.3 1160üç · Çiftlik evi, 330
+- `2/yilanli-sutun` 2.9×2.7×9.0 10376üç · Yılanlı Sütun, 330
+- `2/zeuxippos-hamami` 100.7×72.3×21.8 14442üç · Zeuxippos Hamamı, 330
+- `3/aetius-sarnici` 276.4×117.4×16.2 (taban -14.4) 5141üç · Aetius Sarnıcı, 1453
+- `3/altin-kapi` 82.1×40.2×24.8 (taban -3.0) 11781üç · Altın Kapı
+- `3/anadolu-hisari` 113.3×93.1×41.3 (taban -2.8) 10759üç · Anadolu Hisarı (Güzelcehisar)
+- `3/arap-camii` 29.3×54.9×28.6 9885üç · San Domenico Kilisesi, Galata (Arap Camii)
+- `3/aristokrat-konutu/blok` 20.1×11.0×17.4 3880üç · Aristokrat konutu, revaklı uzun blok
+- `3/aristokrat-konutu/kule` 16.9×10.2×20.5 3058üç · Aristokrat konutu, kule-ev
+- `3/arkadius-sutunu` 11.0×11.0×45.0 2896üç · Arkadius Sütunu, 1453
+- `3/aspar-sarnici` 184.4×184.4×12.7 (taban -10.9) 10670üç · Aspar Sarnıcı (Xerokepion), 1453
+- `3/avlu9/dip` 4.0×1.5×0.7 708üç · Duvar dibi molozu ve otu, 4 m, 1453
+- `3/avlu9/kemer` 4.2×2.4×1.5 (taban -0.5) 1508üç · Devrilmiş tuğla revak kemeri, 1453
+- `3/avlu9/revak-a` 11.5×3.4×6.4 3605üç · Augustaion revağının ayakta kalan üç gözü, 1453
+- `3/avlu9/revak-b` 13.5×3.2×6.0 2881üç · Augustaion revağının yıkık ucu, 1453
+- `3/avlu9/sundurma` 4.1×2.6×2.9 1423üç · Avluya yaslanan yoksul sundurma, 1453
+- `3/aya-irini` 34.4×96.5×36.9 13900üç · Aya İrini
+- `3/ayasofya` 112.2×109.4×60.6 39758üç · Ayasofya, Mayıs 1453
+- `3/ayasofya-atrium` 36.6×47.5×8.2 20936üç · Ayasofya atriyumu: kuzey revak, 1453
+- `3/ayasofya-atrium/avlu` 45.5×37.7×1.6 14564üç · Ayasofya atriyumu: avlu döşemesi ve phiale, 1453
+- `3/ayasofya-atrium/guney` 60.7×47.5×6.4 23975üç · Ayasofya atriyumu: güney ve batı kalıntısı, 1453
+- `3/ayasofya-cevre/duvar-yikik` 6.3×3.4×4.4 1130üç · Ayasofya çevresi: yıkık almaşık avlu duvarı, 6 m
+- `3/ayasofya-cevre/kaide` 4.4×4.8×2.5 1577üç · Augustaion: boş heykel kaidesi
+- `3/ayasofya-cevre/moloz` 5.0×4.1×1.0 1235üç · Ayasofya çevresi: devrik sütun ve moloz
+- `3/ayasofya-cevre/yol` 6.2×7.0×0.3 2064üç · Ayasofya çevresi: kırık levha yol, 6 × 6 m
+- `3/balikci-kayigi` 7.1×7.5×7.1 (taban -0.6) 1362üç · Balıkçı kayığı, 7 m (1453)
+- `3/balikci-kayigi/buyuk` 8.5×10.1×9.8 (taban -0.8) 1460üç · Büyük balıkçı kayığı, 9,5 m (1453)
+- `3/balikci-kayigi/karada` 3.4×7.1×7.0 1330üç · Karaya çekilmiş balıkçı kayığı, 7 m (1453)
+- `3/balikci-kayigi/sandal` 5.7×5.1×1.3 (taban -0.3) 999üç · Sandal, 5 m (1453)
+- `3/blakherna-kilisesi` 25.6×35.4×10.1 3172üç · Blakherna Meryem Kilisesi (1434 yangını harabesi)
+- `3/blakherna-surlari/anemas` 60.1×26.0×28.0 (taban -3.0) 4814üç · İsaakios Angelos ve Anemas kuleleri
+- `3/blakherna-surlari/egrikapi` 64.1×24.0×22.9 (taban -3.0) 2418üç · Eğrikapı (Kaligaria Kapısı)
+- `3/blakherna-surlari/halic-inis` 102.0×66.5×32.5 (taban -3.0) 6004üç · Herakleios ve Leon surları, Haliç'e iniş
+- `3/blakherna-surlari/kare` 72.5×31.0×26.0 (taban -3.0) 2898üç · Kare kuleli Palaiologos kesimi (68 m)
+- `3/blakherna-surlari/manuel` 64.1×24.0×22.9 (taban -3.0) 2580üç · Manuel Komnenos suru modülü (64 m)
+- `3/bostan/dolap` 12.1×9.2×3.1 1364üç · Bostan dolabı
+- `3/bostan/kulube` 4.4×6.4×3.4 303üç · Bostancı kulübesi
+- `3/bostan/parsel` 50.2×30.2×2.4 1778üç · Bostan parseli, 50 x 30 m
+- `3/buyuk-saray/bukoleon` 68.3×52.9×20.6 (taban -2.2) 7513üç · Bukoleon Sarayı deniz cephesi, 1453
+- `3/buyuk-saray/teraslar` 190.0×136.2×21.9 13887üç · Büyük Saray yıkıntı terasları, 1453
+- `3/cesme-ayazma/ayazma` 3.2×7.2×4.7 (taban -2.2) 480üç · Ayazma inişi
+- `3/cesme-ayazma/duvar-cesmesi` 3.6×2.0×3.1 460üç · Duvar çeşmesi
+- `3/cesme-ayazma/kuyu-mermer` 2.7×3.6×2.4 550üç · Kuyu, devşirme mermer bilezik
+- `3/cesme-ayazma/kuyu-moloz` 2.1×2.1×1.9 276üç · Kuyu, moloz bilezik
+- `3/degirmen` 13.6×10.2×5.9 1439üç · Atlı değirmen ve fırın
+- `3/deniz-surlari/halic` 48.1×15.9×19.1 (taban -3.0) 2018üç · Haliç deniz suru modülü (48 m)
+- `3/deniz-surlari/kapi` 48.1×28.9×19.1 (taban -3.0) 3263üç · Haliç suru, küçük kapı ve iskele
+- `3/deniz-surlari/marmara` 50.5×16.0×19.2 (taban -1.5) 2913üç · Marmara deniz suru modülü (48 m)
+- `3/deniz-surlari/mermer-kule` 60.5×30.5×28.5 (taban -1.5) 6261üç · Mermer Kule ve küçük kale
+- `3/duba-koprusu/parca` 12.0×5.1×1.2 (taban -0.3) 5348üç · Fıçı köprü, 12 m tekrarlı parça
+- `3/duba-koprusu/top-dubasi` 7.7×6.3×2.7 (taban -0.3) 5848üç · Top dubası
+- `3/duba-koprusu/uc` 17.0×13.6×3.4 (taban -1.6) 3928üç · Fıçı köprü, kıyı ucu
+- `3/dukkan-sirasi/firin` 7.4×9.0×6.1 1018üç · Fırın dükkânı
+- `3/dukkan-sirasi/revakli` 16.4×9.9×6.2 1442üç · Dükkân sırası, revak arkası (Mese)
+- `3/dukkan-sirasi/sokak` 16.3×7.0×7.3 1495üç · Dükkân sırası, sokak modülü
+- `3/ev-iki-katli-gurfeli/balkonlu` 7.9×8.8×7.9 1445üç · İki katlı gurfeli ev, balkonlu
+- `3/ev-iki-katli-gurfeli/dukkanli` 7.1×9.3×8.1 1420üç · İki katlı gurfeli ev, dükkânlı
+- `3/ev-iki-katli-gurfeli/terasli` 7.6×9.8×7.2 1489üç · İki katlı gurfeli ev, teraslı
+- `3/ev-iki-katli-gurfeli/tuccar` 8.1×13.7×11.6 1426üç · Haliç kıyısı tüccar evi, üç katlı
+- `3/ev-tek-katli-yigma/avlulu` 9.4×11.8×4.6 1499üç · Tek katlı yığma ev, avlulu
+- `3/ev-tek-katli-yigma/sokak` 7.8×9.0×5.0 1148üç · Tek katlı yığma ev (sokak evi)
+- `3/ev-tek-katli-yigma/yikik` 8.6×9.3×4.7 1002üç · Tek katlı yığma ev, yarı yıkık
+- `3/ev-tek-katli-yigma/yoksul` 6.1×6.3×3.9 603üç · Yoksul ahşap kulübe
+- `3/ev-uzun-besik-catili/konak` 15.6×9.3×9.8 1493üç · Uzun beşik çatılı ev, heliakonlu konak
+- `3/ev-uzun-besik-catili/sokak` 10.7×8.2×11.1 1488üç · Uzun beşik çatılı ev, sokak konağı
+- `3/ev7-avlulu` 9.3×11.7×4.4 1442üç · Avlulu ev, sundurmalı, Mayıs 1453
+- `3/ev7-dar-gurfeli` 5.2×9.9×7.0 1370üç · Dar gurfeli ev, Mayıs 1453
+- `3/ev7-devsirme` 7.4×9.0×5.3 1240üç · Devşirme parçalı ev, Mayıs 1453
+- `3/ev7-galata-sivali` 4.9×10.9×15.8 1468üç · Galata Ceneviz evi, dar ve sıvalı, Mayıs 1453
+- `3/ev7-kerpic` 7.1×7.4×3.5 1118üç · Kerpiç ev, Mayıs 1453
+- `3/ev7-kose-dukkan` 7.5×8.2×7.6 1494üç · Köşe dükkânı, Mayıs 1453
+- `3/ev7-kule-ev` 7.4×8.6×11.5 1497üç · Kule ev, Mayıs 1453
+- `3/ev7-yari-yikik` 8.9×8.8×5.1 1350üç · Yarı yıkık ev, Mayıs 1453
+- `3/fusta-ve-kalyata/fusta` 13.8×25.4×17.1 (taban -1.0) 2489üç · Fusta, 15 sıra (1453)
+- `3/fusta-ve-kalyata/kalyata` 15.8×33.8×21.4 (taban -1.1) 3329üç · Kalyata, 22 sıra (1453)
+- `3/galata-ceneviz-evi/badanali` 8.5×8.7×10.6 1006üç · Galata Ceneviz evi, iki katlı, badanalı
+- `3/galata-ceneviz-evi/dar` 6.0×10.4×14.3 1119üç · Galata Ceneviz evi, dar ve yüksek
+- `3/galata-ceneviz-evi/konsollu` 7.4×11.2×13.9 1360üç · Galata Ceneviz evi, konsollu, üç katlı
+- `3/galata-kulesi` 18.4×19.2×57.0 5143üç · Galata Kulesi, Mayıs 1453
+- `3/galata-palazzo-comunale` 18.3×28.3×19.6 7439üç · Galata Podestà Sarayı (Palazzo del Comune)
+- `3/galata-surlari/kapi` 44.1×13.4×18.7 (taban -3.0) 2522üç · Galata suru, kapı kulesi
+- `3/galata-surlari/kastellion` 44.0×38.5×23.5 (taban -1.5) 3733üç · Kastellion (Galata kıyı kalesi)
+- `3/galata-surlari/kiyi` 44.1×21.8×17.5 (taban -3.0) 1931üç · Galata kıyı suru modülü (44 m)
+- `3/galata-surlari/perde` 44.1×30.9×22.8 (taban -3.0) 1450üç · Galata suru, yuvarlak kuleli modül (44 m) ve hendek
+- `3/gemilerin-karadan-yurutulmesi/besik` 3.3×16.7×2.1 790üç · Kızak beşik, fusta için (1453)
+- `3/gemilerin-karadan-yurutulmesi/fusta-besikte` 14.1×25.4×17.6 3173üç · Beşikte yürütülen fusta (1453)
+- `3/gemilerin-karadan-yurutulmesi/irgat` 5.7×6.0×1.6 742üç · Irgat, altı kollu (1453)
+- `3/gemilerin-karadan-yurutulmesi/makara` 0.4×3.6×1.5 199üç · Makaralı kazık (1453)
+- `3/gemilerin-karadan-yurutulmesi/merdane` 4.0×0.3×0.3 44üç · Yağlı merdane, 4 m (1453)
+- `3/gemilerin-karadan-yurutulmesi/yol` 9.6×10.0×1.2 (taban -0.4) 602üç · Kızak yolu, 10 m modül (1453)
+- `3/gotlar-sutunu` 4.6×4.6×18.5 3242üç · Gotlar Sütunu, 1453
+- `3/hagia-theodosia` 24.8×38.6×28.8 13532üç · Hagia Theodosia (Gül Camii)
+- `3/hagios-andreas-krisei` 17.2×25.7×16.2 13958üç · Hagios Andreas en Krisei
+- `3/hagios-theodoros` 20.6×27.6×15.3 14704üç · Hagios Theodoros (Vefa Kilise Camii)
+- `3/halic-zinciri/irgat` 3.5×5.6×2.2 6816üç · Zincir ırgatı
+- `3/halic-zinciri/kentenarion` 32.1×19.6×26.0 (taban -3.0) 4883üç · Kentenarion kulesi, zincirin şehir ucu
+- `3/halic-zinciri/parca` 12.1×0.6×0.7 5568üç · Haliç zinciri, 12 m yüzer parça
+- `3/halic-zinciri/uc` 12.3×0.6×2.8 4224üç · Haliç zinciri, karaya çıkan uç
+- `3/harabe/bazilika` 20.1×33.4×9.3 2158üç · Harabe: çatısız bazilika
+- `3/harabe/duvar` 8.1×4.6×5.1 467üç · Harabe: kırık duvar köşesi
+- `3/harabe/kemer` 12.4×4.2×6.9 585üç · Harabe: ayakta kemer
+- `3/harabe/saray` 28.7×16.9×9.7 2194üç · Harabe: saray alt yapısı
+- `3/harabe/sutunlar` 13.4×5.3×6.5 733üç · Harabe: ayakta ve devrik sütunlar
+- `3/harabe/yigin` 5.8×4.4×1.4 557üç · Harabe: devşirme yığını
+- `3/havariyun` 56.6×95.7×32.4 19594üç · Havariyun Kilisesi (Kutsal Havariler)
+- `3/hipodrom` 172.0×472.5×46.4 (taban -14.8) 34557üç · Hipodrom yıkıntısı, Mayıs 1453
+- `3/hodegon` 16.8×16.4×13.8 4206üç · Hodegon Manastırı kilisesi
+- `3/justinianos-sutunu` 11.6×11.6×48.5 5298üç · Justinianos Sütunu ve atlı heykel, 1453
+- `3/kadirga` 18.4×38.2×24.3 (taban -1.5) 3831üç · Osmanlı kadırgası (1453)
+- `3/kadirga/bizans` 7.3×38.2×24.3 (taban -1.5) 2368üç · Bizans imparatorluk kadırgası, silahsız (1453)
+- `3/kaldirim-sokak/cikmaz` 3.2×10.0×2.6 341üç · Çıkmaz sokak ucu
+- `3/kaldirim-sokak/galata` 4.6×10.0×0.6 110üç · Galata ana sokağı
+- `3/kaldirim-sokak/mahalle` 3.6×10.0×0.6 342üç · Mahalle sokağı, toprak
+- `3/kaldirim-sokak/mese` 10.0×10.0×0.4 320üç · Mese, kırık levhalı
+- `3/kaldirim-sokak/yokus` 4.0×10.0×4.2 228üç · Merdivenli yokuş
+- `3/kara-surlari-kapilari/harisios` 60.1×37.3×23.4 (taban -3.0) 7910üç · Harisios Kapısı (Edirnekapı)
+- `3/kara-surlari-kapilari/pege` 60.1×37.3×23.4 (taban -3.0) 7920üç · Pege Kapısı (Silivrikapı)
+- `3/kara-surlari-kapilari/rhegion` 60.1×37.3×23.4 (taban -3.0) 6406üç · Rhegion Kapısı (Mevlanakapı)
+- `3/kara-surlari-kapilari/romanos` 60.1×37.3×23.4 (taban -3.0) 7397üç · Aziz Romanos Kapısı (Topkapı), kuşatmada
+- `3/kara-surlari/dilim` 116.1×84.6×28.4 10221üç · Kara surları, üçlü hat kesiti (116 m)
+- `3/kara-surlari/mesoteikhion` 116.1×84.6×28.4 11610üç · Kara surları, Mesoteikhion, 28 Mayıs 1453
+- `3/kara-surlari/perde` 20.1×4.7×15.2 (taban -3.0) 164üç · İç sur perdesi, 20 m
+- `3/kara-surlari/rampa` 20.1×7.1×15.2 (taban -3.0) 515üç · İç sur perdesi, şehir rampası
+- `3/karaka` 19.0×34.4×29.9 (taban -3.6) 3695üç · Karaka, üç direkli büyük nave (1453)
+- `3/karaka/nave` 15.0×23.4×23.6 (taban -2.9) 3416üç · Nave, ana direk ve mizana (1453)
+- `3/kariye` 27.8×33.3×20.2 14311üç · Kariye (Khora Manastırı kilisesi)
+- `3/kiz-kulesi` 24.2×26.0×17.2 (taban -2.4) 4305üç · Kız Kulesi (Arkla), 1453
+- `3/konstantin-sutunu` 15.8×13.2×38.7 8846üç · Konstantin Sütunu, 1453
+- `3/kontoskalion-limani/agiz-sur` 301.7×90.6×20.5 (taban -2.4) 14824üç · Kontoskalion limanı: surlu dalgakıran ve demir kapılı ağız, 1453
+- `3/kontoskalion-limani/havuz` 315.4×297.0×11.9 (taban -1.5) 12323üç · Kontoskalion limanı: rıhtım, tersane, ambarlar, 1453
+- `3/kucuk-ayasofya` 29.5×39.2×22.9 9567üç · Küçük Ayasofya (Sergios ve Bakkhos)
+- `3/kusatma-kulesi-ve-siper/cali-demeti` 2.6×0.5×0.5 80üç · Çalı demeti
+- `3/kusatma-kulesi-ve-siper/cali-yigini` 3.1×3.3×1.3 1008üç · Çalı demeti yığını
+- `3/kusatma-kulesi-ve-siper/hendek-dolgusu` 13.0×20.0×6.0 (taban -6.0) 1908üç · Doldurulmuş hendek kesimi
+- `3/kusatma-kulesi-ve-siper/kule` 7.7×8.3×12.7 2501üç · Yürüyen kuşatma kulesi
+- `3/kusatma-kulesi-ve-siper/kule-yanik` 11.7×11.6×6.4 1080üç · Yakılmış kuşatma kulesi, 19 Mayıs
+- `3/kusatma-kulesi-ve-siper/mantelet` 1.8×1.4×2.0 72üç · Ayaklı mantelet
+- `3/kusatma-kulesi-ve-siper/mantelet-tekerlekli` 2.2×1.8×2.4 232üç · Tekerlekli mantelet
+- `3/kusatma-kulesi-ve-siper/merdiven-kisa` 0.6×0.1×5.6 110üç · Hücum merdiveni, 5,6 m
+- `3/kusatma-kulesi-ve-siper/merdiven-uzun` 0.7×0.4×11.3 200üç · Hücum merdiveni, 11 m
+- `3/kusatma-kulesi-ve-siper/orgu-siper` 1.8×0.9×1.8 92üç · Dal örgüsü siper
+- `3/kusatma-kulesi-ve-siper/ortulu-yol` 3.0×3.0×2.5 128üç · Örtülü yol modülü, 3 m
+- `3/kusatma-kulesi-ve-siper/savunucu-citi` 4.0×3.5×3.6 671üç · Savunucuların çiti, 4 m modül
+- `3/kusatma-kulesi-ve-siper/sepet` 0.9×0.9×1.3 90üç · Toprak dolu sepet
+- `3/kusatma-kulesi-ve-siper/sepet-siper` 4.6×1.0×1.3 450üç · Sepet siper sırası
+- `3/kusatma-kulesi-ve-siper/siper-hatti` 5.0×4.8×3.2 375üç · Osmanlı siper hattı modülü, 5 m
+- `3/kyriotissa` 22.4×36.4×20.4 9850üç · Theotokos Kyriotissa (Kalenderhane)
+- `3/lips` 29.7×27.4×18.1 14250üç · Lips Manastırı kiliseleri (Fenari İsa)
+- `3/manastir-hucre-blogu/avlu` 40.6×30.5×14.8 8085üç · Manastır avlusu (kilisesiz)
+- `3/manastir-hucre-blogu/kanat` 20.1×8.3×7.5 1648üç · Hücre kanadı (4 hücre, galerili)
+- `3/manastir-hucre-blogu/kule` 4.8×4.8×14.8 1902üç · Manastır kulesi
+- `3/manastir-hucre-blogu/trapeza` 22.5×8.8×7.8 1107üç · Manastır yemekhanesi
+- `3/mangana` 44.0×42.4×24.8 7996üç · Mangana Aziz Georgios Manastırı
+- `3/mokios-sarnici` 204.0×181.0×14.1 (taban -12.4) 6219üç · Mokios Sarnıcı, 1453
+- `3/mouchliotissa` 14.2×17.7×12.2 6036üç · Theotokos Mouchliotissa (Kanlı Kilise)
+- `3/myrelaion` 16.9×21.4×17.4 11114üç · Myrelaion kilisesi (Bodrum Camii)
+- `3/orme-dikilitas` 8.4×8.4×31.9 408üç · Örme Dikilitaş, 1453
+- `3/osmanli-cadiri/asker` 8.3×8.0×4.1 664üç · Asker çadırı
+- `3/osmanli-cadiri/asker-kece` 7.4×7.5×3.4 584üç · Asker çadırı, keçe örtülü alçak
+- `3/osmanli-cadiri/corbaci` 9.4×9.5×5.0 878üç · Çorbacı çadırı
+- `3/osmanli-cadiri/divan` 13.9×13.9×6.1 1306üç · Yuvarlak divan çadırı
+- `3/osmanli-cadiri/otag` 20.6×15.9×6.7 2472üç · Otağ-ı hümayun
+- `3/osmanli-cadiri/sayeban` 10.2×7.1×4.2 538üç · Sayeban, gölgelik
+- `3/osmanli-cadiri/sipahi` 10.8×8.2×4.7 1098üç · Sipahi bey çadırı, iki direkli
+- `3/osmanli-cadiri/zokak` 3.0×1.9×2.8 110üç · Zokak perdesi, 3 m modül
+- `3/osmanli-cadiri/zokak-kapi` 5.3×4.0×3.8 384üç · Zokak kapısı, 4 m
+- `3/osmanli-ordugahi/at-kazigi` 12.1×2.5×0.9 330üç · At bağlama sırası
+- `3/osmanli-ordugahi/erzak` 5.0×2.3×1.2 1581üç · Erzak yığını
+- `3/osmanli-ordugahi/golgelik` 6.2×5.3×2.1 430üç · Keçe gölgelik
+- `3/osmanli-ordugahi/mutfak` 7.3×5.8×2.7 1487üç · Orta mutfağı
+- `3/osmanli-ordugahi/orta` 33.9×36.8×5.3 6000üç · Yeniçeri ortası, çadır halkası
+- `3/osmanli-ordugahi/otag-toplulugu` 60.2×42.1×6.8 14192üç · Otağ topluluğu, zokak içinde
+- `3/osmanli-ordugahi/sancak-kirmizi` 2.4×0.3×6.2 210üç · Düz kırmızı sancak
+- `3/osmanli-ordugahi/sancak-yesil` 2.4×0.3×6.2 210üç · Düz yeşil sancak
+- `3/pammakaristos` 26.7×31.1×16.3 14328üç · Pammakaristos Manastırı kilisesi
+- `3/pantepoptes` 14.0×27.1×17.0 9995üç · Khristos Pantepoptes kilisesi (Eski İmaret)
+- `3/pantokrator` 48.7×39.9×22.8 14637üç · Pantokrator Manastırı kiliseleri
+- `3/parandarya` 18.2×30.6×22.7 (taban -1.9) 3300üç · Parandarya, Osmanlı nakliye gemisi (1453)
+- `3/pege-manastiri` 20.0×28.8×14.4 2424üç · Zoodokhos Pege (Balıklı) manastırı
+- `3/peribleptos` 22.2×31.6×21.1 7902üç · Theotokos Peribleptos (Sulu Manastır)
+- `3/revakli-cadde/bati` 10.0×24.4×3.7 1708üç · Mese batı kolu, bahçe duvarlı toprak yol
+- `3/revakli-cadde/dogu` 22.4×24.2×6.6 2347üç · Mese doğu kesimi, yıkık revak ve dükkânlar
+- `3/rumeli-hisari` 337.5×187.9×89.5 (taban -3.4) 19579üç · Rumeli Hisarı (Boğazkesen)
+- `3/stoudios` 24.3×56.9×18.9 13664üç · Stoudios Manastırı bazilikası
+- `3/sur-dis-sur/gedik` 48.1×12.5×13.1 (taban -3.0) 2531üç · Dış sur, gedik ve stavroma (Mesoteikhion)
+- `3/sur-dis-sur/hilal` 48.1×11.0×15.5 (taban -3.0) 2198üç · Dış sur, hilal kuleli modül
+- `3/sur-dis-sur/kare` 48.1×11.3×15.5 (taban -3.0) 2340üç · Dış sur, kare kuleli modül
+- `3/sur-hendek/bent` 48.1×28.0×9.8 618üç · Hendek, enine bent ve durgun su
+- `3/sur-hendek/dolu` 48.1×28.0×9.8 1218üç · Hendek, kuşatmada doldurulmuş
+- `3/sur-hendek/kuru` 48.1×28.0×9.8 610üç · Hendek, kuru
+- `3/sur-ic-kule/altigen` 14.1×12.2×21.0 (taban -3.0) 1206üç · İç sur kulesi, altıgen
+- `3/sur-ic-kule/kare` 11.4×12.1×21.0 (taban -3.0) 1452üç · İç sur kulesi, kare
+- `3/sur-ic-kule/sekizgen` 12.2×12.2×21.0 (taban -3.0) 1646üç · İç sur kulesi, sekizgen
+- `3/sur-ic-kule/yikik` 16.7×18.4×20.1 (taban -3.0) 848üç · İç sur kulesi, yarılmış
+- `3/sur-ici-bostan/arsa` 40.0×30.0×3.0 1818üç · Harap arsa
+- `3/sur-ici-bostan/bag` 40.1×30.1×1.7 3626üç · Bağ parseli
+- `3/sur-ici-bostan/tahil` 40.0×30.0×1.5 740üç · Tahıl tarlası parseli
+- `3/sur-kapisi/askeri` 28.1×12.9×21.0 (taban -3.0) 1694üç · Askerî kapı modülü
+- `3/sur-kapisi/sivil` 32.4×13.2×21.0 (taban -3.0) 2866üç · Sivil kapı modülü (iki kule arasında)
+- `3/tekfur-sarayi` 26.5×14.5×22.7 8714üç · Tekfur Sarayı (Porfirogennetos Sarayı)
+- `3/theodosius-dikilitasi` 6.2×6.2×25.0 400üç · Theodosius Dikilitaşı, 1453
+- `3/theodosius-forumu` 100.0×60.0×36.1 (taban -0.9) 8406üç · Theodosius Forumu ve sütunu, 1453
+- `3/top-orban/barut-yeri` 5.2×3.7×1.0 1086üç · Barut yeri
+- `3/top-orban/basilika` 3.7×10.3×2.3 3170üç · Orban topu, Basilika
+- `3/top-orban/batarya` 14.0×18.2×4.0 5856üç · Basilika bataryası, kurulu
+- `3/top-orban/buyuk` 3.3×6.5×2.0 1940üç · Büyük bombard
+- `3/top-orban/cemberli` 1.3×2.5×0.7 1332üç · Demir çemberli küçük top
+- `3/top-orban/darbuzen` 2.2×5.8×1.6 2040üç · Darbuzen
+- `3/top-orban/gulle` 0.7×0.7×0.7 96üç · Taş gülle
+- `3/top-orban/gulle-yigini` 4.0×2.7×1.8 1904üç · Taş gülle yığını
+- `3/top-orban/mantelet` 5.0×4.8×3.9 234üç · Top manteleti
+- `3/valens-su-kemeri` 1026.2×80.6×33.3 (taban -3.0) 26897üç · Valens Su Kemeri (Bozdoğan Kemeri)
+- `3/venedik-kadirgasi` 18.9×42.7×29.4 (taban -2.0) 3989üç · Venedik büyük ticaret kadırgası (1453)
+- `3/venedik-kadirgasi/hafif` 18.6×39.9×25.1 (taban -1.5) 3842üç · Venedik hafif kadırgası (1453)
+- `3/yilanli-sutun` 2.9×2.7×9.0 10376üç · Yılanlı Sütun, 1453
+- `4/ahsap-konak` 17.9×14.3×13.4 (taban -0.4) 1475üç · Ahşap konak, taş zeminli, üç yana çıkmalı, 1890
+- `4/ahsap-konak-kosk` 15.1×15.1×13.9 (taban -0.4) 1401üç · Bahçeli köşk, cihannümalı, 1890
+- `4/ahsap-sira-ev` 6.0×9.8×9.0 1137üç · Ahşap sıra ev, iki katlı cumbalı, 1890
+- `4/ahsap-sira-ev-asi` 7.5×10.8×12.3 1424üç · Ahşap sıra ev, aşı boyalı çift cumbalı, 1890
+- `4/ahsap-sira-ev-balkonlu` 6.0×10.6×13.1 1345üç · Ahşap sıra ev, krem boyalı, cumba üstü balkonlu, 1890
+- `4/ahsap-sira-ev-bindirmeli` 5.5×9.7×9.1 1166üç · Ahşap sıra ev, bindirmeli iki katlı, 1890
+- `4/ahsap-sira-ev-dukkanli` 6.0×9.2×9.1 1458üç · Ahşap sıra ev, zemini dükkânlı, 1890
+- `4/ahsap-sira-ev-kose` 8.4×9.9×9.2 1312üç · Ahşap köşe evi, pahlı köşe cumbalı, 1890
+- `4/ahsap-sira-ev-tek-kat` 5.0×8.1×5.8 1023üç · Ahşap sıra ev, tek katlı, 1890
+- `4/ahsap-sira-ev-uc-kat` 6.5×10.9×12.2 1203üç · Ahşap sıra ev, üç katlı geniş cumbalı, 1890
+- `4/ahsap-sira-ev-yangin-duvari` 0.5×9.8×8.5 48üç · Yangın duvarı modülü, 1890
+- `4/alinlik-sove-1890` 5.4×0.2×2.4 248üç · Pencere alınlığı ve sövesi
+- `4/anadolu-hisari` 113.3×93.1×34.5 (taban -2.8) 9421üç · Anadolu Hisarı, 1890
+- `4/araba-ve-hayvanlar-hasir-kasali` 1.5×5.9×2.2 1005üç · Hasır kasalı öküz arabası, 1890
+- `4/araba-ve-hayvanlar-kagni` 1.7×4.8×1.4 1444üç · Kağnı, 1890
+- `4/araba-ve-hayvanlar-manda-arabasi` 1.5×5.9×1.7 1811üç · Manda arabası, 1890
+- `4/arap-camii` 38.1×54.9×38.3 11786üç · Arap Camii, 1890
+- `4/atli-tramvay` 2.1×7.7×3.0 1782üç · Atlı tramvay arabası (kapalı tip), 1890
+- `4/atli-tramvay-ray` 2.6×20.0×0.2 218üç · Atlı tramvay rayı, tek hat düz modül, 1890
+- `4/atli-tramvay-ray-cift` 5.2×20.0×0.2 404üç · Atlı tramvay rayı, çift hat, 1890
+- `4/atli-tramvay-ray-kavis` 7.5×13.7×0.2 322üç · Atlı tramvay rayı, 45° kavis, 1890
+- `4/atli-tramvay-ray-makas` 5.2×20.0×0.2 561üç · Atlı tramvay makası, tek hattan çift hatta, 1890
+- `4/atli-tramvay-yazlik` 2.4×7.2×2.8 1322üç · Atlı tramvay arabası (yazlık açık tip), 1890
+- `4/aya-irini` 37.9×96.5×39.4 13147üç · Aya İrini (silah müzesi), 1890
+- `4/ayasofya` 112.2×119.4×62.3 34384üç · Ayasofya Camii, 1890
+- `4/ayasofya-imaret` 109.6×19.6×15.5 (taban -2.0) 7227üç · Ayasofya imareti ve medresesi, 1890
+- `4/ayasofya-kulliye` 68.7×55.8×14.7 (taban -1.5) 9241üç · Ayasofya batı avlusu, 1890
+- `4/ayasofya-turbeler` 42.6×65.3×24.0 (taban -2.0) 14930üç · Ayasofya türbeleri, 1890
+- `4/babiali` 133.5×33.7×23.5 (taban -1.5) 14941üç · Babıali, 1890
+- `4/babiali-pasa-kapisi` 30.0×7.8×15.9 (taban -1.0) 2982üç · Babıali Paşa Kapısı, 1890
+- `4/baca-1890` 3.9×0.6×2.4 (taban -0.4) 126üç · Bacalar
+- `4/balat-ahrida-sinagogu` 24.0×22.9×10.5 (taban -1.5) 3127üç · Ahrida Sinagogu (Balat), 1890
+- `4/balkon-konak-1890` 4.6×1.9×4.4 (taban -1.1) 354üç · Konak balkonu
+- `4/bedesten-ic/cevahir` 48.7×32.9×12.3 (taban -0.6) 14641üç · Cevahir (İç) Bedesteni, içi, 1890
+- `4/bedesten-ic/sandal` 40.6×32.5×11.1 (taban -0.6) 13145üç · Sandal Bedesteni, içi, 1890
+- `4/beyazit-camii` 98.7×87.5×56.1 (taban -3.0) 23477üç · Beyazıt Camii, 1890
+- `4/beyazit-kulesi` 13.3×14.5×87.0 (taban -2.0) 10268üç · Beyazıt (Serasker) Kulesi, 1890
+- `4/beylerbeyi-sarayi` 69.8×45.5×20.9 13996üç · Beylerbeyi Sarayı, 1890
+- `4/beylerbeyi-sarayi-deniz-kosku` 20.1×7.8×11.8 5258üç · Beylerbeyi deniz köşkü, 1890
+- `4/beylerbeyi-sarayi-rihtim-duvari` 12.0×9.3×7.5 (taban -4.0) 268üç · Beylerbeyi rıhtım duvarı modülü, 1890
+- `4/beylerbeyi-sarayi-rihtim-kapisi` 7.4×3.2×9.3 2062üç · Beylerbeyi rıhtım kapısı, 1890
+- `4/bogaz-koyleri-beykoz-kasri` 26.7×40.6×17.1 (taban -0.6) 13298üç · Beykoz Kasrı, 1890
+- `4/bogaz-koyleri-dalyan` 7.0×4.2×12.1 (taban -5.0) 1646üç · Boğaz dalyanı, gözcü kulübeleri, 1890
+- `4/bogaz-koyleri-robert-kolej` 47.0×55.5×27.3 (taban -1.2) 11133üç · Robert Kolej, Hamlin Hall, 1890
+- `4/bogaz-yazlik-elcilikleri-alman` 25.6×20.7×22.7 3883üç · Alman elçiliği yazlığı, Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-alman-ikinci` 17.3×17.9×15.7 2809üç · Alman elçiliği yazlığı ikinci köşkü, Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-alman-kapi` 17.4×4.7×6.0 1430üç · Alman elçiliği yazlığı rıhtım kapısı, Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-fransiz` 46.4×18.8×15.4 4478üç · Fransız elçiliği yazlığı (İpsilanti yalısı), Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-ingiliz` 42.8×32.6×21.0 7174üç · İngiliz elçiliği yazlığı, Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-italyan` 32.1×16.6×16.0 2865üç · İtalyan elçiliği yazlığı, Tarabya, 1890
+- `4/bogaz-yazlik-elcilikleri-rus` 44.7×24.7×15.3 7986üç · Rus elçiliği yazlığı, Büyükdere, 1890
+- `4/cadde-i-kebir` 12.5×20.0×3.8 (taban -0.3) 758üç · Cadde-i Kebir sokak kesiti, 1890
+- `4/carsi-dukkan/attar` 2.8×2.0×3.5 2813üç · Kapalıçarşı dükkânı, attar: çekmeceli dolap, kavanoz, çuval, terazi
+- `4/carsi-dukkan/bakirci` 2.8×2.0×3.5 2979üç · Kapalıçarşı dükkânı, bakırcı: asılı siniler, güğüm, mangal
+- `4/carsi-dukkan/bakirci-2` 2.8×2.0×3.5 2837üç · Kapalıçarşı dükkânı, bakırcı: yere yayılmış kazan ve mangal
+- `4/carsi-dukkan/camci-kandil` 2.8×2.0×3.5 2897üç · Kapalıçarşı dükkânı, camcı ve kandilci
+- `4/carsi-dukkan/dolap-bez` 2.8×0.9×3.5 1778üç · Kapalıçarşı dükkânı, sığ dolap, bezci
+- `4/carsi-dukkan/dolap-terlik` 2.8×0.9×3.5 2124üç · Kapalıçarşı dükkânı, sığ dolap, terlikçi
+- `4/carsi-dukkan/fesci` 2.8×2.0×3.5 2442üç · Kapalıçarşı dükkânı, fesçi: kalıplar ve iç içe fesler
+- `4/carsi-dukkan/halici` 2.8×2.1×3.5 1000üç · Kapalıçarşı dükkânı, halıcı: asılı ve rulo halılar
+- `4/carsi-dukkan/halici-2` 2.8×2.0×3.5 1268üç · Kapalıçarşı dükkânı, halıcı: istiflenmiş halılar
+- `4/carsi-dukkan/kapali-a` 2.8×0.6×3.5 420üç · Kapalıçarşı dükkânı, kapalı: dört tablalı kanat, kol demiri
+- `4/carsi-dukkan/kapali-b` 2.8×0.6×3.5 324üç · Kapalıçarşı dükkânı, kapalı: yatay iki kapak
+- `4/carsi-dukkan/kumasci` 2.8×2.0×3.5 1988üç · Kapalıçarşı dükkânı, kumaşçı: raf raf top kumaş, tezgâhta rulolar
+- `4/carsi-dukkan/kumasci-2` 2.8×2.0×3.5 1648üç · Kapalıçarşı dükkânı, kumaşçı: sedirli, köşeye dayalı toplar, asılı bezler
+- `4/carsi-dukkan/kuyumcu` 2.8×2.0×3.5 2471üç · Kapalıçarşı dükkânı, kuyumcu: alçak camlı dolap, çekmeceler, terazi
+- `4/carsi-dukkan/sahaf` 2.8×2.0×3.5 2454üç · Kapalıçarşı dükkânı, sahaf: yatık istiflenmiş yazmalar, rahle
+- `4/carsi-dukkan/terlikci` 2.8×2.0×3.5 2033üç · Kapalıçarşı dükkânı, terlikçi: beş sıra raf, iple dizili çiftler
+- `4/carsi-dukkan/terlikci-2` 2.8×2.0×3.5 1997üç · Kapalıçarşı dükkânı, terlikçi, aşı boyalı
+- `4/carsi-dukkan/yorganci` 2.8×2.0×3.5 1014üç · Kapalıçarşı dükkânı, yorgancı: atlas yorgan istifi, hallaç yayı
+- `4/cerrahpasa-camii` 39.3×38.6×45.7 (taban -3.0) 10058üç · Cerrahpaşa Camii, 1890
+- `4/cesme-sebil` 4.0×1.9×4.1 410üç · Mahalle duvar çeşmesi, klasik, 1890
+- `4/cesme-sebil-ampir` 3.1×1.5×4.3 531üç · Mahalle duvar çeşmesi, ampir, 1890
+- `4/cesme-sebil-sebil` 10.2×4.5×7.7 1448üç · Köşe sebili, 1890
+- `4/cibali-tutun-fabrikasi` 121.4×52.6×22.9 (taban -3.0) 13288üç · Cibali Tütün Fabrikası (Reji), 1890
+- `4/cihannuma-1890` 4.3×4.3×4.3 (taban -0.6) 205üç · Cihannüma
+- `4/ciragan-sarayi` 125.1×47.1×23.8 26890üç · Çırağan Sarayı, 1890
+- `4/ciragan-sarayi-bahce-duvari` 12.3×1.4×4.5 332üç · Çırağan bahçe duvarı modülü, 1890
+- `4/ciragan-sarayi-bahce-kapisi` 9.0×6.0×12.0 2120üç · Çırağan bahçe kapısı, 1890
+- `4/cite-de-pera` 29.1×45.4×16.6 (taban -0.6) 10506üç · Cité de Péra (Hristaki Pasajı), 1890
+- `4/cumba-dar-1890` 2.9×1.4×4.5 (taban -1.0) 320üç · Dar cumba
+- `4/cumba-demir-konsollu` 3.2×1.1×4.3 (taban -0.9) 358üç · Demir konsollu kâgir cumba
+- `4/cumba-genis-1890` 3.9×1.4×4.5 (taban -1.0) 388üç · Geniş cumba
+- `4/cumba-konak-1890` 4.5×1.1×4.0 (taban -0.9) 314üç · Konak çıkması
+- `4/cumle-kapisi-apartman` 2.2×0.4×4.2 256üç · Apartman cümle kapısı
+- `4/cumle-kapisi-konak` 2.6×1.8×3.4 176üç · Konak cümle kapısı
+- `4/demir-balkon-1890` 2.4×0.8×1.6 (taban -0.6) 428üç · Demir balkon
+- `4/demiryolu-hat` 4.6×10.0×0.5 240üç · Demiryolu hattı, 10 m, 1890
+- `4/deniz-kapisi-yali` 3.1×0.4×2.4 116üç · Yalı deniz kapısı
+- `4/deniz-surlari/demiryolu-gecidi` 49.5×31.1×12.7 (taban -1.5) 1530üç · Marmara suru 1890, demiryolu geçidi, 48 m
+- `4/deniz-surlari/halic-parca` 48.0×18.5×13.7 (taban -2.6) 1217üç · Haliç suru 1890, yıkımdan kalan parça, 48 m
+- `4/deniz-surlari/marmara-gocuk` 50.9×15.6×11.8 (taban -1.6) 1499üç · Marmara suru 1890, göçmüş ve alçalmış modül, 48 m
+- `4/deniz-surlari/marmara-kule` 50.5×15.1×16.1 (taban -1.5) 1900üç · Marmara suru 1890, harap kuleli modül, 48 m
+- `4/deniz-surlari/mermer-kule` 62.4×30.8×27.0 (taban -1.5) 3668üç · Mermer Kule ve küçük kale, 1890
+- `4/divanhane` 63.1×53.8×22.8 (taban -1.5) 34431üç · Divanhane (Bahriye Nezareti), 1890
+- `4/dolmabahce-camii` 41.7×37.9×45.3 (taban -3.0) 12583üç · Dolmabahçe (Bezm-i Âlem Valide Sultan) Camii, 1890
+- `4/dolmabahce-sarayi` 382.9×147.8×36.0 39902üç · Dolmabahçe Sarayı, 1890
+- `4/dolmabahce-sarayi-deniz-kapisi` 14.5×10.8×14.4 (taban -4.0) 1721üç · Dolmabahçe deniz kapısı, 1890
+- `4/dolmabahce-sarayi-hazine-kapisi` 29.3×8.3×18.3 5078üç · Dolmabahçe Hazine Kapısı, 1890
+- `4/dolmabahce-sarayi-rihtim` 14.5×9.1×10.5 (taban -4.0) 832üç · Dolmabahçe rıhtım modülü, 1890
+- `4/dolmabahce-sarayi-saltanat-kapisi` 61.7×15.8×18.3 10920üç · Dolmabahçe Saltanat Kapısı, 1890
+- `4/dukkan-sirasi` 9.0×6.0×5.3 2331üç · Dükkân sırası, kepenkler açık, 1890
+- `4/dukkan-sirasi-kapali` 9.0×5.7×5.3 948üç · Dükkân sırası, kepenkler kapalı, 1890
+- `4/dukkan-sirasi-odali` 9.0×7.0×8.6 2340üç · Dükkân sırası, üstü odalı, 1890
+- `4/dukkan7-bakkal` 4.8×9.0×8.8 2383üç · Bakkal dükkânı, üstü ev, 1890
+- `4/dukkan7-berber` 3.8×8.3×8.7 1635üç · Berber dükkânı, üstü cumbalı ev, 1890
+- `4/dukkan7-firin` 5.6×9.7×9.3 2333üç · Fırın, odunlu, üstü ahşap kat, 1890
+- `4/dukkan7-kahve` 6.0×9.7×6.3 2000üç · Mahalle kahvesi, çardaklı, 1890
+- `4/dukkan7-kitapci` 3.6×6.8×4.7 2250üç · Sahaf dükkânı, 1890
+- `4/dukkan7-manav-kose` 6.7×8.6×8.8 5615üç · Manav, köşe dükkânı, 1890
+- `4/dukkan7-nalbur-bakir` 4.4×8.1×6.5 2247üç · Bakırcı ve nalbur dükkânı, 1890
+- `4/ev7-avlu` 9.0×11.9×6.1 1407üç · Bahçe duvarlı, avlulu alçak ev, 1890
+- `4/ev7-bordo` 6.0×10.1×9.0 1460üç · Çıplak ahşap ev, bordo cumbalı, altı dükkân, 1890
+- `4/ev7-dar` 4.5×10.7×11.8 1319üç · Dar cepheli üç katlı ahşap ev, 1890
+- `4/ev7-hardal` 7.0×10.2×9.2 1284üç · Hardal badanalı sıvalı ev, 1890
+- `4/ev7-iki-cumba` 8.0×10.7×9.8 1480üç · Çift cumbalı aşı boyalı ev, 1890
+- `4/ev7-kagir-dar` 4.8×11.2×13.7 1649üç · Dar kâgir ev, üç katlı, tuğla ve sıva, 1890
+- `4/ev7-kirma` 8.3×9.4×9.3 1434üç · Köşe evi, kırma çatılı, iki cepheli, 1890
+- `4/ev7-tas-zemin` 6.5×10.4×9.1 1199üç · Taş zeminli ev, ahşap çıkmalı, 1890
+- `4/ev7-yamac` 6.5×9.8×10.6 1471üç · Yamaç evi, yüksek taş bodrumlu, 1890
+- `4/ev7-yoksul` 5.5×7.7×4.7 1388üç · Yoksul evi, tek katlı, yamalı, 1890
+- `4/eyup-sultan-camii` 43.1×79.1×52.2 (taban -3.0) 14992üç · Eyüp Sultan Camii ve Türbesi, 1890
+- `4/fatih-camii` 62.7×97.4×74.0 (taban -3.0) 25067üç · Fatih Camii (1771), 1890
+- `4/fayton-ve-arabalar` 1.6×5.4×2.2 856üç · Kira faytonu, 1890
+- `4/fayton-ve-arabalar-kupa` 1.7×5.1×2.2 776üç · Kupa arabası, 1890
+- `4/fayton-ve-arabalar-talika` 1.7×5.1×2.3 692üç · Talika (örtülü gezinti arabası), 1890
+- `4/fayton-ve-arabalar-yuk` 4.1×5.1×2.0 1415üç · Yük arabası ve el arabası, 1890
+- `4/fener-rum-patrikhanesi` 56.3×51.1×16.6 (taban -1.0) 10419üç · Fener Rum Patrikhanesi ve Aya Yorgi, 1890
+- `4/galata-koprusu` 31.3×480.0×12.0 (taban -2.0) 25595üç · Galata Köprüsü (1875), 1890
+- `4/galata-kulesi` 17.8×18.9×71.3 (taban -3.0) 12864üç · Galata Kulesi, 1890
+- `4/galatasaray-mektebi` 84.8×99.2×20.8 (taban -1.0) 10767üç · Galatasaray Mekteb-i Sultanisi, 1890
+- `4/galatasaray-mektebi-kapi` 22.8×2.6×9.4 (taban -0.8) 1976üç · Galatasaray Mekteb-i Sultanisi büyük kapısı, 1890
+- `4/gaz-lambasi` 0.7×0.5×3.5 271üç · Gaz lambası direği, 1890
+- `4/gaz-lambasi-duvar` 0.5×1.0×1.2 (taban -0.3) 135üç · Duvar feneri (kollu gaz lambası), 1890
+- `4/gemiler-brik` 12.2×34.9×27.1 (taban -3.1) 2818üç · Brik, demirde (yelkenleri sarılı), 1890
+- `4/gemiler-brik-yelkenli` 12.2×34.9×27.1 (taban -3.1) 2558üç · Brik, yelken açık, 1890
+- `4/gemiler-cektirme` 5.7×25.7×22.1 (taban -1.9) 1624üç · Çektirme, demirde, 1890
+- `4/gemiler-idare-i-mahsusa` 10.7×55.0×16.0 (taban -1.7) 2384üç · İdare-i Mahsusa yandan çarklı yolcu vapuru (Kadıköy tipi), 1890
+- `4/gemiler-posta` 12.0×92.7×33.6 (taban -4.8) 2872üç · Yabancı posta ve yolcu vapuru, 1890
+- `4/gemiler-romorkor` 5.0×18.3×9.4 (taban -1.8) 1837üç · Liman römorkörü, 1890
+- `4/gemiler-salapurya` 5.1×22.1×17.4 (taban -1.6) 2039üç · Salapurya, yelken açık, kereste yüklü, 1890
+- `4/gemiler-salapurya-demirli` 5.1×22.1×16.8 (taban -1.6) 2367üç · Salapurya, bağlı, sebze yüklü, 1890
+- `4/gemiler-yat` 14.2×87.7×31.9 (taban -3.6) 3406üç · Saray yatı (İstanbul yatı tipi), 1890
+- `4/gemiler-yuk` 10.1×70.0×27.1 (taban -3.4) 3146üç · Buharlı yük gemisi, 1890
+- `4/gemiler-zirhli` 20.7×95.6×46.6 (taban -7.2) 3147üç · Zırhlı firkateyn, demirde (Hamidiye tipi), 1890
+- `4/gotlar-sutunu` 4.6×4.6×18.5 3242üç · Gotlar Sütunu, 1890
+- `4/halic-zinciri` 5.2×5.7×3.1 14122üç · Haliç zinciri, müze parçası (Aya İrini avlusu), 1890
+- `4/hamam` 12.3×26.3×11.2 (taban -0.4) 1939üç · Mahalle hamamı, 1890
+- `4/han` 40.4×36.7×10.8 (taban -0.4) 3955üç · Tek avlulu han, 1890
+- `4/harbiye-nezareti` 124.8×58.9×20.8 14986üç · Harbiye Nezareti (Seraskerlik), 1890
+- `4/harbiye-nezareti-kapisi` 32.4×17.6×20.0 13434üç · Seraskerlik Kapısı, 1890
+- `4/harbiye-nezareti-kosku` 23.5×26.9×12.1 7639üç · Seraskerlik kapı köşkü, 1890
+- `4/haseki-kadin-hastanesi` 43.4×20.3×15.8 (taban -2.0) 12452üç · Haseki Kadın Hastanesi, ana giriş, 1890
+- `4/haydarpasa-eski-istasyon` 116.0×37.1×21.6 6423üç · Haydarpaşa İstasyonu (1872), 1890
+- `4/hipodrom/dikilitas` 33.0×33.0×26.3 (taban -3.0) 828üç · Dikilitaş (Theodosius) 1890
+- `4/hipodrom/meydan` 33.0×114.0×33.6 (taban -3.6) 8574üç · At Meydanı 1890, üç anıt yerinde
+- `4/hipodrom/orme-dikilitas` 33.0×33.0×33.0 (taban -3.0) 1108üç · Örme Dikilitaş 1890
+- `4/hipodrom/yilanli-sutun` 33.0×33.0×6.4 (taban -3.6) 6638üç · Yılanlı Sütun 1890, başsız
+- `4/hirka-i-serif-camii` 35.1×42.4×36.0 (taban -4.0) 9204üç · Hırka-i Şerif Camii, 1890
+- `4/iskele` 10.0×27.3×9.1 (taban -2.2) 1984üç · Vapur iskelesi (Boğaz köyü), 1890
+- `4/iskele-kayik` 7.1×7.6×3.7 (taban -2.0) 284üç · Kayık iskelesi, 1890
+- `4/itfaiye-alet-arabasi` 1.5×7.4×1.9 1482üç · İtfaiye alet arabası, 1890
+- `4/itfaiye-buharli-tulumba` 1.7×5.9×2.4 2318üç · İtfaiye buharlı tulumbası, 1890
+- `4/itfaiye-cift-tulumba` 1.5×6.6×1.9 2036üç · İtfaiye çift el tulumbası arabası, 1890
+- `4/itfaiye-el-tulumbasi` 1.5×6.6×1.9 1632üç · İtfaiye büyük el tulumbası arabası, 1890
+- `4/itfaiye-kislasi` 76.7×15.2×26.9 11362üç · Taksim İtfaiye Kışlası ön yapısı, 1890
+- `4/kadikoy-moda-fenerbahce-feneri` 19.6×9.4×23.1 (taban -2.0) 4267üç · Fenerbahçe Feneri (1857), 1890
+- `4/kadikoy-moda-muhurdar-kosku` 17.2×18.4×18.0 (taban -2.0) 7372üç · Mühürdar'da ahşap köşk (Kadıköy), 1890
+- `4/kadikoy-moda-ozel-okul` 30.2×21.3×18.9 (taban -1.5) 4646üç · Kadıköy özel okulu (birinci bölüm), 1890
+- `4/kagir-apartman` 9.1×15.3×19.9 1488üç · Pera apartmanı, dükkânlı, demir konsollu cumbalı, 1890
+- `4/kagir-apartman-is-hani` 12.1×16.4×19.6 1242üç · Galata iş hanı, 1890
+- `4/kagir-sira-ev` 6.5×12.4×14.2 1434üç · Sıvalı kâgir sıra ev, 1890
+- `4/kagir-sira-ev-fener` 7.0×11.4×13.9 1492üç · Fener evi, taş konsollu, demir kepenkli, 1890
+- `4/kahvehane` 9.1×9.7×6.3 1392üç · Mahalle kahvehanesi, 1890
+- `4/kahvehane-onu` 6.0×2.3×3.4 300üç · Kahvehane önü
+- `4/kaldirim-sokak` 4.0×10.0×0.3 (taban -0.3) 128üç · Mahalle sokağı zemini, 1890
+- `4/kaldirim-sokak-izgara` 8.0×10.0×0.3 (taban -0.3) 112üç · Izgara sokak zemini (yangın sonrası parsel), 1890
+- `4/kaldirim-sokak-toprak` 3.5×10.0×0.5 (taban -0.3) 158üç · Kaldırımsız mahalle sokağı zemini, 1890
+- `4/kaldirim-sokak-yokus` 4.0×10.0×3.7 (taban -0.3) 182üç · Merdivenli yokuş, 1890
+- `4/kalyoncu-kislasi` 85.0×67.0×18.4 (taban -2.5) 24601üç · Kalyoncu Kışlası, 1890
+- `4/kapalicarsi` 374.3×281.4×25.3 (taban -7.9) 39418üç · Kapalıçarşı, 1890 (1894 depreminden önce)
+- `4/kapalicarsi-ic/a` 74.3×57.4×9.1 16401üç · Kapalıçarşı içi, küme a, 1890
+- `4/kapalicarsi-ic/a-2` 67.5×52.7×8.6 17049üç · Kapalıçarşı içi, küme a-2, 1890
+- `4/kapalicarsi-ic/ana` 133.5×35.6×11.5 15976üç · Kapalıçarşı içi, küme ana, 1890
+- `4/kapalicarsi-ic/ana-2` 142.3×26.0×12.3 (taban -0.6) 14507üç · Kapalıçarşı içi, küme ana-2, 1890
+- `4/kapalicarsi-ic/ana-3` 82.1×135.4×13.5 (taban -0.7) 18348üç · Kapalıçarşı içi, küme ana-3, 1890
+- `4/kapalicarsi-ic/ana-4` 54.5×132.2×12.3 (taban -3.2) 9493üç · Kapalıçarşı içi, küme ana-4, 1890
+- `4/kapalicarsi-ic/ana-5` 72.2×95.3×13.4 (taban -3.5) 9633üç · Kapalıçarşı içi, küme ana-5, 1890
+- `4/kapalicarsi-ic/b` 71.3×52.6×8.7 12650üç · Kapalıçarşı içi, küme b, 1890
+- `4/kapalicarsi-ic/c` 53.8×76.0×8.9 (taban -2.6) 13207üç · Kapalıçarşı içi, küme c, 1890
+- `4/kapalicarsi-ic/c-2` 53.4×70.1×8.9 (taban -2.0) 12892üç · Kapalıçarşı içi, küme c-2, 1890
+- `4/kapalicarsi-ic/c-3` 32.1×58.8×8.2 (taban -0.9) 10810üç · Kapalıçarşı içi, küme c-3, 1890
+- `4/kapalicarsi-ic/d` 61.0×53.3×8.6 (taban -2.8) 13549üç · Kapalıçarşı içi, küme d, 1890
+- `4/kapalicarsi-ic/d-2` 48.2×51.4×8.5 (taban -1.3) 10651üç · Kapalıçarşı içi, küme d-2, 1890
+- `4/kapalicarsi-ic/f` 67.0×49.0×8.5 15265üç · Kapalıçarşı içi, küme f, 1890
+- `4/kapalicarsi-ic/g` 31.4×59.6×8.7 9317üç · Kapalıçarşı içi, küme g, 1890
+- `4/kapalicarsi-ic/g-2` 55.3×58.2×9.0 11569üç · Kapalıçarşı içi, küme g-2, 1890
+- `4/kapalicarsi-ic/h` 71.7×42.4×8.7 10199üç · Kapalıçarşı içi, küme h, 1890
+- `4/kapalicarsi-ic/k` 38.4×20.1×7.7 3683üç · Kapalıçarşı içi, küme k, 1890
+- `4/kapi-ahsap-1890` 1.5×0.5×3.0 70üç · Ahşap ev kapısı
+- `4/kapi-kagir-1890` 1.7×0.3×2.9 138üç · Kâgir ev kapısı
+- `4/kara-surlari/dis-kuleli` 48.0×17.0×14.3 (taban -3.0) 1468üç · Kara surları 1890, dış sur ve küçük kule, 48 m
+- `4/kara-surlari/dis-yikik` 48.3×17.0×11.7 (taban -3.0) 985üç · Kara surları 1890, çökmüş dış sur, 48 m
+- `4/kara-surlari/hendek-bostan` 49.0×30.2×7.4 (taban -1.5) 658üç · Kara surları 1890, bostan olmuş hendek, 48 m
+- `4/kara-surlari/ic-dortgen` 48.6×24.7×21.2 (taban -3.0) 1492üç · Kara surları 1890, dörtgen kuleli iç sur, 48 m
+- `4/kara-surlari/ic-gedik` 48.1×25.5×15.3 (taban -3.0) 1012üç · Kara surları 1890, iç surda gedik, 48 m
+- `4/kara-surlari/ic-sekizgen` 48.0×24.7×20.8 (taban -3.0) 1458üç · Kara surları 1890, sekizgen kuleli iç sur, 48 m
+- `4/kara-surlari/ic-yarik` 48.0×24.7×20.9 (taban -3.0) 1361üç · Kara surları 1890, yarılmış kuleli iç sur, 48 m
+- `4/karacaahmet-acik-turbe` 4.3×4.3×6.2 2028üç · Karacaahmet demir kafesli açık türbe, 1890
+- `4/karakol` 14.0×12.1×11.2 3350üç · Mahalle karakolu, 1890
+- `4/kariye` 27.8×33.3×27.1 14707üç · Kariye Camii, 1890
+- `4/kayik` 6.6×7.9×1.4 432üç · Piyade kayığı, tek çifte, 1890
+- `4/kayik-cifte` 7.1×9.4×1.6 (taban -0.3) 546üç · İki çifte piyade kayığı, 1890
+- `4/kayik-mavna` 4.7×15.8×2.6 (taban -0.8) 984üç · Yük mavnası, 1890
+- `4/kayik-pazar` 9.3×12.7×2.7 (taban -0.6) 861üç · Pazar kayığı, 1890
+- `4/kayik-perame` 2.9×11.5×6.8 (taban -0.7) 1139üç · Pereme, yelkenli yolcu ve yük kayığı, 1890
+- `4/kayikhane` 6.3×13.1×7.1 (taban -2.0) 438üç · Kayıkhane (ayrı barınak), 1890
+- `4/kilic-ali-pasa-camii` 49.9×51.2×46.7 (taban -3.0) 12628üç · Kılıç Ali Paşa Camii, 1890
+- `4/kiz-kulesi` 40.4×36.9×40.9 (taban -3.0) 4567üç · Kız Kulesi, 1890
+- `4/konstantin-sutunu` 9.2×8.7×33.8 (taban -0.7) 6398üç · Çemberlitaş (Konstantin Sütunu), 1890
+- `4/kubbeli-cami` 16.2×18.4×33.4 (taban -2.5) 3581üç · Kubbeli semt camii (tip), 1890
+- `4/kucuk-ayasofya` 31.5×59.4×28.9 (taban -0.4) 9329üç · Küçük Ayasofya Camii, 1890
+- `4/kucuksu-kasri` 32.2×18.4×16.8 10905üç · Küçüksu Kasrı, 1890
+- `4/kucuksu-kasri-kapi-ve-parmaklik` 24.7×2.3×8.0 3644üç · Küçüksu bahçe kapısı ve parmaklığı, 1890
+- `4/kuleli-kislasi` 120.2×151.6×26.7 14752üç · Kuleli Askerî İdadisi, 1890
+- `4/laleli-camii` 37.4×57.9×47.0 (taban -3.0) 21703üç · Laleli Camii, 1890
+- `4/mahalle-kilisesi` 19.8×30.6×15.7 (taban -1.0) 3029üç · Mahalle kilisesi (tip), 1890
+- `4/mahalle-mescidi` 17.5×15.6×20.5 (taban -0.4) 2810üç · Mahalle mescidi, ahşap çatılı, 1890
+- `4/mahmut-pasa-camii` 35.7×44.3×38.0 (taban -3.0) 9888üç · Mahmut Paşa Camii, 1890
+- `4/medrese` 29.6×29.3×14.0 (taban -2.2) 7184üç · Medrese (tip), 1890
+- `4/medrese-kucuk` 23.2×19.6×13.1 (taban -2.2) 5500üç · Küçük medrese (tip), 1890
+- `4/megali-scholi` 75.0×50.7×51.0 (taban -12.0) 37214üç · Megali Scholi (Fener Rum mektebi), 1890
+- `4/mezarlik-ada` 10.0×8.1×2.1 (taban -0.4) 1948üç · Mezarlık parçası (şahideler ve hazire duvarı), 1890
+- `4/mezarlik-taslari` 11.7×2.1×2.4 1446üç · Osmanlı mezar taşı takımı, 1890
+- `4/mihrimah-sultan-camii-edirnekapi` 56.8×71.2×58.8 (taban -3.0) 18552üç · Mihrimah Sultan Camii (Edirnekapı), 1890
+- `4/mihrimah-sultan-camii-uskudar` 51.9×43.5×41.5 (taban -2.5) 8826üç · Mihrimah Sultan (İskele) Camii, Üsküdar, 1890
+- `4/misir-carsisi` 153.4×101.4×19.2 (taban -1.5) 14982üç · Mısır Çarşısı, 1890
+- `4/nuruosmaniye-camii` 67.2×78.3×65.8 (taban -3.0) 25356üç · Nuruosmaniye Camii, 1890
+- `4/nusretiye-camii` 45.2×45.4×56.1 (taban -2.5) 14968üç · Nusretiye Camii, 1890
+- `4/ortakoy-camii` 43.2×38.7×42.6 (taban -3.0) 14688üç · Ortaköy (Büyük Mecidiye) Camii, 1890
+- `4/pammakaristos` 27.2×36.7×27.1 14941üç · Fethiye Camii (Pammakaristos), 1890
+- `4/pantokrator` 48.7×49.9×35.8 14988üç · Zeyrek Camii (Pantokrator), 1890
+- `4/payanda-1890` 1.8×1.1×1.4 (taban -1.3) 180üç · Payandalar
+- `4/pera-elcilikleri-almanya` 64.6×37.7×24.5 (taban -1.0) 9588üç · Alman elçiliği (Ayaspaşa), 1890
+- `4/pera-elcilikleri-fransa` 61.4×28.5×22.8 (taban -1.0) 6504üç · Fransız elçiliği (Palais de France), 1890
+- `4/pera-elcilikleri-hollanda` 35.3×22.8×18.9 (taban -1.0) 5277üç · Hollanda elçiliği (Palais de Hollande), 1890
+- `4/pera-elcilikleri-ingiltere` 55.9×56.6×24.7 (taban -1.0) 7643üç · İngiliz elçiliği (Pera House), 1890
+- `4/pera-elcilikleri-isvec` 31.3×23.6×20.8 (taban -1.0) 3310üç · İsveç-Norveç elçiliği (Palais de Suède), 1890
+- `4/pera-elcilikleri-rusya` 69.4×27.4×22.1 (taban -1.0) 7231üç · Rus elçiliği, 1890
+- `4/pertevniyal-valide-camii` 32.6×43.4×34.4 (taban -2.5) 14952üç · Pertevniyal Valide Sultan Camii, 1890
+- `4/rihtim-duz` 12.0×4.1×2.9 (taban -2.2) 284üç · Düz rıhtım parçası, 12 m, 1890
+- `4/rihtim-merdiveni` 3.0×1.8×2.2 (taban -1.6) 192üç · Rıhtım merdiveni
+- `4/rumeli-hisari` 337.5×187.9×78.0 (taban -3.4) 14963üç · Rumeli Hisarı, 1890
+- `4/rustem-pasa-camii` 48.8×41.9×47.6 (taban -3.0) 23851üç · Rüstem Paşa Camii, 1890
+- `4/saat-kulesi` 6.8×7.8×25.3 7990üç · Tophane Saat Kulesi, 1890
+- `4/sahnisin-yali` 7.3×2.0×4.9 (taban -1.0) 368üç · Yalı şahnişini
+- `4/sehzade-camii` 55.0×90.2×60.3 (taban -3.0) 23593üç · Şehzade Camii, 1890
+- `4/selimiye-kislasi` 202.7×270.3×50.7 (taban -9.0) 31982üç · Selimiye Kışlası, 1890
+- `4/sirkeci-gari` 96.6×35.0×22.2 14950üç · Sirkeci Garı, Haziran 1890 (iskeleli)
+- `4/sirkeci-gari-acilis` 120.2×33.4×27.5 13528üç · Sirkeci Garı, Kasım 1890 (açılış hâli)
+- `4/sirket-i-hayriye-vapuru` 11.7×50.9×14.8 (taban -1.4) 2265üç · Şirket-i Hayriye yandan çarklı vapuru, 1890
+- `4/sokak-esyasi` 12.3×0.9×0.9 758üç · Sokak eşyası takımı, 1890
+- `4/suleymaniye-camii` 76.6×122.7×82.9 (taban -4.0) 39922üç · Süleymaniye Camii, 1890
+- `4/sultanahmet-camii` 97.2×128.4×70.5 (taban -4.0) 39956üç · Sultanahmet Camii, 1890
+- `4/tabela-ve-kepenk-ahsap-acik` 2.4×1.1×2.2 156üç · Ahşap kepenk, açık, 1890
+- `4/tabela-ve-kepenk-ahsap-kapali` 2.4×0.1×2.2 222üç · Ahşap kepenk, kapalı, 1890
+- `4/tabela-ve-kepenk-carsi-dolabi` 2.2×1.1×2.6 438üç · Çarşı dolabı (seki dükkân), 1890
+- `4/tabela-ve-kepenk-cikma` 0.1×1.0×0.9 (taban -0.8) 134üç · Çıkma tabela, demir kollu, yazısız, 1890
+- `4/tabela-ve-kepenk-demir-acik` 3.6×0.3×2.8 176üç · Demir kanatlı kepenk, açık, 1890
+- `4/tabela-ve-kepenk-demir-kapali` 2.4×0.2×2.8 246üç · Demir kanatlı kepenk, kapalı, 1890
+- `4/tabela-ve-kepenk-pano` 3.0×0.1×0.7 52üç · Dükkân tabelası, 3 m, yazısız, 1890
+- `4/tabela-ve-kepenk-pano-uzun` 6.2×0.2×1.0 58üç · Uzun dükkân tabelası, 6 m, yazısız, 1890
+- `4/tabela-ve-kepenk-sacak` 3.2×1.1×1.0 (taban -1.0) 98üç · Sabit dükkân saçağı, oymalı etekli, 1890
+- `4/tabela-ve-kepenk-tente` 3.1×1.7×1.3 (taban -1.3) 64üç · Dükkân tentesi, açık, düz bez, 1890
+- `4/tabela-ve-kepenk-tente-cizgili` 3.1×1.0×1.0 (taban -1.0) 64üç · Dükkân tentesi, yarı açık, çizgili bez, 1890
+- `4/tabela-ve-kepenk-tente-sarili` 3.0×0.2×0.9 (taban -1.0) 110üç · Dükkân tentesi, sarılı, 1890
+- `4/tas-konsol-dizisi` 2.0×0.8×0.6 (taban -0.6) 152üç · Taş konsol dizisi
+- `4/tekfur-sarayi` 24.7×14.1×23.5 7166üç · Tekfur Sarayı harabesi, 1890
+- `4/tersane-atolye` 42.9×16.3×14.1 (taban -2.0) 8064üç · Tersane atölyesi (tip), 1890
+- `4/tersane-havuz` 22.8×63.4×8.7 (taban -7.0) 3948üç · Taş kuru havuz (tip), 1890
+- `4/tersane-kizak` 23.1×62.5×14.5 (taban -1.8) 5840üç · Kızak hangarı (tip), 1890
+- `4/tersane7/demirci` 6.2×5.0×6.0 2178üç · Tersane demirci sundurması, 1890
+- `4/tersane7/depo` 9.7×11.6×8.8 (taban -0.4) 2990üç · Kıyı deposu, 1890
+- `4/tersane7/kazan` 6.8×4.5×2.1 2913üç · Perçinli kazan ve sac istifi, 1890
+- `4/tersane7/kereste` 8.0×4.8×1.5 1386üç · Tersane kereste istifi, 1890
+- `4/tersane7/kulube` 2.6×3.0×3.9 649üç · Bekçi kulübesi, 1890
+- `4/tersane7/macuna` 5.3×9.5×10.1 2356üç · Ahşap üç ayaklı maçuna, 1890
+- `4/tersane7/mavna` 8.0×13.3×3.5 2987üç · Tekne iskelesinde onarılan mavna, 1890
+- `4/tersane7/rihtim` 6.0×4.4×3.4 (taban -2.6) 1646üç · Tersane rıhtımı parçası, 6 m, 1890
+- `4/tersane7/zincir` 6.1×3.9×3.0 2942üç · Zincir ve çapa yığını, 1890
+- `4/topcu-kislasi` 211.7×153.0×26.9 14432üç · Taksim Topçu Kışlası, 1890
+- `4/tophane-cesmesi` 10.3×10.3×10.9 4674üç · Tophane Çeşmesi, 1890
+- `4/tophane-dokumhane` 50.8×27.8×23.7 9563üç · Tophane-i Âmire büyük dökümhanesi, 1890
+- `4/tophane-fabrika` 72.0×21.9×22.4 6280üç · Tophane büyük top fabrikası, 1890
+- `4/tophane-isci-kislasi` 67.9×17.9×17.0 9586üç · Tophane işçi kışlası, 1890
+- `4/tophane-kasri` 21.5×16.7×12.4 6630üç · Tophane Kasrı, 1890
+- `4/tophane-kucuk-dokumhane` 17.4×17.4×20.7 2086üç · Tophane küçük dökümhanesi, 1890
+- `4/tophane-musiriyeti` 99.3×22.1×16.8 11330üç · Tophane Müşiriyeti, 1890
+- `4/topkapi-adalet-kulesi` 36.3×27.7×44.5 (taban -2.0) 8446üç · Adalet Kulesi ve Kubbealtı, 1890
+- `4/topkapi-agalar-camii` 32.3×17.9×23.8 (taban -2.0) 2787üç · Ağalar Camii (Enderun), 1890
+- `4/topkapi-ahmed-cesmesi` 15.0×15.0×15.3 (taban -1.0) 8498üç · III. Ahmed Çeşmesi, 1890
+- `4/topkapi-ahmed-kutuphanesi` 18.1×16.8×16.4 (taban -2.0) 3601üç · III. Ahmed Kütüphanesi, 1890
+- `4/topkapi-alay-kosku` 33.9×19.0×23.4 (taban -2.0) 5389üç · Alay Köşkü, 1890
+- `4/topkapi-arz-odasi` 31.1×26.5×14.7 (taban -1.5) 6766üç · Arz Odası, 1890
+- `4/topkapi-bab-i-humayun` 27.8×17.4×17.6 (taban -2.0) 5105üç · Bab-ı Hümayun (Topkapı Sarayı), 1890
+- `4/topkapi-babussaade` 102.2×21.0×16.9 (taban -2.0) 11719üç · Bâbüssaâde (Akağalar Kapısı), 1890
+- `4/topkapi-babusselam` 29.2×19.9×25.9 (taban -2.0) 6209üç · Bâbüsselâm (Orta Kapı), 1890
+- `4/topkapi-bagdat-kosku` 24.9×28.6×24.0 (taban -3.0) 5975üç · Bağdat Köşkü, 1890
+- `4/topkapi-cariyeler-tasligi` 22.2×16.9×12.5 (taban -1.5) 2679üç · Harem taşlığı kanadı, 1890
+- `4/topkapi-cifte-kasirlar` 26.5×19.4×16.7 (taban -2.0) 2589üç · Çifte Kasırlar (Harem), 1890
+- `4/topkapi-cinili-kosk` 33.6×37.9×24.9 (taban -3.0) 12991üç · Çinili Köşk (Müze-i Hümayun), 1890
+- `4/topkapi-darphane` 56.9×46.9×23.3 (taban -2.0) 14058üç · Darphane-i Amire, 1890
+- `4/topkapi-dis-hazine` 26.4×17.6×12.5 (taban -2.0) 2784üç · Dış Hazine, 1890
+- `4/topkapi-harem` 69.0×176.0×31.9 (taban -9.0) 35646üç · Harem (Topkapı Sarayı), 1890
+- `4/topkapi-has-ahirlar` 87.3×12.5×17.9 (taban -2.0) 3185üç · Has Ahırlar ve Beşir Ağa Mescidi, 1890
+- `4/topkapi-has-oda` 64.1×34.1×21.9 (taban -4.0) 13192üç · Has Oda ve Hırka-i Saadet dairesi, 1890
+- `4/topkapi-hazine` 63.8×24.2×25.0 (taban -7.0) 8915üç · Fatih Köşkü (Hazine-i Hümayun), 1890
+- `4/topkapi-hekimbasi-odasi` 19.3×12.4×16.6 (taban -2.0) 1827üç · Hekimbaşı Odası (Baş Lala Kulesi), 1890
+- `4/topkapi-karakol` 24.0×10.7×21.2 (taban -1.5) 4738üç · Saray bahçesi karakolu (neo-gotik), 1890
+- `4/topkapi-mecidiye-kosku` 43.4×24.9×17.6 (taban -3.0) 11446üç · Mecidiye Köşkü, 1890
+- `4/topkapi-mutfaklar` 173.8×43.3×25.1 (taban -4.0) 14942üç · Saray Mutfakları (Topkapı), 1890
+- `4/topkapi-muze-insaati` 75.6×27.1×17.3 (taban -2.0) 6793üç · Müze-i Hümayun yeni binası (inşaat hâli), 1890
+- `4/topkapi-osman-kosku` 23.4×13.7×22.4 (taban -2.0) 5175üç · III. Osman Köşkü (Harem), 1890
+- `4/topkapi-revan-kosku` 24.1×35.2×18.2 (taban -2.0) 4139üç · Revan Köşkü ve Sofa-i Hümayun havuzu, 1890
+- `4/topkapi-sanayi-i-nefise` 61.7×27.3×14.4 (taban -2.0) 8926üç · Sanayi-i Nefise Mektebi, 1890
+- `4/topkapi-seferli-kogusu` 42.7×20.9×15.5 (taban -2.0) 4533üç · Enderun koğuşu (Seferli), 1890
+- `4/topkapi-sepetciler-kasri` 64.1×20.1×25.4 (taban -3.0) 6593üç · Sepetçiler Kasrı, 1890
+- `4/topkapi-sofa-camii` 13.2×16.3×24.0 (taban -2.0) 2620üç · Sofa Camii, 1890
+- `4/topkapi-sofa-kosku` 28.9×18.6×13.6 (taban -2.0) 4017üç · Sofa Köşkü (Mustafa Paşa Köşkü), 1890
+- `4/topkapi-sogukcesme-kapisi` 26.0×10.3×16.0 (taban -2.0) 2486üç · Sur-u Sultani kapısı (Soğukçeşme düzeni), 1890
+- `4/topkapi-sur-u-sultani` 40.0×9.8×16.2 (taban -2.0) 2472üç · Sur-u Sultani modülü, 1890
+- `4/tulumbaci-sandik` 2.4×3.3×1.3 968üç · Tulumbacı sandığı, 1890
+- `4/tunel` 21.5×36.5×15.1 (taban -1.5) 5743üç · Tünel üst istasyonu (Pera), 1890
+- `4/tunel-karakoy` 18.6×34.1×13.1 (taban -1.5) 7292üç · Tünel alt istasyonu (Karaköy), 1890
+- `4/tunel-makine-dairesi` 10.7×12.7×31.7 (taban -1.5) 3333üç · Tünel kazan dairesi ve bacası (Pera), 1890
+- `4/tunel-vagon` 2.6×21.2×4.3 2906üç · Tünel treni: yolcu arabası ve yük vagonu, 1890
+- `4/uskudar-atik-valide-camii` 49.8×65.7×42.8 (taban -3.0) 12841üç · Üsküdar Atik Valide Camii, 1890
+- `4/uskudar-ayazma-camii` 43.7×48.3×51.7 (taban -3.0) 11902üç · Üsküdar Ayazma Camii, 1890
+- `4/uskudar-cinili-camii` 34.2×42.9×31.7 (taban -3.0) 5870üç · Üsküdar Çinili Camii, 1890
+- `4/uskudar-selimiye-camii` 57.0×35.4×50.9 (taban -2.5) 14951üç · Üsküdar Selimiye Camii, 1890
+- `4/uskudar-semsi-pasa-camii` 26.3×49.4×30.3 (taban -2.2) 8099üç · Şemsi Paşa Camii ve medresesi, 1890
+- `4/uskudar-yeni-valide-camii` 46.8×57.8×52.5 (taban -3.0) 14919üç · Üsküdar Yeni Valide Camii, 1890
+- `4/valens-su-kemeri` 1026.2×80.6×34.1 23523üç · Bozdoğan (Valens) Su Kemeri, 1890
+- `4/vezir-camii` 29.8×23.8×43.7 (taban -2.5) 5039üç · Vezir camii (tip), 1890
+- `4/yali` 14.1×13.8×13.7 (taban -1.8) 1399üç · Küçük yalı, aşı boyalı, kayıkhaneli, 1890
+- `4/yali-buyuk` 32.3×17.3×15.0 (taban -1.8) 2907üç · Büyük harem–selamlıklı yalı, 1890
+- `4/yan7/kafes` 4.2×0.9×5.5 1253üç · Kafesli pencere, altında sundurmalı odun istifi
+- `4/yan7/kagir` 4.5×0.4×6.6 308üç · Kâgir duvarda taş söveli pencereler ve demir gergi başları
+- `4/yan7/odunluk` 4.0×1.1×2.5 1207üç · Odun sundurması, fıçılar, dayalı merdiven (tek katlı eve de uyar)
+- `4/yan7/pencere` 4.0×0.4×6.2 272üç · Üst katta iki kepenkli pencere, altta parmaklıklı küçük pencere, dökülen sıva
+- `4/yan7/sarmasik` 5.1×0.8×6.4 488üç · Duvarı saran sarmaşık ve tek pencere
+- `4/yangin-yeri` 24.0×18.0×6.5 (taban -0.3) 1390üç · Yangın yeri öbeği, 1890
+- `4/yavuz-selim-camii` 64.1×72.1×49.9 (taban -3.0) 18789üç · Yavuz Sultan Selim Camii, 1890
+- `4/yedikule-kule` 19.4×19.4×28.3 (taban -3.0) 752üç · Yedikule Hisarı, yuvarlak kule, 1890
+- `4/yeni-cami` 87.5×89.1×59.8 (taban -3.0) 35011üç · Yeni Cami ve Hünkâr Kasrı, 1890
+- `4/yildiz-buyuk-mabeyn` 44.5×29.9×18.8 11933üç · Yıldız Sarayı, Büyük Mabeyn Köşkü, 1890
+- `4/yildiz-cadir-kosku` 21.8×19.7×12.3 3133üç · Yıldız Sarayı, Çadır Köşkü, 1890
+- `4/yildiz-caglayan-kosku` 25.0×15.8×15.8 3422üç · Yıldız Sarayı, Çağlayan Köşkü, 1890
+- `4/yildiz-hamidiye-camii` 31.7×34.0×34.1 (taban -2.5) 10471üç · Yıldız Hamidiye Camii, 1890
+- `4/yildiz-kalkanli-kosk` 17.3×17.6×18.6 4147üç · Yıldız Sarayı, çifte kalkanlı ahşap kasır, 1890
+- `4/yildiz-merasim-kosku` 45.5×23.8×17.5 9095üç · Yıldız Sarayı, Merasim (Şale) Köşkü ilk iki bölümü, 1890
+- `4/yildiz-sale-kosku` 15.7×16.0×15.4 2413üç · Yıldız Sarayı, küçük Şale Köşkü, 1890
+- `4/yildiz-saltanat-kapisi` 30.8×5.9×12.2 618üç · Yıldız Sarayı dış kapısı, 1890
+- `4/yildiz-suvari-kislasi` 54.7×17.8×13.7 4245üç · Yıldız Hassa Süvari Kışlası, 1890
+- `4/yildiz-talimhane-kosku` 38.1×16.5×15.8 4539üç · Yıldız Sarayı, Talimhane Köşkü, 1890
+- `4/yokus9-ara` 2.0×0.9×3.9 (taban -0.9) 726üç · Ev arası tahta perde ve odunluk, 1890
+- `4/yokus9-asi` 7.6×10.9×13.0 (taban -0.9) 3805üç · Aşı boyalı çift cumbalı ev, 1890
+- `4/yokus9-bahce` 4.3×2.3×4.5 (taban -0.9) 718üç · Bahçe duvarı, kapı ve asma çardağı, 1890
+- `4/yokus9-bordo` 6.0×10.3×12.7 (taban -0.9) 4384üç · Bordo cumbalı ev, altı manav, 1890
+- `4/yokus9-cesme` 4.5×1.9×4.3 (taban -0.9) 1575üç · Duvara gömülü mermer mahalle çeşmesi, 1890
+- `4/yokus9-ciplak-kose` 8.9×10.3×10.4 (taban -0.9) 4264üç · Köşe evi, dolanan kafesli çıkma, 1890
+- `4/yokus9-gri` 5.0×9.9×9.6 (taban -0.9) 1671üç · Gri ahşap ev, kapalı dükkân, 1890
+- `4/yokus9-hardal` 5.4×10.2×9.9 (taban -0.9) 2435üç · Hardal cumbalı ev, 1890
+- `4/yokus9-kagir` 7.0×10.3×13.6 (taban -0.9) 3011üç · Kâgir ev, altı kitapçı, 1890
+- `4/yokus9-kahve` 8.0×9.8×10.0 (taban -0.9) 2755üç · Mahalle kahvesi, üst katı taşan, 1890
+- `4/yokus9-kaldirim-1` 25.6×57.8×4.7 (taban -2.1) 560üç · Babıali yolu kaldırımı, 1. parça, 1890
+- `4/yokus9-kaldirim-2` 22.6×37.0×2.2 (taban -1.1) 560üç · Babıali yolu kaldırımı, 2. parça, 1890
+- `4/yokus9-kaldirim-3` 26.3×45.2×2.9 (taban -1.5) 552üç · Babıali yolu kaldırımı, 3. parça, 1890
+- `4/yokus9-kaldirim-4` 30.1×53.9×2.1 (taban -1.0) 412üç · Babıali yolu kaldırımı, 4. parça, 1890
+- `4/yokus9-krem-kose` 8.9×10.3×10.4 (taban -0.9) 4264üç · Krem köşe evi, dolanan kafesli çıkma, 1890
+- `4/yokus9-sergi` 3.1×1.9×3.1 (taban -0.5) 2344üç · Sokak manavı tezgâhı ve gölgeliği, 1890
+- `0/ak-sogut` 10.8×9.9×14.7 1196üç · Ak söğüt (14 m, dere boyu)
+- `0/ak-sogut-budanmis` 5.0×5.3×6.0 1123üç · Ak söğüt, başı budanmış (5,5 m, dere ve hendek kenarı)
+- `0/alcak-cali` 2.0×1.5×1.1 576üç · Alçak çalı, frigana (1 m)
+- `0/amfora-roma-ince` 0.2×0.2×1.0 700üç · Roma amforası, iğ biçimli
+- `0/amfora-roma-iri` 0.4×0.4×1.0 900üç · Roma amforası, iri karınlı
+- `0/amfora-roma-orta` 0.3×0.3×0.9 900üç · Roma amforası, orta
+- `0/asma-cardak` 6.6×5.5×3.5 800üç · Asma çardağı (5,5 × 4,5 m, 2,7 m yüksek)
+- `0/asma-cardak-uzumlu` 6.5×5.4×3.5 800üç · Asma çardağı, üzümlü (eylül sonu)
+- `0/asma-goble` 6.3×1.5×1.2 800üç · Goble asma sırası, kazıksız (6 m)
+- `0/asma-sira` 6.1×1.2×2.0 799üç · Kazıklı asma sırası (6 m, sıra içi 1,2 m)
+- `0/at-kestanesi` 13.9×14.4×18.9 1124üç · At kestanesi (18 m)
+- `0/at-kestanesi-mayis` 13.6×14.6×18.9 1192üç · At kestanesi, 1 Mayıs: mum çiçekli
+- `0/atli-heykel` 2.4×3.9×4.2 6999üç · Atlı imparator heykeli (Marcus Aurelius tipi)
+- `0/atli-heykel-justinianos` 4.0×6.5×7.7 7227üç · Justinianos’un atlı heykeli (sütun tepesi)
+- `0/attika-kap-takimi` 0.7×0.5×0.5 2600üç · Attika kap takımı: amfora, krater, kylix
+- `0/ayva` 5.4×5.0×5.3 895üç · Ayva ve küçük meyve ağacı (5 m)
+- `0/ayva-cicekli` 5.4×5.0×5.3 893üç · Meyve ağacı, bahar çiçekli
+- `0/ayva-meyveli` 5.4×5.0×5.3 891üç · Ayva, meyveli (eylül)
+- `0/bahce-cit/alcak` 4.0×0.5×2.2 (taban -0.7) 290üç · Alçak aralıklı tahta çit
+- `0/bahce-cit/boyali` 4.0×0.5×2.9 (taban -0.7) 270üç · Tahta bahçe çiti, boyası solmuş
+- `0/bahce-cit/eksik` 4.0×0.5×2.6 (taban -0.7) 234üç · Tahta bahçe çiti, tahtaları eksik
+- `0/bahce-cit/tahta` 4.0×0.6×2.8 (taban -0.7) 254üç · Tahta bahçe çiti, başlıklı
+- `0/bahce-duvari/almasik` 4.0×1.0×3.2 (taban -0.7) 337üç · Taş tuğla almaşık bahçe duvarı
+- `0/bahce-duvari/almasik-dokuk` 4.0×1.0×3.1 (taban -0.7) 354üç · Sıvası dökülen almaşık duvar
+- `0/bahce-duvari/badana` 4.0×0.9×3.2 (taban -0.7) 385üç · Badanalı bahçe duvarı
+- `0/bahce-duvari/kerpic` 4.0×1.1×2.6 (taban -0.7) 279üç · Kerpiç bahçe duvarı
+- `0/bahce-duvari/moloz-harpusta` 4.0×1.0×2.7 (taban -0.7) 281üç · Moloz bahçe duvarı, taş harpuştalı
+- `0/bahce-duvari/moloz-kiremit` 4.0×1.0×3.0 (taban -0.7) 337üç · Moloz bahçe duvarı, kiremit harpuştalı
+- `0/bahce-duvari/moloz-otlu` 4.0×1.1×2.5 (taban -0.7) 285üç · Moloz bahçe duvarı, üstü otlu
+- `0/bahce-duvari/moloz-yikik` 4.0×1.2×2.5 (taban -0.7) 343üç · Moloz bahçe duvarı, yıkık
+- `0/bahce-duvari/siva-asi` 4.0×0.9×2.9 (taban -0.7) 394üç · Sıvalı bahçe duvarı, aşı boyalı
+- `0/bahce-duvari/siva-toprak` 4.0×1.0×3.1 (taban -0.7) 394üç · Sıvalı bahçe duvarı, toprak renkli
+- `0/bizans-lentosu` 3.6×0.3×0.7 2499üç · Oyma bezemeli Bizans lentosu
+- `0/bombard-canakkale-tipi` 1.4×5.2×1.4 5000üç · Bombard, 1464 Çanakkale topu tipi
+- `0/bostan-masula` 12.0×20.0×0.7 1968üç · Bostan maşulaları (12 × 20 m, döşenir)
+- `0/boyun-amforasi` 0.3×0.3×0.5 1787üç · Siyah figürlü boyun amforası
+- `0/cali-tasli` 4.5×2.9×1.9 (taban -0.4) 776üç · Çalı ve taş kümesi (1,5 × 4 m)
+- `0/cesme-kagithane-iii-ahmed` 3.9×2.8×4.5 5992üç · Çeşme-i Nur, Kâğıthane (III. Ahmed)
+- `0/cesme-kasapbasi` 3.2×3.9×3.7 4957üç · Kasapbaşı Hasan Efendi Çeşmesi
+- `0/cesme-matbah-emini` 1.9×0.9×3.1 3486üç · Matbah Emini Hasan Ağa Çeşmesi (duvar çeşmesi)
+- `0/cesme-suleyman-aga` 4.3×1.7×3.8 4983üç · Süleyman Ağa (Dilsiz) Çeşmesi, 1586
+- `0/cinar-anit` 31.6×27.4×27.5 (taban -0.4) 1195üç · Anıt çınar, oyuk gövdeli (yaklaşık 27 m, taç 30 m)
+- `0/cinar-genc` 6.1×6.1×8.8 948üç · Doğu çınarı, genç (8 m, yeni dikim)
+- `0/cinar-olgun` 22.5×21.9×26.1 1196üç · Doğu çınarı, olgun (25 m)
+- `0/cuval-acik` 0.7×0.6×0.5 816üç · Ağzı açık tahıl çuvalı
+- `0/cuval-dolu` 0.8×0.6×0.8 834üç · Dolu çuval, ağzı bağlı
+- `0/defne-agaccigi` 3.5×3.8×6.0 792üç · Defne ağaççığı (6 m)
+- `0/dokuma-tezgahi` 2.0×0.8×1.9 1181üç · Ağırlıklı dikey dokuma tezgâhı
+- `0/dut` 10.8×9.8×9.6 1196üç · Dut (9 m, yayvan, avlu ağacı)
+- `0/dut-budanmis` 7.3×6.7×6.6 1199üç · Dut, başı budanmış (6 m, topuzlu kollar)
+- `0/dut-genc` 3.4×3.4×4.9 796üç · Dut, genç (4,5 m, yeni dikim)
+- `0/dut-meyveli` 10.7×9.8×9.6 1194üç · Dut, olgun meyveli (haziran)
+- `0/el-arabasi` 1.4×2.7×1.4 2386üç · İki tekerlekli el arabası
+- `0/erguvan` 7.9×7.4×8.7 1196üç · Erguvan (8 m, çok gövdeli)
+- `0/erguvan-mayis` 7.9×7.5×8.7 1194üç · Erguvan, 1 Mayıs: son çiçekler yaprakla birlikte
+- `0/fici` 0.7×0.7×0.9 396üç · Çemberli ahşap fıçı
+- `0/fistik-cami-genc` 4.6×4.3×5.3 1166üç · Fıstık çamı, genç (5 m, yuvarlak, yere dek dallı)
+- `0/fistik-cami-olgun` 12.5×12.6×16.6 1196üç · Fıstık çamı, olgun (16 m, şemsiye)
+- `0/fistik-cami-yasli` 17.1×13.2×22.8 1196üç · Fıstık çamı, yaşlı ve çatallı (22 m)
+- `0/gaz-lambasi-kol` 0.3×0.9×0.9 1200üç · Havagazı lambası, duvar kollu
+- `0/gelincik-serit` 8.8×2.0×0.7 400üç · Tarla kenarı: yabani ot ve gelincik (8 × 1,4 m, döşenir)
+- `0/havuz-fiskiye-roma` 5.2×5.2×2.5 1748üç · Fıskiyeli yuvarlak mermer havuz
+- `0/helios-konstantin` 4.3×3.3×8.1 4936üç · Helios-Konstantin (Konstantin Sütunu’nun tepesi)
+- `0/heykel-apollon` 1.5×1.1×2.2 4000üç · Apollon heykeli (Belvedere tipi)
+- `0/heykel-apollon-tunc` 1.5×1.1×2.2 4000üç · Apollon heykeli, tunç
+- `0/heykel-herakles` 1.2×1.2×2.4 4000üç · Herakles heykeli (aslan postlu, sırtı yok: yalnız niş için)
+- `0/heykel-herakles-tunc` 1.2×1.2×2.4 4000üç · Herakles heykeli, tunç (sırtı yok: yalnız niş için)
+- `0/heykel-tykhe` 1.4×0.7×2.6 4000üç · Tykhe (surlu taçlı şehir tanrıçası)
+- `0/ihlamur` 12.8×13.5×20.7 1194üç · Gümüşi ıhlamur (20 m, kubbe taç)
+- `0/incir` 8.2×7.8×6.2 1188üç · İncir (5,5 m, yayvan, çok kollu)
+- `0/incir-duvar` 2.8×1.7×2.6 796üç · Duvarda biten incir (2 m; sur yarığı, yıkıntı)
+- `0/incir-genc` 2.7×2.8×3.1 772üç · İncir, genç (2,8 m, dipten kollu)
+- `0/kavak` 11.1×10.7×22.7 1196üç · Ak kavak (22 m, dere boyu)
+- `0/kaya-iri` 3.5×3.2×1.8 (taban -0.8) 374üç · Kıyı kayası, tekil (3,4 × 2,6 m)
+- `0/kaya-sacilim` 4.2×4.2×1.1 (taban -0.5) 844üç · Kaya saçılımı (4 × 4 m)
+- `0/kayalik-dis-kose` 6.0×6.1×3.4 (taban -1.3) 1489üç · Kayalık kıyı, dış köşe (burun)
+- `0/kayalik-duz` 8.0×5.1×3.7 (taban -1.3) 1482üç · Kayalık kıyı, düz modül (8 × 5 m)
+- `0/kayalik-falez` 10.0×8.9×7.2 (taban -1.0) 1485üç · Falez parçası (10 × 6 m, döşenir)
+- `0/kayalik-ic-kose` 6.6×6.5×3.6 (taban -1.3) 1482üç · Kayalık kıyı, iç köşe (koy)
+- `0/kirik-doseme` 4.2×3.4×0.3 485üç · Kırık mermer döşeme parçası (3 × 3 m)
+- `0/kizilcam` 8.7×9.4×15.3 1132üç · Kızılçam (Adalar çamı, 15 m, rüzgâra eğik)
+- `0/kucuk-kayik` 2.9×5.0×1.4 (taban -0.3) 3498üç · Küçük balıkçı kayığı, iki başı sivri
+- `0/kup-iri` 0.8×0.8×0.8 700üç · İri yuvarlak küp, ahşap kapaklı
+- `0/kup-uzun` 0.3×0.3×0.7 600üç · Uzun küp
+- `0/labrum` 0.9×0.9×1.3 2026üç · Ayaklı mermer yıkanma çanağı (labrum)
+- `0/maki-kume` 4.9×3.3×2.8 (taban -0.3) 744üç · Maki kümesi (2,5 m)
+- `0/mancinik` 9.1×11.4×9.0 1358üç · Karşı ağırlıklı mancınık
+- `0/mangal-roma` 0.6×0.6×0.9 744üç · Üç ayaklı Roma mangalı
+- `0/masa-mermer-aslanli` 0.9×0.8×0.7 2400üç · Aslan ayaklı mermer masa
+- `0/medusa-basi` 2.0×1.7×1.2 2999üç · Medusa başlı blok (Yerebatan)
+- `0/mese` 15.1×14.6×20.7 1196üç · Meşe, olgun (20 m)
+- `0/mese-yasli` 22.1×20.7×22.3 1196üç · Meşe, yaşlı ve yayvan (açıkta tek ağaç, yaklaşık 23 m)
+- `0/mezar-sandukasi` 1.8×1.0×1.8 4999üç · Barok bezemeli sanduka, fesli ve çiçekli şahideyle
+- `0/mezar-steli-mnesarete` 0.9×0.3×1.7 2500üç · Figürlü mezar steli (Mnesarete tipi)
+- `0/mezar-tasi-cicekli` 0.5×0.3×1.1 900üç · Osmanlı mezar taşı, çiçek başlıklı
+- `0/mezar-tasi-fesli` 0.5×0.3×1.3 900üç · Osmanlı mezar taşı, fesli
+- `0/mezar-tasi-kavuklu` 0.3×0.3×1.1 700üç · Osmanlı mezar taşı, burma sarıklı
+- `0/mezar-tasi-kucuk` 0.3×0.1×0.8 700üç · Osmanlı mezar taşı, küçük
+- `0/moloz-dokuntu` 2.5×2.1×0.4 629üç · Moloz ve tuğla döküntüsü (2,8 × 2 m)
+- `0/moloz-yigin` 3.3×2.6×0.9 1368üç · Yıkıntı molozu yığını (3,2 × 2,3 m)
+- `0/nar` 4.3×4.4×4.8 892üç · Nar (4 m, dipten çok gövdeli)
+- `0/nar-cicekli` 4.3×4.4×4.8 894üç · Nar, çiçekli (haziran)
+- `0/nar-meyveli` 4.3×4.4×4.8 892üç · Nar, meyveli (eylül)
+- `0/osmanli-tas-sebeke` 0.7×0.1×1.9 5999üç · Taş şebekeli Osmanlı penceresi
+- `0/ot-kenar` 3.8×0.8×0.5 178üç · Duvar ve yol kenarı otu (4 m, döşenir)
+- `0/ot-obek` 1.7×2.0×0.5 132üç · Taş arası ot öbeği
+- `0/pazar-tezgahi` 1.9×0.8×2.4 1138üç · Tenteli pazar tezgâhı
+- `0/pithos` 1.0×1.0×1.4 1199üç · Kabartma kuşaklı pithos
+- `0/salkim-sogut` 10.3×10.6×10.6 1180üç · Salkım söğüt (10 m, yalnız 1890 ve sonrası)
+- `0/sandal` 4.5×4.6×1.3 3500üç · Sandal, iki çift kürekli
+- `0/sandik` 0.8×0.8×0.7 132üç · Ahşap yük sandığı
+- `0/sarmasik-dar` 2.9×1.1×6.6 396üç · Sarmaşık şeridi (2 × 6 m, kule köşesi)
+- `0/sarmasik-panel` 6.7×1.2×5.0 396üç · Sarmaşık paneli (6 × 4 m, duvar yüzü)
+- `0/sarmasik-yumak` 3.3×1.4×3.8 (taban -2.9) 392üç · Sarmaşık yumağı (duvar üstünden sarkan)
+- `0/sazlik-serit` 9.7×5.3×3.3 (taban -0.4) 594üç · Sazlık şeridi (8 × 5 m, döşenir)
+- `0/sepet-alcak` 0.5×0.5×0.3 540üç · Hasır sepet, alçak
+- `0/sepet-yuksek` 0.5×0.5×0.6 600üç · Hasır sepet, yüksek
+- `0/servi-genc` 1.4×1.4×6.2 1798üç · Akdeniz servisi, genç (6 m)
+- `0/servi-kavak` 4.5×4.4×25.6 1196üç · Servi kavak (25 m, yalnız 1890 ve sonrası)
+- `0/servi-olgun` 3.5×3.3×18.2 2960üç · Akdeniz servisi, olgun (18 m)
+- `0/servi-yasli` 6.1×5.8×25.2 2998üç · Akdeniz servisi, yaşlı (25 m, Karacaahmet biçimi)
+- `0/sutun-basligi-bizans` 0.9×0.9×0.6 1500üç · Akantus yapraklı Bizans sütun başlığı · DENETİMDEN GEÇMEDİ
+- `0/sutun-kaidesi-attika` 0.9×0.9×0.3 699üç · Attika tipi sütun kaidesi, aşınmış
+- `0/tarla-aniz` 30.0×61.0×0.1 2000üç · Anız tarlası (30 × 60 m)
+- `0/tarla-ekin` 30.3×60.3×1.3 1980üç · Ekin tarlası (30 × 60 m, başakta)
+- `0/tarla-surulmus` 30.0×60.0×0.2 1850üç · Sürülmüş tarla (30 × 60 m)
+- `0/tasci-tezgahi` 2.2×3.4×1.1 3156üç · Taşçı tezgâhları ve aletleri
+- `0/testi-kulplu` 0.5×0.4×0.5 700üç · İki kulplu testi
+- `0/tetrarklar` 0.9×0.6×1.4 3998üç · Tetrarklar (porfir grup)
+- `0/theodosius-kaidesi` 3.2×3.6×2.6 9000üç · Theodosius Dikilitaşı’nın kabartmalı kaidesi
+- `0/vinc-ayak-carkli` 4.5×8.6×12.0 5851üç · Ayak çarklı ahşap vinç
+- `0/yan7/kepenkli` 3.6×0.7×4.9 340üç · Camsız, kepenkli küçük açıklıklar
+- `0/yan7/odunluk` 4.0×1.1×2.5 1207üç · Odun sundurması, fıçılar, dayalı merdiven
+- `0/yan7/sarmasik` 4.9×0.6×4.8 292üç · Duvarı saran sarmaşık
+- `0/zeytin` 7.8×7.1×7.3 1196üç · Zeytin, yaşlıca (7 m, burgulu gövde)
+- `0/zeytin-genc` 2.8×2.0×3.8 796üç · Zeytin, genç (3,5 m, ince düz gövde)
+- `0/zeytin-yasli` 9.1×8.8×9.5 (taban -0.4) 1134üç · Zeytin, çok yaşlı (9 m, yarık ve burgulu gövde)
+
+## Figür, hayvan, eşya, araç (production/codex): `@ad`
+
+- `@0-at-doru` hayvan 0.68×1.81×2.39 iskelet · Eastern Mediterranean. One athletic bay Anatolian horse, compact build, deep chestnut brown coat and black mane, standing square head level, four visi
+- `@0-at-kir` hayvan 0.56×1.78×2.25 iskelet · Eastern Mediterranean. One compact dapple grey horse standing calmly on four feet, smoky mane and long grey tail, dark hooves, no saddle and no rider.
+- `@0-at-kosu` hayvan 0.51×1.78×2.32 iskelet · Eastern Mediterranean. Single dark bay horse walking, simple historic leather bridle and breastcollar for pulling a cart, no rider. 
+- `@0-deve` hayvan 0.99×2.34×2.98 iskelet · Eastern Mediterranean. Single tawny one-humped dromedary camel standing with rough rope halter and woven pack saddle with linen bales, four separate l
+- `@0-domuz` hayvan 0.35×0.62×1.04 iskelet · Eastern Mediterranean. Single small medieval dark bristled domestic pig, snout low, four legs standing, drooping ears, lean, charcoal brown coat. 
+- `@0-esek` hayvan 0.46×1.35×1.72 iskelet · Eastern Mediterranean. One small plain grey donkey with dark cross on back and pale muzzle standing freely without any pack or tack. 
+- `@0-esek-yuk` hayvan 0.72×1.42×1.89 iskelet [B] Semer detayları belirsiz · Eastern Mediterranean. One sturdy grey Mediterranean pack donkey, four separated legs planted naturally, forward long ears, buff muzzle, two balanced 
+- `@0-guvercin` hayvan 0.10×0.25×0.27 iskelet · Eastern Mediterranean. A single blue grey rock pigeon standing on pink feet with folded barred wings and an iridescent green neck. 
+- `@0-guvercin-yem` hayvan 0.10×0.22×0.31 iskelet · Eastern Mediterranean. Single grey feral pigeon head down pecking grain, wings tucked, tail raised. 
+- `@0-horoz` hayvan 0.56×0.50×0.20 iskelet · Eastern Mediterranean. One free range rooster with black green tail, rusty red neck hackles, strong ochre legs and a little red comb. 
+- `@0-karabatak` hayvan 0.64×0.40×0.34 iskelet · Eastern Mediterranean. Single black great cormorant perched on webbed feet, naturally folded wings, yellow throat patch, curved neck, no base. 
+- `@0-karga` hayvan 0.18×0.32×0.45 iskelet · Eastern Mediterranean. A single hooded crow with grey body black wings and black head standing in profile. 
+- `@0-katir` hayvan 0.86×1.42×1.81 iskelet · Eastern Mediterranean. One hardy brown pack mule with long upright ears carrying two tied dusty beige woven sacks balanced over a wood pack saddle, si
+- `@0-kaz` hayvan 0.73×0.72×0.28 iskelet · Eastern Mediterranean. One grey and white domestic goose standing on orange feet, upright neck, folded wings. 
+- `@0-keci` hayvan 0.34×0.89×0.95 iskelet · Eastern Mediterranean. One small black and brown Anatolian she-goat standing, short curved horns swept back, beard, head lifted, four slender legs. 
+- `@0-kedi-siyah` hayvan 0.22×0.61×0.61 iskelet · Eastern Mediterranean. One slender black cat with small white bib standing alert with tail straight up. 
+- `@0-kedi-tekir` hayvan 0.19×0.34×0.36 iskelet · Eastern Mediterranean. One short-haired adult grey brown tabby cat of the eastern Mediterranean, sitting upright with tail curled around paws, amber e
+- `@0-kedi-uyuyan` hayvan 0.38×0.18×0.23 iskelet · Eastern Mediterranean. One orange shorthaired tabby cat asleep curled up into a tight circle, white paws by nose. 
+- `@0-kedi-yuruyen` hayvan 0.11×0.23×0.37 iskelet · Eastern Mediterranean. One ginger short haired tabby street cat walking slowly, tail held out gently behind, white socks, four separate paws. 
+- `@0-kirlangic` hayvan 0.33×0.08×0.18 · Eastern Mediterranean. Single barn swallow in flight, slender forked tail, glossy dark blue wings outstretched, cinnamon throat and pale belly. 
+- `@0-kopek-siyah` hayvan 0.21×0.67×0.91 iskelet · Eastern Mediterranean. One adult black street dog with tan eyebrow marks and pale paws walking with lowered head, loose tail, no collar. 
+- `@0-kopek-sokak` hayvan 0.26×0.52×0.68 iskelet · Eastern Mediterranean. One medium sandy tan Anatolian street dog, short rough coat, black muzzle, uneven folded ears, curved tail, standing alert natu
+- `@0-kopek-uyuyan` hayvan 0.41×0.22×0.59 iskelet · Eastern Mediterranean. One sleeping adult sandy ochre street dog curled up on its side, head resting on its front paws, short hair, no collar. 
+- `@0-kopek-yatan` hayvan 0.20×0.27×0.51 iskelet · Eastern Mediterranean. One rough furred brown and white stray dog, lying down alert with head raised, front legs stretched forward, no collar. 
+- `@0-koyun` hayvan 0.36×0.71×0.86 iskelet · Eastern Mediterranean. One small adult ewe, cream coarse short curly fleece, light brown muzzle, floppy ears, standing on all four feet in a relaxed p
+- `@0-koyun-otlayan` hayvan 1.02×0.82×1.08 iskelet · Eastern Mediterranean. Single white sheep with dark face grazing head lowered to ground, thick fleece and slim dark legs. 
+- `@0-kuzu` hayvan 0.62×0.39×0.39 iskelet · Eastern Mediterranean. Small curled cream lamb lying down with legs tucked underneath and head lifted. 
+- `@0-leylek` hayvan 0.39×1.06×0.71 iskelet · Eastern Mediterranean. Single adult white stork standing upright on two long red legs, red beak, white body with black folded wings. 
+- `@0-marti` hayvan 0.13×0.31×0.39 iskelet · Eastern Mediterranean. Single adult yellow legged gull standing on both feet, white plumage pale grey folded wings with black tips, yellow bill, no ro
+- `@0-marti-ucan` hayvan 1.32×0.72×0.67 [B] Ayaklar iniş konumunda · Eastern Mediterranean. Single yellow legged seagull gliding on level outstretched wings, black primary tips, pale grey mantle. 
+- `@0-okuz` hayvan 0.95×1.48×2.16 iskelet · Eastern Mediterranean. A single stocky strong tawny draft ox, short pale horns curving outwards, standing evenly on four legs, heavy shoulders, bare b
+- `@0-okuz-yatak` hayvan 2.05×1.34×1.39 iskelet · Eastern Mediterranean. A single large pale grey ox lying at rest with legs folded and short upturned horns. 
+- `@0-ordek` hayvan 0.26×0.40×0.56 iskelet · Eastern Mediterranean. Single male mallard duck afloat with folded wings and lowered feet, dark green head and warm brown breast. 
+- `@0-tavuk` hayvan 0.17×0.38×0.36 iskelet · Eastern Mediterranean. A single standing brown village hen with speckled russet feathers, folded wings, yellow feet, small red comb. 
+- `@0-yavru-keci` hayvan 0.21×0.45×0.58 iskelet · Eastern Mediterranean. One small cream goat kid head turned to the side, little ears, sturdy legs. 
+- `@0-yunus` hayvan 0.68×0.87×2.25 [B] Suya gömme derinliği ayarlanmalı · Eastern Mediterranean. Single short-beaked common dolphin swimming horizontally, dark charcoal back cream and grey hourglass flank pattern, natural ex
+- `@1-ag-agirlik` esya 0.46×0.48×0.51 [B] Ağ ağırlıkları uzun, ölçek kontrolü · Greek Byzantion 340 BC. Fishing net weights of rounded pierced terracotta strung along a coil of flax line. 
+- `@1-ag-kurutma` esya 1.84×2.20×0.58 [B] Ağ kumaş gibi kapalı · Greek Byzantion 340 BC. Simple fishnet drying frame of two forked upright olivewood poles and a single horizontal beam with thick folded flax fishing 
+- `@1-ag-tamir` insan 0.93×1.10×0.86 iskelet(oturur) · Greek Byzantion 340 BC. One full body adult older bearded fisherman sitting cross legged on ground in belted pale short chiton carefully mending a fol
+- `@1-agci` insan 1.03×1.63×0.89 iskelet [B] Ağ omuzda kalın ve kütleli · Greek Byzantion 340 BC. One full body adult male fisherman in short belted grey exomis and felt cap, leaning forward slightly carrying a tightly bundl
+- `@1-agora-saticisi` insan 0.77×1.26×1.07 iskelet(oturur) · Greek Byzantion 340 BC. One full body adult grizzled olive merchant in simple undyed wool chiton seated on low timber stool, bent forward contemplatin
+- `@1-akroter-kose` bezeme 0.48×0.80×0.62 [B] Palmet yerine kıvrımlı volüt · Greek Byzantion 340 BC. Corner acroterion for a classical Greek temple, single asymmetric carved stone scroll curl supporting a half palmette sweeping
+- `@1-akroter-palmet` bezeme 1.49×1.25×0.35 · Greek Byzantion 340 BC. Classical Greek marble roof crest acroterion, symmetrical upright fan of eleven carved palmette leaves rising from two opposed
+- `@1-amphora-tasiyan` insan 0.79×1.75×0.77 iskelet · Greek Byzantion 340 BC. One full body adult strong dock worker barefoot in belted short undyed chiton with one shoulder exposed, carrying a long narro
+- `@1-arpa` esya 0.60×0.77×0.78 · Greek Byzantion 340 BC. Open flax sack bulging with pale barley grain, folded lip. 
+- `@1-asma` esya 2.42×1.37×0.47 · Greek Byzantion 340 BC. Single old gnarled grape vine trained along a rough horizontal stick on two short vertical supports, sparse leaves and small g
+- `@1-aspis` esya 0.92×0.92×0.20 · Greek Byzantion 340 BC. Large round convex Greek hoplite aspis shield with dark bronze facing, narrow pale bronze rim, shallow dents and worn plain ce
+- `@1-baglama-tasi` ulasim 0.92×0.94×0.29 [B] Taş çapa deliklerinin biçimini kontrol et · Greek Byzantion 340 BC. Ancient Greek triangular sea anchor of coarse limestone with one large drilled rope hole at top and two smaller holes near bas
+- `@1-balik-saticisi` insan 0.52×1.65×0.82 iskelet · Greek Byzantion 340 BC. One full body adult woman with dark bundled hair in muted terracotta ankle length chiton, holding a woven tray of fresh silver
+- `@1-balikci` insan 0.70×1.72×0.35 iskelet · Greek Byzantion 340 BC. One full body adult weathered Greek tuna fisherman, short dark beard, belted sand colored wool one-shoulder exomis tunic reach
+- `@1-balikci-kayigi` ulasim 1.65×1.19×4.70 · Greek Byzantion 340 BC. Small ancient Greek Bosporus fishing skiff at rest, open clinker-free curved wooden hull with rising ends, three low transvers
+- `@1-boyali-ip` esya 0.43×0.68×0.45 [B] İki ayrı demet askısı eksik · Greek Byzantion 340 BC. Three large skeins of wool yarn dyed madder red ochre and natural white looped over short wooden rod. 
+- `@1-ciftci` insan 0.71×1.74×0.36 iskelet · Greek Byzantion 340 BC. One full body adult mature Greek farmer, broad petasos sun hat, knee length coarse beige tunic, brown sash, weathered bare fee
+- `@1-ciftlik-cit` esya 2.00×1.01×0.18 · Greek Byzantion 340 BC. Low woven hazel hurdle with sharpened chestnut stakes, straight freestanding wattle fence section. 
+- `@1-cirik` esya 0.70×0.18×0.26 · Greek Byzantion 340 BC. Stone saddle quern for grinding grain, long shallow worn trough with oval handstone resting across lip. 
+- `@1-coban` insan 0.86×1.70×0.60 iskelet · Greek Byzantion 340 BC. One full body adult older shepherd with grizzled beard in coarse grey wool mantle over short tunic, holding a stout wooden sta
+- `@1-dokuma-tezgahi` esya 1.47×1.76×1.63 [B] Tezgâh tipini araştırmayla karşılaştır · Greek Byzantion 340 BC. Ancient Greek upright warp weighted loom with ochre wool weaving in progress, two leaning posts, single top roller, vertical t
+- `@1-firinci` insan 0.54×1.70×0.80 iskelet · Greek Byzantion 340 BC. One full body adult one Greek baker with dark curls wearing belted plain short chiton and sandals, carrying two round flat loa
+- `@1-geyik` hayvan 1.72×1.70×0.64 iskelet · Greek Byzantion 340 BC. One alert slender fallow deer doe, light russet coat with cream spots, upright ears standing head raised, no antlers. 
+- `@1-golgelik` esya 2.80×2.55×1.95 · Greek Byzantion 340 BC. Freestanding Greek market shade canopy of unbleached linen stretched over four slightly uneven wooden poles with timber feet a
+- `@1-halat-makara` esya 0.22×0.46×0.11 [B] Makara yerine bezemeli ağırlık görünümü · Greek Byzantion 340 BC. Ancient carved hardwood single pulley block with rope strop and wooden sheave. 
+- `@1-hoplit` insan 0.72×1.83×0.33 iskelet [B] Miğfer ve zırh tipini kontrol et · Greek Byzantion 340 BC. One full body adult classical Greek civic hoplite with conical bronze pilos helmet, cream linen cuirass linothorax and pteruge
+- `@1-hoplit-nobet` insan 0.80×1.83×0.55 iskelet · Greek Byzantion 340 BC. One full body adult single Greek guard standing at ease with bronze Chalcidian helmet, cream linen corselet, muted red tunic a
+- `@1-hydria-tasiyan` insan 0.76×1.62×0.39 iskelet · Greek Byzantion 340 BC. One full body adult woman with dark hair tied back, draped pale ochre peplos, carrying a large three handled terracotta hydria
+- `@1-incir` esya 0.49×0.32×0.52 · Greek Byzantion 340 BC. Low round woven split cane basket heaped with purple figs and several broad fig leaves. 
+- `@1-kadin-khiton` insan 0.80×1.64×0.46 iskelet · Greek Byzantion 340 BC. One full body adult woman in finely pleated off-white linen chiton with buttoned sleeves, ochre himation draped diagonally ove
+- `@1-kadin-peplos` insan 0.62×1.63×0.31 iskelet · Greek Byzantion 340 BC. One full body adult adult woman in belted ankle length pale flax wool peplos with folded over upper panel, pinned at shoulders
+- `@1-kandil` esya 0.10×0.14×0.05 [C] Kandil yerine matara biçimi · Greek Byzantion 340 BC. Simple classical Greek wheel made black glazed terracotta oil lamp with short pinched nozzle and central filling hole. 
+- `@1-kandil-b` bezeme 0.10×0.05×0.14 · 
+- `@1-kilim` esya 1.46×1.70×0.59 [B] Destek üstüne asılmalı · Greek Byzantion 340 BC. Folded handwoven woolen blanket, geometric dark meander border on natural flax, laid flat. 
+- `@1-kole` insan 0.64×1.67×0.34 iskelet · Greek Byzantion 340 BC. One full body adult port laborer with short curly hair in simple rough ochre one shoulder exomis fastened at waist with rope b
+- `@1-kovan` esya 0.67×0.52×0.67 [B] Kovan tipini doğrula · Greek Byzantion 340 BC. Ancient Attic terracotta horizontal beehive, tapered cylindrical coarse clay body with shallow incised ridges, flat round perf
+- `@1-krater` esya 0.42×0.53×0.39 [B] Krater yerine amfora tipi, depo için kullan · Greek Byzantion 340 BC. Late classical Attic red figure bell krater, flared lip, two short upturned handles, black slip and restrained red palmettes. 
+- `@1-kurekci` insan 0.61×1.28×0.86 iskelet(oturur) [B] Oturma ve kürek hizası ayarlanmalı · Greek Byzantion 340 BC. One full body adult athletic rower seated in rowing position knees bent feet forward, both hands clasped together extended for
+- `@1-mangir` esya 0.36×0.05×0.36 [B] Sikke yüzleri temsilî · Greek Byzantion 340 BC. Shallow pottery dish of overlapping tiny worn silver Greek trade coins with irregular hammered edges. 
+- `@1-migfer` esya 0.21×0.34×0.30 [B] Miğfer tipi tarih kontrolü gerektiriyor · Greek Byzantion 340 BC. Classical Greek bronze Chalcidian helmet with hinged cheekpieces and short nasal guard, without crest. 
+- `@1-ocak` esya 0.80×0.67×0.80 · Greek Byzantion 340 BC. Low circular clay cooking hearth blackened by charcoal, plain covered terracotta stew pot resting on three lugs. 
+- `@1-okuz-arabasi` ulasim 1.91×1.57×3.90 [B] Dört tekerli çıktı, dönem ve çeki oku kontrolü gerekli · Greek Byzantion 340 BC. Empty classical Greek ox cart, sturdy low flat timber bed on a single axle with two heavy solid wooden disc wheels, long strai
+- `@1-orak` esya 0.52×0.47×0.05 · Greek Byzantion 340 BC. Greek harvesting sickle, crescent iron blade tang fitted to simple ash handle. 
+- `@1-palamut-kurutma` esya 2.10×1.58×0.91 · Greek Byzantion 340 BC. Ancient fishing village drying rack, two sturdy wooden A frames joined by a horizontal pole with a dense single row of silver 
+- `@1-palamut-sepeti` esya 0.72×0.22×0.71 · Greek Byzantion 340 BC. A low round handwoven pale willow fish basket filled to the rim with five fresh small silver bonito fish with dark striped blu
+- `@1-pazar-terazisi` esya 0.78×0.72×0.24 [B] Askılar ve kefeleri denetle · Greek Byzantion 340 BC. Classical bronze equal arm balance scales, stout timber tabletop stand on rectangular wooden foot, central pivot balance beam 
+- `@1-pazara-inen` insan 0.70×1.64×0.44 iskelet · Greek Byzantion 340 BC. One full body adult Greek woman on foot in pale ochre belted chiton and brown shawl with dark hair gathered up, carrying a sma
+- `@1-rahip-kahin` insan 0.67×1.70×0.37 iskelet · Greek Byzantion 340 BC. One full body adult elderly bearded Greek priest, ankle length white chiton, plain ivory himation, small olive wreath in grey 
+- `@1-rahip-sunu` insan 1.31×1.77×0.70 iskelet · Greek Byzantion 340 BC. One full body adult one middle aged Greek priest with olive wreath and ivory floor length chiton carrying shallow bronze libat
+- `@1-sigir` hayvan 0.63×1.24×2.02 iskelet · Greek Byzantion 340 BC. One modest sized brown Mediterranean cow, slender cream horns, standing and grazing, lowered head. 
+- `@1-stel-aile` bezeme 0.74×1.33×0.08 [B] Kabartma derinliğini ve pano ölçüsünü eşleştir · Greek Byzantion 340 BC. Ancient Greek grave stele rectangular shallow low relief marble panel twice as tall as wide, seated draped woman clasping hand
+- `@1-tasci` insan 0.83×1.15×1.29 iskelet(oturur) · Greek Byzantion 340 BC. One full body adult mason kneeling on one knee, tan sleeveless short chiton, looking down at rectangular limestone block with 
+- `@1-testi-saticisi` insan 0.69×1.63×0.54 iskelet · Greek Byzantion 340 BC. One full body adult Greek woman in muted rust wool belted peplos carrying a small black glazed ceramic jug by the handle, walk
+- `@1-tezgah` esya 1.50×1.06×0.67 · Greek Byzantion 340 BC. Rough Greek agora stall, low rectangular wooden table with trestle legs displaying three shallow bowls of nuts. 
+- `@1-ticaret-gemisi` ulasim 7.01×10.72×14.00 [B] Arma ve denge için deniz sahnesinde test · Greek Byzantion 340 BC. Round bellied ancient Greek merchant ship inspired by Kyrenia wreck reconstruction, high curving dark timber stern, single cen
+- `@1-ton-baligi` esya 0.18×0.20×0.75 [B] Palamut tür ve oran kontrolü · Greek Byzantion 340 BC. Single whole freshly landed Atlantic bonito fish lying on side, silver belly, dark blue striped back, distinct fins. 
+- `@1-trak-koylu` insan 0.72×1.78×0.37 iskelet · Greek Byzantion 340 BC. One full body adult adult Thracian villager with fur alopekis cap, long patterned zeira wool mantle in rich walnut and russet 
+- `@1-trak-peltast` insan 0.79×1.75×0.43 iskelet [B] Pelte kalkan ve cirit eksik · Greek Byzantion 340 BC. One full body adult Thracian peltast in patterned wool zeira cloak, tunic, fox skin alopekis cap, tall embades boots and light
+- `@1-tuccar-gemici` insan 0.76×1.74×0.36 iskelet · Greek Byzantion 340 BC. One full body adult middle aged merchant ship captain, striped muted brown knee length chiton, leather belt with small purse, 
+- `@1-tuzlama-teknesi` esya 1.60×0.50×0.79 · Greek Byzantion 340 BC. Shallow open rectangular hollowed oak trough for salting fish, hewn by hand, worn dark wood with white salt crust along edges,
+- `@1-yontu` esya 0.84×0.92×0.29 · Greek Byzantion 340 BC. Small worn votive marble relief slab with carved horseman in profile, shallow carving on one side, rectangular. 
+- `@1-yuk-semeri` ulasim 0.58×0.80×1.02 · Greek Byzantion 340 BC. Ancient woven pack saddle for a donkey, thick tan felt padding beneath a crossed wooden frame, a deep pair of matching reed pa
+- `@1-yurttas-erkek` insan 0.77×1.75×0.43 iskelet · Greek Byzantion 340 BC. One full body adult Greek citizen with neat curly beard, pale long linen chiton with a muted ochre himation wrapped over left 
+- `@1-zanaatkar` insan 0.67×1.70×0.35 iskelet · Greek Byzantion 340 BC. One full body adult Greek blacksmith with short felt cap, brown leather apron over short exomis, muscular bare arms at rest, l
+- `@1-zeytin-kasesi` esya 0.40×0.14×0.40 · Greek Byzantion 340 BC. A broad low red fired ceramic dish filled with dark ripe olives, thin black glazed band around lip, flat base. 
+- `@2-amfora-sepeti` esya 0.68×0.98×0.67 · Late Roman Constantinople AD 330. Tall ridged Roman cargo amphora wrapped in a protective wicker sleeve with thick rope handles. 
+- `@2-asker-muhafiz` insan 1.12×1.83×0.52 iskelet [B] Zırhı geç Roma örnekleriyle karşılaştır · Late Roman Constantinople AD 330. One full body adult Constantinian guard in late Roman ridge helmet with cheek plates, chain mail over long sleeved r
+- `@2-aslan-lule` bezeme 0.26×0.30×0.21 · Late Roman Constantinople AD 330. Roman patinated bronze fountain spout in form of a frontal lion mask, open circular mouth with small bronze pipe, cu
+- `@2-birota` ulasim 2.36×1.82×3.10 [C] Sürücü benzeri bozuk ek geometri · Late Roman Constantinople AD 330. Light Roman courier gig, two tall spoked wheels, low compact curved wooden body with plain seat for one driver, two 
+- `@2-birota-b` ulasim 1.56×1.26×2.86 · 
+- `@2-buste` esya 0.54×0.75×0.31 · Late Roman Constantinople AD 330. Late Roman honorific marble portrait bust of anonymous clean shaven official with short carved curls and draped cloa
+- `@2-cam-sise` esya 0.17×0.28×0.18 [B] Opak cam · Late Roman Constantinople AD 330. Roman pale aqua glass flask with rounded body, tall cylindrical neck, rolled lip and milky patina. 
+- `@2-candidatus` insan 0.76×1.82×0.51 iskelet · Late Roman Constantinople AD 330. One full body adult imperial guard with short dark hair in ivory long sleeved tunic, white cloak clasped at shoulder
+- `@2-defne` esya 1.15×1.48×1.26 · Late Roman Constantinople AD 330. Compact Mediterranean bay laurel bush in large utilitarian red terracotta planter. 
+- `@2-denizci-hamal` insan 0.72×1.69×0.34 iskelet · Late Roman Constantinople AD 330. One full body adult muscular port laborer in a short tunic of undyed gray wool, belt, dark felt pilos and worn sanda
+- `@2-deri` esya 1.18×1.05×0.95 · Late Roman Constantinople AD 330. Tight stack of rolled tanned ox hides tied with narrow leather bands. 
+- `@2-din-adami` insan 0.69×1.71×0.43 iskelet · Late Roman Constantinople AD 330. One full body adult older Christian cleric in plain ankle length cream tunic with unadorned charcoal pallium over on
+- `@2-ekmekci` insan 0.67×1.68×0.95 iskelet · Late Roman Constantinople AD 330. One full body adult Roman baker walking in undyed tunic and ochre headcloth carrying a shallow oblong basket of scor
+- `@2-el-degirmeni` esya 0.54×0.53×0.54 [B] Kol bağlantısını gözden geçir · Late Roman Constantinople AD 330. Ancient Roman rotary hand mill, paired round basalt discs with central feed hole and short upright wooden lever. 
+- `@2-elma-saticisi` insan 0.59×1.65×0.84 iskelet · Late Roman Constantinople AD 330. One full body adult Roman woman in long deep green dalmatic with two narrow woven stripes carrying a woven tray of a
+- `@2-firin-kufesi` esya 0.69×0.37×0.69 · Late Roman Constantinople AD 330. Wide grain basket with a folded linen lining filled with ripe wheat kernels, ring of dark red dyed wicker under the 
+- `@2-forum-deniz-ati` bezeme 1.45×1.95×1.79 · Late Roman Constantinople AD 330. Antique bronze hippocampus sculpture, proud horse head and forelegs merging into a spiraling fish tail with delicate
+- `@2-forum-hatibi` insan 0.69×1.77×0.83 iskelet · Late Roman Constantinople AD 330. One full body adult single Roman senator walking alone to the forum, carefully arranged cream toga with purple strip
+- `@2-forum-medusa` bezeme 1.00×0.80×0.57 · Late Roman Constantinople AD 330. Carved marble architectural keystone with frontal high relief Gorgon face framed by writhing serpents, wide top tape
+- `@2-forum-siren` bezeme 1.95×1.71×1.21 [B] Siren başı ve kanat biçimi incelemesi gerekli · Late Roman Constantinople AD 330. Antique cast bronze siren sculpture, winged bird with human female head and braided hair, wings raised symmetrically
+- `@2-harc-tasiyan` insan 0.84×1.76×0.85 iskelet · Late Roman Constantinople AD 330. One full body adult stocky laborer in rough knee length beige tunic and sandals holding a shallow wooden tub of lime
+- `@2-helena` bezeme 1.40×3.00×1.24 · Late Roman Constantinople AD 330. Bronze Roman empress Helena statue standing dignified with pearl diadem, long draped palla and tunic, tall slim scep
+- `@2-helios-konstantin` bezeme 3.10×6.50×2.09 [B] Küre mızrakla birleşmiş, taç ve eller düzeltilmeli · Late Roman Constantinople AD 330. Monumental ancient gilded bronze column-top statue of Constantine as solar ruler in contrapposto, short classical dr
+- `@2-hipodrom-surucu` insan 0.63×1.71×0.43 iskelet [B] Dizginleri kontrol et · Late Roman Constantinople AD 330. One full body adult Roman charioteer wearing padded green short tunic with tightly bound leather waist straps, simpl
+- `@2-hurma` esya 0.38×0.08×0.38 · Late Roman Constantinople AD 330. Shallow red slip Roman tableware platter with a mound of amber dates. 
+- `@2-insaat-iscisi` insan 0.72×1.71×0.39 iskelet · Late Roman Constantinople AD 330. One full body adult middle aged stonemason wearing an ochre belted short linen tunic, working leather belt, worn san
+- `@2-kadin-orta` insan 0.93×1.62×0.36 iskelet · Late Roman Constantinople AD 330. One full body adult adult townswoman ankle length cream dalmatic with two narrow dark red vertical clavi, wide sleev
+- `@2-kadin-yoksul` insan 0.78×1.58×0.36 iskelet · Late Roman Constantinople AD 330. One full body adult older woman in ankle length tan homespun tunic with coarse braided belt, patched dark head shawl
+- `@2-kandil` esya 0.13×0.18×0.14 [C] Kandil yerine testi biçimi · Late Roman Constantinople AD 330. Late Roman red ceramic oil lamp with molded grape vine decoration and a single soot blackened wick nozzle. 
+- `@2-kandil-b` bezeme 0.12×0.06×0.19 · 
+- `@2-katip` insan 0.68×1.27×0.74 iskelet(oturur) · Late Roman Constantinople AD 330. One full body adult Roman clerk in off white long sleeve dalmatic with thin red stripes seated on wooden stool holdi
+- `@2-kirec-harci` esya 0.80×0.73×0.95 · Late Roman Constantinople AD 330. Wide weathered oval wooden mortar mixing tub with two integral grips filled with wet pale lime mortar, rough iron ba
+- `@2-kiremit-sepeti` insan 0.78×1.71×0.89 iskelet [B] Taşıdığı yük aşırı büyük · Late Roman Constantinople AD 330. One full body adult worker carrying heavy basket of broken brick fragments against chest, tan belted tunic, cloth ca
+- `@2-kiremitci` insan 0.73×1.66×0.60 iskelet [B] Tuğlalar tabla gibi · Late Roman Constantinople AD 330. One full body adult man with close cropped curls, short brick red tunic, sandals, holding a small stack of flat terr
+- `@2-kole-hizmetci` insan 1.14×1.62×0.47 iskelet [B] Kumaş kolla kaynaşmış · Late Roman Constantinople AD 330. One full body adult female attendant in plain long belted sand colored tunic and sandals holding folded fine wool cl
+- `@2-konstantin-zirhli` bezeme 1.62×3.50×1.69 · Late Roman Constantinople AD 330. Large cast bronze statue of clean shaven Roman emperor Constantine in sculpted cuirass with layered skirt, cloak ove
+- `@2-kumas-saticisi` insan 0.60×1.61×0.44 iskelet · Late Roman Constantinople AD 330. One full body adult woman in long draped madder tunic and pale head mantle carrying a bolt of blue cloth in her arms
+- `@2-lectica` ulasim 1.20×1.72×2.21 [B] Taşıma kolları kısa · Late Roman Constantinople AD 330. Ancient Roman portable litter for wealthy patron, ochre curtains pulled back to expose padded red daybed, low flat c
+- `@2-liman-kancasi` esya 0.18×0.62×0.18 · Late Roman Constantinople AD 330. Roman forged cargo hook with thick hemp rope eye spliced to the shank. 
+- `@2-mala` esya 0.10×0.32×0.04 · Late Roman Constantinople AD 330. Late Roman masonry trowel, broad triangular iron blade, bent tang and turned wooden grip with lime residue. 
+- `@2-mangal` esya 0.36×0.28×0.54 · Late Roman Constantinople AD 330. Bronze Roman rectangular charcoal brazier with four short feet and lion mask handles, grey charcoal inside. 
+- `@2-memur` insan 0.92×1.74×0.46 iskelet · Late Roman Constantinople AD 330. One full body adult Roman official in a fine long cream tunic with woven red trims, wide belt and short dark indigo 
+- `@2-mermer-yuku` esya 0.88×1.19×1.46 · Late Roman Constantinople AD 330. One tightly bound stack of four rough rectangular white Proconnesian marble slabs, faint grey veining and hand chise
+- `@2-midye` esya 0.45×0.23×0.45 · Late Roman Constantinople AD 330. Dark woven rush creel filled with black mussels. 
+- `@2-migfer` esya 0.21×0.31×0.27 [B] Miğfer biçimini doğrula · Late Roman Constantinople AD 330. Early fourth century Roman Berkasovo type ridge helmet, plain iron bowl with silvered mid ridge, cheek guards and sh
+- `@2-muhafiz-nobet` insan 0.92×1.78×0.61 iskelet(durur) [B] Zırhı kontrol et · Late Roman Constantinople AD 330. One full body adult late Roman palace guard at rest wearing ridge helmet, mail shirt over long sleeved red tunic, da
+- `@2-muhasebeci` insan 0.72×1.71×0.80 iskelet · Late Roman Constantinople AD 330. One full body adult late Roman official in light wool tunic with narrow dark clavi under brown shoulder cloak, holdi
+- `@2-nymphaeum-bahar` bezeme 1.00×2.80×1.09 · Late Roman Constantinople AD 330. Roman pale marble fountain niche statue of a standing woman draped in full length peplos with a garland of flowers i
+- `@2-nymphaeum-deniz` bezeme 1.29×2.90×0.82 · Late Roman Constantinople AD 330. Roman pale marble statue of bearded river god standing wrapped in heavy full length mantle with an oar held upright 
+- `@2-nymphaeum-su` bezeme 1.25×2.85×0.96 · Late Roman Constantinople AD 330. Antique pale marble standing fountain nymph statue fully clothed in draped chiton holding a tilted water jar at the 
+- `@2-oval-kalkan` esya 0.81×1.06×0.14 · Late Roman Constantinople AD 330. Late Roman oval wooden shield, leather covered, faded ochre and red radial painted motifs surrounding round iron bos
+- `@2-pagan-rahip` insan 0.69×1.73×0.48 iskelet · Late Roman Constantinople AD 330. One full body adult elderly Roman priest, white toga drawn over the back of his head capite velato, laurel wreath, d
+- `@2-pazar-kumas` esya 1.22×1.07×0.45 [B] Kumaşlar levha gibi · Late Roman Constantinople AD 330. A tightly piled group of folded heavy late Roman woven tunic fabrics in off-white, ochre and muted madder with narro
+- `@2-plaustrum` ulasim 2.00×1.76×3.10 [B] Çeki oku ve taş yükü düzeltilmeli · Late Roman Constantinople AD 330. Roman heavy construction wagon, rough oak low platform, four heavy solid wooden wheels, central pole for oxen, singl
+- `@2-quadriga` ulasim 0.94×0.94×1.70 [C] Roma yarış arabası yerine dört tekerlekli araba · Late Roman Constantinople AD 330. Roman racing chariot for hippodrome, very light low curved front rail in bent ash and rawhide, open rear standing pl
+- `@2-quadriga-b` ulasim 1.70×1.17×2.97 · 
+- `@2-raeda` ulasim 1.55×2.21×3.53 [B] Çeki oku ve bağlantılar kontrol edilmeli · Late Roman Constantinople AD 330. Roman four wheeled travel wagon with curved off-white cloth hood over half the bed, dark chestnut spoked wheels, fro
+- `@2-satici-seyyar` insan 0.87×1.66×0.36 iskelet · Late Roman Constantinople AD 330. One full body adult street vendor man, rust belted tunic with faded blue borders at sleeves, simple sandals, coarse 
+- `@2-senato-amphitrite` bezeme 1.46×2.90×1.05 [B] Yunus motifi belirsiz · Late Roman Constantinople AD 330. Ancient Hellenistic bronze statue of standing sea goddess Amphitrite, long wind swept draped robe fully covering bod
+- `@2-senato-athena` bezeme 1.82×2.90×1.07 · Late Roman Constantinople AD 330. Ancient standing bronze statue of Athena with raised Corinthian helmet, full length peplos, aegis, upright spear, ro
+- `@2-senator-varlikli-kadin` insan 0.96×1.65×0.40 iskelet · Late Roman Constantinople AD 330. One full body adult wealthy Roman woman in a long muted violet dalmatic with embroidered clavi, pale golden palla ov
+- `@2-seyirci` insan 1.35×1.34×0.96 iskelet(oturur) · Late Roman Constantinople AD 330. One full body adult Roman hippodrome spectator in blue edged tunic, sitting on pale stone bench leaning forward with
+- `@2-spina-aslan` bezeme 1.15×2.40×3.40 · Late Roman Constantinople AD 330. Life size antique dark bronze sculpture of standing male lion striding, thick stylized curled mane, lifted head and 
+- `@2-spina-disikurt` bezeme 0.87×1.76×2.50 · Late Roman Constantinople AD 330. Antique Roman bronze sculpture of a single lean she wolf with head looking to one side standing stiffly on four stra
+- `@2-spina-herakles` bezeme 3.41×4.40×3.59 · Late Roman Constantinople AD 330. Ancient weathered dark bronze statue of weary bearded Hercules seated on a rock draped in lion skin, head leaning in
+- `@2-su-teknesi` esya 1.90×0.68×1.15 · Late Roman Constantinople AD 330. Plain Roman drinking trough carved from single pale limestone block with worn lip. 
+- `@2-sucu` insan 0.70×1.68×0.54 iskelet · Late Roman Constantinople AD 330. One full body adult street water seller wearing simple undyed tunic and boots with bulbous leather waterskin hanging
+- `@2-sutuncu` insan 0.72×1.71×0.70 iskelet [B] Taş parça belirsiz · Late Roman Constantinople AD 330. One full body adult Roman sculptor in leather apron over knee length tunic with fine limestone dust, walking carryin
+- `@2-taberna` esya 1.94×1.78×1.04 · Late Roman Constantinople AD 330. Late Roman street vendor wooden sales counter with stepped shelves of red slip bowls and pitchers, open back. 
+- `@2-tabure` esya 0.48×0.58×0.51 · Late Roman Constantinople AD 330. Simple Roman crossed leg folding stool of dark walnut and broad leather seat. 
+- `@2-tas-kizagi` ulasim 1.09×1.12×2.50 · Late Roman Constantinople AD 330. Roman stone hauling sledge, two robust parallel oak runners joined with cross pieces, stout rope binding a single un
+- `@2-tasci-sehpa` esya 1.18×0.87×0.60 · Late Roman Constantinople AD 330. Heavy rough sawn hardwood trestle workbench with one half carved pale marble cornice block resting on top, no modern
+- `@2-tente` esya 2.64×2.65×0.86 [B] Düşey perde olarak kullan · Late Roman Constantinople AD 330. Roman rectangular shop awning made of faded ochre striped canvas draped over two simple projecting timber arms, wall
+- `@2-terazi` esya 0.92×0.87×0.32 [B] Zincirlerde kopma · Late Roman Constantinople AD 330. Roman bronze steelyard balance with pear shaped weight, short dangling hook and weighing pan, suspended from ring. 
+- `@2-tugla-istifi` esya 1.26×1.28×1.14 [B] Tuğlalar kalın, ölçüyü incelt · Late Roman Constantinople AD 330. A tidy stack of thin wide flat square orange Roman fired clay bricks, rough chipped edges, arranged in two layers al
+- `@2-tykhe` bezeme 1.35×3.00×1.18 [B] Taç ve bereket boynuzu kontrolü · Late Roman Constantinople AD 330. Standing Roman gilded bronze statue of city goddess Tyche wearing mural crown shaped like small turreted walls, floo
+- `@2-uzum` esya 0.59×0.62×0.55 · Late Roman Constantinople AD 330. Round willow basket with bunches of dark purple and pale green grapes. 
+- `@2-varlikli-erkek` insan 1.43×1.76×0.46 [C] Aynı nesnede iki kişi · Late Roman Constantinople AD 330. One full body adult wealthy merchant in calf length tunic with clavi stripes and small woven orbiculi medallions, ru
+- `@2-yontu-parca` esya 0.94×0.81×1.20 · Late Roman Constantinople AD 330. Unfinished marble Corinthian capital lying on its side, one side only roughly blocked out by chisel, chalky pale str
+- `@2-yontucu` insan 0.66×1.19×1.39 iskelet(oturur) · Late Roman Constantinople AD 330. One full body adult Roman craftsman kneeling at work on a rectangular stone block, tan tunic hitched up, short hamme
+- `@2-zanaatkar-dukkanci` insan 0.69×1.69×0.33 iskelet · Late Roman Constantinople AD 330. One full body adult male workshop craftsman, long sleeve dull blue tunic knee length, sturdy brown leather apron and
+- `@2-zeuxippos-avci` bezeme 0.67×2.10×0.88 · Late Roman Constantinople AD 330. Antique bronze statue of Artemis in short belted chiton and high hunting boots, quiver over her shoulder, hair swept
+- `@2-zeuxippos-dusunur` bezeme 0.74×2.10×0.60 · Late Roman Constantinople AD 330. Ancient marble statue of a bearded Greek philosopher standing wrapped in a heavy himation, one hand thoughtfully tou
+- `@2-zeuxippos-hatip` bezeme 1.03×2.10×0.80 · Late Roman Constantinople AD 330. Antique marble sculpture of standing Roman orator clean shaven with formal long toga folds, right hand raised in ges
+- `@2-zeuxippos-muza` bezeme 0.76×2.10×0.72 · Late Roman Constantinople AD 330. Antique marble statue of a standing muse in pleated full length robe holding a lyre against her body. 
+- `@2-zeuxippos-ozan` bezeme 1.06×2.10×0.71 [B] Parşömen yerine uzun nesne · Late Roman Constantinople AD 330. Ancient bronze statue of a blind elderly Greek poet with curled beard in long draped cloak holding a tightly rolled 
+- `@2-zeuxippos-savasci` bezeme 0.79×2.10×0.62 · Late Roman Constantinople AD 330. Classical bronze statue of a standing helmeted Greek warrior in sculpted cuirass and pleated skirt with a shield on 
+- `@2-zeytinyagi-testisi` esya 0.80×0.81×0.73 · Late Roman Constantinople AD 330. Late Roman globular ribbed buff terracotta transport amphora, two matching thick handles, short narrow mouth sealed 
+- `@3-altin-kapi-kartal` bezeme 1.70×1.70×0.44 [B] İki yüzde kabartma, duvarla çakışmayı önle · Byzantine Constantinople May 1453. Circular marble medallion relief, single headed Roman eagle front view with wings spread, head turned sideways, lau
+- `@3-altin-kapi-xp-b` bezeme 1.70×1.70×0.19 · 
+- `@3-ayasofya-can` bezeme 0.89×1.24×0.89 [B] Çan boyutu ve konumu varsayımsal · Byzantine Constantinople May 1453. Late Byzantine cast bronze church bell, flared rounded lip, subtle incised bands and heavy crown loops at top, forg
+- `@3-balikci` insan 0.93×1.72×0.44 iskelet · Byzantine Constantinople May 1453. One full body adult one late Byzantine fisherman in wool cap and short grey tunic with leather boots carrying a rou
+- `@3-bocurgat` ulasim 1.45×1.38×1.60 · Byzantine Constantinople May 1453. Late medieval wooden horizontal windlass in two heavy timber A frame supports, drum wound with thick hemp cable, ra
+- `@3-bostan-citi` esya 1.93×1.95×0.37 · Byzantine Constantinople May 1453. Medieval vegetable garden gate of uneven vertical split chestnut slats with two horizontal rails bound with withies
+- `@3-bostan-sepeti` esya 0.69×0.47×0.59 [B] Sebzeler belirsiz · Byzantine Constantinople May 1453. Deep wicker hand basket heaped with fresh green leeks and dark leafy greens with white bulbs exposed, two small loo
+- `@3-bostanci-koylu` insan 0.71×1.72×0.40 iskelet · Byzantine Constantinople May 1453. One full body adult market gardener in belted short brown tunic, calf wraps, broad straw hat, patched cloth hose, s
+- `@3-capa` esya 0.99×0.30×1.58 · Byzantine Constantinople May 1453. Medieval forged iron grapnel anchor with four curved arms and heavy ring, resting on side. 
+- `@3-cenevizli-tayfa` insan 0.82×1.70×0.65 iskelet [B] Halat yerine direk benzeri parça · Byzantine Constantinople May 1453. One full body adult Genoese sailor in close wool cap, blue short doublet, grey hose and boots carrying a thick hank
+- `@3-cuha` esya 0.96×0.89×0.80 · Byzantine Constantinople May 1453. Folded thick wool broadcloth in three muted deep blue lengths, bound with tan rope. 
+- `@3-denizci-hamal` insan 0.79×1.69×0.36 iskelet · Byzantine Constantinople May 1453. One full body adult sailor with brown felt bonnet, short belted dull brick red jacket, close wool hose and ankle sh
+- `@3-devsirme` esya 0.80×0.93×0.29 · Byzantine Constantinople May 1453. Broken white marble chancel screen panel with shallow interlaced relief, snapped diagonal upper edge lying against 
+- `@3-ekmek-tablasi` esya 0.82×0.39×0.82 · Byzantine Constantinople May 1453. Shallow round reed bread tray loaded with six dusty golden round rustic loaves with simple scoring, frayed braided 
+- `@3-ekmekci` insan 0.79×1.64×0.59 iskelet [B] Sepet gövdeyle kaynaşmış · Byzantine Constantinople May 1453. One full body adult mature woman with white linen head veil, russet ankle length dress and apron carrying a broad r
+- `@3-el-arabasi` ulasim 0.90×0.90×1.85 [B] İki tekerli çıktı · Byzantine Constantinople May 1453. Late medieval wheelbarrow for stone rubble, single thick wooden spoked wheel at front, rough plank trough and two l
+- `@3-firin-kup` esya 0.49×0.64×0.50 · Byzantine Constantinople May 1453. Late Byzantine glazed slipware ceramic storage jar, warm brown clay with olive yellow glazed shoulder, rounded bell
+- `@3-galata-tuccari` insan 0.86×1.76×0.39 iskelet · Byzantine Constantinople May 1453. One full body adult Genoese merchant resident of Galata, wine red knee length cioppa over dark fitted hose, black l
+- `@3-halk-kadin` insan 0.90×1.62×0.37 iskelet · Byzantine Constantinople May 1453. One full body adult adult Byzantine townswoman in ankle length belted ochre wool tunic, dark muted blue maphorion c
+- `@3-hasir` esya 1.75×0.25×1.67 · Byzantine Constantinople May 1453. Plain rectangular reed sleeping mat with one end rolled back, woven muted brown edge. 
+- `@3-hasir-kalkan` esya 0.52×1.32×0.20 [B] Hasır yerine boyalı ahşap gibi · Byzantine Constantinople May 1453. Tall narrow fifteenth century Genoese wooden pavise shield standing vertically, central raised longitudinal spine, 
+- `@3-kandil` esya 0.11×0.32×0.11 [B] Askı zinciri kesintili · Byzantine Constantinople May 1453. Late Byzantine open bronze hanging church lamp with three suspension chains joined in a top ring. 
+- `@3-kandil-b` bezeme 0.19×0.32×0.19 · 
+- `@3-kazan` esya 0.69×0.80×0.73 · Byzantine Constantinople May 1453. Large blackened copper cauldron with riveted loop handles seated on a forged iron tripod. 
+- `@3-kesis-rahibe` insan 0.83×1.76×0.51 iskelet · Byzantine Constantinople May 1453. One full body adult Greek Orthodox monk in a very dark brown long wool robe and black soft koukoulion hood, long gr
+- `@3-kurutulmus-balik` esya 0.77×0.85×0.11 [B] Üst çıtayla bağlantılar eklenmeli · Byzantine Constantinople May 1453. Several split salted fish suspended vertically side by side from a short wooden rod with hemp cords. 
+- `@3-lahana` esya 0.51×0.24×0.56 · Byzantine Constantinople May 1453. One low growing cabbage plant, full pale green heart surrounded by broad dusty curled outer leaves, no soil. 
+- `@3-liman-kayigi` ulasim 1.73×1.27×5.20 · Byzantine Constantinople May 1453. Small late medieval rowboat of the Golden Horn, tarred carvel hull with raised stem, four transverse thwarts, oars 
+- `@3-manastir` insan 0.67×1.69×0.59 iskelet · Byzantine Constantinople May 1453. One full body adult one elderly nun wearing plain dark long robes and veiled head, looking down with hands folded o
+- `@3-migfer` esya 0.34×0.17×0.36 · Byzantine Constantinople May 1453. Mid fifteenth century Italian kettle hat of dull steel with broad sloping brim, simple rivets. 
+- `@3-mum-tasiyan` insan 0.54×1.67×0.60 iskelet · Byzantine Constantinople May 1453. One full body adult Byzantine woman in plain long blue gown with ivory linen head veil, holding tall unlit beeswax 
+- `@3-mumluk` esya 0.26×0.60×0.26 · Byzantine Constantinople May 1453. Tall Byzantine bronze altar candlestick on round foot with single thick unlit beeswax taper coated in drips, green 
+- `@3-odun-demeti` esya 0.69×1.20×0.76 · Byzantine Constantinople May 1453. Compact bundle of cut firewood branches tied tightly around the middle in two places with coarse hemp rope, bark st
+- `@3-oduncu` insan 0.82×1.68×0.63 iskelet · Byzantine Constantinople May 1453. One full body adult one late medieval wood carrier in worn grey knee tunic, hood, leg wraps and leather shoes, hold
+- `@3-okuz-arabasi` ulasim 1.86×2.04×2.71 [B] Koşum eklenecek · Byzantine Constantinople May 1453. Byzantine farm cart heavily loaded with bundles of cut reeds bound with rope, heavy timber rails, two large wooden 
+- `@3-orsu` esya 0.55×0.38×0.40 · Byzantine Constantinople May 1453. Late medieval compact forged iron block anvil mounted on a low oak stump. 
+- `@3-pamuk-cuvali` esya 0.80×0.78×0.54 · Byzantine Constantinople May 1453. One large open sack made from undyed coarse flax cloth with rolled top containing raw ivory cotton tufts, lower fab
+- `@3-papaz` insan 0.70×1.74×0.66 iskelet · Byzantine Constantinople May 1453. One full body adult elderly Byzantine priest in liturgical golden ochre phelonion over cream sticharion with subtle
+- `@3-rahip` insan 0.69×1.74×0.51 iskelet [B] Başlık dönem kontrolü gerekli · Byzantine Constantinople May 1453. One full body adult elderly Orthodox priest with grey beard in long black brown plain cassock and soft dark cap, ha
+- `@3-saman-balyasi` esya 0.45×0.43×1.06 · Byzantine Constantinople May 1453. Compact bundle of yellow straw tied firmly by two thick straw ropes in the traditional sheaf shape, lying horizonta
+- `@3-sandik` esya 1.06×0.55×0.61 · Byzantine Constantinople May 1453. Late medieval domed lid wooden merchant chest with riveted iron straps and small central lock. 
+- `@3-sarnic-sucu` insan 0.81×1.67×0.42 iskelet · Byzantine Constantinople May 1453. One full body adult man in simple knee length belted brown Byzantine tunic and fitted hose carrying two small woode
+- `@3-savunucu-ceneviz-arbaletci` insan 0.73×1.74×0.41 iskelet [B] Arbalet ayrı eklenmeli · Byzantine Constantinople May 1453. One full body adult Genoese crossbowman in small plain steel sallet and dark red riveted brigandine over short padd
+- `@3-savunucu-ceneviz-zirhli` insan 0.89×1.84×0.37 iskelet [B] Zırhı dönem örneğiyle karşılaştır · Byzantine Constantinople May 1453. One full body adult Genoese defender with Italian barbuta helmet, dark steel Milanese plate cuirass, mail collar an
+- `@3-savunucu-kalkanli` insan 0.88×1.77×0.62 iskelet(durur) · Byzantine Constantinople May 1453. One full body adult one weary guard standing at rest in a wide steel kettle hat, dark red padded coat and leather b
+- `@3-savunucu-rum-okcu` insan 0.78×1.72×0.39 iskelet [B] Yay ve sadak eksik · Byzantine Constantinople May 1453. One full body adult Greek archer wearing fitted russet kaftan, broad sash, low felt cap, boots, leather quiver and 
+- `@3-savunucu-rum-piyade` insan 0.79×1.80×0.44 iskelet · Byzantine Constantinople May 1453. One full body adult Byzantine citizen infantry defender, quilted ochre cotton padded coat over dark long tunic, bro
+- `@3-savunucu-venedikli` insan 0.87×1.69×0.37 iskelet · Byzantine Constantinople May 1453. One full body adult Venetian crewman guarding the city, short brick red fitted zupone jacket, brown hose, simple ro
+- `@3-sedye` ulasim 2.30×2.04×1.01 [C] Sedye yerine bozuk iki taşıyıcı · Byzantine Constantinople May 1453. Late medieval two-man carrying litter for transporting sacks up steep streets, two long chestnut poles extending at
+- `@3-sedye-b` ulasim 0.94×0.50×3.12 · 
+- `@3-sepetci` insan 0.65×1.21×0.81 iskelet(oturur) · Byzantine Constantinople May 1453. One full body adult elderly woman in dark ochre long gown and cream linen head covering seated on short stool weavi
+- `@3-seramik` esya 0.36×0.16×0.36 · Byzantine Constantinople May 1453. Late Byzantine sgraffito bowl, honey glazed interior incised with a bird motif and green splashes, unglazed buff fo
+- `@3-sergi` esya 1.66×1.10×0.92 · Byzantine Constantinople May 1453. Low medieval street stall of thick rough planks on crossed trestles with folded unbleached linen and bundles of dye
+- `@3-sogan` esya 0.16×0.76×0.16 · Byzantine Constantinople May 1453. Thick braid of small bronze onions tied with twisted straw, hangs vertically. 
+- `@3-soylu-erkek` insan 1.00×1.76×0.46 iskelet · Byzantine Constantinople May 1453. One full body adult late Byzantine official in ankle length narrow sleeve green damask kabbadion belted at waist, d
+- `@3-soylu-kadin` insan 1.00×1.64×0.38 iskelet · Byzantine Constantinople May 1453. One full body adult noblewoman with covered hair and high headdress, long wide sleeved wine red silk gown under a m
+- `@3-su-kirbasi` esya 0.65×0.60×0.28 · Byzantine Constantinople May 1453. One full old fashioned pear shaped dark brown goatskin water flask with a stubby wooden neck plug, stitched edges a
+- `@3-su-tasiyan` insan 0.74×1.65×0.65 iskelet · Byzantine Constantinople May 1453. One full body adult townswoman in dark green long dress and wrapped cream head kerchief carrying a copper water pit
+- `@3-sundurma` esya 2.30×2.16×2.04 [B] Sundurma yerine kapalı tezgâh · Byzantine Constantinople May 1453. Late Byzantine patched beige cloth shop shelter sloping from a timber wall beam to two narrow supports with tied ro
+- `@3-tamirci` insan 0.79×1.22×1.39 iskelet(oturur) · Byzantine Constantinople May 1453. One full body adult kneeling wall repair worker in faded ochre tunic with rolled sleeves and felt cap, both hands g
+- `@3-tas-tasiyan` insan 0.68×1.70×0.51 iskelet · Byzantine Constantinople May 1453. One full body adult bearded civilian in brown hood, patched dark wool coat and hose, carrying a flat block of rubbl
+- `@3-tokmak` esya 0.34×0.54×0.14 · Byzantine Constantinople May 1453. Heavy medieval wooden mallet with broad rectangular oak head and short worn handle. 
+- `@3-turp` esya 0.42×0.25×0.56 · Byzantine Constantinople May 1453. Tied bunches of white radishes with leafy green tops in an oval wicker pannier. 
+- `@3-yarali` insan 0.60×1.67×0.40 iskelet [B] Sargı ve askı belirsiz · Byzantine Constantinople May 1453. One full body adult bearded weary city guard with dark wool tunic, faded padded vest, wrapped linen bandage over br
+- `@3-yolcu` insan 0.76×1.69×1.01 iskelet · Byzantine Constantinople May 1453. One full body adult pilgrim walking cautiously hunched under a cloth bundle, wearing russet hood and brown wool clo
+- `@3-zanaatkar-dukkanci` insan 0.89×1.70×0.35 iskelet · Byzantine Constantinople May 1453. One full body adult bearded male artisan wearing muted ochre long sleeved tunic below knees, charcoal felt cap, tan
+- `@3-zift` esya 0.61×0.59×0.61 · Byzantine Constantinople May 1453. Small coopered wooden bucket with dark tar residue and a thick fiber brush on rim. 
+- `@4-alim` insan 0.67×1.75×0.72 iskelet · Ottoman Istanbul 1890. One full body adult one silver bearded Ottoman scholar standing alone reading from an open book in his hands, white turban, lon
+- `@4-ampir-tepelik` bezeme 2.53×0.88×2.60 [C] Tepe süslemesi yerine kapalı kütle · Ottoman Istanbul 1890. Ottoman Empire style white marble fountain crest, wide horizontal low carved ornament with central rosette, radiating acanthus 
+- `@4-arabaci` insan 1.11×1.27×0.86 [C] Tekerlekli koltukla birleşmiş · Ottoman Istanbul 1890. One full body adult coachman wearing fez, grey European tailored coat and dark trousers, seated driving posture with arms exten
+- `@4-asker` insan 0.66×1.75×0.34 iskelet · Ottoman Istanbul 1890. One full body adult Ottoman infantryman with short moustache red fez, fitted navy uniform jacket with red collar and piping, br
+- `@4-at-siyah` hayvan 1.48×1.47×2.40 [C] At arabayla kaynaşmış · Ottoman Istanbul 1890. Single standing black city carriage horse with matching leather harness and brass fittings, no cart. 
+- `@4-bakirci` esya 0.65×0.55×0.65 · Ottoman Istanbul 1890. Ottoman coppersmith work stump with iron forming stake and partially shaped shallow copper dish. 
+- `@4-balik-oltasi` insan 1.37×1.70×0.82 iskelet(durur) [B] Olta ipi eksik, rıhtım kenarına yerleştir · Ottoman Istanbul 1890. One full body adult one fisherman leaning over a pier in dark waistcoat, simple white shirt, baggy trousers and wool cap, hauli
+- `@4-balikci-galata` insan 0.91×1.75×0.79 iskelet(durur) [B] Ağ dikey biçimde uzamış · Ottoman Istanbul 1890. One full body adult weathered Galata fisherman wearing knitted dark cap, wool waistcoat, cream shirt, dark loose trousers, mend
+- `@4-bekci` insan 0.86×1.70×0.54 iskelet · Ottoman Istanbul 1890. One full body adult night watchman in long dark brown greatcoat over shalvar, red fez with cloth wrap, holding a stout iron tip
+- `@4-cesme-aynaligi` bezeme 0.62×0.92×0.19 [B] Kemer oranı ve musluk konumu uyarlanmalı · Ottoman Istanbul 1890. Ottoman marble fountain panel, narrow vertical rectangular wall plaque with shallow carved relief ogee arch, paired slender cyp
+- `@4-cicek-tasi` insan 0.67×1.61×0.60 iskelet · Ottoman Istanbul 1890. One full body adult young woman in long brown walking skirt, cream blouse, fitted burgundy jacket and small hat carrying a bouq
+- `@4-cicekci` insan 0.95×1.59×0.55 iskelet · Ottoman Istanbul 1890. One full body adult Ottoman street flower seller in patterned skirt dark waistcoat and knotted scarf holding a wide basket of p
+- `@4-dervis` insan 1.03×1.88×0.50 iskelet · Ottoman Istanbul 1890. One full body adult Mevlevi dervish on the street in tall honey brown felt sikke, long dark wool hırka robe over pale dress, pl
+- `@4-dilenci` insan 1.03×1.12×0.87 iskelet(oturur) · Ottoman Istanbul 1890. One full body adult elderly man sitting cross legged in a patched dark robe, faded red fez, worn shoes beside his knees, small 
+- `@4-dolmabahce-vazo` bezeme 0.65×1.20×0.50 · Ottoman Istanbul 1890. Ottoman baroque carved white marble balustrade ornament vase, fluted urn with paired acanthus scroll handles on square foot and
+- `@4-efendi` insan 0.83×1.76×0.36 iskelet · Ottoman Istanbul 1890. One full body adult urban civil servant in plain dark navy Istanbulin frock coat with high stand collar, matching trousers, bla
+- `@4-ermeni-erkek` insan 0.85×1.70×0.34 iskelet · Ottoman Istanbul 1890. One full body adult middle aged artisan in dark red fez, indigo short cepken jacket over cream striped shirt, wide sash, dark l
+- `@4-esnaf` insan 0.74×1.74×0.36 iskelet · Ottoman Istanbul 1890. One full body adult moustached mature male bazaar shopkeeper wearing short red fez with dark tassel, ivory collarless shirt, na
+- `@4-fayton` ulasim 1.76×2.44×3.71 [B] Tekerlek ve koşum kontrolü · Ottoman Istanbul 1890. Two horse open black lacquered Ottoman phaeton carriage seen in old photographs of Pera, folded black leather canopy, facing up
+- `@4-fener` esya 0.20×0.42×0.20 · Ottoman Istanbul 1890. Portable hexagonal Ottoman brass oil lantern with pierced conical cap, smoky frosted glass, ring handle. 
+- `@4-fes-b` bezeme 0.28×0.28×0.28 · 
+- `@4-frenk` insan 1.93×1.80×0.50 [C] İki kişi elden birleşmiş · Ottoman Istanbul 1890. One full body adult European visitor in black bowler hat, dark grey frock coat, burgundy waistcoat with brass watch chain, star
+- `@4-frenk-kadin` insan 0.92×1.69×0.45 iskelet · Ottoman Istanbul 1890. One full body adult European woman of Pera in fitted high neck dark teal 1890 walking gown with long skirt, matching small feat
+- `@4-gayrimuslim-kadin` insan 0.78×1.65×0.55 iskelet · Ottoman Istanbul 1890. One full body adult adult Galata resident, modest European 1890 day dress with high collar and long olive skirt, fitted dark bo
+- `@4-gaz-tenekesi` esya 0.34×0.53×0.26 · Ottoman Istanbul 1890. Late nineteenth century plain rectangular soldered kerosene tin with top handle and small capped spout, dull galvanized finish.
+- `@4-gazete-okuru` insan 0.65×1.74×0.70 iskelet · Ottoman Istanbul 1890. One full body adult Ottoman clerk standing reading unfolded pale newspaper in both hands, burgundy fez and charcoal suit with w
+- `@4-gazete-saticisi` insan 0.60×1.68×0.61 iskelet · Ottoman Istanbul 1890. One full body adult young Ottoman newspaper vendor in short red fez, brown waistcoat and charcoal trousers, cradling bundle of 
+- `@4-hali` esya 1.49×0.33×1.90 · Ottoman Istanbul 1890. Pair of partially rolled Ottoman rugs stacked together with burgundy field, navy geometric borders and short cream fringes. 
+- `@4-hamal` insan 0.78×1.68×0.52 iskelet · Ottoman Istanbul 1890. One full body adult stocky male porter with worn felt cap wrapped in cloth, patched cotton shirt, waistcoat, red sash, loose da
+- `@4-hamal-yuklu` insan 1.11×1.73×1.05 iskelet · Ottoman Istanbul 1890. One full body adult muscular Ottoman porter with a white headwrap and navy baggy trousers leaning forward beneath two roped clo
+- `@4-hanim` insan 0.56×1.66×0.76 iskelet · Ottoman Istanbul 1890. One full body adult Ottoman woman walking in a deep blue ferace and gathered white yashmak head veil, both hands holding small 
+- `@4-hotoz` bezeme 0.28×0.38×0.22 [C] Hotoz yerine insan başı · Ottoman Istanbul 1890. Carved Ottoman white marble grave finial shaped like ornate female headdress with delicate rosette band, layered floral folds a
+- `@4-ibrik` esya 0.39×0.44×0.22 · Ottoman Istanbul 1890. Ottoman tinned copper ewer with narrow curved spout, hinged pointed lid and tall swept handle. 
+- `@4-kahve-musterisi` insan 0.69×1.27×0.67 iskelet(oturur) · Ottoman Istanbul 1890. One full body adult elderly bearded Ottoman man in dark red fez, brown wool jacket and striped sash sitting on tiny woven stool
+- `@4-kahve-ocagi` esya 0.79×0.85×0.79 · Ottoman Istanbul 1890. Traditional small Ottoman coffeehouse charcoal brazier on three legs, hammered copper round bowl with grey sand and two small b
+- `@4-kahveci` insan 1.01×1.73×0.71 iskelet(durur) · Ottoman Istanbul 1890. One full body adult Ottoman coffee house waiter with moustache fez dark vest striped shirt baggy trousers and white apron walki
+- `@4-kantar` esya 0.81×0.65×0.33 [B] Zincirler kontrol edilmeli · Ottoman Istanbul 1890. Ottoman market balance on turned brass post mounted on wooden base, two wide brass pans hanging on chains. 
+- `@4-karpuz-tabla` esya 1.38×1.24×0.70 [B] Karpuzlar ayırt edilmiyor · Ottoman Istanbul 1890. Dark wooden street stall table with short trestle legs and whole striped watermelons nestled on straw, late Ottoman market, no 
+- `@4-kavuk` bezeme 0.34×0.42×0.36 · Ottoman Istanbul 1890. Ottoman headstone finial only, white marble carved bulbous folded turban wrapped diagonally around upright ribbed cap, short cy
+- `@4-kavun-sergisi` esya 0.82×0.71×1.12 · Ottoman Istanbul 1890. One broad shallow wooden crate overflowing with oval golden green striped melons on straw, rustic hand sawn sides, no text. 
+- `@4-kayikci` insan 0.81×1.73×0.33 iskelet · Ottoman Istanbul 1890. One full body adult male rower of the Golden Horn in red fez, white billowing linen shirt, dark fitted waistcoat, thick colored
+- `@4-keser` esya 0.42×0.46×0.09 [C] Keser yerine bıçak · Ottoman Istanbul 1890. Ottoman carpenter adze with forged black iron blade transverse to curved ash handle. 
+- `@4-kestane` esya 0.71×0.45×0.88 · Ottoman Istanbul 1890. Ottoman copper chestnut roasting pan filled with scored brown chestnuts on short blackened iron brazier. 
+- `@4-kunduraci` insan 0.67×1.22×0.72 iskelet(oturur) · Ottoman Istanbul 1890. One full body adult moustached cobbler in fez leather apron white shirt and loose trousers seated on wooden stool bent over a s
+- `@4-kurt-arnavut-tasra` insan 0.78×1.74×0.34 iskelet · Ottoman Istanbul 1890. One full body adult Albanian rural visitor wearing short white felt cap, embroidered dark red waistcoat over white shirt, white
+- `@4-lakerda` esya 0.44×0.41×0.62 [B] Dilim yerine bütün balık görünüyor · Ottoman Istanbul 1890. Low open brine cask filled with neat rounds of salted bonito in brine, dark iron hoops. 
+- `@4-limon` esya 0.61×0.64×0.57 [B] Üstteki nesneler belirsiz · Ottoman Istanbul 1890. Rough shallow wooden crate with yellow lemons resting on leaves. 
+- `@4-manav` esya 2.09×2.10×1.44 · Ottoman Istanbul 1890. Late Ottoman grocer wooden tiered fruit display on four legs with separate bins of apples, pale pears and oranges. 
+- `@4-manda` hayvan 0.87×1.45×2.28 iskelet · Ottoman Istanbul 1890. Single dark slate grey Anatolian domestic water buffalo with wide back swept horns standing in a relaxed posture. 
+- `@4-mezar-tasi` esya 0.59×1.63×0.26 [B] Kitabe yok, yalnız uzakta · Ottoman Istanbul 1890. Ottoman marble grave marker with carved turban finial and weathered shallow floral relief, no readable text. 
+- `@4-musluman-kadin-carsaf` insan 0.71×1.62×0.49 iskelet · Ottoman Istanbul 1890. One full body adult woman in late nineteenth century deep charcoal two piece Ottoman charshaf, long gathered skirt and short da
+- `@4-musluman-kadin-ferace` insan 0.66×1.65×0.71 iskelet · Ottoman Istanbul 1890. One full body adult adult woman walking outdoors dressed in ankle length muted plum ferace with a wide cape collar, long sleeve
+- `@4-odun-kufesi` esya 0.67×1.10×0.67 · Ottoman Istanbul 1890. Large tall tapered Ottoman porter basket, heavy willow weave, two dark leather shoulder straps against the flat back, filled wi
+- `@4-pera-ziyaretci` insan 0.72×1.81×0.41 iskelet · Ottoman Istanbul 1890. One full body adult one European gentleman strolling alone, black bowler hat and dark morning coat over waistcoat, striped trou
+- `@4-piyade-kayigi` ulasim 1.45×1.42×7.80 · Ottoman Istanbul 1890. Very slender elegant wooden Bosporus passenger caique, graceful upswept pointed ends, varnished walnut strakes, low red velvet 
+- `@4-rahle` esya 0.53×0.62×0.38 [B] Üst levhayı ve açıyı kontrol et · Ottoman Istanbul 1890. Ottoman carved wooden folding X shaped book stand, dark walnut with small pale inlaid geometric stars, open and empty. 
+- `@4-rum-erkek` insan 0.67×1.72×0.33 iskelet · Ottoman Istanbul 1890. One full body adult middle aged Pera shopkeeper with trimmed beard wearing burgundy fez, European style three piece grey suit, 
+- `@4-saka` insan 0.73×1.71×0.61 iskelet · Ottoman Istanbul 1890. One full body adult water carrier with red fez, weathered leather apron and a goatskin waterskin strapped to his back, short ja
+- `@4-saksilar` esya 0.78×0.32×0.34 · Ottoman Istanbul 1890. Long thin worn wooden windowsill planter with red pelargoniums and trailing green foliage. 
+- `@4-sandalye` esya 0.39×0.87×0.44 · Ottoman Istanbul 1890. Late Ottoman coffeehouse chair of bent beech wood, rounded curving loop back, circular woven cane seat, four slender splayed le
+- `@4-sefer-tasi` esya 0.29×0.41×0.28 · Ottoman Istanbul 1890. Late Ottoman stacked three tier tinned copper lunch carrier with arched iron fastening handle. 
+- `@4-semaver` esya 0.36×0.58×0.41 · Ottoman Istanbul 1890. Ornate late Ottoman hammered copper samovar, small brass spout, dark handles and a fitted teapot on top. 
+- `@4-serbet-gugumu` esya 0.56×0.77×0.32 · Ottoman Istanbul 1890. Ornate Ottoman sherbet vendor's burnished copper ewer, narrow neck, pointed domed lid, long curved attached spout and a single 
+- `@4-seyyar-mangal` esya 0.71×0.39×0.32 · Ottoman Istanbul 1890. Late Ottoman chestnut vendor rectangular brazier forged from thin dark iron sheet on short legs, open top full of roasted brown
+- `@4-seyyar-satici` insan 0.73×1.74×0.39 iskelet · Ottoman Istanbul 1890. One full body adult street sherbet seller in white apron, rolled sleeves cream shirt, red embroidered vest, red fez and loose t
+- `@4-sikke-b` bezeme 0.27×0.42×0.28 · 
+- `@4-simit-tabla` esya 0.89×0.24×0.89 · Ottoman Istanbul 1890. One circular shallow polished wooden street vendor tray densely laden with sesame crusted golden simit bread rings, upright sta
+- `@4-simitci` insan 0.83×1.94×0.68 iskelet · Ottoman Istanbul 1890. One full body adult young moustached street vendor in dark vest striped shirt and sash, balancing a circular wooden tray piled 
+- `@4-softa` insan 0.77×1.69×0.43 iskelet · Ottoman Istanbul 1890. One full body adult young clean shaven medrese student in small ivory turban, plain brown robe over blue grey striped entari, p
+- `@4-su-saticisi` insan 0.77×1.72×0.53 iskelet · Ottoman Istanbul 1890. One full body adult seller of drinking water in short embroidered jacket, white shirt and loose trousers, red fez wrapped with 
+- `@4-sucu-cirak` insan 0.63×1.68×0.68 iskelet · Ottoman Istanbul 1890. One full body adult young water carrier wearing felt fez, short blue jacket and sash leaning forward with a rounded copper jug 
+- `@4-surucu` insan 0.61×1.71×0.46 iskelet · Ottoman Istanbul 1890. One full body adult one standing carriage driver wearing red fez and long charcoal frock coat, knee boots, holding a coiled lea
+- `@4-tahtirevan` ulasim 1.53×2.62×3.20 [C] Tahtırevan yerine tekerlekli araç · Ottoman Istanbul 1890. Late Ottoman sedan chair, small enclosed black painted wooden passenger cabin, curved top, glazed upper half with ochre drapes,
+- `@4-tahtirevan-b` ulasim 0.94×1.79×3.12 · 
+- `@4-talika` ulasim 1.59×2.30×2.83 [B] Çeki oku ve tekerlekler kontrol edilmeli · Ottoman Istanbul 1890. Ottoman provincial talika spring wagon, compact blue painted wooden body on four large spoked wheels, cream arched canvas roof 
+- `@4-tente` esya 2.82×2.85×1.84 [B] Destekler duvara sabitlenmeli · Ottoman Istanbul 1890. Late Ottoman shop canvas awning in muted red and cream narrow stripes with shallow scalloped trim and two dark iron side suppor
+- `@4-tulumba` esya 1.50×1.43×0.56 [B] Pompa kolları eksik · Ottoman Istanbul 1890. Late nineteenth century Ottoman manual fire pump tulumba, compact rectangular red painted wooden water chest on four carrying p
+- `@4-tulumbaci` insan 0.73×1.71×0.32 iskelet · Ottoman Istanbul 1890. One full body adult athletic volunteer firefighter with white cotton shirt sleeves rolled up, vivid sash, dark knee length loos
+- `@4-ulema` insan 1.47×1.68×0.61 [C] İki figür bir arada · Ottoman Istanbul 1890. One full body adult senior scholar with short grey beard, layered white turban wrapped over fez, full length dark green open ro
+- `@4-usturmaca` esya 0.81×0.86×0.25 [B] Halka biçiminde, orta planda kullan · Ottoman Istanbul 1890. Traditional oval knotted rope fender for wooden boat, coarse tarred hemp lattice and spliced eye. 
+- `@4-yahudi-erkek` insan 0.89×1.68×0.48 iskelet · Ottoman Istanbul 1890. One full body adult older Balat resident with short grey beard, dark wrapped headgear, long brown entari, navy open robe, muted
+- `@4-yalak` esya 1.27×0.74×0.66 · Ottoman Istanbul 1890. Ottoman street animal watering trough of grey veined marble with simple scalloped end panels. 
+- `@4-yukcu` insan 0.81×1.76×0.89 iskelet(durur) · Ottoman Istanbul 1890. One full body adult porter in rolled white shirt and red sash with dark trousers carrying one wooden produce crate held at wais
+- `@4-zaptiye` insan 0.91×1.73×0.32 iskelet · Ottoman Istanbul 1890. One full body adult Ottoman policeman in red fez with black tassel, dark navy high collar uniform jacket with brass buttons and
+
+## v11 insan ve eşya: `!ad`
+
+- `!1-kisi-amforaci` insan 0.7×0.5×2.0 4200üç iskelet
+- `!1-kisi-ciftci` insan 0.6×0.6×1.8 4200üç iskelet
+- `!1-kisi-himation` insan 0.7×0.6×1.7 4200üç iskelet
+- `!1-kisi-khiton` insan 0.6×0.5×1.7 4200üç iskelet
+- `!1-kisi-nobetci` insan 0.6×0.6×2.2 4200üç iskelet
+- `!1-kisi-ortulu` insan 0.5×0.5×1.6 4200üç iskelet
+- `!1-kisi-oturan` insan 0.6×0.8×1.3 4200üç iskelet
+- `!1-kisi-oturan-2` insan 0.6×0.8×1.3 4200üç iskelet
+- `!1-kisi-peplos` insan 0.5×0.4×1.6 4200üç iskelet
+- `!2-kisi-hamal` insan 0.7×0.7×1.8 4200üç iskelet
+- `!2-kisi-isci` insan 0.6×0.7×1.7 4200üç iskelet
+- `!2-kisi-kadin` insan 0.6×0.4×1.6 4200üç iskelet
+- `!2-kisi-memur` insan 0.6×0.6×1.7 4200üç iskelet
+- `!2-kisi-muhafiz` insan 0.7×0.6×2.2 4200üç iskelet
+- `!2-kisi-oturan` insan 0.6×0.8×1.3 4200üç iskelet
+- `!2-kisi-paenula` insan 0.7×0.6×1.7 4200üç iskelet
+- `!2-kisi-seyirci` insan 0.6×0.8×1.3 4200üç iskelet
+- `!2-kisi-seyirci-kadin` insan 0.5×0.8×1.3 4200üç iskelet
+- `!2-kisi-stola` insan 0.6×0.4×1.6 4200üç iskelet
+- `!2-kisi-tunika` insan 0.6×0.5×1.7 4200üç iskelet
+- `!3-kisi-kadin` insan 0.5×0.4×1.6 4200üç iskelet
+- `!3-kisi-kadin-koyu` insan 0.6×0.7×1.6 4200üç iskelet
+- `!3-kisi-kaftan` insan 0.6×0.4×1.8 4200üç iskelet
+- `!3-kisi-kesis` insan 0.6×0.6×1.8 4200üç iskelet
+- `!3-kisi-koylu` insan 0.6×0.6×1.8 4200üç iskelet
+- `!3-kisi-oduncu` insan 0.9×0.6×1.8 4200üç iskelet
+- `!3-kisi-oturan` insan 0.6×0.8×1.3 4200üç iskelet
+- `!3-kisi-oturan-2` insan 0.6×0.8×1.3 4200üç iskelet
+- `!3-kisi-savunucu` insan 0.7×0.6×2.2 4200üç iskelet
+- `!3-kisi-soylu` insan 0.6×0.5×1.8 4200üç iskelet
+- `!4-kisi-carsaf` insan 0.5×0.4×1.6 4200üç iskelet
+- `!4-kisi-dervis` insan 0.6×0.5×1.9 4200üç iskelet
+- `!4-kisi-efendi` insan 0.6×0.5×1.8 4200üç iskelet
+- `!4-kisi-esnaf` insan 0.6×0.3×1.8 4200üç iskelet
+- `!4-kisi-ferace` insan 0.6×0.5×1.6 4200üç iskelet
+- `!4-kisi-ferace-yesil` insan 0.6×0.6×1.6 4200üç iskelet
+- `!4-kisi-hamal` insan 0.6×0.8×1.8 4200üç iskelet
+- `!4-kisi-hanim` insan 0.6×0.5×1.7 4200üç iskelet
+- `!4-kisi-oturan` insan 0.6×0.8×1.3 4200üç iskelet
+- `!4-kisi-oturan-2` insan 0.6×0.8×1.3 4200üç iskelet
+- `!4-kisi-rum` insan 0.6×0.3×1.8 4200üç iskelet
+- `!4-kisi-simitci` insan 0.7×0.6×1.8 4200üç iskelet
+- `!4-kisi-softa` insan 0.6×0.6×1.8 4200üç iskelet
+- `!4-kisi-yuklu` insan 0.7×0.7×1.8 4200üç iskelet
+- `!4-kisi-zaptiye` insan 0.6×0.5×1.8 4200üç iskelet
+- `!0-araba-el` 1.0×2.0×1.0 5997üç
+- `!0-basamak-tas` 2.0×1.5×0.8 320üç
+- `!0-bitki-asma-cardagi` 1.7×3.3×3.4 554üç
+- `!0-bitki-cali` 1.4×1.7×1.8 7000üç
+- `!0-bitki-cali-kucuk` 1.6×0.4×0.6 2946üç
+- `!0-bitki-cali-seyrek` 1.7×2.3×1.3 8000üç
+- `!0-bitki-fistik-cami` 17.8×16.1×11.0 9000üç
+- `!0-bitki-incir` 4.1×4.0×3.4 11455üç
+- `!0-bitki-isirgan` 0.3×0.2×0.6 3000üç
+- `!0-bitki-ot` 0.4×0.5×0.4 1272üç
+- `!0-bitki-ot-genis` 0.4×0.5×0.3 1904üç
+- `!0-bitki-sahil-cami` 6.5×5.6×11.6 251üç
+- `!0-bitki-servi` 3.1×3.0×10.7 268üç
+- `!0-bitki-servi-dolgun` 3.0×3.3×9.0 9232üç
+- `!0-bitki-servi-ince` 3.9×3.8×11.7 7858üç
+- `!0-bitki-zeytin` 5.3×5.4×5.4 119üç
+- `!0-bitki-zeytin-yasli` 6.0×6.3×5.2 11935üç
+- `!0-comlek-tencere` 0.4×0.3×0.3 3000üç
+- `!0-comlekler` 1.3×1.5×0.8 5997üç
+- `!0-cuvallar` 1.1×1.1×0.7 1450üç
+- `!0-el-degirmeni` 0.6×0.6×0.3 3000üç
+- `!0-enkaz-tekne` 9.9×13.9×10.2 (taban -0.5) 1766üç
+- `!0-govde-devrik` 3.0×0.3×0.3 3000üç
+- `!0-hayvan-boga` 0.7×2.4×1.5 2840üç
+- `!0-hayvan-esek` 0.5×2.7×1.5 2573üç
+- `!0-hayvan-kaz` 0.3×0.7×0.7 1246üç
+- `!0-hayvan-keci` 0.3×1.3×0.9 2536üç
+- `!0-hayvan-kopek` 0.3×1.1×0.7 856üç
+- `!0-hayvan-koyun` 0.4×1.3×1.0 2186üç
+- `!0-iskele-ahsap-a` 2.1×1.7×2.4 2624üç
+- `!0-iskele-ahsap-b` 2.0×2.0×1.8 2408üç
+- `!0-iskele-ahsap-c` 1.9×2.0×2.5 2428üç
+- `!0-iskele-ahsap-dar` 3.1×19.0×7.5 (taban -1.0) 15936üç
+- `!0-iskele-kazikli` 10.7×2.6×4.6 (taban -2.4) 636üç
+- `!0-kasa-acik` 0.7×0.5×0.3 1656üç
+- `!0-kaya-kiyi-a` 4.9×10.4×1.4 11999üç
+- `!0-kaya-kiyi-b` 9.0×5.6×1.5 11999üç
+- `!0-kaya-kiyi-c` 4.0×3.7×1.3 11999üç
+- `!0-kaya-yosunlu-a` 2.2×3.4×1.5 6000üç
+- `!0-kaya-yosunlu-b` 2.7×3.3×1.3 6000üç
+- `!0-kaya-yosunlu-c` 2.1×2.1×1.1 5000üç
+- `!0-kaya-yosunlu-d` 2.1×2.0×1.8 6000üç
+- `!0-kaya-yosunlu-e` 1.8×3.0×1.2 6000üç
+- `!0-kaya-yosunlu-f` 2.1×2.8×1.3 6000üç
+- `!0-kayik-kucuk` 3.3×4.6×1.0 322üç
+- `!0-kova` 0.3×0.3×0.4 2999üç
+- `!0-kova-ahsap` 0.4×0.4×0.4 2914üç
+- `!0-kova-cifti` 0.9×0.6×0.4 2999üç
+- `!0-kupler` 0.8×0.8×0.9 1728üç
+- `!0-kutuk` 1.2×1.3×0.5 5998üç
+- `!0-kuyu-bilezigi-tas` 1.4×1.4×0.8 5949üç
+- `!0-legen-bakir` 0.5×0.4×0.1 3000üç
+- `!0-masa-dar` 1.6×0.7×0.8 1564üç
+- `!0-merdiven-dayama` 0.1×0.9×3.6 736üç
+- `!0-raf-uc-katli` 2.2×0.6×1.1 920üç
+- `!0-sepet-hasir` 0.5×0.5×0.4 2376üç
+- `!0-sepet-kucuk` 0.4×0.3×0.1 6728üç
+- `!0-sepet-orgu` 0.6×0.6×0.5 4874üç
+- `!0-sepet-takimi` 1.3×1.5×0.6 3680üç
+- `!0-tabure` 0.4×0.4×0.4 3000üç
+- `!0-tabure-alcak` 0.4×0.3×0.3 3000üç
+- `!0-tekne-legen` 0.6×0.6×0.4 3000üç
+- `!0-tente-duz` 3.5×3.0×2.4 1628üç
+- `!0-tente-kemerli` 3.4×2.7×2.7 1760üç
+- `!1-ag-kurutma` 7.5×0.1×1.6 112üç
+- `!1-agil` 8.0×7.4×4.7 (taban -0.5) 1477üç
+- `!1-amfora-boyunlu` 0.4×0.4×0.6 3000üç
+- `!1-amfora-rodos` 0.2×0.2×0.8 624üç
+- `!1-amfora-siyah-figur` 0.3×0.3×0.4 7653üç
+- `!1-atolye-tahil` 15.7×15.2×6.1 (taban -0.5) 8009üç
+- `!1-canak-takimi` 0.7×0.5×0.5 5664üç
+- `!1-canak-takimi-kirmizi` 0.8×0.5×0.5 5998üç
+- `!1-ciftlik-evi-asma` 8.0×6.1×4.2 (taban -0.5) 2487üç
+- `!1-comlekci-tezgahi` 1.2×1.0×1.4 11999üç
+- `!1-demirci` 10.5×10.3×5.7 (taban -0.5) 6249üç
+- `!1-depo-iskeleli` 7.9×7.5×6.7 (taban -0.5) 2645üç
+- `!1-ev-ahsap-cikmali` 7.7×7.7×5.4 (taban -0.5) 2177üç
+- `!1-ev-tas-altlikli` 7.6×6.6×4.8 (taban -0.5) 450üç
+- `!1-gemi-hangari` 11.9×19.4×9.8 (taban -3.8) 8702üç
+- `!1-gemi-ticaret` 9.4×14.1×10.1 (taban -1.1) 1762üç
+- `!1-iskele` 9.1×13.1×9.0 (taban -5.1) 4554üç
+- `!1-kayik-balikci` 3.0×4.6×1.6 (taban -0.3) 598üç
+- `!1-lekythos-euthymachos` 0.4×0.4×1.3 6000üç
+- `!1-pazar-tezgahlari` 12.3×10.8×3.1 (taban -0.5) 8610üç
+- `!1-sandal-ahsap` 2.8×4.7×1.3 6000üç
+- `!1-stel-cocuklu` 0.6×0.2×0.9 6000üç
+- `!1-stel-giustiniani` 0.5×0.2×1.4 6000üç
+- `!1-stel-paros` 0.5×0.2×2.4 6000üç
+- `!1-stoa-dor` 10.4×9.3×5.0 (taban -0.5) 4268üç
+- `!1-stoa-resimli` 16.4×5.6×6.7 3516üç
+- `!1-sutun-dor` 1.1×1.1×5.2 1720üç
+- `!1-tezgah-kapali-ahsap` 5.0×4.1×3.4 (taban -0.5) 1046üç
+- `!1-tezgah-tenteli` 2.6×2.7×2.9 954üç
+- `!1-tezgah-tenteli-cift` 2.6×2.8×3.0 1053üç
+- `!1-tholos` 11.3×8.9×7.9 (taban -0.5) 3754üç
+- `!2-amfora-takimi` 0.6×2.1×1.0 6000üç
+- `!2-araba-iki-teker` 1.3×2.6×1.5 1314üç
+- `!2-baslik-bizans` 0.7×0.7×0.4 3000üç
+- `!2-bitki-servi-saksi` 0.6×0.6×2.4 360üç
+- `!2-ciftlik-evi` 14.1×11.5×8.2 (taban -0.5) 2741üç
+- `!2-demirci` 8.7×8.1×6.2 (taban -0.5) 8427üç
+- `!2-depo-tas-yontma` 7.4×7.4×6.1 656üç
+- `!2-ev-cok-katli` 6.7×6.7×5.1 (taban -0.5) 1016üç
+- `!2-ev-dukkanli` 8.0×8.9×6.5 (taban -0.5) 1140üç
+- `!2-ev-yapim-halinde` 8.2×6.7×3.0 (taban -0.5) 1512üç
+- `!2-gemi-yuk` 9.7×19.1×11.7 (taban -1.1) 5426üç
+- `!2-gemi-yuk-dogu` 9.6×20.0×13.7 (taban -1.8) 4534üç
+- `!2-iskele-liman` 12.4×16.7×10.5 (taban -2.9) 3710üç
+- `!2-iskele-santiye` 8.5×2.2×13.3 1082üç
+- `!2-iskele-santiye-alcak` 7.3×2.2×13.3 882üç
+- `!2-kaide-bizans` 0.9×0.9×0.3 3000üç
+- `!2-kaide-mermer` 0.8×0.8×0.7 2999üç
+- `!2-kaide-tambur` 1.0×1.0×0.6 550üç
+- `!2-kemer-dizisi` 30.0×2.3×9.5 15858üç
+- `!2-lahit-eros` 2.4×2.2×1.1 24786üç
+- `!2-masa-mermer` 1.3×1.6×0.9 4402üç
+- `!2-pazar-revakli` 14.9×12.3×7.4 (taban -0.5) 7456üç
+- `!2-sutun-dor` 2.2×2.2×6.0 1984üç
+- `!2-sutun-duz` 0.9×0.9×3.4 2778üç
+- `!2-sutun-ion` 1.3×1.0×4.8 6000üç
+- `!2-sutun-ion-boyali` 1.3×1.2×4.2 6000üç
+- `!2-sutun-mermer` 0.8×0.8×4.5 952üç
+- `!2-sutunlar-porfir` 7.9×1.2×6.0 11576üç
+- `!2-tapinak-dor-korint` 9.9×19.8×13.3 4462üç
+- `!2-tapinak-yuvarlak` 9.4×12.7×11.9 (taban -0.5) 5982üç
+- `!2-tekne-herculaneum` 7.9×9.0×6.7 (taban -0.4) 11772üç
+- `!2-tezgah-bez-tenteli` 9.4×8.0×4.9 (taban -0.5) 4880üç
+- `!2-vinc-buyuk` 6.9×9.2×10.3 262üç
+- `!3-agil-sundurma` 9.7×9.0×5.3 (taban -0.5) 2102üç
+- `!3-ahir-dis-merdiven` 15.6×13.7×9.3 (taban -0.5) 4478üç
+- `!3-amfora-bizans` 0.4×0.4×0.5 1384üç
+- `!3-araba-dort-teker` 2.8×3.6×1.7 5284üç
+- `!3-araba-el-cc0` 1.5×2.2×1.8 5985üç
+- `!3-araba-ficili` 1.4×3.0×1.6 5777üç
+- `!3-araba-iki-teker` 1.5×3.8×1.3 5995üç
+- `!3-araba-kagni` 1.8×3.6×1.1 6000üç
+- `!3-araba-kasali` 1.8×3.8×1.6 5993üç
+- `!3-araba-okuz` 2.1×4.6×1.7 5999üç
+- `!3-araba-saman` 4.0×2.1×2.0 304üç
+- `!3-araba-sandikli` 4.2×2.8×2.3 4165üç
+- `!3-araba-sepetli` 1.8×4.4×1.8 5050üç
+- `!3-araba-uzun` 2.4×4.4×2.3 5998üç
+- `!3-araba-yuklu` 3.2×1.8×1.3 6000üç
+- `!3-ates-ocagi` 1.1×1.3×0.5 346üç
+- `!3-barinak-balikci` 8.3×8.3×3.2 11814üç
+- `!3-bileyi-tasi` 1.4×0.8×1.0 2610üç
+- `!3-bileyici` 1.4×0.6×0.8 2542üç
+- `!3-bostan-evi` 14.1×11.2×8.3 (taban -0.5) 3958üç
+- `!3-cadir-cizgili` 11.6×9.9×3.4 5927üç
+- `!3-cadir-gri` 10.0×8.7×3.4 5794üç
+- `!3-can-kulesi` 4.5×4.7×14.3 (taban -0.5) 2169üç
+- `!3-carsi-avlulu` 22.1×25.4×8.7 (taban -0.5) 14715üç
+- `!3-cit-kisa` 2.0×0.2×1.0 94üç
+- `!3-demirci-atolyesi` 15.7×12.9×10.1 (taban -0.5) 4980üç
+- `!3-demirci-ocagi` 2.7×2.0×2.6 6000üç
+- `!3-demirci-orsu` 1.0×0.7×0.8 1332üç
+- `!3-demirci-tezgahi` 2.0×1.0×2.2 2584üç
+- `!3-depo-bizans` 14.2×10.5×8.0 (taban -0.5) 2825üç
+- `!3-deri-askisi` 3.0×2.1×1.4 6000üç
+- `!3-ev-bizans-a` 8.2×9.0×8.9 (taban -0.5) 4221üç
+- `!3-ev-bizans-b` 9.6×9.2×9.6 (taban -0.5) 2681üç
+- `!3-ev-bizans-c` 8.8×11.1×8.6 (taban -0.5) 2541üç
+- `!3-ev-bizans-d` 8.9×9.4×9.1 (taban -0.5) 2425üç
+- `!3-fici` 0.7×0.7×1.0 3000üç
+- `!3-fici-cifti` 1.5×1.1×1.0 3000üç
+- `!3-fici-istifi` 3.0×1.4×1.7 15342üç
+- `!3-fici-kucuk` 0.7×0.7×0.9 916üç
+- `!3-fici-rafi` 2.5×1.3×2.0 5998üç
+- `!3-fici-sarap` 0.8×0.8×0.9 3000üç
+- `!3-ficilar-dagilmis` 4.4×3.3×1.0 11999üç
+- `!3-gemi-yuvarlak` 8.3×19.4×14.4 (taban -1.5) 2606üç
+- `!3-hayvan-deve` 0.6×3.2×2.1 3092üç
+- `!3-iskele-bizans` 15.0×21.3×9.0 (taban -2.6) 4255üç
+- `!3-kapi-kemerli` 1.2×0.1×2.4 1466üç
+- `!3-kayik-kurekli` 2.0×7.2×1.7 932üç
+- `!3-kemer-tas` 4.1×0.6×3.2 1896üç
+- `!3-kilise-cok-kubbe-kucuk` 13.7×16.0×7.8 23700üç
+- `!3-kilise-cok-kubbe-tugla` 18.1×24.3×18.6 (taban -0.5) 7896üç
+- `!3-kilise-kubbeli-revakli` 16.0×15.4×18.7 (taban -0.5) 7442üç
+- `!3-kilise-mahalle-bes-kubbe` 11.5×10.3×12.9 (taban -0.5) 17040üç
+- `!3-kilise-tek-kubbe` 10.3×14.4×12.5 (taban -0.5) 2698üç
+- `!3-konak-avlulu` 14.8×12.9×13.7 (taban -0.5) 6107üç
+- `!3-koruk` 2.2×0.9×1.9 4760üç
+- `!3-kuyu-ahsap-dikmeli` 2.5×1.7×2.6 4090üç
+- `!3-kuyu-basamakli` 3.0×3.0×2.6 4257üç
+- `!3-kuyu-bilezik` 2.2×1.7×2.6 4566üç
+- `!3-kuyu-catili` 2.4×2.4×3.0 5999üç
+- `!3-kuyu-cikrikli` 2.8×2.8×2.5 13976üç
+- `!3-kuyu-eski-kale` 4.6×4.6×1.2 5998üç
+- `!3-lento-devsirme` 2.6×0.2×0.5 10125üç
+- `!3-masa-uzun` 2.4×0.9×0.7 952üç
+- `!3-merdiven-tas` 1.9×2.1×0.8 5999üç
+- `!3-odun-yigini` 1.5×1.5×0.8 1364üç
+- `!3-revak-sigma` 30.7×26.7×8.3 (taban -0.5) 7419üç
+- `!3-sandik` 0.9×0.7×0.6 3000üç
+- `!3-sandik-kaba` 0.8×0.4×0.3 3000üç
+- `!3-sandik-uzun` 0.5×1.2×0.5 3000üç
+- `!3-sandik-yigini` 3.1×3.0×1.1 6000üç
+- `!3-sepet-meyve` 0.7×0.6×0.4 15739üç
+- `!3-tezgah-a` 3.5×3.2×2.7 1270üç
+- `!3-tezgah-b` 2.8×1.5×2.7 2758üç
+- `!3-tezgah-bez` 3.5×2.8×2.5 308üç
+- `!3-tezgah-c` 3.0×1.5×2.7 4072üç
+- `!3-tezgah-d` 3.8×2.5×2.7 5728üç
+- `!3-tezgah-kirmizi` 2.7×1.4×2.4 656üç
+- `!3-tezgah-kucuk` 1.9×1.4×2.2 6000üç
+- `!3-tezgah-pazar-ortulu` 2.6×4.7×2.6 5998üç
+- `!3-tezgah-yesil` 2.2×2.2×2.5 244üç
+- `!3-yalak-tas` 1.6×1.5×0.8 14071üç
+- `!3-zirhhane-avlusu` 18.1×14.4×10.8 (taban -0.5) 5732üç
+- `!4-araba-eski-vagon` 1.8×5.2×1.4 3164üç
+- `!4-araba-kapali-tente` 4.4×1.3×1.8 5950üç
+- `!4-araba-osmanli` 4.0×1.4×1.7 6000üç
+- `!4-araba-uzun-oklu` 1.9×4.8×1.3 6000üç
+- `!4-araba-yuk-kisa` 3.0×1.8×1.3 5974üç
+- `!4-araba-yuk-uzun` 3.6×1.2×1.1 4759üç
+- `!4-baba-dokme` 1.0×0.6×0.6 2612üç
+- `!4-bank` 1.7×0.8×0.9 1540üç
+- `!4-cephe-uclu-kemer` 3.3×0.1×1.5 1002üç
+- `!4-cikrik` 0.5×1.0×1.0 5961üç
+- `!4-el-arabasi-komur` 2.4×0.7×0.7 5812üç
+- `!4-fayton-acik` 5.0×1.8×1.7 11992üç
+- `!4-fayton-iki-teker` 5.0×1.9×2.6 6000üç
+- `!4-fayton-kapali` 5.0×1.5×1.6 5995üç
+- `!4-hayvan-at-eyerli` 0.8×3.4×2.0 4550üç
+- `!4-kapi-camli-yesil` 1.4×0.1×3.0 2018üç
+- `!4-kapi-dukkan-camekan` 2.3×0.6×2.5 1499üç
+- `!4-kapi-osmanli-ahsap` 1.1×0.4×2.2 6000üç
+- `!4-kapi-osmanli-oymali` 2.1×0.2×2.7 1100üç
+- `!4-kapi-pembe-soveli` 2.2×0.8×2.7 8982üç
+- `!4-kup-tas-yigini` 1.2×1.8×0.5 5997üç
+- `!4-manav-rafi` 1.6×0.8×1.6 5994üç
+- `!4-masa` 1.1×0.7×0.8 196üç
+- `!4-masa-pazar` 2.0×0.9×0.9 6740üç
+- `!4-mengene` 0.7×0.4×0.9 2999üç
+- `!4-merdiven-ayakli` 1.0×0.5×1.3 2999üç
+- `!4-merdiven-genis` 1.0×0.6×1.7 2999üç
+- `!4-mezar-tasi` 0.5×0.1×1.7 5996üç
+- `!4-mezar-tasi-hotoz` 1.3×0.9×1.7 5990üç
+- `!4-panjur` 0.8×0.2×1.3 2982üç
+- `!4-pencere-ahsap` 1.0×0.1×1.6 1300üç
+- `!4-pencere-kafesli` 1.5×0.2×1.0 3000üç
+- `!4-pencere-osmanli-mermer` 0.7×0.1×1.9 5999üç
+- `!4-pencere-oymali` 2.1×0.2×1.9 2636üç
+- `!4-pencere-tas-soveli` 1.2×0.2×1.9 2550üç
+- `!4-sandal` 1.9×5.0×0.9 996üç
+- `!4-sandal-eski` 1.9×5.4×0.7 6000üç
+- `!4-sandal-yelkenli` 1.9×7.2×8.5 (taban -0.3) 2603üç
+- `!4-sandiklar` 1.1×1.0×1.3 396üç
+- `!4-sebze-kasalari` 2.4×1.3×0.5 5999üç
+- `!4-tencere-bakir` 0.3×0.3×0.3 3000üç
+- `!4-tente-eski` 6.7×3.1×3.0 5999üç
+- `!4-tezgah-cizgili` 2.2×0.9×2.7 2078üç
+
+## Kent kitaplığı (production/codex/kent): `%dönem/küme/ad`
+
+- `%0/agac/cinar-budanmis` 7.9×7.3×9.1 1474üç
+- `%0/agac/cinar-fidan` 5.2×4.9×6.3 1644üç
+- `%0/agac/cinar-ikiz` 14.7×10.6×10.8 4420üç
+- `%0/agac/cinar-koru` 14.5×14.9×15.4 4666üç
+- `%0/agac/cinar-ruzgarda` 16.5×14.9×12.9 3336üç
+- `%0/agac/cinar-yol` 12.5×11.3×13.0 3602üç
+- `%0/agac/defne-budanmis` 2.1×1.8×2.3 1474üç
+- `%0/agac/defne-fidan` 1.3×1.2×1.6 1644üç
+- `%0/agac/defne-ikiz` 3.6×2.4×2.8 4420üç
+- `%0/agac/defne-koru` 3.7×3.5×3.9 4666üç
+- `%0/agac/defne-ruzgarda` 4.1×3.4×3.1 3336üç
+- `%0/agac/defne-yol` 3.0×2.8×3.2 3602üç
+- `%0/agac/dut-budanmis` 5.7×4.7×5.0 2614üç
+- `%0/agac/dut-fidan` 3.3×3.0×3.3 3012üç
+- `%0/agac/dut-ikiz` 9.0×6.6×5.7 8068üç
+- `%0/agac/dut-koru` 9.1×8.6×8.2 8542üç
+- `%0/agac/dut-ruzgarda` 10.3×9.9×6.4 6072üç
+- `%0/agac/dut-yol` 8.5×8.2×6.5 6566üç
+- `%0/agac/elma-budanmis` 3.6×2.9×3.3 2614üç
+- `%0/agac/elma-fidan` 2.3×2.0×2.2 3012üç
+- `%0/agac/elma-ikiz` 6.1×4.1×3.8 8068üç
+- `%0/agac/elma-koru` 6.1×5.6×5.2 8542üç
+- `%0/agac/elma-ruzgarda` 7.0×5.4×4.5 6072üç
+- `%0/agac/elma-yol` 5.6×4.7×4.4 6566üç
+- `%0/agac/erguvan-budanmis` 3.7×3.2×3.4 1474üç
+- `%0/agac/erguvan-fidan` 2.3×2.1×2.1 1644üç
+- `%0/agac/erguvan-ikiz` 6.1×4.2×4.0 4420üç
+- `%0/agac/erguvan-koru` 6.9×5.9×5.7 4666üç
+- `%0/agac/erguvan-ruzgarda` 6.8×5.9×4.5 3336üç
+- `%0/agac/erguvan-yol` 5.9×5.2×4.4 3602üç
+- `%0/agac/fistik-cami-budanmis` 6.6×5.8×6.4 1474üç
+- `%0/agac/fistik-cami-fidan` 4.2×3.6×4.2 1644üç
+- `%0/agac/fistik-cami-ikiz` 11.4×7.7×7.4 4420üç
+- `%0/agac/fistik-cami-koru` 12.5×11.0×10.4 4666üç
+- `%0/agac/fistik-cami-ruzgarda` 13.7×11.4×8.2 3336üç
+- `%0/agac/fistik-cami-yol` 10.2×9.2×8.4 3602üç
+- `%0/agac/incir-budanmis` 4.3×3.7×3.5 2614üç
+- `%0/agac/incir-fidan` 2.8×2.5×2.3 3012üç
+- `%0/agac/incir-ikiz` 7.8×5.1×3.9 8068üç
+- `%0/agac/incir-koru` 8.1×6.9×5.8 8542üç
+- `%0/agac/incir-ruzgarda` 8.1×7.1×4.8 6072üç
+- `%0/agac/incir-yol` 6.4×6.3×4.7 6566üç
+- `%0/agac/kavak-budanmis` 2.3×2.0×9.2 1474üç
+- `%0/agac/kavak-fidan` 1.6×1.4×6.3 1644üç
+- `%0/agac/kavak-ikiz` 4.7×3.0×10.8 4420üç
+- `%0/agac/kavak-koru` 4.1×4.1×16.2 4666üç
+- `%0/agac/kavak-ruzgarda` 6.3×4.0×11.7 3336üç
+- `%0/agac/kavak-yol` 4.0×3.4×12.8 3602üç
+- `%0/agac/nar-budanmis` 2.7×2.5×2.4 2614üç
+- `%0/agac/nar-fidan` 1.7×1.5×1.7 3012üç
+- `%0/agac/nar-ikiz` 4.5×3.4×2.9 8068üç
+- `%0/agac/nar-koru` 4.7×4.4×4.0 8542üç
+- `%0/agac/nar-ruzgarda` 5.6×4.9×3.4 6072üç
+- `%0/agac/nar-yol` 3.9×4.0×3.4 6566üç
+- `%0/agac/servi-budanmis` 1.3×1.0×7.1 1474üç
+- `%0/agac/servi-fidan` 0.8×0.8×4.8 1644üç
+- `%0/agac/servi-ikiz` 2.6×1.5×8.3 4420üç
+- `%0/agac/servi-koru` 2.1×2.2×12.4 4666üç
+- `%0/agac/servi-ruzgarda` 4.0×2.3×9.0 3336üç
+- `%0/agac/servi-yol` 2.0×1.6×9.8 3602üç
+- `%0/agac/sogut-budanmis` 6.7×5.9×8.4 1474üç
+- `%0/agac/sogut-fidan` 4.3×3.7×5.1 1644üç
+- `%0/agac/sogut-ikiz` 11.8×8.1×9.4 4420üç
+- `%0/agac/sogut-koru` 13.0×10.7×13.2 4666üç
+- `%0/agac/sogut-ruzgarda` 13.9×11.4×11.0 3336üç
+- `%0/agac/sogut-yol` 10.3×10.1×11.6 3602üç
+- `%0/agac/zeytin-budanmis` 3.9×3.7×3.3 2614üç
+- `%0/agac/zeytin-fidan` 2.8×2.2×2.2 3012üç
+- `%0/agac/zeytin-ikiz` 7.1×5.3×4.0 8068üç
+- `%0/agac/zeytin-koru` 6.9×6.9×5.8 8542üç
+- `%0/agac/zeytin-ruzgarda` 8.4×7.1×4.7 6072üç
+- `%0/agac/zeytin-yol` 6.8×5.8×4.6 6566üç
+- `%0/atolye/bilegi-tasi-cift` 3.2×1.0×1.5 376üç
+- `%0/atolye/bilegi-tasi-depo` 2.3×1.8×2.3 2348üç
+- `%0/atolye/bilegi-tasi-siper` 3.4×3.0×3.6 314üç
+- `%0/atolye/bilegi-tasi-tezgah` 1.0×1.0×1.5 188üç
+- `%0/atolye/bilegi-tasi-usta` 3.2×1.1×1.5 540üç
+- `%0/atolye/boyama-cift` 3.8×1.6×1.4 608üç
+- `%0/atolye/boyama-depo` 2.3×2.0×2.3 2464üç
+- `%0/atolye/boyama-siper` 3.4×3.0×3.6 430üç
+- `%0/atolye/boyama-tezgah` 1.6×1.6×1.4 304üç
+- `%0/atolye/boyama-usta` 3.2×1.6×1.4 656üç
+- `%0/atolye/cark-cift` 3.3×1.1×1.2 624üç
+- `%0/atolye/cark-depo` 2.3×1.7×2.3 2472üç
+- `%0/atolye/cark-siper` 3.4×3.0×3.6 438üç
+- `%0/atolye/cark-tezgah` 1.1×1.1×1.2 312üç
+- `%0/atolye/cark-usta` 3.2×1.3×1.3 664üç
+- `%0/atolye/deri-cift` 4.2×0.9×2.0 568üç
+- `%0/atolye/deri-depo` 2.3×1.7×2.3 2444üç
+- `%0/atolye/deri-siper` 3.4×3.0×3.6 410üç
+- `%0/atolye/deri-tezgah` 1.9×0.9×2.0 284üç
+- `%0/atolye/deri-usta` 3.2×1.2×2.0 636üç
+- `%0/atolye/dokuma-cift` 4.2×0.9×2.0 1240üç
+- `%0/atolye/dokuma-depo` 2.3×1.7×2.3 2780üç
+- `%0/atolye/dokuma-siper` 3.4×3.0×3.6 746üç
+- `%0/atolye/dokuma-tezgah` 1.9×0.9×2.0 620üç
+- `%0/atolye/dokuma-usta` 3.2×1.2×2.0 972üç
+- `%0/atolye/firin-cift` 4.0×1.4×2.1 944üç
+- `%0/atolye/firin-depo` 2.3×1.9×2.3 2632üç
+- `%0/atolye/firin-siper` 3.4×3.0×3.6 598üç
+- `%0/atolye/firin-tezgah` 1.8×1.4×2.1 472üç
+- `%0/atolye/firin-usta` 3.2×1.4×2.1 824üç
+- `%0/atolye/halat-cift` 4.2×0.9×2.0 2720üç
+- `%0/atolye/halat-depo` 2.3×1.7×2.3 3520üç
+- `%0/atolye/halat-siper` 3.4×3.0×3.6 1486üç
+- `%0/atolye/halat-tezgah` 1.9×0.9×2.0 1360üç
+- `%0/atolye/halat-usta` 3.2×1.2×2.0 1712üç
+- `%0/atolye/kandil-cift` 4.1×0.9×1.0 3912üç
+- `%0/atolye/kandil-depo` 2.3×1.7×2.3 4116üç
+- `%0/atolye/kandil-siper` 3.4×3.0×3.6 2082üç
+- `%0/atolye/kandil-tezgah` 1.8×0.9×1.0 1956üç
+- `%0/atolye/kandil-usta` 3.2×1.2×1.3 2308üç
+- `%0/atolye/ocak-cift` 4.0×1.4×2.9 672üç
+- `%0/atolye/ocak-depo` 2.3×1.9×2.9 2496üç
+- `%0/atolye/ocak-siper` 3.4×3.0×3.6 462üç
+- `%0/atolye/ocak-tezgah` 1.8×1.4×2.9 336üç
+- `%0/atolye/ocak-usta` 3.2×1.4×2.9 688üç
+- `%0/atolye/ors-cift` 3.6×0.8×1.1 168üç
+- `%0/atolye/ors-depo` 2.3×1.6×2.3 2244üç
+- `%0/atolye/ors-siper` 3.4×3.0×3.6 210üç
+- `%0/atolye/ors-tezgah` 1.4×0.8×1.1 84üç
+- `%0/atolye/ors-usta` 3.2×1.1×1.3 436üç
+- `%0/atolye/pres-cift` 4.2×1.5×2.1 1152üç
+- `%0/atolye/pres-depo` 2.3×1.9×2.3 2736üç
+- `%0/atolye/pres-siper` 3.4×3.0×3.6 702üç
+- `%0/atolye/pres-tezgah` 2.0×1.5×2.1 576üç
+- `%0/atolye/pres-usta` 3.2×1.5×2.1 928üç
+- `%0/atolye/tahil-cift` 4.2×1.5×1.2 760üç
+- `%0/atolye/tahil-depo` 2.3×1.9×2.3 2540üç
+- `%0/atolye/tahil-siper` 3.4×3.0×3.6 506üç
+- `%0/atolye/tahil-tezgah` 1.9×1.5×1.2 380üç
+- `%0/atolye/tahil-usta` 3.2×1.5×1.3 732üç
+- `%0/atolye/tas-oyma-cift` 4.1×0.9×1.6 312üç
+- `%0/atolye/tas-oyma-depo` 2.3×1.7×2.3 2316üç
+- `%0/atolye/tas-oyma-siper` 3.4×3.0×3.6 282üç
+- `%0/atolye/tas-oyma-tezgah` 1.8×0.9×1.6 156üç
+- `%0/atolye/tas-oyma-usta` 3.2×1.2×1.6 508üç
+- `%0/atolye/testere-cift` 4.2×0.9×1.3 364üç
+- `%0/atolye/testere-depo` 2.3×1.7×2.3 2342üç
+- `%0/atolye/testere-siper` 3.4×3.0×3.6 308üç
+- `%0/atolye/testere-tezgah` 2.0×0.9×1.3 182üç
+- `%0/atolye/testere-usta` 3.2×1.2×1.3 534üç
+- `%0/atolye/yazici-cift` 4.1×0.9×1.4 632üç
+- `%0/atolye/yazici-depo` 2.3×1.7×2.3 2476üç
+- `%0/atolye/yazici-siper` 3.4×3.0×3.6 442üç
+- `%0/atolye/yazici-tezgah` 1.8×0.9×1.4 316üç
+- `%0/atolye/yazici-usta` 3.2×1.2×1.4 668üç
+- `%0/bahce/asma-ada` 2.0×3.4×2.1 7344üç
+- `%0/bahce/asma-cift` 2.5×1.7×2.1 4856üç
+- `%0/bahce/asma-kose` 3.3×3.1×2.1 6040üç
+- `%0/bahce/asma-sira` 3.0×0.8×2.1 3020üç
+- `%0/bahce/asma-tek` 0.8×0.8×2.1 652üç
+- `%0/bahce/asma-teras` 3.6×1.7×2.4 7248üç
+- `%0/bahce/bostan-ada` 1.6×3.4×0.5 6696üç
+- `%0/bahce/bostan-cift` 2.2×1.7×0.5 4456üç
+- `%0/bahce/bostan-kose` 3.2×3.0×0.5 5564üç
+- `%0/bahce/bostan-sira` 2.7×0.8×0.5 2782üç
+- `%0/bahce/bostan-tek` 0.6×0.8×0.5 566üç
+- `%0/bahce/bostan-teras` 3.3×1.7×0.8 6696üç
+- `%0/bahce/bugday-ada` 1.7×3.4×1.2 3744üç
+- `%0/bahce/bugday-cift` 2.2×1.7×1.1 2488üç
+- `%0/bahce/bugday-kose` 3.2×2.9×1.2 3104üç
+- `%0/bahce/bugday-sira` 2.7×0.8×1.1 1552üç
+- `%0/bahce/bugday-tek` 0.6×0.8×1.2 320üç
+- `%0/bahce/bugday-teras` 3.3×1.7×1.4 3744üç
+- `%0/bahce/kiyi-kaya-ada` 2.2×3.5×1.0 2208üç
+- `%0/bahce/kiyi-kaya-cift` 2.9×2.0×1.0 1472üç
+- `%0/bahce/kiyi-kaya-kose` 3.8×3.3×0.9 1840üç
+- `%0/bahce/kiyi-kaya-sira` 2.9×1.2×0.8 920üç
+- `%0/bahce/kiyi-kaya-tek` 0.9×1.1×0.8 184üç
+- `%0/bahce/kiyi-kaya-teras` 3.7×2.0×1.2 2208üç
+- `%0/bahce/lahana-ada` 1.6×3.4×0.5 4824üç
+- `%0/bahce/lahana-cift` 2.2×1.7×0.5 3208üç
+- `%0/bahce/lahana-kose` 3.2×3.0×0.5 4004üç
+- `%0/bahce/lahana-sira` 2.7×0.8×0.5 2002üç
+- `%0/bahce/lahana-tek` 0.6×0.8×0.5 410üç
+- `%0/bahce/lahana-teras` 3.3×1.7×0.7 4824üç
+- `%0/bahce/lavanta-ada` 1.7×3.4×0.8 3744üç
+- `%0/bahce/lavanta-cift` 2.2×1.7×0.8 2488üç
+- `%0/bahce/lavanta-kose` 3.2×3.0×0.8 3104üç
+- `%0/bahce/lavanta-sira` 2.7×0.8×0.8 1552üç
+- `%0/bahce/lavanta-tek` 0.5×0.8×0.8 320üç
+- `%0/bahce/lavanta-teras` 3.3×1.7×1.0 3744üç
+- `%0/bahce/saz-ada` 1.7×3.3×1.6 3696üç
+- `%0/bahce/saz-cift` 2.2×1.6×1.6 2464üç
+- `%0/bahce/saz-kose` 3.2×2.9×1.6 3080üç
+- `%0/bahce/saz-sira` 2.7×0.7×1.6 1540üç
+- `%0/bahce/saz-tek` 0.4×0.6×1.6 308üç
+- `%0/bahce/saz-teras` 3.3×1.6×1.9 3696üç
+- `%0/bahce/sogan-ada` 1.7×3.4×0.6 1632üç
+- `%0/bahce/sogan-cift` 2.2×1.7×0.6 1080üç
+- `%0/bahce/sogan-kose` 3.2×2.9×0.5 1344üç
+- `%0/bahce/sogan-sira` 2.7×0.8×0.6 672üç
+- `%0/bahce/sogan-tek` 0.5×0.8×0.5 144üç
+- `%0/bahce/sogan-teras` 3.3×1.7×0.8 1632üç
+- `%0/duvar/tahta-1` 6.1×0.2×1.7 432üç
+- `%0/duvar/tahta-2` 6.1×3.4×1.7 672üç
+- `%0/duvar/tahta-3` 6.1×0.7×2.1 456üç
+- `%0/duvar/tahta-4` 6.1×1.0×2.8 408üç
+- `%0/duvar/tahta-5` 6.1×1.0×2.8 514üç
+- `%0/esnaf/bagci-dolap` 1.7×0.8×2.3 888üç
+- `%0/esnaf/bagci-mal` 1.3×0.6×0.3 708üç
+- `%0/esnaf/bagci-raf` 1.6×0.6×2.5 780üç
+- `%0/esnaf/bagci-sedye` 2.3×0.7×0.5 768üç
+- `%0/esnaf/bagci-tenteli` 1.9×1.4×2.4 836üç
+- `%0/esnaf/bagci-tezgah` 1.5×0.8×1.1 792üç
+- `%0/esnaf/baharatci-dolap` 1.7×0.8×2.3 852üç
+- `%0/esnaf/baharatci-mal` 1.4×0.6×0.7 672üç
+- `%0/esnaf/baharatci-raf` 1.6×0.6×2.5 744üç
+- `%0/esnaf/baharatci-sedye` 2.3×0.7×1.0 732üç
+- `%0/esnaf/baharatci-tenteli` 1.9×1.4×2.4 800üç
+- `%0/esnaf/baharatci-tezgah` 1.5×0.8×1.6 756üç
+- `%0/esnaf/bakirci-dolap` 1.7×0.8×2.3 696üç
+- `%0/esnaf/bakirci-mal` 1.2×0.4×0.3 516üç
+- `%0/esnaf/bakirci-raf` 1.6×0.6×2.5 588üç
+- `%0/esnaf/bakirci-sedye` 2.3×0.7×0.6 576üç
+- `%0/esnaf/bakirci-tenteli` 1.9×1.4×2.4 644üç
+- `%0/esnaf/bakirci-tezgah` 1.5×0.8×1.2 600üç
+- `%0/esnaf/balikci-dolap` 1.7×0.8×2.3 654üç
+- `%0/esnaf/balikci-mal` 1.3×0.6×0.2 474üç
+- `%0/esnaf/balikci-raf` 1.6×0.6×2.5 546üç
+- `%0/esnaf/balikci-sedye` 2.3×0.7×0.5 534üç
+- `%0/esnaf/balikci-tenteli` 1.9×1.4×2.4 602üç
+- `%0/esnaf/balikci-tezgah` 1.5×0.8×1.0 558üç
+- `%0/esnaf/camci-dolap` 1.7×0.8×2.3 964üç
+- `%0/esnaf/camci-mal` 1.3×0.3×0.5 784üç
+- `%0/esnaf/camci-raf` 1.6×0.6×2.5 856üç
+- `%0/esnaf/camci-sedye` 2.3×0.7×0.8 844üç
+- `%0/esnaf/camci-tenteli` 1.9×1.4×2.4 912üç
+- `%0/esnaf/camci-tezgah` 1.5×0.8×1.3 868üç
+- `%0/esnaf/cicekci-dolap` 1.7×0.8×2.3 1146üç
+- `%0/esnaf/cicekci-mal` 1.3×0.4×0.6 966üç
+- `%0/esnaf/cicekci-raf` 1.6×0.6×2.5 1038üç
+- `%0/esnaf/cicekci-sedye` 2.3×0.7×0.9 1026üç
+- `%0/esnaf/cicekci-tenteli` 1.9×1.4×2.4 1094üç
+- `%0/esnaf/cicekci-tezgah` 1.5×0.8×1.5 1050üç
+- `%0/esnaf/comlekci-dolap` 1.7×0.8×2.3 572üç
+- `%0/esnaf/comlekci-mal` 1.3×0.5×0.7 392üç
+- `%0/esnaf/comlekci-raf` 1.6×0.6×2.5 464üç
+- `%0/esnaf/comlekci-sedye` 2.3×0.7×0.9 452üç
+- `%0/esnaf/comlekci-tenteli` 1.9×1.4×2.4 520üç
+- `%0/esnaf/comlekci-tezgah` 1.5×0.8×1.5 476üç
+- `%0/esnaf/demirci-dolap` 1.7×0.8×2.3 360üç
+- `%0/esnaf/demirci-mal` 1.1×0.3×0.3 180üç
+- `%0/esnaf/demirci-raf` 1.6×0.6×2.5 252üç
+- `%0/esnaf/demirci-sedye` 2.3×0.7×0.6 240üç
+- `%0/esnaf/demirci-tenteli` 1.9×1.4×2.4 308üç
+- `%0/esnaf/demirci-tezgah` 1.5×0.8×1.1 264üç
+- `%0/esnaf/derici-dolap` 1.7×0.8×2.3 306üç
+- `%0/esnaf/derici-mal` 1.3×0.5×0.4 126üç
+- `%0/esnaf/derici-raf` 1.6×0.6×2.5 198üç
+- `%0/esnaf/derici-sedye` 2.3×0.7×0.7 186üç
+- `%0/esnaf/derici-tenteli` 1.9×1.4×2.4 254üç
+- `%0/esnaf/derici-tezgah` 1.5×0.8×1.3 210üç
+- `%0/esnaf/dokumaci-dolap` 1.7×0.8×2.3 306üç
+- `%0/esnaf/dokumaci-mal` 1.3×0.5×0.4 126üç
+- `%0/esnaf/dokumaci-raf` 1.6×0.6×2.5 198üç
+- `%0/esnaf/dokumaci-sedye` 2.3×0.7×0.7 186üç
+- `%0/esnaf/dokumaci-tenteli` 1.9×1.4×2.4 254üç
+- `%0/esnaf/dokumaci-tezgah` 1.5×0.8×1.3 210üç
+- `%0/esnaf/firin-dolap` 1.7×0.8×2.3 1040üç
+- `%0/esnaf/firin-mal` 1.3×0.6×0.2 860üç
+- `%0/esnaf/firin-raf` 1.6×0.6×2.5 932üç
+- `%0/esnaf/firin-sedye` 2.3×0.7×0.5 920üç
+- `%0/esnaf/firin-tenteli` 1.9×1.4×2.4 988üç
+- `%0/esnaf/firin-tezgah` 1.5×0.8×1.1 944üç
+- `%0/esnaf/ipci-dolap` 1.7×0.8×2.3 780üç
+- `%0/esnaf/ipci-mal` 1.1×0.5×0.2 600üç
+- `%0/esnaf/ipci-raf` 1.6×0.6×2.5 672üç
+- `%0/esnaf/ipci-sedye` 2.3×0.7×0.4 660üç
+- `%0/esnaf/ipci-tenteli` 1.9×1.4×2.4 728üç
+- `%0/esnaf/ipci-tezgah` 1.5×0.8×1.0 684üç
+- `%0/esnaf/kandilci-dolap` 1.7×0.8×2.3 900üç
+- `%0/esnaf/kandilci-mal` 1.2×0.3×0.1 720üç
+- `%0/esnaf/kandilci-raf` 1.6×0.6×2.5 792üç
+- `%0/esnaf/kandilci-sedye` 2.3×0.7×0.4 780üç
+- `%0/esnaf/kandilci-tenteli` 1.9×1.4×2.4 848üç
+- `%0/esnaf/kandilci-tezgah` 1.5×0.8×1.0 804üç
+- `%0/esnaf/kiremitci-dolap` 1.7×0.8×2.3 504üç
+- `%0/esnaf/kiremitci-mal` 1.2×0.5×0.2 324üç
+- `%0/esnaf/kiremitci-raf` 1.6×0.6×2.5 396üç
+- `%0/esnaf/kiremitci-sedye` 2.3×0.7×0.5 384üç
+- `%0/esnaf/kiremitci-tenteli` 1.9×1.4×2.4 452üç
+- `%0/esnaf/kiremitci-tezgah` 1.5×0.8×1.1 408üç
+- `%0/esnaf/kitapci-dolap` 1.7×0.8×2.3 362üç
+- `%0/esnaf/kitapci-mal` 1.3×0.5×0.3 154üç
+- `%0/esnaf/kitapci-raf` 1.6×0.6×2.5 254üç
+- `%0/esnaf/kitapci-sedye` 2.3×0.7×0.6 228üç
+- `%0/esnaf/kitapci-tenteli` 1.9×1.4×2.4 282üç
+- `%0/esnaf/kitapci-tezgah` 1.5×0.8×1.2 252üç
+- `%0/esnaf/kumasci-dolap` 1.7×0.8×2.3 468üç
+- `%0/esnaf/kumasci-mal` 1.1×0.4×0.8 288üç
+- `%0/esnaf/kumasci-raf` 1.6×0.6×2.5 360üç
+- `%0/esnaf/kumasci-sedye` 2.3×0.7×1.1 348üç
+- `%0/esnaf/kumasci-tenteli` 1.9×1.4×2.4 416üç
+- `%0/esnaf/kumasci-tezgah` 1.5×0.8×1.6 372üç
+- `%0/esnaf/marangoz-dolap` 1.7×0.8×2.3 288üç
+- `%0/esnaf/marangoz-mal` 1.4×0.5×0.3 108üç
+- `%0/esnaf/marangoz-raf` 1.6×0.6×2.5 180üç
+- `%0/esnaf/marangoz-sedye` 2.3×0.7×0.6 168üç
+- `%0/esnaf/marangoz-tenteli` 1.9×1.4×2.4 236üç
+- `%0/esnaf/marangoz-tezgah` 1.5×0.8×1.2 192üç
+- `%0/esnaf/meyveci-dolap` 1.7×0.8×2.3 1464üç
+- `%0/esnaf/meyveci-mal` 1.3×0.6×0.3 1284üç
+- `%0/esnaf/meyveci-raf` 1.6×0.6×2.5 1356üç
+- `%0/esnaf/meyveci-sedye` 2.3×0.7×0.5 1344üç
+- `%0/esnaf/meyveci-tenteli` 1.9×1.4×2.4 1412üç
+- `%0/esnaf/meyveci-tezgah` 1.5×0.8×1.1 1368üç
+- `%0/esnaf/sarapci-dolap` 1.7×0.8×2.3 676üç
+- `%0/esnaf/sarapci-mal` 1.3×0.5×1.1 496üç
+- `%0/esnaf/sarapci-raf` 1.6×0.6×2.5 568üç
+- `%0/esnaf/sarapci-sedye` 2.3×0.7×1.4 556üç
+- `%0/esnaf/sarapci-tenteli` 1.9×1.4×2.4 624üç
+- `%0/esnaf/sarapci-tezgah` 1.5×0.8×2.0 580üç
+- `%0/esnaf/sebzeci-dolap` 1.7×0.8×2.3 1464üç
+- `%0/esnaf/sebzeci-mal` 1.3×0.6×0.3 1284üç
+- `%0/esnaf/sebzeci-raf` 1.6×0.6×2.5 1356üç
+- `%0/esnaf/sebzeci-sedye` 2.3×0.7×0.5 1344üç
+- `%0/esnaf/sebzeci-tenteli` 1.9×1.4×2.4 1412üç
+- `%0/esnaf/sebzeci-tezgah` 1.5×0.8×1.1 1368üç
+- `%0/esnaf/sepetci-dolap` 1.7×0.8×2.3 1032üç
+- `%0/esnaf/sepetci-mal` 1.3×0.5×0.6 852üç
+- `%0/esnaf/sepetci-raf` 1.6×0.6×2.5 924üç
+- `%0/esnaf/sepetci-sedye` 2.3×0.7×0.9 912üç
+- `%0/esnaf/sepetci-tenteli` 1.9×1.4×2.4 980üç
+- `%0/esnaf/sepetci-tezgah` 1.5×0.8×1.4 936üç
+- `%0/esnaf/tasci-dolap` 1.7×0.8×2.3 288üç
+- `%0/esnaf/tasci-mal` 1.2×0.4×0.5 108üç
+- `%0/esnaf/tasci-raf` 1.6×0.6×2.5 180üç
+- `%0/esnaf/tasci-sedye` 2.3×0.7×0.8 168üç
+- `%0/esnaf/tasci-tenteli` 1.9×1.4×2.4 236üç
+- `%0/esnaf/tasci-tezgah` 1.5×0.8×1.4 192üç
+- `%0/esnaf/yagci-dolap` 1.7×0.8×2.3 840üç
+- `%0/esnaf/yagci-mal` 1.3×0.4×0.5 660üç
+- `%0/esnaf/yagci-raf` 1.6×0.6×2.5 732üç
+- `%0/esnaf/yagci-sedye` 2.3×0.7×0.8 720üç
+- `%0/esnaf/yagci-tenteli` 1.9×1.4×2.4 788üç
+- `%0/esnaf/yagci-tezgah` 1.5×0.8×1.3 744üç
+- `%0/esnaf/yuncu-dolap` 1.7×0.8×2.3 450üç
+- `%0/esnaf/yuncu-mal` 1.2×0.5×0.4 270üç
+- `%0/esnaf/yuncu-raf` 1.6×0.6×2.5 342üç
+- `%0/esnaf/yuncu-sedye` 2.3×0.7×0.7 330üç
+- `%0/esnaf/yuncu-tenteli` 1.9×1.4×2.4 398üç
+- `%0/esnaf/yuncu-tezgah` 1.5×0.8×1.3 354üç
+- `%0/esnaf/zeytinci-dolap` 1.7×0.8×2.3 960üç
+- `%0/esnaf/zeytinci-mal` 1.3×0.6×0.5 780üç
+- `%0/esnaf/zeytinci-raf` 1.6×0.6×2.5 852üç
+- `%0/esnaf/zeytinci-sedye` 2.3×0.7×0.8 840üç
+- `%0/esnaf/zeytinci-tenteli` 1.9×1.4×2.4 908üç
+- `%0/esnaf/zeytinci-tezgah` 1.5×0.8×1.3 864üç
+- `%0/hayvan/balikcil` 0.9×0.4×1.0 3190üç
+- `%0/hayvan/kara-kaplumbagasi` 0.3×0.2×0.2 3198üç
+- `%0/hayvan/koc-boynuzlu` 0.5×1.2×1.0 3174üç
+- `%0/hayvan/koyun-kirpilmis` 0.4×1.1×0.8 3188üç
+- `%0/hayvan/pelikan` 1.1×0.5×1.3 3176üç
+- `%0/hayvan/tavsan` 0.2×0.4×0.3 3170üç
+- `%0/hayvan/tilki` 0.2×0.8×0.6 3196üç
+- `%0/hayvan/yavru-tay` 0.4×1.6×1.3 3166üç
+- `%0/mahalle/asma-1` 2.0×1.8×2.6 504üç
+- `%0/mahalle/asma-2` 2.3×1.8×2.6 900üç
+- `%0/mahalle/asma-3` 2.5×1.8×2.6 1296üç
+- `%0/mahalle/asma-4` 2.7×1.8×2.6 1692üç
+- `%0/mahalle/asma-5` 3.0×1.8×2.6 2088üç
+- `%0/mahalle/camasir-1` 1.8×0.1×1.8 80üç
+- `%0/mahalle/camasir-2` 2.0×0.1×1.8 160üç
+- `%0/mahalle/camasir-3` 2.2×0.1×1.8 104üç
+- `%0/mahalle/camasir-4` 2.5×0.1×1.8 208üç
+- `%0/mahalle/camasir-5` 2.7×0.1×1.8 128üç
+- `%0/mahalle/odunluk-1` 1.7×1.1×1.3 224üç
+- `%0/mahalle/odunluk-2` 1.9×1.1×1.3 324üç
+- `%0/mahalle/odunluk-3` 2.2×1.1×1.3 424üç
+- `%0/mahalle/odunluk-4` 2.4×1.1×1.3 524üç
+- `%0/mahalle/odunluk-5` 2.6×1.1×1.3 624üç
+- `%0/mahalle/oturak-1` 1.7×0.6×0.6 36üç
+- `%0/mahalle/oturak-2` 1.9×0.6×1.2 72üç
+- `%0/mahalle/oturak-3` 2.2×0.6×1.2 84üç
+- `%0/mahalle/oturak-4` 2.4×0.6×1.2 144üç
+- `%0/mahalle/oturak-5` 2.6×0.6×1.2 156üç
+- `%0/mahalle/seren-kuyu-1` 1.3×1.1×2.4 172üç
+- `%0/mahalle/seren-kuyu-2` 1.8×1.3×2.4 376üç
+- `%0/mahalle/seren-kuyu-3` 2.3×1.7×2.9 454üç
+- `%0/mahalle/seren-kuyu-4` 2.4×1.7×2.9 430üç
+- `%0/mahalle/seren-kuyu-5` 2.6×1.7×2.9 434üç
+- `%0/rihtim/balik-agi-1` 1.8×2.0×2.9 1284üç
+- `%0/rihtim/balik-agi-2` 2.2×5.0×2.9 1520üç
+- `%0/rihtim/balik-agi-3` 3.8×3.0×2.9 1344üç
+- `%0/rihtim/balik-agi-4` 2.6×3.6×2.9 1556üç
+- `%0/rihtim/balik-agi-5` 4.5×4.0×2.9 1404üç
+- `%0/rihtim/cekek-1` 1.8×2.1×1.0 360üç
+- `%0/rihtim/cekek-2` 2.2×5.1×1.4 656üç
+- `%0/rihtim/cekek-3` 3.8×3.1×1.1 440üç
+- `%0/rihtim/cekek-4` 2.6×3.7×1.2 544üç
+- `%0/rihtim/cekek-5` 4.5×4.1×1.2 520üç
+- `%0/rihtim/dalgakiran-1` 2.3×2.5×1.3 718üç
+- `%0/rihtim/dalgakiran-2` 2.7×5.5×1.3 718üç
+- `%0/rihtim/dalgakiran-3` 4.4×3.5×1.3 718üç
+- `%0/rihtim/dalgakiran-4` 2.9×4.1×1.3 718üç
+- `%0/rihtim/dalgakiran-5` 4.5×4.5×1.3 718üç
+- `%0/rihtim/fener-1` 1.8×2.0×4.5 340üç
+- `%0/rihtim/fener-2` 2.2×5.0×5.4 340üç
+- `%0/rihtim/fener-3` 3.8×3.0×6.2 340üç
+- `%0/rihtim/fener-4` 2.6×3.6×7.1 340üç
+- `%0/rihtim/fener-5` 4.5×4.0×8.0 340üç
+- `%0/rihtim/gecit-1` 2.5×2.6×3.9 498üç
+- `%0/rihtim/gecit-2` 2.9×5.6×4.0 734üç
+- `%0/rihtim/gecit-3` 4.5×3.6×4.1 558üç
+- `%0/rihtim/gecit-4` 3.3×4.2×4.1 770üç
+- `%0/rihtim/gecit-5` 5.2×4.6×4.2 618üç
+- `%0/rihtim/iskele-1` 1.8×2.0×1.2 312üç
+- `%0/rihtim/iskele-2` 2.2×5.0×1.2 548üç
+- `%0/rihtim/iskele-3` 3.8×3.0×1.2 372üç
+- `%0/rihtim/iskele-4` 2.6×3.6×1.9 584üç
+- `%0/rihtim/iskele-5` 4.5×4.0×1.2 432üç
+- `%0/rihtim/palamar-1` 1.8×2.0×1.5 272üç
+- `%0/rihtim/palamar-2` 2.2×5.0×1.5 272üç
+- `%0/rihtim/palamar-3` 3.8×3.0×1.5 348üç
+- `%0/rihtim/palamar-4` 2.6×3.6×1.5 348üç
+- `%0/rihtim/palamar-5` 4.5×4.0×1.5 424üç
+- `%0/rihtim/yuk-vinci-1` 1.8×3.1×4.4 828üç
+- `%0/rihtim/yuk-vinci-2` 2.2×7.1×4.4 832üç
+- `%0/rihtim/yuk-vinci-3` 3.8×4.4×4.4 536üç
+- `%0/rihtim/yuk-vinci-4` 2.6×5.2×4.4 1052üç
+- `%0/rihtim/yuk-vinci-5` 4.5×5.7×4.4 620üç
+- `%0/santiye/iskele-1` 3.6×2.0×3.2 484üç
+- `%0/santiye/iskele-2` 3.6×2.0×5.6 824üç
+- `%0/santiye/iskele-3` 3.6×2.0×8.0 1164üç
+- `%0/santiye/iskele-4` 3.6×2.0×10.3 1504üç
+- `%0/santiye/iskele-5` 3.6×2.0×12.7 1844üç
+- `%0/santiye/kalip-1` 3.6×2.0×3.2 688üç
+- `%0/santiye/kalip-2` 3.6×2.0×5.6 1232üç
+- `%0/santiye/kalip-3` 3.6×2.0×8.0 1776üç
+- `%0/santiye/kalip-4` 3.6×2.0×10.3 2320üç
+- `%0/santiye/kalip-5` 3.6×2.0×12.7 2864üç
+- `%0/santiye/kule-1` 4.5×3.2×3.9 714üç
+- `%0/santiye/kule-2` 4.5×3.2×6.3 1206üç
+- `%0/santiye/kule-3` 4.5×3.2×8.6 1698üç
+- `%0/santiye/kule-4` 4.5×3.2×11.0 2190üç
+- `%0/santiye/kule-5` 4.5×3.2×13.4 2682üç
+- `%0/santiye/merdivenli-1` 3.6×2.7×3.2 636üç
+- `%0/santiye/merdivenli-2` 3.6×2.7×5.6 1128üç
+- `%0/santiye/merdivenli-3` 3.6×2.7×8.0 1620üç
+- `%0/santiye/merdivenli-4` 3.6×2.7×10.3 2112üç
+- `%0/santiye/merdivenli-5` 3.6×2.7×12.7 2604üç
+- `%0/santiye/nobet-1` 4.2×3.1×5.4 774üç
+- `%0/santiye/nobet-2` 4.2×3.1×7.8 1266üç
+- `%0/santiye/nobet-3` 4.2×3.1×10.2 1758üç
+- `%0/santiye/nobet-4` 4.2×3.1×12.6 2250üç
+- `%0/santiye/nobet-5` 4.2×3.1×14.9 2742üç
+- `%0/santiye/silahlik-1` 3.6×2.0×3.2 1028üç
+- `%0/santiye/silahlik-2` 3.6×2.0×5.6 1912üç
+- `%0/santiye/silahlik-3` 3.6×2.0×8.0 2796üç
+- `%0/santiye/silahlik-4` 3.6×2.0×10.3 3680üç
+- `%0/santiye/silahlik-5` 3.6×2.0×12.7 4564üç
+- `%0/yol/merdiven-1` 2.0×4.0×1.6 156üç
+- `%0/yol/merdiven-2` 2.0×4.0×1.7 216üç
+- `%0/yol/merdiven-3` 2.0×4.0×1.6 348üç
+- `%0/yol/merdiven-4` 2.0×4.0×1.7 312üç
+- `%0/yol/merdiven-5` 2.0×4.0×1.7 324üç
+- `%1/cephe/avlu-kapisi-basamak` 2.0×2.1×3.8 130üç
+- `%1/cephe/avlu-kapisi-cicekli` 2.0×0.9×3.1 1006üç
+- `%1/cephe/avlu-kapisi-ikili` 3.4×0.6×3.1 140üç
+- `%1/cephe/avlu-kapisi-korkuluk` 2.0×1.3×3.2 442üç
+- `%1/cephe/avlu-kapisi-lambali` 2.0×1.0×3.1 210üç
+- `%1/cephe/avlu-kapisi-pergola` 2.0×2.0×3.1 226üç
+- `%1/cephe/avlu-kapisi-sundurma` 2.1×1.9×3.2 134üç
+- `%1/cephe/avlu-kapisi-taslik` 2.0×1.2×3.2 94üç
+- `%1/cephe/avlu-kapisi-uclu` 4.8×0.6×3.1 198üç
+- `%1/cephe/avlu-kapisi-yalin` 2.0×0.6×3.1 82üç
+- `%1/dukkan/bagci-acik` 5.1×6.2×4.3 1094üç
+- `%1/dukkan/balikci-acik` 5.1×6.2×4.3 860üç
+- `%1/dukkan/comlekci-acik` 5.1×6.2×4.3 778üç
+- `%1/dukkan/demirci-acik` 5.1×6.2×4.3 566üç
+- `%1/dukkan/derici-acik` 5.1×6.2×4.3 512üç
+- `%1/dukkan/dokumaci-acik` 5.1×6.2×4.3 512üç
+- `%1/dukkan/firin-acik` 5.1×6.2×4.3 1246üç
+- `%1/dukkan/ipci-acik` 5.1×6.2×4.3 986üç
+- `%1/dukkan/kandilci-acik` 5.1×6.2×4.3 1106üç
+- `%1/dukkan/kandilci-katli` 5.9×9.5×7.5 1938üç
+- `%1/dukkan/kiremitci-acik` 5.1×6.2×4.3 710üç
+- `%1/dukkan/marangoz-acik` 5.1×6.2×4.3 494üç
+- `%1/dukkan/meyveci-acik` 5.1×6.2×4.3 1670üç
+- `%1/dukkan/sarapci-acik` 5.1×6.2×4.3 882üç
+- `%1/dukkan/sepetci-acik` 5.1×6.2×4.3 1238üç
+- `%1/dukkan/tasci-acik` 5.1×6.2×4.3 494üç
+- `%1/dukkan/yagci-acik` 5.1×6.2×4.3 1046üç
+- `%1/dukkan/yuncu-acik` 5.1×6.2×4.3 656üç
+- `%1/dukkan/zeytinci-acik` 5.1×6.2×4.3 1166üç
+- `%1/duvar/kerpic-1` 6.0×0.6×2.3 36üç
+- `%1/duvar/kerpic-2` 6.1×3.5×2.3 72üç
+- `%1/duvar/kerpic-3` 6.0×0.7×2.6 120üç
+- `%1/duvar/kerpic-4` 6.0×1.0×2.8 144üç
+- `%1/duvar/kerpic-5` 6.0×1.0×2.8 202üç
+- `%1/duvar/kuru-tas-1` 6.0×0.5×1.3 564üç
+- `%1/duvar/kuru-tas-2` 6.0×3.4×1.3 888üç
+- `%1/duvar/kuru-tas-3` 6.0×0.7×1.7 576üç
+- `%1/duvar/kuru-tas-4` 6.0×1.0×2.8 480üç
+- `%1/duvar/kuru-tas-5` 6.0×1.0×2.8 658üç
+- `%1/duvar/orgu-1` 6.1×0.3×1.7 420üç
+- `%1/duvar/orgu-2` 6.1×3.4×1.7 648üç
+- `%1/duvar/orgu-3` 6.1×0.7×2.1 504üç
+- `%1/duvar/orgu-4` 6.1×1.0×2.8 528üç
+- `%1/duvar/orgu-5` 6.1×1.0×2.8 586üç
+- `%1/figur/bagbozumu` 0.8×0.5×1.6 3986üç
+- `%1/figur/dumenci-ayakta` 0.6×0.5×1.8 3994üç
+- `%1/figur/trak-avci` 0.7×0.4×1.8 3960üç
+- `%1/kamusal/agora-bahceli` 4.3×2.5×2.7 801üç
+- `%1/kamusal/agora-cift` 4.8×2.4×2.7 314üç
+- `%1/kamusal/agora-golgelik` 3.8×3.6×5.3 455üç
+- `%1/kamusal/agora-merdiven` 2.8×4.0×3.3 229üç
+- `%1/kamusal/agora-tek` 2.8×2.4×2.7 169üç
+- `%1/kamusal/sunak-bahceli` 4.3×2.5×1.8 804üç
+- `%1/kamusal/sunak-cift` 4.8×2.4×1.8 320üç
+- `%1/kamusal/sunak-golgelik` 3.8×3.6×5.3 458üç
+- `%1/kamusal/sunak-merdiven` 2.8×4.0×2.4 232üç
+- `%1/kamusal/sunak-tek` 2.8×2.4×1.8 172üç
+- `%1/konut/avlulu-01` 11.0×13.8×4.0 824üç
+- `%1/konut/avlulu-02` 12.3×14.8×4.0 912üç
+- `%1/konut/avlulu-03` 13.4×15.8×4.0 704üç
+- `%1/konut/avlulu-04` 14.0×16.8×4.0 868üç
+- `%1/konut/avlulu-05` 14.7×13.8×4.0 1000üç
+- `%1/konut/avlulu-06` 10.9×14.8×4.0 720üç
+- `%1/konut/avlulu-07` 12.4×15.8×4.0 836üç
+- `%1/konut/avlulu-08` 13.4×16.8×4.0 928üç
+- `%1/konut/avlulu-09` 13.9×13.8×4.0 704üç
+- `%1/konut/avlulu-10` 14.8×14.8×4.0 908üç
+- `%1/konut/ikiz-01` 9.1×10.1×4.0 460üç
+- `%1/konut/ikiz-02` 9.8×11.6×4.0 462üç
+- `%1/konut/ikiz-03` 10.7×12.9×4.1 402üç
+- `%1/konut/ikiz-04` 11.5×10.1×4.0 546üç
+- `%1/konut/ikiz-05` 12.2×11.6×4.1 522üç
+- `%1/konut/ikiz-06` 9.1×12.9×4.0 402üç
+- `%1/konut/ikiz-07` 9.9×10.1×4.0 460üç
+- `%1/konut/ikiz-08` 10.6×11.6×4.1 462üç
+- `%1/konut/ikiz-09` 11.5×12.9×4.1 436üç
+- `%1/konut/ikiz-10` 12.3×10.1×4.0 546üç
+- `%1/konut/megaron-01` 6.7×11.6×4.2 314üç
+- `%1/konut/megaron-02` 6.7×12.9×4.2 352üç
+- `%1/konut/megaron-03` 6.7×14.1×4.2 338üç
+- `%1/konut/megaron-04` 6.7×14.6×4.2 314üç
+- `%1/konut/megaron-05` 6.7×11.9×4.2 376üç
+- `%1/konut/megaron-06` 6.7×13.1×4.2 362üç
+- `%1/konut/megaron-07` 6.8×13.5×4.2 314üç
+- `%1/konut/megaron-08` 6.8×15.3×4.2 376üç
+- `%1/konut/megaron-09` 6.8×12.3×4.2 362üç
+- `%1/konut/megaron-10` 6.8×13.3×4.2 338üç
+- `%1/konut/tek-oda-01` 4.9×9.8×4.0 312üç
+- `%1/konut/tek-oda-02` 5.2×10.6×4.1 300üç
+- `%1/konut/tek-oda-03` 5.7×11.3×4.1 322üç
+- `%1/konut/tek-oda-04` 6.1×9.8×4.0 350üç
+- `%1/konut/tek-oda-05` 6.4×10.6×4.1 352üç
+- `%1/konut/tek-oda-06` 4.9×11.3×4.0 310üç
+- `%1/konut/tek-oda-07` 5.4×13.7×4.0 424üç
+- `%1/konut/tek-oda-08` 5.8×14.5×4.1 424üç
+- `%1/konut/tek-oda-09` 6.2×15.2×4.2 454üç
+- `%1/konut/tek-oda-10` 6.7×13.7×4.0 454üç
+- `%1/revak/dor-avlu` 10.4×4.3×5.3 4382üç
+- `%1/revak/dor-cift` 7.4×4.3×5.3 3318üç
+- `%1/revak/dor-dukkan` 4.4×4.3×5.3 1248üç
+- `%1/revak/dor-galeri` 7.4×4.3×5.3 1778üç
+- `%1/revak/dor-kose` 4.4×4.3×5.3 1722üç
+- `%1/revak/dor-merdivenli` 7.4×4.9×5.7 1814üç
+- `%1/revak/dor-nis` 4.4×4.3×5.3 1434üç
+- `%1/revak/dor-sira` 4.0×3.9×4.5 2176üç
+- `%1/revak/dor-tek` 1.0×1.0×3.9 532üç
+- `%1/revak/dor-ust-kat` 7.4×4.3×8.1 1854üç
+- `%1/revak/iyon-avlu` 10.4×4.3×5.7 6238üç
+- `%1/revak/iyon-cift` 7.4×4.3×5.7 4710üç
+- `%1/revak/iyon-dukkan` 4.4×4.3×5.7 1712üç
+- `%1/revak/iyon-galeri` 7.4×4.3×5.7 2474üç
+- `%1/revak/iyon-kose` 4.4×4.3×5.7 2418üç
+- `%1/revak/iyon-merdivenli` 7.4×4.9×6.2 2510üç
+- `%1/revak/iyon-nis` 4.4×4.3×5.7 1898üç
+- `%1/revak/iyon-sira` 3.7×3.8×4.9 3104üç
+- `%1/revak/iyon-tek` 0.8×0.8×4.4 764üç
+- `%1/revak/iyon-ust-kat` 7.4×4.3×8.5 2550üç
+- `%1/tasima/el-sedyasi-comlek` 2.3×0.8×0.9 992üç
+- `%1/tasima/el-sedyasi-fici` 2.3×0.8×0.7 896üç
+- `%1/tasima/el-sedyasi-kereste` 2.3×0.8×0.5 336üç
+- `%1/tasima/el-sedyasi-sandik` 2.3×0.8×0.7 288üç
+- `%1/tasima/el-sedyasi-zahire` 2.3×0.8×0.7 528üç
+- `%1/tasima/okuz-comlek` 3.2×2.0×1.8 2872üç
+- `%1/tasima/okuz-fici` 3.2×2.0×1.6 2728üç
+- `%1/tasima/okuz-kereste` 3.2×2.0×1.6 1888üç
+- `%1/tasima/okuz-sandik` 3.2×2.0×1.6 1816üç
+- `%1/tasima/okuz-zahire` 3.2×2.0×1.6 2176üç
+- `%1/tekne/balikci-cuval` 5.2×4.4×1.1 1960üç
+- `%1/tekne/balikci-fici` 5.2×4.4×1.1 2512üç
+- `%1/tekne/balikci-sandik` 5.2×4.4×1.1 1600üç
+- `%1/tekne/balikci-testi` 5.2×4.4×1.1 2656üç
+- `%1/tekne/balikci-tomruk` 5.2×4.4×1.1 1672üç
+- `%1/tekne/yuvarlak-gemi-cuval` 12.4×6.4×8.8 2632üç
+- `%1/tekne/yuvarlak-gemi-fici` 12.4×6.4×8.8 3736üç
+- `%1/tekne/yuvarlak-gemi-sandik` 12.4×6.4×8.8 1912üç
+- `%1/tekne/yuvarlak-gemi-testi` 12.4×6.4×8.8 4024üç
+- `%1/tekne/yuvarlak-gemi-tomruk` 12.4×6.4×8.8 2056üç
+- `%1/yol/patika-1` 2.5×4.0×0.2 620üç
+- `%1/yol/patika-2` 2.5×4.0×0.4 680üç
+- `%1/yol/patika-3` 2.5×4.0×0.6 812üç
+- `%1/yol/patika-4` 2.5×4.0×1.1 776üç
+- `%1/yol/patika-5` 2.5×4.0×0.4 788üç
+- `%1/yol/tarla-yolu-1` 2.8×4.0×0.9 788üç
+- `%1/yol/tarla-yolu-2` 2.8×4.0×0.9 848üç
+- `%1/yol/tarla-yolu-3` 2.8×4.0×0.9 980üç
+- `%1/yol/tarla-yolu-4` 2.8×4.0×1.1 944üç
+- `%1/yol/tarla-yolu-5` 2.8×4.0×0.9 956üç
+- `%2/atolye/mozaik-cift` 4.1×0.9×0.9 3048üç
+- `%2/atolye/mozaik-depo` 2.3×1.7×2.3 3684üç
+- `%2/atolye/mozaik-siper` 3.4×3.0×3.6 1650üç
+- `%2/atolye/mozaik-tezgah` 1.8×0.9×0.9 1524üç
+- `%2/atolye/mozaik-usta` 3.2×1.2×1.3 1876üç
+- `%2/cephe/mermer-tac-basamak` 2.0×2.1×3.8 148üç
+- `%2/cephe/mermer-tac-cicekli` 2.0×0.9×3.1 1024üç
+- `%2/cephe/mermer-tac-ikili` 3.4×0.6×3.1 176üç
+- `%2/cephe/mermer-tac-korkuluk` 2.0×1.3×3.2 460üç
+- `%2/cephe/mermer-tac-lambali` 2.0×1.0×3.1 228üç
+- `%2/cephe/mermer-tac-pergola` 2.0×2.0×3.1 244üç
+- `%2/cephe/mermer-tac-sundurma` 2.1×1.9×3.2 152üç
+- `%2/cephe/mermer-tac-taslik` 2.0×1.2×3.2 112üç
+- `%2/cephe/mermer-tac-uclu` 4.8×0.6×3.1 252üç
+- `%2/cephe/mermer-tac-yalin` 2.0×0.6×3.1 100üç
+- `%2/cephe/taberna-kepenk-basamak` 2.0×2.1×3.8 286üç
+- `%2/cephe/taberna-kepenk-cicekli` 2.0×0.9×3.1 1162üç
+- `%2/cephe/taberna-kepenk-ikili` 3.4×0.6×3.1 452üç
+- `%2/cephe/taberna-kepenk-korkuluk` 2.0×1.3×3.2 598üç
+- `%2/cephe/taberna-kepenk-lambali` 2.0×1.0×3.1 366üç
+- `%2/cephe/taberna-kepenk-pergola` 2.0×2.0×3.1 382üç
+- `%2/cephe/taberna-kepenk-sundurma` 2.1×1.9×3.2 290üç
+- `%2/cephe/taberna-kepenk-taslik` 2.0×1.2×3.2 250üç
+- `%2/cephe/taberna-kepenk-uclu` 4.8×0.6×3.1 666üç
+- `%2/cephe/taberna-kepenk-yalin` 2.0×0.6×3.1 238üç
+- `%2/dukkan/bagci-pazar` 5.0×4.1×3.5 1698üç
+- `%2/dukkan/bagci-revak` 5.5×8.8×7.6 1294üç
+- `%2/dukkan/baharatci-acik` 5.1×6.2×4.3 1058üç
+- `%2/dukkan/baharatci-katli` 5.9×9.6×7.6 1870üç
+- `%2/dukkan/bakirci-acik` 5.1×6.2×4.3 902üç
+- `%2/dukkan/bakirci-katli` 5.9×9.5×7.6 1558üç
+- `%2/dukkan/balikci-pazar` 5.0×4.1×3.5 1230üç
+- `%2/dukkan/balikci-revak` 5.5×8.8×7.6 1060üç
+- `%2/dukkan/camci-acik` 5.1×6.2×4.3 1170üç
+- `%2/dukkan/camci-katli` 5.9×9.4×7.6 2094üç
+- `%2/dukkan/cicekci-acik` 5.1×6.2×4.3 1352üç
+- `%2/dukkan/cicekci-katli` 5.9×9.5×7.6 2458üç
+- `%2/dukkan/comlekci-pazar` 5.0×4.1×3.5 1066üç
+- `%2/dukkan/comlekci-revak` 5.5×8.8×7.6 978üç
+- `%2/dukkan/demirci-pazar` 5.0×4.1×3.5 642üç
+- `%2/dukkan/demirci-revak` 5.5×8.8×7.6 766üç
+- `%2/dukkan/derici-pazar` 5.0×4.1×3.5 534üç
+- `%2/dukkan/derici-revak` 5.5×8.8×7.6 712üç
+- `%2/dukkan/dokumaci-pazar` 5.0×4.1×3.5 534üç
+- `%2/dukkan/dokumaci-revak` 5.5×8.8×7.6 712üç
+- `%2/dukkan/firin-pazar` 5.0×4.1×3.5 2002üç
+- `%2/dukkan/firin-revak` 5.5×8.8×7.6 1446üç
+- `%2/dukkan/ipci-pazar` 5.0×4.1×3.5 1482üç
+- `%2/dukkan/ipci-revak` 5.5×8.8×7.6 1186üç
+- `%2/dukkan/kandilci-pazar` 5.0×4.1×3.5 1722üç
+- `%2/dukkan/kandilci-revak` 5.5×8.8×7.6 1306üç
+- `%2/dukkan/kiremitci-pazar` 5.0×4.1×3.5 930üç
+- `%2/dukkan/kiremitci-revak` 5.5×8.8×7.6 910üç
+- `%2/dukkan/kumasci-acik` 5.1×6.2×4.3 674üç
+- `%2/dukkan/kumasci-katli` 5.9×9.5×7.6 1102üç
+- `%2/dukkan/marangoz-pazar` 5.0×4.1×3.5 498üç
+- `%2/dukkan/marangoz-revak` 5.5×8.8×7.6 694üç
+- `%2/dukkan/meyveci-pazar` 5.0×4.1×3.5 2850üç
+- `%2/dukkan/meyveci-revak` 5.5×8.8×7.6 1870üç
+- `%2/dukkan/sarapci-pazar` 5.0×4.1×3.5 1274üç
+- `%2/dukkan/sarapci-revak` 5.5×8.8×7.6 1082üç
+- `%2/dukkan/sebzeci-acik` 5.1×6.2×4.3 1670üç
+- `%2/dukkan/sebzeci-katli` 5.9×9.6×7.7 3094üç
+- `%2/dukkan/sepetci-pazar` 5.0×4.1×3.5 1986üç
+- `%2/dukkan/sepetci-revak` 5.5×8.8×7.6 1438üç
+- `%2/dukkan/tasci-pazar` 5.0×4.1×3.5 498üç
+- `%2/dukkan/tasci-revak` 5.5×8.8×7.6 694üç
+- `%2/dukkan/yagci-pazar` 5.0×4.1×3.5 1602üç
+- `%2/dukkan/yagci-revak` 5.5×8.8×7.6 1246üç
+- `%2/dukkan/yuncu-pazar` 5.0×4.1×3.5 822üç
+- `%2/dukkan/yuncu-revak` 5.5×8.8×7.6 856üç
+- `%2/dukkan/zeytinci-pazar` 5.0×4.1×3.5 1842üç
+- `%2/dukkan/zeytinci-revak` 5.5×8.8×7.6 1366üç
+- `%2/duvar/nisli-1` 6.0×0.6×3.0 116üç
+- `%2/duvar/nisli-2` 6.1×3.5×3.0 192üç
+- `%2/duvar/nisli-3` 6.0×0.7×3.3 160üç
+- `%2/duvar/nisli-4` 6.0×1.0×3.2 184üç
+- `%2/duvar/nisli-5` 6.0×1.0×3.2 242üç
+- `%2/duvar/revakli-1` 6.0×0.6×2.6 116üç
+- `%2/duvar/revakli-2` 6.1×3.5×2.6 192üç
+- `%2/duvar/revakli-3` 6.0×0.7×2.9 160üç
+- `%2/duvar/revakli-4` 6.0×1.0×2.8 184üç
+- `%2/duvar/revakli-5` 6.0×1.0×2.8 242üç
+- `%2/figur/harc-ustasi` 1.5×1.0×1.7 3976üç
+- `%2/figur/hipodrom-surucusu` 0.7×0.4×1.7 3994üç
+- `%2/figur/mozaikci` 0.8×0.9×1.3 4000üç
+- `%2/figur/mumcu` 0.7×0.5×1.7 3998üç
+- `%2/figur/sepetci-oturan` 1.0×1.0×1.2 3938üç
+- `%2/kamusal/cesme-bahceli` 4.3×2.5×3.1 990üç
+- `%2/kamusal/cesme-cift` 4.8×2.4×3.1 692üç
+- `%2/kamusal/cesme-golgelik` 3.8×3.6×5.3 644üç
+- `%2/kamusal/cesme-merdiven` 2.8×4.0×3.8 418üç
+- `%2/kamusal/cesme-tek` 2.8×2.4×3.1 358üç
+- `%2/kamusal/hitabet-bahceli` 4.3×3.4×2.1 896üç
+- `%2/kamusal/hitabet-cift` 4.8×3.4×2.1 504üç
+- `%2/kamusal/hitabet-golgelik` 3.8×3.9×5.3 550üç
+- `%2/kamusal/hitabet-merdiven` 2.8×4.9×2.8 324üç
+- `%2/kamusal/hitabet-tek` 2.8×3.4×2.1 264üç
+- `%2/kamusal/seref-sutunu-bahceli` 4.3×2.5×11.1 1680üç
+- `%2/kamusal/seref-sutunu-cift` 4.8×2.4×11.1 2072üç
+- `%2/kamusal/seref-sutunu-golgelik` 3.8×3.6×11.9 1334üç
+- `%2/kamusal/seref-sutunu-merdiven` 2.8×4.0×11.7 1108üç
+- `%2/kamusal/seref-sutunu-tek` 2.8×2.4×11.1 1048üç
+- `%2/konut/domus-01` 21.7×26.7×8.1 1052üç
+- `%2/konut/domus-02` 23.6×28.7×8.1 1276üç
+- `%2/konut/domus-03` 25.6×30.7×8.1 1064üç
+- `%2/konut/domus-04` 27.7×32.7×8.1 1300üç
+- `%2/konut/domus-05` 29.6×26.7×8.1 1428üç
+- `%2/konut/domus-06` 21.6×28.7×8.1 1048üç
+- `%2/konut/domus-07` 23.7×30.7×8.1 1244üç
+- `%2/konut/domus-08` 25.6×32.7×8.1 1576üç
+- `%2/konut/domus-09` 27.6×26.7×8.1 1216üç
+- `%2/konut/domus-10` 29.7×28.7×8.1 1392üç
+- `%2/konut/insula-01` 16.3×14.9×11.8 890üç
+- `%2/konut/insula-02` 20.1×16.2×15.1 982üç
+- `%2/konut/insula-03` 24.0×19.9×18.4 1212üç
+- `%2/konut/insula-04` 28.0×20.9×12.5 1014üç
+- `%2/konut/insula-05` 31.8×14.9×14.8 1306üç
+- `%2/konut/insula-06` 16.2×16.5×18.2 1258üç
+- `%2/konut/insula-07` 20.2×19.6×12.3 850üç
+- `%2/konut/insula-08` 24.0×20.9×15.6 1178üç
+- `%2/konut/insula-09` 27.9×15.2×17.9 1246üç
+- `%2/konut/insula-10` 31.9×16.2×12.0 1028üç
+- `%2/konut/kose-blok-01` 16.8×16.6×11.8 1106üç
+- `%2/konut/kose-blok-02` 20.8×19.0×15.1 1326üç
+- `%2/konut/kose-blok-03` 24.8×21.7×18.4 1676üç
+- `%2/konut/kose-blok-04` 28.9×23.7×12.5 1358üç
+- `%2/konut/kose-blok-05` 32.9×16.7×14.8 1762üç
+- `%2/konut/kose-blok-06` 16.8×19.3×18.2 1594üç
+- `%2/konut/kose-blok-07` 20.8×21.3×12.3 1106üç
+- `%2/konut/kose-blok-08` 24.8×23.7×15.6 1586üç
+- `%2/konut/kose-blok-09` 28.9×17.0×17.9 1726üç
+- `%2/konut/kose-blok-10` 32.9×19.0×12.0 1412üç
+- `%2/konut/kucuk-01` 5.8×11.5×4.2 370üç
+- `%2/konut/kucuk-02` 6.4×12.8×8.1 486üç
+- `%2/konut/kucuk-03` 7.0×14.0×4.4 354üç
+- `%2/konut/kucuk-04` 7.7×15.2×8.2 510üç
+- `%2/konut/kucuk-05` 8.2×11.6×4.3 354üç
+- `%2/konut/kucuk-06` 5.7×12.7×8.0 434üç
+- `%2/konut/kucuk-07` 6.6×17.9×4.3 510üç
+- `%2/konut/kucuk-08` 7.2×19.1×8.1 654üç
+- `%2/konut/kucuk-09` 7.9×15.5×4.3 510üç
+- `%2/konut/kucuk-10` 8.5×16.7×8.2 626üç
+- `%2/konut/peristil-01` 21.7×26.7×8.1 1620üç
+- `%2/konut/peristil-02` 23.6×28.7×8.1 1772üç
+- `%2/konut/peristil-03` 25.6×30.7×8.1 1788üç
+- `%2/konut/peristil-04` 27.7×32.7×8.1 2112üç
+- `%2/konut/peristil-05` 29.6×26.7×8.1 1820üç
+- `%2/konut/peristil-06` 21.6×28.7×8.1 1884üç
+- `%2/konut/peristil-07` 23.7×30.7×8.1 2032üç
+- `%2/konut/peristil-08` 25.6×32.7×8.1 2176üç
+- `%2/konut/peristil-09` 27.6×26.7×8.1 1904üç
+- `%2/konut/peristil-10` 29.7×28.7×8.1 2192üç
+- `%2/konut/taberna-01` 16.3×14.7×11.8 1190üç
+- `%2/konut/taberna-02` 20.1×17.3×15.1 1410üç
+- `%2/konut/taberna-03` 24.0×19.9×18.4 1668üç
+- `%2/konut/taberna-04` 28.0×21.7×12.5 1598üç
+- `%2/konut/taberna-05` 31.8×15.0×14.8 1918üç
+- `%2/konut/taberna-06` 16.2×17.5×18.2 1582üç
+- `%2/konut/taberna-07` 20.2×19.4×12.3 1254üç
+- `%2/konut/taberna-08` 24.0×22.0×15.6 1658üç
+- `%2/konut/taberna-09` 27.9×15.2×17.9 1806üç
+- `%2/konut/taberna-10` 31.9×17.0×12.0 1664üç
+- `%2/konut/villa-01` 15.2×15.5×8.4 978üç
+- `%2/konut/villa-02` 16.2×16.8×8.5 1054üç
+- `%2/konut/villa-03` 17.3×18.0×8.6 1048üç
+- `%2/konut/villa-04` 18.3×18.5×8.7 1184üç
+- `%2/konut/villa-05` 15.2×19.8×8.8 1018üç
+- `%2/konut/villa-06` 16.2×16.0×8.4 982üç
+- `%2/konut/villa-07` 17.3×16.5×8.5 1108üç
+- `%2/konut/villa-08` 18.3×17.8×8.6 1198üç
+- `%2/konut/villa-09` 15.2×19.0×8.7 946üç
+- `%2/konut/villa-10` 16.3×19.5×8.8 1046üç
+- `%2/mahalle/gozlu-cesme-1` 1.9×1.3×2.2 248üç
+- `%2/mahalle/gozlu-cesme-2` 2.1×1.3×2.4 352üç
+- `%2/mahalle/gozlu-cesme-3` 2.4×1.3×2.5 472üç
+- `%2/mahalle/gozlu-cesme-4` 2.6×1.3×2.7 576üç
+- `%2/mahalle/gozlu-cesme-5` 3.3×1.6×3.5 774üç
+- `%2/revak/korint-avlu` 12.4×4.3×7.1 11294üç
+- `%2/revak/korint-cift` 8.7×4.3×7.1 8502üç
+- `%2/revak/korint-dukkan` 5.1×4.3×7.1 2976üç
+- `%2/revak/korint-galeri` 8.7×4.3×7.1 4378üç
+- `%2/revak/korint-kose` 5.1×5.0×7.1 4314üç
+- `%2/revak/korint-merdivenli` 8.7×4.9×7.5 4414üç
+- `%2/revak/korint-nis` 5.1×4.3×7.1 3162üç
+- `%2/revak/korint-sira` 4.8×4.0×6.3 5632üç
+- `%2/revak/korint-tek` 1.1×1.1×5.7 1396üç
+- `%2/revak/korint-ust-kat` 8.7×4.3×9.9 4470üç
+- `%2/revak/porfir-avlu` 12.4×4.3×6.2 4190üç
+- `%2/revak/porfir-cift` 8.7×4.3×6.2 3174üç
+- `%2/revak/porfir-dukkan` 5.1×4.3×6.2 1200üç
+- `%2/revak/porfir-galeri` 8.7×4.3×6.2 1714üç
+- `%2/revak/porfir-kose` 5.1×4.9×6.2 1650üç
+- `%2/revak/porfir-merdivenli` 8.7×4.9×6.7 1750üç
+- `%2/revak/porfir-nis` 5.1×4.3×6.2 1386üç
+- `%2/revak/porfir-sira` 4.6×3.9×5.4 2080üç
+- `%2/revak/porfir-tek` 1.0×1.0×4.9 508üç
+- `%2/revak/porfir-ust-kat` 8.7×4.3×9.1 1806üç
+- `%2/santiye/makara-1` 3.6×3.6×3.9 576üç
+- `%2/santiye/makara-2` 3.6×3.6×6.3 916üç
+- `%2/santiye/makara-3` 3.6×3.6×8.7 1256üç
+- `%2/santiye/makara-4` 3.6×3.6×11.1 1596üç
+- `%2/santiye/makara-5` 3.6×3.6×13.5 1936üç
+- `%2/santiye/sutun-tamiri-1` 3.6×3.3×3.2 536üç
+- `%2/santiye/sutun-tamiri-2` 3.6×3.3×5.6 876üç
+- `%2/santiye/sutun-tamiri-3` 3.6×3.3×8.0 1216üç
+- `%2/santiye/sutun-tamiri-4` 3.6×3.3×10.3 1556üç
+- `%2/santiye/sutun-tamiri-5` 3.6×3.3×12.7 1896üç
+- `%2/tasima/katir-comlek` 2.6×1.7×1.4 2448üç
+- `%2/tasima/katir-fici` 2.6×1.7×1.3 2352üç
+- `%2/tasima/katir-kereste` 2.6×1.7×1.3 1792üç
+- `%2/tasima/katir-sandik` 2.6×1.7×1.3 1744üç
+- `%2/tasima/katir-zahire` 2.6×1.7×1.3 1984üç
+- `%2/tasima/plaustrum-comlek` 4.9×2.1×1.7 4872üç
+- `%2/tasima/plaustrum-fici` 4.9×2.1×1.4 4728üç
+- `%2/tasima/plaustrum-kereste` 4.9×2.1×1.4 3888üç
+- `%2/tasima/plaustrum-sandik` 4.9×2.1×1.4 3816üç
+- `%2/tasima/plaustrum-zahire` 4.9×2.1×1.4 4176üç
+- `%2/tekne/kurekli-cuval` 10.3×4.9×1.4 2176üç
+- `%2/tekne/kurekli-fici` 10.3×4.9×1.4 2728üç
+- `%2/tekne/kurekli-sandik` 10.3×4.9×1.4 1816üç
+- `%2/tekne/kurekli-testi` 10.3×4.9×1.4 2872üç
+- `%2/tekne/kurekli-tomruk` 10.3×4.9×1.4 1888üç
+- `%2/tekne/navis-cuval` 15.4×7.9×10.9 2632üç
+- `%2/tekne/navis-fici` 15.4×7.9×10.9 3736üç
+- `%2/tekne/navis-sandik` 15.4×7.9×10.9 1912üç
+- `%2/tekne/navis-testi` 15.4×7.9×10.9 4024üç
+- `%2/tekne/navis-tomruk` 15.4×7.9×10.9 2056üç
+- `%2/yol/kaldirim-1` 4.0×4.0×0.2 128üç
+- `%2/yol/kaldirim-2` 4.0×4.0×0.4 188üç
+- `%2/yol/kaldirim-3` 4.0×4.0×0.6 320üç
+- `%2/yol/kaldirim-4` 4.0×4.0×1.1 284üç
+- `%2/yol/kaldirim-5` 4.0×4.0×0.4 296üç
+- `%2/yol/mermer-cadde-1` 7.0×4.0×0.2 138üç
+- `%2/yol/mermer-cadde-2` 7.0×4.0×0.4 198üç
+- `%2/yol/mermer-cadde-3` 7.0×4.0×0.6 330üç
+- `%2/yol/mermer-cadde-4` 7.0×4.0×1.1 294üç
+- `%2/yol/mermer-cadde-5` 7.0×4.0×0.4 306üç
+- `%2/yol/teker-izi-1` 3.0×4.0×0.2 644üç
+- `%2/yol/teker-izi-2` 3.0×4.0×0.4 704üç
+- `%2/yol/teker-izi-3` 3.0×4.0×0.6 836üç
+- `%2/yol/teker-izi-4` 3.0×4.0×1.1 800üç
+- `%2/yol/teker-izi-5` 3.0×4.0×0.4 812üç
+- `%3/cephe/kemerli-pencere-basamak` 2.0×2.1×3.8 122üç
+- `%3/cephe/kemerli-pencere-cicekli` 2.0×0.9×3.1 998üç
+- `%3/cephe/kemerli-pencere-ikili` 3.4×0.6×3.1 100üç
+- `%3/cephe/kemerli-pencere-korkuluk` 2.0×1.3×3.2 434üç
+- `%3/cephe/kemerli-pencere-lambali` 2.0×1.0×3.1 202üç
+- `%3/cephe/kemerli-pencere-pergola` 2.0×2.0×3.1 218üç
+- `%3/cephe/kemerli-pencere-sundurma` 2.1×1.9×3.2 126üç
+- `%3/cephe/kemerli-pencere-taslik` 2.0×1.2×3.2 86üç
+- `%3/cephe/kemerli-pencere-uclu` 4.8×0.6×3.1 138üç
+- `%3/cephe/kemerli-pencere-yalin` 2.0×0.6×3.1 74üç
+- `%3/dukkan/bagci-kose` 7.0×7.5×4.4 1844üç
+- `%3/dukkan/baharatci-pazar` 5.0×4.1×3.5 1626üç
+- `%3/dukkan/baharatci-revak` 5.5×8.8×7.5 1282üç
+- `%3/dukkan/bakirci-pazar` 5.0×4.1×3.5 1314üç
+- `%3/dukkan/bakirci-revak` 5.5×8.8×7.5 1126üç
+- `%3/dukkan/balikci-kose` 7.0×7.5×4.4 1376üç
+- `%3/dukkan/camci-pazar` 5.0×4.1×3.5 1850üç
+- `%3/dukkan/camci-revak` 5.5×8.8×7.5 1394üç
+- `%3/dukkan/cicekci-pazar` 5.0×4.1×3.5 2214üç
+- `%3/dukkan/cicekci-revak` 5.5×8.8×7.5 1576üç
+- `%3/dukkan/comlekci-kose` 7.0×7.4×4.4 1212üç
+- `%3/dukkan/demirci-kose` 7.0×7.3×4.4 788üç
+- `%3/dukkan/derici-kose` 7.0×7.4×4.4 680üç
+- `%3/dukkan/dokumaci-kose` 7.0×7.4×4.4 680üç
+- `%3/dukkan/firin-kose` 7.0×7.5×4.4 2148üç
+- `%3/dukkan/ipci-kose` 7.0×7.4×4.4 1628üç
+- `%3/dukkan/kandilci-kose` 7.0×7.3×4.4 1868üç
+- `%3/dukkan/kiremitci-kose` 7.0×7.4×4.4 1076üç
+- `%3/dukkan/kitapci-acik` 5.1×6.2×4.3 554üç
+- `%3/dukkan/kitapci-kose` 7.0×7.4×4.4 750üç
+- `%3/dukkan/kumasci-pazar` 5.0×4.1×3.5 858üç
+- `%3/dukkan/kumasci-revak` 5.5×8.8×7.5 898üç
+- `%3/dukkan/marangoz-kose` 7.0×7.4×4.4 644üç
+- `%3/dukkan/meyveci-kose` 7.0×7.5×4.4 2996üç
+- `%3/dukkan/sarapci-kose` 7.0×7.4×4.4 1420üç
+- `%3/dukkan/sebzeci-pazar` 5.0×4.1×3.5 2850üç
+- `%3/dukkan/sebzeci-revak` 5.5×8.8×7.5 1894üç
+- `%3/dukkan/sepetci-kose` 7.0×7.4×4.4 2132üç
+- `%3/dukkan/tasci-kose` 7.0×7.3×4.4 644üç
+- `%3/dukkan/yagci-kose` 7.0×7.3×4.4 1748üç
+- `%3/dukkan/yuncu-kose` 7.0×7.4×4.4 968üç
+- `%3/dukkan/zeytinci-kose` 7.0×7.5×4.4 1988üç
+- `%3/duvar/almasik-1` 6.0×0.6×2.8 72üç
+- `%3/duvar/almasik-2` 6.1×3.5×2.8 144üç
+- `%3/duvar/almasik-3` 6.0×0.7×3.0 192üç
+- `%3/duvar/almasik-4` 6.0×1.0×2.9 216üç
+- `%3/duvar/almasik-5` 6.0×1.0×2.9 274üç
+- `%3/duvar/moloz-1` 6.0×0.5×1.2 456üç
+- `%3/duvar/moloz-2` 6.0×3.4×1.2 720üç
+- `%3/duvar/moloz-3` 6.0×0.7×1.6 480üç
+- `%3/duvar/moloz-4` 6.0×1.0×2.8 408üç
+- `%3/duvar/moloz-5` 6.0×1.0×2.8 562üç
+- `%3/figur/cerrah` 0.7×0.4×1.7 3998üç
+- `%3/figur/galatali-egrici` 0.7×0.6×1.6 3990üç
+- `%3/figur/tas-hakkaki` 0.8×1.0×1.3 3986üç
+- `%3/kamusal/anma-bahceli` 4.3×2.5×2.9 722üç
+- `%3/kamusal/anma-cift` 4.8×2.4×2.9 156üç
+- `%3/kamusal/anma-golgelik` 3.8×3.6×5.3 376üç
+- `%3/kamusal/anma-merdiven` 2.8×4.0×3.5 150üç
+- `%3/kamusal/anma-tek` 2.8×2.4×2.9 90üç
+- `%3/kamusal/avlu-havuz-bahceli` 4.3×2.5×1.5 1004üç
+- `%3/kamusal/avlu-havuz-cift` 4.8×2.4×1.5 720üç
+- `%3/kamusal/avlu-havuz-golgelik` 3.8×3.6×5.3 658üç
+- `%3/kamusal/avlu-havuz-merdiven` 2.8×4.0×2.1 432üç
+- `%3/kamusal/avlu-havuz-tek` 2.8×2.4×1.5 372üç
+- `%3/konut/galata-01` 5.8×7.7×7.0 628üç
+- `%3/konut/galata-02` 6.4×8.9×10.1 880üç
+- `%3/konut/galata-03` 7.0×9.9×7.2 670üç
+- `%3/konut/galata-04` 7.7×11.2×10.2 968üç
+- `%3/konut/galata-05` 8.2×7.5×7.1 792üç
+- `%3/konut/galata-06` 5.7×8.7×10.0 740üç
+- `%3/konut/galata-07` 6.6×13.9×7.1 886üç
+- `%3/konut/galata-08` 7.2×15.1×10.1 1184üç
+- `%3/konut/galata-09` 7.9×11.4×7.1 834üç
+- `%3/konut/galata-10` 8.5×12.7×10.2 1312üç
+- `%3/konut/gurfe-01` 5.8×9.7×7.0 676üç
+- `%3/konut/gurfe-02` 6.4×9.9×7.1 736üç
+- `%3/konut/gurfe-03` 7.0×12.1×7.2 710üç
+- `%3/konut/gurfe-04` 7.7×12.3×7.3 746üç
+- `%3/konut/gurfe-05` 8.2×9.7×7.1 844üç
+- `%3/konut/gurfe-06` 5.7×9.9×7.1 604üç
+- `%3/konut/gurfe-07` 6.4×12.1×7.1 770üç
+- `%3/konut/gurfe-08` 7.0×12.3×7.2 752üç
+- `%3/konut/gurfe-09` 7.6×9.7×7.1 694üç
+- `%3/konut/gurfe-10` 8.3×9.9×7.3 808üç
+- `%3/konut/manastir-01` 14.7×16.7×6.9 1376üç
+- `%3/konut/manastir-02` 15.6×17.7×6.9 1400üç
+- `%3/konut/manastir-03` 16.6×18.7×6.9 1396üç
+- `%3/konut/manastir-04` 17.7×19.7×6.9 1532üç
+- `%3/konut/manastir-05` 18.6×16.7×6.9 1524üç
+- `%3/konut/manastir-06` 14.6×17.7×6.9 1656üç
+- `%3/konut/manastir-07` 15.7×18.7×6.9 1780üç
+- `%3/konut/manastir-08` 16.6×19.7×6.9 1800üç
+- `%3/konut/manastir-09` 17.6×16.7×6.9 1652üç
+- `%3/konut/manastir-10` 18.7×17.7×6.9 1912üç
+- `%3/konut/yigma-01` 5.8×11.5×4.1 394üç
+- `%3/konut/yigma-02` 6.4×12.8×7.1 654üç
+- `%3/konut/yigma-03` 7.0×14.0×4.3 416üç
+- `%3/konut/yigma-04` 7.7×15.2×7.3 672üç
+- `%3/konut/yigma-05` 8.2×11.6×4.2 454üç
+- `%3/konut/yigma-06` 5.7×12.7×7.1 518üç
+- `%3/konut/yigma-07` 6.6×17.9×4.2 596üç
+- `%3/konut/yigma-08` 7.2×19.1×7.2 846üç
+- `%3/konut/yigma-09` 7.9×15.5×4.2 596üç
+- `%3/konut/yigma-10` 8.5×16.7×7.3 890üç
+- `%3/mahalle/tas-nis-1` 1.9×1.0×2.2 280üç
+- `%3/mahalle/tas-nis-2` 2.1×1.0×2.4 384üç
+- `%3/mahalle/tas-nis-3` 2.4×1.0×2.5 536üç
+- `%3/mahalle/tas-nis-4` 2.6×1.0×2.7 640üç
+- `%3/mahalle/tas-nis-5` 3.3×1.5×3.5 870üç
+- `%3/revak/sepet-avlu` 10.4×4.3×6.9 9786üç
+- `%3/revak/sepet-cift` 7.4×4.3×6.9 7326üç
+- `%3/revak/sepet-dukkan` 4.4×4.3×6.9 2644üç
+- `%3/revak/sepet-galeri` 7.4×4.3×6.9 3970üç
+- `%3/revak/sepet-kose` 4.4×4.3×6.9 3906üç
+- `%3/revak/sepet-merdivenli` 7.4×4.9×7.3 4006üç
+- `%3/revak/sepet-nis` 4.4×4.3×6.9 2830üç
+- `%3/revak/sepet-sira` 3.8×3.9×6.1 4788üç
+- `%3/revak/sepet-tek` 0.9×0.9×3.7 1140üç
+- `%3/revak/sepet-ust-kat` 7.4×4.3×9.7 4062üç
+- `%3/revak/tugla-avlu` 10.4×4.3×6.3 2010üç
+- `%3/revak/tugla-cift` 7.4×4.3×6.3 1494üç
+- `%3/revak/tugla-dukkan` 4.4×4.3×6.3 700üç
+- `%3/revak/tugla-galeri` 7.4×4.3×6.3 1054üç
+- `%3/revak/tugla-kose` 4.4×4.3×6.3 990üç
+- `%3/revak/tugla-merdivenli` 7.4×4.9×6.7 1090üç
+- `%3/revak/tugla-nis` 4.4×4.3×6.3 886üç
+- `%3/revak/tugla-sira` 4.4×3.9×5.5 900üç
+- `%3/revak/tugla-tek` 0.9×0.9×3.2 168üç
+- `%3/revak/tugla-ust-kat` 7.4×4.3×9.1 1146üç
+- `%3/tasima/tek-teker-comlek` 2.5×0.7×1.1 1704üç
+- `%3/tasima/tek-teker-fici` 2.5×0.7×1.1 1608üç
+- `%3/tasima/tek-teker-kereste` 2.5×0.7×1.1 1048üç
+- `%3/tasima/tek-teker-sandik` 2.5×0.7×1.1 1000üç
+- `%3/tasima/tek-teker-zahire` 2.5×0.7×1.1 1240üç
+- `%3/tasima/yuk-comlek` 4.1×1.9×1.5 4872üç
+- `%3/tasima/yuk-fici` 4.1×1.9×1.3 4728üç
+- `%3/tasima/yuk-kereste` 4.1×1.9×1.3 3888üç
+- `%3/tasima/yuk-sandik` 4.1×1.9×1.3 3816üç
+- `%3/tasima/yuk-zahire` 4.1×1.9×1.3 4176üç
+- `%3/tekne/gec-latin-cuval` 14.4×4.1×12.0 2631üç
+- `%3/tekne/gec-latin-fici` 14.4×4.1×12.0 3735üç
+- `%3/tekne/gec-latin-sandik` 14.4×4.1×12.0 1911üç
+- `%3/tekne/gec-latin-testi` 14.4×4.1×12.0 4023üç
+- `%3/tekne/gec-latin-tomruk` 14.4×4.1×12.0 2055üç
+- `%3/tekne/sandal-cuval` 5.5×4.5×1.2 1960üç
+- `%3/tekne/sandal-fici` 5.5×4.5×1.2 2512üç
+- `%3/tekne/sandal-sandik` 5.5×4.5×1.2 1600üç
+- `%3/tekne/sandal-testi` 5.5×4.5×1.2 2656üç
+- `%3/tekne/sandal-tomruk` 5.5×4.5×1.2 1672üç
+- `%3/yol/kirec-tas-1` 4.0×4.0×0.2 78üç
+- `%3/yol/kirec-tas-2` 4.0×4.0×0.4 138üç
+- `%3/yol/kirec-tas-3` 4.0×4.0×0.6 270üç
+- `%3/yol/kirec-tas-4` 4.0×4.0×1.1 234üç
+- `%3/yol/kirec-tas-5` 4.0×4.0×0.4 246üç
+- `%3/yol/parke-1` 4.0×4.0×0.2 176üç
+- `%3/yol/parke-2` 4.0×4.0×0.4 236üç
+- `%3/yol/parke-3` 4.0×4.0×0.6 368üç
+- `%3/yol/parke-4` 4.0×4.0×1.1 332üç
+- `%3/yol/parke-5` 4.0×4.0×0.4 344üç
+- `%4/cephe/cumba-basamak` 4.8×2.8×4.2 756üç
+- `%4/cephe/cumba-cicekli` 4.8×1.8×4.2 3480üç
+- `%4/cephe/cumba-ikili` 3.4×1.8×4.2 480üç
+- `%4/cephe/cumba-korkuluk` 4.8×2.1×4.2 1068üç
+- `%4/cephe/cumba-lambali` 4.8×1.8×4.2 836üç
+- `%4/cephe/cumba-pergola` 4.8×2.7×4.2 852üç
+- `%4/cephe/cumba-sundurma` 4.9×2.7×4.3 760üç
+- `%4/cephe/cumba-taslik` 4.8×2.0×4.2 720üç
+- `%4/cephe/cumba-uclu` 4.8×1.8×4.2 708üç
+- `%4/cephe/cumba-yalin` 2.0×1.8×4.2 264üç
+- `%4/cephe/kafes-basamak` 2.0×2.1×3.8 296üç
+- `%4/cephe/kafes-cicekli` 2.0×0.9×3.1 1172üç
+- `%4/cephe/kafes-ikili` 3.4×0.6×3.1 448üç
+- `%4/cephe/kafes-korkuluk` 2.0×1.3×3.2 608üç
+- `%4/cephe/kafes-lambali` 2.0×1.0×3.1 376üç
+- `%4/cephe/kafes-pergola` 2.0×2.0×3.1 392üç
+- `%4/cephe/kafes-sundurma` 2.1×1.9×3.2 300üç
+- `%4/cephe/kafes-taslik` 2.0×1.2×3.2 260üç
+- `%4/cephe/kafes-uclu` 4.8×0.6×3.1 660üç
+- `%4/cephe/kafes-yalin` 2.0×0.6×3.1 248üç
+- `%4/dukkan/bagci-katli` 5.9×9.6×7.8 1950üç
+- `%4/dukkan/baharatci-kose` 7.0×7.5×4.4 1772üç
+- `%4/dukkan/bakirci-kose` 7.0×7.3×4.4 1460üç
+- `%4/dukkan/balikci-katli` 5.9×9.6×7.8 1482üç
+- `%4/dukkan/camci-kose` 7.0×7.3×4.4 1996üç
+- `%4/dukkan/cicekci-kose` 7.0×7.3×4.4 2360üç
+- `%4/dukkan/comlekci-katli` 5.9×9.6×7.8 1318üç
+- `%4/dukkan/demirci-katli` 5.9×9.5×7.8 894üç
+- `%4/dukkan/derici-katli` 5.9×9.5×7.8 786üç
+- `%4/dukkan/dokumaci-katli` 5.9×9.5×7.8 786üç
+- `%4/dukkan/firin-katli` 5.9×9.6×7.8 2254üç
+- `%4/dukkan/ipci-katli` 5.9×9.5×7.8 1734üç
+- `%4/dukkan/kahveci-acik` 5.1×6.2×4.3 930üç
+- `%4/dukkan/kahveci-katli` 5.9×9.7×7.8 1622üç
+- `%4/dukkan/kahveci-kose` 7.0×7.5×4.4 1516üç
+- `%4/dukkan/kahveci-pazar` 5.0×4.1×3.5 1370üç
+- `%4/dukkan/kahveci-revak` 5.5×8.8×7.8 1130üç
+- `%4/dukkan/kiremitci-katli` 5.9×9.5×7.8 1182üç
+- `%4/dukkan/kitapci-katli` 5.9×9.5×7.8 856üç
+- `%4/dukkan/kitapci-pazar` 5.0×4.1×3.5 618üç
+- `%4/dukkan/kitapci-revak` 5.5×8.8×7.8 768üç
+- `%4/dukkan/kumasci-kose` 7.0×7.4×4.4 1004üç
+- `%4/dukkan/marangoz-katli` 5.9×9.5×7.8 750üç
+- `%4/dukkan/meyveci-katli` 5.9×9.6×7.8 3102üç
+- `%4/dukkan/sarapci-katli` 5.9×9.6×7.8 1526üç
+- `%4/dukkan/sebzeci-kose` 7.0×7.5×4.4 2996üç
+- `%4/dukkan/sepetci-katli` 5.9×9.5×7.8 2238üç
+- `%4/dukkan/tasci-katli` 5.9×9.5×7.8 750üç
+- `%4/dukkan/yagci-katli` 5.9×9.5×7.8 1854üç
+- `%4/dukkan/yuncu-katli` 5.9×9.5×7.8 1074üç
+- `%4/dukkan/zeytinci-katli` 5.9×9.6×7.8 2094üç
+- `%4/duvar/balustrat-1` 6.0×0.5×1.3 1180üç
+- `%4/duvar/balustrat-2` 6.0×3.5×1.3 1748üç
+- `%4/duvar/balustrat-3` 6.0×0.7×1.7 1048üç
+- `%4/duvar/balustrat-4` 6.0×1.0×2.8 800üç
+- `%4/duvar/balustrat-5` 6.0×1.0×2.8 994üç
+- `%4/duvar/kafes-1` 6.0×0.7×2.4 156üç
+- `%4/duvar/kafes-2` 6.2×3.6×2.4 252üç
+- `%4/duvar/kafes-3` 6.0×0.7×2.6 180üç
+- `%4/duvar/kafes-4` 6.0×1.0×2.8 204üç
+- `%4/duvar/kafes-5` 6.0×1.0×2.8 262üç
+- `%4/esnaf/kahveci-dolap` 1.7×0.8×2.3 724üç
+- `%4/esnaf/kahveci-mal` 1.2×0.5×0.3 544üç
+- `%4/esnaf/kahveci-raf` 1.6×0.7×2.5 616üç
+- `%4/esnaf/kahveci-sedye` 2.3×0.7×0.6 604üç
+- `%4/esnaf/kahveci-tenteli` 1.9×1.4×2.4 672üç
+- `%4/esnaf/kahveci-tezgah` 1.5×0.8×1.2 628üç
+- `%4/figur/biletci` 0.6×0.5×1.7 3998üç
+- `%4/figur/boza-saticisi` 0.8×0.6×1.8 3992üç
+- `%4/figur/itfaiye-neferi` 0.7×0.5×1.8 3996üç
+- `%4/figur/mektupcu` 0.7×0.9×1.8 3994üç
+- `%4/figur/simitci` 0.9×0.6×2.0 3994üç
+- `%4/kamusal/sebil-bahceli` 4.3×2.5×4.1 1776üç
+- `%4/kamusal/sebil-cift` 4.8×2.5×4.1 2264üç
+- `%4/kamusal/sebil-golgelik` 3.8×3.6×5.3 1430üç
+- `%4/kamusal/sebil-merdiven` 2.8×4.0×4.8 1204üç
+- `%4/kamusal/sebil-tek` 2.8×2.5×4.1 1144üç
+- `%4/konut/ahsap-01` 5.8×7.8×8.2 662üç
+- `%4/konut/ahsap-02` 6.4×9.0×8.2 760üç
+- `%4/konut/ahsap-03` 7.0×10.2×8.2 746üç
+- `%4/konut/ahsap-04` 7.7×11.4×8.2 818üç
+- `%4/konut/ahsap-05` 8.2×7.8×8.2 842üç
+- `%4/konut/ahsap-06` 5.7×8.9×8.2 628üç
+- `%4/konut/ahsap-07` 6.6×14.1×8.2 902üç
+- `%4/konut/ahsap-08` 7.2×15.3×8.2 992üç
+- `%4/konut/ahsap-09` 7.9×11.7×8.2 870üç
+- `%4/konut/ahsap-10` 8.5×12.9×8.2 938üç
+- `%4/konut/ikiz-01` 10.8×11.9×5.1 728üç
+- `%4/konut/ikiz-02` 12.1×13.8×8.2 1150üç
+- `%4/konut/ikiz-03` 13.3×15.6×5.1 756üç
+- `%4/konut/ikiz-04` 14.6×15.5×8.2 1334üç
+- `%4/konut/ikiz-05` 15.8×12.6×5.1 894üç
+- `%4/konut/ikiz-06` 10.8×14.4×8.2 906üç
+- `%4/konut/ikiz-07` 12.1×14.3×5.1 828üç
+- `%4/konut/ikiz-08` 13.3×16.2×8.2 1310üç
+- `%4/konut/ikiz-09` 14.6×13.2×5.1 724üç
+- `%4/konut/ikiz-10` 15.9×13.1×8.2 1328üç
+- `%4/konut/kagir-01` 8.8×9.1×11.2 894üç
+- `%4/konut/kagir-02` 9.4×9.3×14.2 1078üç
+- `%4/konut/kagir-03` 10.0×11.9×17.3 1548üç
+- `%4/konut/kagir-04` 10.7×11.7×11.2 1080üç
+- `%4/konut/kagir-05` 11.2×9.1×14.2 1256üç
+- `%4/konut/kagir-06` 8.7×9.6×17.3 1256üç
+- `%4/konut/kagir-07` 9.4×11.5×11.2 942üç
+- `%4/konut/kagir-08` 10.0×11.8×14.2 1344üç
+- `%4/konut/kagir-09` 10.6×9.4×17.3 1468üç
+- `%4/konut/kagir-10` 11.3×9.3×11.2 984üç
+- `%4/konut/konak-01` 14.7×16.7×7.3 1534üç
+- `%4/konut/konak-02` 15.6×17.7×7.3 1558üç
+- `%4/konut/konak-03` 16.6×18.7×7.3 1554üç
+- `%4/konut/konak-04` 17.7×19.7×7.3 1690üç
+- `%4/konut/konak-05` 18.6×16.7×7.3 1682üç
+- `%4/konut/konak-06` 14.6×17.7×7.3 1742üç
+- `%4/konut/konak-07` 15.7×18.7×7.3 1866üç
+- `%4/konut/konak-08` 16.6×19.7×7.3 1886üç
+- `%4/konut/konak-09` 17.6×16.7×7.3 1738üç
+- `%4/konut/konak-10` 18.7×17.7×7.3 1998üç
+- `%4/konut/sira-01` 5.8×9.9×8.2 686üç
+- `%4/konut/sira-02` 6.4×10.1×11.2 930üç
+- `%4/konut/sira-03` 7.0×12.3×8.2 762üç
+- `%4/konut/sira-04` 7.7×12.5×11.2 1050üç
+- `%4/konut/sira-05` 8.2×9.9×8.2 870üç
+- `%4/konut/sira-06` 5.7×10.1×11.2 798üç
+- `%4/konut/sira-07` 6.4×12.3×8.2 786üç
+- `%4/konut/sira-08` 7.0×12.5×11.2 1026üç
+- `%4/konut/sira-09` 7.6×9.9×8.2 730üç
+- `%4/konut/sira-10` 8.3×10.1×11.2 1068üç
+- `%4/mahalle/baba-1` 0.8×0.3×0.9 132üç
+- `%4/mahalle/baba-2` 1.4×0.3×0.9 262üç
+- `%4/mahalle/baba-3` 1.9×0.3×0.9 264üç
+- `%4/mahalle/baba-4` 2.4×0.3×0.9 458üç
+- `%4/mahalle/baba-5` 2.9×0.3×0.9 396üç
+- `%4/mahalle/gaz-lambasi-1` 0.6×0.5×3.8 292üç
+- `%4/mahalle/gaz-lambasi-2` 1.6×0.5×3.8 512üç
+- `%4/mahalle/gaz-lambasi-3` 1.3×1.4×3.8 700üç
+- `%4/mahalle/gaz-lambasi-4` 1.6×1.6×3.8 888üç
+- `%4/mahalle/gaz-lambasi-5` 1.5×1.5×3.8 1076üç
+- `%4/mahalle/yalakli-cesme-1` 1.9×1.5×2.2 108üç
+- `%4/mahalle/yalakli-cesme-2` 2.1×1.5×2.4 212üç
+- `%4/mahalle/yalakli-cesme-3` 2.4×1.5×2.5 144üç
+- `%4/mahalle/yalakli-cesme-4` 2.6×1.5×2.7 248üç
+- `%4/mahalle/yalakli-cesme-5` 3.3×1.8×3.5 258üç
+- `%4/revak/ahsap-avlu` 10.4×4.3×4.3 478üç
+- `%4/revak/ahsap-cift` 7.4×4.3×4.3 390üç
+- `%4/revak/ahsap-dukkan` 4.4×4.3×4.3 272üç
+- `%4/revak/ahsap-galeri` 7.4×4.3×4.3 322üç
+- `%4/revak/ahsap-kose` 4.4×4.4×4.3 258üç
+- `%4/revak/ahsap-merdivenli` 7.4×4.9×4.7 358üç
+- `%4/revak/ahsap-nis` 4.4×4.3×4.3 458üç
+- `%4/revak/ahsap-sira` 4.3×3.7×3.5 224üç
+- `%4/revak/ahsap-tek` 1.3×0.2×3.0 44üç
+- `%4/revak/ahsap-ust-kat` 7.4×4.3×7.1 414üç
+- `%4/revak/sivri-kemer-avlu` 10.4×4.3×6.5 2970üç
+- `%4/revak/sivri-kemer-cift` 7.4×4.3×6.5 2206üç
+- `%4/revak/sivri-kemer-dukkan` 4.4×4.3×6.5 948üç
+- `%4/revak/sivri-kemer-galeri` 7.4×4.3×6.5 1442üç
+- `%4/revak/sivri-kemer-kose` 4.4×4.3×6.5 1346üç
+- `%4/revak/sivri-kemer-merdivenli` 7.4×4.9×7.0 1478üç
+- `%4/revak/sivri-kemer-nis` 4.4×4.3×6.5 1134üç
+- `%4/revak/sivri-kemer-sira` 3.8×3.8×5.7 1364üç
+- `%4/revak/sivri-kemer-tek` 0.8×0.8×3.4 276üç
+- `%4/revak/sivri-kemer-ust-kat` 7.4×4.3×9.4 1534üç
+- `%4/tasima/el-arabasi-comlek` 2.2×1.4×1.2 2448üç
+- `%4/tasima/el-arabasi-fici` 2.2×1.4×1.2 2352üç
+- `%4/tasima/el-arabasi-kereste` 2.2×1.4×1.2 1792üç
+- `%4/tasima/el-arabasi-sandik` 2.2×1.4×1.2 1744üç
+- `%4/tasima/el-arabasi-zahire` 2.2×1.4×1.2 1984üç
+- `%4/tasima/yayli-comlek` 4.7×1.9×2.4 5396üç
+- `%4/tasima/yayli-fici` 4.7×1.9×2.4 5252üç
+- `%4/tasima/yayli-kereste` 4.7×1.9×2.4 4412üç
+- `%4/tasima/yayli-sandik` 4.7×1.9×2.4 4340üç
+- `%4/tasima/yayli-zahire` 4.7×1.9×2.4 4700üç
+- `%4/tekne/mavna-cuval` 13.4×7.5×1.9 1960üç
+- `%4/tekne/mavna-fici` 13.4×7.5×2.2 2512üç
+- `%4/tekne/mavna-sandik` 13.4×7.5×1.9 1600üç
+- `%4/tekne/mavna-testi` 13.4×7.5×2.7 2656üç
+- `%4/tekne/mavna-tomruk` 13.4×7.5×1.8 1672üç
+- `%4/tekne/pazar-kayigi-cuval` 9.3×5.2×1.4 1960üç
+- `%4/tekne/pazar-kayigi-fici` 9.3×5.2×1.4 2512üç
+- `%4/tekne/pazar-kayigi-sandik` 9.3×5.2×1.4 1600üç
+- `%4/tekne/pazar-kayigi-testi` 9.3×5.2×1.4 2656üç
+- `%4/tekne/pazar-kayigi-tomruk` 9.3×5.2×1.4 1672üç
+- `%4/yol/arnavut-1` 6.0×4.0×0.2 420üç
+- `%4/yol/arnavut-2` 6.0×4.0×0.4 480üç
+- `%4/yol/arnavut-3` 6.0×4.0×0.6 612üç
+- `%4/yol/arnavut-4` 6.0×4.0×1.1 576üç
+- `%4/yol/arnavut-5` 6.0×4.0×0.4 588üç
+- `%4/yol/tramvay-1` 4.5×4.0×0.3 262üç
+- `%4/yol/tramvay-2` 4.5×4.0×0.4 322üç
+- `%4/yol/tramvay-3` 4.5×4.0×0.6 454üç
+- `%4/yol/tramvay-4` 4.5×4.0×1.1 418üç
+- `%4/yol/tramvay-5` 4.5×4.0×0.4 430üç
+
+## Lisanslı arşiv (CC BY / CC0): `~kod` — ölçek ve yön model model denenmeli, `boy` ile yükseklik ver
+
+- `~fab-021cca52` Old Tram · FOXYSCA (Fab) · 04-dersaadet-1890 · 82.1 MB
+- `~fab-2407c5a5` Arch Ancient Wall · Kayozz (Fab) · 02-nova-roma-330, 03-konstantinopolis-1453 · 4.8 MB
+- `~fab-2670c80a` Ancient Arch · AlexandruJ (Fab) · 02-nova-roma-330, 03-konstantinopolis-1453 · 123.6 MB
+- `~fab-66ae8843` Ionic Column · Jean Christophe Perret (Fab) · 01-byzantion-mo-340, 02-nova-roma-330 · 18.4 MB
+- `~fab-8c1d8d2f` Concrete Girder Beam Bridges/Tunnels [Free] · Joshua Grech (Fab) · 05-istanbul-2026 · 15.9 MB
+- `~fab-8dbbd79a` Pompeii Column Base · D86 (Fab) · 02-nova-roma-330 · 124.2 MB
+- `~fab-92cca75e` Wooden Door · Kayozz (Fab) · 03-konstantinopolis-1453, 04-dersaadet-1890 · 4.1 MB
+- `~fab-a35d74fb` Capitel Greek Stoa | ATHENS - GREECE · Arqueomodel3D (Fab) · 01-byzantion-mo-340, 02-nova-roma-330 · 74.3 MB
+- `~fab-b3cef085` Medieval House 4 · Animau (Fab) · 03-konstantinopolis-1453 · 45.1 MB
+- `~fab-cec6765c` Old Stone Arch · MOJackal (Fab) · 03-konstantinopolis-1453 · 0.9 MB
+- `~fab-d7615164` A medieval door · Gabriel Farias (Fab) · 03-konstantinopolis-1453 · 20.4 MB
+- `~fab-fbfb3b92` Medieval House 2 · Animau (Fab) · 03-konstantinopolis-1453 · 14.2 MB
+- `~fab-ffa76053` Medieval Door Version 02 · Full Barrel Productions (Fab) · 03-konstantinopolis-1453 · 5.9 MB
+- `~sketchfab-008c47ed` Entablature Piece - Roman Forum, Rome · jlancaster · 02-nova-roma-330 · 6.4 MB
+- `~sketchfab-00944220` Roman furniture: Roman villa pack · AlbertGregl · 02-nova-roma-330 · 9.8 MB
+- `~sketchfab-00a91bc2` Mosque Cami · askardes · 04-dersaadet-1890, 05-istanbul-2026 · 9.9 MB
+- `~sketchfab-0446bb81` SY Carola · ScottishMaritimeMuseum · 04-dersaadet-1890 · 34.1 MB
+- `~sketchfab-06519716` Ancient Greek Amphora · alexi.smnd · 01-byzantion-mo-340, 02-nova-roma-330 · 4.4 MB
+- `~sketchfab-0836a65f` White Limestone Doric Column · noobozkurt · 02-nova-roma-330, 04-dersaadet-1890 · 5.2 MB
+- `~sketchfab-08d7ee3d` Door Ioannina Castle · moshecaine · 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.0 MB
+- `~sketchfab-0a1f7e09` old low-rise Turkish house · openart · 04-dersaadet-1890 · 3.3 MB
+- `~sketchfab-0cae2ce0` Russian 22-bank Baltic galley · Museovirasto · 03-konstantinopolis-1453, 04-dersaadet-1890 · 56.3 MB
+- `~sketchfab-0d5c2437` Sarajevo Taslihan Brick Arch (Scaniverse) · db4 · 03-konstantinopolis-1453, 04-dersaadet-1890 · 21.0 MB
+- `~sketchfab-0dddcf75` Victorian Street Lamp · Blulike1969 · 04-dersaadet-1890 · 6.3 MB
+- `~sketchfab-0ecdf121` Free Pack - Rocks Stylized · polyone · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 1.1 MB
+- `~sketchfab-0f86ae89` Walls of Istanbul · Batuhan13 · 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.6 MB
+- `~sketchfab-101ba147` Cog 02 · agt14032013 · 03-konstantinopolis-1453 · 11.2 MB
+- `~sketchfab-10ba28ab` Hagia Sophia (Ayasofya-i Kebir Camii) 3D Model · mikaillbayramm18 · 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 76.3 MB
+- `~sketchfab-10d3786d` Terracotta Pot · Draft_Mach · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 1.6 MB
+- `~sketchfab-1291b624` Low Poly Roman Triumphal Arch (WIP) · alexferrart3D · 02-nova-roma-330, 03-konstantinopolis-1453 · 2.2 MB
+- `~sketchfab-14cd3d9e` Phoenician Penteconter, 50-Oared Monoreme - SW · ThalesMML · 01-byzantion-mo-340 · 23.4 MB
+- `~sketchfab-14ed7d25` Umbrella Pine · rhcreations · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 2.1 MB
+- `~sketchfab-14f82023` Assorted Old Pots · Kigha · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.7 MB
+- `~sketchfab-1544a463` village house low poly ottoman style · emrekama714 · 04-dersaadet-1890 · 1.2 MB
+- `~sketchfab-166833ab` Serpent Column · OzlemCandir · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 2.6 MB
+- `~sketchfab-177ec742` Cornices · EugenPlesca · 04-dersaadet-1890 · 0.8 MB
+- `~sketchfab-17e852c9` Doric Order Columns - Asset Pack · oneironauticus · 01-byzantion-mo-340, 02-nova-roma-330 · 5.4 MB
+- `~sketchfab-19525805` Ionic-order Capital 01 03-B · Benny.Gonzales · 01-byzantion-mo-340, 02-nova-roma-330 · 2.8 MB
+- `~sketchfab-1b013f24` Portuguese Carrack · agt14032013 · 03-konstantinopolis-1453 · 13.3 MB
+- `~sketchfab-1c73022a` Medieval Food Stall · jeandiz · 03-konstantinopolis-1453, 04-dersaadet-1890 · 28.1 MB
+- `~sketchfab-1d8171ad` Medieval Plough · Andywoodhead · 02-nova-roma-330, 03-konstantinopolis-1453 · 3.3 MB
+- `~sketchfab-1e734b05` Stone masons workshop - free game asset · Andywoodhead · 02-nova-roma-330, 03-konstantinopolis-1453 · 12.2 MB
+- `~sketchfab-1ed1c25f` Old wooden boat · pnhtuan7 · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 4.6 MB
+- `~sketchfab-20292ca2` village house low poly ottoman style · emrekama714 · 04-dersaadet-1890 · 1.2 MB
+- `~sketchfab-205a5c5e` Low Poly Ancient Dhow Ship · nisanurulazizah · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 9.3 MB
+- `~sketchfab-2061b282` Rowing Boat · jw202471 · 03-konstantinopolis-1453, 04-dersaadet-1890 · 5.0 MB
+- `~sketchfab-22147358` Low Poly Roman Insula 1 (WIP) · alexferrart3D · 02-nova-roma-330 · 2.9 MB
+- `~sketchfab-221657e3` Saint Todor Church - Old Town Nessebar · iwalk · 03-konstantinopolis-1453 · 3.6 MB
+- `~sketchfab-23959a00` Low Poly Roman Insula 2 (WIP) · alexferrart3D · 02-nova-roma-330 · 3.1 MB
+- `~sketchfab-261e720e` Ancient Roman Bathhouse Props · KarinMaaka · 02-nova-roma-330 · 26.4 MB
+- `~sketchfab-26aa920e` Square Net · HenryMead · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 1.2 MB
+- `~sketchfab-26e88424` Rustic Wooden Dock · evan_16 · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 5.0 MB
+- `~sketchfab-28178db3` Wall Plain - Free Low Poly · kadoassets · 04-dersaadet-1890, 05-istanbul-2026 · 0.5 MB
+- `~sketchfab-28395b5e` Noble Columns - Asset Pack · oneironauticus · 02-nova-roma-330, 03-konstantinopolis-1453 · 23.9 MB
+- `~sketchfab-28bc198b` Cypress Tree - Low Poly · nenjo · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.5 MB
+- `~sketchfab-28d0bd9b` Ancient Doric Column · e.g.dev5 · 01-byzantion-mo-340, 02-nova-roma-330 · 1.6 MB
+- `~sketchfab-2954a323` Roman Pile Monument - Palace Asset · oneironauticus · 02-nova-roma-330, 03-konstantinopolis-1453 · 1.8 MB
+- `~sketchfab-2c9168fc` Hand Cart · E.A.Cornell · 04-dersaadet-1890, 05-istanbul-2026 · 7.7 MB
+- `~sketchfab-2c99b5b5` Greek temple == Templo Grego · GustavoFarias · 01-byzantion-mo-340 · 1.4 MB
+- `~sketchfab-2ccbcd20` Medieval Door Pack · thangzy · 03-konstantinopolis-1453 · 17.7 MB
+- `~sketchfab-318159bf` Greek altar - Low Poly · KillianHzr · 01-byzantion-mo-340, 02-nova-roma-330 · 0.4 MB
+- `~sketchfab-31a679f1` Galata Kulesi / Galata Tower – 3D Model · mikaillbayramm18 · 04-dersaadet-1890, 05-istanbul-2026 · 30.1 MB
+- `~sketchfab-331f89a4` Ramona Steam boat · lucassoler · 04-dersaadet-1890 · 12.9 MB
+- `~sketchfab-3327f8a9` Cypress v.2 · scadl · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 1.1 MB
+- `~sketchfab-333b1d30` Wooden Boat · dadndan0091 · 04-dersaadet-1890 · 3.5 MB
+- `~sketchfab-34866686` Siege Tower · iedalton · 03-konstantinopolis-1453 · 0.8 MB
+- `~sketchfab-374d7a4d` Medieval City House (Low-Poly/Game-Ready) · fatihcanahisha · 03-konstantinopolis-1453 · 5.1 MB
+- `~sketchfab-3ad8c810` Ancient Roman Stone Aqueduct Arcade · mana5677 · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.0 MB
+- `~sketchfab-3aeee76f` Low Poly Ship - Carrack · Firnyx · 03-konstantinopolis-1453 · 0.5 MB
+- `~sketchfab-3ec63142` Carrack · Juoda · 03-konstantinopolis-1453 · 8.2 MB
+- `~sketchfab-41c41b2a` Low Poly Roman Insula 4 (WIP) · alexferrart3D · 02-nova-roma-330 · 3.1 MB
+- `~sketchfab-41ef5c3e` 1970.16 Neck Amphora · clevelandart · 01-byzantion-mo-340 · 6.6 MB
+- `~sketchfab-42cfc3ab` Low-Poly Roman Soldier · tharusha3d · 01-byzantion-mo-340 · 0.5 MB
+- `~sketchfab-434649ea` Victorian Row Boat & Lamp - Low Poly · hate94neu · 04-dersaadet-1890 · 2.8 MB
+- `~sketchfab-439b7e7b` Ottoman Cannon 3D Scan · TrimAdaptive · 03-konstantinopolis-1453, 04-dersaadet-1890 · 0.8 MB
+- `~sketchfab-47350395` Low Poly Roman Forum (WIP) · alexferrart3D · 02-nova-roma-330, 03-konstantinopolis-1453 · 2.4 MB
+- `~sketchfab-491caa2f` Grave Stele of Mnesarete, 400 BCE · zeuxisvr · 01-byzantion-mo-340, 02-nova-roma-330 · 3.6 MB
+- `~sketchfab-4c8db08d` Triaconter, 30-Oared Monoreme - Stormworks · ThalesMML · 01-byzantion-mo-340 · 10.7 MB
+- `~sketchfab-4ee6d615` Osmanlı Mezar Taşı · erdalsahin · 04-dersaadet-1890 · 118.9 MB
+- `~sketchfab-4f64567b` Turkish Flag - Türk Bayrağı · veysel.gok.vg · 05-istanbul-2026 · 0.1 MB
+- `~sketchfab-4fb9772a` Low Poly Roman Temple (WIP) · alexferrart3D · 02-nova-roma-330 · 1.2 MB
+- `~sketchfab-518db2bc` İstanbul Galata Tower model · ramias199682 · 04-dersaadet-1890, 05-istanbul-2026 · 3.1 MB
+- `~sketchfab-51fc6784` Victorian Row Boat · AshleyAslett · 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.6 MB
+- `~sketchfab-54b15df7` Oak Trees FREE Low Poly · LadyLionStudios · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 8.9 MB
+- `~sketchfab-56033e48` Well · FlukierJupiter · 02-nova-roma-330, 03-konstantinopolis-1453 · 14.3 MB
+- `~sketchfab-568a5f57` Pithos · elladios_christodoulou · 01-byzantion-mo-340 · 15.3 MB
+- `~sketchfab-580cd711` Matbah Emini Hasan Ağa Fountain · sv.stats · 04-dersaadet-1890 · 13.2 MB
+- `~sketchfab-599a9e3a` Tarihi Mezar Taşı, Historical Gravestone · erdogancengiz · 04-dersaadet-1890 · 17.1 MB
+- `~sketchfab-5da06aee` fishing net · cozee4sure · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.8 MB
+- `~sketchfab-5dbe1aee` Casa Romana · jolabra33 · 02-nova-roma-330 · 120.8 MB
+- `~sketchfab-5f94d6a2` Old lamppost (gas lighting) · Pilgrimm · 04-dersaadet-1890 · 24.7 MB
+- `~sketchfab-5fb54dbe` Fishing net (Rede de pesca) · alexmartire · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 2.3 MB
+- `~sketchfab-604d2b55` Roman Bridge · samuelbrunner · 02-nova-roma-330, 03-konstantinopolis-1453 · 4.2 MB
+- `~sketchfab-606f8b08` Trebuchet - Siege Equipment Assets · stylesmcgoo · 03-konstantinopolis-1453 · 1.2 MB
+- `~sketchfab-652a637d` Ottoman Janissary · MiniaturesWithPersonality · 03-konstantinopolis-1453, 04-dersaadet-1890 · 27.8 MB
+- `~sketchfab-657c80a6` Tartane · fan3d · 03-konstantinopolis-1453, 04-dersaadet-1890 · 6.9 MB
+- `~sketchfab-670cd95c` Cypress Tree · smaugthedeceiver · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.1 MB
+- `~sketchfab-67ecbea1` Square Fountain (Cesme) - Free Low Poly · kadoassets · 04-dersaadet-1890, 05-istanbul-2026 · 0.6 MB
+- `~sketchfab-68117831` Roman Marble Column · ergin3d.com · 02-nova-roma-330, 03-konstantinopolis-1453 · 3.3 MB
+- `~sketchfab-6943190e` SÜLEYMAN AĞA (Dilsiz ) ÇEŞMESİ (H.995-M.1586) · ismailozdemir · 04-dersaadet-1890, 05-istanbul-2026 · 13.8 MB
+- `~sketchfab-699578e7` Medieval Tents · anyrpg · 03-konstantinopolis-1453 · 2.3 MB
+- `~sketchfab-701df14b` Medusa Pillar (Istanbul Basilica Cistern) · murtiyoso.arnadi · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 11.5 MB
+- `~sketchfab-70ae6437` Equestrian Statue of Marcus Aurelius · leifchri92 · 02-nova-roma-330, 03-konstantinopolis-1453 · 78.2 MB
+- `~sketchfab-71f48cc8` Rumeli Hisarı · sanatsanatistanbul · 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 145.7 MB
+- `~sketchfab-73be5a1d` Medieval Fortress Kit · ayarady · 03-konstantinopolis-1453 · 55.0 MB
+- `~sketchfab-79c08228` Urban Electrical Box · ulucuvute · 05-istanbul-2026 · 6.3 MB
+- `~sketchfab-7acdca2f` Galata Tower-Istanbul · ghzawi · 05-istanbul-2026 · 1.6 MB
+- `~sketchfab-7b1221f4` Aquaeduct · mb109237 · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 4.3 MB
+- `~sketchfab-7b8b2996` Sculpture of Hercules for Metateca Project · Ars.archeo · 02-nova-roma-330 · 21.8 MB
+- `~sketchfab-7cc96dc9` Portrait of the Four Tetrarchs (300 AD) · felix_pedrotti · 02-nova-roma-330 · 7.6 MB
+- `~sketchfab-7dbde93e` Ancient Temple Modular Kit · mmcworks · 01-byzantion-mo-340, 02-nova-roma-330 · 61.9 MB
+- `~sketchfab-815f0d31` Şahi topu · alp_mcd · 03-konstantinopolis-1453 · 5.8 MB
+- `~sketchfab-8255c7e9` Roman Small Antique Altar · Helley · 02-nova-roma-330 · 19.7 MB
+- `~sketchfab-85e2550f` Rockcliff · bumstrum · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 2.9 MB
+- `~sketchfab-85ea38dd` oak trees · bumstrum · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 9.3 MB
+- `~sketchfab-866eab5d` Church of St. John Aliturgetos – Nesebar · iwalk · 03-konstantinopolis-1453 · 10.1 MB
+- `~sketchfab-87977c1d` Dry grass · Pixel-bit · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 1.6 MB
+- `~sketchfab-898f0455` Modular Columns Library · TotorLeJaune · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 6.5 MB
+- `~sketchfab-8a67360e` Barrels · RipeR · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 2.6 MB
+- `~sketchfab-8b2a4f7d` Maiden's Tower, Istanbul (night lit) · Dimitera · 05-istanbul-2026 · 11.8 MB
+- `~sketchfab-8b49447d` Cypress tree · ElectroNick · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 9.1 MB
+- `~sketchfab-8e350515` Wicker Basket Pack · koss2712 · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 13.4 MB
+- `~sketchfab-8e4f8d92` Medieval house · illya2878 · 03-konstantinopolis-1453 · 3.0 MB
+- `~sketchfab-90ef5729` Wooden door · 7ASSAN · 04-dersaadet-1890 · 2.7 MB
+- `~sketchfab-91afe0e3` Wooden Pier_22_MB · ahmagh2e · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 9.3 MB
+- `~sketchfab-94475c09` Medieval Wooden Crane · rautkrutant055 · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 6.7 MB
+- `~sketchfab-94fd7851` Fragment 3 from the Arch of Theodosius, Istanbul · drumlab · 02-nova-roma-330, 03-konstantinopolis-1453 · 14.1 MB
+- `~sketchfab-959ec987` Medieval House 1 · animau3d · 03-konstantinopolis-1453 · 4.4 MB
+- `~sketchfab-95f57baa` Bollard from Istanbul · sv.stats · 05-istanbul-2026 · 1.1 MB
+- `~sketchfab-96b13e9f` Domus · lucioarseni · 02-nova-roma-330 · 49.4 MB
+- `~sketchfab-9838d4e3` Roman Bas-reliefs, Obelisk of Theodosius · adrianocanotto · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 8.1 MB
+- `~sketchfab-993fb252` Herculaneum Boat - Roman Boat · OpusPoly · 02-nova-roma-330 · 22.6 MB
+- `~sketchfab-99fd935f` low poly grass clump · pigeons · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.1 MB
+- `~sketchfab-9ab2ca45` Byzantine Church: Παναγία Κουμπελίδικη Kastoria · evagel · 03-konstantinopolis-1453 · 1.7 MB
+- `~sketchfab-9b0e9b67` Victorian Carriage · borcore · 04-dersaadet-1890 · 15.1 MB
+- `~sketchfab-9bf0c680` Street Lamp / Victorian Lamp Post - Low Poly · wallstreetgoat · 04-dersaadet-1890 · 1.7 MB
+- `~sketchfab-9d85e88c` 1910 Cologne streetcar · felixoesinghaus · 04-dersaadet-1890 · 13.0 MB
+- `~sketchfab-9da72f53` Modular Roman Hallway · mhughe46 · 02-nova-roma-330 · 12.2 MB
+- `~sketchfab-9dbe10ef` Baroque style window · oneironauticus · 04-dersaadet-1890 · 0.2 MB
+- `~sketchfab-9e789641` Wicker basket 01 · koss2712 · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 4.0 MB
+- `~sketchfab-9edb3a2f` Şahi Cannon: 3D Model · burakbudakdesign · 03-konstantinopolis-1453 · 19.7 MB
+- `~sketchfab-9eff7d4f` Seagulls animated · deathcow · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.4 MB
+- `~sketchfab-a1fa5de8` Nusretiye Camii Sebili · arsaliserdar · 04-dersaadet-1890 · 6.7 MB
+- `~sketchfab-a304a527` Türk Kıl Çadırı ( tent ) · yssenol · 03-konstantinopolis-1453 · 4.3 MB
+- `~sketchfab-a56141ca` Trebuchet · iedalton · 03-konstantinopolis-1453 · 0.4 MB
+- `~sketchfab-a62cbe57` Eikosoros, 20-Oared Monoreme - Stormworks · ThalesMML · 01-byzantion-mo-340, 02-nova-roma-330 · 7.0 MB
+- `~sketchfab-a8cba69a` Apollo Belvedere · rigsters · 02-nova-roma-330 · 6.5 MB
+- `~sketchfab-abe258f7` Columns with Arches (Tileable) · alsoliman905 · 02-nova-roma-330, 03-konstantinopolis-1453 · 2.2 MB
+- `~sketchfab-ac19d711` Roman Marble Table · OpusPoly · 02-nova-roma-330 · 3.4 MB
+- `~sketchfab-ac8c58be` Low Poly Ancient Roman Villa · alexferrart3D · 02-nova-roma-330 · 9.3 MB
+- `~sketchfab-ad0ef41c` Treadwheel Crane · sheffrator · 02-nova-roma-330, 03-konstantinopolis-1453 · 3.9 MB
+- `~sketchfab-ae800c74` Street Bench - Free Low Poly · kadoassets · 04-dersaadet-1890, 05-istanbul-2026 · 0.5 MB
+- `~sketchfab-af359c13` Wooden Boat · lpfeffer · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.5 MB
+- `~sketchfab-b5912e03` Sack_v2 · thedrone · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 5.1 MB
+- `~sketchfab-b74f277b` Hajji Mosque Entrance Door (Scaniverse) · db4 · 04-dersaadet-1890 · 5.2 MB
+- `~sketchfab-b88ccdc8` Victorian era-inspired modular environment kit · tasius · 04-dersaadet-1890 · 11.1 MB
+- `~sketchfab-ba72d90e` Medieval House 3 · animau3d · 03-konstantinopolis-1453 · 3.5 MB
+- `~sketchfab-bb0be628` British Post Office (Postane), Galata, Istanbul · KarmalabKU · 04-dersaadet-1890 · 8.7 MB
+- `~sketchfab-bc3c3c78` Byzantine capital Israel · Yakov.Shmidov · 02-nova-roma-330, 03-konstantinopolis-1453 · 1.3 MB
+- `~sketchfab-bc78ba72` Foursided Roman Arch · tdr125 · 02-nova-roma-330, 03-konstantinopolis-1453 · 58.2 MB
+- `~sketchfab-bca22eb0` column . Column with arch. Stone column · maherart · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 16.2 MB
+- `~sketchfab-bde5d2c1` Wooden Wine Barrel · torricane · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 4.6 MB
+- `~sketchfab-c012d064` Uluburun, Bronze Age Merchant - Stormworks · ThalesMML · 01-byzantion-mo-340 · 8.3 MB
+- `~sketchfab-c3562e7b` Cliff · bumstrum · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 4.9 MB
+- `~sketchfab-c38deb1d` Medieval Mortier · ViktorKom · 03-konstantinopolis-1453 · 4.8 MB
+- `~sketchfab-c39fbbc7` Greek Penteconter, 50-Oared Monoreme -Stormworks · ThalesMML · 01-byzantion-mo-340 · 20.7 MB
+- `~sketchfab-c4c835f1` Greek Amphoras_Set 02 · intervirtual · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 1.8 MB
+- `~sketchfab-c61df980` Ancient potteries · skodvirr · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 32.2 MB
+- `~sketchfab-c63c7bd1` Bolyarska House – Melnik · iwalk · 03-konstantinopolis-1453 · 1.1 MB
+- `~sketchfab-c693c670` Ottoman Window · peglamo · 03-konstantinopolis-1453, 04-dersaadet-1890 · 5.7 MB
+- `~sketchfab-c87abf99` Rope Coil - Low Poly Medieval, CC0 · Avramania · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.1 MB
+- `~sketchfab-c987222d` Hagia Sophia without minarets · tijmen_h · 02-nova-roma-330, 03-konstantinopolis-1453 · 17.4 MB
+- `~sketchfab-ca38de33` Dardanelles Gun · miloschnack · 03-konstantinopolis-1453 · 1.1 MB
+- `~sketchfab-ca3bfaeb` KASAPBAŞI HASAN EFENDİ ÇEŞMESİ · metekaroglu · 04-dersaadet-1890, 05-istanbul-2026 · 16.7 MB
+- `~sketchfab-ca43bd19` Medieval Cart · Peter.Nox · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 19.2 MB
+- `~sketchfab-ccc2debd` Street Lamp · bez_glaza · 04-dersaadet-1890, 05-istanbul-2026 · 0.8 MB
+- `~sketchfab-cd9913d0` Medieval Tent · LucasPresoto · 03-konstantinopolis-1453 · 7.1 MB
+- `~sketchfab-cf06b212` Base Byzantine capital · Yakov.Shmidov · 02-nova-roma-330, 03-konstantinopolis-1453 · 1.0 MB
+- `~sketchfab-d12555f3` Doric Building · nuzly · 01-byzantion-mo-340 · 0.5 MB
+- `~sketchfab-d1f0f63d` Greek Temple Modelling Toolkit · LochG · 01-byzantion-mo-340, 02-nova-roma-330 · 2.6 MB
+- `~sketchfab-d6f92674` Greco-Roman loom · AlbertGregl · 01-byzantion-mo-340, 02-nova-roma-330 · 8.2 MB
+- `~sketchfab-d84f31ac` Church of St. John the Baptist - Nessebar · iwalk · 03-konstantinopolis-1453 · 11.7 MB
+- `~sketchfab-d94f5cb9` Old castle stone well · Simurghson · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453 · 13.0 MB
+- `~sketchfab-d95b7397` Stylized Bush · danielpetrov · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 0.6 MB
+- `~sketchfab-d9b35198` GreekShip · Saminator1 · 01-byzantion-mo-340 · 3.6 MB
+- `~sketchfab-dad8cd5c` PBR Greek Pottery · ferociousindustries.matthias · 01-byzantion-mo-340, 02-nova-roma-330 · 4.1 MB
+- `~sketchfab-dcf42f95` Classicism Fassades - Asset Pack · oneironauticus · 04-dersaadet-1890 · 11.0 MB
+- `~sketchfab-de16a21d` Dromon · agt14032013 · 02-nova-roma-330, 03-konstantinopolis-1453 · 9.6 MB
+- `~sketchfab-df0839a1` S/S Norrtelje (lowpoly!) · norlinmartin · 04-dersaadet-1890 · 2.9 MB
+- `~sketchfab-e04db41f` Old olive tree · greg-l · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 6.2 MB
+- `~sketchfab-e0987012` Byzantine Mosaic Floor_Cathedral Sessa Aurunca · archuerlab · 02-nova-roma-330, 03-konstantinopolis-1453 · 2.8 MB
+- `~sketchfab-e0b2af06` Romano-British House in Medieval London - free · Andywoodhead · 02-nova-roma-330 · 32.9 MB
+- `~sketchfab-e183ab39` Konuralp Tyche'si · senold76 · 02-nova-roma-330 · 24.9 MB
+- `~sketchfab-e1edcf2e` Low Poly Roman Insula 3 (WIP) · alexferrart3D · 02-nova-roma-330 · 2.9 MB
+- `~sketchfab-e3967e80` Low Poly Stylized Rocks · erdmdgdln · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 32.6 MB
+- `~sketchfab-e485ca49` Dromon medieval ship · Mitro123 · 03-konstantinopolis-1453 · 5.1 MB
+- `~sketchfab-e4d122c7` Modular Medieval Wall - Realistic · danielvicente97cesur · 03-konstantinopolis-1453 · 34.7 MB
+- `~sketchfab-e6187c53` Old tombstone · peglamo · 04-dersaadet-1890, 05-istanbul-2026 · 9.5 MB
+- `~sketchfab-e84d8765` Doric Column Order Study · JmCVoyager · 01-byzantion-mo-340, 02-nova-roma-330 · 3.1 MB
+- `~sketchfab-e8e45b70` İstanbul Beşiktaş Asariye Camii 3D Modeli · koruma_as · 04-dersaadet-1890, 05-istanbul-2026 · 4.2 MB
+- `~sketchfab-eafd1840` Medieval Market Asset Pack · vmatthew · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 55.1 MB
+- `~sketchfab-ed3da114` Medieval wooden cart · rakutin · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 5.2 MB
+- `~sketchfab-ed545228` Bandırma vapuru · Batuhan13 · 04-dersaadet-1890, 05-istanbul-2026 · 19.7 MB
+- `~sketchfab-ed96a5b2` Roman Column · oneironauticus · 02-nova-roma-330 · 4.0 MB
+- `~sketchfab-efd261be` A Reconstructed Pithos · DH2019 · 01-byzantion-mo-340 · 5.2 MB
+- `~sketchfab-f0adc07f` Old Rowboat · toomanydemons · 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.4 MB
+- `~sketchfab-f1719391` Reed Plants Pack · Nicholas01 · 01-byzantion-mo-340, 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 4.5 MB
+- `~sketchfab-f251f70c` Greek Doric Temple Reconstruction · BunburysGhost · 01-byzantion-mo-340 · 25.2 MB
+- `~sketchfab-f29bc28a` Ottoman Houses from Curukcuhoca Odunpazari · greattug · 04-dersaadet-1890 · 17.7 MB
+- `~sketchfab-f30478fb` Kağıthane 3’üncü Ahmet Çeşmesi “Çeşme-i Nur” · akropolproje · 04-dersaadet-1890, 05-istanbul-2026 · 8.4 MB
+- `~sketchfab-f4110623` Medieval Tavern (2k vertices) - free game asset · Andywoodhead · 03-konstantinopolis-1453 · 4.2 MB
+- `~sketchfab-f42d7197` Ancient Greek House · tking · 01-byzantion-mo-340 · 4.2 MB
+- `~sketchfab-f47a4626` 18th Century Ottoman Timber Door (Scaniverse) · db4 · 04-dersaadet-1890 · 18.0 MB
+- `~sketchfab-f4c47720` Low poly street lamp · kotelev · 04-dersaadet-1890 · 0.1 MB
+- `~sketchfab-f5124318` Maiden's Tower · erbaycelik · 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 8.6 MB
+- `~sketchfab-f658eb22` Classical greco-roman Columns - Asset Pack · oneironauticus · 02-nova-roma-330, 03-konstantinopolis-1453 · 7.4 MB
+- `~sketchfab-f6d5f50d` Stone Bollard · nebulousflynn · 03-konstantinopolis-1453, 04-dersaadet-1890, 05-istanbul-2026 · 3.2 MB
+- `~sketchfab-f9dc9343` 19th Century Carriage · DigitalGoblin · 04-dersaadet-1890 · 2.7 MB
+- `~sketchfab-fb73651d` Low Poly Roman Lighthouse (WIP) · alexferrart3D · 01-byzantion-mo-340, 02-nova-roma-330 · 2.9 MB
+- `~sketchfab-fb85c6d8` Felucca / Traditional Sailboat - Low Poly · wallstreetgoat · 02-nova-roma-330, 03-konstantinopolis-1453 · 2.1 MB
+- `~sketchfab-fcf38655` Byzantine Lintel · freyjona · 03-konstantinopolis-1453 · 21.1 MB
+- `~sketchfab-fd1dee94` Galata Kulesi · bar0nline · 04-dersaadet-1890 · 0.5 MB
+- `~sketchfab-fd81eea1` Porta Romana - Rieti · iwalk · 02-nova-roma-330, 03-konstantinopolis-1453 · 0.8 MB
+- `~sketchfab-fdf24a7d` Old Boat · donnichols · 02-nova-roma-330, 03-konstantinopolis-1453, 04-dersaadet-1890 · 3.7 MB

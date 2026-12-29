@@ -60,6 +60,7 @@ describe('senaryo bütünlüğü', () => {
     for (const it of items) {
       const s = stageOf(it);
       if (s.k === 'gorsel') used.add(s.img);
+      if (it.kind === 'beat' && it.beat.eser) used.add(it.beat.eser.img);
     }
     expect(used.size).toBeGreaterThan(20);
     for (const id of used) {

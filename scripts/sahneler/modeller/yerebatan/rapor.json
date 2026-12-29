@@ -1,0 +1,1391 @@
+{
+ "goz-a": {
+  "id": "goz-a",
+  "ad": "Yerebatan, göz modülü a",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1840,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.81
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 43.65,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.92,
+    "ters_ornek": [
+     [
+      2.4,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.4,
+      9.7
+     ],
+     [
+      0.2,
+      0.3,
+      9.4
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.4
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 328,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 44.87,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.5,
+      9.7
+     ],
+     [
+      0.2,
+      0.2,
+      9.3
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.6,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 90,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 46.88,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      8.7
+     ],
+     [
+      0.1,
+      0.3,
+      9.2
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 420,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz-b": {
+  "id": "goz-b",
+  "ad": "Yerebatan, göz modülü b",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1520,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.81
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 43.78,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.89,
+    "ters_ornek": [
+     [
+      2.4,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.4,
+      9.7
+     ],
+     [
+      0.2,
+      0.3,
+      9.4
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.4
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 280,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 44.95,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.5,
+      9.7
+     ],
+     [
+      0.2,
+      0.2,
+      9.3
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.6,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 90,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 46.88,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      8.7
+     ],
+     [
+      0.1,
+      0.3,
+      9.2
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 420,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz-c": {
+  "id": "goz-c",
+  "ad": "Yerebatan, göz modülü c",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1408,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.81
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 43.58,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.87,
+    "ters_ornek": [
+     [
+      2.4,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.4,
+      9.7
+     ],
+     [
+      0.2,
+      0.3,
+      9.4
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.4
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 312,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 44.59,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.5,
+      9.7
+     ],
+     [
+      0.2,
+      0.2,
+      9.3
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.6,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 90,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 46.88,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      8.7
+     ],
+     [
+      0.1,
+      0.3,
+      9.2
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 420,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele": {
+  "id": "iskele",
+  "ad": "Yerebatan, tahta iskele",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 164,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 1.8,
+     "yukseklik": 0.31
+    },
+    "taban": -2.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.5,
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 1.7,
+     "yukseklik": 0.3
+    },
+    "taban": -2.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.09,
+    "butce": 100,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 1.7,
+     "yukseklik": 0.3
+    },
+    "taban": -2.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "doseme": {
+  "id": "doseme",
+  "ad": "Yerebatan, tuğla döşeme",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 0.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 10.38,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.34,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.6,
+      0.0
+     ],
+     [
+      0.7,
+      2.4,
+      -0.0
+     ],
+     [
+      1.4,
+      1.8,
+      0.0
+     ],
+     [
+      -1.7,
+      -0.8,
+      0.0
+     ],
+     [
+      -2.0,
+      -0.7,
+      -0.0
+     ],
+     [
+      -1.2,
+      0.9,
+      -0.0
+     ]
+    ],
+    "butce": 10,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 0.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 10.38,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.6,
+      0.0
+     ],
+     [
+      0.7,
+      2.4,
+      -0.0
+     ],
+     [
+      1.4,
+      1.8,
+      0.0
+     ],
+     [
+      -1.7,
+      -0.8,
+      0.0
+     ],
+     [
+      -2.0,
+      -0.7,
+      -0.0
+     ],
+     [
+      -1.2,
+      0.9,
+      -0.0
+     ]
+    ],
+    "butce": 10,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 2,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 0.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 10.38,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.6,
+      0.0
+     ],
+     [
+      0.7,
+      2.4,
+      -0.0
+     ],
+     [
+      1.4,
+      1.8,
+      0.0
+     ],
+     [
+      -1.7,
+      -0.8,
+      0.0
+     ],
+     [
+      -2.0,
+      -0.7,
+      -0.0
+     ],
+     [
+      -1.2,
+      0.9,
+      -0.0
+     ]
+    ],
+    "butce": 10,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "duvar": {
+  "id": "duvar",
+  "ad": "Yerebatan, duvar modülü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 0.0,
+     "yukseklik": 11.17
+    },
+    "taban": -0.4,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 50.8,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.59,
+    "ters_ornek": [
+     [
+      0.7,
+      -0.0,
+      5.6
+     ],
+     [
+      0.0,
+      -0.0,
+      4.4
+     ],
+     [
+      -0.4,
+      -0.0,
+      1.0
+     ],
+     [
+      1.8,
+      0.0,
+      1.2
+     ],
+     [
+      1.5,
+      -0.0,
+      6.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 0.0,
+     "yukseklik": 11.17
+    },
+    "taban": -0.4,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 50.8,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.7,
+      -0.0,
+      5.6
+     ],
+     [
+      0.0,
+      -0.0,
+      4.4
+     ],
+     [
+      -0.4,
+      -0.0,
+      1.0
+     ],
+     [
+      1.8,
+      0.0,
+      1.2
+     ],
+     [
+      1.5,
+      -0.0,
+      6.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 0.0,
+     "yukseklik": 11.17
+    },
+    "taban": -0.4,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 50.8,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.7,
+      -0.0,
+      5.6
+     ],
+     [
+      0.0,
+      -0.0,
+      4.4
+     ],
+     [
+      -0.4,
+      -0.0,
+      1.0
+     ],
+     [
+      1.8,
+      0.0,
+      1.2
+     ],
+     [
+      1.5,
+      -0.0,
+      6.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz-medusa": {
+  "id": "goz-medusa",
+  "ad": "Yerebatan, göz modülü medusa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1174,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 9.56
+    },
+    "taban": 1.25,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 48.41,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.87,
+    "ters_ornek": [
+     [
+      2.2,
+      -0.0,
+      10.7
+     ],
+     [
+      0.8,
+      1.5,
+      10.5
+     ],
+     [
+      -0.1,
+      -0.0,
+      9.1
+     ],
+     [
+      0.1,
+      0.3,
+      9.5
+     ],
+     [
+      -1.0,
+      2.1,
+      10.7
+     ],
+     [
+      -0.4,
+      1.1,
+      10.4
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 254,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 9.5
+    },
+    "taban": 1.25,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 49.39,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      2.2,
+      -0.0,
+      10.7
+     ],
+     [
+      0.8,
+      1.5,
+      10.5
+     ],
+     [
+      -0.1,
+      0.1,
+      8.8
+     ],
+     [
+      0.1,
+      0.3,
+      9.5
+     ],
+     [
+      -1.0,
+      2.1,
+      10.7
+     ],
+     [
+      -0.4,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 90,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 9.5
+    },
+    "taban": 1.25,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 50.45,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      2.2,
+      -0.0,
+      10.7
+     ],
+     [
+      0.8,
+      1.5,
+      10.5
+     ],
+     [
+      -0.1,
+      0.1,
+      8.7
+     ],
+     [
+      0.1,
+      0.4,
+      9.4
+     ],
+     [
+      -1.0,
+      2.1,
+      10.7
+     ],
+     [
+      -0.4,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 420,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz-kuyu": {
+  "id": "goz-kuyu",
+  "ad": "Yerebatan, göz modülü kuyu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1832,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.81
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 43.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.92,
+    "ters_ornek": [
+     [
+      2.4,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.4,
+      9.7
+     ],
+     [
+      0.2,
+      0.3,
+      9.4
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.4
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 326,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 44.42,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.3,
+      -0.5,
+      9.7
+     ],
+     [
+      0.2,
+      0.2,
+      9.3
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.6,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 90,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.9,
+     "derinlik": 4.9,
+     "yukseklik": 10.75
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 46.88,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      2.3,
+      0.0,
+      10.7
+     ],
+     [
+      0.9,
+      1.6,
+      10.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      8.7
+     ],
+     [
+      0.1,
+      0.3,
+      9.2
+     ],
+     [
+      -1.1,
+      2.1,
+      10.7
+     ],
+     [
+      -0.5,
+      1.1,
+      10.3
+     ]
+    ],
+    "butce": 420,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kandil": {
+  "id": "kandil",
+  "ad": "Kollu kandil",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 158,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.17,
+     "derinlik": 1.0,
+     "yukseklik": 0.6
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 3.6,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.32,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.0,
+      0.1,
+      0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.1,
+      0.0
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 72,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.17,
+     "derinlik": 1.0,
+     "yukseklik": 0.6
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 6.43,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.1,
+      0.0
+     ],
+     [
+      0.0,
+      0.1,
+      0.0
+     ],
+     [
+      -0.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.1,
+      0.0
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 24,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.17,
+     "derinlik": 0.15,
+     "yukseklik": 0.18
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 26.23,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

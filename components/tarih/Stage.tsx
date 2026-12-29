@@ -2,11 +2,9 @@
 // Sahne: sabit, tam ekran, karanlık. Etkin anın katmanı görünür; komşu anların katmanları önceden yüklenir
 // (±2 an), uzaktakiler hiç takılmaz. Harita ve silüet tektir ve bir kez takılınca kalır (kamera sürekliliği).
 import { memo, useMemo, useState } from 'react';
-import dynamic from 'next/dynamic';
 import type { Stage as StageT } from '@/lib/tarih/film';
-import { camFromVideoEnd, dwell, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
-import { receteOf, sonrakiSahne, yakinRecete } from '@/lib/tarih3d/belgesel';
-import { SEHIRLER } from '@/lib/tarih3d/sehirler';
+import { camFromVideoEnd, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
+import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
 import { FilmMap } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
 import { Silhouette } from './Silhouette';
@@ -16,9 +14,6 @@ import { AllNames, IstanbulName, OuterNames } from './Names';
 import { atlasKey, atlasStage } from '@/lib/tarih/atlas';
 import { pickPlace, useAtlas } from './atlas-store';
 import type { Rects } from './rects';
-
-// 3B maket (K-63): kod ve veri yalnız XI. bölüme yaklaşınca indirilir
-const BelgeselMaket = dynamic(() => import('@/components/tarih3d/BelgeselMaket').then((m) => m.BelgeselMaket), { ssr: false });
 
 type MapStage = Extract<StageT, { k: 'harita' }>;
 type SilStage = Extract<StageT, { k: 'siluet' }>;
@@ -30,11 +25,6 @@ interface Props {
   reduced: boolean;
   paused: boolean;
   still: boolean;
-  /** İzle kipinin hızı ve oynuyor mu (3B uçuş süresi anın süresine sığsın). */
-  speed?: number;
-  playing?: boolean;
-  /** 3B maket açık mı (veri tasarrufunda kapalı). */
-  maket?: boolean;
 }
 
 /** Açılışın arka planı. Ölçü gerektirmez: Sahne ölçülmeden önce sunucuda da çizilir (OpeningBackdrop). */
@@ -71,7 +61,7 @@ export function OpeningBackdrop() {
   );
 }
 
-export const Stage = memo(function Stage({ items, active, rects, reduced, paused, still, speed = 1, playing = false, maket = true }: Props) {
+export const Stage = memo(function Stage({ items, active, rects, reduced, paused, still }: Props) {
   const item = items[active];
   const st = stageOf(item);
   const key = sceneKey(st);
@@ -102,17 +92,18 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const [mounted, setMounted] = useState({ map: false, sil: false });
   if ((wantMap && !mounted.map) || (wantSil && !mounted.sil)) setMounted({ map: mounted.map || wantMap, sil: mounted.sil || wantSil });
 
-  // 3B maket: reçetesi olan anlara ±2 yaklaşınca takılır, ±5 uzaklaşınca bırakılır (GPU belleği geri verilir)
-  const maketAt = useMemo(() => items.flatMap((it, i) => (receteOf(it.id) ? [i] : [])), [items]);
-  const maketDist = maketAt.length ? Math.min(...maketAt.map((i) => Math.abs(i - active))) : Infinity;
-  const [maketMounted, setMaketMounted] = useState(false);
-  const wantMaket = maket && (maketDist <= 2 || (maketMounted && maketDist <= 5));
-  if (wantMaket !== maketMounted) setMaketMounted(wantMaket);
-  // Hangi maket: en yakın reçetenin sahnesi (I–X zaman şehri, XI 1453); sahne değişince maket yeniden takılır
-  const ids = useMemo(() => items.map((it) => it.id), [items]);
-  const maketId = useMemo(() => yakinRecete(ids, active), [ids, active]);
-  const maketSahne = maketId ? (receteOf(maketId)?.sahne ?? null) : null;
-  const sonraki = useMemo(() => sonrakiSahne(ids, active, maketSahne), [ids, active, maketSahne]);
+  // Canlı sahneler: komşu anların kareleri ve sıradaki sahneler (yakından uzağa). Katman bir kez takılınca kalır.
+  const sahneYakin = useMemo(() => {
+    const L: SahneAn[] = [];
+    const al = (i: number) => {
+      const s = i >= 0 && i < items.length ? stageOf(items[i]) : null;
+      if (s?.k === 'sahne' && !L.some((x) => x.an === s.an)) L.push({ id: s.id, an: s.an });
+    };
+    for (const d of [0, 1, 2, 3, -1, -2]) al(active + d);
+    return L;
+  }, [items, active]);
+  const [sahneMounted, setSahneMounted] = useState(false);
+  if (sahneYakin.length && !sahneMounted) setSahneMounted(true);
 
   const lastOf = useMemo(() => {
     const find = <K extends 'harita' | 'siluet'>(k: K) => {
@@ -161,24 +152,13 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           <Silhouette upto={silStage.upto} fire={!!silStage.fire} on={key === 'sil'} rects={rects} reduced={reduced} />
         </div>
       ) : null}
-      {/* 3B maket harita ve silüet katmanlarının üstünde (Faz 12: silüet anları da 3B); açılmazsa altta 2B kalır */}
-      {wantMaket && maketSahne ? (
-        <BelgeselMaket
-          key={maketSahne}
-          sahne={maketSahne}
-          yakinId={maketId}
-          onYukle={sonraki}
-          itemId={item.id}
-          on={(key === 'map' || key === 'sil') && !!receteOf(item.id)}
-          index={active}
-          rects={rects}
-          reduced={reduced}
-          speed={speed}
-          dwellMs={playing ? Math.round(dwell(item) / speed) : null}
-        />
+      {sahneMounted ? (
+        <div className="film-layer" data-on={key === 'sahne' ? '' : undefined}>
+          <SahneKatmani aktif={st.k === 'sahne' ? st : null} yakin={sahneYakin} rects={rects} reduced={reduced} yalin={still} />
+        </div>
       ) : null}
       {[...near.entries()]
-        .filter(([k]) => k !== 'map' && k !== 'sil')
+        .filter(([k]) => k !== 'map' && k !== 'sil' && k !== 'sahne')
         .map(([k, v]) => {
           const on = k === key;
           const s = v.stage;
@@ -199,13 +179,6 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
             </div>
           );
         })}
-      {/* Yalnız ilgili bölüm kartının komşuluğunda. Harita ve kanıt katmanının üstünü anlatımda örtmez. */}
-      {maket && SEHIRLER.map(d => {
-        const id = 'bolum-' + d.bolum;
-        if (!items.slice(Math.max(0, active - 1), active + 2).some(t => t.id === id)) return null;
-        return <div key={id} className="film-layer film-sehir" data-on={item.id === id ? '' : undefined}
-          style={{ backgroundImage: `url(/gezi/${d.id}.webp)` }} />;
-      })}
       <div className="film-scrim" />
       <div className="film-dim" data-on={dim ? '' : undefined} />
     </div>

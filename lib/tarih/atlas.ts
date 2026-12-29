@@ -118,7 +118,7 @@ export const PLACES: readonly Place[] = [
     ll: [41.0062, 28.9753],
     name: 'Hipodrom',
     sub: 'bugün Sultanahmet Meydanı',
-    text: 'Yaklaşık 450 metre uzunluğundaki araba yarışı pisti şehrin hem eğlence hem siyaset meydanıydı. Maviler ve Yeşiller adlı yarış tarafları burada imparatoru alkışlar ya da protesto ederdi; 532’deki Nika ayaklanması da burada başladı ve burada kanla bastırıldı. 1204’te Haçlılar, Hipodrom’u süsleyen bronz atları Venedik’e götürdü.',
+    text: 'Yaklaşık 430 metre uzunluğundaki araba yarışı pisti şehrin hem eğlence hem siyaset meydanıydı. Maviler ve Yeşiller adlı yarış tarafları burada imparatoru alkışlar ya da protesto ederdi; 532’deki Nika ayaklanması da burada başladı ve burada kanla bastırıldı. 1204’te Haçlılar, Hipodrom’u süsleyen bronz atları Venedik’e götürdü.',
     beat: 'hipodrom',
   },
   {

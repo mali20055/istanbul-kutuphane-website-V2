@@ -166,8 +166,9 @@ export const HaneChart = memo(function HaneChart({ on, rects, reduced }: { on: b
   const max = Math.max(...HANE_1477.map((h) => h.n));
   const W = Math.round(rects.safe.w);
   const narrow = W < 560;
-  const rowH = narrow ? 58 : 64;
   const top = narrow ? 46 : 56;
+  // Satırlar güvenli alana sığacak kadar sıkışır
+  const rowH = Math.max(narrow ? 42 : 40, Math.min(narrow ? 58 : 64, Math.floor((rects.safe.h - top - 8) / HANE_1477.length)));
   const H = top + rowH * HANE_1477.length + 8;
   // Masaüstünde ad solda, çubuk sağda; telefonda ad çubuğun üstünde
   const L = narrow ? 0 : 200;

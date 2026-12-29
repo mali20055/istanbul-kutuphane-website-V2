@@ -134,6 +134,8 @@ export type Stage =
       /** MARKS dışındaki işaretler (kapanış haritasının yerleri); `pick` ile tıklanabilir. */
       pins?: readonly { key: string; ll: LatLon; label: string; sub?: string; pick?: string; sel?: boolean }[];
     }
+  /** Canlı sahne (components/tarih/sahne): `id` sahne klasörü, `an` o sahnedeki çekim */
+  | { k: 'sahne'; id: string; an: string }
   | { k: 'gorsel'; img: string; /** Ken Burns yönü */ kb?: 'in' | 'out' | 'sol' | 'sag' | 'yukari'; pos?: string }
   | { k: 'siluet'; upto: SilhouetteStep; fire?: boolean }
   | { k: 'ayasofya' }
@@ -164,6 +166,8 @@ export interface Beat {
   tag?: Tag;
   /** Görselin altına düşülen not (ör. "1850'de hayal edilmiş") */
   note?: string;
+  /** Canlı sahnede: olayı anlatan dönem eseri ya da buluntu (IMAGES), kartta küçük resim olarak */
+  eser?: { img: string; note: string };
   /** İzleme modunda en az bekleme (ms); yoksa metnin uzunluğundan hesaplanır. */
   hold?: number;
 }
@@ -288,7 +292,7 @@ export const CHAPTERS: readonly Chapter[] = [
         text: 'Şehrin kuruluşu sonraki yüzyıllarda bir efsaneye bağlandı. Rivayete göre kurucu Byzas Delfi kâhinine danışmış, kâhin de ona şehrini “körlerin karşısına” kurmasını söylemişti. Oysa bu sözün bilinen en eski biçimi Herodotos’ta bir Pers komutanının ağzındadır: Megabazos, bu eşsiz burnu görmeyip karşı kıyıya yerleşen Kalkhedonluların kör olması gerektiğini söylemişti.',
         tag: 'rivayet',
         card: {
-          t: 'Bizans İmparatorluğu’nun halkı kendine her zaman “Romalı” dedi. Devlete “Bizans” adını, imparatorluk yıkıldıktan bir asır sonra, 1555’te Alman tarihçi Hieronymus Wolf verdi. Ad, bu küçük koloniden geliyordu.',
+          t: 'Bizans İmparatorluğu’nun halkı kendine her zaman “Romalı” dedi. “Bizans” adı, imparatorluk yıkıldıktan bir asır sonra Batılı bilginlerin kitaplarında yerleşti; bunu çoğunlukla Alman tarihçi Hieronymus Wolf’un 1557’de yayımladığı kaynak derlemesine bağlarlar. Ad, bu küçük koloniden geliyordu.',
           src: 'Araştırma §2 [K3][K4]',
         },
       },
@@ -319,14 +323,13 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'orta-nokta',
         stage: { k: 'harita', view: 'herodot', layers: ['herodot'], draw: ['herodot'], marks: ['byzantion', 'hieron', 'orta'] },
         quote: { t: '“…hesabım doğruysa, Byzantion ile Karadeniz ağzındaki tapınağın tam ortasında.”', by: 'Herodotos, *Tarih*' },
-        text: 'Herodotos köprünün yerini bu sözlerle tarif eder. Su yolu boyunca ölçüldüğünde bu yarı yol, Boğaz’ın en dar geçidinin bir buçuk kilometre kadar kuzeyine düşer. Üç buçuk yüzyıl sonra yazan Polybios ise köprünün en dar yerde, Avrupa yakasındaki Hermaion burnunda kurulduğunun söylendiğini aktarır. Bu burun geleneksel olarak bugünkü Rumelihisarı’nın yeri sayılır.',
+        text: 'Herodotos köprünün yerini bu sözlerle tarif eder. Su yolu boyunca ölçüldüğünde bu yarı yol, Boğaz’ın en dar geçidinin bir buçuk kilometre kadar kuzeyine düşer. Köprüden üç buçuk yüzyıl sonra yazan Polybios ise köprünün en dar yerde, Avrupa yakasındaki Hermaion burnunda kurulduğunun söylendiğini aktarır. Bu burun geleneksel olarak bugünkü Rumelihisarı’nın yeri sayılır.',
         tag: 'hesap',
       },
       {
         id: 'gemi-koprusu',
-        stage: { k: 'harita', view: 'dar', layers: ['gemikoprusu'], draw: ['gemikoprusu'] },
+        stage: { k: 'sahne', id: 'pers-koprusu', an: 'gemi-koprusu' },
         text: 'Köprüyü Samoslu Yunan mühendis Mandrokles kurdu. Bu, taş bir köprü değil, yan yana bağlanmış gemilerin üzerine döşenmiş bir yoldu. Herodotos köprünün uzunluğunu vermez; bu geçidin genişliği bugün yedi yüz metre kadardır.',
-        tag: 'şematik',
         card: {
           t: 'Boğaz’ı köprüyle geçen bilinen ilk hükümdar bir Pers kralıydı. Herodotos’a göre köprüden geçen ordu 700.000 kişiydi ve ona 600 gemilik bir donanma eşlik ediyordu. Modern tarihçiler bu rakamları büyük ölçüde abartılı bulur.',
           src: 'Herodotos 4.87–88',
@@ -334,13 +337,13 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'dareios-resim',
-        stage: { k: 'gorsel', img: 'darius', kb: 'sag' },
-        note: 'Dareios’un ordusu köprüde: 1850’de yayımlanmış bir kitap için hayal edilmiş sahne.',
+        stage: { k: 'sahne', id: 'pers-koprusu', an: 'dareios-resim' },
+        eser: { img: 'darius', note: 'Dareios’un ordusu köprüde: 1850’de yayımlanmış bir kitap için hayal edilmiş sahne.' },
         text: 'Dareios geçişten önce Boğaz kıyısına beyaz mermerden iki dikili taş diktirdi. Birine çivi yazısıyla, öbürüne Yunan harfleriyle ordusundaki bütün kavimlerin adlarını yazdırdı. Herodotos’a göre Byzantionlular bu taşları sonradan şehre taşıyıp Artemis Orthosia sunağında kullandı.',
       },
       {
         id: 'mandrokles',
-        stage: { k: 'harita', view: 'dar', layers: ['gemikoprusu'], marks: ['rumelihisari', 'anadoluhisari'] },
+        stage: { k: 'sahne', id: 'pers-koprusu', an: 'mandrokles' },
         quote: {
           t: '“Balıklı Bosporos’u köprüleyen Mandrokles, Hera’ya gemi köprüsünün anısını adadı; Kral Dareios’un dileğini yerine getirip kendine taç, Samoslulara şan kazandı.”',
           by: 'Mandrokles’in adak resminin yazıtı, Herodotos’un aktarımıyla',
@@ -453,7 +456,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'hipodrom',
         stage: { k: 'hipodrom' },
-        text: 'Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 450 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.',
+        text: 'Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 430 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.',
         card: {
           t: 'Sultanahmet’teki Dikilitaş, şehrin kendisinden yaklaşık 800 yıl daha yaşlıdır: Firavun III. Thutmose onu MÖ 1450 dolaylarında Karnak’taki tapınağın önüne diktirmişti.',
           src: 'Araştırma §6 [K36]',
@@ -461,9 +464,9 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'dikilitas',
-        stage: { k: 'gorsel', img: 'dikilitas', kb: 'sol' },
-        note: 'Dikilitaş’ın kaidesi: imparator locasında I. Theodosius.',
-        text: 'Dikilitaşı Hipodrom’a diktiren I. Theodosius, kaidedeki kabartmada imparator locasında otururken görülür. 395’te Theodosius öldüğünde imparatorluk iki oğlu arasında paylaşıldı. Konstantinopolis bundan sonra Doğu Roma İmparatorluğu’nun başkenti olarak yoluna devam etti.',
+        stage: { k: 'sahne', id: 'dikilitas-390', an: 'dikilitas' },
+        eser: { img: 'dikilitas', note: 'Kaidenin kabartması: imparator locasında I. Theodosius.' },
+        text: 'Dikilitaşı 390’da Hipodrom’a diktiren I. Theodosius’tu. Kaidenin Latince yazıtı işin otuz günde, Yunancası otuz iki günde bittiğini söyler; kabartmalardan biri de imparatoru locasında otururken gösterir. 395’te Theodosius öldüğünde imparatorluk iki oğlu arasında paylaşıldı. Konstantinopolis bundan sonra Doğu Roma İmparatorluğu’nun başkenti olarak yoluna devam etti.',
         card: {
           t: 'Fener Rum Patriği’nin resmî unvanında bugün de “Yeni Roma” geçer. Şehir 381’de toplanan İstanbul Konsili’nin kararlarında da bu adla anılır.',
           src: 'Araştırma §6 [K3]',
@@ -483,12 +486,13 @@ export const CHAPTERS: readonly Chapter[] = [
     beats: [
       {
         id: 'kara-surlari',
-        stage: { k: 'harita', view: 'yarimada', layers: ['konstantin', 'theodosius', 'blakherna', 'denizsurlari'], draw: ['theodosius', 'blakherna', 'denizsurlari'], marks: ['altinkapi', 'blakherna'] },
+        stage: { k: 'sahne', id: 'kara-surlari-447', an: 'kara-surlari' },
         text: 'Şehir büyüdükçe Konstantin’in suru dar geldi. Çocuk yaştaki II. Theodosius adına devleti yöneten vali Anthemios, iki kilometre kadar batıda yeni bir sur yaptırdı; 413’te tamamlanan sur, Marmara’dan Haliç’e 5,7 kilometre boyunca uzanıyordu. Doksan altı kuleli iç surun önünde bir dış sur ve geniş bir hendek vardı. Bu üç katlı savunma hattı 1453’e kadar hiçbir ordu tarafından zorla aşılamadı.',
       },
       {
         id: 'surlar-bugun',
-        stage: { k: 'gorsel', img: 'surlar', kb: 'sag' },
+        stage: { k: 'sahne', id: 'kara-surlari-447', an: 'surlar-bugun' },
+        eser: { img: 'surlar', note: 'Kara surlarının bugünkü hâli.' },
         text: '447’de büyük bir deprem surların bir bölümünü yıktığında Hun hükümdarı Attila’nın ordusu Balkanlarda ilerliyordu. Hipodrom’un iki büyük yarış tarafı, Maviler ve Yeşiller, onarım için on altı bin kişi verdi; surlar altmış günde yeniden ayağa kaldırıldı. Dış surun da bu sırada eklendiği düşünülür.',
         card: {
           t: 'San Francisco’daki Golden Gate adını Haliç’ten alır: Frémont 1846’da bu boğaza, Bizans limanına Altın Boynuz denmesiyle aynı gerekçeyle “Altın Kapı” dedi.',
@@ -503,7 +507,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'ayasofya',
         stage: { k: 'ayasofya' },
-        text: 'Justinianus yanan kilisenin yerine çok daha büyüğünü yaptırdı. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; yapım 532’de başladı ve yeni Ayasofya 27 Aralık 537’de açıldı. Dört büyük kemerin arasındaki pandantifler, kırk pencereli bir halkayı ve onun üzerindeki kubbeyi taşır. 558 depreminde çöken kubbe daha yüksek olarak yeniden yapıldı; tepesi bugün yerden 55,6 metre yüksektedir.',
+        text: 'Justinianus yanan kilisenin yerine çok daha büyüğünü yaptırdı. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; yapım 532’de başladı ve yeni Ayasofya 27 Aralık 537’de açıldı. Dört büyük kemerin arasındaki pandantifler, kırk pencereli bir halkayı ve onun üzerindeki kubbeyi taşır. Aralık 557 depreminde çatlayan ilk kubbe, 558 Mayıs’ında onarılırken çöktü ve daha yüksek olarak yeniden yapıldı; tepesi bugün yerden 55,6 metre yüksektedir.',
         hold: 13000,
       },
       {
@@ -512,6 +516,15 @@ export const CHAPTERS: readonly Chapter[] = [
         note: 'Ayasofya’nın içi, Fossati’nin 1852 litografisinde.',
         text: 'Kubbenin dibindeki pencerelerden giren ışık, onu boşlukta asılı duruyormuş gibi gösterir. Ayasofya’nın kubbesi, 16. yüzyılın sonunda Roma’daki Aziz Petrus Bazilikası’nınki tamamlanana kadar bin yıldan uzun bir süre dünyanın en büyük pandantifli kubbesi olarak kaldı. Justinianus’un açılışta “Süleyman, seni geçtim!” dediği ise ancak 9. yüzyıl dolaylarında yazılmış bir efsane metninde geçer.',
         tag: 'rivayet',
+      },
+      {
+        id: 'sarnic',
+        stage: { k: 'sahne', id: 'yerebatan', an: 'sarnic' },
+        text: 'Kubbenin gölgesinde bir de yeraltı yapısı yükseldi. Prokopios, kurak yazlarda şehre su kalsın diye Justinianus’un bir bazilikanın avlusunu kazdırıp dev bir sarnıca çevirttiğini anlatır. Bugün *Yerebatan* dediğimiz bu salonun tonozlarını 336 mermer sütun taşır. Sütunların çoğu başka yapılardan toplanmıştır; ikisinin altında, biri yan, biri baş aşağı duran Medusa başları vardır. Neden böyle konduklarını kesin olarak bilen yok.',
+        card: {
+          t: 'Sarnıcı 1540’larda Avrupalılara tanıtan Petrus Gyllius, evlerinin bodrumundaki kuyudan su çeken, hatta balık tutan İstanbulluların izini sürmüştü. Üstünde yaşayanların çoğu altında ne olduğunu bilmiyordu.',
+          src: 'P. Gyllius, *De topographia Constantinopoleos* 2.20',
+        },
       },
       {
         id: 'belisarius',
@@ -536,13 +549,13 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'ordular',
         stage: { k: 'harita', view: 'sehir', layers: ['theodosius', 'blakherna', 'denizsurlari', 'ordular'], draw: ['ordular'] },
-        text: 'Justinianus’tan sonraki dört yüz yıl boyunca şehir, neredeyse her kuşağın bir kuşatma gördüğü bir kale-başkente dönüştü. 626’da Avarlar ve Persler iki yakadan birlikte saldırdı; 674–678 ve 717–718’de Arap orduları ve donanmaları geldi; ardından Bulgarlar ve Ruslar şanslarını denedi. Hiçbiri kara surlarını aşamadı.',
+        text: 'Justinianus’tan sonraki dört yüz yıl boyunca şehir, neredeyse her kuşağın bir kuşatma gördüğü bir kale-başkente dönüştü. 626’da Avarlar ve Persler iki yakadan birlikte saldırdı; 670’lerde ve 717–718’de Arap orduları ve donanmaları geldi (ilk kuşatmanın yılları bugün de tartışılıyor); ardından Bulgarlar ve Ruslar şanslarını denedi. Hiçbiri kara surlarını aşamadı.',
         tag: 'şematik',
       },
       {
         id: 'rum-atesi',
-        stage: { k: 'gorsel', img: 'rumatesi', kb: 'in' },
-        note: 'Rum ateşi, 12. yüzyıl Madrid Skylitzes yazmasında.',
+        stage: { k: 'sahne', id: 'rum-atesi', an: 'rum-atesi' },
+        eser: { img: 'rumatesi', note: 'Rum ateşi, 12. yüzyıl Madrid Skylitzes yazmasında.' },
         text: 'Bizans’ın denizdeki en büyük silahı, kaynaklarda “Rum ateşi” diye anılan sıvı bir yangındı. Gemilerin burnundaki borulardan püskürtülen bu ateş suda sönmüyordu. Bizanslı tarihçi Theophanes onu Suriyeli mimar Kallinikos’a atfeder. 7. ve 8. yüzyıl kuşatmalarında Arap donanmaları büyük ölçüde bu silahla yakıldı.',
         card: {
           t: 'Rum ateşinin formülü bugün bilinmiyor: bir devlet sırrıydı ve sırrıyla birlikte kayboldu.',
@@ -728,7 +741,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'iskan',
         stage: { k: 'grafik', g: 'hane1477' },
-        text: 'Fetihten sonra şehir büyük ölçüde boşalmıştı. II. Mehmed önce gönüllü göçmenlere ev, bağ ve bahçe vaat etti; bu yeterli olmayınca Anadolu’nun ve Rumeli’nin dört bir yanından aileleri zorla getirtti. Kaçan Rumların dönmesine izin verildi ve 1454’te Gennadios Skholarios patrik yapıldı. 1477’de yapılan sayım şehirde 15.174 hane olduğunu gösterir.',
+        text: 'Fetihten sonra şehir büyük ölçüde boşalmıştı. II. Mehmed önce gönüllü göçmenlere ev, bağ ve bahçe vaat etti; bu yeterli olmayınca Anadolu’nun ve Rumeli’nin dört bir yanından aileleri zorla getirtti. Kaçan Rumların dönmesine izin verildi ve 1454’te Gennadios Skholarios patrik yapıldı. 1477’de yapılan sayım, Galata’yla birlikte 16.324 hane olduğunu gösterir.',
       },
       {
         id: 'katmanlar',
@@ -848,6 +861,15 @@ export const CHAPTERS: readonly Chapter[] = [
     nameNote: '1876 Anayasası’nda “İstanbul”',
     rulers: 'II. Mahmud (1808–1839) · Abdülmecid · Abdülaziz · II. Abdülhamid',
     beats: [
+      {
+        id: 'vaka-i-hayriye',
+        stage: { k: 'sahne', id: 'vaka-i-hayriye', an: 'vaka-i-hayriye' },
+        text: '19. yüzyıl İstanbul için modernleşme yüzyılı oldu ve top sesleriyle başladı. Haziran 1826’da II. Mahmud’un talimli yeni birliğine karşı çıkan yeniçeriler, kazanlarını Etmeydanı’na taşıdı; bu, başkaldırı demekti. 15 Haziran’da topçular, medrese öğrencileri ve mahalle halkı kışlaları kuşattı. Kapı topla açıldı, ahşap odalar yandı ve dört buçuk yüzyıllık ocak ortadan kalktı. Dönemin tarihçileri bu güne *Vaka-i Hayriye*, “Hayırlı Olay” dedi.',
+        card: {
+          t: '“Kazan kaldırmak” deyimi buradan kalmadır. Her ortanın yemeği büyük bir kazanda pişerdi; kazanın meydana çıkarılması padişahın yemeğini, yani buyruğunu geri çevirmek anlamına gelirdi.',
+          src: 'K. Beydilli, “Vak‘a-i Hayriyye”, *TDV İslâm Ansiklopedisi* 42',
+        },
+      },
       {
         id: 'galata-koprusu',
         stage: { k: 'harita', view: 'galata', layers: ['galata', 'galatakoprusu'], draw: ['galatakoprusu'] },
@@ -993,7 +1015,10 @@ export const HANE_1477: readonly { k: string; n: number }[] = [
   { k: 'Müslüman', n: 9486 },
   { k: 'Rum', n: 3743 },
   { k: 'Yahudi', n: 1647 },
-  { k: 'Kırımlı Hristiyan', n: 267 },
+  { k: 'Ermeni', n: 434 },
+  { k: 'Karamanlı Hristiyan', n: 384 },
+  { k: 'Frenk (Galata)', n: 332 },
+  { k: 'Kefeli Hristiyan', n: 267 },
   { k: 'Çingene', n: 31 },
 ];
 

@@ -45,6 +45,8 @@ export function sceneKey(s: Stage): string {
     case 'acilis':
     case 'epigraf':
       return 'opening';
+    case 'sahne':
+      return 'sahne';
     case 'atlas':
       return 'map';
     default:
@@ -71,6 +73,7 @@ export function dwell(item: Item): number {
   let ms = 2600 + (n / 200) * 60_000;
   if (b.stage.k === 'video') ms = Math.max(ms, VIDEO_LEN[b.stage.v] * 1000 + 900);
   if (b.stage.k === 'harita' && b.stage.draw?.length) ms = Math.max(ms, 7000);
+  if (b.stage.k === 'sahne') ms = Math.max(ms, 11000);
   ms = Math.max(ms, b.hold ?? 0, 5200);
   return Math.round(ms);
 }

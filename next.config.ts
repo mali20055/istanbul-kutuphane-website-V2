@@ -20,24 +20,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
-      // Yalnız içeriğin özetini taşıyan bölge paketleri kalıcıdır.
-      {
-        source: '/sehir/v12/peninsula/:era/v9/:hash([0-9a-f]{24}).bin',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-      // Motor ve başlangıç paketleri içerik özetiyle sürümlenir. HTML her girişte doğrulanır.
-      {
-        source: '/sehir/v14/peninsula/:hash([0-9a-f]{24}).:ext(js|bin|webp)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
-
-      {
-        source: '/sehir/v13/peninsula/:hash([0-9a-f]{24}).:ext(js|bin|webp)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
-      },
       // 3B sahne verileri (K-62): adres içerik özetini taşıdığında (?v=) dosya hiç değişmez, bir yıl önbellekte kalır
       {
         source: '/tarih3d/:path*',
+        has: [{ type: 'query', key: 'v' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/tarih/sahne/:path*',
         has: [{ type: 'query', key: 'v' }],
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
@@ -46,6 +36,8 @@ const nextConfig: NextConfig = {
   // K-26: yönetim sayfaları /panel altına taşındı. Eski adresler (yer imleri, kurulu PWA kısayolu) yönlenir.
   async redirects() {
     return [
+      // Serbest gezinme sayfası kalktı; gezinti belgeseldeki sahnelerin içinde (K-83)
+      { source: '/gez', destination: '/tarih', permanent: false },
       { source: '/ekle', destination: '/panel/ekle', permanent: false },
       { source: '/sayim', destination: '/panel/sayim', permanent: false },
       { source: '/sayim/:path*', destination: '/panel/sayim/:path*', permanent: false },

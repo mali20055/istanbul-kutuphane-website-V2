@@ -14,7 +14,8 @@ import { OpeningBackdrop, Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
 import { FilmMusic, readMusicPref, writeMusicPref } from './music';
-import { kanitDurum, useKanitDurum } from '@/components/tarih3d/kanitDurum';
+import { IceriGir } from './sahne/IceriGir';
+import { sahneDurum, useSahneDurum } from './sahne/durum';
 import { filmRead, warmFilmFont } from './fonts';
 import './film.css';
 
@@ -57,7 +58,7 @@ export function Film() {
   const [sheet, setSheet] = useState(false);
   // Sayfa sunucuda çizilir (K-39): tarayıcıya özgü değerler ilk çizimden sonra okunur (uyuşmazlık olmasın)
   const [saveData, setSaveData] = useState(false);
-  const kanit = useKanitDurum();
+  const { gez } = useSahneDurum();
   const [musicOn, setMusicOn] = useState(false);
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- tarayıcı ayarları ilk çizimden sonra okunur */
@@ -413,6 +414,16 @@ export function Film() {
     };
   }, [mode, active, dwellMs, goTo, items, reduced]);
 
+  // Sahnenin içine girilince belgesel bekler, müzik kısılır (sahnenin kendi sesi duyulsun)
+  const [oncekiGez, setOncekiGez] = useState(gez);
+  if (oncekiGez !== gez) {
+    setOncekiGez(gez);
+    if (gez) {
+      if (mode === 'playing') setMode('paused');
+      setMusicForced(false);
+    }
+  }
+
   // Elle kaydırma izlemeyi duraklatır
   useEffect(() => {
     if (mode !== 'playing') return;
@@ -541,13 +552,6 @@ export function Film() {
           e.preventDefault();
           toggleMusic();
           break;
-        case 'k':
-        case 'K':
-          // kanıt katmanı: yalnız 3B maket görünürken
-          if (!kanitDurum.oku().gorunur) return;
-          e.preventDefault();
-          kanitDurum.degis();
-          break;
         case 'Escape':
           if (sinema) exitSinema();
           else if (modeRef.current === 'playing') setMode('paused');
@@ -661,6 +665,7 @@ export function Film() {
     playRef.current = play;
   }, [play]);
   const onPlay = useCallback(() => playRef.current(), []);
+  const onIceri = useCallback((id: string, an: string) => sahneDurum.iceri(id, an), []);
   // Kapanış haritasından belgeseldeki ana dön ("Belgeselde izle")
   const goToRef = useRef(goTo);
   useEffect(() => {
@@ -678,9 +683,9 @@ export function Film() {
   const flow = useMemo(
     () =>
       (allSecs ? groups : groups.slice(0, 2)).flatMap((g) =>
-        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} minutes={minutes} />),
+        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} minutes={minutes} />),
       ),
-    [allSecs, groups, items, refs, onPlay, onJump, minutes],
+    [allSecs, groups, items, refs, onPlay, onJump, onIceri, minutes],
   );
 
   const hideChrome = idle && (mode === 'playing' || sinema);
@@ -689,7 +694,7 @@ export function Film() {
       ref={rootRef}
       className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
     >
-      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} speed={speed} playing={mode === 'playing'} maket={!saveData} /> : <OpeningBackdrop />}
+      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
       <div className="film-flow">
         {flow}
       </div>
@@ -712,11 +717,10 @@ export function Film() {
         onSinema={toggleSinema}
         music={musicOn}
         onMusic={toggleMusic}
-        kanit={kanit.gorunur ? kanit.acik : null}
-        onKanit={kanitDurum.degis}
         onChapters={() => setSheet(true)}
       />
       <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} />
+      <IceriGir />
       <p className="sr-only" aria-live="polite">
         {mode === 'playing' ? 'Sunum oynatılıyor' : mode === 'paused' ? 'Sunum duraklatıldı' : ''}
       </p>

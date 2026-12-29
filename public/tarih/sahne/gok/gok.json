@@ -1,0 +1,288 @@
+{
+ "gunduz": {
+  "kaynak": "kloofendal_48d_partly_cloudy_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 6.2016,
+  "gunesAz": 214.26,
+  "gunesYuk": 47.87,
+  "ufuk": [
+   1.0231,
+   1.0998,
+   1.3346
+  ],
+  "tepe": [
+   1.1148,
+   1.2195,
+   1.5781
+  ],
+  "renk": [
+   0.5643,
+   0.6681,
+   1.0
+  ]
+ },
+ "sabah": {
+  "kaynak": "wasteland_clouds_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 7.8921,
+  "gunesAz": 215.89,
+  "gunesYuk": 7.39,
+  "ufuk": [
+   1.7164,
+   1.5392,
+   1.0892
+  ],
+  "tepe": [
+   0.3095,
+   0.5992,
+   0.8911
+  ],
+  "renk": [
+   0.5448,
+   0.8078,
+   1.0
+  ]
+ },
+ "yaz": {
+  "kaynak": "sunflowers_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 4.5802,
+  "gunesAz": 216.16,
+  "gunesYuk": 43.01,
+  "ufuk": [
+   1.0959,
+   1.1738,
+   1.0468
+  ],
+  "tepe": [
+   0.3043,
+   0.4106,
+   0.5085
+  ],
+  "renk": [
+   0.8949,
+   0.9878,
+   1.0
+  ]
+ },
+ "acik": {
+  "kaynak": "qwantani_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 7.4217,
+  "gunesAz": 215.99,
+  "gunesYuk": 28.06,
+  "ufuk": [
+   2.1402,
+   2.7297,
+   3.6304
+  ],
+  "tepe": [
+   0.3253,
+   0.5174,
+   1.1371
+  ],
+  "renk": [
+   0.3114,
+   0.4843,
+   1.0
+  ]
+ },
+ "ogleden": {
+  "kaynak": "table_mountain_2_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 4.9852,
+  "gunesAz": 229.8,
+  "gunesYuk": 7.27,
+  "ufuk": [
+   2.4416,
+   2.8822,
+   2.6244
+  ],
+  "tepe": [
+   0.4458,
+   0.5088,
+   0.6952
+  ],
+  "renk": [
+   0.711,
+   0.795,
+   1.0
+  ]
+ },
+ "aksam": {
+  "kaynak": "kloppenheim_06_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 6.0726,
+  "gunesAz": 218.47,
+  "gunesYuk": 7.57,
+  "ufuk": [
+   1.3288,
+   1.0919,
+   0.9507
+  ],
+  "tepe": [
+   0.2904,
+   0.453,
+   0.7656
+  ],
+  "renk": [
+   0.5842,
+   0.7418,
+   1.0
+  ]
+ },
+ "gunbatimi": {
+  "kaynak": "belfast_sunset_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 9.703,
+  "gunesAz": 215.99,
+  "gunesYuk": 2.51,
+  "ufuk": [
+   2.429,
+   1.4829,
+   0.941
+  ],
+  "tepe": [
+   0.7838,
+   0.858,
+   1.3481
+  ],
+  "renk": [
+   0.7105,
+   0.6993,
+   1.0
+  ]
+ },
+ "safak": {
+  "kaynak": "qwantani_dusk_2_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 7.9854,
+  "gunesAz": 216.32,
+  "gunesYuk": 11.32,
+  "ufuk": [
+   1.0347,
+   0.6634,
+   0.7878
+  ],
+  "tepe": [
+   0.5111,
+   0.5874,
+   1.0334
+  ],
+  "renk": [
+   0.7441,
+   0.6721,
+   1.0
+  ]
+ },
+ "gundogumu": {
+  "kaynak": "qwantani_sunrise_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 8.3193,
+  "gunesAz": 216.04,
+  "gunesYuk": 2.46,
+  "ufuk": [
+   1.8463,
+   1.2696,
+   1.0226
+  ],
+  "tepe": [
+   0.3593,
+   0.5436,
+   0.8864
+  ],
+  "renk": [
+   0.5908,
+   0.7398,
+   1.0
+  ]
+ },
+ "kapali": {
+  "kaynak": "overcast_soil_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 2.4807,
+  "gunesAz": 167.98,
+  "gunesYuk": 35.05,
+  "ufuk": [
+   0.5418,
+   0.5016,
+   0.4617
+  ],
+  "tepe": [
+   1.238,
+   1.2291,
+   1.2399
+  ],
+  "renk": [
+   1.0,
+   0.9911,
+   0.9956
+  ]
+ },
+ "gri": {
+  "kaynak": "mud_road_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 1.5694,
+  "gunesAz": 91.51,
+  "gunesYuk": 61.99,
+  "ufuk": [
+   0.547,
+   0.5464,
+   0.5825
+  ],
+  "tepe": [
+   1.1779,
+   1.2192,
+   1.4323
+  ],
+  "renk": [
+   0.8526,
+   0.8769,
+   1.0
+  ]
+ },
+ "sisli": {
+  "kaynak": "kloofendal_28d_misty_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 4.009,
+  "gunesAz": 169.15,
+  "gunesYuk": 28.5,
+  "ufuk": [
+   1.1713,
+   1.1602,
+   1.172
+  ],
+  "tepe": [
+   0.4246,
+   0.4833,
+   0.6132
+  ],
+  "renk": [
+   0.8818,
+   0.9102,
+   1.0
+  ]
+ },
+ "gece": {
+  "kaynak": "qwantani_moon_noon_puresky",
+  "lisans": "CC0 (Poly Haven)",
+  "ust": 6.4376,
+  "gunesAz": 216.1,
+  "gunesYuk": 60.7,
+  "ufuk": [
+   1.7237,
+   1.8312,
+   2.003
+  ],
+  "tepe": [
+   0.5522,
+   0.9446,
+   1.558
+  ],
+  "renk": [
+   0.3859,
+   0.6289,
+   1.0
+  ]
+ }
+}

@@ -39,3 +39,6 @@ pubsub-debug.log
 # Python bayt kodu önbelleği (skill script'leri çalışınca oluşur)
 __pycache__/
 *.pyc
+
+# Sahne üretiminin ara dosyaları
+/scripts/sahneler/.ara/

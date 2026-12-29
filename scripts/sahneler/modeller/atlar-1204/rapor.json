@@ -1,0 +1,1130 @@
+{
+ "seki": {
+  "id": "seki",
+  "ad": "Carceres sekisi",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 192,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 10.42,
+     "derinlik": 10.82,
+     "yukseklik": 3.07
+    },
+    "taban": 12.85,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.15,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      -4.9,
+      -2.3,
+      13.0
+     ],
+     [
+      0.3,
+      -5.2,
+      12.9
+     ],
+     [
+      -0.8,
+      -5.4,
+      15.4
+     ],
+     [
+      1.3,
+      5.2,
+      13.0
+     ],
+     [
+      1.7,
+      -5.3,
+      12.9
+     ],
+     [
+      -5.2,
+      1.4,
+      15.5
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 168,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 10.42,
+     "derinlik": 10.82,
+     "yukseklik": 3.07
+    },
+    "taban": 12.85,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.15,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      -4.9,
+      -2.3,
+      13.0
+     ],
+     [
+      0.3,
+      -5.2,
+      12.9
+     ],
+     [
+      -0.8,
+      -5.4,
+      15.4
+     ],
+     [
+      1.3,
+      5.2,
+      13.0
+     ],
+     [
+      1.7,
+      -5.3,
+      12.9
+     ],
+     [
+      -5.2,
+      1.4,
+      15.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.9,
+     "derinlik": 10.3,
+     "yukseklik": 2.6
+    },
+    "taban": 12.9,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.15,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -4.9,
+      -2.5,
+      13.0
+     ],
+     [
+      0.2,
+      -5.2,
+      13.0
+     ],
+     [
+      -3.3,
+      -5.1,
+      13.2
+     ],
+     [
+      1.3,
+      5.1,
+      13.2
+     ],
+     [
+      -2.9,
+      5.1,
+      13.1
+     ],
+     [
+      1.7,
+      -5.2,
+      12.9
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "vinc": {
+  "id": "vinc",
+  "ad": "Çatal vinç",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 956,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.88,
+     "derinlik": 12.48,
+     "yukseklik": 8.31
+    },
+    "taban": 15.5,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.91,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 872,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.88,
+     "derinlik": 12.48,
+     "yukseklik": 8.31
+    },
+    "taban": 15.5,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 68,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.04,
+     "derinlik": 11.18,
+     "yukseklik": 5.53
+    },
+    "taban": 15.5,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "aski": {
+  "id": "aski",
+  "ad": "At askısı",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 272,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.13,
+     "derinlik": 1.17,
+     "yukseklik": 2.52
+    },
+    "taban": 0.947,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 15.59,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.0,
+    "ters_ornek": [
+     [
+      0.3,
+      0.5,
+      1.6
+     ],
+     [
+      0.3,
+      -0.5,
+      1.2
+     ],
+     [
+      -0.1,
+      -0.4,
+      1.0
+     ],
+     [
+      0.1,
+      -0.4,
+      1.0
+     ],
+     [
+      -0.3,
+      -0.5,
+      1.2
+     ],
+     [
+      0.3,
+      0.6,
+      1.2
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 224,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.13,
+     "derinlik": 1.17,
+     "yukseklik": 2.52
+    },
+    "taban": 0.947,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 15.93,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.18,
+    "ters_ornek": [
+     [
+      0.3,
+      0.5,
+      1.6
+     ],
+     [
+      0.3,
+      -0.5,
+      1.2
+     ],
+     [
+      -0.1,
+      -0.4,
+      1.0
+     ],
+     [
+      0.1,
+      -0.4,
+      1.0
+     ],
+     [
+      -0.3,
+      -0.5,
+      1.2
+     ],
+     [
+      0.3,
+      0.6,
+      1.2
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 96,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.13,
+     "derinlik": 1.17,
+     "yukseklik": 1.6
+    },
+    "taban": 0.947,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 30.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.5,
+      1.2
+     ],
+     [
+      0.3,
+      -0.4,
+      1.7
+     ],
+     [
+      0.2,
+      0.6,
+      1.1
+     ],
+     [
+      -0.1,
+      -0.5,
+      1.0
+     ],
+     [
+      -0.3,
+      -0.4,
+      1.1
+     ],
+     [
+      -0.0,
+      0.5,
+      1.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kizak": {
+  "id": "kizak",
+  "ad": "Yük kızağı",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 646,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.91,
+     "derinlik": 4.2,
+     "yukseklik": 0.64
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.24,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.28,
+    "ters_ornek": [
+     [
+      -0.5,
+      1.1,
+      0.5
+     ],
+     [
+      0.3,
+      1.2,
+      0.5
+     ],
+     [
+      -0.4,
+      -0.6,
+      0.5
+     ],
+     [
+      0.6,
+      -1.6,
+      0.5
+     ],
+     [
+      0.1,
+      0.7,
+      0.5
+     ],
+     [
+      0.4,
+      0.2,
+      0.5
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 166,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 4.2,
+     "yukseklik": 0.52
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.1,
+      0.5
+     ],
+     [
+      0.1,
+      -0.1,
+      0.5
+     ],
+     [
+      -0.1,
+      -1.1,
+      0.5
+     ],
+     [
+      0.4,
+      -1.4,
+      0.5
+     ],
+     [
+      0.2,
+      1.7,
+      0.5
+     ],
+     [
+      0.8,
+      0.7,
+      0.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 166,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 4.2,
+     "yukseklik": 0.52
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.1,
+      0.5
+     ],
+     [
+      0.1,
+      -0.1,
+      0.5
+     ],
+     [
+      -0.1,
+      -1.1,
+      0.5
+     ],
+     [
+      0.4,
+      -1.4,
+      0.5
+     ],
+     [
+      0.2,
+      1.7,
+      0.5
+     ],
+     [
+      0.8,
+      0.7,
+      0.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ganimet-a": {
+  "id": "ganimet-a",
+  "ad": "Kilise eşyası yığını",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 5832,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.58,
+     "derinlik": 3.0,
+     "yukseklik": 2.01
+    },
+    "taban": -0.038,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.58,
+    "cakisan_yuzde": 0.72,
+    "mb": 1.95,
+    "ters_ornek": [
+     [
+      1.7,
+      0.3,
+      0.4
+     ],
+     [
+      -1.6,
+      0.1,
+      0.4
+     ],
+     [
+      -1.6,
+      0.1,
+      0.4
+     ],
+     [
+      -1.0,
+      0.2,
+      0.6
+     ],
+     [
+      -1.1,
+      0.2,
+      0.5
+     ],
+     [
+      -1.6,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1332,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.55,
+     "derinlik": 3.0,
+     "yukseklik": 1.97
+    },
+    "taban": 0.0,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.76,
+    "cakisan_yuzde": 0.82,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      1.7,
+      0.3,
+      0.5
+     ],
+     [
+      -1.6,
+      0.1,
+      0.4
+     ],
+     [
+      -1.7,
+      0.1,
+      0.4
+     ],
+     [
+      -1.1,
+      0.2,
+      0.5
+     ],
+     [
+      -1.6,
+      0.0,
+      0.3
+     ],
+     [
+      -1.0,
+      0.2,
+      0.5
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 700,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.5,
+     "derinlik": 3.0,
+     "yukseklik": 1.97
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.94,
+    "cakisan_yuzde": 0.62,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      1.6,
+      0.3,
+      0.5
+     ],
+     [
+      -1.6,
+      0.1,
+      0.4
+     ],
+     [
+      -1.7,
+      0.1,
+      0.4
+     ],
+     [
+      -1.0,
+      0.2,
+      0.5
+     ],
+     [
+      -1.1,
+      0.2,
+      0.5
+     ],
+     [
+      -1.6,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ganimet-b": {
+  "id": "ganimet-b",
+  "ad": "Tunç ve mermer yığını",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 2392,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.09,
+     "derinlik": 2.73,
+     "yukseklik": 2.06
+    },
+    "taban": -0.038,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.12,
+    "mb": 1.05,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 615,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.09,
+     "derinlik": 2.64,
+     "yukseklik": 2.02
+    },
+    "taban": 0.003,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.21,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 216,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.09,
+     "derinlik": 2.0,
+     "yukseklik": 2.0
+    },
+    "taban": 0.02,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.33,
+    "mb": 0.06,
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "masa": {
+  "id": "masa",
+  "ad": "Sayım masası",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 782,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.85,
+     "yukseklik": 1.32
+    },
+    "taban": -0.024,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.89,
+    "cakisan_yuzde": 0.05,
+    "mb": 1.9,
+    "ters_ornek": [
+     [
+      0.4,
+      0.4,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.3,
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.4,
+      0.3,
+      1.0
+     ],
+     [
+      0.5,
+      0.3,
+      1.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 347,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.85,
+     "yukseklik": 1.32
+    },
+    "taban": -0.024,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.87,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      0.4,
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.3,
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.4,
+      0.3,
+      1.0
+     ],
+     [
+      0.5,
+      0.3,
+      1.0
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 270,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.85,
+     "yukseklik": 1.32
+    },
+    "taban": -0.024,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.9,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.4,
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.3,
+      0.3,
+      1.0
+     ],
+     [
+      0.4,
+      0.2,
+      1.0
+     ],
+     [
+      0.4,
+      0.3,
+      1.0
+     ],
+     [
+      0.5,
+      0.3,
+      1.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "halat": {
+  "id": "halat",
+  "ad": "Halat, 1 m",
+  "guven": null,
+  "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 14,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 1.95,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 30.9,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.32,
+    "ters_ornek": [
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      0.8,
+      0.5,
+      0.3
+     ],
+     [
+      0.5,
+      -0.8,
+      0.6
+     ],
+     [
+      -0.1,
+      0.9,
+      0.3
+     ],
+     [
+      -0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.9,
+      -0.1,
+      0.9
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 14,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 1.95,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 30.9,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      0.8,
+      0.5,
+      0.3
+     ],
+     [
+      0.5,
+      -0.8,
+      0.6
+     ],
+     [
+      -0.1,
+      0.9,
+      0.3
+     ],
+     [
+      -0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.9,
+      -0.1,
+      0.9
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 14,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 1.95,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 30.9,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.2,
+      -0.9,
+      0.0
+     ],
+     [
+      0.8,
+      0.5,
+      0.3
+     ],
+     [
+      0.5,
+      -0.8,
+      0.6
+     ],
+     [
+      -0.1,
+      0.9,
+      0.3
+     ],
+     [
+      -0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.9,
+      -0.1,
+      0.9
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

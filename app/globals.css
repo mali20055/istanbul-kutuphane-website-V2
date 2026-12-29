@@ -3,7 +3,6 @@
 @import "./styles/atmosphere.css";
 @import "./styles/plate.css";
 /* Motor kendi CSS dosyalarıyla dağıtılır. İkili paketleri ve gömülü veriyi sınıf adı olarak tarama. */
-@source not "../public/sehir";
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
