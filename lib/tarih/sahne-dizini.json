@@ -18,7 +18,6 @@
     "Saz damların biçimi ve duvarların yüksekliği (yalnız tabanlar ve devrilmiş örgü parçaları bulundu)",
     "Kulübelerin sayısı ve yerleri",
     "Giysiler, saçlar ve takılar (Antik Çağ modellerinden sadeleştirildi)",
-    "Yetişkinle çocuğun yürüyüşü ve izlerin tek tek yeri",
     "Kayık (kazıda yalnız kürekler bulundu)",
     "Deri ve balık kurutma sehpaları",
     "Bitki örtüsünün yerleri ve arazi"
@@ -50,6 +49,34 @@
     "gemi-koprusu",
     "dareios-resim",
     "mandrokles"
+   ],
+   "ic": false
+  },
+  "severus-kusatmasi": {
+   "ad": "Severus’un kuşatması",
+   "tarih": "MS 193–196",
+   "duzey": "tahmin",
+   "ozet": "Byzantion’un üç yıla yakın süren kuşatması. Sahne, olayları yaşayan kuşağın tarihçisi Cassius Dio’nun anlattığı bir sahneyi kurar: Savunanlar tiyatronun taşlarını ve bronz heykelleri surdan aşağı atıyor.",
+   "kaynaklar": [
+    {
+     "ad": "Cassius Dio, Roma Tarihi 75.10–14",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/75*.html"
+    },
+    {
+     "ad": "Şamlı Apollodoros, Kuşatma Sanatı (kuşatma makineleri)"
+    }
+   ],
+   "temsili": [
+    "Surun biçimi (benzer çağların surlarından)",
+    "Kuşatma makinelerinin türü ve yeri",
+    "Yanan kule",
+    "Atılan heykellerin hangileri olduğu",
+    "Askerlerin giysisi (geç Roma örneğinden uyarlandı)",
+    "Arazinin yükseltisi, ordugâhın yeri"
+   ],
+   "gez": true,
+   "anlar": [
+    "severus-kusatma"
    ],
    "ic": false
   },
@@ -216,79 +243,6 @@
    ],
    "ic": false
   },
-  "ayasofya-537": {
-   "ad": "Yeni Ayasofya",
-   "tarih": "27 Aralık 537",
-   "duzey": "tahmin",
-   "ozet": "Ayasofya’nın ilk açılış günü. Yapı, bugünkü gövdenin ölçüsünden sonradan eklenenler çıkarılarak ve kubbe alçaltılarak kuruldu. Alayı kısaca Theophanes anlatır; meydandaki kalabalık ve yürüyüş düzeni temsilîdir.",
-   "kaynaklar": [
-    {
-     "ad": "The Byzantine Legacy, Hagia Sophia",
-     "url": "https://www.thebyzantinelegacy.com/hagia-sophia"
-    },
-    {
-     "ad": "The Metropolitan Museum of Art, Hagia Sophia, 532–37",
-     "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37"
-    },
-    {
-     "ad": "Theophanes, Kronik, dünya yılı 6030"
-    },
-    {
-     "ad": "Paulos Silentiarios, Ayasofya’nın Tasviri"
-    },
-    {
-     "ad": "Prokopios, Yapılar 1.1",
-     "url": "https://sourcebooks.web.fordham.edu/source/procop-deaed1.asp"
-    }
-   ],
-   "temsili": [
-    "Alayın sırası, meydandaki yolu ve patriğin arabasının biçimi",
-    "İlk kubbenin tam eğrisi ve yüksekliği",
-    "Mermer kaplamanın üst sınırı",
-    "Atriumun ölçüsü, kapıları ve çeşmenin biçimi",
-    "Batıdaki meydanın genişliği ve revakları; Milion’un, Augustaion’un ve hamamın uzaklığı",
-    "Süslemeler, saçılan çiçekler ve yapım iskelesi",
-    "Işığın saati: batı cephesi aydınlık görünsün diye ikindi güneşi seçildi",
-    "Bazı giysiler (rahiplerin sırmalı cüppesi geç dönem örneğinden uyarlandı)"
-   ],
-   "gez": true,
-   "anlar": [
-    "ayasofya"
-   ],
-   "ic": false
-  },
-  "ayasofya-ic": {
-   "ad": "Ayasofya’nın içi",
-   "tarih": "27 Aralık 537",
-   "duzey": "belgeli",
-   "ozet": "Yapının ölçüleri bugün ayakta olan binadan ve ölçülü çizimlerden alındı. Açılış günü yazılı kaynaklardan bilinir.",
-   "kaynaklar": [
-    {
-     "ad": "Prokopios, Yapılar 1.1"
-    },
-    {
-     "ad": "Paulos Silentiarios, Ayasofya’nın Betimlenmesi, 562–563 (çev. Lethaby ve Swainson, 1894)"
-    },
-    {
-     "ad": "R. J. Mainstone, Hagia Sophia, 1988"
-    },
-    {
-     "ad": "W. R. Lethaby ve H. Swainson, The Church of Sancta Sophia, 1894"
-    }
-   ],
-   "temsili": [
-    "İlk kubbenin eğrisi ve bezemesi (558’de çöktü, biçimi bilinmiyor)",
-    "Ambon, templon, sunak ve kandiller (562–563 betimlemesinden)",
-    "Yan sahınlar ve galeriler sadeleştirildi",
-    "Törenin düzeni, giysiler ve kişilerin yeri",
-    "Işığın saati"
-   ],
-   "gez": true,
-   "anlar": [
-    "ayasofya-ic"
-   ],
-   "ic": true
-  },
   "yerebatan": {
    "ad": "Yerebatan Sarnıcı",
    "tarih": "MS 541 dolayları",
@@ -313,32 +267,6 @@
     "sarnic"
    ],
    "ic": true
-  },
-  "veba-542": {
-   "ad": "Justinianus vebası",
-   "tarih": "542 baharı",
-   "duzey": "tahmin",
-   "ozet": "542 baharında Konstantinopolis’te veba. Boş cadde, kıyıya taşınan ölüler, para dağıtan Theodoros ve Sykai kuleleri Prokopios’un anlatımına dayanır; bu cadde ile iskelenin yan yana kuruluşu temsilîdir.",
-   "kaynaklar": [
-    {
-     "ad": "Prokopios, Savaşlar 2.22–23"
-    },
-    {
-     "ad": "L. Mordechai, M. Eisenberg ve ark., PNAS 116 (2019)",
-     "url": "https://doi.org/10.1073/pnas.1903797116"
-    }
-   ],
-   "temsili": [
-    "Caddenin ve iskelenin yeri, yapıların tek tek biçimi",
-    "Yapı ve giysi modelleri 4. yüzyıldan; rahip ile keşişin giysisi ve karşı kıyıdaki surun modeli 15. yüzyıldan uyarlandı",
-    "Sedye, mavna, araba ve para masasının biçimi; karşı kıyının uzaklığı",
-    "Kapıda bekleyen aile, dua eden rahip ve tütsü"
-   ],
-   "gez": true,
-   "anlar": [
-    "veba"
-   ],
-   "ic": false
   },
   "rum-atesi": {
    "ad": "Rum ateşi",
@@ -372,35 +300,44 @@
    ],
    "ic": false
   },
-  "aforoz-1054": {
-   "ad": "Aforoz fermanı",
-   "tarih": "16 Temmuz 1054",
-   "duzey": "belgeli",
-   "ozet": "Yapının ölçüleri bugün ayakta olan binadan alındı. Elçilerin belgeyi sunağa bırakıp çıktığı, arkalarından gidildiği iki tarafın yazdıklarından bilinir.",
+  "halic-zinciri": {
+   "ad": "Haliç’in ağzındaki zincir",
+   "tarih": "Nisan 1453",
+   "duzey": "tahmin",
+   "ozet": "Zincirin yeri, uçları ve ardındaki gemi dizisi tanık anlatılarına dayanır; tomruk aralığı, gemilerin tek tek yeri ve kulenin biçimi tahmindir. Çarpışma, tanıkların anlattığı yerde kuruldu; gemi sayısı azaltıldı.",
    "kaynaklar": [
     {
-     "ad": "R. Mayne, East and West in 1054, Cambridge Historical Journal 11/2, 1954"
+     "ad": "Nicolò Barbaro, Giornale dell’assedio di Costantinopoli (1453)"
     },
     {
-     "ad": "Christian History Institute, The great divorce",
-     "url": "https://christianhistoryinstitute.org/magazine/article/great-divorce-schism"
+     "ad": "Kritoboulos, II. Mehmed tarihi"
     },
     {
-     "ad": "B. Whalen, Rethinking the Schism of 1054, Traditio 62, 2007"
+     "ad": "E. Pears, The Destruction of the Greek Empire (1903)",
+     "url": "https://www.gutenberg.org/ebooks/58119"
+    },
+    {
+     "ad": "F. Emecen, Konstantinopolis’in son kuşatması ve düşüşü",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/konstantinopolisin-son-kusatmasi-ve-dususu-55.pdf"
+    },
+    {
+     "ad": "U. Genç, The Golden Horn Chain (2023)",
+     "url": "https://ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Chains/GoldenHornChain-Genc2023.pdf"
     }
    ],
    "temsili": [
-    "Altdiyakonun elçilere yetiştiği yer: anlatılarda kapıda ve sokakta, burada nefin içinde",
-    "Belgenin biçimi ve elçilerin giysileri",
-    "Ambon, templon ve kandiller 562–563 betimlemesinden; 1054’teki durumları bilinmiyor",
-    "Kubbedeki haç ve bezeme (o günkü kubbe mozaiği kayıp)",
-    "Halkın ve ruhbanın dizilişi"
+    "Kentenarion kulesinin biçimi ve kıyı suru modülleri",
+    "İki yaka arası sahnede 560 metredir; ölçülen uzaklık yaklaşık 755 metre",
+    "Osmanlı donanmasında en az 145 tekne vardı; sahnede on beş tekne görünür",
+    "Osmanlı denizcilerinin giysisi başka figürlerden uyarlandı",
+    "Galata ve şehir evlerinin yeri"
    ],
    "gez": true,
    "anlar": [
-    "aforoz"
+    "zincir",
+    "top-atesi"
    ],
-   "ic": true
+   "ic": false
   },
   "karadan-gemiler": {
    "ad": "Karadan yürütülen gemiler",
@@ -413,7 +350,7 @@
      "url": "https://deremilitari.org/?p=2852"
     },
     {
-     "ad": "Pears, The Destruction of the Greek Empire, s. 269–276",
+     "ad": "Pears, The Destruction of the Greek Empire, s. 238–247",
      "url": "https://www.gutenberg.org/ebooks/58119"
     },
     {
@@ -441,41 +378,6 @@
     "zonaro"
    ],
    "ic": false
-  },
-  "lagim-savasi": {
-   "ad": "Yer altında savaş",
-   "tarih": "Mayıs 1453",
-   "duzey": "tahmin",
-   "ozet": "Olaylar ve günler Barbaro, Sphrantzes ve Tetaldi’ye dayanır. Bir kare içine 16–25 Mayıs arasındaki birkaç lağımın olayları toplandı; tünellerin planı ve ölçüsü bilinmiyor.",
-   "kaynaklar": [
-    {
-     "ad": "Nicolò Barbaro, Giornale dell’assedio di Costantinopoli, 16 ve 21–25 Mayıs 1453"
-    },
-    {
-     "ad": "E. Pears, The Destruction of the Greek Empire (1903), XIII. bölüm (Barbaro, Sphrantzes ve Tetaldi’den)",
-     "url": "https://www.gutenberg.org/ebooks/58119"
-    },
-    {
-     "ad": "F. Emecen, Konstantinopolis’in son kuşatması ve düşüşü, Büyük İstanbul Tarihi",
-     "url": "https://istanbultarihi.ist/"
-    },
-    {
-     "ad": "G. Agricola, De re metallica (1556)",
-     "url": "https://commons.wikimedia.org/wiki/Category:Illustrations_from_De_re_metallica"
-    }
-   ],
-   "temsili": [
-    "Tünellerin planı, boyu ve eni (yürünebilsin diye 1,9 m yüksek)",
-    "Kuyu ağızları ve lağımın kısaltılmış uzunluğu",
-    "Dayakların biçimi (Agricola’nın 16. yüzyıl maden resimlerinden)",
-    "Kişilerin yüzü, giysisi ve yeri",
-    "Davul ve su leğeniyle dinleme"
-   ],
-   "gez": true,
-   "anlar": [
-    "lagim"
-   ],
-   "ic": true
   },
   "vaka-i-hayriye": {
    "ad": "Vaka-i Hayriye",
@@ -508,6 +410,79 @@
     "vaka-i-hayriye"
    ],
    "ic": false
+  },
+  "galata-koprusu": {
+   "ad": "Galata Köprüsü",
+   "tarih": "1880’ler",
+   "duzey": "tahmin",
+   "ozet": "Sahne, 1875’te açılan üçüncü köprüyü gösterir. Köprünün boyu, eni, dubaları, korkuluğu ve gişeleri ölçü ve fotoğraflara dayanır; meydandaki dükkânlar, iskelenin ölçüsü ve tek tek insanlar temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia, Galata Bridge",
+     "url": "https://en.wikipedia.org/wiki/Galata_Bridge"
+    },
+    {
+     "ad": "Abdullah Biraderler, II. Abdülhamid albümleri, Library of Congress",
+     "url": "https://www.loc.gov/pictures/collection/ahii/"
+    },
+    {
+     "ad": "Edmondo De Amicis, Constantinopoli (1877)"
+    }
+   ],
+   "temsili": [
+    "Eminönü ve Karaköy’deki sıradan evler ve dükkânlar",
+    "Yüzer iskelenin ölçüsü ve köprüye bağlanan merdiven",
+    "Rıhtımın düz taş kenarı",
+    "Tahsildar önlüğünün kesimi",
+    "Vapurun iskeledeki kısa bekleme süresi"
+   ],
+   "gez": true,
+   "anlar": [
+    "galata-koprusu",
+    "abdullah"
+   ],
+   "ic": false
+  },
+  "selimiye-hastanesi": {
+   "ad": "Selimiye’deki hastane",
+   "tarih": "Kasım 1854",
+   "duzey": "tahmin",
+   "ozet": "Koridorun biçimi 1850’lerin iki baskısından (Simpson ve Benwell) alındı; yatak düzeni, fener ve hemşire kıyafeti yazılı tanıklıklara dayanır. Ay ışığının yönü hesaptır. Yüzler ve o geceki tek tek olaylar temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "National Army Museum, Florence Nightingale",
+     "url": "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+    },
+    {
+     "ad": "Mark Bostridge, Florence Nightingale’s Secret War",
+     "url": "https://hnn.us/article/8372"
+    },
+    {
+     "ad": "William Simpson, One of the wards of the hospital at Scutari (1856), Wellcome Collection V0015791"
+    },
+    {
+     "ad": "J. A. Benwell, Florence Nightingale in the military hospital at Scutari, Wellcome Collection V0015405"
+    },
+    {
+     "ad": "Sarah Tooley, The Life of Florence Nightingale (1904)",
+     "url": "https://www.gutenberg.org/ebooks/72732"
+    },
+    {
+     "ad": "Smithsonian Magazine, Nightingale’in feneri",
+     "url": "https://www.smithsonianmag.com/smart-news/exhibition-celebrates-florence-nightingale-through-200-objectsincluding-her-famed-lamp-180974357/"
+    }
+   ],
+   "temsili": [
+    "Koridorun ölçüleri ve pencerelerin denize bakması",
+    "Yaralıların, hemşirelerin ve hekimlerin yüzleri",
+    "Sedyeyle gelen yaralı, soba ve çamaşırın yeri",
+    "Nightingale’in yatak başında durduğu an"
+   ],
+   "gez": true,
+   "anlar": [
+    "selimiye"
+   ],
+   "ic": true
   },
   "tunel-1875": {
    "ad": "Tünel’in ilk vagonu",
@@ -564,7 +539,7 @@
      "ad": "Çelik Gülersoy, Kapalı Çarşının Romanı (1979)"
     },
     {
-     "ad": "W. Müller-Wiener, Bildlexikon zur Topographie Istanbuls (1977), s. 346–348"
+     "ad": "W. Müller-Wiener, Bildlexikon zur Topographie Istanbuls (1977), s. 345–349"
     },
     {
      "ad": "Edwin A. Grosvenor, Constantinople, II (1895), s. 750–764"
@@ -577,7 +552,7 @@
    "temsili": [
     "Dolap dükkânların yeri, ölçüsü ve malları",
     "Satıcılar, müşteriler ve hamallar",
-    "Dellalın kılıç satışı: Sandal Bedesteni çevresinde mezat yapıldığı bilinir, buradaki satış kurgudur",
+    "Dellalın kılıç satışı: bedestenlerde açık artırma yapılırdı, bu satış kurgudur",
     "Kapıların ardındaki sokakların dükkânları",
     "Batıdaki Zenneciler Kapısı modelde kapalıdır"
    ],
@@ -586,6 +561,45 @@
     "bedesten"
    ],
    "ic": true
+  },
+  "orient-express": {
+   "ad": "Sirkeci’de Orient Express",
+   "tarih": "1890",
+   "duzey": "tahmin",
+   "ozet": "Garın cephesi, demir direkli peron saçağı ve hatların yeri dönem fotoğrafından ve bugünkü yapıdan. Trenin saati, güzergâhı ve vagonların tik kaplaması belgeli.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia, Sirkeci railway station",
+     "url": "https://en.wikipedia.org/wiki/Sirkeci_railway_station"
+    },
+    {
+     "ad": "Wikipedia, Orient Express",
+     "url": "https://en.wikipedia.org/wiki/Orient_Express"
+    },
+    {
+     "ad": "Seat61, A history of the Orient Express",
+     "url": "https://www.seat61.com/history-of-the-orient-express.htm"
+    },
+    {
+     "ad": "Wikipedia, Chemins de fer Orientaux",
+     "url": "https://en.wikipedia.org/wiki/Chemins_de_fer_Orientaux"
+    },
+    {
+     "ad": "Abdülhamid albümleri, Sirkeci garı peronu, LoC 3g11675"
+    }
+   ],
+   "temsili": [
+    "Lokomotifin ayrıntısı ve boyası",
+    "Vagonların ölçüsü, pencere düzeni ve yemekli vagonun içi",
+    "Gümrük masası, otel tercümanları, hamallar ve yolcular",
+    "Levhalar, saat ve gaz lambalarının yeri",
+    "Hattın güneyindeki evler ve depolar"
+   ],
+   "gez": true,
+   "anlar": [
+    "orient-express"
+   ],
+   "ic": false
   }
  },
  "atif": []

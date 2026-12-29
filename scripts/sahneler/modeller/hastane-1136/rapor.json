@@ -1,0 +1,4805 @@
+{
+ "sirik": {
+  "id": "sirik",
+  "ad": "Perde sırığı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 0.04,
+     "yukseklik": 0.04
+    },
+    "taban": -0.018,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "butce": 100,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 0.04,
+     "yukseklik": 0.04
+    },
+    "taban": -0.018,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 100,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.8,
+     "derinlik": 0.04,
+     "yukseklik": 0.04
+    },
+    "taban": -0.018,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "komodin-0": {
+  "id": "komodin-0",
+  "ad": "Yatak arası sehpa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 582,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.73,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.1,
+      0.6
+     ],
+     [
+      -0.0,
+      -0.1,
+      0.6
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 380,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.1,
+      0.6
+     ],
+     [
+      -0.0,
+      -0.1,
+      0.6
+     ]
+    ],
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 264,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.29
+    },
+    "taban": 0.46,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "komodin-1": {
+  "id": "komodin-1",
+  "ad": "Yatak arası sehpa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 608,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.73,
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 354,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 262,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.29
+    },
+    "taban": 0.46,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "komodin-2": {
+  "id": "komodin-2",
+  "ad": "Yatak arası sehpa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 594,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.73,
+    "ters_ornek": [
+     [
+      0.2,
+      0.1,
+      0.6
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 332,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.75
+    },
+    "taban": -0.001,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 228,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.48,
+     "derinlik": 0.38,
+     "yukseklik": 0.29
+    },
+    "taban": 0.46,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.6
+     ]
+    ],
+    "butce": 500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kandil": {
+  "id": "kandil",
+  "ad": "Sönmeyen kandil",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 230,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.18,
+     "derinlik": 0.18,
+     "yukseklik": 1.17
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.25,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.2
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 160,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.18,
+     "derinlik": 0.18,
+     "yukseklik": 1.17
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 3.6,
+    "cakisan_yuzde": 0.14,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.2
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.1
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 96,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.18,
+     "derinlik": 0.16,
+     "yukseklik": 0.18
+    },
+    "taban": -0.17,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 3.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.0,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.1,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.1
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "avize": {
+  "id": "avize",
+  "ad": "Polykandelon",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 886,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.9,
+     "derinlik": 0.95,
+     "yukseklik": 2.33
+    },
+    "taban": -0.13,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 4.38,
+    "mb": 0.13,
+    "butce": 1500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 612,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.9,
+     "derinlik": 0.95,
+     "yukseklik": 2.33
+    },
+    "taban": -0.13,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.37,
+    "cakisan_yuzde": 4.23,
+    "mb": 0.09,
+    "ters_ornek": [
+     [
+      -0.4,
+      0.2,
+      -0.1
+     ],
+     [
+      0.3,
+      -0.2,
+      -0.1
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 420,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.9,
+     "derinlik": 0.94,
+     "yukseklik": 0.16
+    },
+    "taban": -0.13,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.5,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      -0.4,
+      -0.2,
+      -0.1
+     ],
+     [
+      0.4,
+      0.2,
+      -0.1
+     ],
+     [
+      0.4,
+      0.2,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.4,
+      -0.1
+     ],
+     [
+      -0.4,
+      -0.2,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.1
+     ]
+    ],
+    "butce": 600,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "ikona": {
+  "id": "ikona",
+  "ad": "İkona",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 82,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.54,
+     "derinlik": 0.04,
+     "yukseklik": 0.7
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 25.21,
+    "mb": 0.31,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      0.4
+     ],
+     [
+      0.2,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 82,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.54,
+     "derinlik": 0.04,
+     "yukseklik": 0.7
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 25.21,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      0.4
+     ],
+     [
+      0.2,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 82,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.54,
+     "derinlik": 0.04,
+     "yukseklik": 0.7
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 25.21,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      0.4
+     ],
+     [
+      0.2,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 300,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "sunak": {
+  "id": "sunak",
+  "ad": "Koğuş sunağı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 346,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.63,
+     "yukseklik": 1.62
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 2.41,
+    "mb": 0.54,
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 298,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.63,
+     "yukseklik": 1.62
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 2.44,
+    "mb": 0.16,
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 238,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 0.63,
+     "yukseklik": 1.62
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 2.44,
+    "mb": 0.07,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "tas-tepsi": {
+  "id": "tas-tepsi",
+  "ad": "Çorba tepsisi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 336,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.46,
+     "derinlik": 0.32,
+     "yukseklik": 0.07
+    },
+    "taban": -0.012,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.48,
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 228,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.46,
+     "derinlik": 0.32,
+     "yukseklik": 0.07
+    },
+    "taban": -0.012,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 184,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.46,
+     "derinlik": 0.32,
+     "yukseklik": 0.07
+    },
+    "taban": -0.012,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 300,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ortu-yigini": {
+  "id": "ortu-yigini",
+  "ad": "Katlı örtüler",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 350,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.62,
+     "derinlik": 0.45,
+     "yukseklik": 0.4
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.46,
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 350,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.62,
+     "derinlik": 0.45,
+     "yukseklik": 0.4
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 350,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.62,
+     "derinlik": 0.45,
+     "yukseklik": 0.4
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sedir": {
+  "id": "sedir",
+  "ad": "Sıra",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 0.34,
+     "yukseklik": 0.46
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.52,
+    "butce": 100,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 0.34,
+     "yukseklik": 0.46
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.09,
+    "butce": 100,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 32,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 0.34,
+     "yukseklik": 0.46
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-a-kok": {
+  "id": "yatak-a-kok",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3807,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.4,
+      -1.0,
+      0.6
+     ],
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.12,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.4,
+      -1.0,
+      0.6
+     ],
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-a-civit": {
+  "id": "yatak-a-civit",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3807,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.4,
+      -1.0,
+      0.6
+     ],
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.12,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.4,
+      -1.0,
+      0.6
+     ],
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-b-sari": {
+  "id": "yatak-b-sari",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4671,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.17,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.08,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.81,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1733,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.17,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      0.8
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 971,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.03,
+     "derinlik": 2.17,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.23,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.2,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      1.0,
+      0.8
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.3,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-b-civit": {
+  "id": "yatak-b-civit",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4671,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.17,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.08,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.81,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1733,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.17,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      0.8
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 971,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.03,
+     "derinlik": 2.17,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.23,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.2,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      1.0,
+      0.8
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.3,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-c-keci": {
+  "id": "yatak-c-keci",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3809,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.15,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.52,
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.22,
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.1,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-c-yesil": {
+  "id": "yatak-c-yesil",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3809,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.15,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.78,
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.26,
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.19
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.11,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-d-kok": {
+  "id": "yatak-d-kok",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.13,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-d-yesil": {
+  "id": "yatak-d-yesil",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.04,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.13,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-e-civit": {
+  "id": "yatak-e-civit",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3809,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      0.9
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1453,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.07,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-e-sari": {
+  "id": "yatak-e-sari",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3809,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      0.9
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1453,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.07,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-f-mor": {
+  "id": "yatak-f-mor",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.15,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.79,
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1454,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.26,
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.11,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-f-keci": {
+  "id": "yatak-f-keci",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.15,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.53,
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1454,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.22,
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.16
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.1,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-k-mor": {
+  "id": "yatak-k-mor",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3807,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      0.3,
+      0.6,
+      0.7
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1454,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      1.0,
+      0.7
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      1.0,
+      0.7
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.14,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-k-sari": {
+  "id": "yatak-k-sari",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3807,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      0.3,
+      0.6,
+      0.7
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1454,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.02,
+     "derinlik": 2.14,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.11,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      1.0,
+      0.7
+     ],
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      1.0,
+      0.7
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.01,
+     "derinlik": 2.14,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-l-kok": {
+  "id": "yatak-l-kok",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4672,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 2.19,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.8,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.4,
+      0.9,
+      0.7
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1732,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 2.19,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.7,
+      0.7
+     ],
+     [
+      0.3,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 972,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.08,
+     "derinlik": 2.19,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.36,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.2,
+      1.1,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-l-yesil": {
+  "id": "yatak-l-yesil",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4672,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 2.19,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.8,
+    "ters_ornek": [
+     [
+      -0.3,
+      0.6,
+      0.7
+     ],
+     [
+      -0.4,
+      0.9,
+      0.7
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1732,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.09,
+     "derinlik": 2.19,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ],
+     [
+      0.3,
+      0.6,
+      0.7
+     ],
+     [
+      0.3,
+      0.7,
+      0.7
+     ],
+     [
+      0.3,
+      1.1,
+      0.8
+     ],
+     [
+      0.3,
+      0.9,
+      0.7
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 972,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.08,
+     "derinlik": 2.19,
+     "yukseklik": 1.03
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.36,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      0.2,
+      1.1,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ],
+     [
+      -0.3,
+      0.8,
+      0.8
+     ]
+    ],
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-m-civit": {
+  "id": "yatak-m-civit",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.24,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.78,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1453,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.24,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.26,
+    "ters_ornek": [
+     [
+      0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.23,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.07,
+    "mb": 0.11,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-m-keci": {
+  "id": "yatak-m-keci",
+  "ad": "Karyola, döşek, örtü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.24,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.52,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1453,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.24,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.22,
+    "ters_ornek": [
+     [
+      0.4,
+      1.0,
+      1.0
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 875,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.06,
+     "derinlik": 2.23,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.07,
+    "mb": 0.09,
+    "butce": 1100,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz": {
+  "id": "goz",
+  "ad": "Koğuş gözü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3414,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.3,
+     "yukseklik": 5.45
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 64.72,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.71,
+    "ters_ornek": [
+     [
+      4.9,
+      0.7,
+      4.1
+     ],
+     [
+      3.7,
+      -0.4,
+      5.4
+     ],
+     [
+      -3.0,
+      -0.3,
+      5.4
+     ],
+     [
+      -0.0,
+      1.3,
+      5.4
+     ],
+     [
+      4.6,
+      1.6,
+      4.6
+     ],
+     [
+      1.4,
+      1.3,
+      4.9
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1448,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.3,
+     "yukseklik": 5.45
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 65.67,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.34,
+    "ters_ornek": [
+     [
+      4.9,
+      0.7,
+      4.1
+     ],
+     [
+      3.7,
+      -0.4,
+      5.4
+     ],
+     [
+      -3.0,
+      -0.3,
+      5.4
+     ],
+     [
+      -0.0,
+      1.3,
+      5.4
+     ],
+     [
+      4.6,
+      1.6,
+      4.6
+     ],
+     [
+      1.4,
+      1.3,
+      4.9
+     ]
+    ],
+    "butce": 4200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 730,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.3,
+     "yukseklik": 5.45
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 66.5,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.13,
+    "ters_ornek": [
+     [
+      4.9,
+      0.7,
+      4.1
+     ],
+     [
+      3.7,
+      -0.4,
+      5.3
+     ],
+     [
+      -2.9,
+      -0.3,
+      5.3
+     ],
+     [
+      -0.0,
+      1.3,
+      5.4
+     ],
+     [
+      4.6,
+      1.6,
+      4.6
+     ],
+     [
+      1.5,
+      1.3,
+      4.9
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "goz-kubbe": {
+  "id": "goz-kubbe",
+  "ad": "Ocak gözü (kubbeli)",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4462,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.96,
+     "yukseklik": 8.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 72.68,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.77,
+    "ters_ornek": [
+     [
+      3.5,
+      1.6,
+      5.4
+     ],
+     [
+      4.8,
+      0.3,
+      5.4
+     ],
+     [
+      3.9,
+      -0.6,
+      5.3
+     ],
+     [
+      -2.5,
+      1.5,
+      4.8
+     ],
+     [
+      -1.3,
+      -2.0,
+      5.0
+     ],
+     [
+      -2.1,
+      -0.0,
+      6.0
+     ]
+    ],
+    "butce": 10500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1816,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.96,
+     "yukseklik": 8.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 73.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      3.5,
+      1.6,
+      5.4
+     ],
+     [
+      4.8,
+      0.3,
+      5.4
+     ],
+     [
+      3.9,
+      -0.6,
+      5.3
+     ],
+     [
+      -2.5,
+      1.5,
+      4.8
+     ],
+     [
+      -1.3,
+      -2.0,
+      5.0
+     ],
+     [
+      -2.1,
+      -0.0,
+      6.0
+     ]
+    ],
+    "butce": 5200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1094,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 11.3,
+     "derinlik": 4.96,
+     "yukseklik": 8.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 73.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      3.5,
+      1.6,
+      5.4
+     ],
+     [
+      4.8,
+      0.3,
+      5.4
+     ],
+     [
+      3.9,
+      -0.6,
+      5.3
+     ],
+     [
+      1.5,
+      2.1,
+      4.8
+     ],
+     [
+      -2.4,
+      1.5,
+      4.7
+     ],
+     [
+      -1.3,
+      -2.0,
+      5.0
+     ]
+    ],
+    "butce": 2200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sutun": {
+  "id": "sutun",
+  "ad": "Koğuş sütunu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 552,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.48,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      0.1
+     ],
+     [
+      0.1,
+      -0.2,
+      0.1
+     ],
+     [
+      -0.2,
+      -0.0,
+      2.6
+     ]
+    ],
+    "butce": 2600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 108,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.09,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.2,
+      0.1
+     ],
+     [
+      -0.1,
+      0.2,
+      0.1
+     ],
+     [
+      -0.2,
+      -0.1,
+      0.1
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 20,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sutun-koyu": {
+  "id": "sutun-koyu",
+  "ad": "Ocak sütunu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 552,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.8,
+    "ters_ornek": [
+     [
+      -0.3,
+      -0.1,
+      0.1
+     ],
+     [
+      0.1,
+      -0.2,
+      0.1
+     ],
+     [
+      -0.2,
+      -0.0,
+      2.6
+     ]
+    ],
+    "butce": 2600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 108,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.2,
+      0.1
+     ],
+     [
+      -0.1,
+      0.2,
+      0.1
+     ],
+     [
+      -0.2,
+      -0.1,
+      0.1
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 20,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.6,
+     "yukseklik": 3.32
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "uc-kapi": {
+  "id": "uc-kapi",
+  "ad": "Koğuş ucu, avlu kapısı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 888,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 2.29,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 34.54,
+    "cakisan_yuzde": 0.02,
+    "mb": 1.41,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      2.9
+     ],
+     [
+      1.2,
+      0.3,
+      2.8
+     ],
+     [
+      3.2,
+      0.7,
+      4.4
+     ],
+     [
+      2.9,
+      0.3,
+      3.1
+     ],
+     [
+      3.7,
+      0.0,
+      0.6
+     ],
+     [
+      -0.9,
+      0.6,
+      4.0
+     ]
+    ],
+    "butce": 3600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 458,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 2.29,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 36.6,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.29,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      2.9
+     ],
+     [
+      1.2,
+      0.3,
+      2.8
+     ],
+     [
+      3.2,
+      0.7,
+      4.4
+     ],
+     [
+      3.0,
+      0.3,
+      3.1
+     ],
+     [
+      3.7,
+      0.0,
+      0.6
+     ],
+     [
+      -0.9,
+      0.6,
+      4.0
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 328,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 2.29,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 36.87,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      2.9
+     ],
+     [
+      1.2,
+      0.3,
+      2.8
+     ],
+     [
+      3.2,
+      0.7,
+      4.3
+     ],
+     [
+      2.9,
+      0.3,
+      3.1
+     ],
+     [
+      3.7,
+      0.0,
+      0.6
+     ],
+     [
+      -0.9,
+      0.6,
+      4.0
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "uc": {
+  "id": "uc",
+  "ad": "Koğuş ucu, nişli",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 741,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.1,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 46.41,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.1,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      3.0
+     ],
+     [
+      0.9,
+      0.1,
+      2.7
+     ],
+     [
+      -0.8,
+      0.5,
+      0.7
+     ],
+     [
+      3.2,
+      0.2,
+      4.4
+     ],
+     [
+      3.0,
+      0.1,
+      3.1
+     ],
+     [
+      -0.3,
+      0.5,
+      1.4
+     ]
+    ],
+    "butce": 3600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 310,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.1,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 47.1,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      3.0
+     ],
+     [
+      0.8,
+      0.0,
+      2.6
+     ],
+     [
+      -1.7,
+      -0.0,
+      0.5
+     ],
+     [
+      3.2,
+      0.2,
+      4.4
+     ],
+     [
+      2.9,
+      0.1,
+      3.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.7
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 198,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.1,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 47.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      1.6,
+      0.0,
+      3.0
+     ],
+     [
+      0.8,
+      0.0,
+      2.6
+     ],
+     [
+      -1.7,
+      -0.0,
+      0.5
+     ],
+     [
+      3.2,
+      0.2,
+      4.3
+     ],
+     [
+      3.0,
+      0.1,
+      3.1
+     ],
+     [
+      0.2,
+      0.0,
+      0.7
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "bolme": {
+  "id": "bolme",
+  "ad": "Ara duvar",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 584,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.2,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 13.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.08,
+    "ters_ornek": [
+     [
+      3.5,
+      -0.2,
+      0.8
+     ],
+     [
+      0.9,
+      -0.1,
+      3.3
+     ],
+     [
+      3.8,
+      0.3,
+      5.2
+     ],
+     [
+      4.7,
+      -0.2,
+      2.8
+     ],
+     [
+      -3.0,
+      0.2,
+      4.5
+     ],
+     [
+      0.6,
+      -0.2,
+      4.9
+     ]
+    ],
+    "butce": 2400,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 304,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.2,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 13.33,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "ters_ornek": [
+     [
+      3.5,
+      -0.3,
+      0.8
+     ],
+     [
+      0.9,
+      -0.1,
+      3.3
+     ],
+     [
+      3.8,
+      0.2,
+      5.2
+     ],
+     [
+      4.7,
+      -0.2,
+      2.8
+     ],
+     [
+      -3.0,
+      0.2,
+      4.5
+     ],
+     [
+      0.6,
+      -0.3,
+      4.9
+     ]
+    ],
+    "butce": 1400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 264,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.8,
+     "derinlik": 1.2,
+     "yukseklik": 5.4
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 13.25,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      3.5,
+      -0.3,
+      0.8
+     ],
+     [
+      0.8,
+      -0.1,
+      3.3
+     ],
+     [
+      3.8,
+      0.2,
+      5.2
+     ],
+     [
+      4.7,
+      -0.2,
+      2.8
+     ],
+     [
+      -3.0,
+      0.2,
+      4.5
+     ],
+     [
+      0.6,
+      -0.2,
+      4.9
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ocak": {
+  "id": "ocak",
+  "ad": "Orta ocak ve kazan",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2560,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.32,
+     "derinlik": 2.32,
+     "yukseklik": 1.2
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.5,
+    "butce": 3200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 948,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.32,
+     "derinlik": 2.32,
+     "yukseklik": 1.2
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "ters_ornek": [
+     [
+      0.2,
+      0.3,
+      0.9
+     ]
+    ],
+    "butce": 1500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 786,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.32,
+     "derinlik": 2.01,
+     "yukseklik": 1.2
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ocak-kucuk": {
+  "id": "ocak-kucuk",
+  "ad": "Küçük ocak",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2560,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.68,
+     "derinlik": 1.68,
+     "yukseklik": 1.15
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.5,
+    "butce": 3200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 948,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.68,
+     "derinlik": 1.68,
+     "yukseklik": 1.15
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "ters_ornek": [
+     [
+      0.2,
+      -0.2,
+      0.8
+     ],
+     [
+      -0.3,
+      -0.2,
+      0.8
+     ]
+    ],
+    "butce": 1500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 786,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.68,
+     "derinlik": 1.45,
+     "yukseklik": 1.15
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.2,
+      0.8
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yatak-bos": {
+  "id": "yatak-bos",
+  "ad": "Boş karyola",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1830,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.15,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.72,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 2600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 944,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 1300,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 796,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.99,
+     "derinlik": 2.14,
+     "yukseklik": 1.02
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -0.5,
+      -1.1,
+      0.6
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ilac-rafi": {
+  "id": "ilac-rafi",
+  "ad": "İlaç rafı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 15552,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.44,
+     "derinlik": 0.42,
+     "yukseklik": 2.41
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.31,
+    "butce": 17000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 5642,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.44,
+     "derinlik": 0.42,
+     "yukseklik": 2.41
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.5,
+    "butce": 6500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 4262,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.44,
+     "derinlik": 0.42,
+     "yukseklik": 2.41
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.33,
+    "butce": 4800,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ot-askisi": {
+  "id": "ot-askisi",
+  "ad": "Kuruyan otlar",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 220,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.1,
+     "derinlik": 0.21,
+     "yukseklik": 0.52
+    },
+    "taban": -0.503,
+    "malzeme": 3,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 1.37,
+    "mb": 0.47,
+    "ters_ornek": [
+     [
+      -1.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -1.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 136,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.1,
+     "derinlik": 0.2,
+     "yukseklik": 0.51
+    },
+    "taban": -0.502,
+    "malzeme": 3,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -1.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      -0.0
+     ],
+     [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    ],
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.04,
+     "derinlik": 0.2,
+     "yukseklik": 0.43
+    },
+    "taban": -0.502,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "eczaci-masasi": {
+  "id": "eczaci-masasi",
+  "ad": "Eczacı tezgâhı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2004,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.7,
+     "derinlik": 0.7,
+     "yukseklik": 1.26
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.42,
+    "mb": 0.91,
+    "ters_ornek": [
+     [
+      -0.5,
+      0.2,
+      1.0
+     ],
+     [
+      0.5,
+      -0.2,
+      0.9
+     ]
+    ],
+    "butce": 3600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.7,
+     "derinlik": 0.7,
+     "yukseklik": 1.26
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.57,
+    "mb": 0.28,
+    "ters_ornek": [
+     [
+      -0.5,
+      0.2,
+      1.0
+     ],
+     [
+      0.5,
+      -0.2,
+      0.9
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 846,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.7,
+     "derinlik": 0.7,
+     "yukseklik": 1.26
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.43,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      -0.5,
+      0.2,
+      1.0
+     ],
+     [
+      0.5,
+      -0.2,
+      0.9
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne": {
+  "id": "tekne",
+  "ad": "Yıkanma teknesi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 330,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 1.28,
+     "yukseklik": 0.61
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.63,
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 174,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 1.28,
+     "yukseklik": 0.61
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 174,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 1.28,
+     "yukseklik": 0.61
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 400,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "havlu": {
+  "id": "havlu",
+  "ad": "Havlu askısı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 352,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.72,
+     "derinlik": 0.44,
+     "yukseklik": 1.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.04,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.44,
+    "ters_ornek": [
+     [
+      -0.8,
+      0.0,
+      1.5
+     ]
+    ],
+    "butce": 700,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 192,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.72,
+     "derinlik": 0.44,
+     "yukseklik": 1.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.04,
+    "cakisan_yuzde": 0.52,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -0.8,
+      0.0,
+      1.5
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 164,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.66,
+     "derinlik": 0.44,
+     "yukseklik": 1.54
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 300,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "perde-kok": {
+  "id": "perde-kok",
+  "ad": "Toplanmış perde",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 416,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.28,
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 96,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 24,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 120,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "perde-civit": {
+  "id": "perde-civit",
+  "ad": "Toplanmış perde",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 416,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.28,
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 96,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 300,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 24,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.15,
+     "derinlik": 0.15,
+     "yukseklik": 0.3
+    },
+    "taban": -3.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 120,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "as-masasi": {
+  "id": "as-masasi",
+  "ad": "Aş masası",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3158,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.72,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 2.75,
+    "cakisan_yuzde": 0.18,
+    "mb": 0.88,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.4,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 4600,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1698,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.72,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.92,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.4,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 2000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1334,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.9,
+     "derinlik": 0.72,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.4,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.7
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.2,
+      -0.4,
+      0.8
+     ],
+     [
+      -0.0,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 1500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

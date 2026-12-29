@@ -1,0 +1,1383 @@
+{
+ "tekne": {
+  "id": "tekne",
+  "ad": "Kabotaj teknesi, amfora yüklü, yelkeni sarılı",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 12984,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "esya",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 6.2,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.56,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.36,
+    "ters_ornek": [
+     [
+      0.6,
+      2.5,
+      -0.4
+     ],
+     [
+      -0.9,
+      2.5,
+      -0.0
+     ],
+     [
+      0.4,
+      2.9,
+      -0.4
+     ],
+     [
+      1.2,
+      0.4,
+      0.7
+     ],
+     [
+      1.1,
+      1.6,
+      0.7
+     ],
+     [
+      -1.2,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 24000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2604,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 5.92,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.85,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.3,
+    "ters_ornek": [
+     [
+      0.2,
+      3.0,
+      8.1
+     ],
+     [
+      1.0,
+      -1.7,
+      0.2
+     ],
+     [
+      0.5,
+      2.4,
+      -0.1
+     ],
+     [
+      -0.2,
+      -4.5,
+      1.1
+     ],
+     [
+      -1.0,
+      -1.9,
+      0.2
+     ],
+     [
+      -0.8,
+      -2.5,
+      0.1
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 458,
+    "dugum": [
+     "bag",
+     "direk",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne-dolu": {
+  "id": "tekne-dolu",
+  "ad": "Kabotaj teknesi, amfora dolu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 15450,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "esya",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 6.2,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.16,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.51,
+    "ters_ornek": [
+     [
+      1.1,
+      1.6,
+      0.7
+     ],
+     [
+      -1.2,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 26000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4268,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 5.92,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.84,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.44,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      0.8
+     ],
+     [
+      0.2,
+      3.0,
+      8.1
+     ],
+     [
+      1.0,
+      -1.7,
+      0.2
+     ],
+     [
+      -0.4,
+      0.6,
+      1.0
+     ],
+     [
+      -0.2,
+      -4.5,
+      1.1
+     ],
+     [
+      -0.6,
+      -1.6,
+      1.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 458,
+    "dugum": [
+     "bag",
+     "direk",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne-tahil": {
+  "id": "tekne-tahil",
+  "ad": "Kabotaj teknesi, tahıl çuvalı yüklü",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 5764,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "esya",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 6.2,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.23,
+    "ters_ornek": [
+     [
+      0.6,
+      2.5,
+      -0.4
+     ],
+     [
+      -0.9,
+      2.5,
+      -0.0
+     ],
+     [
+      0.4,
+      2.9,
+      -0.4
+     ],
+     [
+      1.2,
+      0.4,
+      0.7
+     ],
+     [
+      1.1,
+      1.6,
+      0.7
+     ],
+     [
+      -1.2,
+      -0.4,
+      0.8
+     ]
+    ],
+    "butce": 18000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 970,
+    "dugum": [
+     "bag",
+     "direk",
+     "dumen",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 5.92,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.09,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.18,
+    "ters_ornek": [
+     [
+      0.2,
+      3.0,
+      8.1
+     ],
+     [
+      0.5,
+      2.4,
+      -0.1
+     ],
+     [
+      -0.2,
+      -4.5,
+      1.1
+     ],
+     [
+      0.9,
+      2.5,
+      0.2
+     ],
+     [
+      -1.0,
+      1.6,
+      0.2
+     ],
+     [
+      -1.1,
+      0.6,
+      0.2
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 458,
+    "dugum": [
+     "bag",
+     "direk",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 12.01,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne-bos": {
+  "id": "tekne-bos",
+  "ad": "Kabotaj teknesi, boş, bağsız",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2872,
+    "dugum": [
+     "direk",
+     "dumen",
+     "esya",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.94,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.4,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.77,
+    "ters_ornek": [
+     [
+      -0.5,
+      -3.4,
+      -0.1
+     ],
+     [
+      0.7,
+      -2.9,
+      -0.1
+     ],
+     [
+      0.7,
+      -2.9,
+      -0.1
+     ],
+     [
+      -0.8,
+      2.5,
+      -0.1
+     ],
+     [
+      -1.2,
+      0.4,
+      0.7
+     ],
+     [
+      0.7,
+      3.1,
+      -0.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 556,
+    "dugum": [
+     "direk",
+     "dumen",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.82,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.96,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.4,
+      4.3,
+      0.9
+     ],
+     [
+      -0.4,
+      -3.2,
+      -0.0
+     ],
+     [
+      1.1,
+      0.5,
+      0.2
+     ],
+     [
+      0.7,
+      -2.7,
+      0.0
+     ],
+     [
+      0.7,
+      -2.8,
+      0.0
+     ],
+     [
+      -1.0,
+      -2.0,
+      0.2
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 456,
+    "dugum": [
+     "direk",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne-yelkenli": {
+  "id": "tekne-yelkenli",
+  "ad": "Kabotaj teknesi, latin yelkeni açık",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 15052,
+    "dugum": [
+     "direk",
+     "dumen",
+     "esya",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 2.94,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.03,
+    "mb": 1.46,
+    "ters_ornek": [
+     [
+      -0.8,
+      2.5,
+      -0.1
+     ],
+     [
+      -1.2,
+      0.4,
+      0.7
+     ],
+     [
+      -1.2,
+      -1.6,
+      0.8
+     ],
+     [
+      -1.2,
+      1.2,
+      0.8
+     ]
+    ],
+    "butce": 26000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4196,
+    "dugum": [
+     "direk",
+     "dumen",
+     "govde",
+     "yuk"
+    ],
+    "boyut_m": {
+     "en": 2.82,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.28,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      0.4,
+      4.3,
+      0.9
+     ],
+     [
+      0.3,
+      0.2,
+      0.4
+     ],
+     [
+      -1.0,
+      -2.0,
+      0.2
+     ],
+     [
+      0.8,
+      -1.2,
+      0.5
+     ],
+     [
+      0.9,
+      -0.4,
+      0.6
+     ],
+     [
+      0.5,
+      4.2,
+      1.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 468,
+    "dugum": [
+     "direk",
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 10.2,
+     "yukseklik": 8.92
+    },
+    "taban": -0.74,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 1200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kizak": {
+  "id": "kizak",
+  "ad": "Onarımda gövde, takozlarda",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3312,
+    "dugum": [
+     "govde",
+     "payanda"
+    ],
+    "boyut_m": {
+     "en": 4.6,
+     "derinlik": 10.24,
+     "yukseklik": 3.58
+    },
+    "taban": -0.031,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.1,
+    "mb": 0.67,
+    "butce": 14000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1392,
+    "dugum": [
+     "govde",
+     "payanda"
+    ],
+    "boyut_m": {
+     "en": 4.6,
+     "derinlik": 10.24,
+     "yukseklik": 3.57
+    },
+    "taban": -0.029,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.19,
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1360,
+    "dugum": [
+     "govde",
+     "payanda"
+    ],
+    "boyut_m": {
+     "en": 4.6,
+     "derinlik": 10.24,
+     "yukseklik": 3.57
+    },
+    "taban": -0.029,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.14,
+    "butce": 1500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kaziklar": {
+  "id": "kaziklar",
+  "ad": "Eski iskele kazıkları",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 724,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.74,
+     "derinlik": 9.63,
+     "yukseklik": 1.99
+    },
+    "taban": -2.613,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.53,
+    "butce": 2500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 344,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 10.53,
+     "yukseklik": 1.87
+    },
+    "taban": -2.614,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.06,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.8,
+      -5.0,
+      0.2
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 344,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.76,
+     "derinlik": 10.53,
+     "yukseklik": 1.87
+    },
+    "taban": -2.614,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.06,
+    "mb": 0.06,
+    "butce": 300,
+    "butce_tamam": false
+   }
+  },
+  "gecti": false
+ },
+ "istif": {
+  "id": "istif",
+  "ad": "Amfora istifi, Ganos tipi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 8628,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.89,
+     "derinlik": 1.85,
+     "yukseklik": 0.97
+    },
+    "taban": -0.002,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.12,
+    "cakisan_yuzde": 0.06,
+    "mb": 0.68,
+    "ters_ornek": [
+     [
+      -0.6,
+      0.7,
+      0.5
+     ],
+     [
+      0.5,
+      -0.7,
+      0.6
+     ],
+     [
+      -0.0,
+      -0.3,
+      0.9
+     ],
+     [
+      -1.0,
+      -0.2,
+      0.9
+     ],
+     [
+      0.7,
+      0.6,
+      1.0
+     ],
+     [
+      -0.1,
+      -0.6,
+      0.9
+     ]
+    ],
+    "butce": 16000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1716,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.89,
+     "derinlik": 1.84,
+     "yukseklik": 0.97
+    },
+    "taban": -0.002,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.91,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.18,
+    "ters_ornek": [
+     [
+      -1.0,
+      -0.5,
+      0.5
+     ],
+     [
+      1.0,
+      0.6,
+      0.6
+     ],
+     [
+      1.1,
+      -0.2,
+      0.9
+     ],
+     [
+      -0.9,
+      0.7,
+      0.5
+     ],
+     [
+      0.6,
+      0.3,
+      0.7
+     ],
+     [
+      -0.5,
+      -0.7,
+      0.1
+     ]
+    ],
+    "butce": 4500,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.72,
+     "derinlik": 1.7,
+     "yukseklik": 0.85
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "istif-b": {
+  "id": "istif-b",
+  "ad": "Amfora kümesi, Ganos tipi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2394,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.33,
+     "derinlik": 1.11,
+     "yukseklik": 0.56
+    },
+    "taban": -0.002,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.32,
+    "ters_ornek": [
+     [
+      0.4,
+      -0.3,
+      0.5
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 468,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.32,
+     "derinlik": 1.1,
+     "yukseklik": 0.55
+    },
+    "taban": -0.002,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.26,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      0.3,
+      0.4,
+      0.4
+     ],
+     [
+      -0.4,
+      -0.4,
+      0.5
+     ],
+     [
+      0.3,
+      0.1,
+      0.5
+     ],
+     [
+      0.6,
+      -0.2,
+      0.3
+     ],
+     [
+      1.8,
+      0.3,
+      0.2
+     ],
+     [
+      0.2,
+      0.4,
+      0.3
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.7,
+     "derinlik": 1.02,
+     "yukseklik": 0.5
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "amfora": {
+  "id": "amfora",
+  "ad": "Tek amfora (omuzda)",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 192,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.36,
+     "yukseklik": 0.56
+    },
+    "taban": -0.25,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.12,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.19,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      0.1,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ],
+     [
+      0.1,
+      0.0,
+      0.3
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.3
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 68,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.31,
+     "derinlik": 0.36,
+     "yukseklik": 0.56
+    },
+    "taban": -0.25,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.1,
+      0.3
+     ],
+     [
+      0.1,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 400,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.24,
+     "derinlik": 0.24,
+     "yukseklik": 0.4
+    },
+    "taban": -0.25,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 60,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kereste": {
+  "id": "kereste",
+  "ad": "Kalas istifi ve tomruk",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 260,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.57,
+     "derinlik": 5.26,
+     "yukseklik": 0.52
+    },
+    "taban": -0.007,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.18,
+    "butce": 1500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 228,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.55,
+     "derinlik": 5.26,
+     "yukseklik": 0.5
+    },
+    "taban": 0.005,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 800,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 144,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.46,
+     "derinlik": 5.26,
+     "yukseklik": 0.37
+    },
+    "taban": 0.14,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 300,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "cuval": {
+  "id": "cuval",
+  "ad": "Tahıl çuvalı (omuzda)",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 207,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.39,
+     "derinlik": 0.9,
+     "yukseklik": 0.35
+    },
+    "taban": -0.195,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.19,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      -0.0,
+      -0.3,
+      -0.2
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      -0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      0.1,
+      -0.2,
+      -0.1
+     ]
+    ],
+    "butce": 500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.9,
+     "yukseklik": 0.35
+    },
+    "taban": -0.195,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      -0.0,
+      -0.3,
+      -0.2
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.2
+     ],
+     [
+      0.0,
+      -0.3,
+      -0.2
+     ],
+     [
+      -0.1,
+      -0.2,
+      -0.1
+     ]
+    ],
+    "butce": 200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.9,
+     "yukseklik": 0.35
+    },
+    "taban": -0.195,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

@@ -16,12 +16,12 @@
      "yukseklik": 17.1
     },
     "taban": -3.3,
-    "malzeme": 8,
-    "doku": 16,
+    "malzeme": 7,
+    "doku": 14,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 0.77,
     "cakisan_yuzde": 0.0,
-    "mb": 2.38,
+    "mb": 2.12,
     "ters_ornek": [
      [
       66.7,
@@ -560,12 +560,12 @@
      "yukseklik": 15.28
     },
     "taban": 0.146,
-    "malzeme": 9,
-    "doku": 18,
+    "malzeme": 8,
+    "doku": 16,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 0.82,
     "cakisan_yuzde": 0.0,
-    "mb": 3.44,
+    "mb": 3.18,
     "ters_ornek": [
      [
       56.0,
@@ -620,7 +620,7 @@
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 0.22,
     "cakisan_yuzde": 0.02,
-    "mb": 0.45,
+    "mb": 0.44,
     "ters_ornek": [
      [
       55.9,
@@ -1415,12 +1415,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.194,
-    "malzeme": 2,
-    "doku": 4,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 1.05,
     "cakisan_yuzde": 0.0,
-    "mb": 0.6,
+    "mb": 0.34,
     "ters_ornek": [
      [
       -1.4,
@@ -1467,12 +1467,12 @@
      "yukseklik": 1.66
     },
     "taban": -0.237,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 1.66,
     "cakisan_yuzde": 0.0,
-    "mb": 0.11,
+    "mb": 0.06,
     "ters_ornek": [
      [
       1.2,
@@ -1519,12 +1519,12 @@
      "yukseklik": 1.59
     },
     "taban": -0.171,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 1.79,
     "cakisan_yuzde": 0.0,
-    "mb": 0.04,
+    "mb": 0.02,
     "ters_ornek": [
      [
       0.7,
@@ -1580,12 +1580,12 @@
      "yukseklik": 1.22
     },
     "taban": -0.205,
-    "malzeme": 2,
-    "doku": 4,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 0.7,
     "cakisan_yuzde": 0.06,
-    "mb": 0.55,
+    "mb": 0.29,
     "ters_ornek": [
      [
       1.0,
@@ -1632,12 +1632,12 @@
      "yukseklik": 1.44
     },
     "taban": -0.286,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 0.88,
     "cakisan_yuzde": 0.0,
-    "mb": 0.1,
+    "mb": 0.05,
     "ters_ornek": [
      [
       -1.6,
@@ -1684,12 +1684,12 @@
      "yukseklik": 1.22
     },
     "taban": -0.286,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 1.18,
     "cakisan_yuzde": 0.0,
-    "mb": 0.04,
+    "mb": 0.02,
     "ters_ornek": [
      [
       -1.2,
@@ -1814,12 +1814,12 @@
      "yukseklik": 1.09
     },
     "taban": -0.092,
-    "malzeme": 2,
-    "doku": 4,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 0.27,
     "cakisan_yuzde": 0.08,
-    "mb": 0.5,
+    "mb": 0.25,
     "ters_ornek": [
      [
       1.0,
@@ -1866,12 +1866,12 @@
      "yukseklik": 1.09
     },
     "taban": -0.092,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 0.22,
     "cakisan_yuzde": 0.08,
-    "mb": 0.1,
+    "mb": 0.05,
     "ters_ornek": [
      [
       -1.4,
@@ -1918,12 +1918,12 @@
      "yukseklik": 1.09
     },
     "taban": -0.092,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 0.22,
     "cakisan_yuzde": 0.08,
-    "mb": 0.05,
+    "mb": 0.03,
     "ters_ornek": [
      [
       -1.4,

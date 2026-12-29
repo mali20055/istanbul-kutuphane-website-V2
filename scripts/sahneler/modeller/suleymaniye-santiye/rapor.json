@@ -1,0 +1,932 @@
+{
+ "govde": {
+  "id": "govde",
+  "ad": "Süleymaniye şantiyesi, govde",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 23872,
+    "dugum": [
+     "harim",
+     "kubbeler",
+     "yan-galeri"
+    ],
+    "boyut_m": {
+     "en": 69.98,
+     "derinlik": 61.67,
+     "yukseklik": 42.16
+    },
+    "taban": 0.0,
+    "malzeme": 21,
+    "doku": 40,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 4.68,
+    "cakisan_yuzde": 0.0,
+    "mb": 6.41,
+    "ters_ornek": [
+     [
+      -9.4,
+      12.2,
+      35.3
+     ],
+     [
+      -17.6,
+      13.0,
+      35.1
+     ],
+     [
+      -14.3,
+      2.9,
+      39.4
+     ],
+     [
+      -15.1,
+      0.9,
+      30.4
+     ],
+     [
+      14.1,
+      -3.4,
+      38.8
+     ],
+     [
+      -8.2,
+      -12.0,
+      38.1
+     ]
+    ],
+    "butce": 90000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4589,
+    "dugum": [
+     "harim",
+     "kubbeler",
+     "yan-galeri"
+    ],
+    "boyut_m": {
+     "en": 69.98,
+     "derinlik": 61.67,
+     "yukseklik": 41.81
+    },
+    "taban": 0.0,
+    "malzeme": 17,
+    "doku": 17,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 5.2,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.12,
+    "ters_ornek": [
+     [
+      -12.6,
+      -6.8,
+      37.3
+     ],
+     [
+      -11.1,
+      -10.8,
+      36.5
+     ],
+     [
+      -9.3,
+      12.1,
+      35.1
+     ],
+     [
+      -13.9,
+      3.3,
+      39.2
+     ],
+     [
+      -15.4,
+      0.4,
+      29.6
+     ],
+     [
+      -8.8,
+      -29.7,
+      18.4
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 599,
+    "dugum": [
+     "harim",
+     "kubbeler",
+     "yan-galeri"
+    ],
+    "boyut_m": {
+     "en": 69.8,
+     "derinlik": 61.15,
+     "yukseklik": 41.5
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 5.63,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      -9.3,
+      -9.0,
+      39.6
+     ],
+     [
+      6.1,
+      -13.0,
+      36.0
+     ],
+     [
+      -9.6,
+      -10.4,
+      36.5
+     ],
+     [
+      -8.5,
+      11.4,
+      35.1
+     ],
+     [
+      -28.8,
+      17.6,
+      11.8
+     ],
+     [
+      2.4,
+      -12.6,
+      39.0
+     ]
+    ],
+    "butce": 18000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kubbe": {
+  "id": "kubbe",
+  "ad": "Süleymaniye şantiyesi, kubbe",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 6466,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 35.1,
+     "derinlik": 35.1,
+     "yukseklik": 19.8
+    },
+    "taban": 35.4,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.57,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.26,
+    "ters_ornek": [
+     [
+      6.1,
+      11.4,
+      45.2
+     ],
+     [
+      5.7,
+      -3.0,
+      50.1
+     ],
+     [
+      8.4,
+      -10.1,
+      44.3
+     ],
+     [
+      10.1,
+      -8.3,
+      44.7
+     ],
+     [
+      0.2,
+      10.5,
+      47.6
+     ],
+     [
+      12.2,
+      -5.1,
+      44.8
+     ]
+    ],
+    "butce": 24000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4390,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 35.1,
+     "derinlik": 35.1,
+     "yukseklik": 19.8
+    },
+    "taban": 35.4,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      5.7,
+      -3.0,
+      50.1
+     ],
+     [
+      -13.6,
+      0.0,
+      45.2
+     ],
+     [
+      0.2,
+      10.5,
+      47.6
+     ],
+     [
+      11.5,
+      -6.7,
+      44.6
+     ],
+     [
+      5.1,
+      -11.1,
+      44.1
+     ],
+     [
+      5.6,
+      -14.5,
+      40.9
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 636,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 34.6,
+     "derinlik": 34.6,
+     "yukseklik": 14.21
+    },
+    "taban": 38.34,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.89,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      6.9,
+      11.9,
+      44.9
+     ],
+     [
+      -8.9,
+      5.1,
+      47.5
+     ],
+     [
+      12.3,
+      6.4,
+      44.6
+     ],
+     [
+      2.4,
+      -6.1,
+      50.2
+     ],
+     [
+      -1.7,
+      -6.0,
+      50.2
+     ],
+     [
+      6.3,
+      -2.8,
+      50.1
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "iskele": {
+  "id": "iskele",
+  "ad": "Süleymaniye şantiyesi, iskele",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 20712,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 20.14,
+     "derinlik": 57.78,
+     "yukseklik": 36.12
+    },
+    "taban": -0.4,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.7,
+    "ters_ornek": [
+     [
+      34.9,
+      -16.3,
+      20.3
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2128,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 19.53,
+     "derinlik": 57.79,
+     "yukseklik": 36.02
+    },
+    "taban": -0.4,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.07,
+    "mb": 0.29,
+    "butce": 16000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 600,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 19.48,
+     "derinlik": 57.3,
+     "yukseklik": 31.9
+    },
+    "taban": 2.3,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "minareler": {
+  "id": "minareler",
+  "ad": "Süleymaniye şantiyesi, minareler",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 18970,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 79.98,
+     "derinlik": 56.91,
+     "yukseklik": 36.0
+    },
+    "taban": -0.4,
+    "malzeme": 8,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.25,
+    "cakisan_yuzde": 0.13,
+    "mb": 3.46,
+    "ters_ornek": [
+     [
+      -35.7,
+      -32.1,
+      28.2
+     ],
+     [
+      33.9,
+      -31.0,
+      34.2
+     ]
+    ],
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 3282,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 79.64,
+     "derinlik": 56.74,
+     "yukseklik": 35.78
+    },
+    "taban": -0.4,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.47,
+    "ters_ornek": [
+     [
+      -35.7,
+      -32.1,
+      28.1
+     ]
+    ],
+    "butce": 18000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 354,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 79.34,
+     "derinlik": 56.47,
+     "yukseklik": 34.76
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.5,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -35.7,
+      -32.1,
+      28.0
+     ],
+     [
+      37.9,
+      -32.2,
+      8.6
+     ],
+     [
+      31.1,
+      -36.4,
+      12.8
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "avlu": {
+  "id": "avlu",
+  "ad": "Süleymaniye şantiyesi, avlu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 13260,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 66.54,
+     "derinlik": 51.9,
+     "yukseklik": 12.05
+    },
+    "taban": -0.401,
+    "malzeme": 12,
+    "doku": 24,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 4.09,
+    "ters_ornek": [
+     [
+      6.8,
+      -37.5,
+      11.5
+     ],
+     [
+      -16.4,
+      -37.3,
+      9.0
+     ],
+     [
+      -15.4,
+      -36.7,
+      10.6
+     ],
+     [
+      -16.7,
+      -37.3,
+      8.3
+     ],
+     [
+      23.1,
+      -84.0,
+      0.1
+     ],
+     [
+      16.2,
+      -37.0,
+      9.4
+     ]
+    ],
+    "butce": 24000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2780,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 66.31,
+     "derinlik": 51.84,
+     "yukseklik": 12.06
+    },
+    "taban": -0.401,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.38,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.61,
+    "ters_ornek": [
+     [
+      6.7,
+      -37.5,
+      11.5
+     ],
+     [
+      17.8,
+      -37.4,
+      8.4
+     ],
+     [
+      -16.4,
+      -37.3,
+      9.0
+     ],
+     [
+      -15.1,
+      -36.7,
+      10.5
+     ],
+     [
+      -16.7,
+      -37.4,
+      8.3
+     ],
+     [
+      23.1,
+      -83.9,
+      0.1
+     ]
+    ],
+    "butce": 14000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 512,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 66.12,
+     "derinlik": 51.71,
+     "yukseklik": 11.71
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.66,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      25.9,
+      -62.8,
+      5.7
+     ],
+     [
+      16.8,
+      -37.0,
+      7.4
+     ],
+     [
+      9.2,
+      -86.8,
+      0.2
+     ],
+     [
+      6.6,
+      -37.5,
+      11.5
+     ],
+     [
+      -16.6,
+      -37.4,
+      8.0
+     ],
+     [
+      17.7,
+      -37.4,
+      8.8
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kizak": {
+  "id": "kizak",
+  "ad": "Süleymaniye şantiyesi, kizak",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1220,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.5,
+     "derinlik": 12.04,
+     "yukseklik": 1.89
+    },
+    "taban": 0.0,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.48,
+    "ters_ornek": [
+     [
+      0.7,
+      -4.2,
+      0.7
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 792,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.5,
+     "derinlik": 12.0,
+     "yukseklik": 1.86
+    },
+    "taban": 0.032,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.28,
+    "butce": 2000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 320,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 9.8,
+     "yukseklik": 1.59
+    },
+    "taban": 0.22,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      -0.7,
+      -4.4,
+      0.7
+     ]
+    ],
+    "butce": 800,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "cardak": {
+  "id": "cardak",
+  "ad": "Süleymaniye şantiyesi, cardak",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 600,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.6,
+     "derinlik": 5.01,
+     "yukseklik": 3.5
+    },
+    "taban": -0.002,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.85,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.58,
+    "ters_ornek": [
+     [
+      -1.9,
+      2.4,
+      3.5
+     ],
+     [
+      -2.6,
+      2.4,
+      3.4
+     ],
+     [
+      -1.6,
+      2.3,
+      3.4
+     ],
+     [
+      3.8,
+      1.9,
+      3.4
+     ],
+     [
+      3.8,
+      -1.0,
+      2.9
+     ],
+     [
+      1.2,
+      -2.6,
+      2.6
+     ]
+    ],
+    "butce": 2500,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 528,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.6,
+     "derinlik": 5.01,
+     "yukseklik": 3.5
+    },
+    "taban": -0.001,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.82,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -1.9,
+      2.4,
+      3.5
+     ],
+     [
+      -2.6,
+      2.3,
+      3.4
+     ],
+     [
+      -1.6,
+      2.3,
+      3.4
+     ],
+     [
+      3.8,
+      -1.0,
+      2.9
+     ],
+     [
+      1.2,
+      -2.6,
+      2.6
+     ],
+     [
+      -3.7,
+      0.8,
+      3.2
+     ]
+    ],
+    "butce": 1200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 384,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.6,
+     "derinlik": 5.0,
+     "yukseklik": 0.93
+    },
+    "taban": 2.56,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.79,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      3.8,
+      1.0,
+      3.3
+     ],
+     [
+      3.7,
+      1.3,
+      3.3
+     ],
+     [
+      1.0,
+      -2.5,
+      2.6
+     ],
+     [
+      -3.5,
+      1.7,
+      3.3
+     ],
+     [
+      3.8,
+      -0.2,
+      3.0
+     ],
+     [
+      3.7,
+      -1.4,
+      2.8
+     ]
+    ],
+    "butce": 600,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

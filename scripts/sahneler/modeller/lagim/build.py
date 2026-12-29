@@ -137,7 +137,7 @@ def takim(m, D, k):
                 b = -W2 / 2 + (j + .5) * e; tahta(m, P(-.16, b, H + .195 + R.uniform(-.008, .012) + .012 * (j % 2)), Pq(.10, b + R.uniform(-.03, .03), H + .20 + R.uniform(-.008, .012) + .012 * (j % 2)), e * R.uniform(.86, .99), .032, ton=R.uniform(.62, 1))
             for s in (-1, 1):                      # yan kama tahtaları
                 for y in sorted(R.sample([.35, .66, .97, 1.28, 1.6], R.choice([1, 2, 2, 3]))):
-                    if m.lod < 2: tahta(m, P(-.1, s * (w - .025), y + R.uniform(-.03, .03)), Pq(.1, s * (w - .025), y + R.uniform(-.05, .05)), R.uniform(.17, .25), .032, ton=R.uniform(.55, .95), dik=True)
+                    if m.lod < 2: tahta(m, P(-.1, s * (w - .06), y + R.uniform(-.03, .03)), Pq(.1, s * (w - .06), y + R.uniform(-.05, .05)), R.uniform(.17, .25), .032, ton=R.uniform(.55, .95), dik=True)
 def kesek(m, x, z, y, r, t, mat='kesek'):          # toprak keseği / taş
     R = random.Random(t); g = (1 + 5 ** .5) / 2; V = [(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)]
     F = [(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)]
@@ -240,13 +240,25 @@ def ip_sepet(m):                                    # kuyuya sarkan ip ve toprak
     m.over = MAT; m.lod = 0; m.boru([(0, 0, .62), (0, 0, 7.4)], .014, 'ip', n=5); [m.boru([(.21 * cos(a), .21 * sin(a), .30), (0, 0, .66)], .009, 'ip', n=4) for a in (0, 1.57, 3.14, 4.71)]
     m.torna([(0, 0), (.16, 0), (.2, .1), (.225, .30), (.24, .31), (.215, .315), (.205, .27)], 16, 'ip'); m.torna([(.21, .28), (.12, .36), (0, .40)], 10, 'kesek')
 def alet(m):                                        # yere bırakılmış kazma ve kürek
-    m.over = MAT; m.lod = 0; kutuk(m, (-.45, 0, .03), (.42, .10, .035), .017, 'tahta', 6, 1); m.boru([(.30, -.24, .02), (.40, -.08, .045), (.43, .10, .05), (.41, .28, .045), (.33, .42, .02)], [.006, .017, .022, .017, .006], 'demir', n=6)
-    kutuk(m, (-.35, .5, .025), (.62, .34, .05), .016, 'tahta', 6, 2); m.poly([(-.35, -.62, .02), (-.62, -.70, .012), (-.68, -.55, .015), (-.60, -.40, .012), (-.35, -.40, .02)], 'demir'); m.poly([(-.35, -.62, .02), (-.62, -.70, .012), (-.68, -.55, .015), (-.60, -.40, .012), (-.35, -.40, .02)][::-1], 'demir')
+    m.over = MAT; m.lod = 0; kutuk(m, (-.45, 0, .03), (.42, .10, .035), .017, 'kutuk', 6, 1); m.boru([(.30, -.24, .02), (.40, -.08, .045), (.43, .10, .05), (.41, .28, .045), (.33, .42, .02)], [.006, .017, .022, .017, .006], 'demir', n=6)
+    kutuk(m, (-.35, .5, .025), (.62, .34, .05), .016, 'kutuk', 6, 2); m.poly([(-.35, -.62, .02), (-.62, -.70, .012), (-.68, -.55, .015), (-.60, -.40, .012), (-.35, -.40, .02)], 'demir'); m.poly([(-.35, -.62, .02), (-.62, -.70, .012), (-.68, -.55, .015), (-.60, -.40, .012), (-.35, -.40, .02)][::-1], 'demir')
+def sepet(m):                                       # elde taşınan toprak sepeti (iki kulplu)
+    m.over = MAT; m.lod = 0; m.torna([(0, 0), (.13, 0), (.165, .08), (.19, .20), (.205, .205), (.20, .22), (.182, .215), (.17, .17)], 16, 'ip'); m.torna([(.178, .19), (.13, .245), (.06, .275), (0, .28)], 9, 'kesek')
+    for s in (-1, 1): m.boru([(s * .19, -.05, .20), (s * .20, -.035, .285), (s * .20, .035, .285), (s * .19, .05, .20)], .010, 'ip', n=5)
+    for y in (.05, .11, .17): m.halka_silme(.147 + y * .22, y, [(0, 0), (.007, .006), (0, .014)], 'ip', 16)
 def torba(m):                                       # neft kabı: ağzı bezli çömlek (savunucuların attığı)
     m.over = MAT; m.lod = 0; m.torna([(0, 0), (.06, 0), (.11, .07), (.115, .13), (.07, .2), (.045, .215), (.05, .24), (.0, .245)], 14, 'yer')
+def kabuk(m):                                      # toprağın kendisi: göğün ışığı galerilere dışarıdan sızmasın (yalnız kuyu ağızları açık); içeriden görünmez
+    m.over = MAT; X = [-32, -28.1, -26.3, 21.1, 22.9, 27]; Z = [-12, .1, 1.9, 3.8, 5.6, 10]; m.box(-32, -10, -1.4, 27, 12, 6.95, 'karanlik', alt=True, ust=False)
+    for i in range(5):
+        for j in range(5):
+            K = [(X[i], -Z[j + 1], 6.95), (X[i + 1], -Z[j + 1], 6.95), (X[i + 1], -Z[j], 6.95), (X[i], -Z[j], 6.95)]
+            if (i, j) not in ((1, 3), (3, 1)): m.poly(K, 'karanlik'); m.poly([(*q[:2], 6.92) for q in K[::-1]], 'karanlik')      # iç yüz biraz içeride: üst üste gelen yüz atılıyor
+    k = [(-31.9, -9.9), (26.9, -9.9), (26.9, 11.9), (-31.9, 11.9)]; m.poly([(*q, -1.36) for q in k], 'karanlik')      # iç yüz: parça eklerindeki kıl aralığından gök değil karanlık görünsün
+    for i in range(4): j = (i + 1) % 4; m.poly([(*k[j], -1.36), (*k[i], -1.36), (*k[i], 6.92), (*k[j], 6.92)], 'karanlik')
 if __name__ == '__main__':
     (Path(__file__).parent / 'yerlesim.json').write_text(json.dumps(dict(merkez=MER, dayak=[[list(map(float, q[:6])) for q in D] for D in DAYAK], yanan=YANAN, osm=OSM, kar=KAR, yan=YAN)))
     G = {0: ((3, 3.5, 1.5), (-1, -5.2, 1.8), 75), 3: ((-2.9, -.55, 1.6), (3.5, -.4, 1.3), 70), 4: ((-3.9, -.9, 1.6), (3.8, .7, 1.3), 75)}
     uret(__file__, [dict(id=f'p{k}', ad=f'Lağım, parça {k}', kur=parca(k), butce=(60000, 20000, 8000), yumusak_aci=50, **({'gorus': {'ic': G[k]}} if k in G else {'gorus': {'ic': ((-2.6, 1 if k > 3 else -4.6, 1.6), (3, 0, 1.2), 75)}})) for k in range(8)] + [
         dict(id='kandil', ad='Madenci kandili', kur=kandil, butce=(900, 900, 900)), dict(id='lehen', ad='Su leğeni', kur=lehen, butce=(900, 900, 900)), dict(id='davul', ad='Dinleme davulu', kur=davul, butce=(3000, 3000, 3000)),
-        dict(id='yanan', ad='Yanan dikme', kur=yanan, butce=(900, 900, 900)), dict(id='cali', ad='Tutuşan çalı', kur=cali, butce=(4000, 2000, 2000)), dict(id='ip-sepet', ad='İp ve sepet', kur=ip_sepet, butce=(1200, 1200, 1200)), dict(id='alet', ad='Kazma ve kürek', kur=alet, butce=(600, 600, 600)), dict(id='comlek', ad='Neft çömleği', kur=torba, butce=(400, 400, 400))])
+        dict(id='yanan', ad='Yanan dikme', kur=yanan, butce=(900, 900, 900)), dict(id='cali', ad='Tutuşan çalı', kur=cali, butce=(4000, 2000, 2000)), dict(id='ip-sepet', ad='İp ve sepet', kur=ip_sepet, butce=(1200, 1200, 1200)), dict(id='kabuk', ad='Toprak kabuğu', kur=kabuk, butce=(200, 200, 200)), dict(id='sepet', ad='Toprak sepeti', kur=sepet, butce=(900, 900, 900)), dict(id='alet', ad='Kazma ve kürek', kur=alet, butce=(600, 600, 600)), dict(id='comlek', ad='Neft çömleği', kur=torba, butce=(400, 400, 400))])

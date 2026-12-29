@@ -9,7 +9,7 @@ from coklu import uret
 from _bizans import *
 Z = json.loads((KOK / 'zemin.json').read_text())
 OV = {'tas': ('moloz-kesme', dict(renk='#B9AC95')), 'tas2': ('kesme-tas-kucuk', dict(tas='#B4A78F')), 'horasan': ('moloz-kaba', dict(renk='#A89B84')), 'harc': ('stuko', dict(renk='#CFC5B2', leke=.10)), 'kireç': ('stuko', dict(renk='#E6E0D2', leke=.05, seed=10)),
-      'kereste': ('ahsap', dict(renk='#8A6A47')), 'tahta': ('ahsap', dict(renk='#A98A62')), 'halat': ('saz', dict(renk='#A08A5E')), 'mermer': ('mermer', dict(renk='#BDB4A2')), 'blok': ('stuko', dict(renk='#A89C86', leke=.30, seed=9)), 'blok2': ('stuko', dict(renk='#958A76', leke=.34, seed=12)), 'kor': ('ahsap', dict(renk='#2A1610')), 'is': ('stuko', dict(renk='#4A423A', leke=.2, seed=4))}
+      'kereste': ('ahsap', dict(renk='#8A6A47')), 'tahta': ('ahsap', dict(renk='#A98A62')), 'halat': ('saz', dict(renk='#A08A5E')), 'mermer': ('mermer', dict(renk='#BDB4A2')), 'blok': ('stuko', dict(renk='#A79C8C', leke=.08, seed=9)), 'kor': ('ahsap', dict(renk='#2A1610')), 'is': ('stuko', dict(renk='#4A423A', leke=.2, seed=4))}
 def hazir(m): m.over = {**m.over, **OV}; tasarruf(m, 14., 7)
 def zem(x, z):
     u = min(Z['en'] - 1.001, max(0, (x - Z['x0']) / Z['a'])); v = min(Z['boy'] - 1.001, max(0, (z - Z['z0']) / Z['a'])); i, k = int(u), int(v); p, q = u - i, v - k; g = lambda a, b: Z['Y'][b * Z['en'] + a]
@@ -57,7 +57,7 @@ def iskele(m, A, B, tepe, seed=1, d=1.5, bas=None, kat_h=2., aralik=2.4, merdive
                     if z - al > .8: merd(m, (xm, (ya + yb) / 2 - .5, al), (xm, (ya + yb) / 2 + .1, z + .85))
 def ustalar(m, P, z, r, n):                       # duvar üstünde bekleyen gevşek taşlar
     if m.lod: return
-    for _ in range(n): t = r.random(); q = r.choice(P); egik(m, q[0] + r.uniform(-.5, .5), q[1] + r.uniform(-.5, .5), z - .05, r.uniform(.3, .6), r.uniform(.25, .4), r.uniform(.18, .3), r.choice(['blok', 'blok2']), r, .15)
+    for _ in range(n): t = r.random(); q = r.choice(P); egik(m, q[0] + r.uniform(-.5, .5), q[1] + r.uniform(-.5, .5), z - .05, r.uniform(.3, .6), r.uniform(.25, .4), r.uniform(.18, .3), r.choice(['blok', 'blok']), r, .15)
 def yarim_kule(m, c, R, ri, n, H, kot, delik=(), kapi=None, seed=1, kat=None, alt=5., ek=None):
     """Örülmekte olan kule: yüz yüz farklı kotta biter; iki yüz taş, arası harçlı moloz. kapi: (yüz, en, boy, eşik kotu)."""
     r = random.Random(seed); K = 360 / n; pt = lambda fi, q: (c[0] + q * sin(radians(fi)), -(c[1] + q * cos(radians(fi)))); L = 2 * R * sin(pi / n); li = 2 * ri * sin(pi / n); zb = kot - alt
@@ -189,7 +189,7 @@ def ocak(m):
     m.poly([(-.62, -2.72, -.1), (.62, -2.72, -.1), (.62, -2.72, 1.9), (-.62, -2.72, 1.9)], 'karanlik'); m.poly([(-.55, -2.78, .02), (.55, -2.78, .02), (.4, -2.76, .55), (-.4, -2.76, .55)], 'kor')
     if m.lod: return
     for i in range(16): a = r.uniform(0, TAU); q = r.uniform(0, 1.25); egik(m, q * cos(a), q * sin(a), 2.85 + .3 * (1 - q), r.uniform(.3, .55), r.uniform(.25, .4), r.uniform(.2, .32), r.choice(['kireç', 'blok', 'kireç']), r, .5)
-    for i in range(22): a = r.uniform(.15, pi - .15); q = 2.75 + r.uniform(0, 1.6); egik(m, q * cos(a) * r.choice([1, 1]), q * sin(a), -.1, r.uniform(.3, .6), r.uniform(.25, .4), r.uniform(.2, .4), r.choice(['blok', 'blok2']), r, .4)
+    for i in range(22): a = r.uniform(.15, pi - .15); q = 2.75 + r.uniform(0, 1.6); egik(m, q * cos(a) * r.choice([1, 1]), q * sin(a), -.1, r.uniform(.3, .6), r.uniform(.25, .4), r.uniform(.2, .4), r.choice(['blok', 'blok']), r, .4)
 def rihtim(m):
     """Geçici tahta rıhtım: 3,4 m en, 18 m boy; kazıklı. Başlangıç (0, 0) kıyıda, −Y'ye (denize) uzanır; döşeme z = 0."""
     hazir(m); r = random.Random(12); L = 18
@@ -203,9 +203,9 @@ def rihtim(m):
 def tas_yigin(m, sd=3, n=150, R=2.6, hh=1.25):
     """Moloz taş öbeği (4–5 m): iri ufaklı kırık taşlar; altta koyu dolgu görünmez kalır."""
     hazir(m); r = random.Random(sd); N = 14 if m.lod == 0 else 7; P0 = [(R * .86 * cos(TAU * i / N), R * .68 * sin(TAU * i / N), -.12) for i in range(N)]; P1 = [(x * .5, y * .5, hh * .5) for x, y, z in P0]
-    m.loft([P0, P1], 'blok2'); [m.poly([P1[i], P1[(i + 1) % N], (0, 0, hh * .7)], 'blok2') for i in range(N)]
+    m.loft([P0, P1], 'blok'); [m.poly([P1[i], P1[(i + 1) % N], (0, 0, hh * .7)], 'blok') for i in range(N)]
     for i in range(n if m.lod == 0 else n // 4 if m.lod == 1 else n // 12):
-        a = r.uniform(0, TAU); q = r.random() ** .55 * 1.06; s = r.uniform(.17, .40) * (1 if m.lod == 0 else 1.7); z = hh * .78 * max(0, 1 - q ** 1.25) - .05; egik(m, q * R * cos(a), q * R * .8 * sin(a), z, s * r.uniform(1.0, 1.6), s, s * r.uniform(.55, .85), r.choice(['blok', 'blok', 'blok2']), r, .55)
+        a = r.uniform(0, TAU); q = r.random() ** .55 * 1.06; s = r.uniform(.17, .40) * (1 if m.lod == 0 else 1.7); z = hh * .78 * max(0, 1 - q ** 1.25) - .05; egik(m, q * R * cos(a), q * R * .8 * sin(a), z, s * r.uniform(1.0, 1.6), s, s * r.uniform(.55, .85), r.choice(['blok', 'blok', 'blok']), r, .55)
 def istif(m):
     """Yontulmuş taş istifi (4 m): üç sıra, aralarında boşluk."""
     hazir(m); r = random.Random(9)
@@ -214,7 +214,7 @@ def istif(m):
             for j in range(2 if k < 2 else 1):
                 if k and r.random() < .15: continue
                 w, d = r.uniform(.55, .78), r.uniform(.38, .5)
-                with m.at((i + k * .5 - 2) * .84 + r.uniform(-.05, .05), (j - .5) * .6 + r.uniform(-.05, .05) if k < 2 else 0, k * .335, r.uniform(-7, 7)): m.pahli(0, 0, 0, w, d, .33, r.choice(['blok', 'blok', 'blok2']), .03)
+                with m.at((i + k * .5 - 2) * .84 + r.uniform(-.05, .05), (j - .5) * .6 + r.uniform(-.05, .05) if k < 2 else 0, k * .335, r.uniform(-7, 7)): m.pahli(0, 0, 0, w, d, .33, r.choice(['blok', 'blok', 'blok']), .03)
     for i in range(4): egik(m, r.uniform(-2.3, 2.3), r.choice([-1, 1]) * r.uniform(.9, 1.3), -.06, r.uniform(.4, .7), .36, .3, 'blok', r, .12)
 def sutunlar(m):
     """Yıkılan kiliseden sökülmüş mermer sütun gövdeleri, takoz üstünde; yanında başlık."""

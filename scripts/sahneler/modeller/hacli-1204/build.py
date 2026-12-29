@@ -170,11 +170,29 @@ def tas(m):                                                           # surdan y
 def halat_birim(m):
     m.over = dict(AGAC); n = 7; P = [[(cos(TAU * i / n), sin(TAU * i / n), z) for i in range(n)] for z in (0., 1.)]
     for i in range(n): j = (i + 1) % n; m.poly([P[0][i], P[0][j], P[1][j], P[1][i]], 'halat', [(i / n * .3, 0), ((i + 1) / n * .3, 0), ((i + 1) / n * .3, 1), (i / n * .3, 1)])
+# Çizim çağrısı için az malzeme: benzer ahşaplar, ipler ve deriler tek adda toplanır
+AYNI = {'kasara-pano': 'kasara', 'kurek': 'kasara', 'bodos': 'kasara', 'alt': 'ust', 'ic-ahsap': 'ust', 'demir': 'ust', 'agac-k': 'agac', 'direk': 'agac', 'post2': 'post', 'halat': 'ip', 'kupeste': 'kasara'}
+def sade(kur, A):
+    def k(m):
+        kur(m)
+        for p, F in m.parts.items(): m.parts[p] = [(Q, A.get(mt, mt), *r) for Q, mt, *r in F]
+    return k
+LIN = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (1, 3, 5))
+def tek_bez(kur):                                                     # kalkan tek malzeme: renkler köşe tonuna işlenir
+    T0 = LIN('#D6CCB4'); R = {k: tuple(a / b for a, b in zip(LIN(h), T0)) for k, h in dict(beyaz='#D6CCB4', kirmizi='#8C2A22', mavi='#32486C', sari='#B98E3C').items()}; R['agac-k'] = tuple(a / b for a, b in zip(LIN('#4E3B2B'), T0))
+    def k(m):
+        kur(m)
+        for p, F in m.parts.items(): m.parts[p] = [(Q, 'beyaz', uv, R[mt]) for Q, mt, uv, _ in F]
+    return k
 B = (60000, 30000, 12000)
 MODELLER = [dict(id='gemi', ad='Venedik nakliye gemisi, hücum düzeni (1204)', kur=gemi, gorus={'a': ((20, -30, 9), (0, -2, 9), 50), 'b': ((9, -13, 20), (0, -2, 17), 50)}),
             dict(id='kopru', ad='Uçan köprü', kur=kopru, gorus={'a': ((9, -14, 5), (0, -8, 1), 50)}), dict(id='ahsap-kat', ad='Kule üstü ahşap kat', kur=ahsap_kat, gorus={'a': ((-9, -14, 15), (0, 0, 17), 50)}),
             dict(id='oruk-kapi', ad='Örülmüş küçük kapı', kur=oruk_kapi, gorus={'a': ((2.5, -4.5, 1.7), (0, 0, 1.2), 50)}), dict(id='merdiven', ad='Hücum merdiveni', kur=merdiven),
             dict(id='kalkan-beyaz', ad='Uzun kalkan', kur=kalkan('beyaz', ('hac', 'kirmizi')), gorus={'a': ((1, -2, .5), (0, 0, 0), 40)}), dict(id='kalkan-mavi', ad='Uzun kalkan', kur=kalkan('mavi', ('bant', 'sari'))), dict(id='kalkan-kirmizi', ad='Uzun kalkan', kur=kalkan('kirmizi', ('hac', 'beyaz'))), dict(id='kalkan-sari', ad='Uzun kalkan', kur=kalkan('sari', ('bant', 'kirmizi'))),
             dict(id='tas', ad='Atılan taş', kur=tas), dict(id='dan-baltasi', ad='Vareg baltası', kur=dan_baltasi, gorus={'a': ((1, -2, .5), (0, 0, .3), 40)})]
-for q in MODELLER: q['butce'] = B; q['kaynak'] = 'Robert de Clari, La Conquête de Constantinople §44, §70–78; Villehardouin §232–244; ölçüler temsilî'
+for q in MODELLER:
+    if q['id'] == 'gemi': q['kur'] = sade(q['kur'], AYNI)
+    if q['id'] in ('kopru', 'ahsap-kat'): q['kur'] = sade(q['kur'], {'agac-k': 'agac', 'post2': 'post'})
+    if q['id'].startswith('kalkan'): q['kur'] = tek_bez(q['kur'])
+    q['butce'] = B; q['kaynak'] = 'Robert de Clari, La Conquête de Constantinople §44, §70–78; Villehardouin §232–244; ölçüler temsilî'
 if __name__ == '__main__': uret(__file__, MODELLER)

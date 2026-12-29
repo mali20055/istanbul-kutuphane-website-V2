@@ -6,11 +6,12 @@ KULLANIM (tarifte, hepsi modul: false, lod: 'yakin', x: 0, y: 0, z: 0; apsis −
   '#ayasofya-ic/pandantif'      r 0, 90, 180, 270
   '#ayasofya-ic/kubbe-537' ya da '#ayasofya-ic/kubbe-562'   r 0, 90, 180, 270 (çeyrek; saçak + 10 pencere) ve '…/tepe-537|562' r 0 (tepedeki haç)
   '#ayasofya-ic/yarim'          r 0 (doğu), 180 (batı)   yarım kubbe, eksedra kubbecikleri, büyük kemer, paye yüzleri
-  '#ayasofya-ic/eksedra'        x: ±12.30, z: ±24.16; r: KD −29.5+… → EKSEDRA dizisi (aşağıda): iki porfir sütun, üstte altı yeşil sütun
+  '#ayasofya-ic/eksedra'        x: ±12.298, z: ±24.158; r (x, z işaretine göre): (+,−) −60.5, (−,−) 60.5, (−,+) 119.5, (+,+) −119.5; iki porfir sütun, üstte altı yeşil sütun
   '#ayasofya-ic/bema'           r 0                 bema, apsis; '#ayasofya-ic/apsis-hac' (537) ya da '#ayasofya-ic/apsis-meryem' (867 sonrası) r 0
   '#ayasofya-ic/bati'           r 0                 batı kemeri altı: üç kapı, imparatoriçe locası, büyük pencere
   '#ayasofya-ic/doseme' (12,4 × 10,4) ve '#ayasofya-ic/bant' (12,4 × 1, yeşil şerit): döşeme karoları, yerleşimi sahneler/ortak-ayasofya.mjs'de
-  Eşya: 'ambon' (0, −7), 'solea' , 'templon', 'sunak' (0, −32.4), 'synthronon' (0, −38.3), 'polikandil' (alev kotu 0; zinciri 36 m), 'polikandil-kisa' (2,4 m), 'buhurdan', 'kursu'
+  Eşya (ortak-ayasofya.mjs koyar): 'ambon' (z −5.4; platform 2,6 m), 'solea', 'templon' (ön yüz z −22), 'sunak' (z −30.2; üstü 1,385 m), 'synthronon' (z −38.3)
+  Tarifin esya listesine: 'polikandil' (537 kubbesi, zincir 41 m), 'polikandil-562' (46 m), 'polikandil-kisa' (2,6 m); alev kotu 0. 'kursu', 'samdan'
 Hazır dizilim: `import { ayasofya } from './ortak-ayasofya.mjs'` → ayasofya({ kubbe: 537 | 562, apsis: 'hac' | 'meryem' }).
 Ölçüler: kubbe 31,2 m; ilk saçak 12,3 m, ikinci saçak 23,2 m, kubbe eteği 40,5 m, tepe 55,4 m (562) / ~49 m (537, tahmin); bema açıklığı 14 m; dış boy 71 × 77 m
 (Lethaby & Swainson 1894; Mainstone 1988; kit/govdeler/ayasofya.py). Yan neflerin tonozu ve dış duvar pencereleri sadeleştirildi; ambon, templon, sunak Paulos Silentiarios'un 562-563 betimine göre temsilî.
@@ -25,10 +26,10 @@ import dokular_ic
 from math import asin, acos, degrees
 RN = 15.6; YA = 17.2; ZK = 23.2; Z1, ZG = 11.6, 12.3; RB = 7.0; RE = 6.6; FE = 60.5        # orta yarıçap, yarım kubbe merkezi, üzengi, ilk saçak, galeri, bema, eksedra, eksedra açısı (eksenden)
 AB, AE = degrees(asin(RB / RN)), degrees(asin(RE / RN)); DB, DE = RN * cos(radians(AB)), RN * cos(radians(AE)); YB = YA + DB; EX, EY = DE * sin(radians(FE)), YA + DE * cos(radians(FE)); YD = 38.3; XD = 30.; RA = 6.2
-GRI = (('#CFCFCD', '#6F7A84'), ('#BFC1C2', '#626D78')); RENK = (('#C2AC84', '#86684A'), ('#4F6B58', '#A9B8A2'), ('#6E343A', '#B98F8C'), ('#D9D3C6', '#8E9296'))
-MAT = {'altin': ('ai-altin', dict(renk='#CC9A3C')), 'desen': ('ai-desen', {}), 'kusak': ('ai-kusak', {}), 'kap': ('ai-kaplama', dict(renkler=GRI, cerceve='#56625C', cw=.06, guc=.95, iri=True)), 'kap-renk': ('ai-kaplama', dict(en=.87, renkler=RENK, boy=2.6, seed=77, cw=.08)),
+GRI = (('#D2D3D3', '#7B8793'), ('#C4C8CB', '#6E7A87')); RENK = (('#C2AC84', '#86684A'), ('#4F6B58', '#A9B8A2'), ('#6E343A', '#B98F8C'), ('#D9D3C6', '#8E9296'))
+MAT = {'altin': ('ai-altin', dict(renk='#CC9A3C')), 'desen': ('ai-desen', {}), 'kusak': ('ai-kusak', {}), 'kap': ('ai-kaplama', dict(renkler=GRI, cerceve='#56625C', cw=.06, guc=.7, iri=True)), 'kap-renk': ('ai-kaplama', dict(en=.87, renkler=RENK, boy=2.6, seed=77, cw=.08)),
        'ajur': ('ai-ajur', {}), 'yesil': ('ai-bres', {}), 'porfir': ('porfir', dict(renk='#6B2A34')), 'mermer': ('mermer-beyaz', dict(renk='#DDD6C7', rough=.45)), 'silme': ('mermer-beyaz', dict(renk='#CFC7B6', seed=4)),
-       'gumus': ('ai-gumus', {}), 'gumus-oyma': ('ai-ajur', dict(zemin='#77746C', tas='#DEDBD2', hucre=.5, rough=.35)), 'yaldiz': ('yaldiz', dict(renk='#D2A448')), 'tunc': ('tunc', {}), 'kapi': ('k-tunc', {}),
+       'gumus': ('ai-gumus', {}), 'gumus-oyma': ('ai-gumus-oyma', {}), 'yaldiz': ('yaldiz', dict(renk='#D2A448')), 'tunc': ('tunc', {}), 'kapi': ('k-tunc', {}),
        'doseme': ('ai-doseme', {}), 'bant': ('ai-bres', dict(seed=48, rough=.25)), 'ortu': ('bez', dict(renk='#7A2A33')), 'ortu-ak': ('bez', dict(renk='#DDD3BE')), 'mum': ('bez', dict(renk='#EADFC2'))}
 SIL1 = [(0, 0), (.10, .05), (.14, .2), (.42, .40), (.50, .44), (.50, .62), (.42, .70), (0, .70)]; SIL2 = [(0, 0), (.14, .08), (.20, .3), (.56, .55), (.66, .6), (.66, .82), (.56, .9), (0, .9)]
 def b(kur):
@@ -414,6 +415,15 @@ def sunak(m):
     m.poly([(-1.95, -1.8, zt + 1.25), (1.95, -1.8, zt + 1.25), (1.95, 1.8, zt + 1.25), (-1.95, 1.8, zt + 1.25)], 'yaldiz'); m.poly([(-1.95, -1.8, zt + 1.24), (1.95, -1.8, zt + 1.24), (1.95, 1.8, zt + 1.24), (-1.95, 1.8, zt + 1.24)][::-1], 'altin')
     m.loft([T(1.75, zt + 1.25), T(.12, zt + 3.3)], 'gumus'); m.torna([(.02, zt + 3.25), (.2, zt + 3.4), (.24, zt + 3.55), (.2, zt + 3.7), (.02, zt + 3.82)], 14, 'yaldiz')
     with m.at(0, 0, zt + 3.8): hac3(m, .8, 'yaldiz')
+    # sunağın üstü: kadeh ve diskos (batı kenarının güneyinde), mücevherli İncil; ön kenarın ortası boş kalır
+    zu = .16 + .16 + 1.065
+    with m.at(.72, .05, zu): m.torna([(.075, 0), (.07, .015), (.018, .05), (.028, .085), (.018, .11), (.07, .15), (.085, .2), (.08, .25), (.07, .25), (.07, .19), (.0, .15)], 16, 'yaldiz')
+    with m.at(.45, .16, zu): m.torna([(.05, 0), (.05, .02), (.13, .035), (.16, .055), (.15, .056), (.0, .036)], 18, 'yaldiz')
+    with m.at(-.62, .12, zu, -8):
+        m.box(-.15, -.2, 0, .15, .2, .07, 'yaldiz', alt=True); m.box(-.142, -.21, .01, .155, .21, .06, 'mum', alt=True)
+        with m.at(0, 0, .078, 0): m.box(-.02, -.13, 0, .02, .13, .008, 'gumus'); m.box(-.08, .02, 0, .08, .06, .008, 'gumus')
+    for x in (-.98, .98):
+        with m.at(x, -.3, zu): m.torna([(.07, 0), (.06, .02), (.02, .05), (.03, .12), (.015, .2), (.05, .3), (.05, .32), (.014, .32)], 12, 'yaldiz'); m.torna([(.013, .32), (.012, .52), (.002, .55)], 8, 'mum')
 def synthronon(m):
     """Apsisi dolanan basamaklı oturma sırası ve ortada patrik tahtı; yerel sıfır apsis merkezi (y 38,3)."""
     r0 = RA - .02; k = 5

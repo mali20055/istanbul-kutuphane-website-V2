@@ -63,12 +63,14 @@ def sedye(mat, tohum, d=False):
         if d: dal(m, 0, -.32, H + .295, 20)
     return kur
 # ---------------------------------------------------------------- döşeme: tek yüzey (alttaki karanlık yüzler ışık haritasına sızmasın)
-def doseme(en, orta, kenar):
+def doseme(en, orta, kenar, boy, uc=None):
+    """Tek parça (ek yeri ışık haritasında karanlık çizgi bırakıyordu). uc: iki uçta bu kota iner, komşu döşemenin 5 mm altına girer."""
     def kur(m):
-        doku(m); Y = [-en / 2, -en / 4, 0, en / 4, en / 2]; Z = [kenar, (orta * 2 + kenar) / 3, orta, (orta * 2 + kenar) / 3, kenar]; n = (8, 4, 2)[m.lod]
-        for i in range(n):
-            a, b = -12 + 24 * i / n, -12 + 24 * (i + 1) / n
-            for (y0, z0), (y1, z1) in zip(zip(Y, Z), zip(Y[1:], Z[1:])): m.poly([(a, y0, z0), (b, y0, z0), (b, y1, z1), (a, y1, z1)], 'levha-330', [(a, y0), (b, y0), (b, y1), (a, y1)])
+        doku(m); Y = [-en / 2, -en / 4, 0, en / 4, en / 2]; Z = [kenar, (orta * 2 + kenar) / 3, orta, (orta * 2 + kenar) / 3, kenar]; n = (round(boy / 3), round(boy / 6), round(boy / 12))[m.lod]; h = boy / 2
+        X = sorted({round(-h + boy * i / n, 3) for i in range(n + 1)} | ({-h + .5, h - .5, -h + 3.5, h - 3.5} if uc is not None else set()))
+        k = lambda x, z: z if uc is None else uc + (z - uc) * max(0, min(1, (h - abs(x) - .5) / 3))
+        for a, b in zip(X, X[1:]):
+            for (y0, z0), (y1, z1) in zip(zip(Y, Z), zip(Y[1:], Z[1:])): m.poly([(a, y0, k(a, z0)), (b, y0, k(b, z0)), (b, y1, k(b, z1)), (a, y1, k(a, z1))], 'levha-330', [(a, y0), (b, y0), (b, y1), (a, y1)])
     return kur
 # ---------------------------------------------------------------- mavna
 def mavna(m):
@@ -100,11 +102,12 @@ def araba(m):
         for z in (1.08, 1.30): m.box(s * W - .02, -L, z, s * W + .02, L, z + .07, 'odun', alt=True)
     m.boru([(0, L - .2, .78), (0, -L, .80), (0, -4.35, 1.08)], .055, 'odun-koyu', n=6)      # ok
     m.boru([(-1.0, -4.2, 1.22), (-.5, -4.2, 1.33), (0, -4.2, 1.2), (.5, -4.2, 1.33), (1.0, -4.2, 1.22)], .05, 'odun-koyu', n=6)   # boyunduruk
-    nx, ny = ((22, 26), (10, 10), (5, 4))[m.lod]                                              # tek örtü, altında üç yükselti
+    nx, ny = ((24, 28), (12, 12), (6, 6))[m.lod]                                              # tek örtü: kasanın içinde, altında üç yükselti, kenarları kasa tabanına iner
     def P(i, j):
-        u, v = (i / nx - .5) * 2, (j / ny - .5) * 2; x, y = u * .82, v * 1.62; ic = max(0, 1 - max(0, abs(x) - .62) / .2)
-        h = .34 + max(govde(x - q, y * .72) for q in (-.42, 0, .42)) * 1.05 + .012 * sin(x * 13 + y * 7) + .01 * sin(y * 17)
-        return (x if abs(x) < .69 else (1 if x > 0 else -1) * (.69 + (abs(x) - .69) * .8), y, Z + h * ic + (.44 if abs(x) > .7 else .44 * (1 - ic)) * .85 - max(0, abs(x) - .74) * 1.6 - max(0, abs(y) - 1.45) * 1.1)
+        u, v = (i / nx - .5) * 2, (j / ny - .5) * 2; ku, kv = max(0, (abs(u) - .8) / .2), max(0, (abs(v) - .85) / .15)
+        x = max(-1, min(1, u / .8)) * .61; y = max(-1, min(1, v / .85)) * 1.4; h = .30 + max(govde(x - q, y * .72) for q in (-.40, 0, .40)) * 1.1 + .012 * sin(x * 13 + y * 7) + .01 * sin(y * 17)
+        kat = .02 * sin(y * 15 + x * 9) * ku + .02 * sin(x * 17) * kv
+        return (x + (1 if u > 0 else -1) * .045 * ku + kat * .5, y + (1 if v > 0 else -1) * .07 * kv + kat, .895 + h * (1 - max(ku, kv)))
     G = [[P(i, j) for i in range(nx + 1)] for j in range(ny + 1)]
     for j in range(ny):
         for i in range(nx): m.poly([G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]], 'ko-krem', [(i * .07, j * .12), (i * .07 + .07, j * .12), (i * .07 + .07, j * .12 + .12), (i * .07, j * .12 + .12)])
@@ -144,7 +147,7 @@ IS = [
     dict(id='cadde-a', ad='Revaklı cadde, kepenkler inik', kur=cadde(('kapali', 'kapali', 'kapali', 'kapali'), 5), butce=(16000, 2600, 300), gorus={'cadde': ((-13, -9, 1.65), (3, 3, 4.2), 34)}, **GOLGE),
     dict(id='cadde-b', ad='Revaklı cadde, bir dükkân yarı açık kalmış', kur=cadde(('kapali', 'yarim', 'kapali', 'kapali'), 2), butce=(16000, 2600, 300), gorus={'cadde': ((-13, -9, 1.65), (3, 3, 4.2), 34)}, **GOLGE),
     dict(id='kose', ad='Revaklı köşe, kepenkler inik', kur=kose_kapali(), butce=(16000, 2600, 300), gorus={'kose': ((12, -12, 1.65), (-3, 3, 5), 34)}, **GOLGE),
-    dict(id='yol', ad='Cadde döşemesi', kur=doseme(10.3, .12, .04)), dict(id='meydan', ad='Rıhtım meydanı döşemesi', kur=doseme(10.8, .095, .095)),
+    dict(id='yol', ad='Cadde döşemesi', kur=doseme(10.3, .12, .04, 96, .09)), dict(id='meydan', ad='Rıhtım meydanı döşemesi', kur=doseme(10.8, .095, .095, 168)),
     dict(id='sedye-a', ad='Örtülü sedye', kur=sedye('krem', 3, True), gorus=G1), dict(id='sedye-b', ad='Örtülü sedye', kur=sedye('kahve', 8), gorus=G1), dict(id='sedye-c', ad='Örtülü sedye', kur=sedye('civit', 5), gorus=G1),
     dict(id='mavna', ad='Ölüleri taşıyan mavna', kur=mavna, gorus={'genel': ((7, -10, 5), (0, 0, .4), 34)}),
     dict(id='araba', ad='Örtülü öküz arabası', kur=araba, gorus={'genel': ((5, -6, 2.6), (0, -.8, .8), 34)}),

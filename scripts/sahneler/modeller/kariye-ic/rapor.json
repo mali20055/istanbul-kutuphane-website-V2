@@ -1,0 +1,2812 @@
+{
+ "ic-alt": {
+  "id": "ic-alt",
+  "ad": "Kariye içi, ic-alt",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1292,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.51,
+     "derinlik": 19.41,
+     "yukseklik": 3.8
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 22,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 50.86,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.08,
+    "ters_ornek": [
+     [
+      2.2,
+      -2.3,
+      2.8
+     ],
+     [
+      2.1,
+      -4.8,
+      2.5
+     ],
+     [
+      2.1,
+      9.1,
+      0.6
+     ],
+     [
+      -2.4,
+      -0.8,
+      2.3
+     ],
+     [
+      -2.2,
+      5.3,
+      2.2
+     ],
+     [
+      -2.2,
+      -3.1,
+      2.6
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 820,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.51,
+     "derinlik": 19.41,
+     "yukseklik": 3.8
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 11,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 50.94,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      2.2,
+      -2.3,
+      2.8
+     ],
+     [
+      2.1,
+      -4.8,
+      2.5
+     ],
+     [
+      2.1,
+      9.1,
+      0.6
+     ],
+     [
+      -2.4,
+      -0.8,
+      2.3
+     ],
+     [
+      -2.2,
+      5.3,
+      2.2
+     ],
+     [
+      -2.2,
+      -3.1,
+      2.6
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 732,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.51,
+     "derinlik": 19.29,
+     "yukseklik": 3.8
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 11,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 51.26,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "ters_ornek": [
+     [
+      2.2,
+      -2.2,
+      2.8
+     ],
+     [
+      2.1,
+      -4.7,
+      2.5
+     ],
+     [
+      2.1,
+      9.1,
+      0.6
+     ],
+     [
+      -2.4,
+      -0.8,
+      2.3
+     ],
+     [
+      -2.1,
+      5.4,
+      2.2
+     ],
+     [
+      -2.2,
+      -3.0,
+      2.6
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "guney": {
+  "id": "guney",
+  "ad": "Kariye içi, guney",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4464,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.32,
+     "derinlik": 5.5,
+     "yukseklik": 6.5
+    },
+    "taban": 3.8,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 88.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.35,
+    "ters_ornek": [
+     [
+      1.8,
+      -4.8,
+      7.8
+     ],
+     [
+      1.9,
+      -2.1,
+      5.2
+     ],
+     [
+      -1.1,
+      -7.0,
+      7.1
+     ],
+     [
+      1.7,
+      -5.4,
+      8.8
+     ],
+     [
+      -0.1,
+      -3.3,
+      7.5
+     ],
+     [
+      -1.7,
+      -4.5,
+      7.1
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1222,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 5.5,
+     "yukseklik": 6.5
+    },
+    "taban": 3.8,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 97.21,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.54,
+    "ters_ornek": [
+     [
+      1.8,
+      -4.8,
+      7.8
+     ],
+     [
+      1.9,
+      -2.1,
+      5.2
+     ],
+     [
+      -0.9,
+      -6.8,
+      7.0
+     ],
+     [
+      1.7,
+      -5.3,
+      9.0
+     ],
+     [
+      -0.1,
+      -3.3,
+      7.4
+     ],
+     [
+      -1.7,
+      -4.5,
+      7.2
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 766,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 5.5,
+     "yukseklik": 6.5
+    },
+    "taban": 3.8,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 97.33,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "ters_ornek": [
+     [
+      1.8,
+      -4.8,
+      7.8
+     ],
+     [
+      1.9,
+      -2.2,
+      5.2
+     ],
+     [
+      -0.9,
+      -6.8,
+      7.0
+     ],
+     [
+      1.7,
+      -5.4,
+      9.0
+     ],
+     [
+      -0.1,
+      -3.3,
+      7.4
+     ],
+     [
+      -1.7,
+      -4.5,
+      7.2
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "orta-1": {
+  "id": "orta-1",
+  "ad": "Kariye içi, orta-1",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1169,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.8,
+     "yukseklik": 3.71
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 91.33,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.4,
+    "ters_ornek": [
+     [
+      2.0,
+      1.2,
+      6.4
+     ],
+     [
+      2.2,
+      -0.4,
+      6.2
+     ],
+     [
+      1.6,
+      -0.2,
+      7.0
+     ],
+     [
+      -1.7,
+      1.0,
+      6.7
+     ],
+     [
+      -1.8,
+      0.5,
+      6.9
+     ],
+     [
+      0.1,
+      1.5,
+      7.1
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 311,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.8,
+     "yukseklik": 3.71
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 91.33,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.42,
+    "ters_ornek": [
+     [
+      2.0,
+      1.2,
+      6.4
+     ],
+     [
+      2.2,
+      -0.4,
+      6.2
+     ],
+     [
+      1.6,
+      -0.2,
+      7.0
+     ],
+     [
+      -1.7,
+      1.0,
+      6.7
+     ],
+     [
+      -1.7,
+      0.5,
+      6.9
+     ],
+     [
+      0.1,
+      1.5,
+      7.1
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 253,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.8,
+     "yukseklik": 3.71
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 91.57,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.13,
+    "ters_ornek": [
+     [
+      2.0,
+      1.2,
+      6.4
+     ],
+     [
+      2.2,
+      -0.4,
+      6.2
+     ],
+     [
+      -1.5,
+      -2.1,
+      5.9
+     ],
+     [
+      1.6,
+      -0.2,
+      7.0
+     ],
+     [
+      -1.7,
+      1.0,
+      6.7
+     ],
+     [
+      -1.7,
+      0.5,
+      6.9
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "orta-2": {
+  "id": "orta-2",
+  "ad": "Kariye içi, orta-2",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1188,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.2,
+     "yukseklik": 3.5
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 89.71,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.68,
+    "ters_ornek": [
+     [
+      1.9,
+      5.7,
+      6.2
+     ],
+     [
+      2.1,
+      4.3,
+      6.1
+     ],
+     [
+      1.5,
+      4.3,
+      6.8
+     ],
+     [
+      -1.6,
+      5.6,
+      6.5
+     ],
+     [
+      -1.6,
+      4.9,
+      6.7
+     ],
+     [
+      0.1,
+      5.8,
+      7.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 320,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.2,
+     "yukseklik": 3.5
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 89.54,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.48,
+    "ters_ornek": [
+     [
+      1.8,
+      5.6,
+      6.2
+     ],
+     [
+      2.1,
+      4.3,
+      6.1
+     ],
+     [
+      1.5,
+      4.3,
+      6.8
+     ],
+     [
+      -1.6,
+      5.6,
+      6.5
+     ],
+     [
+      -1.6,
+      4.9,
+      6.7
+     ],
+     [
+      0.1,
+      5.8,
+      6.9
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 260,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 4.2,
+     "yukseklik": 3.5
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 89.56,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      1.8,
+      5.6,
+      6.2
+     ],
+     [
+      2.2,
+      4.3,
+      6.1
+     ],
+     [
+      1.5,
+      4.3,
+      6.8
+     ],
+     [
+      -1.6,
+      5.6,
+      6.5
+     ],
+     [
+      -1.6,
+      4.9,
+      6.7
+     ],
+     [
+      0.1,
+      5.8,
+      6.9
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kuzey": {
+  "id": "kuzey",
+  "ad": "Kariye içi, kuzey",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4214,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 5.3,
+     "yukseklik": 6.62
+    },
+    "taban": 3.8,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 89.61,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.36,
+    "ters_ornek": [
+     [
+      1.7,
+      9.4,
+      7.8
+     ],
+     [
+      1.1,
+      7.8,
+      7.1
+     ],
+     [
+      0.4,
+      11.6,
+      4.8
+     ],
+     [
+      -0.9,
+      7.6,
+      7.1
+     ],
+     [
+      1.7,
+      8.9,
+      7.6
+     ],
+     [
+      -1.6,
+      9.8,
+      7.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1155,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 5.3,
+     "yukseklik": 6.62
+    },
+    "taban": 3.8,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 96.66,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.22,
+    "ters_ornek": [
+     [
+      1.7,
+      9.4,
+      7.8
+     ],
+     [
+      1.3,
+      7.9,
+      7.1
+     ],
+     [
+      0.4,
+      11.6,
+      4.8
+     ],
+     [
+      -0.9,
+      7.6,
+      7.1
+     ],
+     [
+      1.7,
+      8.9,
+      7.9
+     ],
+     [
+      0.1,
+      10.7,
+      7.5
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 722,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.3,
+     "derinlik": 5.3,
+     "yukseklik": 6.62
+    },
+    "taban": 3.8,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 96.59,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      1.7,
+      9.4,
+      7.8
+     ],
+     [
+      1.3,
+      7.9,
+      7.1
+     ],
+     [
+      0.4,
+      11.6,
+      4.8
+     ],
+     [
+      -0.9,
+      7.6,
+      7.1
+     ],
+     [
+      1.7,
+      8.9,
+      7.6
+     ],
+     [
+      0.1,
+      10.7,
+      7.5
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "dis": {
+  "id": "dis",
+  "ad": "Kariye içi, dis",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 3653,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.72,
+     "derinlik": 10.05,
+     "yukseklik": 7.33
+    },
+    "taban": 0.0,
+    "malzeme": 17,
+    "doku": 34,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 83.28,
+    "cakisan_yuzde": 0.0,
+    "mb": 5.65,
+    "ters_ornek": [
+     [
+      -3.2,
+      -3.8,
+      4.6
+     ],
+     [
+      -3.2,
+      -5.9,
+      4.0
+     ],
+     [
+      -3.2,
+      1.2,
+      1.4
+     ],
+     [
+      -7.1,
+      -5.6,
+      3.7
+     ],
+     [
+      -3.4,
+      -4.1,
+      6.5
+     ],
+     [
+      -7.2,
+      1.6,
+      4.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1185,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.72,
+     "derinlik": 10.05,
+     "yukseklik": 7.33
+    },
+    "taban": 0.0,
+    "malzeme": 16,
+    "doku": 16,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 83.04,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.07,
+    "ters_ornek": [
+     [
+      -3.2,
+      -3.8,
+      4.6
+     ],
+     [
+      -3.2,
+      -5.9,
+      4.0
+     ],
+     [
+      -3.2,
+      1.2,
+      1.4
+     ],
+     [
+      -7.1,
+      -5.6,
+      3.7
+     ],
+     [
+      -3.4,
+      -4.1,
+      6.5
+     ],
+     [
+      -7.2,
+      1.6,
+      4.0
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1009,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.72,
+     "derinlik": 9.93,
+     "yukseklik": 7.33
+    },
+    "taban": 0.0,
+    "malzeme": 16,
+    "doku": 16,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 83.58,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.35,
+    "ters_ornek": [
+     [
+      -3.2,
+      -3.7,
+      4.6
+     ],
+     [
+      -3.2,
+      -5.8,
+      4.0
+     ],
+     [
+      -3.2,
+      1.2,
+      1.4
+     ],
+     [
+      -7.2,
+      -5.6,
+      3.7
+     ],
+     [
+      -3.4,
+      -4.0,
+      6.5
+     ],
+     [
+      -7.2,
+      1.7,
+      4.0
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "parek": {
+  "id": "parek",
+  "ad": "Kariye içi, parek",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 8826,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.68,
+     "derinlik": 5.13,
+     "yukseklik": 10.32
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 22,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 86.69,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.74,
+    "ters_ornek": [
+     [
+      5.8,
+      -8.3,
+      6.6
+     ],
+     [
+      6.9,
+      -9.8,
+      6.6
+     ],
+     [
+      1.3,
+      -7.9,
+      1.5
+     ],
+     [
+      6.9,
+      -11.0,
+      6.4
+     ],
+     [
+      4.0,
+      -7.9,
+      5.9
+     ],
+     [
+      -2.2,
+      -8.2,
+      6.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2626,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.68,
+     "derinlik": 5.1,
+     "yukseklik": 10.32
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 10,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 90.63,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.7,
+    "ters_ornek": [
+     [
+      5.7,
+      -8.3,
+      6.6
+     ],
+     [
+      6.8,
+      -9.9,
+      6.6
+     ],
+     [
+      1.3,
+      -7.9,
+      1.6
+     ],
+     [
+      6.9,
+      -11.0,
+      6.4
+     ],
+     [
+      3.9,
+      -7.9,
+      5.9
+     ],
+     [
+      -2.2,
+      -8.2,
+      5.9
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1936,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 17.68,
+     "derinlik": 5.1,
+     "yukseklik": 10.32
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 10,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 90.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      5.7,
+      -8.3,
+      6.6
+     ],
+     [
+      6.8,
+      -9.9,
+      6.6
+     ],
+     [
+      1.3,
+      -7.9,
+      1.6
+     ],
+     [
+      6.9,
+      -11.0,
+      6.4
+     ],
+     [
+      3.9,
+      -7.9,
+      5.9
+     ],
+     [
+      -2.2,
+      -8.2,
+      6.0
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele-1": {
+  "id": "iskele-1",
+  "ad": "Kariye içi, iskele-1",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2006,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.02,
+     "derinlik": 5.23,
+     "yukseklik": 5.01
+    },
+    "taban": -0.011,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.98,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 488,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.01,
+     "derinlik": 5.22,
+     "yukseklik": 5.01
+    },
+    "taban": -0.011,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 132,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.68,
+     "derinlik": 4.32,
+     "yukseklik": 1.99
+    },
+    "taban": 2.875,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele-2": {
+  "id": "iskele-2",
+  "ad": "Kariye içi, iskele-2",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2312,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.19,
+     "derinlik": 3.27,
+     "yukseklik": 5.17
+    },
+    "taban": -0.014,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.01,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 704,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.19,
+     "derinlik": 3.26,
+     "yukseklik": 5.17
+    },
+    "taban": -0.01,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 408,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.09,
+     "derinlik": 2.18,
+     "yukseklik": 2.45
+    },
+    "taban": 2.555,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele-3": {
+  "id": "iskele-3",
+  "ad": "Kariye içi, iskele-3",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 2856,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.81,
+     "derinlik": 4.46,
+     "yukseklik": 6.61
+    },
+    "taban": -0.012,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.03,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 504,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.8,
+     "derinlik": 4.46,
+     "yukseklik": 6.61
+    },
+    "taban": -0.011,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 120,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.14,
+     "derinlik": 4.45,
+     "yukseklik": 2.9
+    },
+    "taban": 2.655,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele-4": {
+  "id": "iskele-4",
+  "ad": "Kariye içi, iskele-4",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1364,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.09,
+     "derinlik": 3.25,
+     "yukseklik": 2.94
+    },
+    "taban": -0.014,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.95,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 452,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.09,
+     "derinlik": 3.25,
+     "yukseklik": 2.93
+    },
+    "taban": -0.01,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 204,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.99,
+     "derinlik": 2.17,
+     "yukseklik": 0.05
+    },
+    "taban": 2.555,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "iskele-5": {
+  "id": "iskele-5",
+  "ad": "Kariye içi, iskele-5",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1196,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 4.69,
+     "yukseklik": 2.6
+    },
+    "taban": -0.012,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.93,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 296,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.5,
+     "derinlik": 4.68,
+     "yukseklik": 2.6
+    },
+    "taban": -0.01,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.29,
+     "derinlik": 3.83,
+     "yukseklik": 0.05
+    },
+    "taban": 2.255,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tezgah": {
+  "id": "tezgah",
+  "ad": "Kariye içi, tezgah",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 876,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.75,
+     "derinlik": 0.75,
+     "yukseklik": 0.9
+    },
+    "taban": -0.01,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.52,
+    "mb": 3.66,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 804,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.75,
+     "derinlik": 0.74,
+     "yukseklik": 0.9
+    },
+    "taban": -0.008,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.74,
+    "mb": 0.77,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 732,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.75,
+     "derinlik": 0.74,
+     "yukseklik": 0.1
+    },
+    "taban": 0.79,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 1.27,
+    "mb": 0.26,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "harc": {
+  "id": "harc",
+  "ad": "Kariye içi, harc",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 334,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.84,
+     "derinlik": 1.33,
+     "yukseklik": 1.36
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.85,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 276,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.83,
+     "derinlik": 1.33,
+     "yukseklik": 1.36
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 246,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.62,
+     "derinlik": 0.97,
+     "yukseklik": 0.4
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.23,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -1.7,
+      -0.2,
+      0.0
+     ],
+     [
+      -1.0,
+      -0.1,
+      0.0
+     ],
+     [
+      -1.0,
+      0.4,
+      0.0
+     ],
+     [
+      -1.5,
+      0.5,
+      0.0
+     ],
+     [
+      -1.6,
+      -0.3,
+      0.0
+     ],
+     [
+      -1.4,
+      -0.3,
+      0.0
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "boya": {
+  "id": "boya",
+  "ad": "Kariye içi, boya",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1258,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.35,
+     "derinlik": 0.83,
+     "yukseklik": 0.87
+    },
+    "taban": -0.013,
+    "malzeme": 11,
+    "doku": 22,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.68,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 270,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.35,
+     "derinlik": 0.81,
+     "yukseklik": 0.87
+    },
+    "taban": -0.01,
+    "malzeme": 11,
+    "doku": 11,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 172,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.35,
+     "derinlik": 0.79,
+     "yukseklik": 0.86
+    },
+    "taban": 0.0,
+    "malzeme": 10,
+    "doku": 10,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.09,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "levhalar": {
+  "id": "levhalar",
+  "ad": "Kariye içi, levhalar",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 1.14,
+     "yukseklik": 1.9
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 1.54,
+    "mb": 1.4,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 1.14,
+     "yukseklik": 1.9
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 1.54,
+    "mb": 0.28,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.24,
+     "derinlik": 1.14,
+     "yukseklik": 1.9
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 1.54,
+    "mb": 0.08,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "sepet-altin": {
+  "id": "sepet-altin",
+  "ad": "Kariye içi, sepet-altin",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 234,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.47,
+     "derinlik": 0.46,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.07,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 24,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.42,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.21,
+    "ters_ornek": [
+     [
+      -0.2,
+      0.0,
+      0.2
+     ],
+     [
+      -0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 18,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.36,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.1,
+      0.2,
+      0.2
+     ],
+     [
+      0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.2,
+      0.0,
+      0.2
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sepet-mavi": {
+  "id": "sepet-mavi",
+  "ad": "Kariye içi, sepet-mavi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 234,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.47,
+     "derinlik": 0.46,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.88,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 24,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.42,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      -0.2,
+      0.0,
+      0.2
+     ],
+     [
+      -0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.2
+     ],
+     [
+      0.2,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 18,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.36,
+     "yukseklik": 0.28
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.1,
+      0.2,
+      0.2
+     ],
+     [
+      0.1,
+      -0.1,
+      0.2
+     ],
+     [
+      -0.2,
+      0.0,
+      0.2
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "maket": {
+  "id": "maket",
+  "ad": "Kariye içi, maket",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 472,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.48,
+     "yukseklik": 0.37
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.65,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 72,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.48,
+     "yukseklik": 0.37
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.6,
+     "derinlik": 0.48,
+     "yukseklik": 0.37
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kandil": {
+  "id": "kandil",
+  "ad": "Kariye içi, kandil",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 70,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.1,
+     "derinlik": 0.12,
+     "yukseklik": 0.04
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 6.71,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 26,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.06,
+     "derinlik": 0.11,
+     "yukseklik": 0.03
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 12.14,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 22,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.06,
+     "derinlik": 0.1,
+     "yukseklik": 0.03
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 11.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.0
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sehpa": {
+  "id": "sehpa",
+  "ad": "Kariye içi, sehpa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 156,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 0.62,
+     "yukseklik": 0.85
+    },
+    "taban": -0.008,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.65,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 84,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 0.6,
+     "yukseklik": 0.85
+    },
+    "taban": -0.006,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 0.6,
+     "yukseklik": 0.05
+    },
+    "taban": 0.79,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "skiadion": {
+  "id": "skiadion",
+  "ad": "Kariye içi, skiadion",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 960,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.38,
+     "derinlik": 0.36,
+     "yukseklik": 0.4
+    },
+    "taban": -0.08,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.76,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 840,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.38,
+     "derinlik": 0.36,
+     "yukseklik": 0.4
+    },
+    "taban": -0.08,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.17,
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 828,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.38,
+     "derinlik": 0.36,
+     "yukseklik": 0.4
+    },
+    "taban": -0.08,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ip": {
+  "id": "ip",
+  "ad": "Kariye içi, ip",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.02,
+     "derinlik": 0.02,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.2,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.23,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.02,
+     "derinlik": 0.02,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.2,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.02,
+     "derinlik": 0.02,
+     "yukseklik": 1.0
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.2,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      0.0,
+      1.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     [
+      0.0,
+      -0.0,
+      1.0
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yukkova": {
+  "id": "yukkova",
+  "ad": "Kariye içi, yukkova",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 250,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.32,
+     "yukseklik": 0.62
+    },
+    "taban": -0.62,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.25,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.91,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      -0.0
+     ]
+    ],
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 72,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.32,
+     "yukseklik": 0.62
+    },
+    "taban": -0.62,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 3.31,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      0.0,
+      0.2,
+      -0.4
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.4
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.5
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.4
+     ],
+     [
+      0.1,
+      -0.0,
+      -0.4
+     ],
+     [
+      0.1,
+      0.0,
+      -0.4
+     ]
+    ],
+    "butce": 32000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 30,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.32,
+     "derinlik": 0.27,
+     "yukseklik": 0.28
+    },
+    "taban": -0.62,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 3.54,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.1,
+      -0.4
+     ],
+     [
+      0.1,
+      0.0,
+      -0.4
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.4
+     ],
+     [
+      0.0,
+      -0.1,
+      -0.4
+     ],
+     [
+      0.1,
+      -0.1,
+      -0.5
+     ],
+     [
+      0.1,
+      -0.1,
+      -0.5
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

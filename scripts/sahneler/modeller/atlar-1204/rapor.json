@@ -6,104 +6,94 @@
   "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
   "lod": {
    "yakin": {
-    "ucgen": 192,
+    "ucgen": 232,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
      "en": 10.42,
      "derinlik": 10.82,
-     "yukseklik": 3.07
+     "yukseklik": 3.97
     },
     "taban": 12.85,
     "malzeme": 2,
     "doku": 4,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 0.15,
+    "ters_yuz_yuzde": 0.09,
     "cakisan_yuzde": 0.0,
     "mb": 0.36,
     "ters_ornek": [
      [
-      -4.9,
-      -2.3,
-      13.0
+      -1.5,
+      -2.9,
+      16.8
      ],
      [
-      0.3,
-      -5.2,
-      12.9
-     ],
-     [
-      -0.8,
-      -5.4,
-      15.4
-     ],
-     [
-      1.3,
       5.2,
-      13.0
-     ],
-     [
-      1.7,
-      -5.3,
-      12.9
-     ],
-     [
-      -5.2,
-      1.4,
+      -1.7,
       15.5
+     ],
+     [
+      -3.4,
+      5.3,
+      15.3
+     ],
+     [
+      0.8,
+      -5.3,
+      15.2
+     ],
+     [
+      5.1,
+      -1.2,
+      15.2
      ]
     ],
     "butce": 60000,
     "butce_tamam": true
    },
    "orta": {
-    "ucgen": 168,
+    "ucgen": 208,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
      "en": 10.42,
      "derinlik": 10.82,
-     "yukseklik": 3.07
+     "yukseklik": 3.97
     },
     "taban": 12.85,
     "malzeme": 2,
     "doku": 2,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 0.15,
+    "ters_yuz_yuzde": 0.09,
     "cakisan_yuzde": 0.0,
-    "mb": 0.08,
+    "mb": 0.09,
     "ters_ornek": [
      [
-      -4.9,
-      -2.3,
-      13.0
+      -1.5,
+      -2.9,
+      16.8
      ],
      [
-      0.3,
-      -5.2,
-      12.9
-     ],
-     [
-      -0.8,
-      -5.4,
-      15.4
-     ],
-     [
-      1.3,
       5.2,
-      13.0
-     ],
-     [
-      1.7,
-      -5.3,
-      12.9
-     ],
-     [
-      -5.2,
-      1.4,
+      -1.7,
       15.5
+     ],
+     [
+      -3.4,
+      5.3,
+      15.3
+     ],
+     [
+      0.8,
+      -5.3,
+      15.2
+     ],
+     [
+      5.1,
+      -1.2,
+      15.2
      ]
     ],
     "butce": 30000,
@@ -735,62 +725,81 @@
   "kaynak": "Niketas Khoniates, De signis; Robert de Clari §81–82; düzenek temsilî",
   "lod": {
    "yakin": {
-    "ucgen": 2392,
+    "ucgen": 3136,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
      "en": 5.09,
      "derinlik": 2.73,
-     "yukseklik": 2.06
+     "yukseklik": 1.59
     },
     "taban": -0.038,
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 0.0,
-    "cakisan_yuzde": 0.12,
-    "mb": 1.05,
+    "ters_yuz_yuzde": 0.08,
+    "cakisan_yuzde": 0.64,
+    "mb": 1.09,
+    "ters_ornek": [
+     [
+      -2.0,
+      0.0,
+      0.7
+     ],
+     [
+      -2.0,
+      0.0,
+      0.6
+     ]
+    ],
     "butce": 60000,
     "butce_tamam": true
    },
    "orta": {
-    "ucgen": 615,
+    "ucgen": 723,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
      "en": 5.09,
      "derinlik": 2.64,
-     "yukseklik": 2.02
+     "yukseklik": 1.55
     },
     "taban": 0.003,
     "malzeme": 5,
     "doku": 5,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 0.0,
-    "cakisan_yuzde": 0.04,
-    "mb": 0.21,
+    "ters_yuz_yuzde": 0.04,
+    "cakisan_yuzde": 0.66,
+    "mb": 0.22,
+    "ters_ornek": [
+     [
+      -1.6,
+      -0.4,
+      0.6
+     ]
+    ],
     "butce": 30000,
     "butce_tamam": true
    },
    "uzak": {
-    "ucgen": 216,
+    "ucgen": 252,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
      "en": 5.09,
-     "derinlik": 2.0,
-     "yukseklik": 2.0
+     "derinlik": 2.13,
+     "yukseklik": 1.54
     },
     "taban": 0.02,
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 0.0,
-    "cakisan_yuzde": 0.33,
-    "mb": 0.06,
+    "cakisan_yuzde": 0.48,
+    "mb": 0.07,
     "butce": 12000,
     "butce_tamam": true
    }

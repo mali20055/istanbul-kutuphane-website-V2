@@ -34,7 +34,7 @@ def kusak(w, h, seed=7, tane=.014, zemin=LAC):
     c = _kar(c, e < .19, ALT); c = _kar(c, (e > .14) & (e < .185), KIR); p = np.abs(((X / (h * .11)) % 1) - .5) < .30; c = _kar(c, (e > .055) & (e < .115), LAC); c = _kar(c, (e > .062) & (e < .108) & p, AK); return _bitir(c, fu, fv, r, seed, .10)
 def _iri(X, Y, seed, renk, koyu, guc):
     """Prokonnesos levhası: geniş, eğik ve dalgalı kül rengi damarlar (aynalanınca baklava/kelebek deseni verir)."""
-    n = noise(seed, 2.8, 1, 14); k = noise(seed + 1, 2.0, 2, 60); q = .62 * Y + .85 * X + n * .30; b = np.sin(2 * np.pi * q) * .5 + .5; b2 = np.sin(2 * np.pi * (2.7 * q + k * .12)) * .5 + .5
+    n = noise(seed, 3.2, 1, 8); k = noise(seed + 1, 2.0, 2, 60); q = 1.15 * Y + .55 * X + n * .17 + k * .012; b = np.sin(2 * np.pi * q) * .5 + .5; b2 = np.sin(2 * np.pi * (2.7 * q + k * .12)) * .5 + .5
     m = np.clip((ss(b, .35, .95) * .55 + b2 ** 6 * .55 + ss(k, .8, 2.4) * .2) * guc, 0, 1)[..., None]; return rgb(renk) * (1 - m) + rgb(koyu) * m
 def _damar(X, Y, sik, seed, renk, koyu, guc, egri=.09, yon=.35):
     n = noise(seed, 2.4, 1, 26); b = np.sin(2 * np.pi * (sik * Y + yon * sik * X + n * egri * sik * 6)) * .5 + .5; i = ss(noise(seed + 1, 1.7, 3, 90, aniso=(.5, 1.6)), .3, 2.2); m = np.clip((b ** 2 * .6 + i * .6) * guc, 0, 1)[..., None]; return rgb(renk) * (1 - m) + rgb(koyu) * m
@@ -55,9 +55,9 @@ def ajur(w, h, hucre=.62, zemin='#5A4D40', tas='#DDD5C4', seed=31):
         px, py = q(x / w * n + ox), q(y / h * max(1, round(h / hucre)) + oy); ro, th = np.hypot(px, py), np.arctan2(py, px)
         m |= (np.abs(ro - .335) < .030) | ((ro < .27) & (np.cos(7 * th + sg * 9 * ro) > .10) & (ro > .06)) | (ro < .045); m |= (np.abs(ro - .43) < .05) & (np.cos(16 * th) > .15)
     e = m.astype(float); e = (e + np.roll(e, 1, 0) + np.roll(e, -1, 0) + np.roll(e, 1, 1) + np.roll(e, -1, 1)) / 5; c = rgb(zemin) * (1 - e)[..., None] + rgb(tas) * e[..., None]; return c * (1 + noise(seed, 1.8, 4, 200) * .04)[..., None], e * .02
-def bres(w, h, renk='#3F5A4A', acik='#A9B8A2', koyu='#1E2E28', oran=1., seed=41):
+def bres(w, h, renk='#3F5A4A', acik='#8FA592', koyu='#22342D', oran=1., seed=41):
     """Yeşil Teselya breşi: koyu yeşil hamurda açık ve kara parçalar."""
-    a = noise(seed, 1.3, 9, 60); b = noise(seed + 1, 1.3, 7, 50); l = noise(seed + 2, 2., 1, 16); c = np.ones((N, N, 3)) * rgb(renk); c = _kar(c, ss(b, .75, 1.05) * .75, koyu); c = _kar(c, ss(a, 1.15 / oran, 1.45 / oran) * .8, acik); return c * (1 + l * .06)[..., None], a * .0001
+    a = noise(seed, 1.2, 20, 150); b = noise(seed + 1, 1.2, 15, 120); l = noise(seed + 2, 2., 1, 16); c = np.ones((N, N, 3)) * rgb(renk); c = _kar(c, ss(b, .55, 1.5) * .6, koyu); c = _kar(c, ss(a, 1.0 / oran, 1.9 / oran) * .62, acik); return c * (1 + l * .09)[..., None], a * .0001
 def resim(w, h, dosya, seed=51, tane=.022):
     """PNG'den mozaik (altın zemin): alfa kanalı desen."""
     from PIL import Image
@@ -71,6 +71,7 @@ def doseme(w, h, blok=(2.0, 1.2), renk='#B4B3AE', koyu='#65717C', seed=61):
     x, y = _xy(w, h); ny = round(h / blok[1]); nx = round(w / blok[0]); v = y / h * ny; j = np.floor(v).astype(int) % ny; u = x / w * nx + (j % 2) * .5; i = np.floor(u).astype(int) % nx; r = np.random.default_rng(seed).random((ny, nx, 3))[j, i]
     A = _iri(x, y, seed, renk, koyu, .5); sh = (r[..., 0] * N).astype(int), (r[..., 1] * N).astype(int); yy, xx = np.indices((N, N)); c = A[(yy + sh[0]) % N, (xx + sh[1]) % N] * (.84 + .28 * r[..., 2])[..., None]
     fu, fv = u - np.floor(u), v - np.floor(v); d = np.minimum(np.minimum(fu, 1 - fu) * w / nx, np.minimum(fv, 1 - fv) * h / ny); g = 1 - ss(d, .006, .018); return c * (1 - .5 * g)[..., None] * (1 + noise(seed + 5, 2., 1, 40) * .04)[..., None], -g * .003
+tanim('ai-gumus-oyma', ajur, (1.24, 1.24), hucre=.25, zemin='#A19D92', tas='#DEDBD2', rough=.35)
 tanim('ai-gumus', D.metal, (1.5, 1.5), renk='#D2D0C8', leke='#9C9A94', guc=.35, rough=.3, metal_=.45)
 tanim('ai-doseme', doseme, (6, 6), rough=.3)
 if __name__ == '__main__':

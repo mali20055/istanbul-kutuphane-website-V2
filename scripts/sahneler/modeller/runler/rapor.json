@@ -1,0 +1,647 @@
+{
+ "yazi": {
+  "id": "yazi",
+  "ad": "Run yazısı, yazi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 22.0,
+     "yukseklik": 1.23
+    },
+    "taban": 12.29,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.1,
+    "ters_ornek": [
+     [
+      15.8,
+      -2.8,
+      12.3
+     ],
+     [
+      15.7,
+      10.1,
+      12.3
+     ],
+     [
+      15.6,
+      10.8,
+      12.3
+     ],
+     [
+      16.1,
+      10.5,
+      12.3
+     ],
+     [
+      15.8,
+      10.1,
+      12.3
+     ],
+     [
+      16.0,
+      0.2,
+      13.5
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 22.0,
+     "yukseklik": 1.23
+    },
+    "taban": 12.29,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.29,
+    "ters_ornek": [
+     [
+      15.8,
+      -2.8,
+      12.3
+     ],
+     [
+      15.7,
+      10.1,
+      12.3
+     ],
+     [
+      15.6,
+      10.8,
+      12.3
+     ],
+     [
+      16.1,
+      10.5,
+      12.3
+     ],
+     [
+      15.8,
+      10.1,
+      12.3
+     ],
+     [
+      16.0,
+      0.2,
+      13.5
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 22.0,
+     "yukseklik": 1.23
+    },
+    "taban": 12.29,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      15.8,
+      -2.8,
+      12.3
+     ],
+     [
+      15.7,
+      10.1,
+      12.3
+     ],
+     [
+      15.6,
+      10.8,
+      12.3
+     ],
+     [
+      16.1,
+      10.5,
+      12.3
+     ],
+     [
+      15.8,
+      10.1,
+      12.3
+     ],
+     [
+      16.0,
+      0.2,
+      13.5
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "balta": {
+  "id": "balta",
+  "ad": "Run yazısı, balta",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 200,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.46,
+     "derinlik": 0.21,
+     "yukseklik": 1.39
+    },
+    "taban": 12.295,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.5,
+    "cakisan_yuzde": 3.39,
+    "mb": 0.66,
+    "ters_ornek": [
+     [
+      16.4,
+      -1.1,
+      13.0
+     ],
+     [
+      16.5,
+      -1.1,
+      12.9
+     ],
+     [
+      16.4,
+      -1.1,
+      13.0
+     ],
+     [
+      16.4,
+      -1.1,
+      13.0
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 136,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.45,
+     "derinlik": 0.21,
+     "yukseklik": 1.39
+    },
+    "taban": 12.296,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.69,
+    "cakisan_yuzde": 4.41,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      16.5,
+      -1.1,
+      12.9
+     ],
+     [
+      16.2,
+      -0.9,
+      13.7
+     ],
+     [
+      16.4,
+      -1.1,
+      13.0
+     ],
+     [
+      16.4,
+      -1.1,
+      13.0
+     ],
+     [
+      16.2,
+      -0.9,
+      13.6
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.08,
+     "derinlik": 0.17,
+     "yukseklik": 0.24
+    },
+    "taban": 13.439,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 3.6,
+    "cakisan_yuzde": 6.65,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      16.3,
+      -0.9,
+      13.6
+     ],
+     [
+      16.3,
+      -1.0,
+      13.6
+     ],
+     [
+      16.3,
+      -1.0,
+      13.6
+     ],
+     [
+      16.2,
+      -0.9,
+      13.6
+     ],
+     [
+      16.3,
+      -1.0,
+      13.5
+     ],
+     [
+      16.3,
+      -1.0,
+      13.6
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "kalkan": {
+  "id": "kalkan",
+  "ad": "Run yazısı, kalkan",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 448,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.23,
+     "derinlik": 0.72,
+     "yukseklik": 0.69
+    },
+    "taban": 12.302,
+    "malzeme": 5,
+    "doku": 10,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 95.33,
+    "cakisan_yuzde": 0.02,
+    "mb": 1.16,
+    "ters_ornek": [
+     [
+      16.5,
+      -1.1,
+      12.6
+     ],
+     [
+      16.5,
+      -0.9,
+      12.4
+     ],
+     [
+      16.4,
+      -0.7,
+      12.7
+     ],
+     [
+      16.4,
+      -1.0,
+      12.7
+     ],
+     [
+      16.5,
+      -0.5,
+      12.6
+     ],
+     [
+      16.4,
+      -0.7,
+      12.6
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 448,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.23,
+     "derinlik": 0.72,
+     "yukseklik": 0.69
+    },
+    "taban": 12.302,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 95.33,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.24,
+    "ters_ornek": [
+     [
+      16.5,
+      -1.1,
+      12.6
+     ],
+     [
+      16.5,
+      -0.9,
+      12.4
+     ],
+     [
+      16.4,
+      -0.7,
+      12.7
+     ],
+     [
+      16.4,
+      -1.0,
+      12.7
+     ],
+     [
+      16.5,
+      -0.5,
+      12.6
+     ],
+     [
+      16.4,
+      -0.7,
+      12.6
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 448,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.23,
+     "derinlik": 0.72,
+     "yukseklik": 0.69
+    },
+    "taban": 12.302,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 95.33,
+    "cakisan_yuzde": 0.02,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      16.5,
+      -1.1,
+      12.6
+     ],
+     [
+      16.5,
+      -0.9,
+      12.4
+     ],
+     [
+      16.4,
+      -0.7,
+      12.7
+     ],
+     [
+      16.4,
+      -1.0,
+      12.7
+     ],
+     [
+      16.5,
+      -0.5,
+      12.6
+     ],
+     [
+      16.4,
+      -0.7,
+      12.6
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "bicak": {
+  "id": "bicak",
+  "ad": "Run yazısı, bicak",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 132,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.03,
+     "derinlik": 0.03,
+     "yukseklik": 0.21
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 2.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.49,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.02,
+     "derinlik": 0.02,
+     "yukseklik": 0.21
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.94,
+    "cakisan_yuzde": 0.79,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 42,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.02,
+     "derinlik": 0.02,
+     "yukseklik": 0.21
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.97,
+    "cakisan_yuzde": 0.92,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

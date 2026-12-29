@@ -1,0 +1,3586 @@
+{
+ "loca-uc2": {
+  "id": "loca-uc2",
+  "ad": "Seyir locası yan perdesi, öbür uç",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 76,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.1,
+     "derinlik": 4.6,
+     "yukseklik": 9.61
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.9,
+      7.0
+     ],
+     [
+      0.0,
+      1.0,
+      7.0
+     ],
+     [
+      0.0,
+      1.4,
+      7.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 76,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.1,
+     "derinlik": 4.6,
+     "yukseklik": 9.61
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.9,
+      7.0
+     ],
+     [
+      0.0,
+      1.0,
+      7.0
+     ],
+     [
+      0.0,
+      1.4,
+      7.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 76,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.1,
+     "derinlik": 4.6,
+     "yukseklik": 9.61
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.06,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.9,
+      7.0
+     ],
+     [
+      0.0,
+      1.0,
+      7.0
+     ],
+     [
+      0.0,
+      1.4,
+      7.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "denge": {
+  "id": "denge",
+  "ad": "Denge sırığı",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 94,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.33,
+     "derinlik": 0.11,
+     "yukseklik": 0.32
+    },
+    "taban": -0.32,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.33,
+     "derinlik": 0.13,
+     "yukseklik": 0.31
+    },
+    "taban": -0.32,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.2,
+     "derinlik": 0.04,
+     "yukseklik": 0.04
+    },
+    "taban": -0.12,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "nahil-b": {
+  "id": "nahil-b",
+  "ad": "Büyük nahıl, ağaç biçimli (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 13250,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.62,
+     "derinlik": 8.56,
+     "yukseklik": 9.79
+    },
+    "taban": 1.112,
+    "malzeme": 4,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.6,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.95,
+    "ters_ornek": [
+     [
+      -0.4,
+      1.0,
+      1.7
+     ],
+     [
+      -0.2,
+      -0.9,
+      6.7
+     ],
+     [
+      1.4,
+      -0.4,
+      3.4
+     ],
+     [
+      0.8,
+      0.1,
+      6.9
+     ],
+     [
+      -1.1,
+      -0.7,
+      4.8
+     ],
+     [
+      -0.6,
+      -1.5,
+      3.1
+     ]
+    ],
+    "butce": 26000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1466,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.62,
+     "derinlik": 8.58,
+     "yukseklik": 9.79
+    },
+    "taban": 1.112,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.7,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -0.3,
+      1.0,
+      1.7
+     ],
+     [
+      0.9,
+      -0.2,
+      6.2
+     ],
+     [
+      1.4,
+      -0.8,
+      3.0
+     ],
+     [
+      0.7,
+      0.7,
+      6.3
+     ],
+     [
+      -1.2,
+      0.7,
+      3.5
+     ],
+     [
+      0.9,
+      -0.1,
+      6.2
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 204,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.96,
+     "derinlik": 2.56,
+     "yukseklik": 9.55
+    },
+    "taban": 1.35,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 1800,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sarik": {
+  "id": "sarik",
+  "ad": "Büyük sarık (16. yy)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 168,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.35,
+     "yukseklik": 0.28
+    },
+    "taban": -0.129,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.1,
+      0.1,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 144,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.33,
+     "yukseklik": 0.28
+    },
+    "taban": -0.129,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.1,
+      0.1,
+      -0.0
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 102,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.34,
+     "yukseklik": 0.28
+    },
+    "taban": -0.129,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.2,
+      0.0
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sarik-y": {
+  "id": "sarik-y",
+  "ad": "Sarık, yeşil kavuklu",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 168,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.34,
+     "yukseklik": 0.28
+    },
+    "taban": -0.119,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.1,
+      -0.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 144,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.32,
+     "yukseklik": 0.28
+    },
+    "taban": -0.118,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.1,
+      0.0
+     ],
+     [
+      0.1,
+      -0.1,
+      -0.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 102,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.32,
+     "derinlik": 0.33,
+     "yukseklik": 0.28
+    },
+    "taban": -0.119,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.0,
+      0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.1,
+      0.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sarik-s": {
+  "id": "sarik-s",
+  "ad": "Sarık, küçük",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 414,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.31,
+     "derinlik": 0.31,
+     "yukseklik": 0.23
+    },
+    "taban": -0.105,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.0,
+      0.1,
+      -0.1
+     ],
+     [
+      0.1,
+      0.1,
+      0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 204,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.31,
+     "derinlik": 0.31,
+     "yukseklik": 0.23
+    },
+    "taban": -0.105,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.18,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      0.1,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.0,
+      -0.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.28,
+     "derinlik": 0.3,
+     "yukseklik": 0.23
+    },
+    "taban": -0.105,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.27,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.1,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.1,
+      0.1
+     ],
+     [
+      -0.1,
+      0.0,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "zurna": {
+  "id": "zurna",
+  "ad": "Sarık ve zurna",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 210,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.79,
+     "yukseklik": 0.47
+    },
+    "taban": -0.318,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.74,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.5,
+      -0.3
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.6,
+      -0.3
+     ],
+     [
+      -0.0,
+      -0.5,
+      -0.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 168,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 0.78,
+     "yukseklik": 0.45
+    },
+    "taban": -0.303,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.73,
+    "cakisan_yuzde": 0.05,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.5,
+      -0.3
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.6,
+      -0.3
+     ],
+     [
+      -0.1,
+      0.1,
+      -0.1
+     ],
+     [
+      0.1,
+      -0.1,
+      0.0
+     ],
+     [
+      0.0,
+      -0.6,
+      -0.3
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 102,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.34,
+     "yukseklik": 0.28
+    },
+    "taban": -0.129,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.2,
+      0.0
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "boru": {
+  "id": "boru",
+  "ad": "Sarık ve boru",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 222,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 1.46,
+     "yukseklik": 0.54
+    },
+    "taban": -0.146,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.4
+     ],
+     [
+      0.1,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.1,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 168,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.34,
+     "derinlik": 1.44,
+     "yukseklik": 0.52
+    },
+    "taban": -0.143,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.0,
+      -1.2,
+      0.3
+     ],
+     [
+      -0.1,
+      -1.2,
+      0.4
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 102,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.34,
+     "yukseklik": 0.28
+    },
+    "taban": -0.129,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.11,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.2,
+      0.0
+     ],
+     [
+      -0.1,
+      -0.1,
+      -0.1
+     ],
+     [
+      0.2,
+      0.0,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "nahil-a": {
+  "id": "nahil-a",
+  "ad": "Büyük nahıl, kat kat (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 14070,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.62,
+     "derinlik": 8.56,
+     "yukseklik": 8.42
+    },
+    "taban": 1.111,
+    "malzeme": 4,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.69,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.92,
+    "ters_ornek": [
+     [
+      -0.6,
+      -1.3,
+      3.1
+     ],
+     [
+      0.4,
+      -1.0,
+      6.7
+     ],
+     [
+      -1.3,
+      0.3,
+      4.9
+     ],
+     [
+      -1.3,
+      0.3,
+      5.0
+     ],
+     [
+      -0.7,
+      0.8,
+      6.5
+     ],
+     [
+      1.4,
+      0.6,
+      3.0
+     ]
+    ],
+    "butce": 26000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2808,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 6.62,
+     "derinlik": 8.58,
+     "yukseklik": 8.42
+    },
+    "taban": 1.111,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 3.29,
+    "cakisan_yuzde": 0.17,
+    "mb": 0.41,
+    "ters_ornek": [
+     [
+      0.8,
+      -1.1,
+      4.9
+     ],
+     [
+      -0.6,
+      1.3,
+      4.9
+     ],
+     [
+      -1.0,
+      -0.3,
+      6.6
+     ],
+     [
+      1.2,
+      0.8,
+      4.2
+     ],
+     [
+      -0.3,
+      1.1,
+      5.9
+     ],
+     [
+      0.2,
+      1.4,
+      4.1
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 742,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.54,
+     "derinlik": 2.2,
+     "yukseklik": 7.55
+    },
+    "taban": 1.21,
+    "malzeme": 4,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.78,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.4,
+      0.3,
+      6.3
+     ],
+     [
+      -0.5,
+      0.1,
+      4.2
+     ],
+     [
+      0.3,
+      -0.3,
+      4.5
+     ],
+     [
+      0.1,
+      -0.4,
+      5.1
+     ],
+     [
+      0.3,
+      -0.2,
+      5.0
+     ],
+     [
+      0.3,
+      -0.3,
+      5.0
+     ]
+    ],
+    "butce": 1800,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "maket-sedye": {
+  "id": "maket-sedye",
+  "ad": "Cami maketi sedyesi",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1640,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.0,
+     "derinlik": 9.8,
+     "yukseklik": 0.57
+    },
+    "taban": 1.075,
+    "malzeme": 3,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.86,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.53,
+    "ters_ornek": [
+     [
+      2.0,
+      -0.6,
+      1.2
+     ],
+     [
+      0.8,
+      -2.9,
+      1.2
+     ],
+     [
+      -0.2,
+      3.0,
+      1.3
+     ],
+     [
+      -2.0,
+      1.1,
+      1.4
+     ],
+     [
+      2.1,
+      1.6,
+      1.4
+     ],
+     [
+      2.0,
+      0.9,
+      1.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 336,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.0,
+     "derinlik": 9.8,
+     "yukseklik": 0.49
+    },
+    "taban": 1.14,
+    "malzeme": 3,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.64,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.8,
+      -2.9,
+      1.3
+     ],
+     [
+      -0.2,
+      3.0,
+      1.3
+     ],
+     [
+      -2.1,
+      1.1,
+      1.4
+     ],
+     [
+      2.1,
+      0.9,
+      1.3
+     ],
+     [
+      -0.0,
+      3.0,
+      1.2
+     ],
+     [
+      -0.5,
+      -3.0,
+      1.4
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 256,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.0,
+     "derinlik": 5.9,
+     "yukseklik": 0.49
+    },
+    "taban": 1.14,
+    "malzeme": 3,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.37,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      -2.1,
+      1.4,
+      1.2
+     ],
+     [
+      -2.0,
+      -1.8,
+      1.2
+     ],
+     [
+      -1.9,
+      3.0,
+      1.3
+     ],
+     [
+      2.1,
+      -1.7,
+      1.4
+     ],
+     [
+      2.0,
+      -1.2,
+      1.5
+     ],
+     [
+      1.8,
+      2.9,
+      1.3
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hamam": {
+  "id": "hamam",
+  "ad": "Tekerlekli hamam (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 5208,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.44,
+     "derinlik": 8.15,
+     "yukseklik": 5.34
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.79,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.04,
+    "ters_ornek": [
+     [
+      2.2,
+      2.1,
+      0.8
+     ],
+     [
+      2.1,
+      1.5,
+      1.0
+     ],
+     [
+      -2.1,
+      2.1,
+      0.7
+     ],
+     [
+      -2.1,
+      1.7,
+      1.0
+     ],
+     [
+      -2.1,
+      1.7,
+      1.0
+     ],
+     [
+      2.1,
+      1.1,
+      0.5
+     ]
+    ],
+    "butce": 16000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1834,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.44,
+     "derinlik": 8.12,
+     "yukseklik": 5.32
+    },
+    "taban": 0.025,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.71,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.46,
+    "ters_ornek": [
+     [
+      2.2,
+      2.1,
+      0.8
+     ],
+     [
+      2.1,
+      1.5,
+      1.0
+     ],
+     [
+      -2.1,
+      2.1,
+      0.8
+     ],
+     [
+      -2.1,
+      1.7,
+      1.0
+     ],
+     [
+      2.1,
+      1.1,
+      0.5
+     ],
+     [
+      -2.0,
+      2.4,
+      0.7
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1062,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.36,
+     "derinlik": 4.84,
+     "yukseklik": 5.27
+    },
+    "taban": 0.07,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.64,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.19,
+    "ters_ornek": [
+     [
+      2.1,
+      2.0,
+      0.8
+     ],
+     [
+      2.1,
+      1.2,
+      0.6
+     ],
+     [
+      -2.1,
+      -1.5,
+      1.0
+     ],
+     [
+      2.1,
+      -1.2,
+      0.5
+     ],
+     [
+      0.8,
+      1.0,
+      4.1
+     ],
+     [
+      -2.2,
+      -1.4,
+      1.0
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "camci": {
+  "id": "camci",
+  "ad": "Camcı arabası (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 6833,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.34,
+     "derinlik": 8.65,
+     "yukseklik": 3.75
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 4.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.13,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.6,
+      1.7
+     ],
+     [
+      -1.5,
+      2.3,
+      0.9
+     ],
+     [
+      -0.8,
+      0.9,
+      1.6
+     ],
+     [
+      -1.3,
+      -1.3,
+      3.3
+     ],
+     [
+      -1.2,
+      -2.3,
+      3.3
+     ],
+     [
+      -1.5,
+      2.1,
+      1.0
+     ]
+    ],
+    "butce": 18000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4635,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.34,
+     "derinlik": 8.62,
+     "yukseklik": 3.71
+    },
+    "taban": 0.025,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.05,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.5,
+      1.6
+     ],
+     [
+      1.3,
+      -0.9,
+      2.2
+     ],
+     [
+      -1.5,
+      2.3,
+      0.9
+     ],
+     [
+      -0.8,
+      0.9,
+      1.7
+     ],
+     [
+      -1.3,
+      -1.3,
+      3.3
+     ],
+     [
+      -1.3,
+      -2.3,
+      3.3
+     ]
+    ],
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 3179,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.26,
+     "derinlik": 5.57,
+     "yukseklik": 3.64
+    },
+    "taban": 0.07,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.8,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.36,
+    "ters_ornek": [
+     [
+      0.8,
+      -1.3,
+      3.4
+     ],
+     [
+      0.0,
+      -2.0,
+      3.7
+     ],
+     [
+      1.0,
+      -1.2,
+      3.4
+     ],
+     [
+      -1.6,
+      -1.7,
+      1.0
+     ],
+     [
+      0.9,
+      1.1,
+      1.6
+     ],
+     [
+      -0.9,
+      1.1,
+      1.8
+     ]
+    ],
+    "butce": 3500,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "loca-a": {
+  "id": "loca-a",
+  "ad": "Seyir locası modülü a (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1462,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.56,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.84,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      1.0,
+      -0.1,
+      4.5
+     ],
+     [
+      -0.4,
+      -0.1,
+      7.7
+     ],
+     [
+      0.4,
+      -0.1,
+      7.1
+     ],
+     [
+      -0.7,
+      4.3,
+      10.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 544,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.57,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 524,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.55,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "loca-b": {
+  "id": "loca-b",
+  "ad": "Seyir locası modülü b (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1462,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.56,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.84,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      1.0,
+      -0.1,
+      4.5
+     ],
+     [
+      -0.4,
+      -0.1,
+      7.7
+     ],
+     [
+      0.4,
+      -0.1,
+      7.1
+     ],
+     [
+      -0.7,
+      4.3,
+      10.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 544,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.58,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 524,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.57,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      0.6,
+      -0.1,
+      5.0
+     ],
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "loca-c": {
+  "id": "loca-c",
+  "ad": "Seyir locası modülü c (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1462,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 1.64,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.84,
+    "ters_ornek": [
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      1.0,
+      -0.1,
+      4.5
+     ],
+     [
+      -0.4,
+      -0.1,
+      7.7
+     ],
+     [
+      0.4,
+      -0.1,
+      7.1
+     ],
+     [
+      -0.7,
+      4.3,
+      10.5
+     ],
+     [
+      -2.0,
+      0.8,
+      10.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 544,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.62,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.37,
+    "ters_ornek": [
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ],
+     [
+      0.4,
+      0.0,
+      7.1
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 524,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 4.0,
+     "derinlik": 5.9,
+     "yukseklik": 10.6
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.61,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.15,
+    "ters_ornek": [
+     [
+      -1.3,
+      0.0,
+      4.7
+     ],
+     [
+      -2.0,
+      0.3,
+      10.0
+     ],
+     [
+      0.9,
+      -0.0,
+      4.5
+     ],
+     [
+      1.5,
+      0.0,
+      1.2
+     ],
+     [
+      -0.4,
+      -0.0,
+      7.7
+     ],
+     [
+      0.4,
+      0.0,
+      7.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "loca-uc": {
+  "id": "loca-uc",
+  "ad": "Seyir locası yan perdesi",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 284,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.07,
+     "derinlik": 4.63,
+     "yukseklik": 9.64
+    },
+    "taban": -0.03,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.66,
+    "ters_ornek": [
+     [
+      1.0,
+      0.2,
+      4.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 284,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.07,
+     "derinlik": 4.63,
+     "yukseklik": 9.64
+    },
+    "taban": -0.03,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "ters_ornek": [
+     [
+      1.0,
+      0.2,
+      4.1
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 268,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.05,
+     "derinlik": 4.6,
+     "yukseklik": 9.61
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.1,
+      0.8,
+      7.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sahnisin": {
+  "id": "sahnisin",
+  "ad": "Şahnişin (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 2903,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.32,
+     "derinlik": 7.84,
+     "yukseklik": 14.54
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 22,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 9.76,
+    "cakisan_yuzde": 0.0,
+    "mb": 3.16,
+    "ters_ornek": [
+     [
+      -3.0,
+      -1.2,
+      1.2
+     ],
+     [
+      0.4,
+      -0.0,
+      8.2
+     ],
+     [
+      3.0,
+      -1.7,
+      3.2
+     ],
+     [
+      -1.8,
+      -0.0,
+      8.6
+     ],
+     [
+      -3.0,
+      -3.6,
+      0.9
+     ],
+     [
+      -3.0,
+      -3.0,
+      0.6
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1059,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.3,
+     "derinlik": 7.8,
+     "yukseklik": 14.54
+    },
+    "taban": 0.0,
+    "malzeme": 11,
+    "doku": 11,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 9.85,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      -3.0,
+      -1.3,
+      1.2
+     ],
+     [
+      0.4,
+      -0.0,
+      8.2
+     ],
+     [
+      3.0,
+      -1.7,
+      3.2
+     ],
+     [
+      -3.0,
+      -0.0,
+      2.3
+     ],
+     [
+      -1.8,
+      -0.0,
+      8.6
+     ],
+     [
+      -3.0,
+      -3.7,
+      0.9
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 555,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.2,
+     "derinlik": 7.7,
+     "yukseklik": 14.54
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 10.09,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.2,
+    "ters_ornek": [
+     [
+      -3.0,
+      -1.3,
+      1.1
+     ],
+     [
+      0.4,
+      -0.0,
+      8.2
+     ],
+     [
+      3.0,
+      -1.8,
+      3.1
+     ],
+     [
+      -3.0,
+      -0.1,
+      2.3
+     ],
+     [
+      -1.8,
+      -0.0,
+      8.6
+     ],
+     [
+      -3.0,
+      -3.7,
+      0.8
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ip": {
+  "id": "ip",
+  "ad": "Cambaz ipi",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 698,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 35.61,
+     "derinlik": 7.59,
+     "yukseklik": 9.67
+    },
+    "taban": -0.221,
+    "malzeme": 3,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 3.04,
+    "cakisan_yuzde": 0.43,
+    "mb": 0.43,
+    "ters_ornek": [
+     [
+      9.4,
+      0.1,
+      8.9
+     ],
+     [
+      10.2,
+      0.0,
+      8.6
+     ],
+     [
+      10.0,
+      0.0,
+      8.9
+     ],
+     [
+      10.3,
+      0.0,
+      9.0
+     ],
+     [
+      9.7,
+      0.1,
+      8.8
+     ],
+     [
+      10.2,
+      0.0,
+      9.0
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 586,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 35.58,
+     "derinlik": 7.57,
+     "yukseklik": 9.67
+    },
+    "taban": -0.219,
+    "malzeme": 3,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 2.21,
+    "cakisan_yuzde": 0.44,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      9.4,
+      0.1,
+      8.9
+     ],
+     [
+      10.0,
+      0.0,
+      8.9
+     ],
+     [
+      10.3,
+      0.0,
+      9.0
+     ],
+     [
+      9.7,
+      0.1,
+      8.8
+     ],
+     [
+      10.2,
+      0.0,
+      9.0
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 26,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 21.3,
+     "derinlik": 0.8,
+     "yukseklik": 2.48
+    },
+    "taban": 6.72,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 23.38,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      10.3,
+      0.0,
+      8.8
+     ],
+     [
+      -10.0,
+      0.0,
+      9.0
+     ],
+     [
+      -9.5,
+      0.1,
+      9.0
+     ],
+     [
+      -10.4,
+      0.0,
+      8.8
+     ],
+     [
+      9.9,
+      0.0,
+      9.0
+     ],
+     [
+      10.0,
+      0.0,
+      9.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "cami-maket": {
+  "id": "cami-maket",
+  "ad": "Cami maketi (1582)",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 9733,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.5,
+     "derinlik": 5.29,
+     "yukseklik": 3.27
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.95,
+    "ters_ornek": [
+     [
+      -1.0,
+      0.9,
+      1.5
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2590,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.5,
+     "derinlik": 5.3,
+     "yukseklik": 3.27
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.26,
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1926,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 3.5,
+     "derinlik": 5.25,
+     "yukseklik": 3.27
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.19,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "golgelik": {
+  "id": "golgelik",
+  "ad": "Çizgili gölgelik",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1568,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.52,
+     "derinlik": 6.02,
+     "yukseklik": 3.16
+    },
+    "taban": -0.006,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 5.03,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "ters_ornek": [
+     [
+      0.8,
+      2.0,
+      2.5
+     ],
+     [
+      -0.8,
+      -2.0,
+      2.6
+     ],
+     [
+      0.8,
+      1.2,
+      3.0
+     ],
+     [
+      0.7,
+      2.0,
+      2.3
+     ],
+     [
+      -2.5,
+      0.1,
+      3.1
+     ],
+     [
+      -0.8,
+      -2.0,
+      2.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 384,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 7.52,
+     "derinlik": 6.02,
+     "yukseklik": 3.16
+    },
+    "taban": -0.006,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 5.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.8,
+      2.0,
+      2.5
+     ],
+     [
+      -0.8,
+      -2.0,
+      2.6
+     ],
+     [
+      0.8,
+      1.2,
+      3.0
+     ],
+     [
+      0.7,
+      2.0,
+      2.3
+     ],
+     [
+      -2.5,
+      0.1,
+      3.1
+     ],
+     [
+      -0.8,
+      -2.0,
+      2.3
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 288,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 5.04,
+     "derinlik": 4.04,
+     "yukseklik": 0.95
+    },
+    "taban": 2.2,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.5,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      1.6,
+      1.3,
+      2.9
+     ],
+     [
+      -2.3,
+      0.2,
+      3.1
+     ],
+     [
+      2.3,
+      2.0,
+      2.4
+     ],
+     [
+      -0.8,
+      -2.0,
+      2.4
+     ],
+     [
+      -2.5,
+      -1.1,
+      2.4
+     ],
+     [
+      1.9,
+      -2.0,
+      2.6
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "nahil-el": {
+  "id": "nahil-el",
+  "ad": "Elde taşınan nahıl",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1867,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.53,
+     "derinlik": 0.5,
+     "yukseklik": 2.3
+    },
+    "taban": -0.45,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.27,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 112,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.4,
+     "derinlik": 0.4,
+     "yukseklik": 2.2
+    },
+    "taban": -0.45,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 54,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.29,
+     "yukseklik": 1.33
+    },
+    "taban": 0.42,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "mucevveze": {
+  "id": "mucevveze",
+  "ad": "Mücevveze",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 272,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.33,
+     "yukseklik": 0.5
+    },
+    "taban": -0.12,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 88,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.33,
+     "yukseklik": 0.5
+    },
+    "taban": -0.12,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 66,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.33,
+     "derinlik": 0.29,
+     "yukseklik": 0.5
+    },
+    "taban": -0.12,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      -0.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "nakkare": {
+  "id": "nakkare",
+  "ad": "Nakkare",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 264,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.59,
+     "derinlik": 0.29,
+     "yukseklik": 0.17
+    },
+    "taban": -0.23,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.28,
+    "cakisan_yuzde": 0.19,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      -0.2,
+      -0.4,
+      -0.1
+     ],
+     [
+      0.2,
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.3,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.3,
+      -0.1
+     ],
+     [
+      -0.2,
+      -0.2,
+      -0.1
+     ],
+     [
+      0.2,
+      -0.4,
+      -0.1
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 80,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.57,
+     "derinlik": 0.27,
+     "yukseklik": 0.17
+    },
+    "taban": -0.23,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.66,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.4,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.4,
+      -0.1
+     ],
+     [
+      0.3,
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.0,
+      -0.2,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.3,
+      -0.1
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 60,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.57,
+     "derinlik": 0.24,
+     "yukseklik": 0.17
+    },
+    "taban": -0.23,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.41,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.2,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.4,
+      -0.1
+     ],
+     [
+      0.0,
+      -0.3,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.2,
+      -0.1
+     ],
+     [
+      -0.3,
+      -0.3,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tabla": {
+  "id": "tabla",
+  "ad": "Şeker tablası",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 1582,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.84,
+     "derinlik": 0.82,
+     "yukseklik": 0.38
+    },
+    "taban": 0.02,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.24,
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 128,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.84,
+     "derinlik": 0.84,
+     "yukseklik": 0.36
+    },
+    "taban": 0.02,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 42,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.84,
+     "derinlik": 0.73,
+     "yukseklik": 0.07
+    },
+    "taban": 0.02,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.04,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.2,
+      -0.3,
+      0.0
+     ],
+     [
+      0.2,
+      -0.2,
+      0.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "ayna": {
+  "id": "ayna",
+  "ad": "Sırıkta ayna",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 174,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.8,
+     "derinlik": 0.1,
+     "yukseklik": 2.88
+    },
+    "taban": -0.9,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.16,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      1.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      1.7
+     ],
+     [
+      0.1,
+      0.0,
+      1.6
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 52,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.73,
+     "derinlik": 0.1,
+     "yukseklik": 2.84
+    },
+    "taban": -0.9,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.21,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      0.3,
+      -0.0,
+      1.6
+     ],
+     [
+      -0.1,
+      -0.0,
+      1.8
+     ],
+     [
+      0.0,
+      0.0,
+      1.5
+     ],
+     [
+      0.1,
+      -0.0,
+      1.6
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.73,
+     "derinlik": 0.1,
+     "yukseklik": 0.84
+    },
+    "taban": 1.1,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.24,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      1.7
+     ],
+     [
+      0.0,
+      0.0,
+      1.8
+     ],
+     [
+      -0.2,
+      0.0,
+      1.7
+     ],
+     [
+      -0.0,
+      0.0,
+      1.7
+     ],
+     [
+      0.0,
+      0.0,
+      1.6
+     ],
+     [
+      0.0,
+      0.0,
+      1.7
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kus": {
+  "id": "kus",
+  "ad": "Sırıkta kuş",
+  "guven": null,
+  "kaynak": "Sûrnâme-i Hümâyun ve Şehinşahnâme minyatürleri; Demirbaş 2021",
+  "lod": {
+   "yakin": {
+    "ucgen": 119,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 1.38,
+     "yukseklik": 2.82
+    },
+    "taban": -0.9,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 26.87,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.7,
+      1.4
+     ],
+     [
+      0.0,
+      0.7,
+      1.4
+     ],
+     [
+      -0.2,
+      0.0,
+      1.5
+     ],
+     [
+      -0.4,
+      0.2,
+      1.7
+     ],
+     [
+      0.3,
+      0.2,
+      1.6
+     ],
+     [
+      -0.0,
+      0.7,
+      1.4
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 67,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 1.38,
+     "yukseklik": 2.82
+    },
+    "taban": -0.9,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 27.91,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.0,
+      0.7,
+      1.4
+     ],
+     [
+      0.0,
+      0.7,
+      1.4
+     ],
+     [
+      -0.2,
+      0.0,
+      1.5
+     ],
+     [
+      -0.4,
+      0.2,
+      1.7
+     ],
+     [
+      0.3,
+      0.2,
+      1.6
+     ],
+     [
+      -0.0,
+      0.7,
+      1.4
+     ]
+    ],
+    "butce": 7000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 7,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.1,
+     "derinlik": 1.02,
+     "yukseklik": 0.52
+    },
+    "taban": 1.4,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 59.33,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.7,
+      1.5
+     ],
+     [
+      -0.4,
+      0.2,
+      1.7
+     ],
+     [
+      -0.4,
+      0.2,
+      1.7
+     ],
+     [
+      0.1,
+      0.7,
+      1.5
+     ],
+     [
+      0.0,
+      0.8,
+      1.4
+     ],
+     [
+      -0.4,
+      0.1,
+      1.8
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

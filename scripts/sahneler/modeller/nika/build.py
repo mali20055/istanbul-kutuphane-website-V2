@@ -23,16 +23,18 @@ def merdiven(m):
         for (y0, z0), (y1, z1) in zip(P[1:], P[2:]): m.poly([(a, y0, z0), (a, y1, z1), (b, y1, z1), (b, y0, z0)], 'tas')
 
 def nekra(m):
-    """Podyumdaki kemerli geçit: 5,2 m enli taş alın, 3,2 m'lik kemer, içi karanlık tonoz."""
-    temel(m); W = 2.6; Y = -1.0
+    """Podyumun önüne taşan kemerli geçit: 5,2 m enli taş alın, 3 m'lik kemer, içi karanlık. Dip, podyum yüzünün (y = 0) önünde biter."""
+    temel(m); W = 2.6; Y = -2.4; D = 2.6; DIP = -.35
     m.duvar((-W, Y), (W, Y), 0, 4.5, 'levha', [Op(W, 0, 3.0, 3.5, 'kemer', derin=1.0, dolgu=None, cerceve=('tas', .3, .06))], kalin=1.0)
-    for s in (-1, 1): p, q = ((W, Y), (W, 5)) if s > 0 else ((-W, 5), (-W, Y)); m.duvar(p, q, 0, 4.5, 'levha')
-    m.poly([(-W, Y, 4.5), (W, Y, 4.5), (W, 5, 4.5), (-W, 5, 4.5)], 'dosem')
-    if m.lod < 2: m.silme([(-W, 5), (-W, Y), (W, Y), (W, 5)], 4.1, [(0, 0), (.05, .04), (.18, .22), (.18, .4), (0, .41)], 'tas', kapali=False)
-    # tonoz içi: iki yan, tavan, dip
-    y0, y1 = 0., 4.6; R = 1.5; k = 8; K = [(-R, 0)] + [(-R * cos(pi * i / k), 2.0 + R * sin(pi * i / k)) for i in range(k + 1)] + [(R, 0)]
-    for (x0, z0), (x1, z1) in zip(K, K[1:]): m.poly([(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)][::-1], 'siva')
+    for p, q in (((W, Y), (W, D)), ((W, D), (-W, D)), ((-W, D), (-W, Y))): m.duvar(p, q, 0, 4.5, 'levha')
+    m.poly([(-W, Y, 4.5), (W, Y, 4.5), (W, D, 4.5), (-W, D, 4.5)], 'dosem')
+    if m.lod < 2: m.silme([(-W, D), (-W, Y), (W, Y), (W, D)], 4.1, [(0, 0), (.05, .04), (.18, .22), (.18, .4), (0, .41)], 'tas', kapali=False)
+    # tonoz içi: iki yan, tavan, karanlık dip
+    y0, y1 = Y + 1., DIP; R = 1.5; k = 8; K = [(-R, 0)] + [(-R * cos(pi * i / k), 2.0 + R * sin(pi * i / k)) for i in range(k + 1)] + [(R, 0)]
+    for (x0, z0), (x1, z1) in zip(K, K[1:]): m.poly([(x0, y0, z0), (x1, y0, z1), (x1, y1, z1), (x0, y1, z0)][::-1], 'karanlik' if z1 > 2.6 or z0 > 2.6 else 'siva')
     m.poly([(x, y1, z) for x, z in K], 'karanlik'); m.poly([(x, y1, z) for x, z in K][::-1], 'karanlik')
+    # içeri doğru açılmış iki ahşap kanat
+    for s in (-1, 1): m.box(s * 1.42 - .05, y0 + .02, 0, s * 1.42 + .05, y1 - .02, 2.6, 'tahta2')
 
 def kilise(m):
     """Yanan bazilika, uzun yanı -Y'ye bakar: dış neflerin çatısı yer yer çökmüş, orta nefin çatısından yalnız kömürleşmiş makaslar kalmış."""
@@ -85,11 +87,32 @@ def kursu(m):
     """Loca kürsüsü: mor örtülü, iki basamaklı."""
     temel(m); m.box(-1.5, -.9, 0, 1.5, .9, .55, 'mor'); m.box(-1.1, -1.25, 0, 1.1, -.9, .28, 'mor'); m.box(-1.52, -.92, .47, 1.52, -.88, .55, 'yaldiz', alt=True)
 
+def kalkan(zemin):
+    def k(m):
+        """Geç Roma oval kalkanı (1,15 × 0,85 m, hafif bombeli): boyalı zemin, açık halka, tunç göbek ve kenar. Orijin tutamak."""
+        temel(m); m.over.update({'zemin': ('ahsap-boyali', dict(renk=zemin)), 'halka': ('ahsap-boyali', dict(renk='#C7A765')), 'gobek': ('tunc', dict(renk='#9A7A44'))})
+        n = (20, 12, 8)[m.lod]; H = [(0., 'gobek'), (.17, 'zemin'), (.52, 'halka'), (.66, 'zemin'), (.93, 'gobek'), (1., None)]; dz = lambda q: -.10 * (1 - q * q) - (.05 if q < .1 else 0)
+        P = lambda q, i: (.425 * q * cos(2 * pi * i / n), dz(q) - .05, .575 * q * sin(2 * pi * i / n))
+        for (a, mat), (b, _) in zip(H, H[1:]):
+            for i in range(n):
+                q = [P(a, i), P(a, i + 1), P(b, i + 1), P(b, i)] if a else [P(0, 0), P(b, i + 1), P(b, i)]; m.poly(q[::-1], mat)
+        for i in range(n):
+            if i % (n // 4) == 0 and m.lod < 2:                              # göbekten açılan dört ışın
+                a = 2 * pi * (i + n / 8) / n; e = .10; U = lambda q, t: (.425 * q * cos(a + t), dz(q) - .058, .575 * q * sin(a + t)); m.poly([U(.18, -e * 1.6), U(.51, -.02), U(.51, .02), U(.18, e * 1.6)], 'halka')
+        m.poly([P(1, i) for i in range(n)][::-1], 'tahta2') if False else m.poly([(x, -.045, z) for x, _, z in (P(1, i) for i in range(n))][::-1], 'tahta2')
+    return k
+def ortu(m):
+    """Loca korkuluğundan sarkan mor örtü, altın şeritli."""
+    temel(m); m.box(-2.3, -.03, 0, 2.3, .03, 1.15, 'mor', alt=True)
+    for z0, z1 in ((.06, .16), (.95, 1.05)): m.box(-2.3, -.045, z0, 2.3, -.031, z1, 'yaldiz', alt=True)
+    for x in (-1.5, 0, 1.5): m.poly([(x, -.046, .32), (x + .24, -.046, .55), (x, -.046, .78), (x - .24, -.046, .55)], 'yaldiz')
+
 K = 'Prokopios, Savaşlar 1.24'
 MODELLER = [
     dict(id='merdiven', ad='Podyumdan piste inen basamak', kur=merdiven, gorus={'a': ((-6, -10, 4), (0, -2, 1), 40)}), dict(id='nekra', ad='Nekra kapısı (temsilî)', kur=nekra, gorus={'a': ((-5, -10, 2), (0, 0, 2), 40)}),
     dict(id='kilise', ad='Yanan eski Ayasofya, 532', kur=kilise, gorus={'a': ((-30, -130, 20), (0, 0, 14), 40)}), dict(id='barikat', ad='Sıralardan barikat', kur=barikat, gorus={'a': ((-5, -7, 2.4), (0, 0, .7), 40)}),
-    dict(id='sira', ad='Devrik sıra', kur=sira, gorus={'a': ((-3, -4, 2), (0, 0, .2), 40)}), dict(id='kursu', ad='Loca kürsüsü', kur=kursu, gorus={'a': ((-3, -5, 2), (0, 0, .2), 40)}),
+    dict(id='sira', ad='Devrik sıra', kur=sira, gorus={'a': ((-3, -4, 2), (0, 0, .2), 40)}), dict(id='kalkan-a', ad='Oval kalkan, kızıl', kur=kalkan('#7A2A20'), gorus={'a': ((-.8, -2, .4), (0, 0, 0), 36)}), dict(id='kalkan-b', ad='Oval kalkan, yeşil', kur=kalkan('#2F5148'), gorus={'a': ((-.8, -2, .4), (0, 0, 0), 36)}), dict(id='ortu', ad='Loca örtüsü', kur=ortu, gorus={'a': ((-1.5, -5, 1), (0, 0, .5), 40)}),
+    dict(id='kursu', ad='Loca kürsüsü', kur=kursu, gorus={'a': ((-3, -5, 2), (0, 0, .2), 40)}),
 ]
 for q in MODELLER: q.setdefault('butce', (30000, 12000, 6000)); q.setdefault('kaynak', K)
 if __name__ == '__main__': uret(__file__, MODELLER)

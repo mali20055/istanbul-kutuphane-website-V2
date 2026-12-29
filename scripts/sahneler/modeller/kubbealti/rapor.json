@@ -1,0 +1,1946 @@
+{
+ "divan": {
+  "id": "divan",
+  "ad": "Kubbealtı, divan odası",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 10245,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 10.46,
+     "derinlik": 12.12,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 18,
+    "doku": 36,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 97.4,
+    "cakisan_yuzde": 0.0,
+    "mb": 4.3,
+    "ters_ornek": [
+     [
+      4.6,
+      1.2,
+      7.2
+     ],
+     [
+      4.6,
+      -2.1,
+      6.4
+     ],
+     [
+      -0.2,
+      4.6,
+      1.4
+     ],
+     [
+      -2.4,
+      -4.6,
+      5.9
+     ],
+     [
+      4.3,
+      -0.8,
+      9.1
+     ],
+     [
+      -0.1,
+      4.6,
+      6.3
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 3096,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 10.16,
+     "derinlik": 12.12,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 13,
+    "doku": 13,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 97.43,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.92,
+    "ters_ornek": [
+     [
+      4.6,
+      1.0,
+      7.2
+     ],
+     [
+      4.6,
+      -2.2,
+      6.3
+     ],
+     [
+      -0.0,
+      4.6,
+      1.4
+     ],
+     [
+      -2.4,
+      -4.6,
+      5.9
+     ],
+     [
+      4.3,
+      -0.8,
+      8.8
+     ],
+     [
+      0.0,
+      4.6,
+      6.3
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 2395,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 10.16,
+     "derinlik": 12.12,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 13,
+    "doku": 13,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 97.51,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.41,
+    "ters_ornek": [
+     [
+      4.6,
+      1.0,
+      7.2
+     ],
+     [
+      4.6,
+      -2.2,
+      6.3
+     ],
+     [
+      -0.0,
+      4.6,
+      1.4
+     ],
+     [
+      -2.4,
+      -4.6,
+      5.9
+     ],
+     [
+      4.3,
+      -0.9,
+      8.3
+     ],
+     [
+      0.0,
+      4.6,
+      6.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "katip": {
+  "id": "katip",
+  "ad": "Kubbealtı, kâtipler odası",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 12918,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.35,
+     "derinlik": 10.52,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 24,
+    "doku": 48,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 97.17,
+    "cakisan_yuzde": 0.02,
+    "mb": 4.05,
+    "ters_ornek": [
+     [
+      14.7,
+      2.0,
+      7.4
+     ],
+     [
+      14.7,
+      -2.0,
+      6.5
+     ],
+     [
+      13.6,
+      4.8,
+      2.3
+     ],
+     [
+      8.0,
+      -4.6,
+      5.8
+     ],
+     [
+      13.7,
+      -1.2,
+      9.8
+     ],
+     [
+      9.3,
+      4.6,
+      6.2
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 6430,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.23,
+     "derinlik": 10.5,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 18,
+    "doku": 18,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 96.47,
+    "cakisan_yuzde": 0.0,
+    "mb": 1.09,
+    "ters_ornek": [
+     [
+      14.5,
+      1.7,
+      7.4
+     ],
+     [
+      14.7,
+      -2.0,
+      6.5
+     ],
+     [
+      13.0,
+      4.6,
+      2.2
+     ],
+     [
+      7.9,
+      -4.6,
+      5.8
+     ],
+     [
+      13.6,
+      -1.1,
+      9.9
+     ],
+     [
+      9.2,
+      4.6,
+      6.2
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 1782,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 9.23,
+     "derinlik": 10.5,
+     "yukseklik": 11.17
+    },
+    "taban": 0.0,
+    "malzeme": 12,
+    "doku": 12,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 96.72,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.3,
+    "ters_ornek": [
+     [
+      14.5,
+      1.7,
+      7.4
+     ],
+     [
+      14.7,
+      -2.0,
+      6.5
+     ],
+     [
+      13.0,
+      4.6,
+      2.2
+     ],
+     [
+      7.9,
+      -4.6,
+      5.8
+     ],
+     [
+      13.6,
+      -1.2,
+      9.7
+     ],
+     [
+      9.2,
+      4.6,
+      6.2
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "dis": {
+  "id": "dis",
+  "ad": "Kubbealtı, revak ve avlu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4470,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 23.3,
+     "derinlik": 5.54,
+     "yukseklik": 7.02
+    },
+    "taban": -0.32,
+    "malzeme": 12,
+    "doku": 24,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 32.84,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.89,
+    "ters_ornek": [
+     [
+      10.7,
+      -5.5,
+      4.8
+     ],
+     [
+      12.9,
+      -6.8,
+      5.5
+     ],
+     [
+      4.8,
+      -5.5,
+      0.7
+     ],
+     [
+      9.2,
+      -5.5,
+      3.7
+     ],
+     [
+      1.4,
+      -5.6,
+      5.5
+     ],
+     [
+      10.5,
+      -5.5,
+      2.3
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1250,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 23.3,
+     "derinlik": 5.54,
+     "yukseklik": 7.02
+    },
+    "taban": -0.32,
+    "malzeme": 12,
+    "doku": 12,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 32.86,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.77,
+    "ters_ornek": [
+     [
+      10.7,
+      -5.5,
+      4.8
+     ],
+     [
+      12.9,
+      -6.8,
+      5.5
+     ],
+     [
+      4.8,
+      -5.5,
+      0.7
+     ],
+     [
+      9.2,
+      -5.5,
+      3.7
+     ],
+     [
+      1.4,
+      -5.6,
+      5.5
+     ],
+     [
+      10.5,
+      -5.5,
+      2.3
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 519,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 23.3,
+     "derinlik": 5.54,
+     "yukseklik": 7.02
+    },
+    "taban": -0.32,
+    "malzeme": 11,
+    "doku": 11,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 32.82,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.22,
+    "ters_ornek": [
+     [
+      10.7,
+      -5.5,
+      4.8
+     ],
+     [
+      12.9,
+      -6.8,
+      5.5
+     ],
+     [
+      4.8,
+      -5.5,
+      0.7
+     ],
+     [
+      9.2,
+      -5.5,
+      3.7
+     ],
+     [
+      1.4,
+      -5.6,
+      5.5
+     ],
+     [
+      10.5,
+      -5.5,
+      2.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "mobilya": {
+  "id": "mobilya",
+  "ad": "Kubbealtı, sedirler",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 6242,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 19.23,
+     "derinlik": 7.9,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 6.89,
+    "cakisan_yuzde": 0.03,
+    "mb": 2.9,
+    "ters_ornek": [
+     [
+      2.7,
+      4.3,
+      0.7
+     ],
+     [
+      4.3,
+      0.7,
+      0.7
+     ],
+     [
+      3.3,
+      4.3,
+      0.6
+     ],
+     [
+      -3.5,
+      4.4,
+      0.5
+     ],
+     [
+      -0.1,
+      4.3,
+      0.6
+     ],
+     [
+      4.3,
+      -0.9,
+      0.5
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 514,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 19.23,
+     "derinlik": 7.9,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 9.34,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.55,
+    "ters_ornek": [
+     [
+      4.4,
+      -0.3,
+      0.8
+     ],
+     [
+      0.5,
+      4.5,
+      0.8
+     ],
+     [
+      -4.2,
+      4.4,
+      0.8
+     ],
+     [
+      2.7,
+      4.4,
+      0.7
+     ],
+     [
+      4.4,
+      0.8,
+      0.7
+     ],
+     [
+      4.4,
+      -1.2,
+      0.7
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 514,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 19.23,
+     "derinlik": 7.9,
+     "yukseklik": 1.17
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 7,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 9.34,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.19,
+    "ters_ornek": [
+     [
+      4.4,
+      -0.3,
+      0.8
+     ],
+     [
+      0.5,
+      4.5,
+      0.8
+     ],
+     [
+      -4.2,
+      4.4,
+      0.8
+     ],
+     [
+      2.7,
+      4.4,
+      0.7
+     ],
+     [
+      4.4,
+      0.8,
+      0.7
+     ],
+     [
+      4.4,
+      -1.2,
+      0.7
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "hali": {
+  "id": "hali",
+  "ad": "Kubbealtı, halılar",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.9,
+     "derinlik": 7.3,
+     "yukseklik": 0.0
+    },
+    "taban": 0.014,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 10.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.67,
+    "ters_ornek": [
+     [
+      -0.0,
+      -1.9,
+      0.0
+     ],
+     [
+      -1.0,
+      -1.7,
+      0.0
+     ],
+     [
+      1.5,
+      0.7,
+      0.0
+     ],
+     [
+      -2.0,
+      1.3,
+      0.0
+     ],
+     [
+      -2.4,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      -3.2,
+      0.0
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.9,
+     "derinlik": 7.3,
+     "yukseklik": 0.0
+    },
+    "taban": 0.014,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 10.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.13,
+    "ters_ornek": [
+     [
+      -0.0,
+      -1.9,
+      0.0
+     ],
+     [
+      -1.0,
+      -1.7,
+      0.0
+     ],
+     [
+      1.5,
+      0.7,
+      0.0
+     ],
+     [
+      -2.0,
+      1.3,
+      0.0
+     ],
+     [
+      -2.4,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      -3.2,
+      0.0
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 4,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 15.9,
+     "derinlik": 7.3,
+     "yukseklik": 0.0
+    },
+    "taban": 0.014,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 10.48,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      -0.0,
+      -1.9,
+      0.0
+     ],
+     [
+      -1.0,
+      -1.7,
+      0.0
+     ],
+     [
+      1.5,
+      0.7,
+      0.0
+     ],
+     [
+      -2.0,
+      1.3,
+      0.0
+     ],
+     [
+      -2.4,
+      1.0,
+      0.0
+     ],
+     [
+      1.5,
+      -3.2,
+      0.0
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "yazi": {
+  "id": "yazi",
+  "ad": "Kubbealtı, yazı çekmecesi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 251,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 0.48,
+     "yukseklik": 0.39
+    },
+    "taban": 0.0,
+    "malzeme": 7,
+    "doku": 14,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 1.83,
+    "mb": 1.01,
+    "ters_ornek": [
+     [
+      0.2,
+      0.1,
+      0.4
+     ],
+     [
+      0.1,
+      -0.2,
+      0.3
+     ],
+     [
+      0.2,
+      0.1,
+      0.4
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 204,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 0.48,
+     "yukseklik": 0.39
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.72,
+    "mb": 0.28,
+    "ters_ornek": [
+     [
+      0.2,
+      0.1,
+      0.4
+     ],
+     [
+      0.1,
+      -0.2,
+      0.3
+     ],
+     [
+      0.2,
+      0.1,
+      0.4
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 166,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.78,
+     "derinlik": 0.48,
+     "yukseklik": 0.39
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.05,
+    "cakisan_yuzde": 0.72,
+    "mb": 0.1,
+    "ters_ornek": [
+     [
+      0.2,
+      0.1,
+      0.4
+     ],
+     [
+      0.1,
+      -0.2,
+      0.3
+     ],
+     [
+      0.2,
+      0.1,
+      0.4
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "yigin": {
+  "id": "yigin",
+  "ad": "Kubbealtı, defterler",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 526,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.0,
+     "derinlik": 0.77,
+     "yukseklik": 0.23
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 4.04,
+    "mb": 0.1,
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 364,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.0,
+     "derinlik": 0.77,
+     "yukseklik": 0.23
+    },
+    "taban": 0.0,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.03,
+    "cakisan_yuzde": 4.14,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      -0.4,
+      0.2,
+      0.1
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 262,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.0,
+     "derinlik": 0.42,
+     "yukseklik": 0.23
+    },
+    "taban": 0.0,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.02,
+    "cakisan_yuzde": 2.93,
+    "mb": 0.05,
+    "ters_ornek": [
+     [
+      0.1,
+      0.1,
+      0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "avize": {
+  "id": "avize",
+  "ad": "Kubbealtı, avize",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1554,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.65,
+     "derinlik": 1.65,
+     "yukseklik": 0.3
+    },
+    "taban": -4.47,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.19,
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 1024,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.64,
+     "derinlik": 1.64,
+     "yukseklik": 0.3
+    },
+    "taban": -4.47,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.13,
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 612,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.64,
+     "derinlik": 1.63,
+     "yukseklik": -3.87
+    },
+    "taban": -4.47,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "asa": {
+  "id": "asa",
+  "ad": "Kubbealtı, gümüş asa",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 210,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.12,
+     "derinlik": 0.11,
+     "yukseklik": 1.71
+    },
+    "taban": -0.92,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.11,
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 180,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.12,
+     "derinlik": 0.12,
+     "yukseklik": 1.71
+    },
+    "taban": -0.92,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.17,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.0,
+      0.6
+     ],
+     [
+      0.0,
+      0.0,
+      -0.5
+     ],
+     [
+      0.0,
+      0.0,
+      -0.5
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 126,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.12,
+     "derinlik": 0.1,
+     "yukseklik": 1.29
+    },
+    "taban": -0.5,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 5.45,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.0,
+      -0.0,
+      -0.5
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "arzuhal": {
+  "id": "arzuhal",
+  "ad": "Kubbealtı, arzuhal",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 26,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.11,
+     "derinlik": 0.04,
+     "yukseklik": 0.25
+    },
+    "taban": -0.1,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.13,
+    "cakisan_yuzde": 60.47,
+    "mb": 0.03,
+    "ters_ornek": [
+     [
+      -0.1,
+      0.0,
+      -0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.11,
+     "derinlik": 0.03,
+     "yukseklik": 0.25
+    },
+    "taban": -0.1,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.99,
+    "cakisan_yuzde": 63.05,
+    "mb": 0.01,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.11,
+     "derinlik": 0.03,
+     "yukseklik": 0.25
+    },
+    "taban": -0.1,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 1.99,
+    "cakisan_yuzde": 63.05,
+    "mb": 0.01,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.1
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": false
+ },
+ "defter-el": {
+  "id": "defter-el",
+  "ad": "Kubbealtı, elde defterler",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.26,
+     "derinlik": 0.2,
+     "yukseklik": 0.11
+    },
+    "taban": -0.02,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.26,
+     "derinlik": 0.2,
+     "yukseklik": 0.11
+    },
+    "taban": -0.02,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 44,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.26,
+     "derinlik": 0.2,
+     "yukseklik": 0.11
+    },
+    "taban": -0.02,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "lale": {
+  "id": "lale",
+  "ad": "Kubbealtı, çini vazo",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 384,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.2,
+     "derinlik": 0.2,
+     "yukseklik": 0.63
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 6.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.61,
+    "ters_ornek": [
+     [
+      0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 64,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.2,
+     "derinlik": 0.2,
+     "yukseklik": 0.3
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 4.49,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.13,
+    "ters_ornek": [
+     [
+      0.0,
+      0.1,
+      0.1
+     ],
+     [
+      -0.0,
+      0.1,
+      0.2
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      0.1,
+      0.0
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 48,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.2,
+     "derinlik": 0.17,
+     "yukseklik": 0.3
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 4.18,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.04,
+    "ters_ornek": [
+     [
+      0.0,
+      0.1,
+      0.1
+     ],
+     [
+      -0.0,
+      0.1,
+      0.2
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ],
+     [
+      0.0,
+      -0.1,
+      0.1
+     ],
+     [
+      -0.0,
+      -0.0,
+      0.3
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kavuk": {
+  "id": "kavuk",
+  "ad": "Kubbealtı, mücevveze",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 488,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.21,
+     "derinlik": 0.22,
+     "yukseklik": 0.27
+    },
+    "taban": -0.008,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 1.63,
+    "cakisan_yuzde": 0.08,
+    "mb": 0.12,
+    "ters_ornek": [
+     [
+      0.1,
+      0.0,
+      0.2
+     ],
+     [
+      -0.1,
+      -0.0,
+      0.2
+     ],
+     [
+      0.0,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.1,
+      0.2
+     ],
+     [
+      -0.0,
+      0.0,
+      0.3
+     ]
+    ],
+    "butce": 6000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 208,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.21,
+     "derinlik": 0.22,
+     "yukseklik": 0.27
+    },
+    "taban": -0.008,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 2.37,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      0.2
+     ],
+     [
+      0.0,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.1
+     ],
+     [
+      0.1,
+      -0.1,
+      0.0
+     ],
+     [
+      0.1,
+      0.1,
+      0.2
+     ]
+    ],
+    "butce": 4000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 174,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.21,
+     "derinlik": 0.22,
+     "yukseklik": 0.27
+    },
+    "taban": -0.008,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 3.07,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.1,
+      0.0
+     ],
+     [
+      -0.1,
+      -0.0,
+      -0.0
+     ],
+     [
+      0.1,
+      0.0,
+      0.2
+     ],
+     [
+      0.1,
+      -0.0,
+      0.2
+     ],
+     [
+      0.0,
+      -0.1,
+      0.2
+     ],
+     [
+      0.1,
+      0.1,
+      0.1
+     ]
+    ],
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "avlu": {
+  "id": "avlu",
+  "ad": "Kubbealtı, avlu ve kule",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 1556,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 190.0,
+     "derinlik": 142.4,
+     "yukseklik": 30.84
+    },
+    "taban": -0.34,
+    "malzeme": 6,
+    "doku": 12,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.85,
+    "cakisan_yuzde": 0.03,
+    "mb": 1.57,
+    "ters_ornek": [
+     [
+      -58.7,
+      63.7,
+      -0.3
+     ],
+     [
+      -63.7,
+      53.6,
+      -0.3
+     ],
+     [
+      98.1,
+      22.1,
+      -0.3
+     ],
+     [
+      90.7,
+      104.8,
+      -0.3
+     ],
+     [
+      47.5,
+      113.8,
+      -0.3
+     ],
+     [
+      22.2,
+      60.9,
+      -0.3
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 386,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 190.0,
+     "derinlik": 142.4,
+     "yukseklik": 30.84
+    },
+    "taban": -0.34,
+    "malzeme": 6,
+    "doku": 6,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.85,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.27,
+    "ters_ornek": [
+     [
+      -58.7,
+      63.7,
+      -0.3
+     ],
+     [
+      -63.7,
+      53.6,
+      -0.3
+     ],
+     [
+      98.1,
+      22.1,
+      -0.3
+     ],
+     [
+      90.7,
+      104.8,
+      -0.3
+     ],
+     [
+      47.5,
+      113.8,
+      -0.3
+     ],
+     [
+      22.2,
+      60.9,
+      -0.3
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 152,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 190.0,
+     "derinlik": 142.4,
+     "yukseklik": 30.84
+    },
+    "taban": -0.34,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.85,
+    "cakisan_yuzde": 0.03,
+    "mb": 0.07,
+    "ters_ornek": [
+     [
+      -58.7,
+      63.7,
+      -0.3
+     ],
+     [
+      -63.7,
+      53.6,
+      -0.3
+     ],
+     [
+      98.1,
+      22.1,
+      -0.3
+     ],
+     [
+      90.7,
+      104.8,
+      -0.3
+     ],
+     [
+      47.5,
+      113.8,
+      -0.3
+     ],
+     [
+      22.2,
+      60.9,
+      -0.3
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

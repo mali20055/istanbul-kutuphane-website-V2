@@ -19,7 +19,7 @@ D.tanim('tugla-537', D.orgu, (7.2, 7.2), siralar=[(.09, 'tugla')] * 80, tugla='#
 D.tanim('mermer-kaplama', D.mermer, (8, 8), blok=(1.0, 2.0), renk='#DDD8CC', guc=.32, rough=.55)
 D.tanim('iasos', D.mermer, (3, 3), renk='#A4685C', guc=.9, rough=.35)
 D.tanim('su-537', D.duz, (2, 2), renk='#3B5A5C', rough=.06)
-T5 = dict(tugla='#A5634A', harc='#D0BDA3')
+T5 = dict(tugla='#8E4E39', harc='#BCA78C')
 OVER = {'ana': ('tugla-537', T5), 'ek': ('tugla-537', T5), 'kap': ('mermer-kaplama', {}), 'timpan': ('tugla-537', T5), 'kemer': ('tugla-537', T5),
         'silme': ('mermer-blok', dict(renk='#E2DDD1')), 'kursun': ('kursun', dict(renk='#A2A9B1')), 'kursun-koyu': ('kursun', dict(renk='#8B929B', en=.6)),
         'pencere': ('p-bizans', dict(cerceve='#D6CFC0', nx=6, ny=10, kalin=.08)), 'mermer': ('mermer-blok', dict(renk='#E2DDD1')), 'kiremit': ('kiremit-bizans', dict(renk='#B06A50')),
@@ -217,16 +217,16 @@ def araba(m):
     m.box(-W, -1.58, .82, W, -1.5, 1.06, 'altin', alt=True)
     m.poly([(W + .01, 1.5, .87), (-W - .01, 1.5, .87), (-W - .1, 1.5, 1.77), (W + .1, 1.5, 1.77)], 'erguvan'); m.poly([(-W, 1.48, .87), (W, 1.48, .87), (W + .1, 1.48, 1.77), (-W - .1, 1.48, 1.77)], 'yastik')
     m.boru([(-W - .1, 1.5, 1.77), (-.4, 1.5, 1.86), (0, 1.5, 1.9), (.4, 1.5, 1.86), (W + .1, 1.5, 1.77)], .05, 'altin', n=6)
-    m.box(-.7, .45, .87, .7, 1.45, 1.36, 'altin'); m.box(-.66, .42, 1.36, .66, 1.45, 1.48, 'yastik')           # oturak
-    m.box(-.5, -.35, .87, .5, .1, 1.02, 'altin')                                                                 # ayaklık
+    m.box(-.62, -.2, .87, .62, 1.36, 1.02, 'yastik')                                                              # halılı yükselti; patrik iskemlesiyle üstünde
+    m.box(-.5, -.62, .87, .5, -.2, .95, 'altin')                                                                 # ayaklık
     if '--hizli' not in sys.argv: patrik(m.lod)
-OTURAN = Path('/home/user/istanbul-3d/production/codex/v11/insan/modeller/3-kisi-oturan')
+OTURAN = Path('/home/user/istanbul-3d/production/codex/02-nova-roma-330/2-katip')      # ak dalmatikli, iskemlede oturan yaşlı adam
 def patrik(lod):
-    n = set(bpy.data.objects); uretim.ice(OTURAN / f"3-kisi-oturan-{('yakin', 'orta', 'uzak')[lod]}.glb"); y = [o for o in bpy.data.objects if o not in n]
+    n = set(bpy.data.objects); uretim.ice(OTURAN / f"2-katip-{('yakin', 'orta', 'uzak')[lod]}.glb"); y = [o for o in bpy.data.objects if o not in n]
     from mathutils import Matrix
     for o in y:
         if o.type != 'MESH': continue
-        W = o.matrix_world.copy(); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(W); o.data.transform(Matrix.Translation((0, .72, 1.03)) @ Matrix.Scale(1.06, 4)); o.name = 'patrik'
+        W = o.matrix_world.copy(); o.parent = None; o.matrix_world = Matrix.Identity(4); o.data.transform(W); o.data.transform(Matrix.Translation((0, .62, 1.02)) @ Matrix.Scale(1.04, 4)); o.name = 'patrik'
     for o in y:
         if o.type != 'MESH': bpy.data.objects.remove(o)
 
@@ -235,5 +235,5 @@ if __name__ == '__main__':
     uret(__file__, [
         dict(id='kilise', ad='Ayasofya, 537', kur=kilise, butce=(60000, 16000, 3500), gorus=g),
         dict(id='atrium', ad='Ayasofya atriumu, 537', kur=atrium, butce=(45000, 12000, 2500), gorus={'ust': ((50, -150, 40), (0, -76, 0), 46), 'ic': ((14, -90, 2.2), (-6, -54, 5), 65), 'dis': ((-14, -128, 4), (4, -96, 4), 60)}),
-        dict(id='araba', ad='İmparatorun arabası', kur=araba, butce=(9000, 3000, 900), gorus={'yan': ((4.6, -4.4, 2.2), (0, -.6, 1.2), 46), 'arka': ((-3.4, 4.6, 2.6), (0, 0, 1.2), 46)}),
+        dict(id='araba', ad='İmparatorun arabası', kur=araba, butce=(14000, 6000, 2600), gorus={'yan': ((4.6, -4.4, 2.2), (0, -.6, 1.2), 46), 'arka': ((-3.4, 4.6, 2.6), (0, 0, 1.2), 46)}),
     ])

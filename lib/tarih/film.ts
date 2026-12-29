@@ -406,7 +406,7 @@ export const CHAPTERS: readonly Chapter[] = [
     beats: [
       {
         id: 'severus-kusatma',
-        stage: { k: 'harita', view: 'severus', layers: ['akropol'], tint: 'yangin' },
+        stage: { k: 'sahne', id: 'severus-kusatmasi', an: 'severus-kusatma' },
         text: 'Byzantion, MS 1. yüzyılda Roma İmparatorluğu’na katıldı ve Latince adıyla Byzantium oldu. 193’te taht için iç savaş çıktığında şehir, Septimius Severus’a karşı rakibi Pescennius Niger’in tarafını tuttu. Severus’un orduları şehri üç yıl boyunca kuşattı. Çağın tarihçisi Cassius Dio’ya göre savunanlar, sura yüklenenlerin üstüne tiyatroların taşlarını ve bronz heykelleri attılar.',
       },
       {
@@ -511,7 +511,7 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'nika',
-        stage: { k: 'harita', view: 'severus', layers: ['konstantin', 'yollar'], marks: ['hipodrom', 'ayasofya'], tint: 'yangin' },
+        stage: { k: 'sahne', id: 'nika', an: 'nika' },
         text: 'Ocak 532’de Hipodrom’daki yarışlar bir isyana dönüştü. Normalde birbirine rakip olan Maviler ve Yeşiller, İmparator I. Justinianus’a karşı birleşip “Nika!”, yani “Yen!” diye bağırarak sokaklara döküldü. Günlerce süren yangınlarda şehrin merkezi ve Ayasofya kül oldu. Çağın tarihçisi Prokopios’a göre isyan, Hipodrom’da otuz bin kişinin öldürülmesiyle bastırıldı.',
       },
       {
@@ -583,18 +583,37 @@ export const CHAPTERS: readonly Chapter[] = [
         },
       },
       {
+        id: 'theodosius-limani',
+        stage: { k: 'sahne', id: 'theodosius-limani', an: 'theodosius-limani' },
+        text: 'Bu yüzyıllarda şehrin en önemli limanlarından biri Marmara kıyısında, bugünkü Yenikapı’daydı. I. Theodosius’un yaptırdığı liman zamanla dere çamuruyla doldu ve karaya karıştı. 2004’te başlayan kazılarda dolgusundan binlerce amfora ile 5. yüzyıldan 11. yüzyıl başına uzanan 37 batık çıktı. Biri, 9. yüzyıldan kalma, boyu dokuz metreyi biraz aşan küçük bir yük teknesiydi. Gemilerin kiminin fırtınada battığı, kiminin de eskidiği için limana bırakıldığı düşünülüyor.',
+        card: {
+          t: 'O küçük tekne, Yenikapı 12, batığından yola çıkılarak yeniden yapıldı ve 2017’de Tuzla’da denize indirildi. 2019’da İstanbul’daki Rahmi M. Koç Müzesi’nde sergilendi.',
+          src: '*Hürriyet Daily News*, “Replica of ancient shipwreck at Rahmi Koç Museum”, 22 Şubat 2019',
+        },
+      },
+      {
         id: 'uzak-adlar',
         stage: { k: 'adlar', set: 'disaridan' },
         text: 'Şehrin ünü imparatorluğun sınırlarını çoktan aşmıştı ve her halk ona kendi dilinde bir ad verdi. İskandinavlar *Mikligarðr*, “Büyük Kale” dedi; Slavlar *Tsarigrad*, “İmparatorun şehri”. Araplar Konstantinopolis adını *Qusṭanṭīniyya* biçiminde benimsedi; Çin kayıtları ise Bizans’tan *Fulin* diye söz eder.',
         hold: 11000,
       },
       {
-        id: 'runler',
-        stage: { k: 'gorsel', img: 'runler', kb: 'in' },
-        text: 'Bu uzak ülkelerden gelenlerin bir kısmı şehirde iz bıraktı. Ayasofya’nın üst galerisindeki mermer korkuluğa İskandinav run harfleriyle bir yazı kazınmıştır; bugün okunabilen tek parça “…ftan”, yani Halfdan adıdır. Yazıyı büyük olasılıkla imparatorun İskandinav muhafız birliği Vareglerden biri kazıdı.',
+        id: 'magnaura',
+        stage: { k: 'sahne', id: 'magnaura', an: 'magnaura' },
+        text: '949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’nda gördüklerini yazdı. Tahtın önünde yaldızlı tunçtan bir ağaç duruyor, dallarındaki kuşların her biri kendi türünün sesini çıkarıyordu; altın kaplı aslanlar kuyruklarını yere vurup kükrüyordu. Liutprand üç kez yere kapandı. Başını kaldırdığında, az önce biraz yüksekte oturan imparator tavana yakın bir yere çıkmıştı ve üstünde başka bir giysi vardı.',
         card: {
-          t: '949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’ndaki tahtı anlatır: tahtın yanında mekanik aslanlar kükrüyor, altın kuşlar ötüyordu.',
-          src: 'Araştırma §8 [K59]',
+          t: 'Liutprand tahtın nasıl yükseldiğini anlayamadı; üzüm cenderesinin kollarını kaldıran türden bir araç olabileceğini düşündü. Aslanlardan ise korkmadı: neyle karşılaşacağını önceden sorup öğrenmişti.',
+          src: 'Liutprand, *Antapodosis* 6.5',
+        },
+      },
+      {
+        id: 'runler',
+        stage: { k: 'sahne', id: 'runler', an: 'runler' },
+        text: 'Bu uzak ülkelerden gelenlerin bir kısmı şehirde iz bıraktı. Ayasofya’nın üst galerisindeki mermer korkuluğa İskandinav run harfleriyle bir yazı kazınmıştır; bugün okunabilen tek parça “…ftan”, yani Halfdan adıdır. Yazıyı büyük olasılıkla imparatorun İskandinav muhafız birliği Vareglerden biri kazıdı.',
+        eser: { img: 'runler', note: 'Galerideki run yazısı bugün.' },
+        card: {
+          t: '1975’te karşıdaki kuzey galerisinin bir nişinde ikinci bir run yazısı görüldü. Orada da kısa bir ad okunuyor: Ári ya da Árni.',
+          src: 'M. G. Larsson, *Fornvännen* 84 (1989)',
         },
       },
       {
@@ -619,19 +638,28 @@ export const CHAPTERS: readonly Chapter[] = [
     rulers: 'I. Aleksios Komnenos (1081–1118) · Latin imparatorları (1204–1261) · VIII. Mikhail Palaiologos',
     beats: [
       {
+        id: 'pantokrator',
+        stage: { k: 'sahne', id: 'pantokrator-hastanesi', an: 'pantokrator' },
+        text: 'II. İoannes Komnenos ile eşi Eirene’nin kurduğu Pantokrator Manastırı’nın, bugünkü Zeyrek Camii’nin, bir de hastanesi vardı. Ekim 1136 tarihli vakfiye elli yatağı beş koğuşa böler; her koğuşun hekimini, yatakların örtüsünü, haftada iki yıkanmayı tek tek yazar. Kadınlar koğuşunda bir kadın hekim de çalışırdı. Binadan bugüne bir şey kalmadı; hastaneyi yalnız bu belgeden tanıyoruz.',
+        card: {
+          t: 'Vakfiye ayrıntıyı seviyordu: hastanenin üç ocağına yılda yirmi araba kömür, her yatağa hasır, döşek, yastık ve örtü, kışın da iki battaniye daha ayrılmıştı.',
+          src: 'P. Gautier, *Revue des études byzantines* 32 (1974)',
+        },
+      },
+      {
         id: 'mahalleler',
         stage: { k: 'harita', view: 'halic', layers: ['theodosius', 'denizsurlari'], marks: ['italyan'] },
         text: '11. yüzyılın sonunda I. Aleksios Komnenos, Normanlara karşı Venedik donanmasının desteğini aldı ve karşılığında Venedikli tüccarlara Haliç kıyısında bir mahalle ile vergi ayrıcalıkları verdi. Zamanla kıyı Venedik, Pisa, Amalfi ve Ceneviz tüccarlarının mahalleleriyle doldu; 12. yüzyılın sonunda şehirde 60.000–80.000 yabancı yaşıyordu. İtalyanların zenginliğine duyulan öfke, 1182’de Latinlere karşı kanlı bir ayaklanmaya dönüştü.',
       },
       {
         id: 'haclilar',
-        stage: { k: 'gorsel', img: 'delacroix', kb: 'in' },
-        note: 'Delacroix, *Haçlıların Konstantinopolis’e girişi*, 1840: olaydan altı yüz yıl sonra yapılmış romantik bir tablo.',
+        stage: { k: 'sahne', id: 'hacli-1204', an: 'haclilar' },
+        eser: { img: 'delacroix', note: 'Delacroix, 1840: olaydan altı yüz yıl sonra yapılmış romantik bir tablo.' },
         text: 'Kudüs’ü almak için yola çıkan Dördüncü Haçlı Seferi’nin ordusu, Venedik’e olan borcunu ödemek ve tahttan indirilmiş Bizans imparatoru ile oğlunu tahta çıkarmak için rotasını Konstantinopolis’e çevirdi. 12 Nisan 1204’te Haçlılar Venedik gemilerinden Haliç surlarına tırmanarak şehre girdi. Bunu üç gün süren bir yağma izledi.',
       },
       {
         id: 'atlar',
-        stage: { k: 'harita', view: 'severus', layers: ['denizsurlari', 'yollar'], marks: ['hipodrom', 'ayasofya'], tint: 'yangin' },
+        stage: { k: 'sahne', id: 'atlar-1204', an: 'atlar' },
         text: 'Yağmada şehrin yüzyıllardır biriktirdiği hazineler Avrupa’ya dağıldı. Hipodrom’u süsleyen dört yaldızlı at heykeli Venedik’e götürüldü; bugün San Marco Bazilikası’ndadır. Seferin önderlerinden, yaşlı ve kör Venedik Doçu Enrico Dandolo ise ertesi yıl şehirde öldü ve Ayasofya’ya gömüldü.',
         card: {
           t: 'San Marco’nun “bronz” diye bilinen atları, yapılan analizlere göre aslında en az yüzde 96,67 bakırdır.',
@@ -667,8 +695,17 @@ export const CHAPTERS: readonly Chapter[] = [
         text: 'Palaiologoslar döneminde imparatorluk küçüldükçe başkent de boşaldı. 1330’larda şehri ziyaret ettiğini anlatan İbn Battûta, surların içinde bağlardan, bostanlardan ve köy gibi dağınık mahallelerden söz eder; 1347’de Kara Ölüm nüfusu bir kez daha azalttı. Yine de bu yoksullaşma çağında Bizans sanatı son bir kez parladı. Ayasofya’daki Deesis mozaiği bu dönemin eseridir.',
       },
       {
+        id: 'kariye',
+        stage: { k: 'sahne', id: 'kariye-1320', an: 'kariye' },
+        text: 'Aynı dönemin öbür büyük eseri, surların yakınındaki Khora Manastırı’nın kilisesi, bugünkü Kariye Camii’dir. İmparatorun en yakın devlet adamı Theodoros Metokhites, 1315 ile 1321 arasında kiliseyi mozaik ve fresklerle bezetti. Kapının üstündeki mozaikte diz çökmüş, kilisesinin modelini İsa’ya uzatır. 1328’de imparator tahtını yitirince o da gözden düşüp sürüldü. Döndüğünde kendi onarttığı manastıra çekildi ve 1332’de orada öldü.',
+        card: {
+          t: 'Metokhites kitaplığını da Khora’ya bırakmıştı. Sürgündeyken keşişlere yazdığı mektupta kitaplarına iyi bakmalarını istedi.',
+          src: 'I. Ševčenko, *The Kariye Djami* IV (1975)',
+        },
+      },
+      {
         id: 'hisarlar',
-        stage: { k: 'harita', view: 'dar', marks: ['anadoluhisari', 'rumelihisari'] },
+        stage: { k: 'sahne', id: 'rumeli-hisari', an: 'hisarlar' },
         text: 'Bu sırada Osmanlılar Anadolu’dan Balkanlara yayılmış, şehri dört bir yandan çevirmişti. Yıldırım Bayezid 1390’larda şehri yıllarca abluka altında tuttu ve Boğaz’ın Asya yakasına Anadoluhisarı’nı yaptırdı. 1452’de II. Mehmed de tam karşısına Rumelihisarı’nı dikti. Böylece Boğaz’ın en dar yeri, Dareios’un köprüsünün kurulduğu söylenen geçit, Osmanlıların denetimine girdi; buradan geçmek isteyen her gemi ya duracak ya da batırılmayı göze alacaktı.',
         card: {
           t: 'Rumelihisarı bir yıl dolmadan yükseldi: yapımına 1452 baharında başlandı, aynı yıl bitti. Üç büyük kulesini Çandarlı Halil, Zağanos ve Saruca paşalar yaptırdı.',
@@ -694,7 +731,7 @@ export const CHAPTERS: readonly Chapter[] = [
     beats: [
       {
         id: 'zincir',
-        stage: { k: 'harita', view: 'halic', layers: ['theodosius', 'blakherna', 'denizsurlari', 'galata', 'zincir'], draw: ['zincir'] },
+        stage: { k: 'sahne', id: 'halic-zinciri', an: 'zincir' },
         text: 'Kuşatma 6 Nisan 1453’te başladı. Bizanslılar, Osmanlı donanmasının Haliç’e girmesini önlemek için limanın ağzına şehirden Galata’ya uzanan kalın bir zincir gerdi. İmparatorun sırdaşı Sphrantzes’in sayımına göre surları savunacak yalnızca 4.773 Rum ve 200 yabancı vardı. Karşılarında on binlerce kişilik bir ordu ve dökümcü Orban’ın döktüğü dev toplar duruyordu.',
         card: {
           t: 'Haliç’i 1453’te kapattığı kabul edilen zincirin parçaları bugün İstanbul Arkeoloji Müzeleri’nde ve Rumelihisarı’nın bahçesinde sergileniyor.',
@@ -703,8 +740,8 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'top-atesi',
-        stage: { k: 'gorsel', img: 'tavernier', kb: 'sol' },
-        note: 'Kuşatma, Jean Le Tavernier’nin 1455’ten sonra yaptığı minyatürde.',
+        stage: { k: 'sahne', id: 'halic-zinciri', an: 'top-atesi' },
+        eser: { img: 'tavernier', note: 'Kuşatma, Jean Le Tavernier’nin 1455’ten sonra yaptığı minyatürde.' },
         text: 'Osmanlı topları en ağır ateşi, Lykos deresinin vadisine, surların en zayıf kesimine yöneltti. Denizde ise ilk başarı Bizans’ın oldu: 20 Nisan’da yardım getiren dört Hristiyan gemisi Osmanlı donanmasını yararak zincirin ardındaki limana sığındı. Bu yenilgi üzerine II. Mehmed donanma komutanı Baltaoğlu’nu görevden aldı.',
       },
       {
@@ -746,8 +783,8 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'son-saldiri',
-        stage: { k: 'harita', view: 'yarimada', layers: ['lykos', 'theodosius', 'blakherna', 'denizsurlari', 'galata'], marks: ['topkapikapisi'], tint: 'yangin' },
-        text: 'Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun surdaki gedik ile kapı çevresinde öldüğünü yazar.',
+        stage: { k: 'sahne', id: 'son-saldiri', an: 'son-saldiri' },
+        text: 'Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun surdaki gediğin ve kapının çevresinde öldüğünü yazar.',
         card: {
           t: 'Hesap (29 Mayıs 1453, Jülyen takvimi; Gregoryen takvimle 7 Haziran): İstanbul’da Güneş yerel güneş saatiyle 04.27’de doğdu. Şafaktan önce gökte, güneyde 40° yükseklikte, %64’ü aydınlık, küçülen bir Ay vardı.',
           src: 'Hesap: Meeus, astronomy-engine ile denetlendi',
@@ -801,6 +838,15 @@ export const CHAPTERS: readonly Chapter[] = [
         note: 'Nürnberg Kroniği’nde Konstantinopolis, 1493.',
         text: 'Osmanlı belgelerinde şehrin resmî adı, Arapça Qusṭanṭīniyya’dan gelen *Kostantiniyye* oldu. Halk ise ona İstanbul demeyi sürdürdü. Bunların yanında bilinçli bir söz oyunu da doğdu: “İslam’ı bol” anlamına gelen *İslambol*. Aynı yıllarda Avrupa’da basılan Nürnberg Kroniği ise şehri hâlâ Konstantinopolis diye gösteriyordu.',
       },
+      {
+        id: 'deprem-1509',
+        stage: { k: 'sahne', id: 'deprem-1509', an: 'deprem-1509' },
+        text: '10 Eylül 1509 gecesi şehir büyük bir depremle sarsıldı. Dönemin tarihçisi Rûhî 109 mescidin yıkıldığını yazar, ama sonraki araştırmalar bu kadar yıkımı doğrulayamadı; minarelerin çoğu hasar gördü, surların onlarca burcu yıkıldı ya da çatladı. Artçılar haftalarca sürdü. Halk evine dönmeye korktu, bahçelerde ve meydanlarda çadırlarda yattı. Bu felaket *kıyamet-i suğra*, “küçük kıyamet” diye anıldı.',
+        card: {
+          t: 'Onarım için Anadolu’dan ve Rumeli’den on binlerce işçi ve binlerce usta getirildi, her haneden 22 akçe toplandı. Şehir surlarının onarımı 29 Mart 1510’da başladı, 1 Haziran’da bitti.',
+          src: 'K. Sawai, *Mediterranean World* 22 (2015)',
+        },
+      },
     ],
   },
   {
@@ -832,6 +878,33 @@ export const CHAPTERS: readonly Chapter[] = [
         tag: 'şematik',
       },
       {
+        id: 'suleymaniye-santiye',
+        stage: { k: 'sahne', id: 'suleymaniye-santiye', an: 'suleymaniye-santiye' },
+        text: 'Süleymaniye’nin yapımı 1550’de başladı. Yalnız defterleri kalan son beş buçuk yılda iki milyon altı yüz binden çok iş günü harcandı. Çalışanların yarıdan çoğu ücretliydi; yanlarında acemi oğlanlar ve az sayıda forsa vardı. Ücretler her haftanın sonunda deftere işlendi ve bu defterlerin büyük bölümü bugün elimizde. 3.523 ustanın adını sayarlar: yarıya yakını Müslüman, yarıdan biraz fazlası Hristiyandı.',
+        card: {
+          t: 'Kubbe kapanıp yazısı yazıldığında iskele hâlâ içerideydi. Sinan’ı çekemeyenler padişaha bunun kusur gizlemek için olduğunu, kubbenin duracağının şüpheli olduğunu anlattı.',
+          src: 'Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*',
+        },
+      },
+      {
+        id: 'suleymaniye-ic',
+        stage: { k: 'sahne', id: 'suleymaniye-ic', an: 'suleymaniye-ic' },
+        text: 'Cami 1557’de açıldı. İçeride yükü dört fil ayağı taşır; yanlardaki pencereli büyük duvarların altında dört yekpare granit sütun durur. Süs azdır: çini yalnız mihrabın çevresinde ve bazı pencerelerin üstünde kullanıldı, taş yüzeyler yalın bırakıldı. Kubbeye, gökleri ve yeri yerinde tutanı anan bir ayet yazıldı.',
+        card: {
+          t: 'Kaynaklara göre dört sütunun biri İstanbul’da Kıztaşı yakınından, biri İskenderiye’den gemiyle, biri Baalbek’ten, biri de saray bahçesinden getirildi.',
+          src: 'Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*',
+        },
+      },
+      {
+        id: 'kahvehane',
+        stage: { k: 'sahne', id: 'kahvehane-1555', an: 'kahvehane' },
+        text: 'O yıllarda Tahtakale’de şehrin alışık olmadığı bir yer açıldı. Tarihçi Peçevî, Halepli Hakem ile Şamlı Şems’in 1554–1555’te birer büyük dükkân tutup kahve satmaya başladığını yazar. Gelenlerin kimi kitap okuyor, kimi tavla ya da satranç oynuyor, kimi şairlerin yeni gazellerini dinliyordu. Kahvehane öyle tutuldu ki bir süre sonra oturacak yer bulmak güçleşti.',
+        card: {
+          t: 'III. Murad kahvehaneleri kapattırmak istediyse de emri uygulanamadı.',
+          src: 'Araştırma §13 [K88][K128]',
+        },
+      },
+      {
         id: 'lorichs',
         stage: { k: 'video', v: 'lorichs' },
         text: 'Danimarkalı ressam Melchior Lorichs 1559’da Haliç’in karşısından, Galata’dan bakarak şehrin on bir metreyi aşan bir panoramasını çizdi. Süleymaniye’nin yeni tamamlandığı yıllara ait bu çizim, silüetin oluştuğu anın eşsiz bir tanığıdır. Bu sitedeki levhalar da onun 1902’de yapılan tıpkıbasımından alındı.',
@@ -848,6 +921,15 @@ export const CHAPTERS: readonly Chapter[] = [
         stage: { k: 'gorsel', img: 'taqi', kb: 'sol' },
         note: 'Takiyüddin’in rasathanesi, *Şehinşahnâme*, 1581 civarı.',
         text: '1577’de astronom Takiyüddin Tophane sırtında bir rasathane kurdu; Danimarka’da Tycho Brahe’nin Uraniborg’u da aynı yıllarda yükseliyordu. Ancak aynı yıl görülen büyük kuyruklu yıldızın ardından gelen veba ve ölümler rasathaneye bağlandı. Yapı 1580’de yıktırıldı.',
+      },
+      {
+        id: 'senlik',
+        stage: { k: 'sahne', id: 'senlik-1582', an: 'senlik' },
+        text: '1582 yazında III. Murad, oğlu Mehmed’in sünneti için eski Hipodrom’da, Atmeydanı’nda elli günü aşan bir şenlik düzenledi. Loncalar işliklerini arabalara kurup meydandan geçti: camcılar ocağın başında, hamamcılar tekerlekli bir hamamın içinde çalışıyordu; mimarlar Süleymaniye’nin bir maketini taşıdı. Padişah alayları İbrahim Paşa Sarayı’na eklenen köşkten izledi. O günler *Sûrnâme-i Hümâyun*’un minyatürlerinde bugün de görülebiliyor.',
+        card: {
+          t: 'Alayların en gösterişli parçası nahıllardı: iskeletine balmumundan çiçek ve meyve dizilen, bereketi simgeleyen ağaçlar. En büyüklerini kalabalık bir ekip taşır, dört yandan iplerle doğrulturdu.',
+          src: 'A. T. Demirbaş, *MSGSÜ Sosyal Bilimler* 24 (2021); taşınışı için John Covel’in günlüğü, Edirne şenliği, 1675',
+        },
       },
     ],
   },
@@ -882,6 +964,15 @@ export const CHAPTERS: readonly Chapter[] = [
         note: 'Levnî, *Surnâme-i Vehbî*, 1720 şenliği.',
         text: '1718’den 1730’a uzanan Lale Devri’nde Sadrazam Nevşehirli İbrahim Paşa’nın yönetimi altında Batı’yla ilk yakınlaşma başladı. Kâğıthane’deki Sadabad köşklerinde eğlenceler düzenlendi, lale merakı tutkuya dönüştü; nakkaş Levnî dönemin şenliklerini minyatürlerine geçirdi. 1729’da İbrahim Müteferrika’nın matbaası ilk kitabını bastı: iki ciltlik Arapça-Türkçe sözlük *Vankulu Lügati*. Dönem 1730’da Patrona Halil İsyanı’yla kapandı.',
       },
+      {
+        id: 'deprem-1766',
+        stage: { k: 'sahne', id: 'deprem-1766', an: 'deprem-1766' },
+        text: '22 Mayıs 1766 sabahı, kurban bayramının üçüncü günü, büyük bir deprem şehri vurdu. Fatih’in 1470’te biten camisinin kubbesi çöktü, minareleri yıkıldı. Namaz bitmiş, kalabalık dağılmıştı; yine de yüzden fazla medrese öğrencisinin enkaz altında kaldığı yazılır. Hassa mimarları şehrin yapılarını tek tek dolaşıp hasarı kayda geçirdi. III. Mustafa camiyi başka bir planla yeniden yaptırdı: bugünkü Fatih Camii, 1771’de açılan bu ikinci yapıdır.',
+        card: {
+          t: 'Şadırvanlı avlu, taçkapı ve minarelerin alt kısımları ise Fatih’in yapısından kaldı.',
+          src: 'TDV İslâm Ansiklopedisi, “Fâtih Camii ve Külliyesi”',
+        },
+      },
     ],
   },
   {
@@ -905,14 +996,23 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'galata-koprusu',
-        stage: { k: 'harita', view: 'galata', layers: ['galata', 'galatakoprusu'], draw: ['galatakoprusu'] },
-        text: '19. yüzyıl, İstanbul için modernleşme yüzyılı oldu. II. Mahmud’un 1826’da yeniçeri ocağını kaldırması ve 1839’da Gülhane’de okunan Tanzimat Fermanı, devleti ve başkenti köklü bir dönüşüme soktu. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı; köprü parası ancak 31 Mayıs 1930’da kaldırıldı.',
+        stage: { k: 'sahne', id: 'galata-koprusu', an: 'galata-koprusu' },
+        text: 'Yeniçeri ocağının kalkmasını 1839’da Gülhane’de okunan Tanzimat Fermanı izledi; devlet ve başkent köklü bir dönüşüme girdi. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı: iki ucunda beyaz önlüklü tahsildarlar durur, yayadan, yük taşıyandan ve arabadan ayrı ücret alırdı. Köprü parası ancak 31 Mayıs 1930’da kaldırıldı.',
       },
       {
         id: 'abdullah',
-        stage: { k: 'gorsel', img: 'abdullah_kopru', kb: 'sag' },
-        note: 'Galata Köprüsü, Abdullah Frères, 1880–1893.',
+        stage: { k: 'sahne', id: 'galata-koprusu', an: 'abdullah' },
+        eser: { img: 'abdullah_kopru', note: 'Galata Köprüsü, Abdullah Frères, 1880–1893.' },
         text: 'Boğaz’ın iki yakası da buharla birbirine yaklaştı. 1851’de kurulan Şirket-i Hayriye, Osmanlı Devleti’nin ilk anonim şirketiydi. İngiltere’den getirttiği yandan çarklı vapurlar 1854’te Üsküdar’a ilk seferini yaptı ve vapur kısa sürede İstanbullunun gündelik hayatının parçası oldu.',
+      },
+      {
+        id: 'selimiye',
+        stage: { k: 'sahne', id: 'selimiye-hastanesi', an: 'selimiye' },
+        text: '1854’te Kırım Savaşı’na giren İngiltere, Üsküdar’daki Selimiye Kışlası’nı askerî hastane olarak kullandı. Florence Nightingale ile otuz sekiz hemşire 4 Kasım’da geldiğinde koğuşlar dolmuş, yaralılar koridorlara yatırılmıştı. Nightingale geceleri elinde katlanır bir fenerle yatakların arasında dolaşırdı; “Lambalı Kadın” adı buradan kaldı. Ölümleri asıl azaltan ise ertesi bahar lağımların temizlenmesi ve koğuşların havalandırılması oldu.',
+        card: {
+          t: 'Şubat 1855’te Selimiye’deki her yüz hastadan 42’si ölüyordu. Nightingale savaştan sonra bu sayıları grafiklere döktü ve askerlerin çoğunu yaraların değil, hastalığın öldürdüğünü gösterdi.',
+          src: 'National Army Museum, *Florence Nightingale*',
+        },
       },
       {
         id: 'tunel',
@@ -927,6 +1027,11 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'bedesten',
         stage: { k: 'sahne', id: 'bedesten', an: 'bedesten' },
         text: 'Eski şehirde ise alışverişin kalbi hâlâ Kapalıçarşı’ydı; onun kalbi de Fatih’in yaptırdığı on beş kubbeli Cevahir Bedesteni. Mücevher, silah ve antika burada satılır, tüccar parasını kalın duvarların içindeki mahzenlerde saklatırdı. Işık yalnız çatı altındaki küçük pencerelerden girer, yangın korkusuyla içeride tütün içilmezdi. 1870’lerde gelen İtalyan yazar Edmondo De Amicis burayı çarşıdan çok müzeye benzetti.',
+      },
+      {
+        id: 'orient-express',
+        stage: { k: 'sahne', id: 'orient-express', an: 'orient-express' },
+        text: 'Paris’ten İstanbul’a aktarmasız ilk tren 1 Haziran 1889’da yola çıktı; yolculuk 67 buçuk saat sürüyordu. 3 Kasım 1890’da Prusyalı mimar August Jasmund’un tasarladığı Sirkeci Garı açıldı. Orient Express’in yataklı ve yemekli vagonları diplomatları, tüccarları ve meraklı gezginleri üç gecede Haliç kıyısına indiriyordu. Vagonlar bugün akla gelen lacivert renkte değildi: cilalı tik ağacıyla kaplıydı, lacivert 1922’de geldi.',
       },
       {
         id: 'payitaht',

@@ -80,9 +80,9 @@ def dis_sur(m):
     with m.part('dokuntu'):
         for q in ((11.8, -24.6, 0, 4.6, 3.6, 4.6, 4, 24), (18.4, -24.2, 0, 4.0, 2.8, 2.6, 5, 16), (25.6, -28.6, ZD, 4.6, 2.8, 2.2, 6, 18), (-18.4, -24.4, 0, 4.4, 3.4, 4.2, 7, 24), (-24.6, -24.4, 0, 3.8, 2.6, 2.4, 8, 14), (-31.6, -29.4, ZD, 5.0, 3.4, 3.0, 9, 24)): yigin(m, *q[:7], q[7])
         r = random.Random(12)                                        # yekpare düşmüş örgü parçaları: tuğla kuşakları yan yatmış
-        for x, y, z, R, d, rot, eg in ((8.2, -27.4, -.1, 1.7, 1.1, 24, -26), (-14.8, -28.0, -1.1, 1.5, 1.0, -30, -34), (-20.6, -29.4, ZD + .5, 1.9, 1.2, 12, -64), (14.6, -29.0, ZD + .45, 1.4, 1.0, -18, -40), (21.0, -30.4, ZD + .3, 1.1, .8, 60, -75), (-26.4, -32.4, ZD + .4, 1.3, .9, 40, -52)): parca(m, x, y, z, R, d, rot, eg, r)
-        for k in range(230 if m.lod == 0 else 50):                       # yamaca ve sur dibine saçılmış ufak döküntü
-            x, y = r.uniform(-34, 30), -21.8 - 13 * r.random() ** 1.7; s_ = .09 + .30 * r.random() ** 2.2
+        for x, y, z, R, d, rot, eg in ((8.4, -27.2, -.75, 1.6, 1.1, 24, -24), (-14.8, -28.0, -1.7, 1.35, 1.0, -30, -30), (-20.6, -29.4, ZD - .05, 1.5, 1.2, 12, -22), (14.6, -29.0, ZD + .1, 1.3, 1.0, -18, -28), (21.0, -30.4, ZD + .1, 1.0, .8, 60, -30), (-26.4, -32.4, ZD, 1.2, .9, 40, -25)): parca(m, x, y, z, R, d, rot, eg, r)
+        for k in range(420 if m.lod == 0 else 60):                       # yamaca ve sur dibine saçılmış ufak döküntü
+            x, y = r.uniform(-34, 30) if k % 3 else r.uniform(-14, 10), -21.8 - 16 * r.random() ** 1.5; s_ = .09 + .36 * r.random() ** 2.4
             if m.lod < 2: egik(m, x, y, zemin(x, y) - .3 * s_, s_ * r.uniform(1, 1.7), s_, s_ * r.uniform(.6, .95), 'sur-tas', r)
 
 # ---------------------------------------------------------------- iç sur (x −62…62): yarık kule −28'de, ayakta kule 28'de
@@ -172,14 +172,15 @@ def siper(m):
         while x < A1 - .6:
             if not (G0 - .5 < x < G1 + .5): fici(m, x, -19.62 + r.uniform(-.10, .10), ust(x) - .18, r, r.uniform(.92, 1.12), r.uniform(.38, .45))
             x += r.choice((.98, 1.02, 1.05, 1.75))
-        for x, y, z, a in ((G0 + .9, -23.2, 2.35, 24), (G1 - .5, -24.6, 1.72, -48), (1.6, -26.4, .95, 80), (-.6, -18.4, 3.3, 10), (4.9, -27.6, .05, 30)): yatik(m, x, y, z, a)
-        for k in range(16 if m.lod == 0 else 0): egik(m, r.uniform(G0 - 1, G1 + 2), r.uniform(-28.5, -20.8), rampa(-24) - 0, .9, .09, .05, 'fici', r, .4) if 0 else None
+        for x, y, z, a in ((G0 + .9, -23.2, 2.35, 24), (G1 - .5, -24.6, 1.72, -48), (1.6, -26.4, .95, 14), (-.6, -18.4, 3.3, 10), (4.9, -27.6, .22, -9)): yatik(m, x, y, z, a)
     with m.part('demet'):
         for k in range(15):
             x = A0 + 1.1 + k * 1.45
             if not bos(x) and x < A1 - .8: demet(m, x + r.uniform(-.3, .3), YS - .75 + r.uniform(-.25, .2), rampa(-21.2) + .28 + r.uniform(0, .75), r.uniform(-14, 14), r.uniform(1.6, 2.3), r)
-        for k in range(7): demet(m, r.uniform(A0 + 1, A1 - 1), r.uniform(-25.8, -23.4), 0, r.uniform(0, 180), 2., r) if 0 else None
-        for x, y, z in ((-8.6, YS - 1.1, 2.75), (-1.9, YS - .9, 2.8), (6.4, YS - 1.0, 2.8), (-4.2, -19.0, ust(-4.2) + .1)): m.boru([(x - .62, y, z + .32), (x - .5, y, z + .33), (x, y + .03, z + .36), (x + .5, y, z + .33), (x + .62, y, z + .32)], [.16, .34, .40, .35, .15], 'bez', 9, uc=True)
+        for x, y, z in ((-8.6, YS - 1.1, 2.75), (-1.9, YS - .9, 2.8), (6.4, YS - 1.0, 2.8), (-4.2, -19.0, ust(-4.2) + .1)): m.boru([(x - .62, y, z + .32), (x - .5, y, z + .33), (x, y + .03, z + .36), (x + .5, y, z + .33), (x + .62, y, z + .32)], [.16, .34, .40, .35, .15], 'hasir', 11, uc=True)
+    with m.part('ok'):                                                  # yamaca saplanmış oklar
+        for k in range(110 if m.lod == 0 else 0):
+            x, y = r.uniform(-15, 17), r.uniform(-39.5, -23.6); z = zemin(x, y); a, e = r.uniform(-.22, .22), r.uniform(.22, .5); m.boru([(x, y, z - .08), (x + a * .7, y + e * .7, z + .42), (x + a, y + e, z + .60)], [.009, .009, .024], 'kazik', 3)
     with m.part('yikinti'):                                            # yarıktan aşağı dökülen kalas ve kazıklar
         for x, y, a, L, dz in ((.4, -23.8, 70, 3.4, .0), (2.6, -22.6, 115, 3.0, .15), (3.4, -25.6, 20, 2.6, .05), (-.8, -25.2, 150, 2.8, .1), (1.4, -21.3, 95, 2.4, .35), (4.6, -23.6, 60, 2.6, .1)):
             c, s = cos(radians(a)) * L / 2, sin(radians(a)) * L / 2; m.boru([(x - c, y - s, rampa(y - s) + .10 + dz), (x + c, y + s, rampa(y + s) + .14 + dz + r.uniform(0, .25))], r.uniform(.075, .12), 'kazik', 6, uc=True)
@@ -216,7 +217,7 @@ def sarik_kalkan(m):
     P = [(.098, -.105), (.128, -.095), (.140, -.070), (.126, -.052), (.146, -.040), (.150, -.012), (.130, .006), (.138, .018), (.128, .044), (.104, .056), (.075, .060)]
     m.loft([[(R * (1 + .035 * sin(3 * a + 9 * z) + .02 * r.uniform(-1, 1)) * cos(a), R * 1.08 * (1 + .03 * cos(2 * a + 20 * z)) * sin(a), z + .012 * sin(a * 2 + 1)) for a in [TAU * i / n for i in range(n)]] for R, z in (P if m.lod < 2 else P[1::4])], 'bez'); m.torna([(.078, .045), (.072, .078), (.045, .102), (0, .11)], n, 'kalkan'); _kalkan(m, R=.29)
 def tahta(m): hazir(m); r = random.Random(2); egik(m, 0, 0, -.1, 1.1, .2, .07, 'fici', r, .1)
-def tas(m): hazir(m); r = random.Random(7); egik(m, 0, 0, -.22, .62, .48, .42, 'sur-tas', r, .2, .55, .34)
+def tas(m): hazir(m); m.over = {**m.over, 'sur-tas': ('kesme-tas-kucuk', dict(tas='#7A6E5C'))}; r = random.Random(7); egik(m, 0, 0, -.22, .62, .48, .42, 'sur-tas', r, .2, .55, .34)
 
 g1 = {'bati': ((14, -48, 4.), (-2, -18, 3), 46), 'ust': ((-34, -52, 18), (0, -14, 2), 46), 'yakin': ((9, -33, 1.6), (-1, -20, 3.4), 50)}; y = {'yakin': ((1.0, 1.7, .5), (0, .1, -.2), 40)}
 b = (70000, 14000, 3000)

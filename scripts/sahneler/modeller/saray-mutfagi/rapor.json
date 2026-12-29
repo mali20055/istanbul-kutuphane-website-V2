@@ -1,0 +1,470 @@
+{
+ "odun": {
+  "id": "odun",
+  "ad": "Saray mutfağı, odun istifi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 720,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.3,
+     "derinlik": 0.94,
+     "yukseklik": 0.69
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.14,
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 360,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.26,
+     "derinlik": 0.94,
+     "yukseklik": 0.65
+    },
+    "taban": 0.017,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.07,
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 10,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 1.36,
+     "derinlik": 0.84,
+     "yukseklik": 0.5
+    },
+    "taban": 0.0,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "tekne": {
+  "id": "tekne",
+  "ad": "Saray mutfağı, su teknesi",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 170,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.0,
+     "derinlik": 0.62,
+     "yukseklik": 1.55
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 6,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.25,
+    "butce": 9000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 126,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.0,
+     "derinlik": 0.62,
+     "yukseklik": 1.55
+    },
+    "taban": 0.0,
+    "malzeme": 3,
+    "doku": 3,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.09,
+    "butce": 5000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 62,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.0,
+     "derinlik": 0.62,
+     "yukseklik": 1.55
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
+    "butce": 3000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kabuk": {
+  "id": "kabuk",
+  "ad": "Saray mutfağı, üç birim",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 14664,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 21.5,
+     "derinlik": 15.2,
+     "yukseklik": 12.0
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 18,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 96.36,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.8,
+    "ters_ornek": [
+     [
+      8.7,
+      5.4,
+      9.2
+     ],
+     [
+      8.5,
+      -1.7,
+      8.2
+     ],
+     [
+      -0.8,
+      -6.7,
+      6.5
+     ],
+     [
+      7.4,
+      -2.3,
+      8.7
+     ],
+     [
+      0.4,
+      6.8,
+      6.7
+     ],
+     [
+      -7.5,
+      4.7,
+      11.9
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 6347,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 21.2,
+     "derinlik": 15.2,
+     "yukseklik": 12.0
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 96.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.74,
+    "ters_ornek": [
+     [
+      8.6,
+      5.4,
+      9.2
+     ],
+     [
+      8.5,
+      -1.7,
+      8.2
+     ],
+     [
+      3.2,
+      6.7,
+      2.1
+     ],
+     [
+      -0.8,
+      -6.6,
+      6.5
+     ],
+     [
+      7.3,
+      -2.3,
+      8.6
+     ],
+     [
+      0.3,
+      6.8,
+      6.7
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 5015,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 21.2,
+     "derinlik": 15.2,
+     "yukseklik": 12.0
+    },
+    "taban": 0.0,
+    "malzeme": 9,
+    "doku": 9,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 95.9,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.46,
+    "ters_ornek": [
+     [
+      8.6,
+      5.3,
+      9.1
+     ],
+     [
+      8.4,
+      -1.8,
+      8.2
+     ],
+     [
+      -0.8,
+      -6.6,
+      6.5
+     ],
+     [
+      7.3,
+      -2.3,
+      8.6
+     ],
+     [
+      0.4,
+      6.7,
+      6.7
+     ],
+     [
+      -7.5,
+      4.7,
+      11.8
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "dis": {
+  "id": "dis",
+  "ad": "Saray mutfağı, mutfak avlusu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 7003,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 81.2,
+     "derinlik": 33.12,
+     "yukseklik": 14.12
+    },
+    "taban": -0.02,
+    "malzeme": 8,
+    "doku": 16,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 17.87,
+    "cakisan_yuzde": 0.0,
+    "mb": 2.19,
+    "ters_ornek": [
+     [
+      -25.7,
+      52.4,
+      1.3
+     ],
+     [
+      -23.6,
+      52.2,
+      0.9
+     ],
+     [
+      -25.6,
+      52.2,
+      0.0
+     ],
+     [
+      2.2,
+      52.2,
+      7.1
+     ],
+     [
+      39.4,
+      38.5,
+      6.2
+     ],
+     [
+      31.3,
+      39.5,
+      4.8
+     ]
+    ],
+    "butce": 40000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 2461,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 81.2,
+     "derinlik": 33.12,
+     "yukseklik": 14.12
+    },
+    "taban": -0.02,
+    "malzeme": 8,
+    "doku": 8,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 17.98,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.46,
+    "ters_ornek": [
+     [
+      -26.2,
+      52.2,
+      1.3
+     ],
+     [
+      -23.6,
+      52.2,
+      0.9
+     ],
+     [
+      -25.6,
+      52.2,
+      0.0
+     ],
+     [
+      2.2,
+      52.2,
+      7.1
+     ],
+     [
+      39.4,
+      38.5,
+      6.2
+     ],
+     [
+      31.3,
+      39.5,
+      4.8
+     ]
+    ],
+    "butce": 20000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 199,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 80.0,
+     "derinlik": 18.22,
+     "yukseklik": 8.22
+    },
+    "taban": -0.02,
+    "malzeme": 5,
+    "doku": 5,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 34.29,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.08,
+    "ters_ornek": [
+     [
+      28.1,
+      39.5,
+      4.2
+     ],
+     [
+      15.4,
+      52.2,
+      4.8
+     ],
+     [
+      -5.9,
+      39.5,
+      4.8
+     ],
+     [
+      19.8,
+      52.2,
+      4.7
+     ],
+     [
+      6.5,
+      39.5,
+      5.7
+     ],
+     [
+      -27.2,
+      52.2,
+      1.8
+     ]
+    ],
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ }
+}

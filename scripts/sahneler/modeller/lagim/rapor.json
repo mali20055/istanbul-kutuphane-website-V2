@@ -610,7 +610,7 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 81.31,
+    "ters_yuz_yuzde": 81.44,
     "cakisan_yuzde": 0.0,
     "mb": 3.11,
     "ters_ornek": [
@@ -662,7 +662,7 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 82.19,
+    "ters_yuz_yuzde": 82.29,
     "cakisan_yuzde": 0.0,
     "mb": 0.47,
     "ters_ornek": [
@@ -775,8 +775,8 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 61.6,
-    "cakisan_yuzde": 0.77,
+    "ters_yuz_yuzde": 64.14,
+    "cakisan_yuzde": 0.65,
     "mb": 2.6,
     "ters_ornek": [
      [
@@ -827,8 +827,8 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 61.5,
-    "cakisan_yuzde": 0.67,
+    "ters_yuz_yuzde": 64.51,
+    "cakisan_yuzde": 0.65,
     "mb": 0.38,
     "ters_ornek": [
      [
@@ -940,8 +940,8 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 70.97,
-    "cakisan_yuzde": 0.43,
+    "ters_yuz_yuzde": 74.85,
+    "cakisan_yuzde": 0.25,
     "mb": 2.71,
     "ters_ornek": [
      [
@@ -992,8 +992,8 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 70.97,
-    "cakisan_yuzde": 0.53,
+    "ters_yuz_yuzde": 74.77,
+    "cakisan_yuzde": 0.18,
     "mb": 0.4,
     "ters_ornek": [
      [
@@ -1105,8 +1105,8 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 67.3,
-    "cakisan_yuzde": 0.76,
+    "ters_yuz_yuzde": 73.18,
+    "cakisan_yuzde": 0.53,
     "mb": 2.56,
     "ters_ornek": [
      [
@@ -1157,8 +1157,8 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 66.83,
-    "cakisan_yuzde": 0.75,
+    "ters_yuz_yuzde": 73.48,
+    "cakisan_yuzde": 0.48,
     "mb": 0.36,
     "ters_ornek": [
      [
@@ -1270,8 +1270,8 @@
     "malzeme": 8,
     "doku": 16,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 75.99,
-    "cakisan_yuzde": 0.09,
+    "ters_yuz_yuzde": 76.17,
+    "cakisan_yuzde": 0.07,
     "mb": 4.73,
     "ters_ornek": [
      [
@@ -1322,8 +1322,8 @@
     "malzeme": 7,
     "doku": 7,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 75.49,
-    "cakisan_yuzde": 0.07,
+    "ters_yuz_yuzde": 75.56,
+    "cakisan_yuzde": 0.05,
     "mb": 0.87,
     "ters_ornek": [
      [
@@ -1427,7 +1427,7 @@
      "govde"
     ],
     "boyut_m": {
-     "en": 6.42,
+     "en": 6.41,
      "derinlik": 2.2,
      "yukseklik": 2.31
     },
@@ -1435,8 +1435,8 @@
     "malzeme": 6,
     "doku": 12,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 58.19,
-    "cakisan_yuzde": 0.33,
+    "ters_yuz_yuzde": 60.5,
+    "cakisan_yuzde": 0.29,
     "mb": 2.9,
     "ters_ornek": [
      [
@@ -1474,12 +1474,12 @@
     "butce_tamam": true
    },
    "orta": {
-    "ucgen": 2354,
+    "ucgen": 2356,
     "dugum": [
      "govde"
     ],
     "boyut_m": {
-     "en": 6.47,
+     "en": 6.53,
      "derinlik": 2.17,
      "yukseklik": 2.27
     },
@@ -1487,12 +1487,12 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 57.02,
-    "cakisan_yuzde": 0.42,
+    "ters_yuz_yuzde": 59.96,
+    "cakisan_yuzde": 0.55,
     "mb": 0.34,
     "ters_ornek": [
      [
-      2.0,
+      1.9,
       2.1,
       1.6
      ],
@@ -1512,7 +1512,7 @@
       1.2
      ],
      [
-      -1.0,
+      -1.1,
       2.0,
       1.9
      ],
@@ -1526,7 +1526,7 @@
     "butce_tamam": true
    },
    "uzak": {
-    "ucgen": 1030,
+    "ucgen": 1032,
     "dugum": [
      "govde"
     ],
@@ -1539,7 +1539,7 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 256,
-    "ters_yuz_yuzde": 61.66,
+    "ters_yuz_yuzde": 61.57,
     "cakisan_yuzde": 0.59,
     "mb": 0.12,
     "ters_ornek": [
@@ -1600,8 +1600,8 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 71.4,
-    "cakisan_yuzde": 0.41,
+    "ters_yuz_yuzde": 73.38,
+    "cakisan_yuzde": 0.24,
     "mb": 2.97,
     "ters_ornek": [
      [
@@ -1652,8 +1652,8 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 71.17,
-    "cakisan_yuzde": 0.39,
+    "ters_yuz_yuzde": 73.38,
+    "cakisan_yuzde": 0.24,
     "mb": 0.46,
     "ters_ornek": [
      [
@@ -1765,7 +1765,7 @@
     "malzeme": 5,
     "doku": 10,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 75.58,
+    "ters_yuz_yuzde": 76.34,
     "cakisan_yuzde": 0.44,
     "mb": 3.03,
     "ters_ornek": [
@@ -1817,8 +1817,8 @@
     "malzeme": 4,
     "doku": 4,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 75.02,
-    "cakisan_yuzde": 0.68,
+    "ters_yuz_yuzde": 75.91,
+    "cakisan_yuzde": 0.74,
     "mb": 0.48,
     "ters_ornek": [
      [
@@ -2036,7 +2036,7 @@
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 20.15,
     "cakisan_yuzde": 0.0,
-    "mb": 0.04,
+    "mb": 0.03,
     "ters_ornek": [
      [
       -0.5,
@@ -2070,6 +2070,240 @@
      ]
     ],
     "butce": 600,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kabuk": {
+  "id": "kabuk",
+  "ad": "Toprak kabuğu",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 112,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 59.0,
+     "derinlik": 22.0,
+     "yukseklik": 8.35
+    },
+    "taban": -1.4,
+    "malzeme": 1,
+    "doku": 2,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.05,
+    "butce": 200,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 112,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 59.0,
+     "derinlik": 22.0,
+     "yukseklik": 8.35
+    },
+    "taban": -1.4,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 200,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 112,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 59.0,
+     "derinlik": 22.0,
+     "yukseklik": 8.35
+    },
+    "taban": -1.4,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.01,
+    "butce": 200,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "sepet": {
+  "id": "sepet",
+  "ad": "Toprak sepeti",
+  "guven": null,
+  "kaynak": null,
+  "lod": {
+   "yakin": {
+    "ucgen": 505,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.41,
+     "yukseklik": 0.29
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 4,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.92,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      0.1,
+      -0.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.2,
+      0.1
+     ],
+     [
+      0.0,
+      -0.2,
+      0.1
+     ],
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.0
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 505,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.41,
+     "yukseklik": 0.29
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.16,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      0.1,
+      -0.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.2,
+      0.1
+     ],
+     [
+      0.0,
+      -0.2,
+      0.1
+     ],
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.0
+     ]
+    ],
+    "butce": 900,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 505,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 0.42,
+     "derinlik": 0.41,
+     "yukseklik": 0.29
+    },
+    "taban": 0.0,
+    "malzeme": 2,
+    "doku": 2,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.13,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.06,
+    "ters_ornek": [
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      0.1,
+      -0.1,
+      0.1
+     ],
+     [
+      0.0,
+      0.2,
+      0.1
+     ],
+     [
+      0.0,
+      -0.2,
+      0.1
+     ],
+     [
+      0.1,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.1,
+      -0.0
+     ]
+    ],
+    "butce": 900,
     "butce_tamam": true
    }
   },

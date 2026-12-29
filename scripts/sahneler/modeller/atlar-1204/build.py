@@ -20,7 +20,7 @@ def seki(m):
     m.over = dict(AGAC); x, y = 4.95, 5.15; K = dikd(-x, -y, x, y); m.prizma(K, 12.9, ZS, 'levha', ust=True, mat_ust='mermer')
     if m.lod < 2:
         m.silme(K, 12.9, [(0, -.05), (.18, 0), (.18, .16), (.06, .30), (0, .34)], 'mermer'); m.silme(K, ZS - .42, [(0, 0), (.08, .05), (.22, .22), (.26, .26), (.26, .42), (0, .43)], 'mermer')
-        for i in (-3.3, -1.1, 1.1, 3.3): m.box(i - .52, -3.5, ZS, i + .52, -.7, ZS + .30, 'mermer'); m.box(i - .46, -3.44, ZS + .30, i + .46, -.76, ZS + .42, 'mermer')
+        for i in (-3.3, -1.1, 1.1, 3.3): m.box(i - .56, -4.85, ZS, i + .56, -1.85, ZS + .26, 'mermer'); m.box(i - .46, -4.74, ZS + .26, i + .46, -1.96, ZS + 1.14, 'levha'); m.box(i - .54, -4.82, ZS + 1.14, i + .54, -1.88, ZS + 1.32, 'mermer')
         for i in range(3): m.box(-3.6 + i * 2.55, -y - .03, 13.55, -1.5 + i * 2.55, -y + .02, 14.75, 'mermer')
 def vinc(m):
     """Çatal vinç: sekiden dışarı eğik iki direk, tepede makara, arkada iki gergi."""
@@ -106,7 +106,7 @@ def ganimet_b(m):
     m.over = dict(AGAC); r = random.Random(21)
     for i in range(9 if m.lod == 0 else 3):
         with m.at(-1.1 + r.uniform(-.08, .08), .3 + r.uniform(-.06, .06), .02 + .05 * i, r.uniform(-9, 9)): m.box(-.75, -.5, 0, .75, .5, .035, 'tunc', alt=True)
-    with m.at(1.2, .75, .02, 6): m.box(-.7, 0, 0, .7, .10, 2.0, 'tunc'); [m.box(x0, -.03, z0, x0 + .5, 0, z0 + .72, 'tunc', alt=True) for x0 in (-.58, .08) for z0 in (.18, 1.08)]
+    sandik(m, 1.1, .8, .02, .6, .34, .45, 6, 'tunc'); samdan(m, .55, 1.0, .02, 1.6, 'tunc'); samdan(m, 1.75, 1.05, .02, 1.35, 'tunc')
     for x, y, R in ((.2, -.4, .28), (.75, -.55, .24), (.45, -.05, .3)): m.box(x - R, y - .04, .02, x + R, y + .04, .10, 'tunc') if False else None; [kadeh(m, x, y, .02, 2.2, 'tunc')]
     for i, (x, y, h, a) in enumerate(((-.2, -1.0, 1.4, 20), (-.9, -.75, 1.2, -15), (.9, -1.05, 1.5, 170))): samdan(m, x, y, .02, h, 'tunc', 1, a)
     with m.at(-2.0, -.4, .02, 20): m.torna([(.26, 0), (.26, .06), (.22, .10), (.24, .3), (.36, .52), (.40, .56)], 12 if m.lod == 0 else 6, 'mermer'); m.box(-.40, -.40, .56, .40, .40, .66, 'mermer')

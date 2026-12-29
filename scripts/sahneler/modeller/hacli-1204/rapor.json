@@ -119,44 +119,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 6,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 3.69,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.42,
-    "mb": 0.69,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.27,
     "butce": 60000,
     "butce_tamam": true
    },
@@ -171,44 +139,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 3,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 3.69,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.42,
-    "mb": 0.09,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.03,
     "butce": 30000,
     "butce_tamam": true
    },
@@ -223,44 +159,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
-    "ters_yuz_yuzde": 3.91,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.02,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.3,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.5
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.5
-     ]
-    ],
+    "mb": 0.01,
     "butce": 12000,
     "butce_tamam": true
    }
@@ -284,44 +188,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 6,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 3.65,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.66,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.27,
     "butce": 60000,
     "butce_tamam": true
    },
@@ -336,44 +208,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 3,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 3.65,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.09,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.03,
     "butce": 30000,
     "butce_tamam": true
    },
@@ -388,44 +228,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
-    "ters_yuz_yuzde": 3.91,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.02,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.3,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.5
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.5
-     ]
-    ],
+    "mb": 0.01,
     "butce": 12000,
     "butce_tamam": true
    }
@@ -449,44 +257,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 6,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 3.69,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.42,
-    "mb": 0.69,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.27,
     "butce": 60000,
     "butce_tamam": true
    },
@@ -501,44 +277,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 3,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 3.69,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.42,
-    "mb": 0.09,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.03,
     "butce": 30000,
     "butce_tamam": true
    },
@@ -553,44 +297,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
-    "ters_yuz_yuzde": 3.91,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.02,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.3,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.5
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.5
-     ]
-    ],
+    "mb": 0.01,
     "butce": 12000,
     "butce_tamam": true
    }
@@ -614,44 +326,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 6,
+    "malzeme": 1,
+    "doku": 2,
     "doku_en_buyuk": 1024,
-    "ters_yuz_yuzde": 3.65,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.67,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.27,
     "butce": 60000,
     "butce_tamam": true
    },
@@ -666,44 +346,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 3,
-    "doku": 3,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 512,
-    "ters_yuz_yuzde": 3.65,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.09,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      -0.5
-     ],
-     [
-      -0.2,
-      -0.1,
-      -0.3
-     ]
-    ],
+    "mb": 0.03,
     "butce": 30000,
     "butce_tamam": true
    },
@@ -718,44 +366,12 @@
      "yukseklik": 1.35
     },
     "taban": -0.72,
-    "malzeme": 2,
-    "doku": 2,
+    "malzeme": 1,
+    "doku": 1,
     "doku_en_buyuk": 256,
-    "ters_yuz_yuzde": 3.91,
+    "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.02,
-    "ters_ornek": [
-     [
-      0.2,
-      -0.0,
-      0.4
-     ],
-     [
-      -0.3,
-      -0.0,
-      0.3
-     ],
-     [
-      0.0,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.6
-     ],
-     [
-      -0.2,
-      -0.0,
-      0.5
-     ],
-     [
-      -0.1,
-      -0.1,
-      0.5
-     ]
-    ],
+    "mb": 0.01,
     "butce": 12000,
     "butce_tamam": true
    }
@@ -1019,12 +635,12 @@
      "yukseklik": 25.15
     },
     "taban": -3.62,
-    "malzeme": 24,
-    "doku": 48,
+    "malzeme": 13,
+    "doku": 26,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 1.46,
     "cakisan_yuzde": 0.52,
-    "mb": 4.2,
+    "mb": 2.41,
     "ters_ornek": [
      [
       -1.0,
@@ -1077,12 +693,12 @@
      "yukseklik": 25.15
     },
     "taban": -3.62,
-    "malzeme": 22,
-    "doku": 22,
+    "malzeme": 13,
+    "doku": 13,
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 1.29,
     "cakisan_yuzde": 0.14,
-    "mb": 0.65,
+    "mb": 0.41,
     "ters_ornek": [
      [
       -0.4,
@@ -1132,12 +748,12 @@
      "yukseklik": 25.15
     },
     "taban": -2.32,
-    "malzeme": 7,
-    "doku": 7,
+    "malzeme": 5,
+    "doku": 5,
     "doku_en_buyuk": 256,
     "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.06,
+    "mb": 0.05,
     "butce": 12000,
     "butce_tamam": true
    }
@@ -1161,12 +777,12 @@
      "yukseklik": 6.45
     },
     "taban": 13.7,
-    "malzeme": 5,
-    "doku": 10,
+    "malzeme": 3,
+    "doku": 6,
     "doku_en_buyuk": 1024,
     "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 1.34,
+    "mb": 0.88,
     "butce": 60000,
     "butce_tamam": true
    },
@@ -1181,12 +797,12 @@
      "yukseklik": 6.43
     },
     "taban": 13.7,
-    "malzeme": 5,
-    "doku": 5,
+    "malzeme": 3,
+    "doku": 3,
     "doku_en_buyuk": 512,
     "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
-    "mb": 0.24,
+    "mb": 0.17,
     "butce": 30000,
     "butce_tamam": true
    },
@@ -1207,6 +823,75 @@
     "ters_yuz_yuzde": 0.0,
     "cakisan_yuzde": 0.0,
     "mb": 0.05,
+    "butce": 12000,
+    "butce_tamam": true
+   }
+  },
+  "gecti": true
+ },
+ "kopru": {
+  "id": "kopru",
+  "ad": "Uçan köprü",
+  "guven": null,
+  "kaynak": "Robert de Clari, La Conquête de Constantinople §44, §70–78; Villehardouin §232–244; ölçüler temsilî",
+  "lod": {
+   "yakin": {
+    "ucgen": 2724,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.42,
+     "derinlik": 19.92,
+     "yukseklik": 8.0
+    },
+    "taban": -0.376,
+    "malzeme": 4,
+    "doku": 8,
+    "doku_en_buyuk": 1024,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.06,
+    "mb": 1.22,
+    "butce": 60000,
+    "butce_tamam": true
+   },
+   "orta": {
+    "ucgen": 620,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.42,
+     "derinlik": 19.91,
+     "yukseklik": 8.01
+    },
+    "taban": -0.389,
+    "malzeme": 4,
+    "doku": 4,
+    "doku_en_buyuk": 512,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.06,
+    "mb": 0.23,
+    "butce": 30000,
+    "butce_tamam": true
+   },
+   "uzak": {
+    "ucgen": 12,
+    "dugum": [
+     "govde"
+    ],
+    "boyut_m": {
+     "en": 2.04,
+     "derinlik": 17.38,
+     "yukseklik": 0.05
+    },
+    "taban": -0.03,
+    "malzeme": 1,
+    "doku": 1,
+    "doku_en_buyuk": 256,
+    "ters_yuz_yuzde": 0.0,
+    "cakisan_yuzde": 0.0,
+    "mb": 0.02,
     "butce": 12000,
     "butce_tamam": true
    }
