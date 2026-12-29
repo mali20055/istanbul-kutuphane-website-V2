@@ -6,7 +6,7 @@ const f = rastgele(1453), M = '#lagim/', PL = JSON.parse(fs.readFileSync(new URL
 const der = (dx, dz) => (Math.atan2(dx, dz) * 180) / Math.PI;
 // Kandiller: dayakların iç yüzünde, sırayla bir sağda bir solda. [x, z, yön]
 const dayakta = (D, sec, b = 0.6) => sec.map((i, k) => { const [x, z, ux, uz, w] = D[i], s = k % 2 ? 1 : -1, nx = -uz * s, nz = ux * s; return [x + nx * (w - 0.27), z + nz * (w - 0.27), der(-nx, -nz)]; });
-const KANDIL = [...dayakta(PL.dayak[0], [0, 3, 5, 8, 10, 13]), ...dayakta(PL.dayak[1], [1, 3, 5, 7, 9]), ...dayakta(PL.dayak[3], [0]), [-2.85, -1.52, 0], [-0.55, 1.86, 180], [-2.85, 2.42, 180], [11.1, 4.5, 90], [-25.6, 3.42, 0], [-28.6, 6.56, 180], [20.7, 2.55, 180]];
+const KANDIL = [...dayakta(PL.dayak[0], [0, 3, 5, 8, 10, 13]), ...dayakta(PL.dayak[1], [1, 3, 5, 7, 9]), ...dayakta(PL.dayak[3], [0]), [-2.85, -1.52, 0], [-0.55, 1.86, 180], [-2.85, 2.42, 180], [11.1, 4.5, 90], [13.7, 4.53, 180], [23.1, -0.13, 0], [-25.6, 3.42, 0], [-28.6, 6.56, 180], [20.7, 2.55, 180]];
 const LAMBA = KANDIL.map(([x, z]) => [x, 1.52, z]);
 const YAN = [[3.0, 1.72], [3.0, -1.62]], DUS = [1.25, 1.72]; // yanan dikmeler; ortadaki olay betiğinde devrilir
 const ATES = [...YAN, DUS];
@@ -15,10 +15,11 @@ const TASI = [[-2.8, -4.9], [-2.7, -3.2], [-3.2, -1.2], [-3.7, 0.2], [-4.8, 0.5]
 const pears = { ad: 'E. Pears, The Destruction of the Greek Empire (1903), XIII. bölüm (Barbaro, Sphrantzes ve Tetaldi’den)', url: 'https://www.gutenberg.org/ebooks/58119' }, barbaro = { ad: 'Nicolò Barbaro, Giornale dell’assedio di Costantinopoli, 16 ve 21–25 Mayıs 1453' }, emecen = { ad: 'F. Emecen, Konstantinopolis’in son kuşatması ve düşüşü, Büyük İstanbul Tarihi', url: 'https://istanbultarihi.ist/' }, agricola = { ad: 'G. Agricola, De re metallica (1556)', url: 'https://commons.wikimedia.org/wiki/Category:Illustrations_from_De_re_metallica' };
 export default {
   id: 'lagim-savasi', ad: 'Yer altında savaş', tarih: 'Mayıs 1453', odak: [0, 0], yaricap: 12, yakinMenzil: 80, ortaMenzil: 120,
-  gok: { hdr: 'acik', gunes: { az: 200, yuk: 68, guc: 9, renk: '#fff0d8' }, siddet: 2.6, pozlama: 1.45, ic: true, titresim: 0.09, sis: { renk: '#1c120b', uzak: 70 } },
+  gok: { hdr: 'acik', gunes: { az: 200, yuk: 68, guc: 6, renk: '#fff0d8' }, siddet: 0.5, pozlama: 1.55, ic: true, titresim: 0.09, sis: { renk: '#1c120b', uzak: 70 } },
   zemin: null,
   yapilar: () => PL.merkez.map((x, k) => ({ m: `${M}p${k}`, x, y: 0, z: 0, modul: false, lod: 'yakin' })).concat(YAN.map(([x, z], i) => ({ m: M + 'yanan', x, y: 0, z, r: i * 140, modul: false, lod: 'yakin' }))),
   esya: () => [
+    { m: M + 'kabuk', x: 0, y: 0, z: 0, r: 0 },
     ...KANDIL.map(([x, z, r]) => ({ m: M + 'kandil', x, y: 1.52, z, r, golgesiz: true })),
     ...ATES.map(([x, z], i) => ({ m: M + 'cali', x, y: 0, z, r: i * 77 })),
     // Osmanlı tarafı: kazılan toprak ve aletler
@@ -31,7 +32,7 @@ export default {
   ],
   hareketli: [{ m: M + 'yanan', ad: 'dikme', x: DUS[0], y: 0, z: DUS[1], r: 60 }],
   aksesuar: {
-    kazma: { sekil: 'kazma', kemik: 'elSag' }, kurek: { sekil: 'kurek', kemik: 'elSag' }, sepet: { sekil: 'sepet', kemik: 'elSol' }, mesale: { sekil: 'mesale', kemik: 'elSag' }, kilic: { sekil: 'kilic', kemik: 'elSag' }, balta: { sekil: 'balta', kemik: 'elSag' }, fener: { sekil: 'fener', kemik: 'elSag' }, mizrak: { sekil: 'kisa-mizrak', kemik: 'elSag' },
+    kazma: { sekil: 'kazma', kemik: 'elSag' }, kurek: { sekil: 'kurek', kemik: 'elSag' }, sepet: { m: M + 'sepet', kemik: 'elSol', yer: [0, -0.12, 0.13] }, mesale: { sekil: 'mesale', kemik: 'elSag' }, kilic: { sekil: 'kilic', kemik: 'elSag' }, balta: { sekil: 'balta', kemik: 'elSag' }, fener: { sekil: 'fener', kemik: 'elSag' }, mizrak: { sekil: 'kisa-mizrak', kemik: 'elSag' },
   },
   kalabalik: () => [
     // Lağımcılar: ikisi alet elde karşı koyar, biri hâlâ direğin dibinde, öbürleri galeriye kaçar
@@ -57,6 +58,7 @@ export default {
   isikler: [
     ...KANDIL.map(([x, z, r]) => ({ yer: [x + 0.16 * Math.sin((r * Math.PI) / 180), 1.64, z + 0.16 * Math.cos((r * Math.PI) / 180)], guc: 19, renk: '#ffd3a2', r: 0.07 })),
     ...ATES.map(([x, z]) => ({ yer: [x - 0.25, 0.75, z], guc: 62, renk: '#ffc48c', r: 0.22 })),
+    ...[[-27.2, 4.7], [22, 1.0]].map(([x, z]) => ({ yer: [x, 6.4, z], guc: 230, renk: '#dbe6ff', r: 0.5 })),
     { yer: [-2.9, 0.75, -5.05], guc: 14, renk: '#ffa060', r: 0.12 },
   ],
   hava: [
@@ -64,9 +66,9 @@ export default {
     { tur: 'ates', ad: 'yangin', yerler: ATES.map(([x, z]) => [x, 0.12, z]), boy: 0.95, parlak: 2.6 }, { tur: 'ates', yerler: YAN.flatMap(([x, z]) => [[x - 0.08, 0.75, z + 0.06], [x + 0.05, 1.2, z - 0.06]]), boy: 0.5, parlak: 2.4 }, { tur: 'ates', ad: 'dikme-alev', yerler: [[DUS[0] - 0.08, 0.75, DUS[1] + 0.06], [DUS[0] + 0.05, 1.2, DUS[1] - 0.06]], boy: 0.5, parlak: 2.4 },
     { tur: 'halka', yerler: ATES.map(([x, z]) => [x, 0.8, z]), boy: 1.7, renk: '#ff8a3e', parlak: 0.1 },
     { tur: 'ates', yerler: [[-3.15, 0.3, -5.6], [-2.55, 0.2, -5.3]], boy: 0.24 },
-    { tur: 'duman', yerler: ATES.map(([x, z]) => [x, 1.55, z]), n: 14, boyut: [0.4, 1.8], omur: 6, hiz: 0.14, yogun: 0.26, renk: '#dcc6aa', ruzgar: [-0.45, 0.0, -0.1] },
-    { tur: 'duman', yerler: [[-2.9, 0.3, -5.8]], n: 12, boyut: [0.2, 1.1], omur: 6, hiz: 0.28, yogun: 0.3, renk: '#cdb79c', ruzgar: [0, 0.02, 0.18] },
-    { tur: 'duman', ad: 'toz-bulutu', gizle: true, yerler: [[1.0, 1.7, 1.3], [0.2, 0.5, 1.7], [1.3, 0.6, 0.9]], n: 16, boyut: [0.5, 2.2], omur: 5, hiz: 0.05, yogun: 0.42, renk: '#e0c39a', ruzgar: [-0.35, 0, -0.12] },
+    { tur: 'duman', ad: 'is', yerler: ATES.map(([x, z]) => [x, 1.55, z]), n: 14, boyut: [0.4, 1.8], omur: 6, hiz: 0.14, yogun: 0.26, renk: '#dcc6aa', ruzgar: [-0.45, 0.0, -0.1] },
+    { tur: 'duman', ad: 'is', yerler: [[-2.9, 0.3, -5.8]], n: 12, boyut: [0.2, 1.1], omur: 6, hiz: 0.28, yogun: 0.3, renk: '#cdb79c', ruzgar: [0, 0.02, 0.18] },
+    { tur: 'duman', ad: 'toz-bulutu', gizle: true, yerler: [[1.0, 1.7, 1.3], [0.2, 0.5, 1.7], [1.3, 0.6, 0.9]], n: 16, boyut: [0.5, 2.2], omur: 5, hiz: 0.05, yogun: 0.24, renk: '#d8b98e', ruzgar: [-0.35, 0, -0.12] },
     { tur: 'isin', yerler: [[-27.2, 6.9, 4.7], [22, 6.9, 1.0]], yon: [0.03, -1, 0.05], boyut: [1.2, 1.2], uzun: 7, renk: '#dfe8ff', parlak: 0.3 },
     { tur: 'toz', kutu: [-12, 0.1, -3, 9, 2.3, 3], n: 420, renk: '#ffcf9a' }, { tur: 'toz', kutu: [-29, 0.1, 3, -24.8, 5, 7], n: 120, renk: '#f0ead8' },
   ],
@@ -81,7 +83,7 @@ export default {
   pisir: { boy: 3072, ornek: 14 },
   cekim: {
     lagim: {
-      yol: [{ p: [-4.25, 2.0, 1.3], b: [1.6, 1.15, -0.5], a: 52 }, { p: [-3.55, 1.62, 1.25], b: [2.0, 1.1, -0.3], a: 48 }, { p: [-2.9, 1.5, 0.95], b: [2.4, 1.1, -0.35], a: 48 }],
+      yol: [{ p: [-4.25, 2.0, 1.3], b: [1.6, 1.15, -0.5], a: 52 }, { p: [-3.55, 1.62, 1.25], b: [2.0, 1.1, -0.12], a: 48 }, { p: [-2.9, 1.5, 0.95], b: [2.4, 1.1, -0.15], a: 48 }],
       sure: 32, gelis: 5, dar: [{ p: [-4.25, 1.95, 0.9], b: [1.6, 1.1, 0.0], a: 52 }, { p: [-3.7, 1.62, 0.75], b: [2.0, 1.05, 0.0], a: 50 }, { p: [-3.2, 1.5, 0.6], b: [2.4, 1.05, 0.0], a: 50 }],
     },
   },

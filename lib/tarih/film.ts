@@ -240,12 +240,13 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'yenikapi-koy',
-        stage: { k: 'harita', view: 'yenikapi', layers: ['eskikiyi'], draw: ['eskikiyi'], marks: ['yenikapi'] },
-        text: 'Tarihî Yarımada’nın en eski yerleşmesi ise Yenikapı’da, bugünkü deniz seviyesinin altında ortaya çıktı. Sekiz bin yılı aşkın bu köyde ahşap kulübelerin izleri ve ölülerin cenin biçiminde kıvrılarak gömüldüğü mezarlar bulundu. Haritadaki altın çizgi Bizans çağındaki kıyıyı gösterir; o kıyının önü bugün dolgu ve karadır.',
+        stage: { k: 'sahne', id: 'yenikapi-koyu', an: 'yenikapi-koy' },
+        text: 'Tarihî Yarımada’nın en eski yerleşmesi ise Yenikapı’da, bugünkü deniz seviyesinin altında ortaya çıktı. Sekiz bin yılı aşkın bu köyde ahşap kulübelerin izleri ve ölülerin cenin biçiminde kıvrılarak gömüldüğü mezarlar bulundu. Köy kurulduğunda deniz bugünkünden alçaktı; kulübeler bir dere ağzının ve sazlığın yanında duruyordu.',
       },
       {
         id: 'ayak-izleri',
-        stage: { k: 'gorsel', img: 'ayakizleri', kb: 'yukari' },
+        stage: { k: 'sahne', id: 'yenikapi-koyu', an: 'ayak-izleri' },
+        eser: { img: 'ayakizleri', note: 'Kazıda bulunan ayak izleri.' },
         text: 'Yenikapı’da, yumuşak kil üzerinde bırakılmış yüzlerce ayak izi de korunmuştu; bu, dünyada az rastlanan bir buluntudur. Bütün bu keşifler planlı bir arkeoloji projesinin değil, 2004’te başlayan Marmaray ve metro inşaatının ürünüdür. Kazılar 2013’e kadar sürdü.',
         card: {
           t: 'Aynı kazı, Bizans’ın Theodosius Limanı’nın dolgusu içinde otuzdan fazla gemi batığını da gün ışığına çıkardı. Buluntular yüzünden Marmaray projesi dört yıl gecikti.',
@@ -883,7 +884,7 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'tunel',
-        stage: { k: 'harita', view: 'galata', layers: ['galata', 'galatakoprusu', 'tunel'], draw: ['tunel'], marks: ['karakoy', 'beyoglu'] },
+        stage: { k: 'sahne', id: 'tunel-1875', an: 'tunel' },
         text: 'Karaköy’den Beyoğlu’na tırmanan dik yokuş da bir çözüm bekliyordu. 17 Ocak 1875’te iki semt arasında yeraltından işleyen Tünel açıldı. Londra metrosundan sonra dünyanın en eski ikinci yeraltı kent demiryolu olan Tünel, bugün de çalışmaktadır.',
         card: {
           t: 'Boğaz’ın altından tren geçirme fikri Marmaray’dan en az 122 yıl eskidir: 1891’de Simon Préault, içinden buharlı trenlerin geçeceği bir tüp önerdi.',

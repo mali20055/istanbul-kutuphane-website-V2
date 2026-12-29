@@ -53,12 +53,12 @@ export default {
     M('siper'), M('dis-sur'), M('ic-sur'), M('hendek'),
     ...[[-90, 'a', 'yakin'], [90, 'b', 'yakin'], [-146, 'b', 'orta'], [146, 'a', 'orta'], [-202, 'a', 'orta'], [202, 'b', 'orta'], [-258, 'b', 'uzak'], [258, 'a', 'uzak'], [-314, 'a', 'uzak'], [314, 'b', 'uzak'], [-370, 'b', 'uzak'], [370, 'a', 'uzak'], [-426, 'a', 'uzak'], [426, 'b', 'uzak'], [-482, 'b', 'uzak'], [482, 'a', 'uzak']].map(([z, k, lod]) => M('kesit-' + k, z, { lod })),
     // Osmanlı hattı: siperler, büyük top, ikinci top, kuleler, mancınık
-    ...SIPER_Z.map((z) => ({ m: SP + 'siper-hatti', x: -75, z, r: 90, dy: -0.12, lod: 'yakin', modul: true })),
+    ...SIPER_Z.map((z) => ({ m: SP + 'siper-hatti', x: -75, z, r: 90, dy: -0.12, lod: 'yakin', modul: z < -30 || z > 38 })),
     { m: '3/top-orban/batarya', x: TOP[0], z: TOP[1], y: ZD - 0.03, r: TOPR, lod: 'yakin' }, { m: '3/top-orban/buyuk', x: -82, z: -20, r: 76, lod: 'yakin' }, { m: '3/top-orban/gulle-yigini', x: -86.5, z: -16.2, r: 40, lod: 'yakin' }, { m: '3/top-orban/barut-yeri', x: -95.5, z: 27.5, r: 100, lod: 'yakin' },
     { m: SP + 'kule', x: -66.4, z: -49, r: 90, lod: 'yakin' }, { m: SP + 'kule-yanik', x: -67.5, z: 47, r: 84, lod: 'yakin' }, { m: '0/mancinik', x: -101, z: -29, r: 84, lod: 'yakin' },
     ...[[-64.6, -14.6, 86], [-65, 7.6, 97], [-64.4, 13.4, 104]].map(([x, z, r]) => ({ m: SP + 'mantelet', x, z, r, lod: 'yakin' })), ...[[-36.6, -10.4, 88], [-35.8, 15.4, 120], [-38.8, 21.4, 104], [-38.4, -18, 70]].map(([x, z, r]) => ({ m: SP + 'mantelet-tekerlekli', x, z, r, lod: 'yakin' })),
     ...MERDIVEN.map(({ x, z, k }) => ({ m: SP + 'merdiven-kisa', x, z, y: rampa(x) - 0.25, r: 90 + (k ? 5 : -4), egX: 37.5, lod: 'yakin', gecilir: true, modul: false })), { m: SP + 'merdiven-uzun', x: -26.1, z: 17.4, y: ZD - 0.1, r: 90, egX: 24, lod: 'yakin', gecilir: true, modul: false }, { m: SP + 'merdiven-uzun', x: -26.0, z: -24.4, y: ZD - 0.1, r: 92, egX: 24, lod: 'yakin', gecilir: true, modul: false },
-    ...[[-30, -12.4, 20], [-33.2, 9.8, 100], [-37.8, 12.2, 40], [-55.4, -14.6, 10], [-58, 15.2, 60], [-46.4, 17.2, 130]].map(([x, z, r]) => ({ m: SP + 'cali-yigini', x, z, r, dy: -0.15, s: 0.8, lod: 'yakin' })), ...[[-28.4, 9.6, 10], [-31.8, -17.6, 130], [-26.6, -12.8, 60], [-29.6, 6.2, 200]].map(([x, z, r]) => ({ m: '0/moloz-dokuntu', x, z, r, dy: -0.05, lod: 'yakin' })),
+    ...[[-30, -12.4, 20], [-33.2, 9.8, 100], [-37.8, 12.2, 40], [-55.4, -14.6, 10], [-58, 15.2, 60], [-46.4, 17.2, 130]].map(([x, z, r]) => ({ m: SP + 'cali-yigini', x, z, r, dy: -0.15, s: 0.8, lod: 'yakin' })), ...[[-31.8, -17.6, 130], [-27.4, 20.6, 60]].map(([x, z, r]) => ({ m: '0/moloz-dokuntu', x, z, r, dy: -0.05, lod: 'yakin' })),
     // Ordugâh: siperlerin gerisinde çadırlar
     ...serp({ alan: [-330, -190, -128, 200], n: 74, ara: 15, tohum: 5, uygun: (x, z) => (Math.abs(z - 2) < 9 ? 0 : 0.8) }).map((p, i) => ({ m: i % 9 === 4 ? '3/osmanli-cadiri/sipahi' : i % 3 === 2 ? '3/osmanli-cadiri/asker-kece' : '3/osmanli-cadiri/asker', x: p.x, z: p.z, r: 90 + f.ara(-25, 25), dy: -0.08, lod: 'uzak', modul: true })),
     // Sur içi: Lykos vadisinde bostanlar ve seyrek evler
@@ -66,8 +66,8 @@ export default {
   ],
   esya: () => [
     ...MESALE.map(([x, z]) => ({ m: '#karadan-gemiler/mesale', x, z, r: f() * 360 })), { m: '#karadan-gemiler/kos', x: -92.6, z: -7.4, r: 90 }, { m: '#karadan-gemiler/kos', x: -93.4, z: -10.2, r: 84 }, ...[[-90.6, 3.2], [-90.8, 9.2]].map(([x, z]) => ({ m: '#karadan-gemiler/tug', x, z })),
-    ...[[-90.2, 1.4], [-90.4, 11], [-72.6, -14], [-72.4, 15.6], [-64, 8.6], [-94, -13.6], [-26.6, 4.9]].map(([x, z]) => ({ m: '#karadan-gemiler/sancak', x, z })), { m: '#karadan-gemiler/sancak', x: -17.9, z: -8.6, y: 3.4, s: 0.9 }, { m: '#karadan-gemiler/sancak', x: -17.7, z: 5.9, y: 3.3, s: 0.9 },
-    ...dizi(26, () => ({ m: SP + 'cali-demeti', x: f.ara(-60, -43), z: f.ara(-22, 19), r: f() * 360, dy: 0.02, egZ: f.ara(-8, 8) })), ...dizi(14, () => ({ m: '#son-saldiri/tas', x: f.ara(-40, -24), z: f.ara(-22, 20), r: f() * 360, s: f.ara(0.6, 1.5), dy: 0.05 })), ...dizi(22, () => ({ m: '#son-saldiri/tas', x: f.ara(-29, -22.6), z: f.ara(-13, 9), r: f() * 360, s: f.ara(0.5, 1.2), dy: 0.05 })), ...dizi(22, () => ({ m: '#son-saldiri/tahta', x: f.ara(-31, -21), z: f.ara(-4, 7), r: f() * 360, dy: 0.12 })),
+    ...[[-90.2, 1.4], [-90.4, 11], [-72.6, -14], [-72.4, 15.6], [-64, 8.6], [-94, -13.6]].map(([x, z]) => ({ m: '#karadan-gemiler/sancak', x, z })), { m: '#karadan-gemiler/sancak', x: -17.9, z: -8.6, y: 3.4, s: 0.9 }, { m: '#karadan-gemiler/sancak', x: -17.7, z: 5.9, y: 3.3, s: 0.9 },
+    ...dizi(26, () => ({ m: SP + 'cali-demeti', x: f.ara(-60, -43), z: f.ara(-22, 19), r: f() * 360, dy: 0.02, egZ: f.ara(-8, 8) })), ...dizi(22, () => ({ m: '#son-saldiri/tahta', x: f.ara(-31, -21), z: f.ara(-4, 7), r: f() * 360, dy: 0.12 })),
     ...dizi(6, (i) => ({ m: SP + 'sepet', x: -70.6 + (i % 2) * 0.3, z: 6.6 + i * 0.98, r: i * 40 })), ...dizi(5, (i) => ({ m: SP + 'sepet', x: -70.4, z: -21.5 + i * 1.0, r: i * 40 })),
     ...[[-97, 6.4], [-97.8, 7.3], [-96.6, 7.6], [-94.6, 31]].map(([x, z], i) => ({ m: i % 2 ? '!3-fici' : '!3-sandik', x, z, r: i * 50 })), ...[[-68.8, -2.6, 6], [-69.6, -1.9, 9]].map(([x, z, r]) => ({ m: SP + 'merdiven-kisa', x, z, r, egX: 89, dy: 0.14 })), { m: SP + 'merdiven-kisa', x: -47.6, z: -9.4, r: 70, egX: 86, dy: 0.3 }, ...ATES.slice(0, 5).map(([x, z]) => ({ m: SP + 'cali-demeti', x, z, r: f() * 360, dy: 0.05 })), ...ATES.slice(0, 5).map(([x, z]) => ({ m: SP + 'cali-demeti', x: x + 0.2, z: z + 0.2, r: f() * 360, dy: 0.25 })),
   ],
@@ -80,7 +80,7 @@ export default {
   hareketli: [{ m: '3/top-orban/gulle', ad: 'gulle', x: -78, y: -8, z: 21, gizle: true }],
   aksesuar: {
     borek: { m: '#karadan-gemiler/bork', kemik: 'bas', yer: [0, -0.02, 0] }, borekKalkan: { m: '#son-saldiri/bork-kalkan', kemik: 'bas', yer: [0, -0.02, 0] }, sarik: { m: '#karadan-gemiler/sarik', kemik: 'bas', yer: [0, -0.01, 0] }, sarikKalkan: { m: '#son-saldiri/sarik-kalkan', kemik: 'bas', yer: [0, -0.01, 0] },
-    pala: { sekil: 'pala', kemik: 'elSag', olcek: 1.15 }, kilic: { sekil: 'kilic', kemik: 'elSag', olcek: 1.15 }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, yay: { sekil: 'yay', kemik: 'elSol', don: [0, 0, -90] }, yay2: { sekil: 'yay', kemik: 'elSol', don: [0, 90, -90] },
+    pala: { sekil: 'pala', kemik: 'elSag', olcek: 1.15 }, kilic: { sekil: 'kilic', kemik: 'elSag', olcek: 1.15 }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, yay: { sekil: 'yay', kemik: 'elSol', don: [0, 0, -90] },
     tas: { sekil: 'taskiri', kemik: 'elSag' }, sancak: { sekil: 'sancak', kemik: 'elSag', renk: '#9a241d' }, davul: { m: '#karadan-gemiler/davul', kemik: 'govde', yer: [0, 0.02, 0.3] }, cuval: { sekil: 'cuval', kemik: 'sirt' },
   },
   kalabalik: () => {
@@ -89,7 +89,7 @@ export default {
     const etek = MERDIVEN.flatMap(({ x, z }) => [[x - 0.7, z - 0.62, 96], [x - 0.6, z + 0.66, 82], [x - 1.7, z + 0.1, 90], [x - 2.1, z - 1.0, 78], [x - 2.4, z + 1.1, 98]]);
     return [
       // Yeniçeriler: üç küme hâlinde yarığa koşar, içeri girip iki sur arasında güneye döner
-      ...dizi(4, (i) => ({ ad: 'yeniceri' + i, kim: YENICERI, n: 36, yol: HUC, sira: 3, yay: 1.35, aralik: 1.75, bas: 3 + i * 35, hiz: 2.7, yap: 'kos', dongu: 'sar', aksesuar: ['borekKalkan', 'borek', 'borekKalkan', 'pala', 'borekKalkan'], renk: ['#c4d0ec', '#e6e4d8', '#ecc9b0', '#b4c8b0'][i], tohum: 3 + i })),
+      ...dizi(4, (i) => ({ ad: 'yeniceri' + i, kim: YENICERI, n: 45, yol: HUC, sira: 3, yay: 1.35, aralik: 1.75, bas: 3 + i * 35, hiz: 2.7, yap: 'kos', dongu: 'sar', aksesuar: ['borekKalkan', 'borek', 'borekKalkan', 'pala', 'borekKalkan'], renk: ['#c4d0ec', '#e6e4d8', '#ecc9b0', '#b4c8b0'][i], tohum: 3 + i })),
       { ad: 'sancakli', kim: '3-savunucu-rum-okcu', n: 4, yol: HUC, sira: 1, yay: 0.2, aralik: 35, bas: 6.5, hiz: 2.7, yap: 'kos', dongu: 'sar', aksesuar: ['sancak', 'sancakY'], tohum: 8 },
       // Azaplar ve Anadolu askeri: merdivenlere yüklenir, geri atılır
       { ad: 'azap', kim: AZAP, n: 30, yol: HUC2, sira: 3, yay: 2.0, aralik: 2.0, dongu: 'gitgel', hiz: 2.4, yap: 'kos', aksesuar: ['sarikKalkan', 'mizrak', 'pala', 'sarikKalkan'], renk: '#e4dcc4', tohum: 11 }, { ad: 'anadolu', kim: AZAP, n: 26, yol: HUC3, sira: 3, yay: 1.8, aralik: 2.1, dongu: 'gitgel', hiz: 2.3, yap: 'kos', aksesuar: ['sarikKalkan', 'pala', 'mizrak'], renk: '#cfe0c0', tohum: 12 },
@@ -110,7 +110,7 @@ export default {
       { ad: 'giustiniani', kim: ['3-savunucu-ceneviz-zirhli', '3-savunucu-ceneviz-arbaletci'], yerler: Y([[-7.0, 9.0, 60], [-7.6, 9.7, 62], [-6.5, 8.4, 58]]), yap: 'dur', tohum: 30 },
       // Ön plan: hendeğin iç kıyısında sancaktar, çavuş, okçular
       { ad: 'cavus', kim: '3-soylu-erkek', yerler: Y([[-28.6, 7.0, 74]]), yap: 'alkis', aksesuar: ['sarik'], tohum: 40 }, { ad: 'sancaktar', kim: '3-savunucu-rum-okcu', yerler: Y([[-40.2, -5.2, 88]]), yap: 'dur', aksesuar: ['sancak'], tohum: 41 },
-      { ad: 'okcu', kim: YENICERI, yerler: Y([[-37.3, -12.4, 84], [-37.5, -8.5, 88], [-37.2, 13.6, 62], [-35.4, 17.6, 66], [-31.8, 10.6, 60], [-31.0, 12.4, 58], [-40.0, 21.0, 70], [-39.6, 22.6, 74], [-32.2, -11.6, 70], [-31.4, -14.8, 74], [-39.6, -17.4, 60], [-38.4, -12.6, 78]]), yap: 'nisan', aksesuar: ['yay', 'yay2'], tohum: 42 },
+      { ad: 'okcu', kim: YENICERI, yerler: Y([[-37.3, -12.4, 84], [-37.5, -8.5, 88], [-37.2, 13.6, 62], [-35.4, 17.6, 66], [-31.8, 10.6, 60], [-31.0, 12.4, 58], [-40.0, 21.0, 70], [-39.6, 22.6, 74], [-32.2, -11.6, 70], [-31.4, -14.8, 74], [-39.6, -17.4, 60], [-38.4, -12.6, 78]]), yap: 'nisan', aksesuar: ['yay'], tohum: 42 },
       { ad: 'dusen', kim: AZAP, yerler: Y([[-28.4, -9.0, 200], [-46.4, -8.4, 300]]), yap: 'dus', tohum: 43 },
       // Osmanlı siperleri
       { ad: 'siperdeki', kim: ['3-savunucu-rum-okcu', '4-kurt-arnavut-tasra'], yerler: Y(SIPER_Z.filter((z) => z > -45 && z < 50).flatMap((z) => [[-77.9, z - 1.2, 90 + f.ara(-8, 8)], [-78.1 - f(), z + 1.1, 90 + f.ara(-10, 10)]])), yap: 'nisan', aksesuar: ['yay'], tohum: 44 },
@@ -135,14 +135,14 @@ export default {
     { tur: 'toz', kutu: [-46, -2, -16, -14, 6, 18], n: 420, boy: 0.014 },
     { tur: 'ok', nereden: [-79, -0.5, -40, -36, 0.4, 36], nereye: [-19.5, 4.4, -13, -12, 8, 24], n: 40, kavis: 4.2, omur: 1.7, ara: 4.2, renk: '#5e4a36' }, { tur: 'ok', nereden: [-19.8, 5.2, -13, -18.6, 6.2, 8], nereye: [-48, -2.2, -16, -30, -1.2, 18], n: 24, kavis: 1.4, omur: 1.1, ara: 4.4, renk: '#5e4a36' }, { tur: 'ok', nereden: [0, 12, -14, 1, 12.6, 20], nereye: [-52, -2.4, -16, -34, -1.6, 18], n: 9, kavis: 2.2, omur: 1.8, ara: 5.5, renk: '#ff9a3c', parlak: 6, boy: 0.5 },
     { tur: 'ok', kure: true, boy: 0.1, nereden: [-19.6, 5.0, -12, -19.2, 5.8, 7], nereye: [-29, -1, -13, -24, 0.4, 8], n: 9, kavis: 0.9, omur: 0.95, ara: 3.6, renk: '#a89c86' },
-    { tur: 'bayrak', yerler: [[-90.2, 1.4], [-72.6, -14], [-64, 8.6], [-26.6, 4.9]].map(([x, z]) => [x, h(x, z) + 4.35, z]), boyut: [2, 1.3], renkler: ['#9c2420'], aci: 130 }, { tur: 'bayrak', yerler: [[-90.4, 11], [-72.4, 15.6], [-94, -13.6]].map(([x, z]) => [x, h(x, z) + 4.35, z]), boyut: [2, 1.3], renkler: ['#2f6a40'], aci: 130 },
+    { tur: 'bayrak', yerler: [[-90.2, 1.4], [-72.6, -14], [-64, 8.6]].map(([x, z]) => [x, h(x, z) + 4.35, z]), boyut: [2, 1.3], renkler: ['#9c2420'], aci: 130 }, { tur: 'bayrak', yerler: [[-90.4, 11], [-72.4, 15.6], [-94, -13.6]].map(([x, z]) => [x, h(x, z) + 4.35, z]), boyut: [2, 1.3], renkler: ['#2f6a40'], aci: 130 },
     { tur: 'bayrak', yerler: [[-17.9, 7.3, -8.6]], boyut: [1.9, 1.3], renkler: ['#8e1f1c', '#e2b84a'], desen: 'kartal', aci: 130 }, { tur: 'bayrak', yerler: [[-17.7, 7.2, 5.9]], boyut: [1.8, 1.25], renkler: ['#e6e0d2', '#a3241f'], desen: 'hac', aci: 130 },
   ],
   bilgi: [
     { baslik: 'Surun yerine kazıklı siper', metin: 'Toplar gündüz dış suru yıkıyor, savunucular gece gediği kapatıyordu: kazıklar, kalaslar, çalı demetleri, deriler, üstte toprak dolu fıçılar. Kaynaklar bu sipere stavroma der. Son gece asıl çarpışma surda değil, bu toprak siperde oldu.', yer: [-23.2, 4.2, -5.6], duzey: 'belgeli', kaynak: [K.pears, K.barbaro], menzil: 60 },
     { baslik: 'Orban’ın topu', metin: 'Dökümcü Orban’ın büyük topu, Kritoboulos’un verdiği kalıp ölçüsüne göre yaklaşık sekiz metre uzunluğundaydı. Khalkokondyles gündüz yedi, gece bir atış yaptığını yazar. Surdan uzaklığı ve buradaki yeri tahmindir.', yer: [-83, 1.2, 19.4], duzey: 'tahmin', kaynak: [K.krito, K.pears], menzil: 26 },
     { baslik: 'Dolan hendek', metin: 'Yirmi metre genişliğindeki hendek kuşatma boyunca toprak, çalı ve sur molozuyla dolduruldu. Lykos vadisindeki bu kesim, saldıranların yan yana koşabileceği bir geçide döndü.', yer: [-59.6, -0.6, 5.6], duzey: 'belgeli', kaynak: [K.pears, K.krito], menzil: 24 },
-    { baslik: 'Üç dalga', metin: 'Önce başıbozuklar ve azaplar, sonra Anadolu askeri, en son yeniçeriler saldırdı. Kritoboulos, II. Mehmed’in yeniçerilere hendeğe kadar eşlik ettiğini yazar. Sahne son dalgayı gösterir; giysilerin rengi temsilîdir.', yer: [-66.4, 0.4, 1.8], duzey: 'belgeli', kaynak: [K.krito, K.barbaro], menzil: 20 },
+    { baslik: 'Üç dalga', metin: 'Önce başıbozuklar ve azaplar, sonra Anadolu askeri, en son yeniçeriler saldırdı. Anlatılara göre II. Mehmed yeniçerilere hendeğin kenarına kadar eşlik etti. Sahne son dalgayı gösterir; giysilerin rengi temsilîdir.', yer: [-66.4, 0.4, 1.8], duzey: 'belgeli', kaynak: [K.krito, K.barbaro], menzil: 20 },
     { baslik: 'Davul ve boru', metin: 'Kritoboulos saldırının borular, düdükler ve zillerle başladığını yazar. Osmanlı ordusunda büyük davullar, kösler, saldırı süresince susmazdı. Çalanların giysisi ve dizilişi temsilîdir.', yer: [-92, 1.0, -8.6], duzey: 'tahmin', kaynak: [K.krito, K.emecen], menzil: 18 },
     { baslik: 'Giustiniani', metin: 'Kara surlarını yöneten Cenevizli Giovanni Giustiniani gün doğmadan önce ağır yaralandı ve geri çekildi. Kaynaklar yaranın yerinde anlaşmaz; adamlarının onu götürdüğü görülünce siperdeki savunma çözüldü.', yer: [-19.6, 5.8, 5.2], duzey: 'belgeli', kaynak: [K.pears, K.barbaro], menzil: 60 },
   ],
@@ -151,7 +151,7 @@ export default {
   cekim: {
     'son-saldiri': {
       yol: [{ p: [-104, 9, 34], b: [-40, 0, 6], a: 40 }, { p: [-38.4, 1.0, 9.6], b: [-21, 2.7, -2.6], a: 44 }, { p: [-37.4, 0.7, 8.7], b: [-20.8, 2.9, -2.4], a: 44 }, { p: [-35.2, 0.6, 7.7], b: [-20.4, 3.1, -1.8], a: 45 }],
-      dar: [{ p: [-104, 9, 34], b: [-40, 0, 6], a: 46 }, { p: [-38.6, 1.0, 8.6], b: [-20.6, 3.6, 0.6], a: 54 }, { p: [-36, 0.7, 7.6], b: [-20.4, 3.7, 0.8], a: 54 }], sure: 36, gelis: 6 },
+      dar: [{ p: [-104, 9, 34], b: [-40, 0, 6], a: 46 }, { p: [-38.6, 1.0, 8.6], b: [-20.6, 3.0, -0.6], a: 54 }, { p: [-36, 0.7, 7.6], b: [-20.4, 3.1, -0.4], a: 54 }], sure: 36, gelis: 6 },
   },
   ses: { kalabalik: 0.55, tezahurat: 0.4, davul: 0.55, kilic: 0.5, ates: 0.4, ruzgar: 0.25 },
   ozel: 'son-saldiri',

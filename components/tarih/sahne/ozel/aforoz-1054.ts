@@ -6,22 +6,20 @@ import type { Yap } from '../tipler';
 import type { OzelKur } from './index';
 
 type Kisi = GrupDenetim['kisiler'][number];
-type Nokta = readonly [number, number, number]; // x, z, y
-const P = 116; // dönem (sn)
-const ACILIS = 42; // belgesel bu saniyeden başlar: belge sunağa konur
-const BEMA = 0.16;
+type Nokta = readonly [number, number]; // x, z
+const P = 128; // dönem (sn)
 /** Kapıdan sunağa: ambonun güneyinden, solea boyunca, templon kapısından. */
 const GELIS: readonly Nokta[] = [
-  [0.6, 48, 0],
-  [0.6, 36, 0],
-  [2.6, 20, 0],
-  [4.7, 4, 0],
-  [4.7, -7, 0],
-  [2.9, -11.2, 0],
-  [0.3, -12.4, 0.16],
-  [0, -15, 0.16],
-  [0, -22, 0.32],
-  [0, -28.0, 0.32],
+  [0.6, 48],
+  [0.6, 36],
+  [2.6, 20],
+  [4.7, 4],
+  [4.7, -7],
+  [3.0, -10.8],
+  [0.3, -11.7],
+  [0, -15],
+  [0, -22],
+  [0, -28],
 ];
 const DONUS: readonly Nokta[] = [...GELIS].reverse();
 /** Elçilerin durduğu ve altdiyakonun yetiştiği yer: dönüş yolunun uzunluğu (m) */
@@ -35,10 +33,11 @@ const BD = boylar(DONUS);
 const LG = BG.at(-1)!;
 const LD = BD.at(-1)!;
 const GEL = LG / 1.62; // geliş süresi
-const KOY = 41.5; // belge elden sunağa geçer
-const DON = 44; // dönüş başlar
+const ACILIS = GEL - 3; // belgesel bu saniyeden başlar: elçiler sunağa varıyor
+const KOY = GEL + 4.5; // belge elden sunağa geçer
+const DON = KOY + 2.6; // dönüş başlar
 const HIZ = 1.75;
-const DUR = 18.2; // dönüşte durdukları yer (m)
+const DUR = 10.6; // dönüşte durdukları yer (m): templonun hemen dışı
 const TD = DON + DUR / HIZ; // durma anı
 const RED = TD + 7.5; // Humbert arkasını döner
 const KAP = DON + 1.6; // altdiyakon belgeyi alır
@@ -49,6 +48,9 @@ const yum = (x: number, a: number, b: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/** Yerin yüksekliği: solea ve bema bir, sunağın kaidesi iki basamak. */
+const taban = (x: number, z: number) => 0.16 * yum(-z, 12.4, 12.75) + (Math.abs(x) < 2.1 ? 0.16 * yum(-z, 28.1, 28.4) : 0);
 
 const kur: OzelKur = (s) => {
   const G = (ad: string) => s.kisi?.gruplar.get(ad);
@@ -76,7 +78,7 @@ const kur: OzelKur = (s) => {
   kok.add(yaprak, kursun);
   s.kok.add(kok);
 
-  const N = { x: 0, z: 0, y: 0, yon: 0 };
+  const N = { x: 0, z: 0, yon: 0 };
   /** Yol üstünde l metre: yer ve yön (yan: sağa kayma). */
   const yer = (Y: readonly Nokta[], B: readonly number[], l: number, yan: number) => {
     let i = 1;
@@ -98,16 +100,15 @@ const kur: OzelKur = (s) => {
     const n = Math.hypot(ux, uz) || 1;
     N.x = a[0] + (b[0] - a[0]) * f - (uz / n) * yan;
     N.z = a[1] + (b[1] - a[1]) * f + (ux / n) * yan;
-    N.y = a[2] + (b[2] - a[2]) * f;
     N.yon = Math.atan2(ux, uz);
   };
   const hareket = (q: Kisi, y: Yap, gecis = 0.35) => {
     if (q.yap !== y) s.kisi!.hareket(q, y, gecis);
   };
-  const koy = (q: Kisi, x: number, z: number, y: number, yon: number) => {
+  const koy = (q: Kisi, x: number, z: number, yon: number) => {
     q.x = x;
     q.z = z;
-    q.y = y;
+    q.y = taban(x, z);
     q.hr = yon;
   };
   /** Sıradaki yer: Humbert önde, öbür ikisi yarım adım arkada. */
@@ -127,60 +128,60 @@ const kur: OzelKur = (s) => {
     const arka = ARKA[i]!;
     const yan = YAN[i]!;
     const S = SUNAK[i]!;
-    q.gor = t < DON + LD / HIZ + 9 || t > P - 1.5;
+    q.gor = t < DON + LD / HIZ + 9 || t > P - 1;
     if (t < GEL + arka) {
       yer(GELIS, BG, Math.max(0, t * 1.62 - arka), yan);
       const w = yum(t, GEL - 1.4 + arka, GEL + arka);
-      koy(q, N.x + (S[0] - N.x) * w, N.z + (S[1] - N.z) * w, N.y, N.yon);
+      koy(q, N.x + (S[0] - N.x) * w, N.z + (S[1] - N.z) * w, N.yon);
       q.hiz = 1.62;
       hareket(q, 'yuru');
     } else if (t < DON + i * 0.25) {
-      koy(q, S[0], S[1], 0.32, S[2]);
+      koy(q, S[0], S[1], S[2]);
       hareket(q, i === 0 && t > KOY - 1.3 && t < KOY + 1.2 ? 'egil' : 'dur', 0.5);
     } else {
       // Dönüş: durma noktasına kadar, konuşma, sonra kapıya
       const bek = t < TD ? 0 : Math.min(t - TD, RED - TD + i * 0.3);
       const yuru = (t - DON - i * 0.25 - bek) * HIZ;
       const l = Math.max(0, yuru - (i === 0 ? 0 : arka - 1.1));
-      yer(DONUS, BD, l + (i === 0 ? 0 : 0.4), -yan);
+      yer(DONUS, BD, l + (i === 0 ? 0 : 0.4), i === 0 ? -0.35 * yum(l, 0, 4) * (1 - yum(l, 12, 14)) : -yan);
       const w = 1 - yum(t, DON + i * 0.25, DON + i * 0.25 + 1.6);
       const dur = t > TD && t < RED + i * 0.3;
       let yon = N.yon;
       if (dur) yon = kos ? Math.atan2(kos.x - N.x, kos.z - N.z) : N.yon + Math.PI;
-      koy(q, N.x + (S[0] - N.x) * w, N.z + (S[1] - N.z) * w, N.y, yon);
+      koy(q, N.x + (S[0] - N.x) * w, N.z + (S[1] - N.z) * w, yon);
       q.hiz = HIZ;
       hareket(q, dur ? 'dur' : 'yuru', 0.4);
     }
   };
-  const YERI: Nokta = [-1.75, -28.3, 0.32]; // altdiyakonun sunaktaki yeri
+  const YERI: Nokta = [-1.75, -28.3]; // altdiyakonun sunaktaki yeri
   const kosKare = (q: Kisi, t: number) => {
     const YET = DUR - 1.5; // elçilerin bir buçuk adım arkasında durur
     const T1 = KAP + 1.2;
     if (t < KAP - 0.9 || t > GERI + (YET + 3) / 1.3) {
-      koy(q, YERI[0], YERI[1], YERI[2], t > GEL && t < DON ? Math.PI * 0.62 : Math.PI * 0.25);
+      koy(q, YERI[0], YERI[1], t > GEL && t < DON ? Math.PI * 0.62 : Math.PI * 0.25);
       q.aks = null;
       hareket(q, 'dur', 0.5);
     } else if (t < T1) {
       // Sunağa bir adım, belgeyi alır
       const w = yum(t, KAP - 0.9, KAP);
-      koy(q, YERI[0] + (-0.55 - YERI[0]) * w, YERI[1] + (-28.9 - YERI[1]) * w, 0.32, Math.PI - 0.3);
+      koy(q, YERI[0] + (-0.55 - YERI[0]) * w, YERI[1] + (-28.9 - YERI[1]) * w, Math.PI - 0.3);
       q.aks = t > KAP + 0.45 ? 'ferman' : null;
       hareket(q, 'tut', 0.3);
     } else if (t < GERI) {
       const l = Math.min(YET, (t - T1) * 3.1);
-      yer(DONUS, BD, l + 0.6, 0.25);
+      yer(DONUS, BD, l + 0.6, 0.25 + 0.5 * yum(l, 0, 5));
       const w = 1 - yum(t, T1, T1 + 0.6);
       const dur = l >= YET;
       const h = elci[0];
-      koy(q, N.x + (-0.55 - N.x) * w, N.z + (-28.9 - N.z) * w, N.y, dur && h ? Math.atan2(h.x - N.x, h.z - N.z) : N.yon);
+      koy(q, N.x + (-0.55 - N.x) * w, N.z + (-28.9 - N.z) * w, dur && h ? Math.atan2(h.x - N.x, h.z - N.z) : N.yon);
       q.hiz = 3.1;
       q.aks = t < DUS ? 'ferman' : null;
       hareket(q, dur ? (t < DUS ? 'tut' : t > GERI - 1.4 ? 'egil' : 'dur') : 'kos', 0.35);
     } else {
       const l = Math.max(0, YET + 0.6 - (t - GERI) * 1.3);
-      yer(DONUS, BD, l, 0.25);
+      yer(DONUS, BD, l, 0.25 + 0.5 * yum(l, 0, 5));
       const w = yum(t, GERI + YET / 1.3 - 1, GERI + (YET + 1) / 1.3);
-      koy(q, N.x + (YERI[0] - N.x) * w, N.z + (YERI[1] - N.z) * w, N.y, N.yon + Math.PI);
+      koy(q, N.x + (YERI[0] - N.x) * w, N.z + (YERI[1] - N.z) * w, N.yon + Math.PI);
       q.hiz = 1.3;
       q.aks = 'ferman';
       hareket(q, w > 0.97 ? 'dur' : 'yuru', 0.4);

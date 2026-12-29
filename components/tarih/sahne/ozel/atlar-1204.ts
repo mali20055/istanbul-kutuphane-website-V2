@@ -3,10 +3,10 @@ import * as T from 'three';
 import type { OzelKur } from './index';
 
 const TEPE = new T.Vector3(0, 22.45, 204.1); // makara
-const YUK = 7.4; // atın ilk ayak kotu
+const YUK = 5.2; // atın ilk ayak kotu
 const ALT = 0.56; // kızağın üstü
 const ADIM = 5.4; // bir salış ve bekleyiş (sn)
-const PAY = 0.34; // bir salışta inilen (m)
+const PAY = 0.3; // bir salışta inilen (m)
 const HALKA = 3.35; // askı halkası ayaktan
 const MIL: [number, number] = [12, 199.5];
 const BOY = 26;

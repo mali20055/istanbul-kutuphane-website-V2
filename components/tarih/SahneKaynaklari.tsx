@@ -125,22 +125,24 @@ export function SahneKaynaklari() {
           ))}
         </Bolum>
 
-        <Bolum id="modeller" eyebrow="Atıflar" title="Başkalarının modelleri">
-          <p className="max-w-[68ch] font-serif text-[17px] leading-relaxed text-ink-2">
-            Yapıların çoğu bu belgesel için yapıldı. Aşağıdaki modeller, sahiplerinin izin verdiği lisanslarla kullanıldı; sahnelere uysun diye sadeleştirildi ve
-            yeniden boyutlandırıldı.
-          </p>
-          <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
-            {SAHNE_ATIF.map((a) => (
-              <li key={a.kaynak + a.eser} className="t-ui-s leading-relaxed text-ink-2">
-                <a href={a.kaynak} target="_blank" rel="noreferrer" className={LINK}>
-                  {a.eser}
-                </a>
-                , {a.kisi} <span className="text-muted">({a.lisans})</span>
-              </li>
-            ))}
-          </ul>
-        </Bolum>
+        {SAHNE_ATIF.length > 0 && (
+          <Bolum id="modeller" eyebrow="Atıflar" title="Başkalarının modelleri">
+            <p className="max-w-[68ch] font-serif text-[17px] leading-relaxed text-ink-2">
+              Yapıların çoğu bu belgesel için yapıldı. Aşağıdaki modeller, sahiplerinin izin verdiği lisanslarla kullanıldı; sahnelere uysun diye sadeleştirildi ve
+              yeniden boyutlandırıldı.
+            </p>
+            <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
+              {SAHNE_ATIF.map((a) => (
+                <li key={a.kaynak + a.eser} className="t-ui-s leading-relaxed text-ink-2">
+                  <a href={a.kaynak} target="_blank" rel="noreferrer" className={LINK}>
+                    {a.eser}
+                  </a>
+                  , {a.kisi} <span className="text-muted">({a.lisans})</span>
+                </li>
+              ))}
+            </ul>
+          </Bolum>
+        )}
       </div>
     </>
   );

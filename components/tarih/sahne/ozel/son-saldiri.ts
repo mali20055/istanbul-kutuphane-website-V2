@@ -37,6 +37,18 @@ const kur: OzelKur = (s) => {
   const tirS = tirmanan.map((g) => g?.kisiler.map((k) => [k.x, k.y] as const) ?? []);
   const yap = (g: GrupDenetim | undefined, y: Yap, gecis = 0.4, dagit = 0.5, kim?: (i: number) => boolean) => g?.yap(y, { gecis, dagit, kim });
 
+  // Güneş doğmadı: kalabalığın gölge çizimi boşa gider, ayak gölgesi yeter
+  s.kisi?.kok.traverse((o) => (o.castShadow = false));
+
+  // Alev levhasının alt kenarındaki ince parlak çizgi: pow() eksi değer almasın (vaka-i-hayriye.ts ile aynı)
+  for (const o of s.hava?.ogeler ?? []) {
+    const m = (o.kok as T.Mesh).material as T.ShaderMaterial | undefined;
+    if (m?.uniforms?.isi && m.uniforms.kat) {
+      m.fragmentShader = m.fragmentShader.replace('float y=q.y*.5+.5;', 'float y=clamp(q.y*.5+.5,.004,1.);');
+      m.needsUpdate = true;
+    }
+  }
+
   let to = 11;
   const r = () => {
     to = (to * 16807) % 2147483647;

@@ -26,7 +26,7 @@ def yaz(ad, a, yuz=99.9, kal=90):
     ust = max(float(np.percentile(a, yuz)), 1e-4) * 1.15; s = (egri(np.clip(a / ust, 0, 1)) * 255 + .5).astype(np.uint8); Image.fromarray(s).save(C + ad, quality=kal, method=6); return round(ust, 5)
 A = np.load(D + 'isik.npy'); m = A[..., 3] > .5; a = doldur(A[..., :3].copy(), m, 16)
 try: a = temizle(a)
-except Exception as e: print('OIDN yok, gürültü yerinde kaldı:', e)
+except Exception as e: sys.exit(f'HATA: ışık temizlenemedi ({e}); yap.sh ile çalıştır (LD_LIBRARY_PATH gerekir)')
 r = dict(olcek=yaz('isik.webp', a[::-1]))
 B = np.load(D + 'ortam.npy')[..., :3]; n = B.shape[1]; ust, alt = B[:n], B[n:]
 def yumusat(x):

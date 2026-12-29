@@ -56,6 +56,8 @@ interface Asker extends Yolcu {
   cikis: number[][];
   hal: 0 | 1 | 2 | 3; // bekler, girer, hatta, çıkar
   yurur: boolean;
+  /** Hatta girmeyip kapıyı tutanların sabit yeri */
+  nobet: number | null;
 }
 interface Halk extends Yolcu {
   ev: [number, number, number];
@@ -91,17 +93,17 @@ const kur: OzelKur = (s) => {
   }
 
   // ---- kıvılcımlar: pistin üstünde savrulan korlar ve kilisenin üstünde kalkan büyük korlar
-  const N = 520;
+  const N = 380;
   const g = new T.BufferGeometry();
   const P = new Float32Array(N * 3);
   const A = new Float32Array(N * 3);
   const B = new Float32Array(N * 3);
   const V = new Float32Array(N * 4);
   for (let i = 0; i < N; i++) {
-    const uzak = i % 5 < 2;
+    const uzak = i % 5 < 3;
     P.set([r(), r(), r()], i * 3);
     A.set(uzak ? [-140, 34, 200] : [-44, 0.3, -84], i * 3);
-    B.set(uzak ? [96, 60, 70] : [42, 16, 100], i * 3);
+    B.set(uzak ? [96, 60, 70] : [42, 9, 92], i * 3);
     V.set(uzak ? [-0.035, 0.05, -0.03, 0.34] : [-0.05, 0.035 + r() * 0.03, -0.018, 0.016 + r() * 0.014], i * 4);
   }
   g.setAttribute('position', new T.BufferAttribute(P, 3));
@@ -116,7 +118,7 @@ const kur: OzelKur = (s) => {
     vertexShader: `attribute vec3 k0,k1;attribute vec4 hz;uniform float uZaman;varying float a;
 void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZaman*1.3+s.y*40.),0.,cos(uZaman*1.1+s.x*40.))*.006);vec3 p=k0+k1*q;vec4 v=viewMatrix*vec4(p,1.);
  float f=.5+.5*sin(uZaman*(5.+6.*s.z)+s.x*60.);a=(.35+.65*f)*smoothstep(0.,.08,q.y)*(1.-smoothstep(.55,1.,q.y))*smoothstep(.6,2.2,-v.z);gl_PointSize=clamp(hz.w*1500./max(.4,-v.z),1.4,7.);gl_Position=projectionMatrix*v;}`,
-    fragmentShader: `varying float a;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(2.6,.72,.1)*a*(1.-smoothstep(.15,1.,d)),1.);
+    fragmentShader: `varying float a;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.3,.34,.04)*a*(1.-smoothstep(.15,1.,d)),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`,
@@ -161,32 +163,35 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
     yap(o.q, y, 0.3, gecikme);
   };
 
-  // ---- gölge: orta düzeydeki kişinin gölgesini uzak düzeyin sade gövdesi düşürür (yüzlerce kişide üçgenin yarısı gölgeye gidiyordu)
+  // ---- gölge: yakın ve orta düzeydeki kişinin gölgesini uzak düzeyin sade gövdesi düşürür (yüzlerce kişide üçgenin yarısı gölgeye gidiyordu)
   type Cizim = { mesh: T.InstancedMesh[]; klip: T.InstancedBufferAttribute; klip2: T.InstancedBufferAttribute; renk: T.InstancedBufferAttribute; mat: T.InstancedBufferAttribute; n: number };
   const golge: { im: T.InstancedMesh; c: Cizim }[] = [];
   const golgeMat = new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const golgeKur = () => {
-    const turler = (K as unknown as { turler?: { ciz: Cizim[] }[] })?.turler ?? [];
-    for (const { ciz } of turler) {
-      const orta = ciz[1];
+    const turler = (K as unknown as { turler?: { ciz: Cizim[]; aks: Map<string, Cizim> }[] })?.turler ?? [];
+    for (const { ciz, aks } of turler) {
+      for (const [ad, z] of aks) if (!ad.startsWith('kalkan')) z.mesh.forEach((m) => (m.castShadow = false));
       const uzak = ciz[2];
-      if (!orta || !uzak || !orta.mesh.some((m) => m.castShadow)) continue;
-      orta.mesh.forEach((m) => (m.castShadow = false));
-      for (const u of uzak.mesh) {
-        const geo = new T.BufferGeometry();
-        for (const [k, a] of Object.entries(u.geometry.attributes)) geo.setAttribute(k, a);
-        geo.setIndex(u.geometry.index);
-        geo.setAttribute('aKlip', orta.klip);
-        geo.setAttribute('aKlip2', orta.klip2);
-        geo.setAttribute('aRenk', orta.renk);
-        const im = new T.InstancedMesh(geo, golgeMat, orta.mat.count);
-        im.instanceMatrix = orta.mat;
-        im.customDepthMaterial = u.customDepthMaterial;
-        im.castShadow = true;
-        im.frustumCulled = false;
-        im.count = 0;
-        K!.kok.add(im);
-        golge.push({ im, c: orta });
+      if (!uzak) continue;
+      for (const c of [ciz[0]!, ciz[1]!]) {
+        if (!c.mesh.some((m) => m.castShadow)) continue;
+        c.mesh.forEach((m) => (m.castShadow = false));
+        for (const u of uzak.mesh) {
+          const geo = new T.BufferGeometry();
+          for (const [k, a] of Object.entries(u.geometry.attributes)) geo.setAttribute(k, a);
+          geo.setIndex(u.geometry.index);
+          geo.setAttribute('aKlip', c.klip);
+          geo.setAttribute('aKlip2', c.klip2);
+          geo.setAttribute('aRenk', c.renk);
+          const im = new T.InstancedMesh(geo, golgeMat, c.mat.count);
+          im.instanceMatrix = c.mat;
+          im.customDepthMaterial = u.customDepthMaterial;
+          im.castShadow = true;
+          im.frustumCulled = false;
+          im.count = 0;
+          K!.kok.add(im);
+          golge.push({ im, c });
+        }
       }
     }
   };
@@ -204,15 +209,15 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
       [PX + 1.6, NEK + dz, 0.02],
       [PX + 4.5 + r() * 1.5, NEK - 2 + dz * 1.8, 0.02],
     ];
-    const ekle = (q: Kisi, i: number, bas: number, x: number, sira: number, giris: number[][]) => {
+    const ekle = (q: Kisi, i: number, bas: number, x: number, sira: number, giris: number[][], nobet: number | null = null) => {
       const cikis = [...giris].reverse().map((n) => [...n]);
       cikis.push([q.x, q.z, q.y]);
-      asker.push({ q, yol: [], i: 0, hiz: 3.4, gider: false, bas, x: x + (r() - 0.5) * 0.14, sira, giris, cikis, hal: 0, yurur: false });
+      asker.push({ q, yol: [], i: 0, hiz: 3.4, gider: false, bas, x: x + (r() - 0.5) * 0.14, sira, giris, cikis, hal: 0, yurur: false, nobet });
     };
     G('belisarius').forEach((q, i) => ekle(q, i, INIS + Math.floor(i / 6) * 0.62 + r() * 0.16, -17.2 - (i % 16) * 1.2, i < 16 ? 0 : 1, inis(((i % 6) - 2.5) * 0.9)));
-    G('belisarius-arka').forEach((q, i) => ekle(q, i, INIS + 4.5 + Math.floor(i / 6) * 0.62 + r() * 0.16, -17.8 - i * 1.55, 2, inis(((i % 6) - 2.5) * 0.9)));
+    G('belisarius-arka').forEach((q, i) => ekle(q, i, INIS + 4.5 + Math.floor(i / 6) * 0.62 + r() * 0.16, i < 7 ? -17.8 - i * 2.4 : -31.6 + (i % 2) * 1.4, 2, inis(((i % 6) - 2.5) * 0.9), i < 7 ? null : 5.6 + (i - 7) * 2.9));
     G('mundus').forEach((q, i) => ekle(q, i, KAPI + Math.floor(i / 3) * 0.55 + r() * 0.14, -4.9 - (i % 9) * 1.28, i < 9 ? 0 : 1, kapi(((i % 3) - 1) * 0.85)));
-    G('mundus-arka').forEach((q, i) => ekle(q, i, KAPI + 4.5 + Math.floor(i / 3) * 0.55 + r() * 0.14, -5.4 - i * 1.5, 2, kapi(((i % 3) - 1) * 0.85)));
+    G('mundus-arka').forEach((q, i) => ekle(q, i, KAPI + 4.5 + Math.floor(i / 3) * 0.55 + r() * 0.14, i < 5 ? -5.4 - i * 2.4 : -33.6 + (i % 2) * 1.2, 2, kapi(((i % 3) - 1) * 0.85), i < 5 ? null : 29 + (i - 5) * 3.6));
   };
 
   const halkiKur = () => {
@@ -225,7 +230,7 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
       for (let k = 0; k < 160; k++) {
         const x = -36 + r() * 31.4;
         const z = z0 + r() * (z1 - z0);
-        if (Math.hypot(x - KAM[0], z - KAM[1]) < 3.6 || (x < -29.5 && Math.abs(z + 31.5) < 4)) continue;
+        if (Math.hypot(x - KAM[0], z - KAM[1]) < 5.2 || (x < -29.5 && Math.abs(z + 31.5) < 4)) continue;
         if (z > KAM[1] && Math.abs(Math.atan2(x - KAM[0], z - KAM[1]) + 0.45) < 0.4 && Math.hypot(x - KAM[0], z - KAM[1]) < 6.5) continue; // kameranın hemen önü
         if (dolu.some((p) => Math.hypot(p[0] - x, p[1] - z) < d)) continue;
         dolu.push([x, z]);
@@ -250,12 +255,15 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
         o.kacT = q.z > -3 ? INIS + 2 + da / 5.5 + r() * 0.9 : ILERI + 1 + Math.max(0, Z0 - 6.5 - q.z) / 1.6 - r() * 1.8;
         o.donT = GERI + (40 - q.z) * 0.03 + r() * 3;
       } else o.donT = GERI + r() * 4;
+      // Flama kameranın dibinde kadrajı kapatan düz bir levhaya dönüyor: yakın duracak kişi eli boş bağırır
+      const varis = o.kac?.at(-1) ?? o.ev;
+      if (q.aks?.startsWith('flama') && Math.min(Math.hypot(q.x - KAM[0], q.z - KAM[1]), Math.hypot(varis[0]! - KAM[0], varis[1]! - KAM[1])) < 9) q.aks = null;
       halk.push(o);
     }
   };
 
   /** Askerin hattaki yeri */
-  const hatZ = (a: Asker, il: number) => Z0 - il + egri(a.x) + a.sira * 1.3;
+  const hatZ = (a: Asker, il: number) => a.nobet ?? Z0 - il + egri(a.x) + a.sira * 1.3;
 
   const basla = () => {
     t0 = s.t;
@@ -367,8 +375,8 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
             if (L <= h + 0.02) {
               a.hal = 2;
               a.yurur = false;
-              q.hr = Math.PI;
-              yap(q, 'tut', 0.45);
+              q.hr = a.nobet === null ? Math.PI : Math.PI * 0.75;
+              yap(q, a.nobet === null ? 'tut' : 'dur', 0.45);
             } else {
               q.hr = Math.atan2(dx, dz);
               q.x += (dx / L) * h;
@@ -379,7 +387,7 @@ void main(){vec3 s=position;vec3 q=fract(s+hz.xyz*uZaman*(.6+.8*s.y)+vec3(sin(uZ
         } else if (a.hal === 2) {
           q.x = a.x;
           q.z = hatZ(a, il);
-          if (yuruyor !== a.yurur) {
+          if (a.nobet === null && yuruyor !== a.yurur) {
             a.yurur = yuruyor;
             q.hiz = YOLU / (DUR - ILERI);
             yap(q, yuruyor ? 'yuru' : 'tut', 0.4, yuruyor ? 0 : r() * 0.3);

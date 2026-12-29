@@ -127,6 +127,12 @@ export default function lagimSavasi(s: SahneOrnek): OzelSahne {
   return {
     kur() {
       if (dikme) bas.copy(dikme.quaternion);
+      // Yer altında gök yok: duman ve tozu ateşin ışığı aydınlatır, bu yüzden renkleri elle açılır
+      for (const [ad, k] of [['is', 3.2], ['toz-bulutu', 2.8]] as const)
+        for (const h of s.hava?.bul(ad) ?? []) {
+          const c = ((h.kok as T.Mesh).material as T.ShaderMaterial).uniforms.renk?.value;
+          if (c instanceof T.Color) c.multiplyScalar(k);
+        }
       s.kok.add(yangin, mesale, kesek);
       basla();
     },

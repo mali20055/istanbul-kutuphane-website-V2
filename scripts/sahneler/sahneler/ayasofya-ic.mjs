@@ -16,9 +16,11 @@ const parca = (L, k, i) => L.filter((_, n) => n % k === i);
 const SAG = yan(66, 4.3, 14.4, -4, 27, 11), SOL = yan(56, -14.4, -4.3, 5.6, 28, 23);
 const galeri = (tohum) => { const r = rastgele(tohum), L = []; for (const s of [1, -1]) for (let i = 0; i < 7; i++) { const z0 = -11 + 3.143 * i; for (const dz of [0.95, 1.95]) if (r() < 0.86) L.push([s * 16.75, z0 + dz + r.ara(-0.15, 0.15), s > 0 ? -90 + r.ara(-25, 25) : 90 + r.ara(-25, 25), GALERI]); } return L; };
 const GK = galeri(5);
+const dogu = (s, tohum) => { const r = rastgele(tohum), L = []; for (let k = 0; k < 4000 && L.length < 19; k++) { const x = r.ara(4.9, 14), z = r.ara(-20.5, -5.2); if ((Math.abs(x) > 11.8 && Math.hypot(x - EX, z + EZ) > 5.2 && z < -13) || L.some((q) => Math.hypot(s * q[0] - x, q[1] - z) < 1.05)) continue; L.push([s * x, z, s * -90 + r.ara(-35, 35) + s * (z > -10 ? -25 : 25)]); } return L; };
+const DOGU_G = dogu(1, 31), DOGU_K = dogu(-1, 57);
 export default {
   id: 'ayasofya-ic', ad: 'Ayasofya’nın içi', tarih: '27 Aralık 537', odak: [0, 2], yaricap: 30, yakinMenzil: 200, ortaMenzil: 300,
-  gok: { hdr: 'sabah', gunes: { az: AZ, yuk: YUK, guc: 60, renk: '#ffe0b0' }, siddet: 1.7, pozlama: 1.35, ic: true, titresim: 0.03, sis: { renk: '#3a2c1a', uzak: 260 } },
+  gok: { hdr: 'sabah', gunes: { az: AZ, yuk: YUK, guc: 58, renk: '#ffeacb' }, siddet: 2.5, pozlama: 1.35, ic: true, titresim: 0.03, sis: { renk: '#3a2c1a', uzak: 260 } },
   zemin: null,
   yapilar: () => ayasofya({ kubbe: 537, apsis: 'hac' }),
   esya: () => [
@@ -37,7 +39,12 @@ export default {
     { ad: 'okuyucu', kim: ['3-papaz'], yerler: [[0, -6.05, 0, 2.6]], yap: 'dua', renk: '#fffaf0' },
     { ad: 'sunaktakiler', kim: ['3-papaz'], yerler: [[-1.0, SUNAK_Z - 1.4, 0, 0.32], [0.2, SUNAK_Z - 1.45, 0, 0.32], [-3.2, -27.6, 20, BEMA], [3.3, -27.8, -20, BEMA], [-4.6, -25.4, 60, BEMA], [4.6, -25.2, -60, BEMA]], yap: 'dua' },
     // Mumlu alay: kapıdan girer, ambonun önünden kuzey nefine geçer, durmadan akar
-    { ad: 'alay', kim: ['3-papaz', '2-din-adami', '3-papaz', '1-rahip-kahin'], n: 22, yol: [[-1.4, 46], [-1.2, 36], [-1.0, 24], [-1.3, 14], [-4.6, 8.4], [-10.5, 4.6], [-16.1, 4.4], [-21.5, 4.0], [-22.6, 8.6], [-22.8, 21]], sira: 2, yay: 0.95, aralik: 3.1, dongu: 'sar', hiz: 0.55, aksesuar: ['mum', 'mum', 'kitap'], oran: 0.85 },
+    { ad: 'alay', kim: ['3-papaz', '2-din-adami', '3-papaz', '2-din-adami'], n: 22, yol: [[-1.4, 46], [-1.2, 36], [-1.0, 24], [-1.3, 14], [-4.6, 8.4], [-10.5, 4.6], [-16.1, 4.4], [-21.5, 4.0], [-22.6, 8.6], [-22.8, 21]], sira: 2, yay: 0.95, aralik: 3.1, dongu: 'sar', hiz: 0.55, aksesuar: ['mum', 'mum', 'kitap'], oran: 0.85 },
+    { ad: 'muhafiz-2', kim: ['2-asker-muhafiz'], yerler: dizi(6, (i) => [3.35, 9.6 + 3.3 * i, -92 + (i % 2) * 6]), yap: 'dur', aksesuar: ['uzun-mizrak'] },
+    { ad: 'koro', kim: ['3-papaz'], yerler: [0, 2, 4].flatMap((i) => [[2.75, -13.6 - 1.55 * i, -78 - 3 * i], [-2.75, -15.6 - 1.4 * i, 78 + 3 * i]]), yap: 'dua', aksesuar: ['mum'], oran: 0.7, renk: '#fff0dc' },
+    { ad: 'koro-2', kim: ['2-din-adami', '2-kole-hizmetci'], yerler: [[2.95, -15.2, -84], [2.7, -18.2, -92], [-2.95, -14.1, 80], [-2.7, -17.1, 96]], yap: 'dua', renk: '#f4ecff', tohum: 5 },
+    { ad: 'dogu-g', kim: ['2-zanaatkar-dukkanci', '2-muhasebeci', '!2-kisi-tunika'], yerler: DOGU_G, yap: 'dur' },
+    { ad: 'dogu-k', kim: ['2-sucu', '2-forum-hatibi', '2-kumas-saticisi'], yerler: DOGU_K, yap: 'dur' },
     { ad: 'halk-g', kim: ['2-satici-seyyar', '2-sucu', '2-din-adami'], yerler: parca(SAG, 3, 0), yap: 'dur' },
     { ad: 'halk-g2', kim: ['2-zanaatkar-dukkanci', '!2-kisi-tunika', '2-forum-hatibi'], yerler: parca(SAG, 3, 1), yap: 'dua' },
     { ad: 'halk-g3', kim: ['2-muhasebeci', '!2-kisi-paenula', '2-kole-hizmetci'], yerler: parca(SAG, 3, 2), yap: 'dur' },
@@ -48,8 +55,8 @@ export default {
     { ad: 'galeri-2', kim: ['2-kadin-yoksul', '!2-kisi-stola', '2-kadin-orta'], yerler: parca(GK, 2, 1), yap: 'dur' },
   ],
   isikler: [
-    ...HALKA.map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 90, renk: '#ffb872', r: 0.5 })), ...[...NEF, ...EKS].map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 70, renk: '#ffb872', r: 0.4 })), ...GAL.map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 60, renk: '#ffb872', r: 0.4 })),
-    ...[[0, 7, -33.5], [0, 33, -21], [0, 33, 21]].map((yer) => ({ yer, guc: 420, renk: '#ffe6c0', r: 2.5 })),
+    ...HALKA.map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 90, renk: '#ffcf9c', r: 0.5 })), ...[...NEF, ...EKS].map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 70, renk: '#ffcf9c', r: 0.4 })), ...GAL.map(([x, y, z]) => ({ yer: [x, y - 0.2, z], guc: 60, renk: '#ffcf9c', r: 0.4 })),
+    ...[[0, 7, -33.5], [0, 33, -21], [0, 33, 21], [9, 10, 14], [-9, 10, 14], [0, 11, -13], [0, 10, 30]].map((yer) => ({ yer, guc: 420, renk: '#ffe6c0', r: 2.5 })),
   ],
   hava: [
     { tur: 'ates', yerler: HALKA.flatMap(([x, y, z]) => [0, 1, 2, 3].map((k) => [x + 0.54 * Math.cos(k * 1.571), y + 0.01, z + 0.54 * Math.sin(k * 1.571)])), boy: 0.09 }, { tur: 'halka', yerler: kandil, boy: 1.5, renk: '#ffb060', parlak: 0.12 },
@@ -69,7 +76,7 @@ export default {
   gez: { baslangic: [0.9, 30, 180, 0], alan: [-15.4, -21, 15.4, 37.6], adim: 0.25, tavan: 3.4 },
   pisir: { boy: 3072, ornek: 14 },
   cekim: {
-    'ayasofya-ic': { yol: [{ p: [2.2, 2.4, 31], b: [0, 5.5, 0], a: 50 }, { p: [-4.4, 2.5, 17.2], b: [2.0, 10.2, -8], a: 55 }, { p: [-6.0, 9.5, 20.5], b: [1.8, 20, -9], a: 55 }, { p: [-2.0, 15, 17.5], b: [1.2, 41, -8], a: 55 }], sure: 46, gelis: 7 },
+    'ayasofya-ic': { yol: [{ p: [2.2, 3.4, 31], b: [0, 5.8, 0], a: 50 }, { p: [-4.4, 2.7, 17.2], b: [2.0, 10.2, -8], a: 55 }, { p: [-6.0, 9.5, 20.5], b: [1.8, 20, -9], a: 55 }, { p: [-2.0, 15, 17.5], b: [1.2, 41, -8], a: 55 }], sure: 46, gelis: 7, dar: [{ p: [1.6, 3.4, 31], b: [0, 7, 0], a: 58 }, { p: [-3.4, 2.7, 17.6], b: [0.3, 11, -9], a: 60 }, { p: [-5, 9.5, 20.5], b: [0.3, 20, -9], a: 60 }, { p: [-1.5, 15, 17.5], b: [0.4, 41, -8], a: 60 }] },
   },
   ses: { ilahi: 0.8, yanki: 0.8, kalabalik: 0.25 },
   belge: { ozet: 'Yapının ölçüleri bugün ayakta olan binadan ve ölçülü çizimlerden alındı. Açılış günü yazılı kaynaklardan bilinir.', duzey: 'belgeli', kaynaklar: [{ ad: 'Prokopios, Yapılar 1.1' }, { ad: 'Paulos Silentiarios, Ayasofya’nın Betimlenmesi, 562–563 (çev. Lethaby ve Swainson, 1894)' }, { ad: 'R. J. Mainstone, Hagia Sophia, 1988' }, { ad: 'W. R. Lethaby ve H. Swainson, The Church of Sancta Sophia, 1894' }], temsili: ['İlk kubbenin eğrisi ve bezemesi (558’de çöktü, biçimi bilinmiyor)', 'Ambon, templon, sunak ve kandiller (562–563 betimlemesinden)', 'Yan sahınlar ve galeriler sadeleştirildi', 'Törenin düzeni, giysiler ve kişilerin yeri', 'Işığın saati'] },

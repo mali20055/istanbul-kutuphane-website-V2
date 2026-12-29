@@ -32,4 +32,5 @@ export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
   'hacli-1204': () => import('./hacli-1204'),
   'atlar-1204': () => import('./atlar-1204'),
   'aforoz-1054': () => import('./aforoz-1054'),
+  'theodosius-limani': () => import('./theodosius-limani'),
 };

@@ -39,11 +39,12 @@ for (const d of ['tarih', 'gezi', 'img', 'icons']) fs.cpSync(path.join(K, 'publi
 // Sahnelerin ortak havuzunda (doku, eşya, kişi) eski denemelerden kalan dosyalar pakete girmez
 {
   const S = path.join(site, 'tarih/sahne'), gonder = new Set();
-  const topla = (p) => { for (const m of fs.readFileSync(p).toString('latin1').matchAll(/[A-Za-z0-9_.-]{6,}/g)) gonder.add(m[0]); };
+  const topla = (p) => { for (const m of fs.readFileSync(p).toString('latin1').matchAll(/[A-Za-z0-9_.-]{3,}/g)) gonder.add(m[0]); };
   const havuz = ['doku', 'esya', 'kisi'];
   for (const d of fs.readdirSync(S)) if (fs.existsSync(path.join(S, d, 'sahne.json'))) for (const f of ['sahne.json', 's.glb']) if (fs.existsSync(path.join(S, d, f))) topla(path.join(S, d, f));
   // Önce kullanılan eşya ve kişiler, sonra onların dokuları
-  const kullan = (x) => gonder.has(x) || gonder.has(x.replace(/\.[^.]+$/, '')) || gonder.has(x.split('.')[0]);
+  // zemin-<kat>-r/n adları çalışma anında kurulur, sahne.json'da geçmez: hepsi kalır
+  const kullan = (x) => x.startsWith('zemin-') || gonder.has(x) || gonder.has(x.replace(/\.[^.]+$/, '')) || gonder.has(x.split('.')[0]);
   for (const k of havuz.slice(1)) for (const f of fs.readdirSync(path.join(S, k))) if (kullan(f)) topla(path.join(S, k, f));
   let n = 0, b = 0;
   for (const k of havuz) for (const f of fs.readdirSync(path.join(S, k))) if (!kullan(f)) { const p = path.join(S, k, f); n++; b += fs.statSync(p).size; fs.rmSync(p); }

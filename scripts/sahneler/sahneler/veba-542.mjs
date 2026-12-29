@@ -22,11 +22,11 @@ export default {
   deniz: { y: SU, dalga: 0.07, yon: 60, renk: '#26393b', sig: '#58716a', berrak: 0.4 },
   yapilar: () => [
     // cadde
-    ...dizi(4, (i) => ({ m: '#veba/yol', x: 0, z: 6 + i * 24, y: 0, r: 90, modul: false, lod: 'yakin' })),
+    { m: '#veba/yol', x: 0, z: 42, y: 0, r: 90, modul: false, lod: 'yakin' },
     { m: '#veba/kose', x: -C, z: -6, y: 0, r: 90 }, { m: '#veba/kose', x: C, z: -6, y: 0, r: 180 },
     ...dizi(3, (i) => [{ m: '#veba/cadde-a', x: -C, z: 19 + i * 24, y: 0, r: 90, lod: i < 2 ? 'yakin' : 'orta' }, { m: '#veba/cadde-a', x: C, z: 19 + i * 24, y: 0, r: -90, lod: i < 2 ? 'yakin' : 'orta' }]),
     // rıhtım boyu
-    ...dizi(7, (i) => ({ m: '#veba/meydan', x: (i - 3) * 24, z: -11, y: 0, modul: false, lod: 'yakin' })),
+    { m: '#veba/meydan', x: 0, z: -11, y: 0, modul: false, lod: 'yakin' },
     { m: '2/liman-rihtimi-merdiven', x: 0, z: KENAR, y: -1.62, r: 180, lod: 'yakin' },
     ...[-3, -2, -1, 1, 2, 3].map((i) => ({ m: '2/liman-rihtimi', x: i * 24, z: KENAR, y: -1.62, r: 180, lod: Math.abs(i) < 2 ? 'yakin' : 'orta' })),
     ...[-1, 1].flatMap((s) => [{ m: '#veba/cadde-a', x: s * 30.5, z: -6, y: 0, r: 180, lod: 'orta' }, { m: '#veba/cadde-a', x: s * 54.5, z: -6, y: 0, r: 180, lod: 'orta' }, { m: '%2/konut/insula-03', x: s * 88, z: 5, y: -0.2, r: 180, lod: 'yakin' }]),
@@ -44,7 +44,7 @@ export default {
     { m: '#veba/araba', x: -5.2, z: -13.4, y: YOL, r: -90 },
     { m: '#veba/sedye-a', x: 2.75, z: -5.5, y: YOL, r: 4 }, // rahibin önünde veda
     { m: '#veba/sedye-b', x: -1.7, z: -19.9, y: YOL, r: 8 }, { m: '#veba/sedye-a', x: -3.0, z: -19.4, y: YOL, r: 3 }, // bekleyen sedyeler
-    { m: '0/mangal-roma', x: 4.75, z: 1.7, y: YOL },
+    { m: '0/mangal-roma', x: 4.75, z: 1.7, y: YOL }, { m: '0/mangal-roma', x: 3.2, z: -7.15, y: YOL, r: 40, s: 0.85 },
     { m: '@2-amfora-sepeti', x: -6.4, z: 5.2, y: REVAK, r: 40 }, { m: '@2-zeytinyagi-testisi', x: -6.2, z: 6.0, y: REVAK, r: 100 }, { m: '@2-firin-kufesi', x: -4.4, z: 14.6, y: YOL, r: 30 },
     { m: '@2-taberna', x: -7.4, z: 11.8, y: REVAK, r: 90 }, { m: '@2-su-teknesi', x: 4.6, z: 21.5, y: YOL, r: 90 }, { m: '@2-zeytinyagi-testisi', x: 6.5, z: 17.2, y: REVAK, r: 10 },
     { m: '@2-tabure', x: -4.6, z: 27, y: YOL, r: 130 }, { m: '@2-amfora-sepeti', x: 6.6, z: 31, y: REVAK, r: 200 },
@@ -54,13 +54,13 @@ export default {
     { m: '#veba/mavna', ad: 'giden', x: 60, y: SU, z: -60, yuz: 0.5, yol: [[150, -46, SU], [70, -52, SU], [22, -66, SU], [2, -92, SU], [-14, -140, SU], [-34, -230, SU], [-60, -360, SU]], hiz: 0.75, bas: 128 },
     { m: '2/ticaret-gemisi-demirli', ad: 'demirli', x: 27, y: SU, z: -78, r: 118, yuz: 0.35 }, { m: '2/kayik-sandal', ad: 'demirli', x: -13.5, y: SU, z: -26.4, r: 91, yuz: 0.4 }, { m: '2/kayik-sandal', ad: 'demirli', x: 11.5, y: SU, z: -27.2, r: 84, yuz: 0.5 },
   ],
-  aksesuar: { buhurdan: { m: '#veba/buhurdan', kemik: 'elSag', don: [92, 0, 0] }, hac: { sekil: 'hac', kemik: 'elSag' }, mum: { sekil: 'mum', kemik: 'elSag' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, ferman: { sekil: 'ferman', kemik: 'elSol' }, kurek: { sekil: 'sopa', kemik: 'elSag' } },
+  aksesuar: { hac: { sekil: 'hac', kemik: 'elSag' }, mum: { sekil: 'mum', kemik: 'elSag' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, ferman: { sekil: 'ferman', kemik: 'elSol' }, kurek: { sekil: 'sopa', kemik: 'elSag' } },
   kalabalik: () => [
-    ...SEDYE.map((i) => ({ ad: `tasiyan${i}`, kim: TASI, n: 4, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.62, aralik: 2.3, hiz: 0.6, bas: BAS + i * ARA, yap: 'tut', klipler: ['tut', 'yuru'], renk: ['#d9cdb8', '#c9c2b4', '#d8c3a6', '#c4bcae'][i], tohum: [18, 95, 112, 86][i] })),
+    ...SEDYE.map((i) => ({ ad: `tasiyan${i}`, kim: TASI, n: 4, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.98, aralik: 2.3, hiz: 0.6, bas: BAS + i * ARA, yap: 'tut', klipler: ['tut', 'yuru'], renk: ['#d9cdb8', '#c9c2b4', '#d8c3a6', '#c4bcae'][i], tohum: [18, 95, 112, 86][i] })),
     { ad: 'yakinlar', kim: ['2-kadin-yoksul', '2-kadin-orta'], n: 2, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.9, aralik: 1, hiz: 0.6, bas: BAS - 2.6, renk: '#b9b0a6', tohum: 12 },
     { ad: 'yakinlar2', kim: ['2-kumas-saticisi', '2-forum-hatibi'], n: 2, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.9, aralik: 1, hiz: 0.6, bas: BAS + 2 * ARA - 2.6, renk: '#b4aca4', tohum: 9 },
-    // rahip, haç taşıyan diyakoz, mumlu keşiş
-    { ad: 'rahip', kim: ['3-papaz'], yerler: [[4.05, -5.3, -88, YOL]], yap: 'tut', aksesuar: ['buhurdan'], renk: '#d8cdb8', tohum: 1 },
+    // kitabından okuyan rahip, haç taşıyan diyakoz, dua eden keşiş
+    { ad: 'rahip', kim: ['3-papaz'], yerler: [[4.05, -5.3, -88, YOL]], yap: 'dur', renk: '#d8cdb8', tohum: 1 },
     { ad: 'diyakoz', kim: ['2-din-adami'], yerler: [[4.0, -6.8, -62, YOL]], yap: 'dur', aksesuar: ['hac'], tohum: 2 }, { ad: 'kesis', kim: ['3-kesis-rahibe'], yerler: [[4.3, -4.0, -110, YOL]], yap: 'dua', tohum: 3 },
     { ad: 'veda', kim: ['2-kumas-saticisi', '2-kadin-yoksul'], yerler: [[2.65, -3.75, 184, YOL], [2.05, -7.05, 40, YOL]], yap: 'egil', renk: '#a9a19a', tohum: 8 },
     // kapıda bekleyen aile: oturan hasta, başında iki kadın, ayakta baba, çocuk
@@ -80,23 +80,23 @@ export default {
     { ad: 'kopek', kim: ['0-kopek-sokak'], n: 1, yol: [[-4.2, 60, YOL], [-2.6, 34, YOL], [-3.9, 12, YOL], [-2.2, -3, YOL], [-20, -8, YOL], [-44, -9, YOL]], hiz: 0.8, dongu: 'gitgel', tohum: 24 }, { ad: 'karga', kim: ['0-karga'], yerler: [[-0.6, 1.4, 40, YOL], [-1.5, 0.2, 160, YOL], [2.9, 27, 90, YOL], [-9, -21.6, 30, YOL]], yap: 'dur', tohum: 25 },
   ],
   hava: [
-    { tur: 'duman', ad: 'buhur', yerler: [[3.65, 0.85, -5.3]], n: 14, boyut: [0.03, 0.55], omur: 6, hiz: 0.32, yogun: 0.34, koz: 0, renk: '#dfe2e2', ruzgar: [-0.12, 0, -0.06] }, { tur: 'duman', yerler: [[4.75, 1.0, 1.7]], n: 18, boyut: [0.07, 1.1], omur: 8, hiz: 0.45, yogun: 0.36, koz: 0.5, renk: '#cfd2d2', ruzgar: [-0.14, 0, -0.08] },
+    { tur: 'duman', ad: 'buhur', yerler: [[3.2, 0.86, -7.15]], n: 16, boyut: [0.05, 0.8], omur: 7, hiz: 0.4, yogun: 0.3, koz: 0.4, renk: '#dfe2e2', ruzgar: [-0.12, 0, -0.06] }, { tur: 'duman', yerler: [[4.75, 1.0, 1.7]], n: 18, boyut: [0.07, 1.1], omur: 8, hiz: 0.45, yogun: 0.36, koz: 0.5, renk: '#cfd2d2', ruzgar: [-0.14, 0, -0.08] },
     { tur: 'kus', yer: [6, 17, -46], r: 26, n: 9 },
   ],
   bilgi: [
     { baslik: 'Boş cadde, inik kepenkler', metin: 'Prokopios o günlerde sokakta birini görmenin kolay olmadığını, sağ kalanların evlerinde hasta baktığını ya da ölülerine yas tuttuğunu yazar. Her iş durmuş, bolluk içindeki şehirde açlık baş göstermişti.', yer: [-6.6, 2.0, 9.5], duzey: 'belgeli', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 16 },
     { baslik: 'Theodoros’un masası', metin: 'Justinianus cenazelerle ilgilenme işini Theodoros’a verdi. Theodoros sarayda dilekçe işlerine bakan bir görevliydi (referendarius); imparatorun parasını dağıttı, yetmeyince kendi cebinden ekledi. Masanın burada kurulması temsilîdir.', yer: [3.7, 1.75, -10.9], duzey: 'tahmin', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 14 },
-    { baslik: 'Törensiz cenazeler', metin: 'Ölüler alıştığı gibi alayla ve ilahilerle uğurlanamıyordu; yakınlarını omuzlarında deniz kıyısına kadar taşıyan çok kişi vardı. Tütsülü rahip bu kısa vedayı anlatmak için konmuştur.', yer: [3.4, 1.9, -5.4], duzey: 'tahmin', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 13 },
+    { baslik: 'Törensiz cenazeler', metin: 'Ölüler alıştığı gibi alayla ve ilahilerle uğurlanamıyordu; ölüsünü omzunda deniz kıyısına kadar götürebilmek yeterli sayılıyordu. Dua eden rahip ve tütsü bu kısa vedayı anlatır; temsilîdir.', yer: [3.4, 1.9, -5.4], duzey: 'tahmin', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 13 },
     { baslik: 'Kıyıdaki kayıklar', metin: 'Kıyıya getirilen ölüler kayıklara yüklenip götürülüyordu. Sahnede yalnız örtülü sedyeler görünür; mavnanın biçimi temsilîdir.', yer: [0.4, 0.9, -23.4], duzey: 'belgeli', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 15 },
     { baslik: 'Sykai kuleleri', metin: 'Karşıda, sisin içinde Sykai (bugünkü Galata) var. Mezar yeri kalmayınca oradaki surların kulelerinin damları söküldü ve ölüler içlerine kondu. Kuleler dolunca damlar yeniden kapatıldı.', yer: [-7, 1.9, -23], duzey: 'belgeli', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }], menzil: 18 },
     { baslik: 'Kaç kişi öldü?', metin: 'Prokopios salgının şehirde dört ay sürdüğünü, en ağır günlerde günde beş bin, sonra on bin ve daha fazla kişinin öldüğünü söyler. Bugünkü tarihçiler bu sayılara ihtiyatla yaklaşıyor; toplam kayıp bilinmiyor.', yer: [5.4, 2.1, 12.5], duzey: 'tahmin', kaynak: [{ ad: 'Prokopios, Savaşlar 2.23' }, { ad: 'L. Mordechai, M. Eisenberg ve ark., “The Justinianic Plague: An Inconsequential Pandemic?”, PNAS 116 (2019)', url: 'https://doi.org/10.1073/pnas.1903797116' }], menzil: 14 },
   ],
-  gez: { baslangic: [-1.6, 16, 180], alan: [-40, -26, 40, 66], adim: 0.25 },
+  gez: { baslangic: [-1.6, 13, 173], alan: [-40, -26, 40, 66], adim: 0.25 },
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.25 },
   cekim: {
-    veba: { yol: [{ p: [-2.2, 4.6, 40], b: [0.8, 2.0, 0], a: 36 }, { p: [-2.7, 2.05, 8.4], b: [1.9, 1.2, -8], a: 37 }, { p: [-2.6, 1.95, 5.6], b: [1.9, 1.05, -10], a: 37 }, { p: [-2.1, 1.9, 2.4], b: [1.8, 0.85, -12], a: 38 }], sure: 40, gelis: 7, dar: [{ p: [-1.4, 2.2, 10.5], b: [2.0, 1.2, -9], a: 50 }, { p: [-1.0, 2.1, 6], b: [2.3, 0.9, -11], a: 50 }] },
+    veba: { yol: [{ p: [-2.2, 4.6, 40], b: [0.8, 2.0, 0], a: 36 }, { p: [-2.7, 2.05, 8.4], b: [1.9, 1.2, -8], a: 37 }, { p: [-2.6, 1.95, 5.6], b: [1.9, 1.05, -10], a: 37 }, { p: [-2.1, 1.9, 2.4], b: [1.8, 0.85, -12], a: 38 }], sure: 40, gelis: 7, dar: [{ p: [-1.5, 2.2, 10.2], b: [4.5, 1.2, -9], a: 52 }, { p: [-1.2, 2.1, 6], b: [4.7, 0.95, -11], a: 52 }] },
   },
   ses: { ruzgar: 0.35, dalga: 0.25, marti: 0.2, can: 0.3, ilahi: 0.12 },
-  belge: { ozet: '542 baharında Konstantinopolis’te veba. Boş cadde, kıyıya taşınan ölüler, para dağıtan Theodoros ve Sykai kuleleri Prokopios’un anlatımına dayanır; bu cadde ile iskelenin yan yana kuruluşu temsilîdir.', duzey: 'tahmin', kaynaklar: [{ ad: 'Prokopios, Savaşlar 2.22–23' }, { ad: 'L. Mordechai, M. Eisenberg ve ark., PNAS 116 (2019)', url: 'https://doi.org/10.1073/pnas.1903797116' }], temsili: ['Caddenin ve iskelenin yeri, yapıların tek tek biçimi', 'Yapı ve giysi modelleri 4. yüzyıldan; rahip ile keşişin giysisi ve karşı kıyıdaki surun modeli 15. yüzyıldan uyarlandı', 'Sedye, mavna, araba ve para masasının biçimi; karşı kıyının uzaklığı', 'Kapıda bekleyen aile ve tütsülü rahip'] },
+  belge: { ozet: '542 baharında Konstantinopolis’te veba. Boş cadde, kıyıya taşınan ölüler, para dağıtan Theodoros ve Sykai kuleleri Prokopios’un anlatımına dayanır; bu cadde ile iskelenin yan yana kuruluşu temsilîdir.', duzey: 'tahmin', kaynaklar: [{ ad: 'Prokopios, Savaşlar 2.22–23' }, { ad: 'L. Mordechai, M. Eisenberg ve ark., PNAS 116 (2019)', url: 'https://doi.org/10.1073/pnas.1903797116' }], temsili: ['Caddenin ve iskelenin yeri, yapıların tek tek biçimi', 'Yapı ve giysi modelleri 4. yüzyıldan; rahip ile keşişin giysisi ve karşı kıyıdaki surun modeli 15. yüzyıldan uyarlandı', 'Sedye, mavna, araba ve para masasının biçimi; karşı kıyının uzaklığı', 'Kapıda bekleyen aile, dua eden rahip ve tütsü'] },
   ozel: 'veba-542',
 };

@@ -1,5 +1,35 @@
 {
  "sahneler": {
+  "yenikapi-koyu": {
+   "ad": "Yenikapı’daki köy",
+   "tarih": "MÖ 6000 dolayları",
+   "duzey": "tahmin",
+   "ozet": "Kulübelerin boyu, örgüsü ve sırası, dere, bataklık ve ayak izleri kazı raporlarına dayanır. Damın biçimi, giysiler ve köyün geri kalanı benzer Neolitik köylere bakılarak kurulmuştur.",
+   "kaynaklar": [
+    {
+     "ad": "İstanbul Tarihi, “Istanbul Excavations: the Marmaray and Metro Rail Construction Projects”",
+     "url": "https://istanbultarihi.ist/385-istanbul-excavations-the-marmaray-and-metro-rail-construction-projects-and-the-contributions-of-archeological-recovery-excavations-to-the-urban-history-of-istanbul"
+    },
+    {
+     "ad": "Z. Kızıltan, M. A. Polat, “The Neolithic at Yenikapı: Marmaray-Metro Project Rescue Excavations”, 2013"
+    }
+   ],
+   "temsili": [
+    "Saz damların biçimi ve duvarların yüksekliği (yalnız tabanlar ve devrilmiş örgü parçaları bulundu)",
+    "Kulübelerin sayısı ve yerleri",
+    "Giysiler, saçlar ve takılar (Antik Çağ modellerinden sadeleştirildi)",
+    "Yetişkinle çocuğun yürüyüşü ve izlerin tek tek yeri",
+    "Kayık (kazıda yalnız kürekler bulundu)",
+    "Deri ve balık kurutma sehpaları",
+    "Bitki örtüsünün yerleri ve arazi"
+   ],
+   "gez": true,
+   "anlar": [
+    "yenikapi-koy",
+    "ayak-izleri"
+   ],
+   "ic": false
+  },
   "pers-koprusu": {
    "ad": "Dareios’un gemi köprüsü",
    "tarih": "MÖ 513",
@@ -196,6 +226,47 @@
     "vaka-i-hayriye"
    ],
    "ic": false
+  },
+  "tunel-1875": {
+   "ad": "Tünel’in ilk vagonu",
+   "tarih": "17 Ocak 1875",
+   "duzey": "tahmin",
+   "ozet": "Tünelin ölçüsü, iki hat, araçların düzeni, gaz lambaları, açılış daveti ve istasyondaki orkestra kaynaklarda geçer. Galata istasyonunun içi Gavand’ın kesitinden yola çıkarak kuruldu; bezemesi ve o günkü yerleşim temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Eugène-Henri Gavand, Chemin de fer métropolitain de Constantinople, 1876 (kesit ve araç çizimleri)"
+    },
+    {
+     "ad": "Vahdettin Engin, Tünel: İstanbul’un Ulaşımında Bir Dönüm Noktası"
+    },
+    {
+     "ad": "İETT, Tünel’in tarihçesi",
+     "url": "https://iett.istanbul/icerik/Tunnel"
+    },
+    {
+     "ad": "Lepetitjournal.com İstanbul, Le Tünel d’Istanbul",
+     "url": "https://lepetitjournal.com/istanbul/le-tunel-distanbul-ou-le-plus-petit-metro-du-monde-340929"
+    },
+    {
+     "ad": "Funimag 26, Tünel (Gavand 1876’dan)",
+     "url": "https://funimag.com/funimag26/Istanbul-Tunel02.htm"
+    }
+   ],
+   "temsili": [
+    "İstasyonun iç bezemesi, pencereleri ve peron döşemesi",
+    "Bayraklar, defne askıları, çelenk ve halı",
+    "Kış güneşi ve günün saati",
+    "Tüneldeki lambalar ve istasyonun gaz avizeleri",
+    "İki trenin aynı anda istasyonda durması (biri inerken öbürü çıkardı)",
+    "Araçların rengi, iç döşemesi ve pencerelerinin camsız oluşu",
+    "Giysiler (1890 dolaylarının modelleri)",
+    "Bandonun kurulu ve çalgıları"
+   ],
+   "gez": true,
+   "anlar": [
+    "tunel"
+   ],
+   "ic": true
   }
  },
  "atif": []
