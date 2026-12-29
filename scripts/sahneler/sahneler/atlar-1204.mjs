@@ -74,7 +74,7 @@ export default {
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.7 },
   cekim: { atlar: { yol: [{ p: [9.4, 3.0, 176], b: [0.9, 9.2, 206], a: 47 }, { p: [4.2, 3.0, 187.4], b: [0.5, 4.5, 204.1], a: 42 }, { p: [-1.6, 3.2, 187.2], b: [-0.3, 4.4, 204.1], a: 42 }], sure: 44, gelis: 7, dar: [{ p: [5.6, 2.8, 181], b: [0, 8.2, 204.5], a: 58 }, { p: [3.4, 2.9, 187], b: [0, 5.6, 204.1], a: 56 }] } },
   ses: { kalabalik: 0.4, cekic: 0.35, ruzgar: 0.35, ates: 0.12, at: 0.1 },
-  belge: { ozet: 'Atların Hipodrom’dan Venedik’e gittiği yağmayla ilgili kayıtlardan bilinir; sökülüşleri anlatılmaz. Sahnedeki vinç, askı ve kızak dönemin tekniğine uygun bir varsayımdır.', duzey: 'tahmin', kaynaklar: [K.wiki, K.penelope, K.niketas, K.clari, K.bassett],
+  belge: { ozet: 'Atların yağmada Hipodrom’dan alınıp Venedik’e götürüldüğü genel olarak kabul edilir; yağmayı yaşayan Clari ile Villehardouin bundan söz etmez, sökülüşleri de anlatılmaz. Sahnedeki vinç, askı ve kızak dönemin tekniğine uygun bir varsayımdır.', duzey: 'tahmin', kaynaklar: [K.wiki, K.penelope, K.niketas, K.clari, K.bassett],
     temsili: ['Atların carceres üstündeki seki ve kaideleri', 'Vinç, bocurgat, askı ve kızaklar; atların nasıl indirildiği', 'Ganimetin Hipodrom’da sayılması ve yığınlardaki eşya', 'At heykelleri bir at modelinden türetildi; duruşları San Marco atlarına benzetildi', 'Hipodrom’un 1204’teki yıpranma düzeyi'] },
   ozel: 'atlar-1204',
 };

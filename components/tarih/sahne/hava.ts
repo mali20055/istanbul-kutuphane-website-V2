@@ -128,7 +128,7 @@ void main(){float r=length(q);if(r>1.)discard;float n=texture2D(gr,q*.22+rs1*3.7
       `attribute vec3 yer;attribute vec4 rs;uniform float boy,uZaman,kat,guc;varying vec2 q;varying float rs1;varying vec3 vY;
 void main(){q=position.xy;rs1=rs.x;float g=kat>2.?1.:0.,b=boy*(.8+.4*rs.y)*(.4+.6*guc);vec3 p=yer+vec3((rs.y-.5)*boy*.8*g,0.,(rs.z-.5)*boy*.8*g);vY=p;vec3 sag=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);float e=b*(kat>2.?.55:.36);p+=sag*position.x*e*(1.+.1*sin(uZaman*9.+rs.x*30.));p.y+=(position.y*.5+.42)*b;p+=sag*(position.y+1.)*(position.y+1.)*.05*b*sin(uZaman*4.7+rs.x*40.);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
       `varying vec2 q;varying float rs1;varying vec3 vY;uniform sampler2D gr;uniform float uZaman,isi,guc,boy,uSisUzak;uniform vec3 renk;
-void main(){float y=q.y*.5+.5;float n=texture2D(gr,vec2(q.x*.16+rs1*5.,y*.24-uZaman*.42*(boy>1.?.55:1.)-rs1*3.)).r,n2=texture2D(gr,vec2(q.x*.34+rs1*2.,y*.5-uZaman*.75)).g;
+void main(){float y=clamp(q.y*.5+.5,.004,1.);float n=texture2D(gr,vec2(q.x*.16+rs1*5.,y*.24-uZaman*.42*(boy>1.?.55:1.)-rs1*3.)).r,n2=texture2D(gr,vec2(q.x*.34+rs1*2.,y*.5-uZaman*.75)).g;
  float w=mix(.62,.05,pow(y,1.15))*smoothstep(0.,.16,y);float x=abs(q.x+(n-.5)*.75*y)+(n2-.5)*.35*y;float a=smoothstep(w,w*.35,x)*smoothstep(1.,.62,y+(n-.5)*.7);
  float ic=smoothstep(w*.75,0.,x)*(1.-y);vec3 c=mix(renk,vec3(1.,.78,.42),ic)*isi*(.35+.9*ic);float d=length(cameraPosition-vY);
  float hal=exp(-dot(q*vec2(1.,.8)+vec2(0.,.3),q*vec2(1.,.8)+vec2(0.,.3))*5.)*.05;vec3 s=(c*a+renk*hal*isi*.5)*guc*exp(-d/uSisUzak);if(s.r<.004)discard;gl_FragColor=vec4(s,1.);${SON}}`,

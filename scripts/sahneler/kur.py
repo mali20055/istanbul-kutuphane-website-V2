@@ -7,7 +7,11 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 K = os.path.dirname(os.path.abspath(__file__)); ID = sys.argv[1]; D = f'{K}/.ara/{ID}/'; Y = json.load(open(D + 'yer.json')); T0 = time.time()
 arg = lambda n, v: type(v)(sys.argv[sys.argv.index(n) + 1]) if n in sys.argv else v
-IC0 = bool((Y['gok'] or {}).get('ic')); P = Y['pisir']; BOY = arg('--boy', int(P.get('boy', 2048))); ORNEK = arg('--ornek', int(P.get('ornek', 28 if IC0 else 12))); IC = bool((Y['gok'] or {}).get('ic')); GUNES_PISIR = bool(P.get('gunes', IC))
+def onceki_boy():
+    """--kursuz: ışık haritası yeniden pişmez, yerleşim önceki pişirmenin atlas boyuyla kurulmalı (yoksa ışık kayar)."""
+    f = D + 'kur.json'
+    return json.load(open(f)).get('atlas') if '--kursuz' in sys.argv and os.path.exists(f) else None
+IC0 = bool((Y['gok'] or {}).get('ic')); P = Y['pisir']; BOY = arg('--boy', onceki_boy() or int(P.get('boy', 2048))); ORNEK = arg('--ornek', int(P.get('ornek', 28 if IC0 else 12))); IC = bool((Y['gok'] or {}).get('ic')); GUNES_PISIR = bool(P.get('gunes', IC))
 gunluk = lambda *a: print(f'[{time.time() - T0:5.0f} sn]', *a, flush=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles
 cy.samples = ORNEK; cy.use_adaptive_sampling = False; cy.max_bounces = int(P.get('sekme', 6 if IC else 3)); cy.diffuse_bounces = cy.max_bounces; cy.glossy_bounces = 1; cy.transmission_bounces = 2; cy.transparent_max_bounces = 8

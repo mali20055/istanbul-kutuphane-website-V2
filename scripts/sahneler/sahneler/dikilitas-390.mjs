@@ -65,7 +65,7 @@ export default {
   bilgi: [
     { baslik: 'Otuz gün mü, otuz iki mi?', metin: 'Kaidede iki yazıt var. Latincesi taşın otuz günde dikildiğini söyler, Yunancası otuz iki günde. Aradaki farkın nedeni bilinmiyor.', yer: [3.6, 3, 26.5], duzey: 'belgeli', kaynak: [KAYNAK.legacy, KAYNAK.livius], menzil: 36 },
     { baslik: 'Bocurgat', metin: 'Dik bir mile sarılan halatı, kollarını iten işçiler gerer. Kaidenin alt kabartmasında yerde yatan taş, halatlar ve bocurgat başındaki işçiler görülür. Buradaki kule ile rampa o kabartmaya bakılarak tasarlandı.', yer: [15, 2.4, 37], duzey: 'tahmin', kaynak: [KAYNAK.safran, KAYNAK.legacy], menzil: 30 },
-    { baslik: 'Pembe granit', metin: 'Taş, Mısır’da firavun III. Thutmosis için kesilmişti. Yaklaşık yirmi metrelik bu parça, asıl dikilitaşın üst bölümüdür; altı yolda ya da daha önce kırılmıştır.', yer: [1.6, 14, 14], duzey: 'belgeli', kaynak: [KAYNAK.legacy], menzil: 60 },
+    { baslik: 'Pembe granit', metin: 'Taş, Mısır’da firavun III. Thutmosis için kesilmişti. Yaklaşık yirmi metrelik bu parça, asıl dikilitaşın üst bölümüdür. Ne zaman kırıldığı bilinmez; belki de burada dikilirken kırıldı.', yer: [1.6, 14, 14], duzey: 'belgeli', kaynak: [KAYNAK.legacy], menzil: 60 },
     { baslik: 'Şehir valisi Proclus', metin: 'Yunanca yazıta göre işi vali Proclus yönetti. 392’de gözden düştü, ertesi yıl idam edildi. Adı taştan kazındı, sonra yeniden yazıldı.', yer: [9.6, 3.4, 47.5], duzey: 'belgeli', kaynak: [KAYNAK.proculus, KAYNAK.safran], menzil: 26 },
     { baslik: 'Theodosius locada mıydı?', metin: 'Kabartma onu ailesiyle locada gösterir. Oysa 390’da İtalya’daydı, başkente 391’de döndü. Sahne kabartmaya uyar.', yer: [-38.5, 7.4, -12.4], duzey: 'temsili', kaynak: [KAYNAK.theodosius, KAYNAK.safran], menzil: 70 },
   ],

@@ -10,6 +10,7 @@ export interface OzelSahne {
 export type OzelKur = (s: SahneOrnek) => OzelSahne;
 export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
   // sahne-id: () => import('./sahne-id'),
+  'ayasofya-537': () => import('./ayasofya-537'),
   'rum-atesi': () => import('./rum-atesi'),
   'kara-surlari-447': () => import('./kara-surlari-447'),
   'dikilitas-390': () => import('./dikilitas-390'),

@@ -1,0 +1,79 @@
+{
+ "stage": {
+  "runler": "runler"
+ },
+ "ekle": [
+  {
+   "sonra": "uzak-adlar",
+   "id": "magnaura",
+   "sahne": "magnaura",
+   "text": "949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’nda gördüklerini yazdı. Tahtın önünde yaldızlı tunçtan bir ağaç duruyor, dallarındaki kuşların her biri kendi türünün sesini çıkarıyordu; altın kaplı aslanlar kuyruklarını yere vurup kükrüyordu. Liutprand üç kez yere kapandı. Başını kaldırdığında, az önce biraz yüksekte oturan imparator tavana yakın bir yere çıkmıştı ve üstünde başka bir giysi vardı.",
+   "card": "Liutprand tahtın nasıl yükseldiğini anlayamadı; üzüm cenderesinin kollarını kaldıran türden bir araç olabileceğini düşündü. Aslanlardan ise korkmadı: neyle karşılaşacağını önceden sorup öğrenmişti.",
+   "cardSrc": "Liutprand, *Antapodosis* 6.5"
+  },
+  {
+   "once": "mahalleler",
+   "id": "pantokrator",
+   "sahne": "pantokrator-hastanesi",
+   "text": "II. İoannes Komnenos ile eşi Eirene’nin kurduğu Pantokrator Manastırı’nın, bugünkü Zeyrek Camii’nin, bir de hastanesi vardı. Ekim 1136 tarihli vakfiye elli yatağı beş koğuşa böler; her koğuşun hekimini, yatakların örtüsünü, haftada iki yıkanmayı tek tek yazar. Kadınlar koğuşunda bir kadın hekim de çalışırdı. Binadan bugüne bir şey kalmadı; hastaneyi yalnız bu belgeden tanıyoruz.",
+   "card": "Vakfiye ayrıntıyı seviyordu: hastanenin üç ocağına yılda yirmi araba kömür, her yatağa hasır, döşek, yastık ve örtü, kışın da iki battaniye daha ayrılmıştı.",
+   "cardSrc": "P. Gautier, *Revue des études byzantines* 32 (1974)"
+  },
+  {
+   "sonra": "deesis",
+   "id": "kariye",
+   "sahne": "kariye-1320",
+   "text": "Aynı dönemin öbür büyük eseri, surların yakınındaki Khora Manastırı’nın kilisesi, bugünkü Kariye Camii’dir. İmparatorun en yakın devlet adamı Theodoros Metokhites, 1315 ile 1321 arasında kiliseyi mozaik ve fresklerle bezetti. Kapının üstündeki mozaikte diz çökmüş, kilisesinin modelini İsa’ya uzatır. 1328’de imparator tahtını yitirince o da gözden düşüp sürüldü. Döndüğünde kendi onarttığı manastıra çekildi ve 1332’de orada öldü.",
+   "card": "Metokhites kitaplığını da Khora’ya bırakmıştı. Sürgündeyken keşişlere yazdığı mektupta kitaplarına iyi bakmalarını istedi.",
+   "cardSrc": "I. Ševčenko, *The Kariye Djami* IV (1975)"
+  },
+  {
+   "sonra": "schedel",
+   "id": "deprem-1509",
+   "sahne": "deprem-1509",
+   "text": "10 Eylül 1509 gecesi şehir büyük bir depremle sarsıldı. Dönemin kayıtlarına göre yüzden çok cami yıkıldı, ayakta kalanların çoğunun minaresi hasar gördü; surların onlarca burcu yıkıldı ya da çatladı. Artçılar bir buçuk ay kadar sürdü. Halk evine dönmeye korktu, bahçelerde ve meydanlarda çadırlarda yattı. Bu felaket *kıyamet-i suğra*, “küçük kıyamet” diye anıldı.",
+   "card": "Onarım için Anadolu’dan ve Rumeli’den on binlerce usta getirildi, her haneden 22 akçe toplandı. İşler 29 Mart 1510’da başladı, 1 Haziran’da bitti.",
+   "cardSrc": "K. Sawai, *Mediterranean World* 22 (2015)"
+  },
+  {
+   "sonra": "siluet-sinan",
+   "id": "suleymaniye-santiye",
+   "sahne": "suleymaniye-santiye",
+   "text": "Süleymaniye’nin yapımı 1550’de başladı. Yedi yılda iki milyon altı yüz binden çok iş günü harcandı. Çalışanların yarıdan çoğu ücretliydi; yanlarında acemi oğlanlar ve az sayıda forsa vardı. Ücretler her haftanın sonunda deftere işlendi ve bu defterlerin büyük bölümü bugün elimizde. 3.523 ustanın adını sayarlar: yarıya yakını Müslüman, yarıdan biraz fazlası Hristiyandı.",
+   "card": "Kubbe kapanıp yazısı yazıldığında iskele hâlâ içerideydi. Sinan’ı çekemeyenler padişaha bunun kusur gizlemek için olduğunu, kubbenin duracağının şüpheli olduğunu anlattı.",
+   "cardSrc": "Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*"
+  },
+  {
+   "sonra": "suleymaniye-santiye",
+   "id": "suleymaniye-ic",
+   "sahne": "suleymaniye-ic",
+   "text": "Cami 1557’de açıldı. İçeride yükü dört fil ayağı taşır; yanlardaki pencereli büyük duvarların altında dört yekpare granit sütun durur. Süs azdır: çini yalnız mihrabın çevresinde ve bazı pencerelerin üstünde kullanıldı, taş yüzeyler yalın bırakıldı. Kubbeye, gökleri ve yeri yerinde tutanı anan bir ayet yazıldı.",
+   "card": "Kaynaklara göre dört sütunun biri İstanbul’da Kıztaşı yakınından, biri İskenderiye’den gemiyle, biri Baalbek’ten, biri de saray bahçesinden getirildi.",
+   "cardSrc": "Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*"
+  },
+  {
+   "sonra": "suleymaniye-ic",
+   "id": "kahvehane",
+   "sahne": "kahvehane-1555",
+   "text": "O yıllarda Tahtakale’de şehrin alışık olmadığı bir yer açıldı. Tarihçi Peçevî, Halepli Hakem ile Şamlı Şems’in 1554–1555’te birer büyük dükkân tutup kahve satmaya başladığını yazar. Gelenlerin kimi kitap okuyor, kimi tavla ya da satranç oynuyor, kimi şairlerin yeni gazellerini dinliyordu. Kahvehane öyle tutuldu ki bir süre sonra oturacak yer bulmak güçleşti.",
+   "card": "III. Murad kahvehaneleri kapattırmak istediyse de emri uygulanamadı.",
+   "cardSrc": "Araştırma §13 [K88][K128]"
+  },
+  {
+   "sonra": "rasathane",
+   "id": "senlik",
+   "sahne": "senlik-1582",
+   "text": "1582 yazında III. Murad, oğlu Mehmed’in sünneti için eski Hipodrom’da, Atmeydanı’nda elli günü aşan bir şenlik düzenledi. Loncalar işliklerini arabalara kurup meydandan geçti: camcılar ocağın başında, hamamcılar tekerlekli bir hamamın içinde çalışıyordu; mimarlar Süleymaniye’nin bir maketini taşıdı. Padişah alayları İbrahim Paşa Sarayı’na eklenen köşkten izledi. O günler *Sûrnâme-i Hümâyun*’un minyatürlerinde bugün de görülebiliyor.",
+   "card": "Alayların en gösterişli parçası nahıllardı: iskeletine balmumundan çiçek ve meyve dizilen, bereketi simgeleyen ağaçlar. En büyüklerini kalabalık bir ekip taşır, dört yandan iplerle doğrulturdu.",
+   "cardSrc": "A. T. Demirbaş, *MSGSÜ Sosyal Bilimler* 24 (2021)"
+  },
+  {
+   "sonra": "levni",
+   "id": "deprem-1766",
+   "sahne": "deprem-1766",
+   "text": "22 Mayıs 1766 sabahı, kurban bayramının üçüncü günü, büyük bir deprem şehri vurdu. Fatih’in 1470’te biten camisinin kubbesi çöktü, minareleri yıkıldı. Namaz bitmiş, kalabalık dağılmıştı; yine de yüzden fazla medrese öğrencisinin enkaz altında kaldığı yazılır. Hassa mimarları şehrin yapılarını tek tek dolaşıp hasarı kayda geçirdi. III. Mustafa camiyi başka bir planla yeniden yaptırdı: bugünkü Fatih Camii, 1771’de açılan bu ikinci yapıdır.",
+   "card": "Şadırvanlı avlu, taçkapı ve minarelerin alt kısımları ise Fatih’in yapısından kaldı.",
+   "cardSrc": "TDV İslâm Ansiklopedisi, “Fâtih Camii ve Külliyesi”"
+  }
+ ]
+}

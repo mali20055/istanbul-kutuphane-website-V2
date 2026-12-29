@@ -247,7 +247,7 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'ayak-izleri',
         stage: { k: 'sahne', id: 'yenikapi-koyu', an: 'ayak-izleri' },
         eser: { img: 'ayakizleri', note: 'Kazıda bulunan ayak izleri.' },
-        text: 'Yenikapı’da, yumuşak kil üzerinde bırakılmış yüzlerce ayak izi de korunmuştu; bu, dünyada az rastlanan bir buluntudur. Bütün bu keşifler planlı bir arkeoloji projesinin değil, 2004’te başlayan Marmaray ve metro inşaatının ürünüdür. Kazılar 2013’e kadar sürdü.',
+        text: 'Yenikapı’da, yumuşak kil üzerinde bırakılmış iki bini aşkın ayak izi de korunmuştu; bu, dünyada az rastlanan bir buluntudur. Bütün bu keşifler planlı bir arkeoloji projesinin değil, 2004’te başlayan Marmaray ve metro inşaatının ürünüdür. Kazılar 2013’e kadar sürdü.',
         card: {
           t: 'Aynı kazı, Bizans’ın Theodosius Limanı’nın dolgusu içinde otuzdan fazla gemi batığını da gün ışığına çıkardı. Buluntular yüzünden Marmaray projesi dört yıl gecikti.',
           src: 'Araştırma §1, §17 [K11][K12]',
@@ -407,7 +407,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'severus-kusatma',
         stage: { k: 'harita', view: 'severus', layers: ['akropol'], tint: 'yangin' },
-        text: 'Byzantion, MS 1. yüzyılda Roma İmparatorluğu’na katıldı ve Latince adıyla Byzantium oldu. 193’te taht için iç savaş çıktığında şehir, Septimius Severus’a karşı rakibi Pescennius Niger’in tarafını tuttu. Severus’un orduları şehri üç yıl boyunca kuşattı. Çağın tarihçisi Cassius Dio’ya göre savunanlar, atacak taşları tükenince surlardan bronz heykeller fırlattılar.',
+        text: 'Byzantion, MS 1. yüzyılda Roma İmparatorluğu’na katıldı ve Latince adıyla Byzantium oldu. 193’te taht için iç savaş çıktığında şehir, Septimius Severus’a karşı rakibi Pescennius Niger’in tarafını tuttu. Severus’un orduları şehri üç yıl boyunca kuşattı. Çağın tarihçisi Cassius Dio’ya göre savunanlar, sura yüklenenlerin üstüne tiyatroların taşlarını ve bronz heykelleri attılar.',
       },
       {
         id: 'severus-sur',
@@ -447,7 +447,7 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'acilis330',
         stage: { k: 'sahne', id: 'forum-330', an: 'acilis330' },
         eser: { img: 'mozaik', note: 'Konstantin şehri, Justinianus Ayasofya’yı Meryem’e sunar: Ayasofya’da 10. yüzyıl mozaiği.' },
-        text: 'Şehir 11 Mayıs 330’da büyük törenlerle açıldı. Resmî adı *Nova Roma*, yani “Yeni Roma”ydı. Ne var ki halk şehri kurucusunun adıyla anmayı tercih etti: *Konstantinopolis*, “Konstantin’in şehri”. Bu ad, farklı dillerde bin altı yüz yıl yaşayacaktı.',
+        text: 'Şehir 11 Mayıs 330’da büyük törenlerle açıldı. Konstantin şehre kendi adını verdi: *Konstantinopolis*, “Konstantin’in şehri”. O yılların paralarında da bu ad yazar. *Nova Roma*, yani “Yeni Roma” ise şehrin adından çok unvanıydı. Bu ad, farklı dillerde bin altı yüz yıl yaşayacaktı.',
       },
       {
         id: 'anitlar',
@@ -488,13 +488,13 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'kara-surlari',
         stage: { k: 'sahne', id: 'kara-surlari-447', an: 'kara-surlari' },
-        text: 'Şehir büyüdükçe Konstantin’in suru dar geldi. Çocuk yaştaki II. Theodosius adına devleti yöneten vali Anthemios, iki kilometre kadar batıda yeni bir sur yaptırdı; 413’te tamamlanan sur, Marmara’dan Haliç’e 5,7 kilometre boyunca uzanıyordu. Doksan altı kuleli iç surun önünde bir dış sur ve geniş bir hendek vardı. Bu üç katlı savunma hattı 1453’e kadar hiçbir ordu tarafından zorla aşılamadı.',
+        text: 'Şehir büyüdükçe Konstantin’in suru dar geldi. Çocuk yaştaki II. Theodosius adına devleti yöneten vali Anthemios, iki kilometre kadar batıda yeni bir sur yaptırdı; 413’te tamamlanan sur Marmara’dan Haliç’e uzanıyordu; bugün Tekfur Sarayı’na kadar olan 5,7 kilometresi duruyor. Doksan altı kuleli iç surun önünde bir dış sur ve geniş bir hendek vardı. Bu üç katlı savunma hattı 1453’e kadar hiçbir ordu tarafından zorla aşılamadı.',
       },
       {
         id: 'surlar-bugun',
         stage: { k: 'sahne', id: 'kara-surlari-447', an: 'surlar-bugun' },
         eser: { img: 'surlar', note: 'Kara surlarının bugünkü hâli.' },
-        text: '447’de büyük bir deprem surların bir bölümünü yıktığında Hun hükümdarı Attila’nın ordusu Balkanlarda ilerliyordu. Hipodrom’un iki büyük yarış tarafı, Maviler ve Yeşiller, onarım için on altı bin kişi verdi; surlar altmış günde yeniden ayağa kaldırıldı. Dış surun da bu sırada eklendiği düşünülür.',
+        text: '447’de büyük bir deprem surların bir bölümünü yıktığında Hun hükümdarı Attila’nın ordusu Balkanlarda ilerliyordu. Hipodrom’un iki büyük yarış tarafı, Maviler ve Yeşiller, yüzyıllar sonra yazılmış bir anlatıya göre onarıma on altı bin kişi verdi; surlar altmış günde yeniden ayağa kaldırıldı. Dış surun da bu sırada eklendiği düşünülür.',
         card: {
           t: 'San Francisco’daki Golden Gate adını Haliç’ten alır: Frémont 1846’da bu boğaza, Bizans limanına Altın Boynuz denmesiyle aynı gerekçeyle “Altın Kapı” dedi.',
           src: 'Araştırma §7 [K113]',
@@ -507,7 +507,7 @@ export const CHAPTERS: readonly Chapter[] = [
       },
       {
         id: 'ayasofya',
-        stage: { k: 'ayasofya' },
+        stage: { k: 'sahne', id: 'ayasofya-537', an: 'ayasofya' },
         text: 'Justinianus yanan kilisenin yerine çok daha büyüğünü yaptırdı. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; yapım 532’de başladı ve yeni Ayasofya 27 Aralık 537’de açıldı. Dört büyük kemerin arasındaki pandantifler, kırk pencereli bir halkayı ve onun üzerindeki kubbeyi taşır. Aralık 557 depreminde çatlayan ilk kubbe, 558 Mayıs’ında onarılırken çöktü ve daha yüksek olarak yeniden yapıldı; tepesi bugün yerden 55,6 metre yüksektedir.',
         hold: 13000,
       },
@@ -521,7 +521,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'sarnic',
         stage: { k: 'sahne', id: 'yerebatan', an: 'sarnic' },
-        text: 'Kubbenin gölgesinde bir de yeraltı yapısı yükseldi. Prokopios, kurak yazlarda şehre su kalsın diye Justinianus’un bir bazilikanın avlusunu kazdırıp dev bir sarnıca çevirttiğini anlatır. Bugün *Yerebatan* dediğimiz bu salonun tonozlarını 336 mermer sütun taşır. Sütunların çoğu başka yapılardan toplanmıştır; ikisinin altında, biri yan, biri baş aşağı duran Medusa başları vardır. Neden böyle konduklarını kesin olarak bilen yok.',
+        text: 'Kubbenin gölgesinde bir de yeraltı yapısı yükseldi. Prokopios, kurak yazlarda şehre su kalsın diye Justinianus’un bir bazilikanın avlusunu kazdırıp dev bir sarnıca çevirttiğini anlatır. Bugün *Yerebatan* dediğimiz bu salonun tonozlarını 336 mermer sütun taşır. Sütunların birçoğunun başka yapılardan toplandığı düşünülür; ikisinin altında, biri yan, biri baş aşağı duran Medusa başları vardır. Neden böyle konduklarını kesin olarak bilen yok.',
         card: {
           t: 'Sarnıcı 1540’larda Avrupalılara tanıtan Petrus Gyllius, evlerinin bodrumundaki kuyudan su çeken, hatta balık tutan İstanbulluların izini sürmüştü. Üstünde yaşayanların çoğu altında ne olduğunu bilmiyordu.',
           src: 'P. Gyllius, *De topographia Constantinopoleos* 2.20',
@@ -557,7 +557,7 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'rum-atesi',
         stage: { k: 'sahne', id: 'rum-atesi', an: 'rum-atesi' },
         eser: { img: 'rumatesi', note: 'Rum ateşi, 12. yüzyıl Madrid Skylitzes yazmasında.' },
-        text: 'Bizans’ın denizdeki en büyük silahı, kaynaklarda “Rum ateşi” diye anılan sıvı bir yangındı. Gemilerin burnundaki borulardan püskürtülen bu ateş suda sönmüyordu. Bizanslı tarihçi Theophanes onu Suriyeli mimar Kallinikos’a atfeder. 7. ve 8. yüzyıl kuşatmalarında Arap donanmaları büyük ölçüde bu silahla yakıldı.',
+        text: 'Bizans’ın denizdeki en büyük silahı, kaynaklarda “Rum ateşi” diye anılan sıvı bir yangındı. Gemilerin burnundaki borulardan püskürtülen bu ateş suda sönmüyordu. Bizanslı tarihçi Theophanes onu Suriyeli mimar Kallinikos’a atfeder. 7. ve 8. yüzyıl kuşatmalarında pek çok Arap gemisi bu silahla yakıldı; donanmalar en ağır kayıplarını ise dönüş yolundaki fırtınalarda verdi.',
         card: {
           t: 'Rum ateşinin formülü bugün bilinmiyor: bir devlet sırrıydı ve sırrıyla birlikte kayboldu.',
           src: 'Araştırma §8 [K49]',
@@ -599,12 +599,12 @@ export const CHAPTERS: readonly Chapter[] = [
         id: 'haclilar',
         stage: { k: 'gorsel', img: 'delacroix', kb: 'in' },
         note: 'Delacroix, *Haçlıların Konstantinopolis’e girişi*, 1840: olaydan altı yüz yıl sonra yapılmış romantik bir tablo.',
-        text: 'Kudüs’ü almak için yola çıkan Dördüncü Haçlı Seferi’nin ordusu, Venedik’e olan borcunu ödemek ve tahttan indirilmiş bir Bizans prensini yeniden tahta çıkarmak için rotasını Konstantinopolis’e çevirdi. 12 Nisan 1204’te Haçlılar Venedik gemilerinden Haliç surlarına tırmanarak şehre girdi. Bunu üç gün süren bir yağma izledi.',
+        text: 'Kudüs’ü almak için yola çıkan Dördüncü Haçlı Seferi’nin ordusu, Venedik’e olan borcunu ödemek ve tahttan indirilmiş Bizans imparatoru ile oğlunu tahta çıkarmak için rotasını Konstantinopolis’e çevirdi. 12 Nisan 1204’te Haçlılar Venedik gemilerinden Haliç surlarına tırmanarak şehre girdi. Bunu üç gün süren bir yağma izledi.',
       },
       {
         id: 'atlar',
         stage: { k: 'harita', view: 'severus', layers: ['denizsurlari', 'yollar'], marks: ['hipodrom', 'ayasofya'], tint: 'yangin' },
-        text: 'Yağmada şehrin yüzyıllardır biriktirdiği hazineler Avrupa’ya dağıldı. Hipodrom’u süsleyen dört yaldızlı at heykeli Venedik’e götürüldü; bugün San Marco Bazilikası’ndadır. Seferi yöneten yaşlı ve kör Venedik Doçu Enrico Dandolo ise ertesi yıl şehirde öldü ve Ayasofya’ya gömüldü.',
+        text: 'Yağmada şehrin yüzyıllardır biriktirdiği hazineler Avrupa’ya dağıldı. Hipodrom’u süsleyen dört yaldızlı at heykeli Venedik’e götürüldü; bugün San Marco Bazilikası’ndadır. Seferin önderlerinden, yaşlı ve kör Venedik Doçu Enrico Dandolo ise ertesi yıl şehirde öldü ve Ayasofya’ya gömüldü.',
         card: {
           t: 'San Marco’nun “bronz” diye bilinen atları, yapılan analizlere göre aslında en az yüzde 96,67 bakırdır.',
           src: 'Araştırma §9 [K66]',
@@ -710,7 +710,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'son-saldiri',
         stage: { k: 'harita', view: 'yarimada', layers: ['lykos', 'theodosius', 'blakherna', 'denizsurlari', 'galata'], marks: ['topkapikapisi'], tint: 'yangin' },
-        text: 'Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun sokaklarda savaşarak öldüğünü yazar.',
+        text: 'Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun surdaki gedik ile kapı çevresinde öldüğünü yazar.',
         card: {
           t: 'Hesap (29 Mayıs 1453, Jülyen takvimi; Gregoryen takvimle 7 Haziran): İstanbul’da Güneş yerel güneş saatiyle 04.27’de doğdu. Şafaktan önce gökte, güneyde 40° yükseklikte, %64’ü aydınlık, küçülen bir Ay vardı.',
           src: 'Hesap: Meeus, astronomy-engine ile denetlendi',
@@ -805,10 +805,6 @@ export const CHAPTERS: readonly Chapter[] = [
         stage: { k: 'gorsel', img: 'lokman_sinan', kb: 'in', pos: '25% 40%' },
         note: 'Ölçü çubuklu ak sakallı figür Mimar Sinan olarak bilinir: Kanuni’nin türbesinin yapımı, 1579 minyatürü.',
         text: 'Sinan, Kayseri yöresinde Hristiyan bir ailede doğdu. 1512’de devşirme olarak İstanbul’a getirildi, yeniçeri ocağında yetişti ve seferlerde askerî mühendis olarak ün kazandı. Öldüğünde Süleymaniye’nin yanında, kendi yaptığı sade bir türbeye gömüldü. Bu yüzyılda şehrin onur adları da çoğaldı: *Dersaadet*, “Mutluluk Kapısı”; *Âsitâne*, “Eşik”; *Pâyitaht*, “Tahtın ayağı”.',
-        card: {
-          t: 'İstanbul’un ilk kahvehanesi 1554 ya da 1555’te açıldı. Kahvehaneler kısa sürede şehrin sohbet yerleri oldu; III. Murad onları kapattırmak istediyse de emri uygulanamadı.',
-          src: 'Araştırma §13 [K88][K128]',
-        },
       },
       {
         id: 'rasathane',
@@ -889,6 +885,11 @@ export const CHAPTERS: readonly Chapter[] = [
           t: 'Boğaz’ın altından tren geçirme fikri Marmaray’dan en az 122 yıl eskidir: 1891’de Simon Préault, içinden buharlı trenlerin geçeceği bir tüp önerdi.',
           src: 'Araştırma §15 [K114]',
         },
+      },
+      {
+        id: 'bedesten',
+        stage: { k: 'sahne', id: 'bedesten', an: 'bedesten' },
+        text: 'Eski şehirde ise alışverişin kalbi hâlâ Kapalıçarşı’ydı; onun kalbi de Fatih’in yaptırdığı on beş kubbeli Cevahir Bedesteni. Mücevher, silah ve antika burada satılır, tüccar parasını kalın duvarların içindeki mahzenlerde saklatırdı. Işık yalnız çatı altındaki küçük pencerelerden girer, yangın korkusuyla içeride tütün içilmezdi. 1870’lerde gelen İtalyan yazar Edmondo De Amicis burayı çarşıdan çok müzeye benzetti.',
       },
       {
         id: 'payitaht',

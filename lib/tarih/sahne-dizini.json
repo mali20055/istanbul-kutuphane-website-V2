@@ -176,6 +176,47 @@
    ],
    "ic": false
   },
+  "ayasofya-537": {
+   "ad": "Yeni Ayasofya",
+   "tarih": "27 Aralık 537",
+   "duzey": "tahmin",
+   "ozet": "Ayasofya’nın ilk açılış günü. Yapı, bugünkü gövdenin ölçüsünden sonradan eklenenler çıkarılarak ve kubbe alçaltılarak kuruldu. Alayı kısaca Theophanes anlatır; meydandaki kalabalık ve yürüyüş düzeni temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "The Byzantine Legacy, Hagia Sophia",
+     "url": "https://www.thebyzantinelegacy.com/hagia-sophia"
+    },
+    {
+     "ad": "The Metropolitan Museum of Art, Hagia Sophia, 532–37",
+     "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37"
+    },
+    {
+     "ad": "Theophanes, Kronik, dünya yılı 6030"
+    },
+    {
+     "ad": "Paulos Silentiarios, Ayasofya’nın Tasviri"
+    },
+    {
+     "ad": "Prokopios, Yapılar 1.1",
+     "url": "https://sourcebooks.web.fordham.edu/source/procop-deaed1.asp"
+    }
+   ],
+   "temsili": [
+    "Alayın sırası, meydandaki yolu ve patriğin arabasının biçimi",
+    "İlk kubbenin tam eğrisi ve yüksekliği",
+    "Mermer kaplamanın üst sınırı",
+    "Atriumun ölçüsü, kapıları ve çeşmenin biçimi",
+    "Batıdaki meydanın genişliği ve revakları; Milion’un, Augustaion’un ve hamamın uzaklığı",
+    "Süslemeler, saçılan çiçekler ve yapım iskelesi",
+    "Işığın saati: batı cephesi aydınlık görünsün diye ikindi güneşi seçildi",
+    "Bazı giysiler (rahiplerin sırmalı cüppesi geç dönem örneğinden uyarlandı)"
+   ],
+   "gez": true,
+   "anlar": [
+    "ayasofya"
+   ],
+   "ic": false
+  },
   "yerebatan": {
    "ad": "Yerebatan Sarnıcı",
    "tarih": "MS 541 dolayları",
@@ -244,7 +285,7 @@
      "url": "https://deremilitari.org/?p=2852"
     },
     {
-     "ad": "Pears, The Destruction of the Greek Empire, s. 238–247",
+     "ad": "Pears, The Destruction of the Greek Empire, s. 269–276",
      "url": "https://www.gutenberg.org/ebooks/58119"
     },
     {
@@ -343,6 +384,43 @@
    "gez": true,
    "anlar": [
     "tunel"
+   ],
+   "ic": true
+  },
+  "bedesten": {
+   "ad": "Cevahir Bedesteni",
+   "tarih": "1890 dolayları",
+   "duzey": "tahmin",
+   "ozet": "Kapalıçarşı’nın ortasındaki İç (Cevahir) Bedesten, 1894 depreminden birkaç yıl önce. Yapının ölçüsü, sekiz ayağı, on beş kubbesi, yüksek pencereleri ve ahşap galerisi kaynaklara dayanır; dükkânların dizilişi ve insanlar temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Büyük İstanbul Tarihi, “İstanbul’un Bedestenleri”",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/istanbulun-bedestenleri-197.pdf"
+    },
+    {
+     "ad": "Çelik Gülersoy, Kapalı Çarşının Romanı (1979)"
+    },
+    {
+     "ad": "W. Müller-Wiener, Bildlexikon zur Topographie Istanbuls (1977), s. 346–348"
+    },
+    {
+     "ad": "Edwin A. Grosvenor, Constantinople, II (1895), s. 750–764"
+    },
+    {
+     "ad": "Edmondo De Amicis, Constantinople, I (İngilizce çeviri)",
+     "url": "https://www.gutenberg.org/ebooks/51728"
+    }
+   ],
+   "temsili": [
+    "Dolap dükkânların yeri, ölçüsü ve malları",
+    "Satıcılar, müşteriler ve hamallar",
+    "Dellalın kılıç satışı: Sandal Bedesteni çevresinde mezat yapıldığı bilinir, buradaki satış kurgudur",
+    "Kapıların ardındaki sokakların dükkânları",
+    "Batıdaki Zenneciler Kapısı modelde kapalıdır"
+   ],
+   "gez": true,
+   "anlar": [
+    "bedesten"
    ],
    "ic": true
   }
