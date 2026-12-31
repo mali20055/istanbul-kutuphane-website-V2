@@ -858,9 +858,6 @@
 /* Çizimler (Ayasofya, Hipodrom), silüet, grafik, adlar */
 .film-draw { position: absolute; }
 .film-draw svg { width: 100%; height: 100%; overflow: visible; }
-.fd-line { fill: none; stroke: var(--f-gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.fd-thin { fill: none; stroke: rgb(217 174 72 / 0.6); stroke-width: 1.3; stroke-linecap: round; }
-.fd-fill { fill: rgb(217 174 72 / 0.14); stroke: none; }
 .fd-label { font-family: var(--font-caps); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; fill: var(--f-ink); text-transform: uppercase; }
 .fd-sub { font-family: var(--font-serif); font-size: 16px; font-style: italic; fill: var(--f-ink-2); }
 .fd-dim { font-family: var(--font-sans); font-size: 15px; fill: var(--f-gold-bright); }

@@ -3,6 +3,7 @@
 import * as T from 'three';
 import type { SahneOrnek } from '../sahne';
 import type { OzelKur, OzelSahne } from './index';
+import { Tribun } from './tribun';
 
 const Z0 = 25; // kaidenin ekseni
 const PY = 6.47; // tunç küplerin üstü: taşın oturacağı kot
@@ -40,6 +41,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
   const C = new T.Vector3();
   let aci = 0;
   let sayac = 0;
+  let tribun: Tribun | null = null;
 
   const cogalt = (ad: string, n: number) => {
     const h = s.hareketli.get(ad)?.[0];
@@ -74,6 +76,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
 
   return {
     kur() {
+      tribun = new Tribun(s, { cosku: 0.07, soluk: 0.24, ton: 1 }); // iş seyreden kalabalık: çoğu oturur, arada biri doğrulur
       mil = cogalt('mil', BOCURGAT.length);
       ip = cogalt('halat', HALAT)[0] ?? null;
       const K = s.kisi;
@@ -92,6 +95,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
       aci = 0;
     },
     kare(dt, t) {
+      tribun?.kare(dt);
       aci += dt * DONUS;
       // Kalkış: her hamlede küçük bir ilerleme, arada bekleyiş; üstüne çok ağır salınım
       const ha = s.anT / 4.2;
@@ -197,6 +201,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
       }
     },
     birak() {
+      tribun?.birak();
       for (const o of yok) o.dispose();
     },
   };

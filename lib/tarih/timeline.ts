@@ -49,8 +49,6 @@ export function sceneKey(s: Stage): string {
       return 'sahne';
     case 'atlas':
       return 'map';
-    default:
-      return s.k;
   }
 }
 

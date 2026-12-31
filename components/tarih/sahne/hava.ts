@@ -5,8 +5,9 @@ import type { HavaTanim, V3 } from './tipler';
 import { SIS, type IsikBirimleri } from './isik';
 
 let gurultu: T.DataTexture | null = null;
-function gurultuDoku() {
-  if (gurultu) return gurultu;
+/** Duman ve alevin ortak gürültüsü: ilk gerektiğinde bir kez, dilim dilim üretilir. */
+export function* gurultuUret(): Generator<void, void> {
+  if (gurultu) return;
   const N = 128;
   const v = new Uint8Array(N * N * 4);
   const h = (x: number, y: number, s: number) => {
@@ -14,7 +15,8 @@ function gurultuDoku() {
     q = Math.imul(q ^ (q >>> 13), 1274126177);
     return ((q ^ (q >>> 16)) >>> 0) / 4294967296;
   };
-  for (let y = 0; y < N; y++)
+  for (let y = 0; y < N; y++) {
+    if (y % 8 === 7) yield;
     for (let x = 0; x < N; x++)
       for (let c = 0; c < 4; c++) {
         let t = 0;
@@ -31,13 +33,19 @@ function gurultuDoku() {
         }
         v[(y * N + x) * 4 + c] = Math.min(255, t * 263);
       }
-  gurultu = new T.DataTexture(v, N, N);
-  gurultu.wrapS = gurultu.wrapT = T.RepeatWrapping;
-  gurultu.minFilter = T.LinearMipmapLinearFilter;
-  gurultu.magFilter = T.LinearFilter;
-  gurultu.generateMipmaps = true;
-  gurultu.needsUpdate = true;
-  return gurultu;
+  }
+  if (gurultu) return;
+  const d = new T.DataTexture(v, N, N);
+  d.wrapS = d.wrapT = T.RepeatWrapping;
+  d.minFilter = T.LinearMipmapLinearFilter;
+  d.magFilter = T.LinearFilter;
+  d.generateMipmaps = true;
+  d.needsUpdate = true;
+  gurultu = d;
+}
+function gurultuDoku(): T.DataTexture {
+  if (!gurultu) for (const _ of gurultuUret()) void _;
+  return gurultu!;
 }
 const renk = (h: string) => new T.Color(h);
 const SON = '\n #include <tonemapping_fragment>\n #include <colorspace_fragment>\n';

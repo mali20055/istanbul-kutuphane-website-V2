@@ -54,6 +54,7 @@ export class Kuyruk {
       const i = this.isler[0]!;
       if (i.iptal()) {
         this.isler.shift();
+        i.g.return(undefined); // üretecin `finally`si çalışsın: yarım kalan yüzeyler bırakılır
         i.at(new DOMException('iptal', 'AbortError'));
         continue;
       }
@@ -137,12 +138,14 @@ export class Yukleyici {
     q.n++;
     return q.p;
   }
-  async resim(url: string, o: { srgb?: boolean; tekrar?: boolean; mip?: boolean } = {}): Promise<T.Texture> {
+  async resim(url: string, o: { srgb?: boolean; tekrar?: boolean; mip?: boolean; iptal?: () => boolean } = {}): Promise<T.Texture> {
     const b = await fetch(url).then((r) => {
       if (!r.ok) throw new Error(`${url}: ${r.status}`);
       return r.blob();
     });
-    const i = await createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+    const secenek: ImageBitmapOptions = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
+    const i = await createImageBitmap(b, secenek);
+    if (i.width * i.height > 1.2e6) return this.seritle(i, secenek, o);
     const t = new T.Texture(i);
     t.flipY = false;
     t.colorSpace = o.srgb ? T.SRGBColorSpace : T.NoColorSpace;
@@ -150,15 +153,62 @@ export class Yukleyici {
     t.minFilter = o.mip ? T.LinearMipmapLinearFilter : T.LinearFilter;
     if (o.tekrar) t.wrapS = T.RepeatWrapping;
     t.needsUpdate = true;
-    await this.kartaGonder(t);
+    try {
+      await this.kartaGonder(t, o.iptal);
+    } catch (e) {
+      i.close();
+      throw e;
+    }
     return t;
+  }
+  /** Büyük resim (ışık haritası, gök) ekran kartına tek seferde değil, şerit şerit gider: hiçbir kare onu beklemez. */
+  private async seritle(i: ImageBitmap, secenek: ImageBitmapOptions, o: { srgb?: boolean; tekrar?: boolean; mip?: boolean; iptal?: () => boolean }): Promise<T.Texture> {
+    const { width: w, height: h } = i;
+    const t = new T.DataTexture(null, w, h);
+    t.colorSpace = o.srgb ? T.SRGBColorSpace : T.NoColorSpace;
+    t.magFilter = T.LinearFilter;
+    t.minFilter = o.mip ? T.LinearMipmapLinearFilter : T.LinearFilter;
+    if (o.tekrar) t.wrapS = T.RepeatWrapping;
+    t.generateMipmaps = o.mip ?? false;
+    t.source.dataReady = false; // yalnız yer ayrılır
+    t.needsUpdate = true;
+    try {
+      await this.kartaGonder(t, o.iptal);
+      t.generateMipmaps = false;
+      const SERIT = 512;
+      for (let y = 0; y < h; y += SERIT) {
+        const s = await createImageBitmap(i, 0, y, w, Math.min(SERIT, h - y), secenek);
+        try {
+          await this.kuyruk.is(() => this.r.copyTextureToTexture(new T.Texture(s), t, null, new T.Vector2(0, y)), o.iptal);
+        } finally {
+          s.close();
+        }
+      }
+      if (o.mip) await this.kuyruk.is(() => this.mipUret(t), o.iptal);
+      return t;
+    } catch (e) {
+      t.dispose();
+      throw e;
+    } finally {
+      i.close();
+    }
+  }
+  private mipUret(t: T.Texture) {
+    const gl = this.r.getContext();
+    this.r.initTexture(t);
+    this.r.state.bindTexture(gl.TEXTURE_2D, (this.r.properties.get(t) as { __webglTexture: WebGLTexture }).__webglTexture);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    this.r.state.unbindTexture();
   }
   private malzeme(e: Malz): { m: T.MeshStandardMaterial; bekle: Promise<unknown>[] } {
     const m = new T.MeshStandardMaterial({ color: new T.Color().setRGB(...(e.renk as [number, number, number])), roughness: e.puruz, metalness: e.metal, side: e.ikiyuz ? T.DoubleSide : T.FrontSide });
     m.name = e.ad ?? '';
     if (typeof e.alfa === 'number') {
-      if (e.doku) m.alphaTest = e.alfa;
-      else {
+      if (e.doku) {
+        m.alphaTest = e.alfa;
+        // Yaprak kenarı piksel piksel kesilmesin: eşik çevresi, zaten açık olan çoklu örneklemeye kapsama olarak yazılır (isik.ts)
+        m.alphaToCoverage = !!this.r.getContextAttributes()?.antialias;
+      } else {
         m.transparent = true;
         m.opacity = e.alfa;
       }

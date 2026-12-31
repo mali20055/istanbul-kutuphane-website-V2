@@ -44,6 +44,9 @@ export function modelYolu(ad, lod = 'yakin') {
     f = `${URETIM}/../model-arsivi/${arsiv().get(ad.slice(1)).Dosya}`;
   } else {
     const [d, ...r] = ad.split('/');
+    // Uzak ağaç: kaynaktaki tek yüzlü kart yerine çapraz, ince kenarlı kart; tarayıcıda tek yüzü bakana döner (modeller/uzak-agac/uret.py, isik.ts)
+    const uzak = `${KOK}/modeller/uzak-agac/${r.join('/')}-uzak.glb`;
+    if (d === '0' && lod === 'uzak' && fs.existsSync(uzak)) return uzak;
     const m = oku().get(`${DONEM[d]}/${r.join('/')}`);
     if (!m) throw new Error(`Model yok: ${ad}`);
     f = `${URETIM}/claude/${(m.dosyalar[lod] || m.dosyalar.yakin).yol}`;

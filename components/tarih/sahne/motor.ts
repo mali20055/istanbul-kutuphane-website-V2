@@ -149,20 +149,64 @@ export class SahneMotoru {
     }
     o.kare(0, kam, 1);
     await this.kuyruk.is(() => {}, () => o.biten);
-    await r.compileAsync(o.kok, kam);
-    if (o.biten) throw new DOMException('iptal', 'AbortError');
-    const rt = new T.WebGLRenderTarget(8, 8, { samples: 0 });
     const ag: T.Mesh[] = [];
     o.kok.traverse((x) => {
-      if (((x as T.Mesh).isMesh || (x as T.Points).isPoints) && x.visible) ag.push(x as T.Mesh);
+      if ((x as T.Mesh).isMesh || (x as T.Points).isPoints || (x as T.Line).isLine || (x as unknown as T.Sprite).isSprite) ag.push(x as T.Mesh);
     });
+    // Isıtma ara yüzeye çizer ama ekranın sürümünü kullanmalı: yoksa three her malzemeyi ikinci kez, kareyi bekleterek derler
+    const ekran = new T.WebGLRenderTarget(8, 8, { samples: 0, colorSpace: T.SRGBColorSpace });
+    (ekran as T.WebGLRenderTarget & { isXRRenderTarget: boolean }).isXRRenderTarget = true;
+    const yuzey = [ekran];
+    // Su yansıması gerçek bir ara yüzeye çizilir; three orası için ayrı (ton eşlemesiz) bir sürüm ister, o da burada hazırlanır
+    const yansir = !!(o.deniz && o.v.deniz?.yansima);
+    if (yansir) yuzey.unshift(new T.WebGLRenderTarget(8, 8, { samples: 0 }));
+    try {
+      for (const rt of yuzey) await this.isitYuzey(o, kam, ag, rt);
+      // Son olarak bir tam kare: gölge haritası ve kalan durum
+      await this.kuyruk.ekle(
+        (function* () {
+          r.setRenderTarget(ekran);
+          r.render(o.kok, kam);
+          r.setRenderTarget(null);
+          yield;
+          if (yansir) o.deniz!.yansit(r, o.kok, kam);
+          yield;
+        })(),
+        () => o.biten,
+      );
+    } finally {
+      yuzey.forEach((rt) => rt.dispose());
+    }
+    o.t = 0;
+  }
+
+  /** Bir yüzey türü için: gölgelendiriciler dilim dilim istenir, beklenir, sonra ağlar üçer üçer çizilir. */
+  private async isitYuzey(o: SahneOrnek, kam: T.PerspectiveCamera, ag: T.Mesh[], rt: T.WebGLRenderTarget) {
+    const { r } = this;
+    const iptal = () => o.biten;
+    const soz: Promise<unknown>[] = [];
     await this.kuyruk.ekle(
       (function* () {
-        const cul = ag.map((m) => m.frustumCulled);
-        const N = 4;
-        for (let i = 0; i < ag.length; i += N) {
+        for (const m of ag) {
+          r.setRenderTarget(rt);
+          soz.push(r.compileAsync(m, kam, o.kok as T.Scene));
+          r.setRenderTarget(null);
+          yield;
+        }
+      })(),
+      iptal,
+    );
+    await Promise.all(soz);
+    if (o.biten) throw new DOMException('iptal', 'AbortError');
+    const gor = ag.filter((m) => m.visible);
+    await this.kuyruk.ekle(
+      (function* () {
+        const N = 3;
+        for (let i = 0; i < gor.length; i += N) {
           const oto = r.shadowMap.autoUpdate;
-          ag.forEach((m, j) => {
+          const cul = gor.map((m) => m.frustumCulled);
+          const acik = gor.map((m) => m.visible);
+          gor.forEach((m, j) => {
             m.visible = j >= i && j < i + N;
             m.frustumCulled = false;
           });
@@ -171,22 +215,15 @@ export class SahneMotoru {
           r.render(o.kok, kam);
           r.setRenderTarget(null);
           r.shadowMap.autoUpdate = oto;
-          ag.forEach((m, j) => {
-            m.visible = true;
+          gor.forEach((m, j) => {
+            m.visible = acik[j]!;
             m.frustumCulled = cul[j]!;
           });
           yield;
         }
-        // Son olarak bir tam kare: gölge haritası ve kalan durum
-        r.setRenderTarget(rt);
-        r.render(o.kok, kam);
-        r.setRenderTarget(null);
-        yield;
       })(),
-      () => o.biten,
+      iptal,
     );
-    rt.dispose();
-    o.t = 0;
   }
 
   /** Belgeselin istediği an. Sahne hazırsa hemen, değilse hazır olunca geçer. `dogrudan`: geliş uçuşu olmadan. */

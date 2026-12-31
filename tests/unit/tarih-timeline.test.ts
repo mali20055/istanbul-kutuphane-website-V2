@@ -160,8 +160,8 @@ describe('dwell', () => {
 
   it('uzun metin daha uzun kalır', () => {
     const base = { kind: 'beat' as const, id: 'x', chapter: null, ci: 0 };
-    const short = dwell({ ...base, beat: { id: 'x', stage: { k: 'ayasofya' }, text: 'kısa' } });
-    const long = dwell({ ...base, beat: { id: 'x', stage: { k: 'ayasofya' }, text: Array(80).fill('söz').join(' ') } });
+    const short = dwell({ ...base, beat: { id: 'x', stage: { k: 'atlas' }, text: 'kısa' } });
+    const long = dwell({ ...base, beat: { id: 'x', stage: { k: 'atlas' }, text: Array(80).fill('söz').join(' ') } });
     expect(long).toBeGreaterThan(short);
     expect(long).toBe(Math.round(2600 + (80 / 200) * 60_000));
   });

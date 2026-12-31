@@ -4,6 +4,7 @@ import * as T from 'three';
 import type { SahneOrnek } from '../sahne';
 import { bagla } from '../isik';
 import type { OzelSahne } from './index';
+import { aletTut, hareketYaz, kavra, poz, turler, uzan } from './kavrama';
 
 /** Olay takvimi (sn, an başından): çatırtı, kırılma, kaçış. */
 const CATIRTI = 7;
@@ -33,6 +34,74 @@ const AKAN: readonly (readonly [number, number])[] = [
   [-6.4, 0.75],
   [7.2, -1.0],
 ];
+
+/** Elde taşınan aletler: sapın yarıçapı, tutulan yeri (m) ve başının −y ucunda olup olmadığı (sekiller.ts). */
+const ALET: Record<string, { r: number; yer: number; ters?: boolean }> = {
+  kazma: { r: 0.017, yer: 0.2 },
+  kurek: { r: 0.017, yer: -0.04, ters: true },
+  balta: { r: 0.015, yer: -0.12 },
+  kilic: { r: 0.014, yer: -0.01 },
+  mesale: { r: 0.02, yer: 0.02 },
+};
+/** İki elle savurma: sağ ve sol elin gövdeye göre yeri (boya bölünmüş): bekleyiş, kaldırış, iniş. */
+const SAVUR: readonly (readonly [readonly [number, number, number], readonly [number, number, number]])[] = [
+  [[-0.1, 0.68, 0.17], [0.07, 0.52, 0.17]],
+  [[-0.15, 0.9, 0.12], [0.03, 0.75, 0.18]],
+  [[-0.05, 0.62, 0.26], [0.05, 0.51, 0.13]],
+];
+/** Sırasını bekleyenin tutuşu: kazma göğsünün önünde, sağ el başa yakın. */
+const BEKLE: readonly (readonly [number, number, number])[] = [
+  [-0.07, 0.7, 0.17],
+  [0.09, 0.555, 0.15],
+];
+const SAG = new T.Vector3(-0.75, -0.55, -0.35);
+const SOL = new T.Vector3(0.75, -0.55, -0.35);
+
+/** Lağımcılarla savunucuların elini alete kapatır; kazmayla küreği iki elle savurtur. */
+function elleriOturt(s: SahneOrnek) {
+  const tepe = (t: number, a: number, b: number, c: number, d: number) => T.MathUtils.smoothstep(t, a, b) - T.MathUtils.smoothstep(t, c, d);
+  const P = new T.Vector3();
+  const L = new T.Vector3();
+  const D = new T.Vector3();
+  for (const t of turler(s)) {
+    const ad = [...t.aks.keys()].filter((k) => ALET[k]);
+    if (!ad.length) continue;
+    const sag = kavra(t, 0, ALET[ad[0]!]!.r);
+    if (!sag) continue;
+    for (const k of ad) aletTut(t, k, sag, ALET[k]!.yer, ALET[k]!.ters);
+    if (!ad.some((k) => k === 'kazma' || k === 'kurek')) continue;
+    const sol = kavra(t, 1, 0.017);
+    if (!sol) continue;
+    const ort = t.kay.rig.kalca[0];
+    /** Eller P ile L'ye gider; sol el sapın gerçekten geçtiği yere uzanır */
+    const tut = (B: T.Matrix4[]) => {
+      const uz = P.distanceTo(L);
+      D.copy(P).sub(L).normalize();
+      const sap = uzan(B, sag, P, D, SAG.clone().transformDirection(B[1]!), 0.9);
+      L.copy(sag.g).applyMatrix4(B[10]!).addScaledVector(sap, -uz);
+      uzan(B, sol, L, sap, SOL.clone().transformDirection(B[1]!), 0.6);
+    };
+    hareketYaz(t, 'tut', (an, B) => {
+      poz(t.kay.rig, 'tut', an, B);
+      const n = 0.006 * Math.sin(an * Math.PI * 2);
+      for (const [o, q] of [[P, BEKLE[0]!], [L, BEKLE[1]!]] as const) o.set(q[0] + ort, q[1] + n, q[2]).applyMatrix4(B[1]!);
+      tut(B);
+    });
+    hareketYaz(t, 'dovus', (an, B) => {
+      poz(t.kay.rig, 'dovus', an, B);
+      const q = tepe(an, 0.05, 0.3, 0.36, 0.5);
+      const v = tepe(an, 0.38, 0.52, 0.6, 0.95);
+      const yer = (h: 0 | 1, o: T.Vector3) => {
+        const b = 1 - q - v;
+        const [x, y, z] = [0, 1, 2].map((i) => SAVUR[0]![h][i]! * b + SAVUR[1]![h][i]! * q + SAVUR[2]![h][i]! * v) as [number, number, number];
+        return o.set(x + ort, y, z).applyMatrix4(B[1]!);
+      };
+      yer(0, P);
+      yer(1, L);
+      tut(B);
+    });
+  }
+}
 
 export default function lagimSavasi(s: SahneOrnek): OzelSahne {
   const dikme = s.hareketli.get('dikme')?.[0]?.kok;
@@ -133,6 +202,7 @@ export default function lagimSavasi(s: SahneOrnek): OzelSahne {
           const c = ((h.kok as T.Mesh).material as T.ShaderMaterial).uniforms.renk?.value;
           if (c instanceof T.Color) c.multiplyScalar(k);
         }
+      elleriOturt(s);
       s.kok.add(yangin, mesale, kesek);
       basla();
     },

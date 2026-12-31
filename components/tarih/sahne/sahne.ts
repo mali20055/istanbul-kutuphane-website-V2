@@ -3,8 +3,8 @@ import * as T from 'three';
 import type { HareketliTanim, Ornekler, SahneVeri, V3 } from './tipler';
 import { bagla, birimler, gokKubbe, golgeCiz, yansimaOrtami, type IsikBirimleri } from './isik';
 import { Kalabalik, type KisiKaynak } from './kalabalik';
-import { Deniz } from './deniz';
-import { Hava } from './hava';
+import { Deniz, kirisikUret } from './deniz';
+import { gurultuUret, Hava } from './hava';
 import { YuruIzgara } from './yuru';
 import type { SahneSesi } from './ses';
 import type { Parca, Yukleyici } from './yukle';
@@ -150,22 +150,24 @@ export class SahneOrnek {
     const id = v.id;
     const A = AYAR[this.seviye];
     gokler ??= y.json<Record<string, GokBilgi>>('gok/gok.json');
+    // Sahne inerken bırakılırsa gelen resim hemen silinir, kalan şeritler atlanır
+    const resim = async (url: string, o: { tekrar?: boolean; mip?: boolean } = {}) => {
+      const t = await y.resim(url, { ...o, srgb: true, iptal: () => this.biten });
+      if (this.biten) t.dispose();
+      else this.at.push(() => t.dispose());
+      return t;
+    };
     // ---- hepsi birlikte iner
     const [G, isikT, ortamT, gokT, yuruB, zeminB, cimB, sabit] = await Promise.all([
       gokler,
-      y.resim(`/tarih/sahne/${id}/isik.webp`, { srgb: true, mip: true }),
-      y.resim(`/tarih/sahne/${id}/ortam.webp`, { srgb: true }),
-      y.resim(`/tarih/sahne/gok/${v.gok.hdr}.webp`, { srgb: true, tekrar: true, mip: true }),
+      resim(`/tarih/sahne/${id}/isik.webp`, { mip: true }),
+      resim(`/tarih/sahne/${id}/ortam.webp`),
+      resim(`/tarih/sahne/gok/${v.gok.hdr}.webp`, { tekrar: true, mip: true }),
       v.yuru ? y.ikili(`${id}/yuru.bin`) : null,
       v.zemin ? y.ikili(`${id}/zemin.bin`) : null,
       v.cim ? y.ikili(`${id}/cim.bin`) : null,
       v.sabit ? this.al(`${id}/s.glb`) : ([] as Parca[]),
     ]);
-    this.at.push(
-      () => isikT.dispose(),
-      () => ortamT.dispose(),
-      () => gokT.dispose(),
-    );
     if (this.biten) return;
     if (yuruB && v.yuru) this.yuru = new YuruIzgara(v.yuru, new Uint16Array(yuruB));
     const gk = G[v.gok.hdr]!;
@@ -334,6 +336,7 @@ export class SahneOrnek {
       function* (this: SahneOrnek) {
         const ort = new T.Color().setRGB(...(gk.tepe.map((q, i) => (q * 0.6 + gk.ufuk[i]! * 0.4) * S) as V3));
         if (v.gok.ic) ort.setRGB(0.12, 0.1, 0.08);
+        if (v.hava.length) yield* gurultuUret();
         const h = new Hava(u, { renk: gunesRenk, guc: v.gunes.guc }, ort, A.hava);
         for (const o of v.hava) {
           h.ekle(o);
@@ -345,6 +348,7 @@ export class SahneOrnek {
         if (v.deniz) {
           const dk = this.zeminH ? this.derinlik() : null;
           yield;
+          yield* kirisikUret();
           const d = new Deniz(v.deniz, u, { tex: gokT, ust: gk.ust, don: v.gok.don, siddet: S }, { renk: gunesRenk, guc: v.gunes.guc }, dk, this.seviye);
           this.deniz = d;
           this.kok.add(d.ag);
@@ -360,16 +364,22 @@ export class SahneOrnek {
       await this.is(
         function* (this: SahneOrnek) {
           const m = new T.Vector3(v.odak[0], this.zeminH ? this.zeminY(v.odak[0], v.odak[1]) : 0, v.odak[1]);
-          this.golgeRt = golgeCiz(this.r, this.kok, u, { yon, merkez: m, yari: v.yaricap * 1.35, boy: A.golge });
-          yield;
+          yield* golgeCiz(this.r, this.kok, u, { yon, merkez: m, yari: v.yaricap * 1.35, boy: A.golge }, (rt) => (this.golgeRt = rt));
         }.call(this),
       );
     const O = v.ozel ? OZEL[v.ozel] : null;
     if (O) {
       const mod = await O();
       if (this.biten) return;
-      this.ozel = mod.default(this);
-      this.ozel.kur?.();
+      // Sahnenin kendi kurulumu da kuyrukta: üreteç döndüren dilim dilim, ötekiler kendi karesinde çalışır
+      await this.is(
+        function* (this: SahneOrnek) {
+          this.ozel = mod.default(this);
+          yield;
+          const g = this.ozel.kur?.();
+          if (g) yield* g;
+        }.call(this),
+      );
     }
     this.t = 0;
     this.hazir = true;

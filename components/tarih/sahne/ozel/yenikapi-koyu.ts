@@ -77,7 +77,7 @@ function taban(u: number, v: number, ayakkabi: boolean) {
 export default function yenikapi(s: SahneOrnek) {
   const at: (() => void)[] = [];
   /** 3 mm'lik kabartma dokusu: RG eğim, B çukurdaki gölge, A ıslaklık. */
-  const kabartma = () => {
+  const kabartma = function* (): Generator<void, T.DataTexture> {
     const h = new Float32Array(W * H);
     const g = new Uint8Array(4096);
     let q = 7;
@@ -90,7 +90,10 @@ export default function yenikapi(s: SahneOrnek) {
       const o = (k: number, l: number) => g[(k * 57 + l * 131) & 4095]!;
       return ((o(i, j) * (1 - a) + o(i + 1, j) * a) * (1 - b) + (o(i, j + 1) * (1 - a) + o(i + 1, j + 1) * a) * b) / 255 - 0.5;
     };
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) h[j * W + i] = 0.0032 * n(i / 13, j / 13) + 0.0016 * n(i / 5 + 40, j / 5) + 0.0009 * (g[(i * 7 + j * 613) & 4095]! / 255 - 0.5);
+    for (let j = 0; j < H; j++) {
+      if (j % 48 === 47) yield;
+      for (let i = 0; i < W; i++) h[j * W + i] = 0.0032 * n(i / 13, j / 13) + 0.0016 * n(i / 5 + 40, j / 5) + 0.0009 * (g[(i * 7 + j * 613) & 4095]! / 255 - 0.5);
+    }
     const iz = new Float32Array(W * H);
     for (const [x, z, y, L, yan, der] of IZ) {
       const a = (y * Math.PI) / 180;
@@ -101,6 +104,7 @@ export default function yenikapi(s: SahneOrnek) {
       const i1 = Math.min(W - 1, Math.ceil(((x + R - X0) / EN) * W));
       const j0 = Math.max(0, Math.floor(((z - R - Z0) / BOY) * H));
       const j1 = Math.min(H - 1, Math.ceil(((z + R - Z0) / BOY) * H));
+      yield;
       for (let j = j0; j <= j1; j++)
         for (let i = i0; i <= i1; i++) {
           const dx = X0 + ((i + 0.5) / W) * EN - x;
@@ -121,7 +125,8 @@ export default function yenikapi(s: SahneOrnek) {
       const o = Math.min(H - 1, Math.max(0, j)) * W + Math.min(W - 1, Math.max(0, i));
       return h[o]! - iz[o]!;
     };
-    for (let j = 0; j < H; j++)
+    for (let j = 0; j < H; j++) {
+      if (j % 48 === 47) yield;
       for (let i = 0; i < W; i++) {
         const o = j * W + i;
         const ic = Math.min(1, iz[o]! / 0.02);
@@ -130,6 +135,7 @@ export default function yenikapi(s: SahneOrnek) {
         veri[4 * o + 2] = 255 * (1 - 0.5 * ic);
         veri[4 * o + 3] = 255 * ic;
       }
+    }
     const t = new T.DataTexture(veri, W, H, T.RGBAFormat);
     t.magFilter = T.LinearFilter;
     t.minFilter = T.LinearMipmapLinearFilter;
@@ -216,15 +222,17 @@ export default function yenikapi(s: SahneOrnek) {
   const ordek = s.kisi?.gruplar.get('ordek');
   const ev = ordek?.kisiler.map((k) => [k.x, k.z, k.hr] as const);
   return {
-    kur() {
-      const gor = new Set<T.Material>();
-      let doku: T.Texture | null = null;
+    *kur() {
+      const gor = new Set<T.MeshStandardMaterial>();
       s.kok.traverse((o) => {
         const m = o as T.Mesh;
-        if (!m.isMesh || !m.geometry.attributes.agirlik || Array.isArray(m.material) || gor.has(m.material)) return;
-        gor.add(m.material);
-        kil(m.material as T.MeshStandardMaterial, (doku ??= kabartma()));
+        if (m.isMesh && m.geometry.attributes.agirlik && !Array.isArray(m.material)) gor.add(m.material as T.MeshStandardMaterial);
       });
+      if (gor.size) {
+        const doku = yield* kabartma();
+        gor.forEach((m) => kil(m, doku));
+      }
+      yield;
       su();
     },
     /** İzler anı açılınca yetişkinle çocuk izlerin başından yürümeye başlar. */

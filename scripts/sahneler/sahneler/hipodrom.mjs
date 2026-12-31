@@ -1,15 +1,32 @@
 // Porphyrios’un yarışı, ~500. İki an aynı sahnede: 'hipodrom' (yarış, kuzeydoğu dönüşü) ve 'porphyrios' (batı pistinde zafer turu).
 // Arabaları, atları ve sürücüleri components/tarih/sahne/ozel/hipodrom.ts yürütür; buradaki yerler başlangıçtır.
 import { dizi, fbm, rastgele, yumusak } from '../ortak.mjs';
-import { hipodrom, koltuklar, sec, yer, OLCU } from './ortak-hipodrom.mjs';
+import { hipodrom, koltuklar, sec, yer, DILIM, OLCU, YAY } from './ortak-hipodrom.mjs';
 const f = rastgele(500);
 // Maviler loca tarafından bakınca sağda (kuzey), Yeşiller solda (güney); sınır kathisma'nın karşısı
 const takim = (z) => (z > OLCU.yilanliZ ? 'mavi' : 'yesil');
 const gercek = (z) => (z > 44 && z < 108) || (z > -48 && z < 22);          // ilk yedi sırasına gerçek figür oturan dilimler (batı)
-const H = hipodrom({ odak: [8, 70], porphyrios: true, seyirci: { bati: (z) => takim(z) + (gercek(z) ? '-ust' : ''), dogu: (z, i) => (i % 5 === 3 ? 'mavi' : i % 5 === 1 ? 'yesil' : 'karma'), yay: () => 'karma' } });
+const H = hipodrom({ odak: [8, 70], porphyrios: true });
+// Uzak seyirci: her dilimde alt 7 ve üst 13 sıra ayrı model. Düzeyi (yakın, orta, uzak) ve görünürlüğü çalışma anında ozel/hipodrom.ts seçer; buradaki düzey yalnız ışık pişirmesi içindir.
+const TARAFTAR = (() => {
+  const L = [], ad = (t) => `#hipodrom/taraftar-${t}`, uz = (d) => { const u = Math.hypot(d.x - 10, d.z - 60); return u < 50 ? 'yakin' : u < 110 ? 'orta' : 'uzak'; };
+  DILIM.forEach((d, i) => {
+    const t = d.taraf === 'bati' ? takim(d.z) : i % 5 === 3 ? 'mavi' : i % 5 === 1 ? 'yesil' : 'karma', o = { x: d.x, y: 0, z: d.z, r: d.r, sx: d.sx, lod: uz(d) };
+    if (!(d.taraf === 'bati' && gercek(d.z))) L.push({ ...o, m: ad(`${t}-alt`) });
+    L.push({ ...o, m: ad(`${t}-${(i * 7) % 3 === 1 ? 'ust2' : 'ust'}`) });
+  });
+  YAY.forEach((d) => L.push({ m: ad('yay'), x: d.x, y: 0, z: d.z, r: d.r, lod: 'uzak' }));
+  // Her modelin üç düzeyi de pakette bulunsun: eksik düzey için yerin altında, gölgesiz bir kopya
+  const D = ['yakin', 'orta', 'uzak'];
+  for (const m of new Set(L.map((q) => q.m))) for (const lod of D) if (!(m.endsWith('yay') && lod === 'yakin') && !L.some((q) => q.m === m && q.lod === lod)) L.push({ m, lod, x: 0, y: -60, z: 0, golgesiz: true });
+  return L;
+})();
+// Koşum takımı atın kendi ekseninde ölçülü (modeller/hipodrom/at-kesit.json); 'bas' kemiğinin yerinden atın köküne geri alınır (H, kök, baş: iskelet.json)
+const kosum = (at, H, o, b) => ({ m: `#hipodrom/kosum-${at}`, kemik: 'bas', yer: [-(o[0] + b[0] * H), -(o[1] + 0.995 * H), -(o[2] + b[2] * H)] });
 const oturan = ['!2-kisi-seyirci', '!2-kisi-seyirci-kadin', '!2-kisi-oturan'];
 const TAKIM = ['mavi', 'yesil', 'kirmizi', 'beyaz', 'mavi', 'yesil', 'mavi', 'yesil'];                // arabaların rengi ozel/hipodrom.ts'te aynı sırada
-const RENK = { mavi: ['#8fb0e6', '#6f97dc', '#a9c0e8', '#e6dfcf'], yesil: ['#a4c98c', '#86b872', '#bcd2a2', '#e6dfcf'] };
+const AT = ['kir', 'doru', 'doru', 'kir', 'doru', 'kir', 'doru', 'kir'];                                      // her arabanın dört atı aynı soydan; don farkı ozel betikte
+const RENK = { mavi: ['#8fb0e6', '#6f97dc', '#a9c0e8', '#e6dfcf'], yesil: ['#93b08c', '#7d9f7c', '#b3c4a4', '#e6dfcf'] };
 const KAYNAK = {
   penelope: { ad: 'Encyclopaedia Romana, “Porphyrius the Charioteer”', url: 'https://penelope.uchicago.edu/encyclopaedia_romana/circusmaximus/porphyrius.html' },
   cameron: { ad: 'A. Cameron, Porphyrius the Charioteer (Oxford, 1973)' },
@@ -28,15 +45,15 @@ export default {
   zemin: { kare: [-42, -60, 42, 130], adim: 1, uzak: 130, buyume: 1.3, h: (x, z) => 0.05 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak'], olcek: [3, 3.4],
     agirlik: (x, z) => { const a = Math.abs(x), d = z > 88 ? Math.hypot(x, z - 88) : a, kosu = yumusak(d, 5, 8) * (1 - yumusak(d, 20, 27)); return [1.1 - 0.75 * kosu, 0.15 + kosu * (0.5 + fbm(x / 1.3, z / 9, 3, 6))]; } },
   yapilar: () => H.yapilar,
-  esya: () => H.seyirci,
+  esya: () => TARAFTAR,
   hareketli: [
     { m: '#hipodrom/araba-beyaz', ad: 'araba', x: 12, y: 0, z: 60 }, { m: '#hipodrom/tekerlek', ad: 'teker', x: 14, y: 0.36, z: 60 },      // ozel betik çoğaltır ve boyar
   ],
-  aksesuar: { kamci: { sekil: 'kisa-mizrak', kemik: 'elSag', olcek: 0.45 }, celenk: { m: '#hipodrom/celenk', kemik: 'elSag', yer: [0, 0.02, 0.02] }, palmiye: { m: '#hipodrom/palmiye', kemik: 'elSol' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, flamaMavi: { sekil: 'flama', kemik: 'elSag', renk: '#2f5c9e' }, flamaYesil: { sekil: 'flama', kemik: 'elSag', renk: '#3c7a3e' } },
+  aksesuar: { 'kosum-doru': kosum('doru', 1.81, [0, 0, 0.005], [0.005, 0.638, 0.327]), 'kosum-kir': kosum('kir', 1.78, [0, 0, 0], [-0.002, 0.64, 0.234]), kamci: { sekil: 'kisa-mizrak', kemik: 'elSag', olcek: 0.45 }, celenk: { m: '#hipodrom/celenk', kemik: 'elSag', yer: [0, 0.02, 0.02] }, palmiye: { m: '#hipodrom/palmiye', kemik: 'elSol' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, flamaMavi: { sekil: 'flama', kemik: 'elSag', renk: '#2f5c9e' }, flamaYesil: { sekil: 'flama', kemik: 'elSag', renk: '#3c7a3e' } },
   kalabalik: () => [
-    ...TAKIM.map((t, i) => ({ ad: `at${i}`, kim: i % 2 ? ['0-at-doru', '0-at-kosu'] : ['0-at-kosu', '0-at-kir'], yerler: dizi(4, (k) => [12 + k, 50 - i * 6, 180, 0]), yap: 'kos', klipler: ['dur'], olcek: 0.86, tohum: 70 + i })),
+    ...TAKIM.map((t, i) => ({ ad: `at${i}`, kim: `0-at-${AT[i]}`, aksesuar: [`kosum-${AT[i]}`], yerler: dizi(4, (k) => [12 + k, 50 - i * 6, 180, 0]), yap: 'kos', klipler: ['dur'], olcek: 0.86, tohum: 70 + i })),
     { ad: 'surucu', kim: '%2/figur/hipodrom-surucusu', yerler: TAKIM.map((t, i) => [12, 60 - i * 6, 180, 0.45]), yap: 'tut' },
-    { ad: 'zafer-at', kim: ['0-at-kir'], yerler: dizi(4, (k) => [22 + k, -6, 0, 0]), yap: 'yuru', olcek: 0.86, tohum: 91 },
+    { ad: 'zafer-at', kim: ['0-at-kir'], aksesuar: ['kosum-kir'], yerler: dizi(4, (k) => [22 + k, -6, 0, 0]), yap: 'yuru', olcek: 0.86, tohum: 91 },
     { ad: 'porphyrios', kim: '%2/figur/hipodrom-surucusu', yerler: [[22, -10, 0, 0.45]], yap: 'alkis', klipler: ['dur'], aksesuar: ['celenk'] },
     ...kalabalik,
     { ad: 'senlik-mavi', kim: ['2-zanaatkar-dukkanci', '2-denizci-hamal', '2-insaat-iscisi'], yerler: [[24.6, 15.9, -140], [34.2, 11.6, -110], [35.4, 7.7, -100], [34.0, 5.2, -120], [36.4, 10.4, -110], [33.6, 1.4, -90], [36.8, 5.8, -100]], yap: 'alkis', renk: '#9db8e8' },

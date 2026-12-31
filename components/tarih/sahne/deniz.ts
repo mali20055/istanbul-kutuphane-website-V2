@@ -12,9 +12,9 @@ const DALGA = [
   [0.9, 1.35, 0.1, 4.6],
 ] as const;
 let kirisik: T.DataTexture | null = null;
-/** Döşenebilir kırışık: farklı yönlü sinüslerin türevi (R,G eğim; B yükseklik). */
-function kirisikDoku() {
-  if (kirisik) return kirisik;
+/** Döşenebilir kırışık: farklı yönlü sinüslerin türevi (R,G eğim; B yükseklik). İlk denizde bir kez, dilim dilim üretilir. */
+export function* kirisikUret(): Generator<void, void> {
+  if (kirisik) return;
   const N = 256;
   const v = new Uint8Array(N * N * 4);
   const w: number[][] = [];
@@ -33,7 +33,8 @@ function kirisikDoku() {
   }
   const e = w.reduce((q, x) => q + x[3]! * Math.hypot(x[0]!, x[1]!), 0) * 0.32;
   const h = w.reduce((q, x) => q + x[3]!, 0) * 0.45;
-  for (let y = 0; y < N; y++)
+  for (let y = 0; y < N; y++) {
+    if (y % 8 === 7) yield;
     for (let x = 0; x < N; x++) {
       let dx = 0;
       let dy = 0;
@@ -51,14 +52,20 @@ function kirisikDoku() {
       v[i + 2] = 128 + 127 * Math.max(-1, Math.min(1, z / h));
       v[i + 3] = 255;
     }
-  kirisik = new T.DataTexture(v, N, N);
-  kirisik.wrapS = kirisik.wrapT = T.RepeatWrapping;
-  kirisik.minFilter = T.LinearMipmapLinearFilter;
-  kirisik.magFilter = T.LinearFilter;
-  kirisik.generateMipmaps = true;
-  kirisik.anisotropy = 4;
-  kirisik.needsUpdate = true;
-  return kirisik;
+  }
+  if (kirisik) return;
+  const t = new T.DataTexture(v, N, N);
+  t.wrapS = t.wrapT = T.RepeatWrapping;
+  t.minFilter = T.LinearMipmapLinearFilter;
+  t.magFilter = T.LinearFilter;
+  t.generateMipmaps = true;
+  t.anisotropy = 4;
+  t.needsUpdate = true;
+  kirisik = t;
+}
+function kirisikDoku(): T.DataTexture {
+  if (!kirisik) for (const _ of kirisikUret()) void _;
+  return kirisik!;
 }
 
 export class Deniz {

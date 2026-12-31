@@ -2,12 +2,21 @@
 // Olay ozel/nika.ts'te: locadaki Justinianus çekilir, Belisarius'un askerleri tribünden, Mundus'unkiler Nekra kapısından iner, kalkan hattı kalabalığı geri iter.
 import { fbm, rastgele, yumusak } from '../ortak.mjs';
 import { hipodrom, kenar, yer, DILIM, OLCU } from './ortak-hipodrom.mjs';
+import { taraftar } from './ortak-taraftar.mjs';
 const f = rastgele(532), KZ = OLCU.kathisma[1];
 // Kamera duraklarının yeri; kalabalık bu yolu boş bırakır (ozel betik de kaçanları buradan uzak tutar)
 const KAM = [[-8, -76], [-16.5, -48.5], [-18, -45.5]];
 const yolaUzak = (x, z) => Math.min(...KAM.slice(1).map(([bx, bz], i) => { const [ax, az] = KAM[i], L = (bx - ax) ** 2 + (bz - az) ** 2, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / L)); return Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t); }));
 export const MERDIVEN = 12, NEKRA = 33;
-const H = hipodrom({ odak: [-14, -46], porphyrios: true, seyirci: { bati: () => 'karma', dogu: (z) => (z > 18.6 ? 'karma' : z < -56 ? 'karma' : null), yay: (a, i) => (i % 3 ? 'karma' : null) } });
+const H = hipodrom({ odak: [-14, -46], porphyrios: true });
+// Maviler tahtın sağında (kuzey, +Z; Belisarius'un geçtiği “Maviler revağı”), Yeşiller solda; o gün birleştikleri için her üç dört dilimden biri karışık.
+// Doğuda z 18,6'nın altı ve −56'nın üstü boş: askerlerin indiği basamak, loca ve gerçek figürlerin durduğu bölüm.
+const ALAN = [-38.4, -53, -3.4, 30];
+const SEYIRCI = taraftar({ odak: [-14, -46], bakis: { alan: ALAN, nokta: KAM }, yay: (d, i) => i % 3 > 0, dilim: (d, i) => {
+  if (d.taraf === 'dogu' && d.z < 18.6 && d.z > -56) return null;
+  const t = d.z > KZ ? 'mavi' : 'yesil', iki = i % 2 ? '2' : '';
+  return { alt: i % 4 === 1 ? 'karma' : t, ust: (i % 3 === 2 ? 'karma' : t) + iki };
+} });
 const KAYNAK = {
   prokopios: { ad: 'Prokopios, Savaşlar 1.24' },
   grout: { ad: 'J. Grout, “The Nika Riot”, Encyclopaedia Romana', url: 'https://penelope.uchicago.edu/encyclopaedia_romana/circusmaximus/nika.html' },
@@ -53,7 +62,7 @@ export default {
     { m: '#nika/barikat', x: -33.4, y: 0, z: -31.5, r: 78, lod: 'yakin' },
     ...sirala(5, (i) => ({ m: '#nika/barikat', x: -34 + i * 6.6, y: 0, z: -89 + (i % 2) * 1.4, r: 6 - i * 5, lod: 'yakin', modul: false })),
     { m: '2/zeuxippos-hamami', x: -128, y: 2, z: 205, r: 90, lod: 'uzak' }, { m: '2/milion', x: 6, y: 5, z: 268, r: 0, lod: 'orta' }],
-  esya: () => [...H.seyirci.map((q) => (q.x > 0 || q.z < -100 ? { ...q, lod: 'uzak' } : q)), ...[[-24, 3, 20], [-17, -26, 130], [-28.6, -29, 60], [-9, -14, 210], [-24.5, -49, 300], [-6.6, -52.6, 95], [-26, 14, 15], [-30, -66, 40], [-18, -72, 160], [-13, 12, 60], [-25, 26, 150], [-9, 34, 25], [-19, 44, 100], [-30, 52, 10], [-7, 20, 170]].map(([x, z, r]) => ({ m: '#nika/sira', x, z, r })),
+  esya: () => [...SEYIRCI, ...[[-24, 3, 20], [-17, -26, 130], [-28.6, -29, 60], [-9, -14, 210], [-24.5, -49, 300], [-6.6, -52.6, 95], [-26, 14, 15], [-30, -66, 40], [-18, -72, 160], [-13, 12, 60], [-25, 26, 150], [-9, 34, 25], [-19, 44, 100], [-30, 52, 10], [-7, 20, 170]].map(([x, z, r]) => ({ m: '#nika/sira', x, z, r })),
     ...[[-12, -28, 10], [-30.4, -45, 100], [-8.2, -44, 200], [-26.4, -7, 300]].map(([x, z, r]) => ({ m: '0/moloz-dokuntu', x, z, r, s: 0.55 }))],
   aksesuar: { mizrak: { sekil: 'mizrak', kemik: 'elSag' }, kalkanA: { m: '#nika/kalkan-a', kemik: 'elSol', don: [70, 0, 0], yer: [0.06, 0, 0] }, kalkanB: { m: '#nika/kalkan-b', kemik: 'elSol', don: [70, 0, 0], yer: [0.06, 0, 0] }, sancak: { sekil: 'sancak', kemik: 'elSag', renk: '#7a1f1c' }, sopa: { sekil: 'sopa', kemik: 'elSag', olcek: 0.8 },
     flamaMavi: { sekil: 'flama', kemik: 'elSag', renk: '#2a62c8' }, flamaYesil: { sekil: 'flama', kemik: 'elSag', renk: '#286030' }, kitap: { sekil: 'kitap', kemik: 'elSag', renk: '#a9803a' }, tac: { sekil: 'tac', kemik: 'bas' } },
@@ -96,7 +105,7 @@ export default {
     { baslik: 'Belisarius’un yolu', metin: 'Belisarius locaya doğrudan giremeyince yanmış yıkıntıların arasından dolaştı ve imparator tahtının sağındaki Maviler revağından tribüne çıktı. Askerleri kalabalığın üstüne buradan indi.', yer: [-34, 3.2, MERDIVEN], duzey: 'belgeli', kaynak: [KAYNAK.prokopios], menzil: 34 },
     { baslik: 'Nekra, ölüler kapısı', metin: 'Mundus’un askerleri “Nekra” (ölüler) denen kapıdan daldı. Kapının tam yeri bilinmiyor; buradaki yeri ve biçimi temsilî. Prokopios o gün Hipodrom’da otuz binden çok kişinin öldüğünü yazar.', yer: [-36.6, 3.4, NEKRA], duzey: 'tahmin', kaynak: [KAYNAK.prokopios, KAYNAK.akyurek], menzil: 34 },
   ],
-  gez: { baslangic: [-16.5, -48.5, -30], alan: [-38.4, -53, -3.4, 30], adim: 0.35, yasak: [...H.yasak] },
+  gez: { baslangic: [-16.5, -48.5, -30], alan: ALAN, adim: 0.35, yasak: [...H.yasak] },
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.7 },
   cekim: { nika: {
     yol: [{ p: [-8, 6, -76], b: [-32, 8, 4], a: 45 }, { p: [-16.5, 3.4, -48.5], b: [-40.5, 8.6, -9.4], a: 43 }, { p: [-18, 3.2, -45.5], b: [-41, 8.6, -7.4], a: 43 }], sure: 40, gelis: 6,
@@ -106,6 +115,6 @@ export default {
   belge: {
     ozet: '18 Ocak 532: Maviler ve Yeşiller Hipodrom’da I. Justinianus’a karşı toplanmış, Belisarius ile Mundus’un askerleri iki ayrı yerden içeri giriyor.', duzey: 'tahmin',
     kaynaklar: [KAYNAK.prokopios, KAYNAK.grout, KAYNAK.paskhale, KAYNAK.greatrex, KAYNAK.akyurek, KAYNAK.mainstone],
-    temsili: ['Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez', 'Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı', 'Akşam ışığı', 'Nekra kapısının yeri ve biçimi, tribünden piste inen basamak, kalabalığın yığdığı barikatlar', 'Eski Ayasofya’nın görünüşü (yalnız giriş revağının kalıntısı biliniyor)', 'Kişilerin sayısı, yüzleri ve askerlerin donanımı; katliam gösterilmez'],
+    temsili: ['Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez', 'Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı', 'Akşam ışığı', 'Nekra kapısının yeri ve biçimi, tribünden piste inen basamak, kalabalığın yığdığı barikatlar', 'Eski Ayasofya’nın görünüşü (yalnız giriş revağının kalıntısı biliniyor)', 'Tribünlerde Mavilerin ve Yeşillerin oturduğu bölümlerin sınırı, karışık bölümler ve doluluk', 'Kişilerin sayısı, yüzleri ve askerlerin donanımı; katliam gösterilmez'],
   },
 };

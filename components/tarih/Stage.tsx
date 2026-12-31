@@ -8,7 +8,6 @@ import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
 import { FilmMap } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
 import { Silhouette } from './Silhouette';
-import { AyasofyaDrawing, HipodromDrawing } from './Drawings';
 import { HaneChart, NufusChart } from './Charts';
 import { AllNames, IstanbulName, OuterNames } from './Names';
 import { atlasKey, atlasStage } from '@/lib/tarih/atlas';
@@ -193,8 +192,6 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           if (s.k === 'acilis' || s.k === 'epigraf') el = <OpeningLayer dark={item.id !== 'acilis'} />;
           else if (s.k === 'video') el = <FilmVideo v={s.v} on={on} paused={paused} still={still} near={v.dist <= 1} rects={rects} />;
           else if (s.k === 'gorsel') el = <FilmImage stage={s} note={v.note} on={on} rects={rects} />;
-          else if (s.k === 'ayasofya') el = <AyasofyaDrawing on={on} rects={rects} reduced={reduced} />;
-          else if (s.k === 'hipodrom') el = <HipodromDrawing on={on} rects={rects} reduced={reduced} />;
           else if (s.k === 'grafik') el = s.g === 'nufus' ? <NufusChart on={on} rects={rects} reduced={reduced} /> : <HaneChart on={on} rects={rects} reduced={reduced} />;
           else if (s.k === 'adlar') {
             const set = s.set;

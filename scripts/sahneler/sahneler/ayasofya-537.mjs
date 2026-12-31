@@ -49,7 +49,7 @@ const revak = (x, z, r, lod = 'orta') => ({ m: '2/revakli-cadde', x, z, y: 0, r,
 
 export default {
   id: 'ayasofya-537', ozel: 'ayasofya-537', ad: 'Yeni Ayasofya', tarih: '27 Aralık 537', odak: [-104, 24], yaricap: 58, yakinMenzil: 130, ortaMenzil: 230,
-  gok: { hdr: 'acik', gunes: { az: 214, yuk: 22, guc: 10, renk: '#ffe3b8' }, siddet: 1, sis: { renk: '#c3d0da', uzak: 1900, tavan: 280 }, pozlama: 0.56 },
+  gok: { hdr: 'acik', gunes: { az: 204, yuk: 16, guc: 10, renk: '#ffdcaa' }, siddet: 1, sis: { renk: '#c3d0da', uzak: 1900, tavan: 280 }, pozlama: 0.56 },
   zemin: { kare: [-148, -66, 60, 140], adim: 2, uzak: 900, buyume: 1.25, h, kat: ['kare-tas', 'tas-yol', 'kuru-toprak', 'ot'], olcek: [3.4, 3, 3.4, 3.2],
     agirlik: (x, z) => { const n = fbm(x / 12, z / 12, 3, 8), meydan = x > -152 && x < -98 && z > -60 && z < 134 ? 1 : 0, avlu = x > -100 && x < 60 && z > 30 && z < 66 ? 1 : 0, yol = yumusak(6.2 - cizgiye(x, z, IZ).d, 0, 1.5); return [meydan * (1.6 - yol), 1.7 * yol * meydan + 0.4 * avlu * n, 0.05 + (1 - meydan) * (0.7 + avlu), (1 - meydan) * (1 - avlu) * 1.6 * yumusak(n, 0.5, 0.66)]; } },
   yapilar: () => [
@@ -133,6 +133,6 @@ export default {
   belge: {
     ozet: 'Ayasofya’nın ilk açılış günü. Yapı, bugünkü gövdenin ölçüsünden sonradan eklenenler çıkarılarak ve kubbe alçaltılarak kuruldu. Alayı kısaca Theophanes anlatır; meydandaki kalabalık ve yürüyüş düzeni temsilîdir.', duzey: 'tahmin',
     kaynaklar: [{ ad: 'The Byzantine Legacy, Hagia Sophia', url: 'https://www.thebyzantinelegacy.com/hagia-sophia' }, { ad: 'The Metropolitan Museum of Art, Hagia Sophia, 532–37', url: 'https://www.metmuseum.org/essays/hagia-sophia-532-37' }, { ad: 'Theophanes, Kronik, dünya yılı 6030' }, { ad: 'Paulos Silentiarios, Ayasofya’nın Tasviri' }, { ad: 'Prokopios, Yapılar 1.1', url: 'https://sourcebooks.web.fordham.edu/source/procop-deaed1.asp' }],
-    temsili: ['Alayın sırası, meydandaki yolu ve patriğin arabasının biçimi', 'İlk kubbenin tam eğrisi ve yüksekliği', 'Mermer kaplamanın üst sınırı', 'Atriumun ölçüsü, kapıları ve çeşmenin biçimi', 'Batıdaki meydanın genişliği ve revakları; Milion’un, Augustaion’un ve hamamın uzaklığı', 'Süslemeler, saçılan çiçekler ve yapım iskelesi', 'Işığın saati: batı cephesi aydınlık görünsün diye ikindi güneşi seçildi', 'Bazı giysiler (rahiplerin sırmalı cüppesi geç dönem örneğinden uyarlandı)'],
+    temsili: ['Alayın sırası, meydandaki yolu ve patriğin arabasının biçimi', 'İlk kubbenin tam eğrisi ve yüksekliği', 'Mermer kaplamanın üst sınırı', 'Atriumun ölçüsü, kapıları ve çeşmenin biçimi', 'Batıdaki meydanın genişliği ve revakları; Milion’un, Augustaion’un ve hamamın uzaklığı', 'Süslemeler, saçılan çiçekler ve yapım iskelesi', 'Işığın saati: güney ve batı yüzler birbirinden ayrılsın diye alçak kış güneşi seçildi', 'Bazı giysiler (rahiplerin sırmalı cüppesi geç dönem örneğinden uyarlandı)'],
   },
 };

@@ -37,6 +37,7 @@ const KALIP = [
   ['60.000–80.000 yabancı', 'altmış ila seksen bin yabancı'],
   ['670’lerde ve 717–718’de', '670’lerde, sonra da 717 ile 718’de'],
   ['1502–1503 yıllarında', '1502 ile 1503 yıllarında'],
+  ['1554–1555’te', '1554 ile 1555’te'],
   ['6–7 Eylül', 'altı, yedi Eylül'],
   ['Beşiktaş–Dolmabahçe kıyısından', 'Beşiktaş ile Dolmabahçe arasındaki kıyıdan'],
   ['Arapça-Türkçe', 'Arapça Türkçe'],

@@ -35,14 +35,15 @@ export default {
     kazma: { sekil: 'kazma', kemik: 'elSag' }, kurek: { sekil: 'kurek', kemik: 'elSag' }, sepet: { m: M + 'sepet', kemik: 'elSol', yer: [0, -0.12, 0.13] }, mesale: { sekil: 'mesale', kemik: 'elSag' }, kilic: { sekil: 'kilic', kemik: 'elSag' }, balta: { sekil: 'balta', kemik: 'elSag' }, fener: { sekil: 'fener', kemik: 'elSag' }, mizrak: { sekil: 'kisa-mizrak', kemik: 'elSag' },
   },
   kalabalik: () => [
-    // Lağımcılar: ikisi alet elde karşı koyar, biri hâlâ direğin dibinde, öbürleri galeriye kaçar
-    { ad: 'lagimci-a', kim: ['3-tas-tasiyan'], yerler: [[-0.45, -0.75, 84]], yap: 'dovus', aksesuar: ['kazma'], tohum: 2 },
+    // Lağımcılar: ikisi alet elde karşı koyar, biri kazmasıyla sıra bekler, biri hâlâ direğin dibinde, öbürleri galeriye kaçar
+    // ('3-yarali' burada kullanılmaz: askıdaki kolun yanında iki kolu daha var, kemeri de kollara bağlı olduğundan her harekette gerilir)
+    { ad: 'lagimci-a', kim: ['3-denizci-hamal'], yerler: [[-0.45, -0.75, 84]], yap: 'dovus', aksesuar: ['kazma'], renk: '#e0d3bf', tohum: 2 },
     { ad: 'lagimci-b', kim: ['3-zanaatkar-dukkanci'], yerler: [[-0.75, 0.62, 78]], yap: 'dovus', aksesuar: ['kurek'], tohum: 5 },
     { ad: 'lagimci-c', kim: ['3-tamirci'], yerler: [[-1.1, -2.3, 165]], yap: 'is', tohum: 8 },
-    { ad: 'lagimci-d', kim: ['3-denizci-hamal'], yerler: [[-1.75, -1.25, 75]], yap: 'alkis', renk: '#b9ad98', tohum: 12 },
-    { ad: 'dusen', kim: ['3-yarali'], yerler: [[0.3, -2.0, 100]], yap: 'dus', tohum: 14 },
-    { ad: 'kacan', kim: ['3-yarali', '3-denizci-hamal', '3-tas-tasiyan', '3-zanaatkar-dukkanci'], n: 4, yol: TASI, sira: 1, yay: 0.15, aralik: 8.6, dongu: 'sar', hiz: 1.25, aksesuar: ['sepet', 'sepet', 'kurek'], oran: 0.8, tohum: 4 },
-    { ad: 'kuyudaki', kim: ['3-denizci-hamal', '3-yarali'], yerler: [[-27.6, 5.5, 60], [-26.3, 3.6, 200], [-25.5, 5.9, -120]], yap: 'is', klipler: ['egil'], tohum: 21 },
+    { ad: 'lagimci-d', kim: ['1-trak-koylu'], yerler: [[-1.75, -1.25, 75]], yap: 'tut', aksesuar: ['kazma'], renk: '#d9cfbf', tohum: 12 },
+    { ad: 'dusen', kim: ['3-zanaatkar-dukkanci'], yerler: [[0.93, -1.46, 34]], yap: 'dus', renk: '#ddd6c8', tohum: 14 },
+    { ad: 'kacan', kim: ['1-trak-koylu', '3-denizci-hamal', '1-trak-koylu', '3-zanaatkar-dukkanci'], n: 4, yol: TASI, sira: 1, yay: 0.15, aralik: 8.6, dongu: 'sar', hiz: 1.25, aksesuar: ['sepet', 'sepet', 'kurek'], oran: 0.8, tohum: 4 },
+    { ad: 'kuyudaki', kim: ['3-denizci-hamal', '1-trak-koylu'], yerler: [[-27.6, 5.5, 60], [-26.3, 3.6, 200], [-25.5, 5.9, -120]], yap: 'is', klipler: ['egil'], tohum: 21 },
     // Savunucular: karşı lağımdan odaya girer
     { ad: 'oncu', kim: ['3-savunucu-ceneviz-zirhli'], yerler: [[0.95, -0.62, -96]], yap: 'dovus', aksesuar: ['balta'], tohum: 3 },
     { ad: 'kalkanli', kim: ['3-savunucu-kalkanli'], yerler: [[1.65, 0.42, -80]], yap: 'dur', tohum: 6 },

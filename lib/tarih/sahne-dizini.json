@@ -53,6 +53,34 @@
    ],
    "ic": false
   },
+  "severus-kusatmasi": {
+   "ad": "Severus’un kuşatması",
+   "tarih": "MS 193–196",
+   "duzey": "tahmin",
+   "ozet": "Byzantion’un üç yıla yakın süren kuşatması. Sahne, olayları yaşayan kuşağın tarihçisi Cassius Dio’nun anlattığı bir sahneyi kurar: Savunanlar tiyatronun taşlarını ve bronz heykelleri surdan aşağı atıyor.",
+   "kaynaklar": [
+    {
+     "ad": "Cassius Dio, Roma Tarihi 75.10–14",
+     "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/75*.html"
+    },
+    {
+     "ad": "Şamlı Apollodoros, Kuşatma Sanatı (kuşatma makineleri)"
+    }
+   ],
+   "temsili": [
+    "Surun biçimi (benzer çağların surlarından)",
+    "Kuşatma makinelerinin türü ve yeri",
+    "Yanan kule",
+    "Atılan heykellerin hangileri olduğu",
+    "Askerlerin giysisi (geç Roma örneğinden uyarlandı)",
+    "Arazinin yükseltisi, ordugâhın yeri"
+   ],
+   "gez": true,
+   "anlar": [
+    "severus-kusatma"
+   ],
+   "ic": false
+  },
   "forum-330": {
    "ad": "Konstantin Forumu",
    "tarih": "11 Mayıs 330",
@@ -216,6 +244,49 @@
    ],
    "ic": false
   },
+  "nika": {
+   "ad": "Nika Ayaklanması",
+   "tarih": "Ocak 532",
+   "duzey": "tahmin",
+   "ozet": "18 Ocak 532: Maviler ve Yeşiller Hipodrom’da I. Justinianus’a karşı toplanmış, Belisarius ile Mundus’un askerleri iki ayrı yerden içeri giriyor.",
+   "kaynaklar": [
+    {
+     "ad": "Prokopios, Savaşlar 1.24"
+    },
+    {
+     "ad": "J. Grout, “The Nika Riot”, Encyclopaedia Romana",
+     "url": "https://penelope.uchicago.edu/encyclopaedia_romana/circusmaximus/nika.html"
+    },
+    {
+     "ad": "Chronicon Paschale 284–628 AD, çev. M. ve M. Whitby (Liverpool, 1989)"
+    },
+    {
+     "ad": "G. Greatrex, “The Nika Riot: A Reappraisal”, Journal of Hellenic Studies 117 (1997)",
+     "url": "https://doi.org/10.2307/632550"
+    },
+    {
+     "ad": "E. Akyürek, The Hippodrome of Constantinople (Cambridge, 2021)",
+     "url": "https://doi.org/10.1017/9781108942959"
+    },
+    {
+     "ad": "R. J. Mainstone, Hagia Sophia: Architecture, Structure and Liturgy of Justinian’s Great Church (1988)"
+    }
+   ],
+   "temsili": [
+    "Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez",
+    "Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı",
+    "Akşam ışığı",
+    "Nekra kapısının yeri ve biçimi, tribünden piste inen basamak, kalabalığın yığdığı barikatlar",
+    "Eski Ayasofya’nın görünüşü (yalnız giriş revağının kalıntısı biliniyor)",
+    "Tribünlerde Mavilerin ve Yeşillerin oturduğu bölümlerin sınırı, karışık bölümler ve doluluk",
+    "Kişilerin sayısı, yüzleri ve askerlerin donanımı; katliam gösterilmez"
+   ],
+   "gez": true,
+   "anlar": [
+    "nika"
+   ],
+   "ic": false
+  },
   "ayasofya-537": {
    "ad": "Yeni Ayasofya",
    "tarih": "27 Aralık 537",
@@ -248,7 +319,7 @@
     "Atriumun ölçüsü, kapıları ve çeşmenin biçimi",
     "Batıdaki meydanın genişliği ve revakları; Milion’un, Augustaion’un ve hamamın uzaklığı",
     "Süslemeler, saçılan çiçekler ve yapım iskelesi",
-    "Işığın saati: batı cephesi aydınlık görünsün diye ikindi güneşi seçildi",
+    "Işığın saati: güney ve batı yüzler birbirinden ayrılsın diye alçak kış güneşi seçildi",
     "Bazı giysiler (rahiplerin sırmalı cüppesi geç dönem örneğinden uyarlandı)"
    ],
    "gez": true,
@@ -372,6 +443,107 @@
    ],
    "ic": false
   },
+  "theodosius-limani": {
+   "ad": "Theodosius Limanı",
+   "tarih": "9. yüzyıl dolayları",
+   "duzey": "tahmin",
+   "ozet": "Limanın yeri, tekneleri ve yükleri Yenikapı kazılarından biliniyor. Sahne, 9. yüzyıldan kalma Yenikapı 12 batığını ve daha geç tarihli Ganos amforalarını çalışan bir rıhtımda bir araya getirir.",
+   "kaynaklar": [
+    {
+     "ad": "I. Özsait-Kocabaş, “The Yenikapı 12 Shipwreck, a 9th-Century Merchantman”, IJNA 47/2, 2018"
+    },
+    {
+     "ad": "Institute of Nautical Archaeology, Yenikapı Byzantine Shipwrecks Project",
+     "url": "https://nauticalarch.org/projects/yenikapi-byzantine-shipwrecks-project/"
+    },
+    {
+     "ad": "U. Kocabaş, “The Latest Link in the Long Tradition of Maritime Archaeology in Turkey: The Yenikapı Shipwrecks”, EJA 15/2, 2012"
+    },
+    {
+     "ad": "N. Günsenin, “Ganos Limanı’ndan Portus Theodosiacus’a”, 2016"
+    }
+   ],
+   "temsili": [
+    "Teknelerin direği, latin yelkeni, güvertesi ve boyası",
+    "Rıhtımın, iskelelerin, ambarların ve onarım yerinin konumu",
+    "Mendirekteki surun biçimi (1453 modelinden uyarlandı) ve liman ağzı",
+    "Giysiler (330 ve 1453 modellerinden uyarlandı)",
+    "Kıyıdaki evler ve kiliseler",
+    "Gökyüzü ve günün saati"
+   ],
+   "gez": true,
+   "anlar": [
+    "theodosius-limani"
+   ],
+   "ic": false
+  },
+  "magnaura": {
+   "ad": "Yükselen taht",
+   "tarih": "949",
+   "duzey": "tahmin",
+   "ozet": "Ağaç, kuşlar, aslanlar, yükselen taht ve değişen giysi elçi Liutprand’ın kendi anlatısındandır. Salonun planı ve bezemesi, dönemin saray ve kiliselerinden yola çıkan bir tahmindir.",
+   "kaynaklar": [
+    {
+     "ad": "Liutprand, Antapodosis 6.5 (çev. F. A. Wright, The Works of Liudprand of Cremona, 1930)",
+     "url": "https://archive.org/details/in.ernet.dli.2015.168391"
+    },
+    {
+     "ad": "VII. Konstantinos, Törenler Kitabı (De Ceremoniis) 2.15"
+    },
+    {
+     "ad": "C. Mango, “Magnaura”, Oxford Dictionary of Byzantium, 1991"
+    },
+    {
+     "ad": "J. Kostenec, Reading Medieval Studies 31, 2005",
+     "url": "https://centaur.reading.ac.uk/84544/"
+    }
+   ],
+   "temsili": [
+    "Tahtı kaldıran vida ve tahtın perdeli örtüsü: düzenek bilinmiyor",
+    "Salonun planı, ölçüleri, mozaik ve mermerleri, kaset tavan",
+    "Taht, ağaç ve aslanların biçimi, aslanların sayısı",
+    "İmparatorun yüzü ve iki giysisi",
+    "Saray halkının dizilişi ve giysileri (figürler geç Roma ve geç Bizans modelleri)"
+   ],
+   "gez": true,
+   "anlar": [
+    "magnaura"
+   ],
+   "ic": true
+  },
+  "runler": {
+   "ad": "Galerideki run yazısı",
+   "tarih": "11. yüzyıl",
+   "duzey": "tahmin",
+   "ozet": "Korkuluğun yeri, ölçüsü ve üstündeki yazı belgelidir. Yazıyı kimin, hangi gün kazıdığı bilinmez; sahne en yaygın açıklamayı, görevdeki bir Vareg muhafızını gösterir.",
+   "kaynaklar": [
+    {
+     "ad": "E. Svärdström, Runorna i Hagia Sofia, Fornvännen 65 (1970), 247-249",
+     "url": "http://kulturarvsdata.se/raa/fornvannen/html/1970_247"
+    },
+    {
+     "ad": "M. G. Larsson, Nyfunna runor i Hagia Sofia, Fornvännen 84 (1989), 12-14"
+    },
+    {
+     "ad": "S. Blöndal ve B. S. Benedikz, The Varangians of Byzantium, Cambridge, 1978"
+    },
+    {
+     "ad": "R. J. Mainstone, Hagia Sophia, 1988"
+    }
+   ],
+   "temsili": [
+    "Yazıyı kazıyan kişi, arkadaşı ve giysileri",
+    "Harfler okunsun diye gerçeğinden biraz büyük, seyrek ve derin; çözülemeyen devamı gösterilmedi",
+    "Korkuluktaki öbür çizikler ve Yunanca kısaltmalar",
+    "Günün saati, ayinin düzeni ve cemaat",
+    "Galerinin tonozu, dış duvarı ve kandilleri sadeleştirildi"
+   ],
+   "gez": true,
+   "anlar": [
+    "runler"
+   ],
+   "ic": true
+  },
   "aforoz-1054": {
    "ad": "Aforoz fermanı",
    "tarih": "16 Temmuz 1054",
@@ -401,6 +573,235 @@
     "aforoz"
    ],
    "ic": true
+  },
+  "pantokrator-hastanesi": {
+   "ad": "Pantokrator’un hastanesi",
+   "tarih": "1136",
+   "duzey": "tahmin",
+   "ozet": "Yatak sayısı, koğuş düzeni, ocaklar, yatak takımı, görevliler ve yıkanma II. İoannes Komnenos’un Ekim 1136 tarihli vakfiyesinde yazılıdır. Hastanenin binasından bir şey kalmadı; koğuşun biçimi temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "P. Gautier, Le typikon du Christ Sauveur Pantocrator, Revue des études byzantines 32 (1974)"
+    },
+    {
+     "ad": "Pantokrator Typikon’u, çev. R. Jordan (Byzantine Monastic Foundation Documents, 2000), seçme bölümler",
+     "url": "https://artofthemiddleages.com/s/main/item/4390"
+    },
+    {
+     "ad": "T. S. Miller, The Birth of the Hospital in the Byzantine Empire (1985, 1997)"
+    },
+    {
+     "ad": "A. Orlandos, manastır hastaneleri ve Pantokrator canlandırması (1941)"
+    }
+   ],
+   "temsili": [
+    "Koğuşun mimarisi, ölçüsü ve yerleşimi",
+    "Hastaların, hekimlerin ve hizmetlilerin yüzleri ve giysileri",
+    "Eczane tezgâhı, ilaç kapları ve yıkanma teknesi",
+    "Hastanenin kiliselere göre yeri ve avlu"
+   ],
+   "gez": true,
+   "anlar": [
+    "pantokrator"
+   ],
+   "ic": true
+  },
+  "hacli-1204": {
+   "ad": "Haçlılar surda",
+   "tarih": "12 Nisan 1204",
+   "duzey": "tahmin",
+   "ozet": "İkişer bağlanmış gemiler, direklerdeki köprüler, kulelerin ahşap katları, örülmüş kapı ve kıyıdaki dar şerit, hücuma katılan Clari ile Villehardouin’in anlattıklarına dayanır.",
+   "kaynaklar": [
+    {
+     "ad": "Robert de Clari, 73–78. bölümler (E. H. McNeal ve E. N. Stone çevirileri)",
+     "url": "https://www.deremilitari.org/RESOURCES/SOURCES/clari3.htm"
+    },
+    {
+     "ad": "Villehardouin, 1204 hücumu",
+     "url": "https://sourcebooks.web.fordham.edu/source/4cde.asp"
+    },
+    {
+     "ad": "T. F. Madden, “The Fires of the Fourth Crusade in Constantinople”, Byzantinische Zeitschrift 84/85 (1992)"
+    }
+   ],
+   "temsili": [
+    "Hücumun surdaki tam yeri; kaynaklar Blakhernai ile Evergetis Manastırı arasını verir",
+    "Köprünün, geminin ve ahşap katın ölçüleri",
+    "Sur modülleri, sur ardındaki evler ve kilise",
+    "Askerlerin giysi ve kalkan renkleri",
+    "Hücum merdivenleri, koçbaşı ve gemilerin sayısı"
+   ],
+   "gez": true,
+   "anlar": [
+    "haclilar"
+   ],
+   "ic": false
+  },
+  "atlar-1204": {
+   "ad": "Hipodrom’un atları",
+   "tarih": "1204",
+   "duzey": "tahmin",
+   "ozet": "Atların yağmada Hipodrom’dan alınıp Venedik’e götürüldüğü genel olarak kabul edilir; yağmayı yaşayan Clari ile Villehardouin bundan söz etmez, sökülüşleri de anlatılmaz. Sahnedeki vinç, askı ve kızak dönemin tekniğine uygun bir varsayımdır.",
+   "kaynaklar": [
+    {
+     "ad": "Vikipedi (İngilizce), “Horses of Saint Mark”",
+     "url": "https://en.wikipedia.org/wiki/Horses_of_Saint_Mark"
+    },
+    {
+     "ad": "Encyclopaedia Romana, “The Horses of San Marco”",
+     "url": "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/circusmaximus/sanmarco.html"
+    },
+    {
+     "ad": "Niketas Khoniates, De signis (yıkılan heykeller üzerine)",
+     "url": "https://sourcebooks.web.fordham.edu/source/4cde.asp"
+    },
+    {
+     "ad": "Robert de Clari, 81. bölüm ve sonrası",
+     "url": "https://www.deremilitari.org/RESOURCES/SOURCES/clari3.htm"
+    },
+    {
+     "ad": "S. Bassett, The Urban Image of Late Antique Constantinople (2004), s. 222–223"
+    }
+   ],
+   "temsili": [
+    "Atların carceres üstündeki seki ve kaideleri",
+    "Vinç, bocurgat, askı ve kızaklar; atların nasıl indirildiği",
+    "Ganimetin Hipodrom’da sayılması ve yığınlardaki eşya",
+    "At heykelleri bir at modelinden türetildi; duruşları San Marco atlarına benzetildi",
+    "Hipodrom’un 1204’teki yıpranma düzeyi"
+   ],
+   "gez": true,
+   "anlar": [
+    "atlar"
+   ],
+   "ic": false
+  },
+  "kariye-1320": {
+   "ad": "Kariye’nin mozaikleri",
+   "tarih": "1315–1321",
+   "duzey": "tahmin",
+   "ozet": "Khora kilisesinin iç narteksi, dış narteksin bir bölümü ve mezar şapeli, bezeme işi sürerken. Yapının ölçüsü ve mozaiklerin konusu bugünkü yapıya dayanır; mozaikler 1892 öncesi ve bugünkü fotoğraflardan kuruldu. İskeleler, ustalar ve işin o günkü durumu temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "P. A. Underwood, The Kariye Djami, I–III (1966)"
+    },
+    {
+     "ad": "R. Ousterhout, The Architecture of the Kariye Camii in Istanbul (1987)"
+    },
+    {
+     "ad": "The Byzantine Legacy, Chora Monastery",
+     "url": "https://www.thebyzantinelegacy.com/chora"
+    },
+    {
+     "ad": "Sébah & Joaillier, Kariye mozaikleri, 1892 dolayları (Library of Congress, kamu malı)",
+     "url": "https://www.loc.gov/photos/?q=kariye+camii"
+    },
+    {
+     "ad": "Güney kubbenin mozaiği: Guilhem Vellut, “Saint Savior in Chora @ Istanbul” (2012), CC BY 2.0; yarım bırakılmış hâle getirildi",
+     "url": "https://commons.wikimedia.org/wiki/File:Saint_Savior_in_Chora_@_Istanbul_-_8322195546.jpg"
+    },
+    {
+     "ad": "Pantokrator mozaiği: Guillaume Piolle (Eusebius), “Saint-Sauveur-in-Chora, Pantocrator de l’ésonarthex”, CC BY 3.0; işlendi",
+     "url": "https://commons.wikimedia.org/wiki/File:Saint-Sauveur-in-Chora_-_Pantocrator_de_l%27%C3%A9sonarthex.jpg"
+    },
+    {
+     "ad": "Parekklesion kubbesi: Abdullah Frères, 1880–1893 (kamu malı)"
+    }
+   ],
+   "temsili": [
+    "Hangi mozaiğin önce bittiği ve yarım bırakılan yerler",
+    "Siyah beyaz fotoğraflardan alınan mozaiklerin renkleri",
+    "Kemer karınlarındaki desen",
+    "Freskler ve duvardaki taslak çizgiler",
+    "İskelelerin biçimi, makara, tezgâhlar ve aletler",
+    "Kişilerin yüzü, giysisi ve yeri; Metokhites’in o gün orada oluşu",
+    "Kilisenin tahta modeli",
+    "Dış narteksin kapatılmış kuzey ucu ve kapalı kapılar",
+    "Işığın saati"
+   ],
+   "gez": true,
+   "anlar": [
+    "kariye"
+   ],
+   "ic": true
+  },
+  "rumeli-hisari": {
+   "ad": "Rumelihisarı yükseliyor",
+   "tarih": "Yaz 1452",
+   "duzey": "tahmin",
+   "ozet": "Hisar 1452 baharında başladı, yaz sonunda bitti. Plan, kulelerin yeri, çapı ve duvar kalınlığı bugünkü yapının ölçülerinden; arazi gerçek yükseltiden alınmıştır. Duvarların o yaz hangi sırayla yükseldiği yazılı değildir; yarım hâl temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Dukas, Bizans Tarihi (çev. Mirmiroğlu, 1956), s. 147"
+    },
+    {
+     "ad": "Kritoboulos, Tarih 1.6–11 (çev. Riggs, 1954)"
+    },
+    {
+     "ad": "Vikipedi, Rumeli Hisarı (Genim 2023, Ayverdi 1973 ve TDV İA aktarımıyla)",
+     "url": "https://tr.wikipedia.org/wiki/Rumeli_Hisar%C4%B1"
+    },
+    {
+     "ad": "Wikipedia, Rumelihisarı",
+     "url": "https://en.wikipedia.org/wiki/Rumelihisar%C4%B1"
+    },
+    {
+     "ad": "Vikipedi, Anadolu Hisarı",
+     "url": "https://tr.wikipedia.org/wiki/Anadolu_Hisar%C4%B1"
+    }
+   ],
+   "temsili": [
+    "Duvarların ve kulelerin yarım hâldeki yüksekliği",
+    "İskelelerin, vincin, kireç ocaklarının ve rıhtımın yeri",
+    "Kağnılar: Roma dönemi modelinden uyarlandı",
+    "Giysiler: dönemin İstanbul ve Galata figürlerinden uyarlandı",
+    "Hükümdarın teftiş ettiği yer ve yanındakiler",
+    "Bitki örtüsü, gök ve hava"
+   ],
+   "gez": true,
+   "anlar": [
+    "hisarlar"
+   ],
+   "ic": false
+  },
+  "halic-zinciri": {
+   "ad": "Haliç’in ağzındaki zincir",
+   "tarih": "Nisan 1453",
+   "duzey": "tahmin",
+   "ozet": "Zincirin yeri, uçları ve ardındaki gemi dizisi tanık anlatılarına dayanır; tomruk aralığı, gemilerin tek tek yeri ve kulenin biçimi tahmindir. Çarpışma, tanıkların anlattığı yerde kuruldu; gemi sayısı azaltıldı.",
+   "kaynaklar": [
+    {
+     "ad": "Nicolò Barbaro, Giornale dell’assedio di Costantinopoli (1453)"
+    },
+    {
+     "ad": "Kritoboulos, II. Mehmed tarihi"
+    },
+    {
+     "ad": "E. Pears, The Destruction of the Greek Empire (1903)",
+     "url": "https://www.gutenberg.org/ebooks/58119"
+    },
+    {
+     "ad": "F. Emecen, Konstantinopolis’in son kuşatması ve düşüşü",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/konstantinopolisin-son-kusatmasi-ve-dususu-55.pdf"
+    },
+    {
+     "ad": "U. Genç, The Golden Horn Chain (2023)",
+     "url": "https://ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Chains/GoldenHornChain-Genc2023.pdf"
+    }
+   ],
+   "temsili": [
+    "Kentenarion kulesinin biçimi ve kıyı suru modülleri",
+    "İki yaka arası sahnede 560 metredir; ölçülen uzaklık yaklaşık 755 metre",
+    "Osmanlı donanmasında en az 145 tekne vardı; sahnede on beş tekne görünür",
+    "Osmanlı denizcilerinin giysisi başka figürlerden uyarlandı",
+    "Galata ve şehir evlerinin yeri"
+   ],
+   "gez": true,
+   "anlar": [
+    "zincir",
+    "top-atesi"
+   ],
+   "ic": false
   },
   "karadan-gemiler": {
    "ad": "Karadan yürütülen gemiler",
@@ -477,6 +878,380 @@
    ],
    "ic": true
   },
+  "son-saldiri": {
+   "ad": "Son saldırı",
+   "tarih": "29 Mayıs 1453, şafak",
+   "duzey": "tahmin",
+   "ozet": "Osmanlı ordusu 29 Mayıs 1453’te gece yarısından sonra üç dalga hâlinde saldırdı. Sahne, gün doğmadan önce Lykos vadisinde topla yıkılmış dış surun yerindeki siperde son dalgayı kurar.",
+   "kaynaklar": [
+    {
+     "ad": "E. Pears, The Destruction of the Greek Empire, 1903",
+     "url": "https://www.gutenberg.org/ebooks/58119"
+    },
+    {
+     "ad": "Kritoboulos, Fatih’in tarihi (Riggs çevirisi)",
+     "url": "https://deremilitari.org/?p=2852"
+    },
+    {
+     "ad": "Nicolò Barbaro, kuşatma günlüğü"
+    },
+    {
+     "ad": "F. Emecen, Konstantinopolis’in Son Kuşatması ve Düşüşü",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/konstantinopolisin-son-kusatmasi-ve-dususu-55.pdf"
+    },
+    {
+     "ad": "A. van Millingen, Byzantine Constantinople: The Walls of the City, 1899",
+     "url": "https://www.gutenberg.org/ebooks/61475"
+    },
+    {
+     "ad": "Hesap: Meeus, astronomy-engine ile denetlendi"
+    }
+   ],
+   "temsili": [
+    "Gediğin, siperdeki yarığın ve hasarlı kulelerin tam yeri",
+    "Büyük topun hendeğe uzaklığı",
+    "Asker giysilerinin ve sancakların rengi: 1453’ten renkli bir kaynak yok",
+    "Ayakta duran kuşatma kulesi ve mancınığın yeri",
+    "Son atışın saldırıyla aynı anda oluşu",
+    "Göğün rengi: Güneş hesaba göre 04.27’de doğdu, ışık o andan hemen öncesine göre seçildi",
+    "Savunucuların bir kısmının giysisi"
+   ],
+   "gez": true,
+   "anlar": [
+    "son-saldiri"
+   ],
+   "ic": false
+  },
+  "deprem-1509": {
+   "ad": "Küçük kıyamet",
+   "tarih": "Eylül 1509",
+   "duzey": "tahmin",
+   "ozet": "Deprem 10 Eylül 1509 gecesi oldu; yıkılan camiler, minareler ve surlar, çadırlarda geçen haftalar ve ertesi yılki onarım belgelidir. Meydan, cami ve evler belli bir yeri göstermez.",
+   "kaynaklar": [
+    {
+     "ad": "N. N. Ambraseys ve C. F. Finkel, The Seismicity of Turkey and Adjacent Areas (Eren, 1995)"
+    },
+    {
+     "ad": "N. N. Ambraseys, “The Earthquake of 1509 in the Sea of Marmara, Turkey, Revisited”, Bulletin of the Seismological Society of America 91/6 (2001)",
+     "url": "https://doi.org/10.1785/0120000305"
+    },
+    {
+     "ad": "K. Sawai, “The 1509 Istanbul Earthquake and Subsequent Recovery”, Mediterranean World 22 (2015)"
+    },
+    {
+     "ad": "E. Afyoncu, “İstanbul’u 510 yıl önce yıkan ‘Küçük Kıyamet’”, Sabah, 18 Ağustos 2019",
+     "url": "https://www.sabah.com.tr/yazarlar/erhan-afyoncu/2019/08/18/istanbulu-510-yil-once-yikan-kucuk-kiyamet"
+    }
+   ],
+   "temsili": [
+    "Meydanın yeri ve düzeni; cami, minare ve evler",
+    "Surdaki kırıkların yeri",
+    "Evler 15. yüzyıl Konstantinopolis modellerinden uyarlandı",
+    "Kişilerin giysileri (1453 ve 1890 modellerinden uyarlandı)",
+    "Artçı sarsıntının anı"
+   ],
+   "gez": true,
+   "anlar": [
+    "deprem-1509"
+   ],
+   "ic": false
+  },
+  "suleymaniye-santiye": {
+   "ad": "Süleymaniye şantiyesi",
+   "tarih": "1550–1557",
+   "duzey": "belgeli",
+   "ozet": "Kimlerin, kaç gün, hangi ücretle çalıştığı masraf defterlerinden bilinir. Yapının ölçüleri bugünkü camiden alındı; hangi bölümün hangi ay ne kadar yükseldiği temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Ö. L. Barkan, Süleymaniye Cami ve İmareti İnşaatı (1550–1557), 1972–1979"
+    },
+    {
+     "ad": "Yavuz Sezer, Süleymaniye Camii ve Külliyesi, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/suleymaniye-camii-ve-kulliyesi-312.pdf"
+    },
+    {
+     "ad": "Sai Mustafa Çelebi, Tezkiretü’l-bünyân (16. yüzyıl sonu)"
+    },
+    {
+     "ad": "Gülru Necipoğlu, The Age of Sinan, 2005"
+    }
+   ],
+   "temsili": [
+    "Gövdenin, kubbenin, minarelerin ve avlunun yarım hâli",
+    "İskeleler, kubbe kalıbı ve çarklı vinç",
+    "Şantiyenin yerleşimi, taş ve kereste yığınları",
+    "Çekilen sütun ve çekiliş biçimi",
+    "Kişiler ve giysiler",
+    "Çevredeki evler ve ağaçlar"
+   ],
+   "gez": true,
+   "anlar": [
+    "suleymaniye-santiye"
+   ],
+   "ic": false
+  },
+  "suleymaniye-ic": {
+   "ad": "Süleymaniye’nin içi",
+   "tarih": "1557",
+   "duzey": "belgeli",
+   "ozet": "Yapının ölçüleri bugün ayakta olan camiden ve ölçülü çizimlerden alındı. Yapım süreci günü gününe tutulan masraf defterlerinden bilinir.",
+   "kaynaklar": [
+    {
+     "ad": "Ömer Lütfi Barkan, Süleymaniye Cami ve İmareti İnşaatı (1550–1557), 1972–1979"
+    },
+    {
+     "ad": "Gülru Necipoğlu, The Age of Sinan, 2005"
+    },
+    {
+     "ad": "Yavuz Sezer, Süleymaniye Camii ve Külliyesi, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/suleymaniye-camii-ve-kulliyesi-312.pdf"
+    }
+   ],
+   "temsili": [
+    "Kalem işi, kubbe göbeği ve halı düzeni (ilk bezeme sonraki onarımlarda değişti)",
+    "Kandil halkalarının sayısı ve biçimi",
+    "Vaaz kürsüsünün, mahfillerin tam yeri",
+    "Kişiler, giysiler ve günün saati"
+   ],
+   "gez": true,
+   "anlar": [
+    "suleymaniye-ic"
+   ],
+   "ic": true
+  },
+  "kahvehane-1555": {
+   "ad": "İlk kahvehane",
+   "tarih": "1554–1555, Tahtakale",
+   "duzey": "tahmin",
+   "ozet": "Peçevî’nin anlattığı ilk kahvehanelerden biri. Açılış yılı, yeri, sahiplerinin adı ve müdavimlerin ne yaptığı kaynağa dayanır. Dükkândan bugüne iz kalmadı; yapı, dizilişi ve kişiler temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Peçevî Tarihi (17. yüzyıl)"
+    },
+    {
+     "ad": "TDV İslâm Ansiklopedisi, “Kahvehane”",
+     "url": "https://islamansiklopedisi.org.tr/kahvehane"
+    },
+    {
+     "ad": "Ralph S. Hattox, Coffee and Coffeehouses: The Origins of a Social Beverage in the Medieval Near East (1985)"
+    },
+    {
+     "ad": "“Le café à Istanbul au XVIIe siècle”",
+     "url": "https://books.openedition.org/iremam/1193"
+    },
+    {
+     "ad": "Chester Beatty Library, Dublin, T 439, y. 9r (kahvehane minyatürü)"
+    }
+   ],
+   "temsili": [
+    "Dükkânın ölçüsü, direkleri, sediri ve fıskiyeli havuzu: ilk kahvehanenin biçimi yazılı değildir",
+    "Ocak, raflar ve kapların dizilişi",
+    "Kişiler ve giysileri; gazel okuyan, oyuncular ve kahveci",
+    "Karşı sıradaki yapılar ve sokak"
+   ],
+   "gez": true,
+   "anlar": [
+    "kahvehane"
+   ],
+   "ic": true
+  },
+  "kubbealti": {
+   "ad": "Kubbealtı’nda divan",
+   "tarih": "16. yüzyıl ortası",
+   "duzey": "tahmin",
+   "ozet": "Divanın üyeleri, işleyişi, kafesli pencere, yan yana odalar ve şikâyete gelen halk kaynaklara dayanır. Yapı bugün ayakta. 1792 ve 1819’da rokoko süslemeyle yenilendi; divan odasındaki rokoko katman ise 1940’larda söküldü, bugünkü görünüşü o restorasyondan kalma. Bu sahnedeki çini, kalem işi ve renkli pencereler 16. yüzyıl yapılarına bakılarak kuruldu.",
+   "kaynaklar": [
+    {
+     "ad": "Gülru Necipoğlu, Architecture, Ceremonial, and Power: The Topkapı Palace in the Fifteenth and Sixteenth Centuries (1991)"
+    },
+    {
+     "ad": "M. Âkif Aydın, “Divan-ı Hümayun”, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/435-divan-i-humayun"
+    },
+    {
+     "ad": "Zeynep Tarım, “Osmanlı Devleti’nin yönetim merkezi olarak Topkapı Sarayı”, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/osmanli-devletinin-yonetim-merkezi-olarak-topkapi-sarayi-74.pdf"
+    },
+    {
+     "ad": "Burcu Selcen Coşkun, “Scraping the layers: Tahsin Öz and his stylistic restorations in Topkapı Palace Museum”, İTÜ A|Z 15/3 (2018)",
+     "url": "https://doi.org/10.5505/itujfa.2018.41033"
+    },
+    {
+     "ad": "Topkapı Palace (1792 ve 1819 kitabeleri)",
+     "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace"
+    }
+   ],
+   "temsili": [
+    "Odanın ölçüsü, çinileri, kalem işi, renkli pencereleri ve halıları",
+    "Üyelerin oturuş sırası; sahnedeki herkesin giysisi ve başlığı; köylü ve davası",
+    "Pencere kafesinin biçimi ve yaldızı",
+    "Kâtiplerin sekisi, çekmeceleri ve defter dolapları",
+    "Avlunun karşısındaki mutfaklar 1574 onarımından sonraki biçimiyle durur",
+    "Padişahın o gün pencerede oluşu"
+   ],
+   "gez": true,
+   "anlar": [
+    "kubbealti"
+   ],
+   "ic": true
+  },
+  "topkapi-mutfak": {
+   "ad": "Saray mutfakları",
+   "tarih": "16. yüzyıl",
+   "duzey": "tahmin",
+   "ozet": "Birim düzeni, iki sıra baca, 1574 yangını ve Sinan’ın onarımı kaynaklara dayanır. Yapı ayakta; bugün saray mutfağı ve porselen koleksiyonu burada sergileniyor. Sahnede on birimden üçü kuruldu.",
+   "kaynaklar": [
+    {
+     "ad": "Gülru Necipoğlu, Architecture, Ceremonial, and Power: The Topkapı Palace in the Fifteenth and Sixteenth Centuries (1991)"
+    },
+    {
+     "ad": "Fatma Sedes, “Topkapı Palace Kitchens… Matbah-ı Amire”, Aydın Gastronomy 9/2 (2025)",
+     "url": "https://dergipark.org.tr/en/download/article-file/4412731"
+    },
+    {
+     "ad": "Zeynep Tarım, “Osmanlı Devleti’nin yönetim merkezi olarak Topkapı Sarayı”, Büyük İstanbul Tarihi",
+     "url": "https://istanbultarihi.ist/assets/uploads/pdf/osmanli-devletinin-yonetim-merkezi-olarak-topkapi-sarayi-74.pdf"
+    },
+    {
+     "ad": "Arif Bilgin, “Ottoman Palace Cuisine of the Classical Period” (2008)",
+     "url": "https://muslimheritage.com/ottoman-palace-cuisine-of-the-classical-period/"
+    },
+    {
+     "ad": "Vikipedi (İngilizce), Topkapı Palace",
+     "url": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace"
+    }
+   ],
+   "temsili": [
+    "Ölçüler, kubbeli ve bacalı bölümlerin yeri, ocak sekisi, ortadaki serbest kazanlar ve tezgâhların yeri",
+    "Aşçıların kıyafeti, pişen yemekler ve kapların biçimi",
+    "Avlunun karşısındaki kiler yapısı"
+   ],
+   "gez": true,
+   "anlar": [
+    "saray-mutfagi"
+   ],
+   "ic": true
+  },
+  "rasathane": {
+   "ad": "Takiyüddin’in rasathanesi",
+   "tarih": "12 Kasım 1577",
+   "duzey": "tahmin",
+   "ozet": "Kişiler, el aletleri, raflar, masa ve renkler Şehinşahnâme’deki 1581 minyatüründen; büyük aletlerin listesi Alâeddin Mansur’un manzumesinden alındı. Gökyüzü o akşamın hesabıdır. Yapıdan iz kalmadı: odanın planı, kemerleri ve terası temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Şehinşahnâme, İÜ Nadir Eserler Kütüphanesi F.1404 (1581)",
+     "url": "https://commons.wikimedia.org/wiki/File:Taqi_al_din.jpg"
+    },
+    {
+     "ad": "Aydın Sayılı, “Alâuddin al-Mansur’s Poems on the Istanbul Observatory”, Belleten 20 (1956)",
+     "url": "https://belleten.gov.tr/tam-metin-pdf/1224/eng"
+    },
+    {
+     "ad": "Aydın Sayılı, The Observatory in Islam (1960)"
+    },
+    {
+     "ad": "TDV İslâm Ansiklopedisi, “Takıyyüddin er-Râsıd”",
+     "url": "https://islamansiklopedisi.org.tr/takiyyuddin-er-rasid"
+    },
+    {
+     "ad": "NASA/JPL Small-Body Database, C/1577 V1",
+     "url": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F1577%20V1"
+    },
+    {
+     "ad": "Yıldız kataloğu: d3-celestial (Hipparcos)",
+     "url": "https://github.com/ofrohn/d3-celestial"
+    }
+   ],
+   "temsili": [
+    "Odanın planı, kemerleri, tavanı ve terası; yapının Tophane sırtındaki kesin yeri bilinmiyor",
+    "Büyük aletlerin ölçüsü ve terastaki dizilişi",
+    "Saatin biçimi",
+    "Kişilerin yüzü, yeri ve hangisinin Takiyüddin olduğu",
+    "Şehirdeki evler; camiler ve Topkapı’daki Adalet Kulesi 1890’daki biçimiyle (Fatih Camii o tarihte ilk yapısındaydı, kulenin bugünkü taş köşkü 19. yüzyılda yapıldı)",
+    "Kuyruğun parlaklığı ve eğrisi"
+   ],
+   "gez": true,
+   "anlar": [
+    "rasathane"
+   ],
+   "ic": true
+  },
+  "senlik-1582": {
+   "ad": "Atmeydanı şenliği",
+   "tarih": "Haziran–Temmuz 1582",
+   "duzey": "tahmin",
+   "ozet": "Şenlik, esnaf alayları, nahıllar, şahnişin ve üç katlı seyir yeri belgelidir; hepsi Sûrnâme-i Hümâyun’un minyatürlerinde görülür. Yapıların meydandaki tam yeri ve ölçüleri tahmindir.",
+   "kaynaklar": [
+    {
+     "ad": "A. T. Demirbaş, “Atmeydanı: The Stage of Sound and Power”, MSGSÜ Sosyal Bilimler Dergisi 24, 2021, s. 681–699",
+     "url": "https://dergipark.org.tr/tr/download/article-file/2395996"
+    },
+    {
+     "ad": "TDV İslâm Ansiklopedisi, “Atmeydanı”",
+     "url": "https://islamansiklopedisi.org.tr/atmeydani"
+    },
+    {
+     "ad": "B. Ayaz Buladı, “A Study On The Handicrafts Featured In The Surnâme-i Humayun Of Murad III”, Özgür Yayınları, 2025",
+     "url": "https://www.ozguryayinlari.com/site/catalog/book/1129/chapter/4614"
+    },
+    {
+     "ad": "İntizâmî, Sûrnâme-i Hümâyun (Topkapı Sarayı, H. 1344); N. Atasoy, 1582 Surname-i Hümayun: Düğün Kitabı, 1997"
+    }
+   ],
+   "temsili": [
+    "Şahnişinin, locaların ve saray cephesinin ölçüsü ve tam yeri",
+    "Alaydaki sıra ve kişi sayısı",
+    "Arabaların ve nahılların ayrıntısı",
+    "Cambaz ipinin yeri",
+    "Kişilerin giysileri ve yüzleri (güreşçiler dâhil)",
+    "Ayasofya’nın görünen hâli (1890 modeli)",
+    "Çevredeki evler ve bahçeler"
+   ],
+   "gez": true,
+   "anlar": [
+    "senlik"
+   ],
+   "ic": false
+  },
+  "deprem-1766": {
+   "ad": "Fatih Camii yıkılıyor",
+   "tarih": "22 Mayıs 1766",
+   "duzey": "tahmin",
+   "ozet": "Fatih Camii’nin 1766’da kubbesini ve minarelerini yitirdiği belgelidir. Sahne depremden sonraki günleri, enkazın kaldırılmaya başlandığı ve hasarın yazıldığı sırayı gösterir; ilk caminin cephesi plan bilgisinden temsilî olarak kuruldu.",
+   "kaynaklar": [
+    {
+     "ad": "D. Mazlum, Osmanlı Arşiv Belgeleri Işığında 22 Mayıs 1766 İstanbul Depremi ve Ardından Gerçekleştirilen Yapı Onarımları (İTÜ doktora tezi, 2001)",
+     "url": "https://acikbilim.yok.gov.tr/handle/20.500.12812/657491"
+    },
+    {
+     "ad": "S. Sarıkaya, “1766 İstanbul Depremi’nin İstanbul Mahkemesi Kararlarına Yansımaları”, Ankara Barosu Dergisi 81 (2023)",
+     "url": "https://doi.org/10.30915/abd.1380891"
+    },
+    {
+     "ad": "N. N. Ambraseys ve C. F. Finkel, The Seismicity of Turkey and Adjacent Areas (Eren, 1995)"
+    },
+    {
+     "ad": "TDV İslâm Ansiklopedisi, “Fâtih Camii ve Külliyesi”",
+     "url": "https://islamansiklopedisi.org.tr/fatih-camii-ve-kulliyesi"
+    },
+    {
+     "ad": "Çeşmîzâde Mustafa Reşîd, Çeşmî-zâde Tarihi (haz. B. Kütükoğlu, 1959)"
+    }
+   ],
+   "temsili": [
+    "İlk caminin cephesi, yükseklikleri ve kırıkların yeri",
+    "Yere uzanan minarenin yönü",
+    "Payandalar, iskele ve taşıma düzeni",
+    "Keşif heyetinin kişileri ve o günkü ziyaret",
+    "Artçı sarsıntının anı",
+    "Kişilerin giysileri (1890 ve 1453 modellerinden uyarlandı)"
+   ],
+   "gez": true,
+   "anlar": [
+    "deprem-1766"
+   ],
+   "ic": false
+  },
   "vaka-i-hayriye": {
    "ad": "Vaka-i Hayriye",
    "tarih": "15 Haziran 1826",
@@ -508,6 +1283,79 @@
     "vaka-i-hayriye"
    ],
    "ic": false
+  },
+  "galata-koprusu": {
+   "ad": "Galata Köprüsü",
+   "tarih": "1880’ler",
+   "duzey": "tahmin",
+   "ozet": "Sahne, 1875’te açılan üçüncü köprüyü gösterir. Köprünün boyu, eni, dubaları, korkuluğu ve gişeleri ölçü ve fotoğraflara dayanır; meydandaki dükkânlar, iskelenin ölçüsü ve tek tek insanlar temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia, Galata Bridge",
+     "url": "https://en.wikipedia.org/wiki/Galata_Bridge"
+    },
+    {
+     "ad": "Abdullah Biraderler, II. Abdülhamid albümleri, Library of Congress",
+     "url": "https://www.loc.gov/pictures/collection/ahii/"
+    },
+    {
+     "ad": "Edmondo De Amicis, Constantinopoli (1877)"
+    }
+   ],
+   "temsili": [
+    "Eminönü ve Karaköy’deki sıradan evler ve dükkânlar",
+    "Yüzer iskelenin ölçüsü ve köprüye bağlanan merdiven",
+    "Rıhtımın düz taş kenarı",
+    "Tahsildar önlüğünün kesimi",
+    "Vapurun iskeledeki kısa bekleme süresi"
+   ],
+   "gez": true,
+   "anlar": [
+    "galata-koprusu",
+    "abdullah"
+   ],
+   "ic": false
+  },
+  "selimiye-hastanesi": {
+   "ad": "Selimiye’deki hastane",
+   "tarih": "Kasım 1854",
+   "duzey": "tahmin",
+   "ozet": "Koridorun biçimi 1850’lerin iki baskısından (Simpson ve Benwell) alındı; yatak düzeni, fener ve hemşire kıyafeti yazılı tanıklıklara dayanır. Ay ışığının yönü hesaptır. Yüzler ve o geceki tek tek olaylar temsilîdir.",
+   "kaynaklar": [
+    {
+     "ad": "National Army Museum, Florence Nightingale",
+     "url": "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+    },
+    {
+     "ad": "Mark Bostridge, Florence Nightingale’s Secret War",
+     "url": "https://hnn.us/article/8372"
+    },
+    {
+     "ad": "William Simpson, One of the wards of the hospital at Scutari (1856), Wellcome Collection V0015791"
+    },
+    {
+     "ad": "J. A. Benwell, Florence Nightingale in the military hospital at Scutari, Wellcome Collection V0015405"
+    },
+    {
+     "ad": "Sarah Tooley, The Life of Florence Nightingale (1904)",
+     "url": "https://www.gutenberg.org/ebooks/72732"
+    },
+    {
+     "ad": "Smithsonian Magazine, Nightingale’in feneri",
+     "url": "https://www.smithsonianmag.com/smart-news/exhibition-celebrates-florence-nightingale-through-200-objectsincluding-her-famed-lamp-180974357/"
+    }
+   ],
+   "temsili": [
+    "Koridorun ölçüleri ve pencerelerin denize bakması",
+    "Yaralıların, hemşirelerin ve hekimlerin yüzleri",
+    "Sedyeyle gelen yaralı, soba ve çamaşırın yeri",
+    "Nightingale’in yatak başında durduğu an"
+   ],
+   "gez": true,
+   "anlar": [
+    "selimiye"
+   ],
+   "ic": true
   },
   "tunel-1875": {
    "ad": "Tünel’in ilk vagonu",
@@ -586,6 +1434,45 @@
     "bedesten"
    ],
    "ic": true
+  },
+  "orient-express": {
+   "ad": "Sirkeci’de Orient Express",
+   "tarih": "1890",
+   "duzey": "tahmin",
+   "ozet": "Garın cephesi, demir direkli peron saçağı ve hatların yeri dönem fotoğrafından ve bugünkü yapıdan. Trenin saati, güzergâhı ve vagonların tik kaplaması belgeli.",
+   "kaynaklar": [
+    {
+     "ad": "Wikipedia, Sirkeci railway station",
+     "url": "https://en.wikipedia.org/wiki/Sirkeci_railway_station"
+    },
+    {
+     "ad": "Wikipedia, Orient Express",
+     "url": "https://en.wikipedia.org/wiki/Orient_Express"
+    },
+    {
+     "ad": "Seat61, A history of the Orient Express",
+     "url": "https://www.seat61.com/history-of-the-orient-express.htm"
+    },
+    {
+     "ad": "Wikipedia, Chemins de fer Orientaux",
+     "url": "https://en.wikipedia.org/wiki/Chemins_de_fer_Orientaux"
+    },
+    {
+     "ad": "Abdülhamid albümleri, Sirkeci garı peronu, LoC 3g11675"
+    }
+   ],
+   "temsili": [
+    "Lokomotifin ayrıntısı ve boyası",
+    "Vagonların ölçüsü, pencere düzeni ve yemekli vagonun içi",
+    "Gümrük masası, otel tercümanları, hamallar ve yolcular",
+    "Levhalar, saat ve gaz lambalarının yeri",
+    "Hattın güneyindeki evler ve depolar"
+   ],
+   "gez": true,
+   "anlar": [
+    "orient-express"
+   ],
+   "ic": false
   }
  },
  "atif": []

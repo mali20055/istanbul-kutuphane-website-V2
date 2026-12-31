@@ -4,6 +4,7 @@ import { Document } from '@gltf-transform/core';
 import { io, malzemeAyir, renkDuzelt, yaz, flatten, join, weld, simplify, prune, dedup, MeshoptSimplifier } from './glb.mjs';
 import { CIKTI, URETIM, arsiv, modelYolu } from './yollar.mjs';
 import { EKLEM, agirlikla } from './agirlik.mjs';
+import { kolBagla } from './kolbag.mjs';
 export const dosyaAdi = (ad) => ad.replace(/^@/, 'c-').replace(/^%/, 'k-').replace(/^!/, 'v-').replace(/^~/, 'a-').replace(/^#/, 'y-').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
 const kopya = async (f) => io.read(f);
 
@@ -61,18 +62,24 @@ export async function kisiYap(ad) {
   const kaynaklar = doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives()), mats = new Map();
   for (const p of kaynaklar) { const m = p.getMaterial(); if (m && !mats.has(m)) mats.set(m, son.createMaterial(m.getName()).setExtras(m.getExtras())); }
   const toplam = kaynaklar.reduce((a, p) => a + p.getIndices().getCount() / 3, 0);
+  const duzey = [];
   for (const [ad2, hedef, hataPay] of [['y', 8000, 0.01], ['o', 2000, 0.03], ['u', 420, 0.2]]) {
-    const mesh = son.createMesh(ad2); let t = 0;
+    const L = []; duzey.push([ad2, L]);
     for (const p of kaynaklar) {
       const P = Float32Array.from(p.getAttribute('POSITION').getArray()), N = p.getAttribute('NORMAL'), U = p.getAttribute('TEXCOORD_0'), I = Uint32Array.from(p.getIndices().getArray()), n = P.length / 3, el = (A, w) => { const o = new Float32Array(n * w), v = []; if (A) for (let i = 0; i < n; i++) { A.getElement(i, v); for (let c = 0; c < w; c++) o[i * w + c] = v[c]; } return o; }, Nn = el(N, 3), Uu = el(U, 2);
       let ix = I; const oran = Math.min(1, hedef / toplam);
       if (oran < 1) { const at = new Float32Array(n * 5); for (let i = 0; i < n; i++) { at.set(Nn.subarray(i * 3, i * 3 + 3), i * 5); at.set(Uu.subarray(i * 2, i * 2 + 2), i * 5 + 3); } [ix] = MeshoptSimplifier.simplifyWithAttributes(I, P, 3, at, 5, [0.4, 0.4, 0.4, 1, 1], null, Math.floor((I.length * oran) / 3) * 3, hataPay * 4, []); if (ix.length / 3 > hedef * 1.6) [ix] = MeshoptSimplifier.simplifySloppy(I, P, 3, null, Math.floor((I.length * oran) / 3) * 3, 0.3); }
       const [harita, say] = MeshoptSimplifier.compactMesh(ix), A = (k2, w) => { const o = new Float32Array(say * w); for (let i = 0; i < n; i++) if (harita[i] !== 0xffffffff) for (let c = 0; c < w; c++) o[harita[i] * w + c] = k2[i * w + c]; return o; }, PP = A(P, 3), g = agirlikla(PP, rk);
-      const ac = (a, tip) => son.createAccessor().setArray(a).setType(tip).setBuffer(buf), q = son.createPrimitive().setIndices(ac(say < 65536 ? Uint16Array.from(ix) : ix, 'SCALAR')).setAttribute('POSITION', ac(PP, 'VEC3')).setAttribute('NORMAL', ac(A(Nn, 3), 'VEC3')).setAttribute('TEXCOORD_0', ac(A(Uu, 2), 'VEC2')).setAttribute('_KEMIK', ac(g.kemik, 'VEC4')).setAttribute('_AGIRLIK', ac(g.agirlik, 'VEC4').setNormalized(true)).setMaterial(mats.get(p.getMaterial()));
-      mesh.addPrimitive(q); t += ix.length / 3;
+      L.push({ P: PP, N: A(Nn, 3), U: A(Uu, 2), K: g.kemik, W: g.agirlik, I: ix, mat: mats.get(p.getMaterial()) });
     }
+  }
+  // Kol gövdeden ağın bağlantısına göre ayrılır (kolbag.mjs): kol kalkınca parmaktan kalçaya üçgen gerilmez
+  const { rig, rapor } = kolBagla(r, duzey.map((x) => x[1]), k); if (rapor.yapisik.length) console.log(`  ${id}: kol gövdeye yapışık (${rapor.yapisik}), hareket etmez`);
+  for (const [ad2, L] of duzey) {
+    const mesh = son.createMesh(ad2), ac = (a, tip) => son.createAccessor().setArray(a).setType(tip).setBuffer(buf); let t = 0;
+    for (const q of L) { mesh.addPrimitive(son.createPrimitive().setIndices(ac(q.P.length / 3 < 65536 ? Uint16Array.from(q.I) : q.I, 'SCALAR')).setAttribute('POSITION', ac(q.P, 'VEC3')).setAttribute('NORMAL', ac(q.N, 'VEC3')).setAttribute('TEXCOORD_0', ac(q.U, 'VEC2')).setAttribute('_KEMIK', ac(q.K, 'VEC4')).setAttribute('_AGIRLIK', ac(q.W, 'VEC4').setNormalized(true)).setMaterial(q.mat)); t += q.I.length / 3; }
     sahne.addChild(son.createNode(ad2).setMesh(mesh).setExtras({ ucgen: t }));
   }
-  const boyut = await yaz(son, out), info = { rig: r, kb: Math.round(boyut / 1024), boy: th[1] - tl[1] }; fs.writeFileSync(bil, JSON.stringify(info)); return { k, ...info };
+  const boyut = await yaz(son, out), info = { rig, kolbag: 1, kb: Math.round(boyut / 1024), boy: th[1] - tl[1] }; fs.writeFileSync(bil, JSON.stringify(info)); return { k, ...info };
 }
 if (process.argv[1]?.endsWith('varlik.mjs')) { for (const a of process.argv.slice(2)) { const t = Date.now(); const r = await (a.startsWith('kisi:') ? kisiYap(a.slice(5)) : esyaYap(a)); console.log(a, JSON.stringify(r).slice(0, 160), Date.now() - t, 'ms'); } await (await import('./doku.mjs')).ktxBitir(); }

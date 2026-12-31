@@ -13,7 +13,7 @@ const der = (a) => (a * 180) / Math.PI, bak = (x, z, a, b) => der(Math.atan2(a -
 // Sedyelerin yolu: caddenin güney ucundan gelir, rıhtımda doğuya döner, revağın arkasından çıkar. 42 m arayla dört sedye.
 const YOLU = [[1.7, 92], [1.6, 60], [1.5, 20], [1.2, 4], [0.7, -3], [0.55, -9], [1.1, -14.6], [4.6, -18.4], [13, -20], [40, -20], [72, -19], [84, -8], [86, 20]];
 const SEDYE = [0, 1, 2, 3], ARA = 39, BAS = 85;
-const TASI = ['2-insaat-iscisi', '2-denizci-hamal', '2-satici-seyyar', '2-sucu']; // tohumlar dördünü de farklı kişi yapar
+const TASI = ['2-insaat-iscisi', '2-denizci-hamal', '2-satici-seyyar', '2-zanaatkar-dukkanci']; // tohumlar dördünü de farklı kişi yapar
 const ODUNLU = ['%2/konut/insula-01', '%2/konut/insula-02', '%2/konut/insula-06', '%2/konut/insula-07', '%2/konut/kucuk-08', '%2/konut/kucuk-10', '%2/konut/villa-01'];
 export default {
   id: 'veba-542', ad: 'Justinianus vebası', tarih: '542 baharı', odak: [0, -6], yaricap: 46, yakinMenzil: 62, ortaMenzil: 130,
@@ -56,7 +56,7 @@ export default {
   ],
   aksesuar: { hac: { sekil: 'hac', kemik: 'elSag' }, mum: { sekil: 'mum', kemik: 'elSag' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, ferman: { sekil: 'ferman', kemik: 'elSol' }, kurek: { sekil: 'sopa', kemik: 'elSag' } },
   kalabalik: () => [
-    ...SEDYE.map((i) => ({ ad: `tasiyan${i}`, kim: TASI, n: 4, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.98, aralik: 2.3, hiz: 0.6, bas: BAS + i * ARA, yap: 'tut', klipler: ['tut', 'yuru'], renk: ['#d9cdb8', '#c9c2b4', '#d8c3a6', '#c4bcae'][i], tohum: [18, 95, 112, 86][i] })),
+    ...SEDYE.map((i) => ({ ad: `tasiyan${i}`, kim: TASI, n: 4, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.98, aralik: 2.3, hiz: 0.6, bas: BAS + i * ARA, yap: 'dur', klipler: ['kurek', 'vur'], renk: ['#d9cdb8', '#c9c2b4', '#d8c3a6', '#c4bcae'][i], tohum: [18, 95, 112, 86][i] })),
     { ad: 'yakinlar', kim: ['2-kadin-yoksul', '2-kadin-orta'], n: 2, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.9, aralik: 1, hiz: 0.6, bas: BAS - 2.6, renk: '#b9b0a6', tohum: 12 },
     { ad: 'yakinlar2', kim: ['2-kumas-saticisi', '2-forum-hatibi'], n: 2, yol: YOLU.map(([x, z]) => [x, z, YOL]), sira: 2, yay: 0.9, aralik: 1, hiz: 0.6, bas: BAS + 2 * ARA - 2.6, renk: '#b4aca4', tohum: 9 },
     // kitabından okuyan rahip, haç taşıyan diyakoz, dua eden keşiş

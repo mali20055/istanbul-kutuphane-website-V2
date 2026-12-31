@@ -1,9 +1,16 @@
 // Dikilitaş dikiliyor, 390. Taşı, halatları, bocurgat millerini ve onları çeviren işçileri components/tarih/sahne/ozel/dikilitas-390.ts yürütür.
 // Taş −Z yanındaki toprak rampadan kaldırılır; kamera kuzeyde (+Z) durur, imparator locası kulenin solunda görünür.
 import { dizi, fbm, rastgele, yumusak } from '../ortak.mjs';
-import { hipodrom, koltuklar, yer, OLCU } from './ortak-hipodrom.mjs';
+import { hipodrom, koltuklar, sec, yer, OLCU } from './ortak-hipodrom.mjs';
+import { taraftar } from './ortak-taraftar.mjs';
 const f = rastgele(390), Z0 = OLCU.dikilitasZ;
-const H = hipodrom({ odak: [10, 34], dikilitas: 'kaide', orme: false, santiye: [-8.8, 32], seyirci: { dogu: (z, i) => (z > 6 && z < 60 ? null : i % 3 ? 'karma' : null), bati: (z, i) => ((i * 7) % 5 < 3 ? 'karma' : null) } });
+const H = hipodrom({ odak: [10, 34], dikilitas: 'kaide', orme: false, santiye: [-8.8, 32] });
+// 390: yarış günü değil, işi seyre gelen karışık halk. Locanın karşısı dolu, loca yanında (doğu) üst sıralar yer yer boş; doğuda z 6–60 arasının ilk sıralarında gerçek figürler oturur
+const ALAN = [-36, -30, 37, 72];
+const SEYIRCI = taraftar({ odak: [10, 34], bakis: { alan: ALAN, nokta: [[-45, -21], [-43, -16]] }, dilim: (d, i) => {
+  const ust = d.taraf === 'bati' || (i * 7) % 5 ? 'karma' : null;
+  return d.taraf === 'dogu' && d.z > 6 && d.z < 60 ? { ust } : { alt: 'karma', ust };
+} });
 // Bocurgatlar: iki yanda dörder; ozel betikteki BOCURGAT ile aynı sıra
 export const BOCURGAT = [[15, 37], [21, 28.6], [15.4, 20.4], [21, 11.6], [-15, 37], [-21, 28.6], [-15.4, 20.4], [-21, 11.6]];
 const rampaH = (z) => Math.max(0, 6.2 * (1 - (Z0 - 3.3 - z) / 28));
@@ -25,13 +32,13 @@ export default {
     { m: '#dikilitas/kule', x: 0, y: 0, z: Z0, r: 180, lod: 'yakin', gecilir: true }, { m: '#dikilitas/rampa', x: 0, y: 0, z: Z0, r: 180, lod: 'yakin' },
     { m: '#dikilitas/kursu', x: 9.6, y: 0, z: 47.5, r: 25, lod: 'yakin' }, { m: '#dikilitas/taht', ...(([x, z, r, y]) => ({ x, z, r, y }))(L(0, 10.0)), lod: 'yakin' },
   ],
-  esya: () => [...H.seyirci,
+  esya: () => [...SEYIRCI,
     ...BOCURGAT.map(([x, z]) => ({ m: '#dikilitas/ayak', x, z, y: 0, r: x > 0 ? 0 : 180 })),
     ...[[24.5, 0], [24.5, 50], [-24.5, 0], [-24.5, 50]].map(([x, z]) => ({ m: '#dikilitas/ayak', x, z, y: 0, r: z ? 45 : -45 })),                 // gergi kazıkları
     ...[[25.5, 41, 28], [27.5, 34, 94], [9.5, 6, 80], [-26, 20, 10], [-12, 47, 70], [30, 20, 5], [11.8, 0, 60]].map(([x, z, r]) => ({ m: '#dikilitas/istif', x, z, r })),
     ...[[18.6, 44.6, 20], [22.4, 45.8, 130], [12.2, 30.6, 200], [16.4, 14.6, 80], [-11, 31, 0], [8.4, 38.2, 300], [25.6, 24.2, 160], [-9, 14, 40], [6.6, 34.6, 90]].map(([x, z, r]) => ({ m: '#dikilitas/kangal', x, z, r })),
     { m: '2/mese9/kereste', x: 29, z: 27, r: 70 }, { m: '2/mese9/kereste', x: -27, z: 32, r: 30 }, { m: '2/mese9/kereste', x: 13, z: -6, r: 15 },
-    { m: '2/santiye-yigin', x: 30, z: 6, r: -80 },
+    { m: '#dikilitas/istif', x: 30, z: 6, r: 12 }, { m: '#dikilitas/kangal', x: 28.2, z: 9.4, r: 40 },
   ],
   hareketli: [
     { m: '#dikilitas/tas', ad: 'tas', x: 0, y: 6.47, z: Z0 }, { m: '#dikilitas/mil', ad: 'mil', x: 15, y: 0, z: 37 }, { m: '#dikilitas/halat', ad: 'halat', x: 0, y: 1, z: Z0 },
@@ -59,7 +66,8 @@ export default {
     { ad: 'imparator', kim: '!2-kisi-oturan', yerler: [L(0, 9.85, 90, 4.88)], yap: 'dur', aksesuar: ['tac'], renk: '#7a3f63', tohum: 19 },
     { ad: 'saray', kim: ['2-memur', '2-senator-varlikli-kadin', '!2-kisi-memur', '2-forum-hatibi', '!2-kisi-stola'], yerler: [L(2.6, 10.5, 78), L(-2.6, 10.0, 84), L(4.0, 9.6, 70), L(-3.7, 9.2, 80), L(6.1, 10.4, 66), L(-6.6, 10.4, 82), L(7.0, 9.3, 60)], yap: 'dur', tohum: 20 },
     { ad: 'candidatus', kim: '2-candidatus', yerler: [L(2.1, 7.2, 84), L(-2.2, 7.3, 92), L(8.6, 10.6, 80), L(-8.6, 10.6, 80), L(10.2, 7.4, 110), L(-10.2, 7.4, 70)], yap: 'dur', aksesuar: ['mizrak'], tohum: 21 },
-    { ad: 'seyirci', kim: oturan, yerler: koltuklar('dogu', 8, 58, [0, 1, 2, 3, 4], f, { ara: 1.25, dolu: 0.55 }), yap: 'dur', klipler: ['alkis'], tohum: 22 },
+    // figürlerin dokusu taş gibi solgun: giysi rengi üstlerindeki sıralarla aynı aileden boyanır
+    ...sec(koltuklar('dogu', 8, 58, [0, 1, 2, 3, 4, 5, 6], f, { ara: 1.15, dolu: 0.55 }), 5, f).map((yerler, i) => ({ ad: `seyirci-${i}`, kim: oturan, yerler, yap: 'dur', klipler: ['alkis'], renk: ['#b06a4c', '#8d9468', '#d8bf94', '#8590ab', '#a8854f'][i], tohum: 22 + i })),
   ],
   hava: [{ tur: 'kus', yer: [6, 34, 0], r: 26, n: 7 }],
   bilgi: [
@@ -69,7 +77,7 @@ export default {
     { baslik: 'Şehir valisi Proclus', metin: 'Yunanca yazıta göre işi vali Proclus yönetti. 392’de gözden düştü, ertesi yıl idam edildi. Adı taştan kazındı, sonra yeniden yazıldı.', yer: [9.6, 3.4, 47.5], duzey: 'belgeli', kaynak: [KAYNAK.proculus, KAYNAK.safran], menzil: 26 },
     { baslik: 'Theodosius locada mıydı?', metin: 'Kabartma onu ailesiyle locada gösterir. Oysa 390’da İtalya’daydı, başkente 391’de döndü. Sahne kabartmaya uyar.', yer: [-38.5, 7.4, -12.4], duzey: 'temsili', kaynak: [KAYNAK.theodosius, KAYNAK.safran], menzil: 70 },
   ],
-  gez: { baslangic: [27, 53, -40], alan: [-36, -30, 37, 72], adim: 0.35, yasak: [[[-3.3, 90], [3.3, 90], [3.3, 32], [-3.3, 32]], [[-3.3, -8.8], [3.3, -8.8], [3.3, -60], [-3.3, -60]], [[-4.2, 32.2], [4.2, 32.2], [4.2, -8], [-4.2, -8]], ...BOCURGAT.map(([x, z]) => dizi(8, (k) => [x + 3.1 * Math.cos((k * Math.PI) / 4), z + 3.1 * Math.sin((k * Math.PI) / 4)]))] },
+  gez: { baslangic: [27, 53, -40], alan: ALAN, adim: 0.35, yasak: [[[-3.3, 90], [3.3, 90], [3.3, 32], [-3.3, 32]], [[-3.3, -8.8], [3.3, -8.8], [3.3, -60], [-3.3, -60]], [[-4.2, 32.2], [4.2, 32.2], [4.2, -8], [-4.2, -8]], ...BOCURGAT.map(([x, z]) => dizi(8, (k) => [x + 3.1 * Math.cos((k * Math.PI) / 4), z + 3.1 * Math.sin((k * Math.PI) / 4)]))] },
   pisir: { zeminYogun: 0.7 },
   // Belgesel karesi locadan: kamera sütunların gerisinden gelir, imparatorun sağ omzunun gerisinde durur
   cekim: { dikilitas: { yol: [{ p: [-45.3, 6.9, -21.6], b: [-15, 8.6, 12.6], a: 44 }, { p: [-43.6, 6.62, -16.9], b: [-15.8, 9.3, 12], a: 42 }, { p: [-43.1, 6.55, -16.5], b: [-15.4, 9.6, 12.2], a: 40 }], sure: 40, gelis: 6,
