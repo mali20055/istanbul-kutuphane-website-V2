@@ -32,6 +32,8 @@ Anahtar yerelde `.env.local` → `ELEVENLABS_API_KEY`; bulut oturumunda ortamın
 - 105 klibin hepsi yazıya geri çevrilip metinle karşılaştırıldı: eksik ya da fazla cümle yok, kalan farklar yazım farkı (“Mandrokles / Mandrocles”).
 - Perde (ortanca 120 Hz), tempo (14,8 harf/sn) ve ses yüksekliği (−18 LUFS) klipler arasında tutarlı; en uzun durak ~0,7 sn.
 - Tarayıcıda 360, 390 ve 1440 px: oynat, duraklat, devam, anlatımı kapat/aç, sahne atla. Dosya yok, ağ askıda, ses düzeyi değişmeyen tarayıcı ve hızlı atlama durumları da denendi.
+- Belgeselin tamamı 1,5× hızda izlendi (altı parça, 3B kapalı, 1280 ve 390 px): 105 klibin 104'ü bu izlemede, biri (`bolum-kostantiniyye`) ayrı denemede baştan sona çaldı; konsol hatası yok. 3B açıkken ekran kartı olmayan makinede (~4,5 kare/sn) yalnız ağır sahnelere tek tek bakıldı.
+- `typecheck`, `lint` (0 hata), 735 birim testi, derleme ve `/tarih` uçtan uca testi (390 + 1440 px) geçti.
 
 ## Kredi
 Beş örnek, denemeler ve denetim dahil ~20.500 kredi harcandı. API, v4'te karakter başına yaklaşık yarım kredi düştü.
