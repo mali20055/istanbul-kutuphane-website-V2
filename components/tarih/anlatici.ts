@@ -129,10 +129,10 @@ export class Anlatici {
     }
   }
 
-  /** Klibin durumu: konum (ms), bitti mi, çalınamıyor mu. */
-  durum(url: string): { ms: number; bitti: boolean; bozuk: boolean } {
+  /** Klibin durumu: konum (ms), bitti mi, çalınamıyor mu (bozuk), uzun süredir ilerlemiyor mu (takildi). */
+  durum(url: string): { ms: number; bitti: boolean; bozuk: boolean; takildi: boolean } {
     const el = this.el;
-    if (!el || this.url !== url) return { ms: 0, bitti: false, bozuk: false };
+    if (!el || this.url !== url) return { ms: 0, bitti: false, bozuk: false, takildi: false };
     const hazir = this.yuklu === url;
     const ms = hazir ? el.currentTime * 1000 : 0;
     const bitti = hazir && el.ended;
@@ -140,8 +140,8 @@ export class Anlatici {
     if (ms !== this.sonKonum) {
       this.sonKonum = ms;
       this.sonIlerleme = now;
-    } else if (!bitti && now - this.sonIlerleme > SABIR) this.bozuk = true;
-    return { ms, bitti, bozuk: this.bozuk };
+    }
+    return { ms, bitti, bozuk: this.bozuk, takildi: now - this.sonIlerleme > SABIR };
   }
 
   /** Susar. Söz ortasında kesilirken tık sesi çıkmasın diye çok kısa söner. */

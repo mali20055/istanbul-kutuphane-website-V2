@@ -204,7 +204,8 @@ export function Film() {
       auto.current = true;
       want.current = n;
       setOnden(n);
-      gsap.to(window, {
+      const sure = Math.min(1.8, 0.9 + Math.abs(n - activeRef.current) * 0.3);
+      const kayma = gsap.to(window, {
         scrollTo: {
           y: top,
           autoKill: true,
@@ -215,7 +216,7 @@ export function Film() {
             if (modeRef.current === 'playing') setMode('paused');
           },
         },
-        duration: Math.min(1.8, 0.9 + Math.abs(n - activeRef.current) * 0.3),
+        duration: sure,
         ease: 'perde',
         onComplete: () => {
           auto.current = false;
@@ -224,6 +225,11 @@ export function Film() {
           setOnden(null);
         },
       });
+      // Kareler yarım saniyeden seyrekse GSAP her karede yalnız 33 ms ilerler, geçiş yarım dakikayı bulur ve
+      // belgesel sessizce bekler (K-86). Süresi çoktan dolduysa yerine otursun.
+      window.setTimeout(() => {
+        if (kayma.isActive()) kayma.progress(1);
+      }, sure * 1000 + 1500);
     },
     [items.length, reduced, targetTop],
   );
@@ -405,7 +411,6 @@ export function Film() {
     if (klip) void anlatici!.hazirla(klip.url);
     let konusuyor = false;
     let sozBitti = !klip || s.ms >= BAS_ES + klip.ms;
-    let raf = 0;
     let son = performance.now();
 
     // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kartı) baştan gösterilir; okuma
@@ -432,17 +437,18 @@ export function Film() {
       });
     };
 
-    const tik = (now: number) => {
+    const tik = () => {
+      const now = performance.now();
       const gecen = Math.min(1000, Math.max(0, now - son)) * speedRef.current;
       son = now;
       if (klip && anlatici && !sozBitti) {
         if (konusuyor) {
           const d = anlatici.durum(klip.url);
-          if (d.ms > 0) s.ms = Math.max(s.ms, BAS_ES + d.ms);
           if (d.bitti || d.bozuk) {
             sozBitti = true;
-            if (d.bitti) s.ms = Math.max(s.ms, BAS_ES + klip.ms);
-          }
+            if (d.bitti) s.ms = BAS_ES + klip.ms;
+          } else if (d.takildi) s.ms += gecen; // sessiz sürer; ses sonradan gelirse saat ona döner
+          else if (d.ms > 0) s.ms = BAS_ES + d.ms;
         } else {
           s.ms = s.ms < BAS_ES ? Math.min(BAS_ES, s.ms + gecen) : s.ms;
           if (s.ms >= BAS_ES) {
@@ -456,15 +462,15 @@ export function Film() {
       if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / toplam).toFixed(4)})`;
       if (!inildi && s.ms >= toplam * 0.45) in_();
       if (s.ms >= toplam) {
+        window.clearInterval(sayac);
         if (activeRef.current >= items.length - 1) setMode('manual');
         else goTo(activeRef.current + 1, 'smooth');
-        return;
       }
-      raf = requestAnimationFrame(tik);
     };
-    raf = requestAnimationFrame(tik);
+    // Kare döngüsü değil zamanlayıcı: 3B sahne ekran kartını yorup kareleri seyreltince söz gecikmesin
+    const sayac = window.setInterval(tik, 50);
     return () => {
-      cancelAnimationFrame(raf);
+      window.clearInterval(sayac);
       anlatici?.sus();
       musicRef.current?.setKonusma(false);
       if (tw?.isActive()) tw.kill();

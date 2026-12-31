@@ -8,7 +8,8 @@
 
 ## Nasıl çalışır
 - **Saat sestir.** Perdenin ilerleme çizgisi ve geçişi anlatıcının konumuna bağlıdır (`components/tarih/Film.tsx`). Ses ağ beklerse belgesel de bekler. Söz bitince kısa bir es verilir, sıradakine geçilir. Perde, sessiz okuma süresinden de kısa kalmaz; kutular okunabilir.
-- Ses 8 saniye ilerlemezse ya da dosya yoksa belgesel sessiz sürer.
+- Dosya yoksa ya da ses 8 saniye ilerlemezse belgesel sessiz sürer; ses sonradan gelirse saat ona döner.
+- Saat kare döngüsüne bağlı değil (50 ms zamanlayıcı): ağır 3B sahne kareleri seyreltince söz gecikmez. Sahneler arası kaydırma süresinde bitmezse yerine oturtulur (çok yavaş çizimde geçiş 26 sn yerine ~5 sn).
 - Duraklat, devam ve hız (0,75–1,5×) kaldığı yerden sürer. Elle gezerken anlatıcı susar.
 - **Müzik** konuşurken geri çekilir (0,8 → 0,16), aralarda biraz yükselir (0,32). iPhone'da ses düzeyi koddan değişmez; orada 14 dB kısık kaydedilmiş dosya çalar (`fon-muzigi-kisik.m4a`).
 - Düğme: oynatma çubuğundaki mikrofon ya da **S**. Tercih saklanır; Veri Tasarrufu açıksa kapalı başlar. Dar telefonda hız seçimi bölüm listesine taşındı.
