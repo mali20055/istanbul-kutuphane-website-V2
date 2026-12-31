@@ -3,7 +3,7 @@
 “İzle” deyince `/tarih` belgeselinin metinleri okunur. Ses: ElevenLabs, **Mustafa Silici** (kullanıcı beş örnek arasından seçti), model `eleven_v4`.
 
 ## Ne okunur
-- Perdelerin asıl metni, alıntılar, bölümün sırası ve adı: 105 klip, 36,8 dakika.
+- Perdelerin asıl metni, alıntılar, bölümün sırası ve adı: 119 klip, 44 dakika.
 - “Biliyor muydunuz?” kutuları, notlar, künyeler ve kapanış haritası okunmaz; ekranda kalır.
 
 ## Nasıl çalışır
@@ -13,7 +13,7 @@
 - Duraklat, devam ve hız (0,75–1,5×) kaldığı yerden sürer. Elle gezerken anlatıcı susar.
 - **Müzik** konuşurken geri çekilir (0,8 → 0,16), aralarda biraz yükselir (0,32). iPhone'da ses düzeyi koddan değişmez; orada 14 dB kısık kaydedilmiş dosya çalar (`fon-muzigi-kisik.m4a`).
 - Düğme: oynatma çubuğundaki mikrofon ya da **S**. Tercih saklanır; Veri Tasarrufu açıksa kapalı başlar. Dar telefonda hız seçimi bölüm listesine taşındı.
-- Sıradaki klip önceden iner. Klipler ~250 KB; toplam 26 MB, izledikçe iner.
+- Sıradaki klip önceden iner. Klipler ~250 KB; toplam ~31 MB, izledikçe iner.
 
 ## Metin değişirse
 Ses, okunan metnin özetini taşır. Metin sonradan değişirse eski ses **çalınmaz**, o perde sessiz geçer. Yenilemek için:
@@ -24,6 +24,7 @@ npm run scripts:anlatim -- --uret    # yalnız eksikleri üretir
 ```
 
 Yeni canlı sahne eklenince ya da `film.ts` metni değişince bu iki adım yeter. Sayılar, Roma rakamları ve yabancı adlar `scripts/tarih/anlatim/okunus.mjs`'de okunduğu gibi yazılır; yeni bir ad yanlış okunuyorsa oradaki `AD` listesine eklenir.
+Harcama sınırı: `-- --uret --en-cok 5000`. Hesabın sayacı dakikalarca geriden geldiği için sınırı betik kendi toplar.
 Beğenilmeyen tek perde: `-- --uret --yeni --yalniz <id>`.
 
 Anahtar yerelde `.env.local` → `ELEVENLABS_API_KEY`; bulut oturumunda ortamın ağ sırrı olarak kayıtlı. Siteye ve git'e girmez, sayfa ElevenLabs'e hiç bağlanmaz.
@@ -37,6 +38,8 @@ Anahtar yerelde `.env.local` → `ELEVENLABS_API_KEY`; bulut oturumunda ortamın
 
 ## Kredi
 Beş örnek, denemeler ve denetim dahil ~20.500 kredi harcandı. API, v4'te karakter başına yaklaşık yarım kredi düştü.
+
+Canlı sahnelerle gelen 16 an (14 yeni, metni değişen `son-saldiri` ve `rasathane`) sonradan üretildi: 3.400 kredi, hepsi ilk denemede. Yazıya çevrilince eksik ya da fazla cümle yok; ses yüksekliği ve duraklar eskilerle aynı aralıkta.
 
 ## Bilinenler
 - Gerçek iPhone ve Android'de **denenmedi**; Chromium'da telefon boyunda ve iPhone'un ses kısıtı taklit edilerek denendi.

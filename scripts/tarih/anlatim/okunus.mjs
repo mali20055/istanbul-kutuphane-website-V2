@@ -56,6 +56,7 @@ const AD = {
   Philippos: 'Filippos', Orthosia: 'Ortosia', 'Io’ya': 'İo’ya', Licinius: 'Lisinyus', Caracalla: 'Karakalla', 'Cassius Dio': 'Kasyus Dio', 'Septimius Severus': 'Septimyus Severus', 'Pescennius Niger': 'Pesenyus Niger',
   Sphrantzes: 'Sfrancis', Clavijo: 'Klaviho', Escomboli: 'Eskomboli', Skholarios: 'Skolaryos', Mikhail: 'Mihail', 'San Marco': 'San Marko', 'Enrico Dandolo': 'Enriko Dandolo',
   'Giovanni Giustiniani': 'Covanni Custinyani', 'Johannes Grant': 'Yohannes Grant', 'Novo Brdo': 'Novo Bırdo', 'da Vinci': 'da Vinçi', 'De Amicis': 'de Amiçis', 'Melchior Lorichs': 'Melkiyor Loriks', 'Tycho Brahe': 'Tiko Brahe',
+  Cremonalı: 'Kremonalı', Khora: 'Hora', Metokhites: 'Metohites', 'Florence Nightingale': 'Florens Naytingeyl', Nightingale: 'Naytingeyl', 'August Jasmund': 'Ogust Yasmund', 'Orient Express': 'Oryent Ekspres',
   Battûta: 'Battuta', 'Qusṭanṭīniyya': 'Kustantiniyya', Mikligarðr: 'Mikligard', historíē: 'historie', Deesis: 'Deisis', Levnî: 'Levni',
 };
 

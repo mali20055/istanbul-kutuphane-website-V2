@@ -4,6 +4,7 @@
 //   npm run scripts:anlatim -- --uret            eksikleri üretir (kredi harcar)
 //   npm run scripts:anlatim -- --uret --yalniz tunel,nika    yalnız bu perdeler
 //   npm run scripts:anlatim -- --uret --yeni --yalniz tunel  sesi beğenilmeyen perdeyi baştan üretir
+//   npm run scripts:anlatim -- --uret --en-cok 5000         yeniden denemeler ve denetim dahil bu krediyi aşmaz
 //   npm run scripts:anlatim -- --isle            kredi harcamadan, saklanan ham seslerden dosyaları yeniden hazırlar
 //
 // Anahtar: ELEVENLABS_API_KEY ortam değişkeni (.env.local). Bulut oturumunda anahtarı ağ vekili ekler, değişken gerekmez.
@@ -33,6 +34,23 @@ const HAM = join(KOK, '.data/anlatim');
 const arg = process.argv.slice(2);
 const var_ = (a) => arg.includes(a);
 const yalniz = arg.includes('--yalniz') ? new Set(arg[arg.indexOf('--yalniz') + 1].split(',')) : null;
+
+/** Kredi sınırı. Hesabın sayacı dakikalarca geriden geldiği için gönderilen her istek burada da toplanır; büyüğü sayılır.
+ *  v4 karakter başına ~0,45 kredi düşüyor; 0,6 yazıya çevirme denetimini de karşılar. */
+const SINIR = var_('--en-cok') ? +arg[arg.indexOf('--en-cok') + 1] : Infinity;
+if (Number.isNaN(SINIR)) throw new Error('--en-cok bir sayı ister');
+const kullanim = async () => JSON.parse(await istek('/user/subscription', [])).character_count;
+let ilkKullanim = 0;
+let gonderilen = 0;
+async function harca(karakter, is) {
+  const k = karakter * 0.6;
+  gonderilen += k; // beklemeden önce: aynı anda çalışan işçiler birbirini saysın
+  if (SINIR < Infinity && Math.max(gonderilen, (await kullanim()) - ilkKullanim + k) > SINIR) {
+    gonderilen -= k;
+    throw new Error(`kredi sınırı ${SINIR}`);
+  }
+  return is();
+}
 
 /** Belgeselin sırasıyla okunacak perdeler. */
 function perdeler() {
@@ -140,6 +158,7 @@ async function main() {
     const satirlar = Object.entries(sirali).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
     writeFileSync(DIZIN, `{"ses":${JSON.stringify(SES.ad)},"model":${JSON.stringify(MODEL)},"klipler":{\n${satirlar.join(',\n')}\n}}\n`);
   };
+  if (var_('--uret')) ilkKullanim = await kullanim();
   const kuyruk = [...isler];
   const kusurlu = [];
   const isci = async () => {
@@ -151,11 +170,18 @@ async function main() {
           for (let d = 0; d < 3; d++) {
             const gecici = `${ham}.${d}.mp3`;
             const seed = var_('--yeni') ? Math.floor(Math.random() * 2 ** 31) : 1453 + d;
-            await istek(
+            const uret = () => istek(
               `/text-to-speech/${SES.id}?output_format=mp3_44100_192`,
               ['-H', 'Content-Type: application/json', '-d', JSON.stringify({ text: `${YON} ${p.soz}`, model_id: MODEL, language_code: 'tr', seed, voice_settings: AYAR })],
               gecici,
             );
+            try {
+              await harca(p.soz.length + YON.length + 1, uret);
+            } catch (e) {
+              if (!iyi) throw e;
+              console.log(`${p.id}: yeniden denenmedi (${e.message})`); // eldeki en iyi ses kalır
+              break;
+            }
             const s = await dinle(gecici, p.soz);
             if (!iyi || s.puan < iyi.s.puan) iyi = { s, gecici };
             if (s.puan <= 0.025) break;
@@ -185,6 +211,7 @@ async function main() {
   for (const f of readdirSync(CIKTI)) if (f.endsWith('.mp3') && !kalan.has(f)) rmSync(join(CIKTI, f));
   kaydet();
   const dk = Object.values(klipler).reduce((a, k) => a + k.ms, 0) / 60_000;
+  if (var_('--uret')) console.log(`Tahminî harcama: en çok ${Math.round(gonderilen)} kredi.`);
   console.log(`Bitti: ${Object.keys(klipler).length} klip, ${dk.toFixed(1)} dakika. Dinlenmesi iyi olur: ${kusurlu.join(', ') || 'yok'}`);
 }
 await main();

@@ -99,8 +99,7 @@ yönleri, işgal bölgeleri, köprüler, kapanış haritası). Bunların arkası
 
 - 41 sahne, 51 an hazır; hepsinin son ışığı pişti, geniş ve dar posterlerine tek tek bakıldı.
 - “İçeri gir” ve çıkış masaüstünde, telefonda ve hareket azaltmada denendi.
-- **Anlatım sesi olmayan 16 an** (K-86'dan sonra gelen ya da metni değişenler) “İzle”de sessiz geçer; `npm run scripts:anlatim`
-  listeyi verir, `-- --uret` kredi harcar.
+- Yeni ve metni değişen 16 anın anlatım sesi üretildi (`tarih-anlatim-sesi.md`); belgeselde sessiz an kalmadı.
 - **Yapılmadı:** gerçek ekran kartında ve gerçek telefonda hız denemesi.
 - **Bilinen küçük eksikler:** Vaka-i Hayriye ana karesi 264 çizim çağrısı (hedef 250); Konstantin Forumu 1,6 milyon üçgen
   (hedef 1,2); Hafif kalitede yaprak kenarı yumuşatması yok; bazı bol giysilerde kol kalkınca küçük kıvrım kalıyor.
