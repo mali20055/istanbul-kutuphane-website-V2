@@ -11,6 +11,7 @@ Belgesel sayfasının (`app/(app)/tarih`) bütün görsel varlıkları bu klasö
 | `public/tarih/harita/*.avif, *.webp`, `public/tarih/harita/t/` | `harita/glo30.py` → `harita/colorize.py` → `harita/tiles.py` → `harita/tiles.mjs` | Copernicus DEM GLO-30 (AWS Open Data, ücretsiz lisans, atıf gerekir; K-40). K-40'tan önce Mapzen Terrarium (`harita/mosaic.py`) |
 | `public/tarih/img/*` + `lib/tarih/images.ts` | `images.mjs` | `images.src.json`: Wikimedia Commons dosyaları, künye ve lisanslarıyla |
 | `public/tarih/ses/*` | elle (ffmpeg, aşağıda) | Beş parça (K-41): dördü kullanıcının verdiği kayıtlar (kayıt sahibinin izniyle), *Anadolu Kavağı* Turku, CC BY 4.0. K-41'den önce *Hüseynî Saz Semâîsi* (kamu malı taş plak) |
+| `public/tarih/ses/anlatim/*`, `lib/tarih/anlatim.json` | `npm run scripts:anlatim -- --uret` (`scripts/tarih/anlatim/`) | Sesli anlatım (K-86): ElevenLabs, Mustafa Silici sesi. Ayrıntı `docs/raporlar/tarih-anlatim-sesi.md` |
 | `lib/tarih/siluet.ts` | `siluet.py` | Terrarium yükseltisinden Salacak’tan bakış profili; yapı ölçüleri araştırma §24 (K-40'ta değişmedi) |
 | `public/tarih/video/*` | `video/prep.py` → `video/render.cjs` (+ `scene.html`), `video/lorichs.py` → `encode.mjs` | aynı yükselti verisi ve harita dokusu; Lorichs 1559 panoraması (Commons, kamu malı) |
 
@@ -163,6 +164,7 @@ ffmpeg -i katibim.mp3 -i anadolu_kavagi.ogg -i nihavent_long.mp3 -i beyoglunda_g
   -c:a pcm_s16le mix.wav        # sonuç: −20,0 LUFS, tepe −6 dBFS
 ffmpeg -i mix.wav -c:a libopus -b:a 48k public/tarih/ses/fon-muzigi.webm                  # 7,3 MB
 ffmpeg -i mix.wav -c:a aac -b:a 64k -movflags +faststart public/tarih/ses/fon-muzigi.m4a  # 8,8 MB (Safari)
+ffmpeg -i mix.wav -af volume=-14dB -c:a aac -b:a 64k -movflags +faststart public/tarih/ses/fon-muzigi-kisik.m4a  # iPhone, anlatım açıkken (K-86)
 ```
 
 Sayfada düz `<audio loop>` (`components/tarih/music.ts`): İzle ile yükselerek girer, duraklatınca söner; M tuşu.

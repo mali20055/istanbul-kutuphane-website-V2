@@ -86,15 +86,20 @@ test('noindex ve güvenlik başlıkları', async ({ request }) => {
 
 test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', async ({ page }, testInfo) => {
   const errors = collectErrors(page);
-  // Fon müziği (K-38): çalan ses öğesini yakala
+  // Fon müziği (K-38, döngüde) ve anlatıcı (K-86): çalan ses öğelerini yakala
   await page.addInitScript(() => {
-    const w = window as unknown as { __audio?: HTMLAudioElement };
+    const w = window as unknown as { __audio?: HTMLAudioElement; __soz?: HTMLAudioElement };
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
-      if (this instanceof HTMLAudioElement) w.__audio = this;
+      if (this instanceof HTMLAudioElement) w[this.loop ? '__audio' : '__soz'] = this;
       return play.call(this);
     };
   });
+  const soz = () =>
+    page.evaluate(() => {
+      const a = (window as unknown as { __soz?: HTMLAudioElement }).__soz;
+      return a ? { caliyor: !a.paused && a.currentTime > 0.3 && a.duration > 2 } : null;
+    });
   const audio = () =>
     page.evaluate(() => {
       const a = (window as unknown as { __audio?: HTMLAudioElement }).__audio;
@@ -116,8 +121,17 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
   await expect(bar.getByRole('button', { name: 'Duraklat (boşluk)' })).toBeVisible();
   // İzlerken müzik döngüde çalar, duraklatınca durur
   await expect.poll(audio, { timeout: 10_000 }).toMatchObject({ paused: false, loop: true, src: expect.stringContaining('fon-muzigi') });
+  // Anlatıcı perdenin metnini okur; duraklatınca susar
+  await expect.poll(soz, { timeout: 15_000 }).toEqual({ caliyor: true });
   await page.keyboard.press('Space');
   await expect(bar.getByRole('button', { name: 'İzle (boşluk)' })).toContainText('Devam');
+  await expect.poll(soz, { timeout: 5_000 }).toEqual({ caliyor: false });
+  const anlatim = bar.getByRole('button', { name: 'Sesli anlatım (S)' });
+  await expect(anlatim).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('s');
+  await expect(anlatim).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => localStorage.getItem('tarih-anlatim'))).toBe('0');
+  await page.keyboard.press('s');
   await expect.poll(audio, { timeout: 5_000 }).toMatchObject({ paused: true });
   // Müzik düğmesi: kapatılınca tercih saklanır
   const music = bar.getByRole('button', { name: 'Fon müziği (M)' });

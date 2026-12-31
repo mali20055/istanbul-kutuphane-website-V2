@@ -3,7 +3,7 @@
 import { memo, type RefObject } from 'react';
 import { LazyMotion } from 'motion/react';
 import * as m from 'motion/react-m';
-import { ListOrdered, Maximize2, Minimize2, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { ListOrdered, Maximize2, MicVocal, Minimize2, Music, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
 import { CHAPTERS } from '@/lib/tarih/film';
 import type { Item } from '@/lib/tarih/timeline';
 import { ResponsiveDialog } from '@/components/ui/Dialog';
@@ -79,8 +79,8 @@ interface CtlProps {
   speed: number;
   sinema: boolean;
   hidden: boolean;
-  dwellMs: number;
-  barKey: string;
+  /** Perdenin ilerleme çizgisi: Film her karede doğrudan yazar (belgeselin saati sese bağlı) */
+  barRef: RefObject<HTMLElement | null>;
   ci: number;
   onToggle: () => void;
   onPrev: () => void;
@@ -90,9 +90,11 @@ interface CtlProps {
   onChapters: () => void;
   music: boolean;
   onMusic: () => void;
+  anlatim: boolean;
+  onAnlatim: () => void;
 }
 
-export const Controls = memo(function Controls(p: CtlProps) {
+export const Controls = memo(function Controls({ barRef, ...p }: CtlProps) {
   const playing = p.mode === 'playing';
   const ch = p.ci >= 0 && p.ci < CHAPTERS.length ? CHAPTERS[p.ci] : null;
   return (
@@ -103,7 +105,7 @@ export const Controls = memo(function Controls(p: CtlProps) {
           <span className="font-caps text-[12px] font-bold tracking-[.1em]">{ch ? ch.num : '·'}</span>
         </span>
       </button>
-      <button type="button" onClick={p.onPrev} aria-label="Önceki sahne (←)">
+      <button type="button" onClick={p.onPrev} aria-label="Önceki sahne (←)" className="geri">
         <SkipBack className="h-5 w-5" aria-hidden />
       </button>
       <button type="button" onClick={p.onToggle} className="play" aria-label={playing ? 'Duraklat (boşluk)' : 'İzle (boşluk)'}>
@@ -111,7 +113,7 @@ export const Controls = memo(function Controls(p: CtlProps) {
         <span>{playing ? 'Duraklat' : p.mode === 'paused' ? 'Devam' : 'İzle'}</span>
         {p.mode !== 'manual' ? (
           <span className="bar" aria-hidden>
-            <i key={p.barKey} style={{ animationDuration: `${p.dwellMs}ms`, animationPlayState: playing ? 'running' : 'paused' }} />
+            <i ref={barRef} />
           </span>
         ) : null}
       </button>
@@ -127,8 +129,11 @@ export const Controls = memo(function Controls(p: CtlProps) {
       >
         {sp(p.speed)}
       </button>
-      <button type="button" onClick={p.onMusic} aria-label="Fon müziği (M)" aria-pressed={p.music}>
-        {p.music ? <Volume2 className="h-5 w-5" aria-hidden /> : <VolumeX className="h-5 w-5" aria-hidden />}
+      <button type="button" onClick={p.onAnlatim} aria-label="Sesli anlatım (S)" aria-pressed={p.anlatim} className="ses">
+        <MicVocal className="h-5 w-5" aria-hidden />
+      </button>
+      <button type="button" onClick={p.onMusic} aria-label="Fon müziği (M)" aria-pressed={p.music} className="ses">
+        <Music className="h-5 w-5" aria-hidden />
       </button>
       <button type="button" onClick={p.onSinema} aria-label={p.sinema ? 'Tam ekrandan çık (Esc)' : 'Tam ekran (F)'} aria-pressed={p.sinema}>
         {p.sinema ? <Minimize2 className="h-5 w-5" aria-hidden /> : <Maximize2 className="h-5 w-5" aria-hidden />}
@@ -137,9 +142,34 @@ export const Controls = memo(function Controls(p: CtlProps) {
   );
 });
 
-export function ChapterSheet({ open, onOpenChange, ci, starts, onJump }: { open: boolean; onOpenChange: (b: boolean) => void; ci: number; starts: number[]; onJump: (i: number) => void }) {
+interface SheetProps {
+  open: boolean;
+  onOpenChange: (b: boolean) => void;
+  ci: number;
+  starts: number[];
+  onJump: (i: number) => void;
+  speed: number;
+  onSpeed: (n: number) => void;
+}
+
+export function ChapterSheet({ open, onOpenChange, ci, starts, onJump, speed, onSpeed }: SheetProps) {
   return (
     <ResponsiveDialog open={open} onOpenChange={onOpenChange} title="Bölümler" tall>
+      {/* Dar telefonda oynatma çubuğuna hız düğmesi sığmaz; hız buradan seçilir (film.css ile aynı sınır) */}
+      <div className="mb-3 flex items-center gap-2 min-[420px]:hidden" role="group" aria-label="İzleme hızı">
+        <span className="mr-auto font-sans text-[14px] text-muted">Hız</span>
+        {SPEEDS.map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={n === speed}
+            onClick={() => onSpeed(n)}
+            className="tabular h-11 min-w-[52px] rounded-full border border-line font-sans text-[14px] font-medium text-ink aria-pressed:border-gold aria-pressed:bg-card aria-pressed:text-gold"
+          >
+            {sp(n)}
+          </button>
+        ))}
+      </div>
       <ol className="-mx-2 pb-2">
         {CHAPTERS.map((ch, c) => (
           <li key={ch.id}>

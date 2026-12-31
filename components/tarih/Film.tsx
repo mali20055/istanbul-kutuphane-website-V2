@@ -1,18 +1,21 @@
 'use client';
 // Belgesel sayfası: sahne (arkada, sabit) + perdeler (akışta) + seyir araçları.
 // Etkin perde tek bir IntersectionObserver ile belirlenir (ekranın %55'indeki çizgiyi kesen perde); "İzle" kipinde sayfa kendi kendine perde perde ilerler.
-// Klavye: boşluk oynat/duraklat, ← → (↑ ↓) önceki/sonraki, F tam ekran, M müzik, Esc çıkış. Telefonda yana kaydırma da sahne değiştirir.
+// Sesli anlatım (K-86, anlatici.ts): izlerken her perdenin metni okunur; perdenin saati sesin konumudur, ses bitince sıradakine geçilir.
+// Klavye: boşluk oynat/duraklat, ← → (↑ ↓) önceki/sonraki, F tam ekran, S anlatım, M müzik, Esc çıkış. Telefonda yana kaydırma da sahne değiştirir.
 // Fon müziği (music.ts) izlerken çalar; durdurulunca kısılır. Elle gezerken de düğmeyle açılabilir.
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { CHAPTERS } from '@/lib/tarih/film';
-import { buildItems, dwell, totalMinutes } from '@/lib/tarih/timeline';
+import { buildItems } from '@/lib/tarih/timeline';
+import { BAS_ES, filmDakikasi, klipOf, perdeSuresi } from '@/lib/tarih/anlatim';
 import { useReducedMotion } from '@/lib/motion';
 import { Observer, gsap, setupGsap } from './gsap';
 import { measure, type Rects } from './rects';
 import { OpeningBackdrop, Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
+import { Anlatici, readAnlatimPref, writeAnlatimPref } from './anlatici';
 import { FilmMusic, readMusicPref, writeMusicPref } from './music';
 import { IceriGir } from './sahne/IceriGir';
 import { sahneDurum, useSahneDurum } from './sahne/durum';
@@ -28,7 +31,6 @@ export function Film() {
   const items = useMemo(() => buildItems(), []);
   const starts = useMemo(() => chapterStarts(items), [items]);
   const closing = useMemo(() => items.findIndex((it) => it.id === 'adlar'), [items]);
-  const minutes = useMemo(() => totalMinutes(items), [items]);
   // Bölüm bölüm gruplar. Sunucu ve ilk kare yalnız açılışı ve ilk bölümü çizer; kalan perdeler hemen ardından
   // bölünebilir bir geçişle (startTransition) gelir: 125 perde tek uzun görevde canlanıp ilk animasyonları
   // takılatmaz, sayfanın ilk HTML'i de küçük kalır (K-39). Bağlantıyla gelindiyse goTo önce hepsini çizer.
@@ -62,10 +64,13 @@ export function Film() {
   const [saveData, setSaveData] = useState(false);
   const { gez } = useSahneDurum();
   const [musicOn, setMusicOn] = useState(false);
+  const [anlatimOn, setAnlatimOn] = useState(true); // sunucudaki süre de sesli süredir
+  const minutes = useMemo(() => filmDakikasi(items, anlatimOn), [items, anlatimOn]);
   useEffect(() => {
     /* eslint-disable react-hooks/set-state-in-effect -- tarayıcı ayarları ilk çizimden sonra okunur */
     setSaveData(!!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
     setMusicOn(readMusicPref());
+    setAnlatimOn(readAnlatimPref());
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   const [musicForced, setMusicForced] = useState(false); // izlemeden, düğmeyle açıldı
@@ -86,6 +91,9 @@ export function Film() {
   const holdTimer = useRef(0);
   const lastToggle = useRef(0); // son tam ekran / sinema geçişi
   const musicRef = useRef<FilmMusic | null>(null);
+  const anlaticiRef = useRef<Anlatici | null>(null);
+  const dwellBar = useRef<HTMLElement>(null);
+  const speedRef = useRef(1);
 
   useEffect(() => {
     activeRef.current = active;
@@ -376,51 +384,92 @@ export function Film() {
     return () => window.clearTimeout(t);
   }, [ci]);
 
-  // İzle kipi: perdede bekle, sonra bir sonrakine geç
-  const dwellMs = Math.round(dwell(items[active]) / speed);
-  // Duraklat → Devam: süre baştan başlamasın, çubuk nerede kaldıysa oradan sürsün (ikisi birlikte biter)
-  const spent = useRef({ key: '', ms: 0 });
   useEffect(() => {
-    const key = `${active}-${dwellMs}`;
-    if (mode === 'manual' || spent.current.key !== key) spent.current = { key, ms: 0 };
+    speedRef.current = speed;
+    anlaticiRef.current?.setHiz(speed);
+  }, [speed]);
+
+  // İzle kipi: perdede bekle, sonra bir sonrakine geç. Tek saat: sesli perdede anlatıcının konumu (ses ağ beklerse
+  // saat de bekler), sessiz perdede geçen süre. Duraklat → Devam ve hız değişimi kaldığı yerden sürer.
+  const saat = useRef({ at: -1, ms: 0 });
+  useEffect(() => {
+    if (mode === 'manual' || saat.current.at !== active) saat.current = { at: active, ms: 0 };
     if (mode !== 'playing') return;
-    const t0 = performance.now();
-    const done = spent.current.ms;
-    const t = window.setTimeout(() => {
-      if (activeRef.current >= items.length - 1) setMode('manual');
-      else goTo(activeRef.current + 1, 'smooth');
-    }, Math.max(0, dwellMs - done));
+    const s = saat.current;
+    const item = items[active]!;
+    const klip = anlatimOn ? klipOf(item) : null;
+    const toplam = perdeSuresi(item, !!klip);
+    const anlatici = klip ? (anlaticiRef.current ??= new Anlatici()) : null;
+    const sonraki = items[active + 1];
+    const sonrakiKlip = anlatimOn && sonraki ? klipOf(sonraki) : null;
+    if (klip) void anlatici!.hazirla(klip.url);
+    let konusuyor = false;
+    let sozBitti = !klip || s.ms >= BAS_ES + klip.ms;
+    let raf = 0;
+    let son = performance.now();
+
     // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kartı) baştan gösterilir; okuma
     // süresinin ortasına doğru kalan kısmına yavaşça inilir, yoksa kart izleme boyunca çubuğun altında kalırdı.
-    const el = secs.current[active];
-    const extra = el && items[active]?.kind === 'beat' ? el.offsetHeight - window.innerHeight : 0;
-    let down = 0;
+    let inildi = s.ms >= toplam * 0.45;
     let tw: gsap.core.Tween | undefined;
-    if (extra > 4 && done < dwellMs * 0.45) {
-      down = window.setTimeout(() => {
-        if (want.current !== null) return; // hâlâ bu perdeye kayılıyor
-        const y = el!.getBoundingClientRect().top + window.scrollY + extra;
-        if (reduced) {
-          window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
-          return;
+    const in_ = () => {
+      inildi = true;
+      const el = secs.current[active];
+      const extra = el && item.kind === 'beat' ? el.offsetHeight - window.innerHeight : 0;
+      if (extra <= 4 || want.current !== null) return; // sığıyor ya da hâlâ bu perdeye kayılıyor
+      const y = el!.getBoundingClientRect().top + window.scrollY + extra;
+      if (reduced) {
+        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+        return;
+      }
+      auto.current = true;
+      tw = gsap.to(window, {
+        scrollTo: { y, autoKill: true },
+        duration: Math.min(5, Math.max(2.2, extra / 70)),
+        ease: 'sine.inOut',
+        onComplete: () => void (auto.current = false),
+        onInterrupt: () => void (auto.current = false),
+      });
+    };
+
+    const tik = (now: number) => {
+      const gecen = Math.min(1000, Math.max(0, now - son)) * speedRef.current;
+      son = now;
+      if (klip && anlatici && !sozBitti) {
+        if (konusuyor) {
+          const d = anlatici.durum(klip.url);
+          if (d.ms > 0) s.ms = Math.max(s.ms, BAS_ES + d.ms);
+          if (d.bitti || d.bozuk) {
+            sozBitti = true;
+            if (d.bitti) s.ms = Math.max(s.ms, BAS_ES + klip.ms);
+          }
+        } else {
+          s.ms = s.ms < BAS_ES ? Math.min(BAS_ES, s.ms + gecen) : s.ms;
+          if (s.ms >= BAS_ES) {
+            konusuyor = true;
+            anlatici.cal(klip.url, s.ms - BAS_ES, speedRef.current);
+            if (sonrakiKlip) void anlatici.hazirla(sonrakiKlip.url);
+          }
         }
-        auto.current = true;
-        tw = gsap.to(window, {
-          scrollTo: { y, autoKill: true },
-          duration: Math.min(5, Math.max(2.2, extra / 70)),
-          ease: 'sine.inOut',
-          onComplete: () => void (auto.current = false),
-          onInterrupt: () => void (auto.current = false),
-        });
-      }, dwellMs * 0.45 - done);
-    }
+      } else s.ms += gecen;
+      musicRef.current?.setKonusma(konusuyor && !sozBitti);
+      if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / toplam).toFixed(4)})`;
+      if (!inildi && s.ms >= toplam * 0.45) in_();
+      if (s.ms >= toplam) {
+        if (activeRef.current >= items.length - 1) setMode('manual');
+        else goTo(activeRef.current + 1, 'smooth');
+        return;
+      }
+      raf = requestAnimationFrame(tik);
+    };
+    raf = requestAnimationFrame(tik);
     return () => {
-      if (spent.current.key === key) spent.current.ms += performance.now() - t0;
-      window.clearTimeout(t);
-      window.clearTimeout(down);
+      cancelAnimationFrame(raf);
+      anlatici?.sus();
+      musicRef.current?.setKonusma(false);
       if (tw?.isActive()) tw.kill();
     };
-  }, [mode, active, dwellMs, goTo, items, reduced]);
+  }, [mode, active, anlatimOn, goTo, items, reduced]);
 
   // Sahnenin içine girilince belgesel bekler, müzik kısılır (sahnenin kendi sesi duyulsun)
   const [oncekiGez, setOncekiGez] = useState(gez);
@@ -450,20 +499,39 @@ export function Film() {
 
   // Fon müziği: Safari sesi ancak bir dokunuşun içinde başlatır, bu yüzden oynatmayı başlatan olaylarda hazırlanır.
   const primeMusic = useCallback(() => {
-    if (musicOn) (musicRef.current ??= new FilmMusic()).prime();
-  }, [musicOn]);
+    if (musicOn) {
+      const m = (musicRef.current ??= new FilmMusic());
+      m.setAnlatim(anlatimOn);
+      m.prime();
+    }
+    if (anlatimOn) (anlaticiRef.current ??= new Anlatici()).prime();
+  }, [musicOn, anlatimOn]);
   const musicAudible = musicOn && (mode === 'playing' || musicForced);
+  // Elle gezerken müzik tek başına çalar; izlerken anlatımın altında kalır
+  const musicAltta = anlatimOn && mode === 'playing';
   useEffect(() => {
-    if (musicAudible) (musicRef.current ??= new FilmMusic()).set(true);
-    else musicRef.current?.set(false);
-  }, [musicAudible]);
-  useEffect(() => () => musicRef.current?.dispose(), []);
+    if (musicAudible) {
+      const m = (musicRef.current ??= new FilmMusic());
+      m.setAnlatim(musicAltta);
+      m.set(true);
+    } else musicRef.current?.set(false);
+  }, [musicAudible, musicAltta]);
+  useEffect(
+    () => () => {
+      musicRef.current?.dispose();
+      anlaticiRef.current?.dispose();
+      musicRef.current = null;
+      anlaticiRef.current = null;
+    },
+    [],
+  );
   // Sekme arka plana geçince belgesel duraklar (müzik başka sekmede çalmaya devam etmesin)
   useEffect(() => {
     const onVis = () => {
       if (document.hidden) {
         // Sesi hemen kes: React'in yeniden çizimini beklemeden (telefon kilitlenince de)
         musicRef.current?.set(false);
+        anlaticiRef.current?.sus(true);
         setMusicForced(false);
         if (modeRef.current === 'playing') setMode('paused');
       }
@@ -478,6 +546,15 @@ export function Film() {
     setMusicForced(on && modeRef.current !== 'playing');
     if (on) (musicRef.current ??= new FilmMusic()).prime();
   }, [musicOn]);
+
+  const toggleAnlatim = useCallback(() => {
+    const on = !anlatimOn;
+    setAnlatimOn(on);
+    writeAnlatimPref(on);
+    if (!on) return;
+    saat.current.at = -1; // perdenin ortasında açılırsa cümle ortasından değil, baştan okunur
+    (anlaticiRef.current ??= new Anlatici()).prime();
+  }, [anlatimOn]);
 
   const togglePlay = useCallback(() => {
     const m = modeRef.current;
@@ -560,6 +637,12 @@ export function Film() {
           e.preventDefault();
           toggleMusic();
           break;
+        case 's':
+        case 'S':
+          if (afterG) return;
+          e.preventDefault();
+          toggleAnlatim();
+          break;
         case 'Escape':
           if (sinema) exitSinema();
           else if (modeRef.current === 'playing') setMode('paused');
@@ -576,7 +659,7 @@ export function Film() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goTo, step, togglePlay, toggleSinema, toggleMusic, exitSinema, sinema, items.length]);
+  }, [goTo, step, togglePlay, toggleSinema, toggleMusic, toggleAnlatim, exitSinema, sinema, items.length]);
 
   // Okuma harfi önceden yüklenmez; açılış çizildikten sonra boşta indirilir
   useEffect(() => {
@@ -691,7 +774,7 @@ export function Film() {
   const flow = useMemo(
     () =>
       (allSecs ? groups : groups.slice(0, 2)).flatMap((g) =>
-        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} minutes={minutes} />),
+        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} minutes={i ? 0 : minutes} />),
       ),
     [allSecs, groups, items, refs, onPlay, onJump, onIceri, minutes],
   );
@@ -715,8 +798,7 @@ export function Film() {
         speed={speed}
         sinema={sinema}
         hidden={hideChrome || (active === 0 && mode === 'manual')}
-        dwellMs={dwellMs}
-        barKey={`${active}-${speed}`}
+        barRef={dwellBar}
         ci={ci}
         onToggle={togglePlay}
         onPrev={() => step(-1)}
@@ -725,9 +807,11 @@ export function Film() {
         onSinema={toggleSinema}
         music={musicOn}
         onMusic={toggleMusic}
+        anlatim={anlatimOn}
+        onAnlatim={toggleAnlatim}
         onChapters={() => setSheet(true)}
       />
-      <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} />
+      <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} speed={speed} onSpeed={setSpeed} />
       <IceriGir />
       <p className="sr-only" aria-live="polite">
         {mode === 'playing' ? 'Sunum oynatılıyor' : mode === 'paused' ? 'Sunum duraklatıldı' : ''}

@@ -731,17 +731,30 @@
   transition: background 0.15s, color 0.15s, transform 0.12s;
 }
 .film-ctl button:active { transform: scale(0.94); }
-/* Dar telefonda çubuk sığsın: oynat düğmesi yalnız simge (adı aria-label'da), ayraç yok; çok darda hız da yok */
+/* Kapalı ses düğmesi: simgenin üstünde ince bir çizgi */
+.film-ctl .ses[aria-pressed='false'] { color: var(--f-muted); }
+.film-ctl .ses[aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 0 0 2px rgb(16 10 6 / 0.88);
+  transform: rotate(-45deg);
+}
+/* Dar telefonda çubuk sığsın: oynat düğmesi yalnız simge (adı aria-label'da), ayraç yok, hız bölüm listesinde;
+   çok darda önceki sahne düğmesi de yok (yana kaydırma aynı işi görür) */
 .film-ctl > * { flex: none; }
 .film-ctl .speed { min-width: 52px; }
 @media (max-width: 419px) {
   .film-ctl .sep,
   .film-ctl .play > span:not(.bar) { display: none; }
   .film-ctl .play { padding: 0 16px; }
-  .film-ctl .speed { min-width: 44px; padding: 0 6px; }
+  .film-ctl .speed { display: none; }
 }
 @media (max-width: 374px) {
-  .film-ctl .speed { display: none; }
+  .film-ctl .geri { display: none; }
 }
 @media (hover: hover) {
   .film-ctl button:hover { background: rgb(217 174 72 / 0.12); color: var(--f-ink); }
@@ -772,10 +785,9 @@
   position: absolute;
   inset: 0;
   background: #1a1006;
+  transform: scaleX(0);
   transform-origin: left;
-  animation: ctl-bar linear both;
 }
-@keyframes ctl-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Telefonda ilerleme çizgisi (başlığın altında) */
 .film-progress {

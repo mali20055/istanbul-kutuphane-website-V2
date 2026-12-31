@@ -248,7 +248,7 @@ const OpeningSection = memo(function OpeningSection({ item, setRef, onPlay, minu
             ya da kendiniz kaydırın
             <span className="hidden lg:inline">
               {' '}
-              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran · <kbd>M</kbd> müzik
+              · <kbd>Boşluk</kbd> oynat · <kbd>←</kbd> <kbd>→</kbd> sahne · <kbd>F</kbd> tam ekran · <kbd>S</kbd> anlatım · <kbd>M</kbd> müzik
             </span>
           </p>
         </div>
@@ -352,6 +352,8 @@ function Credits() {
             </Link>
             .
           </p>
+          <h3 className="film-eyebrow mb-2 mt-6">Anlatım</h3>
+          <p>Metinleri yapay zekâ seslendirir: ElevenLabs, seslendirme sanatçısı Mustafa Silici’nin ses modeli.</p>
           <h3 className="film-eyebrow mb-2 mt-6">Fon müziği</h3>
           <p>
             <i>Anadolu Kavağı</i>: Turku (Nomads of the Silk Road),{' '}

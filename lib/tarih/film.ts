@@ -906,7 +906,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'galata-koprusu',
         stage: { k: 'harita', view: 'galata', layers: ['galata', 'galatakoprusu'], draw: ['galatakoprusu'] },
-        text: '19. yüzyıl, İstanbul için modernleşme yüzyılı oldu. II. Mahmud’un 1826’da yeniçeri ocağını kaldırması ve 1839’da Gülhane’de okunan Tanzimat Fermanı, devleti ve başkenti köklü bir dönüşüme soktu. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı; köprü parası ancak 31 Mayıs 1930’da kaldırıldı.',
+        text: 'Yeniçeri ocağının kalkmasını 1839’da Gülhane’de okunan Tanzimat Fermanı izledi; devlet ve başkent köklü bir dönüşüme girdi. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı: iki ucunda beyaz önlüklü tahsildarlar durur, yayadan, yük taşıyandan ve arabadan ayrı ücret alırdı. Köprü parası ancak 31 Mayıs 1930’da kaldırıldı.',
       },
       {
         id: 'abdullah',
