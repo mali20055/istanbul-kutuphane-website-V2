@@ -1,9 +1,11 @@
 'use client';
 // Belgeselin canlı sahne katmanı: sayfa boyunca tek tuval. Kare resmi hemen görünür; canlı sahne hazır olunca onun
-// yerini alır. Aynı sahnenin anları arasında kamera uçar, sahne değişince kısa bir karartma olur. Motor yeniden kurulmaz.
-import { memo, useEffect, useRef, useState } from 'react';
+// yerini alır. Aynı sahnenin anları arasında kamera uçar. Sahne değişince yeni sahnenin karesi eskisinin üstünde belirir;
+// canlı görüntü onun altında aynı kareden başlar ve kare söner: ne karartma ne atlama görünür. Motor yeniden kurulmaz.
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { okuSeviye, tahminEt } from '@/components/tarih3d/kalite';
 import type { Rects } from '../rects';
+import { Yigin } from '../yigin';
 import { sahneDurum, useSahneDurum, webglVar } from './durum';
 import type { SahneMotoru } from './motor';
 
@@ -21,7 +23,16 @@ interface Props {
   /** Veri tasarrufu ya da hareket azaltma: yalnız kareler; canlı sahne ancak “İçeri gir” ile açılır. */
   yalin: boolean;
 }
+/** Belgesel katmanının (.film-layer) ve karenin (.sahne-kare) belirme süreleri */
+const KATMAN = 1160;
+const KARE = 800;
+/** An değişince kaydırma ve geçişler bu süre içinde biter; hazırlık ondan sonra başlar */
+const SAKIN = 1500;
 const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
+
+const kareler = async (n: number) => {
+  while (n--) await new Promise<void>((c) => requestAnimationFrame(() => c()));
+};
 
 export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, reduced, yalin }: Props) {
   const kok = useRef<HTMLDivElement>(null);
@@ -30,6 +41,15 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   const [olmaz, setOlmaz] = useState(false);
   const { gez } = useSahneDurum();
   const canli = !olmaz && (!yalin || !!gez);
+
+  // Kareler: yalnız Yigin gösterir/gizler
+  const yigin = useRef<Yigin | null>(null);
+  const kareGoster = (an: string, hemen: boolean) => {
+    const el = kok.current?.querySelector<HTMLElement>(`[data-an="${CSS.escape(an)}"]`);
+    yigin.current ??= new Yigin(KARE);
+    if (el) yigin.current.goster(el, hemen);
+  };
+  const sonAn = useRef<string | null>(null);
 
   // Motor bir kez kurulur; sayfadan çıkınca bırakılır
   const kurulu = useRef<SahneMotoru | null>(null);
@@ -45,6 +65,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
         if (o.tur === 'kayip') {
           // Ekran kartı bağlamı gitti: kareler görünmeye devam eder
           kok.current?.removeAttribute('data-canli');
+          if (sonAn.current) kareGoster(sonAn.current, true);
           sahneDurum.cik();
           setOlmaz(true);
         } else if (o.tur === 'hata' && sahneDurum.oku().gez?.id === o.id) sahneDurum.hata();
@@ -62,6 +83,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   }, [canli, reduced]);
   useEffect(
     () => () => {
+      yigin.current?.birak();
       kurulu.current?.birak();
       kurulu.current = null;
       sahneDurum.cik();
@@ -84,6 +106,9 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
     if (!motor || yalin || !sira) return;
     let iptal = false;
     void (async () => {
+      // Ağır hazırlık (doku, gölgelendirici) geçişin ortasında başlamaz: önce kaydırma ve belirme biter
+      motor.kuyruk.beklet(SAKIN);
+      await bekle(SAKIN);
       for (const id of sira.split(' ').slice(0, motor.seviye === 'hafif' ? 2 : 3)) {
         if (iptal) return;
         await motor.hazirla(id).catch(() => {});
@@ -97,14 +122,34 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   // Geçiş
   const id = aktif?.id;
   const an = aktif?.an;
+  // Kare, katman belirmeye başlamadan yerinde olmalı (iki geçiş üst üste binip kararmasın)
+  const acildi = useRef(0);
+  useLayoutEffect(() => {
+    const k = kok.current;
+    if (!k || !id || !an) return;
+    const ilk = !sonAn.current;
+    sonAn.current = an;
+    if (ilk) acildi.current = performance.now();
+    // Canlı sahnenin içinde yeni ana kamera uçar: kare gerekmez
+    if (!ilk && k.hasAttribute('data-canli') && kurulu.current?.sahne?.v.id === id) return;
+    kareGoster(an, ilk);
+  }, [id, an]);
   useEffect(() => {
     const k = kok.current;
     if (!motor || !k) return;
-    if (!id || !an || (yalin && !gez)) {
+    if (id && an && yalin && !gez) {
+      // Yalnız kareler: gezintiden dönüldüyse tuval durur, kare yerine gelir
+      motor.dur();
+      if (k.hasAttribute('data-canli')) kareGoster(an, true);
+      k.removeAttribute('data-canli');
+      return;
+    }
+    if (!id || !an) {
       const t = setTimeout(() => {
         motor.dur();
         k.removeAttribute('data-canli');
-      }, 1150);
+        sonAn.current = null;
+      }, KATMAN);
       return () => clearTimeout(t);
     }
     if (motor.sahne?.v.id === id && k.hasAttribute('data-canli')) {
@@ -114,18 +159,21 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
     }
     let iptal = false;
     const vardi = k.hasAttribute('data-canli');
-    const t0 = performance.now();
+    // Sahne değişimi (ilk çizimin yükü dahil) ancak kare tam örtünce yapılır: takılma varsa duran karenin altında kalır
+    const ortulu = Math.max(vardi ? performance.now() + KARE + 60 : 0, acildi.current + KATMAN);
     void (async () => {
       k.removeAttribute('data-canli');
-      await motor.hazirla(id);
-      const gecen = performance.now() - t0;
-      if (vardi) await bekle(Math.max(0, 480 - gecen));
+      await bekle(Math.max(0, ortulu - performance.now()));
       if (iptal) return;
-      // Kare uzun süre göründüyse kamera doğrudan o karede başlar (atlama olmaz); hazırsa yukarıdan süzülür
-      await motor.git(id, an, { dogrudan: gecen > 900 });
+      await motor.hazirla(id);
+      if (iptal) return;
+      await motor.git(id, an, { dogrudan: true });
       if (iptal) return;
       motor.basla();
-      requestAnimationFrame(() => !iptal && k.setAttribute('data-canli', ''));
+      await kareler(3); // ilk kareler ağırdır; akış oturunca örtü kalkar
+      if (iptal) return;
+      k.setAttribute('data-canli', '');
+      yigin.current?.sondur();
     })().catch(() => {});
     return () => {
       iptal = true;
@@ -142,6 +190,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
       .then(() => {
         if (iptal || !motor.iceri()) return;
         kok.current?.setAttribute('data-canli', '');
+        yigin.current?.sondur();
         sahneDurum.hazir(motor);
       })
       .catch(() => !iptal && sahneDurum.hata());
@@ -161,14 +210,14 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
 
   const yer = { left: area.x, top: area.y, width: area.w, height: h };
   return (
-    <div ref={kok} className="sahne-kok">
+    <div ref={kok} className="sahne-kok" data-olmaz={olmaz ? '' : undefined}>
+      <canvas ref={tuval} className="sahne-tuval" style={gez ? { left: 0, top: 0, width: vw, height: vh } : yer} />
       {yakin.map((y, i) => (
-        <picture key={y.an} className="sahne-kare" data-on={y.an === an ? '' : undefined} style={yer}>
+        <picture key={y.an} className="sahne-kare" data-an={y.an} style={yer}>
           <source media="(max-width: 1023px)" srcSet={`/tarih/sahne/${y.id}/kare-${y.an}-dar.webp`} type="image/webp" />
           <img src={`/tarih/sahne/${y.id}/kare-${y.an}.webp`} alt="" decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} />
         </picture>
       ))}
-      <canvas ref={tuval} className="sahne-tuval" style={gez ? { left: 0, top: 0, width: vw, height: vh } : yer} />
     </div>
   );
 });

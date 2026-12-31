@@ -50,6 +50,8 @@ export function Film() {
   const reduced = useReducedMotion();
 
   const [active, setActive] = useState(0);
+  // Programla kayarken sahne, metnin varmasını beklemeden kaydırmayla birlikte değişir (başlık eski görüntünün üstüne binmez)
+  const [onden, setOnden] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>('manual');
   const [speed, setSpeed] = useState(1);
   const [sinema, setSinema] = useState(false);
@@ -145,6 +147,7 @@ export function Film() {
       gsap.killTweensOf(window);
       if (reduced || how === 'jump' || (how === 'auto' && far)) {
         want.current = null;
+        setOnden(null);
         const run = () => {
           flushSync(() => setActive(n));
           activeRef.current = n;
@@ -192,6 +195,7 @@ export function Film() {
       }
       auto.current = true;
       want.current = n;
+      setOnden(n);
       gsap.to(window, {
         scrollTo: {
           y: top,
@@ -199,6 +203,7 @@ export function Film() {
           onAutoKill: () => {
             auto.current = false;
             want.current = null;
+            setOnden(null);
             if (modeRef.current === 'playing') setMode('paused');
           },
         },
@@ -207,6 +212,8 @@ export function Film() {
         onComplete: () => {
           auto.current = false;
           want.current = null;
+          setActive(n);
+          setOnden(null);
         },
       });
     },
@@ -311,6 +318,7 @@ export function Film() {
       const i = hold.current ?? activeRef.current;
       gsap.killTweensOf(window);
       want.current = null;
+      setOnden(null);
       auto.current = true;
       window.scrollTo({ top: targetTop(i), behavior: 'instant' as ScrollBehavior });
       activeRef.current = i;
@@ -694,7 +702,7 @@ export function Film() {
       ref={rootRef}
       className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
     >
-      {rects ? <Stage items={items} active={active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
+      {rects ? <Stage items={items} active={onden ?? active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
       <div className="film-flow">
         {flow}
       </div>

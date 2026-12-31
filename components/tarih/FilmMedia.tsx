@@ -17,16 +17,8 @@ function thumbUrl(th: string): string {
   }
 }
 
-/** Görsel her açılışta Ken Burns'ü baştan başlatsın diye açılış sayacı. */
-function useOnCount(on: boolean) {
-  const [n, setN] = useState(0);
-  const prev = useRef(false);
-  useEffect(() => {
-    if (on && !prev.current) setN((x) => x + 1);
-    prev.current = on;
-  }, [on]);
-  return n;
-}
+/** Katmanın örtülüp kalkma süresi (film.css .film-layer): o ana dek görüntü altta hareketini sürdürür. */
+const ORTULME = 1200;
 
 type ImgStage = Extract<Stage, { k: 'gorsel' }>;
 
@@ -37,7 +29,16 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
   const meta = IMAGES[stage.img];
   const th = useMemo(() => (meta ? thumbUrl(meta.th) : ''), [meta]);
   const [ok, setOk] = useState(false);
-  const n = useOnCount(on);
+  // Ken Burns her açılışta baştan başlar. Resim yeniden takılmaz (takılsa çözülene dek bulanık ön izleme görünürdü).
+  const kb = useRef<HTMLDivElement>(null);
+  const kapandi = useRef(-Infinity);
+  useEffect(() => {
+    if (!on) return;
+    if (performance.now() - kapandi.current > ORTULME) kb.current?.getAnimations?.().forEach((a) => (a.currentTime = 0));
+    return () => {
+      kapandi.current = performance.now();
+    };
+  }, [on]);
   if (!meta) return null;
   const { area, safe, desktop } = rects;
   const ia = meta.w / meta.h;
@@ -62,7 +63,7 @@ export const FilmImage = memo(function FilmImage({ stage, note, on, rects }: { s
     <>
       {cover ? null : <div className="fi-back" style={{ backgroundImage: th ? `url(${th})` : undefined }} />}
       <div className="fi-frame" style={{ ...frame, borderRadius: cover ? 0 : 4, boxShadow: cover ? undefined : '0 30px 80px -20px rgb(0 0 0 / .85)' }}>
-        <div key={n} className="fi-kb" data-kb={stage.kb ?? 'in'} style={{ transformOrigin: stage.pos ?? '50% 50%' }}>
+        <div ref={kb} className="fi-kb" data-kb={stage.kb ?? 'in'} style={{ transformOrigin: stage.pos ?? '50% 50%' }}>
           {th ? <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${th})`, filter: 'blur(6px)', transform: 'scale(1.04)' }} /> : null}
           <picture>
             {/* Masaüstünde yavaş yakınlaşma (en çok 1,16×) için bir boy büyüğü seçilsin; tam ekranda özgünün en büyük
@@ -149,8 +150,13 @@ export const FilmVideo = memo(function FilmVideo({
           if (!(e instanceof DOMException && e.name === 'AbortError')) setBlocked(true);
         },
       );
-    } else el.pause();
+    }
+    const once = wasOn.current;
     wasOn.current = on;
+    if (on && !paused) return;
+    // Geçiş sürerken video altta akmaya devam eder: donmuş kare görünmesin
+    const t = setTimeout(() => el.pause(), !on && once && !paused ? ORTULME : 0);
+    return () => clearTimeout(t);
   }, [on, paused]);
   const playByHand = () => {
     const el = ref.current;

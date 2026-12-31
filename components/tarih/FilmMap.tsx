@@ -1,12 +1,13 @@
 'use client';
-// Tek harita, gezen kamera. Yükselti katmanları dünya kabında (CSS dönüşümü), çizgiler tam ekran SVG'de
+// Tek harita, gezen kamera. Yükselti katmanları tek tuvalde (harita-tuval.ts), çizgiler tam ekran SVG'de
 // (viewBox kamerayla birlikte güncellenir: her ölçekte keskin, çizgi kalınlığı ekranda sabit).
 // Çizgiler DrawSVG ile çizilerek gelir; kamera uzak görünümler arasında uzaklaşıp yaklaşarak uçar.
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { MARKS, type LayerId, type MarkId, type Stage } from '@/lib/tarih/film';
-import { RASTERS, camTransform, fitCam, mapTiles, metersPerUnit, project, zoomPath, type Cam, type MapTile } from '@/lib/tarih/timeline';
+import { camTransform, fitCam, mapTiles, metersPerUnit, project, zoomPath, type Cam, type MapTile } from '@/lib/tarih/timeline';
 import { isLowPower } from '@/lib/motion';
 import { gsap, setupGsap } from './gsap';
+import { HaritaTuvali } from './harita-tuval';
 import type { Rects } from './rects';
 
 type MapStage = Extract<Stage, { k: 'harita' }>;
@@ -48,6 +49,8 @@ const loadGeo = () =>
       geoCache = null;
       throw e;
     }));
+
+const TINTS = ['gece', 'yangin', 'minyatur'] as const;
 
 type Label = { key: string; x: number; y: number; label: string; sub?: string; pick?: string };
 
@@ -132,7 +135,8 @@ function placeMarks(root: HTMLDivElement | null, tx: number, ty: number, s: numb
 }
 
 export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects, reduced, onPick }: Props) {
-  const worldRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tuval = useRef<HaritaTuvali | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const marksRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef<HTMLDivElement>(null);
@@ -143,7 +147,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
   const rectsRef = useRef(rects);
   const [geo, setGeo] = useState<Geo | null>(null);
   const [seen, setSeen] = useState<Label[]>([]);
-  const [tiles, setTiles] = useState<MapTile[]>([]);
+  const karolar = useRef<MapTile[]>([]);
   const lowPower = useRef<boolean | null>(null);
 
   /** Kameranın göreceği yer için ayrıntı karoları: ekranın piksel yoğunluğuna göre (zayıf cihazda daha az). */
@@ -169,9 +173,8 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
   const apply = useCallback((c: Cam) => {
     const r = rectsRef.current;
     const { s, tx, ty } = camTransform(c, r.safe);
-    const w = worldRef.current;
     const svg = svgRef.current;
-    if (w) w.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${s})`;
+    tuval.current?.kamera(s, tx, ty);
     if (svg) {
       svg.setAttribute('viewBox', `${-tx / s} ${-ty / s} ${r.vw / s} ${r.vh / s}`);
       svg.style.setProperty('--k', String(1 / s));
@@ -188,28 +191,34 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
     }
   }, []);
 
-  /**
-   * Uçuşu durdur. `will-change` mutlaka kalkmalı: kalırsa tarayıcı katmanı uçuşun başındaki ölçekte çizilmiş
-   * hâliyle büyütmeye devam eder ve harita kalıcı olarak bulanıklaşır.
-   */
   const stopFlight = useCallback(() => {
     tween.current?.kill();
     tween.current = null;
-    if (worldRef.current) worldRef.current.style.willChange = '';
   }, []);
   useEffect(() => stopFlight, [stopFlight]);
+
+  // Tuval, kamerayı kuran etkilerden önce hazır olmalı (etkiler yazıldıkları sırayla çalışır)
+  useEffect(() => {
+    const t = new HaritaTuvali(canvasRef.current!, reduced, isLowPower() ? 16 : 36);
+    tuval.current = t;
+    return () => {
+      t.kapat();
+      tuval.current = null;
+    };
+  }, [reduced]);
 
   // Ölçü değişince (döndürme, sinema kipi) görünüme yeniden otur
   useEffect(() => {
     rectsRef.current = rects;
+    tuval.current?.boyut(rects.vw, rects.vh);
     if (stage && on) {
       stopFlight();
       camRef.current = fitCam(stage.frame ?? stage.view, rects.safe, rects.vw, rects.vh);
       apply(camRef.current);
-      setTiles(tilesAt(camRef.current));
+      tuval.current?.karolar(tilesAt(camRef.current));
     } else if (camRef.current) apply(camRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rects]);
+  }, [rects, reduced]);
 
   useEffect(() => {
     if (!on) {
@@ -240,8 +249,6 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
       const p = zoomPath(start, target);
       camDur = Math.min(3.6, Math.max(1.2, p.ms * 0.0012));
       const o = { t: 0 };
-      const w = worldRef.current;
-      if (w) w.style.willChange = 'transform';
       apply(start);
       tween.current = gsap.to(o, {
         t: 1,
@@ -252,7 +259,6 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
           apply(camRef.current);
         },
         onComplete: () => {
-          if (w) w.style.willChange = '';
           tween.current = null;
         },
       });
@@ -278,12 +284,19 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
       return add.length ? [...old, ...add] : old;
     });
     // Ayrıntı karoları: hedefinkiler hemen yüklenmeye başlar, eskiler uçuş bitene kadar kalır.
-    if (!geoOnly) setTiles((old) => {
-      if (!camDur) return next;
+    if (!geoOnly) {
       const keys = new Set(next.map((t) => t.key));
-      return [...old.filter((t) => !keys.has(t.key)), ...next].sort((a, b) => a.level - b.level);
-    });
-    const tt = camDur ? window.setTimeout(() => setTiles(next), camDur * 1000 + 300) : 0;
+      const old = camDur ? karolar.current.filter((t) => !keys.has(t.key)) : [];
+      karolar.current = [...old, ...next].sort((a, b) => a.level - b.level);
+      tuval.current?.karolar(karolar.current);
+    }
+    // Eskiler, yeni karolar belirip oturduktan sonra bırakılır
+    const tt = camDur
+      ? window.setTimeout(() => {
+          karolar.current = next;
+          tuval.current?.karolar(next);
+        }, camDur * 1000 + 1200)
+      : 0;
     const nowKeys = new Set(now.map((l) => l.key));
     const delayMarks = reduced ? 0 : camDur * 0.75;
     const tm = window.setTimeout(() => {
@@ -352,34 +365,7 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
 
   return (
     <div className="absolute inset-0 bg-[#0d1418]">
-      <div ref={worldRef} className="fm-world">
-        {RASTERS.map((r) => (
-          <picture key={r.id}>
-            <source type="image/avif" srcSet={`/tarih/harita/${r.id}-${r.px}.avif`} />
-            <img
-              src={`/tarih/harita/${r.id}-${r.px}.webp`}
-              alt=""
-              decoding="async"
-              draggable={false}
-              style={{ left: r.r[0], top: r.r[1], width: r.r[2], height: r.r[3] }}
-            />
-          </picture>
-        ))}
-        {tiles.map((t) => (
-          // eslint-disable-next-line @next/next/no-img-element -- dünya kabında karo (önceden hazırlanmış AVIF)
-          <img
-            key={t.key}
-            src={t.src}
-            alt=""
-            decoding="async"
-            draggable={false}
-            className="fm-tile"
-            onLoad={(e) => e.currentTarget.setAttribute('data-ok', '')}
-            onError={(e) => e.currentTarget.setAttribute('data-bad', '')}
-            style={{ left: t.x, top: t.y, width: t.w, height: t.h }}
-          />
-        ))}
-      </div>
+      <canvas ref={canvasRef} className="fm-tuval" />
       <svg ref={svgRef} className="fm-svg" preserveAspectRatio="none" aria-hidden>
         <defs>
           <marker id="fm-ok" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
@@ -402,7 +388,12 @@ export const FilmMap = memo(function FilmMap({ on, stage, stageKey, from, rects,
             ];
           })}
       </svg>
-      <div className="fm-tint" data-t={on && stage?.tint ? stage.tint : ''} />
+      {/* Her renk kendi katmanında: ikisi birden sönüp yanar, zemin tek karede silinmez */}
+      {TINTS.map((t) => (
+        <div key={t} className="fm-tint" data-t={t} data-on={stage?.tint === t ? '' : undefined}>
+          <i />
+        </div>
+      ))}
       {/* Tıklanabilir yerler ekran okuyucuya kapalı: aynı seçim kartta düğme listesi olarak var (Sections, AtlasSection). */}
       <div
         ref={marksRef}

@@ -12,6 +12,11 @@ export class Kuyruk {
   private isler: { g: Generator<unknown>; coz: () => void; at: (e: unknown) => void; iptal: () => boolean }[] = [];
   private bekliyor = false;
   butce = 4;
+  private bekle = 0;
+  /** Geçiş sürerken hazırlık durur: kaydırma ve belirme takılmasın. */
+  beklet(ms: number) {
+    this.bekle = Math.max(this.bekle, performance.now() + ms);
+  }
   ekle(g: Generator<unknown>, iptal: () => boolean = () => false) {
     return new Promise<void>((coz, at) => {
       this.isler.push({ g, coz, at, iptal });
@@ -32,12 +37,18 @@ export class Kuyruk {
   private uyan() {
     if (this.bekliyor) return;
     this.bekliyor = true;
+    const kalan = this.bekle - performance.now();
+    if (kalan > 0) {
+      setTimeout(this.don, kalan);
+      return;
+    }
     // Sekme arkadayken rAF durur; kurulum yine de ilerlesin
     if (typeof document !== 'undefined' && document.hidden) setTimeout(this.don, 30);
     else requestAnimationFrame(this.don);
   }
   private don = () => {
     this.bekliyor = false;
+    if (this.bekle > performance.now() + 1) return this.uyan();
     const t0 = performance.now();
     while (this.isler.length && performance.now() - t0 < this.butce) {
       const i = this.isler[0]!;

@@ -1,7 +1,7 @@
 'use client';
 // Sahne: sabit, tam ekran, karanlık. Etkin anın katmanı görünür; komşu anların katmanları önceden yüklenir
 // (±2 an), uzaktakiler hiç takılmaz. Harita ve silüet tektir ve bir kez takılınca kalır (kamera sürekliliği).
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stage as StageT } from '@/lib/tarih/film';
 import { camFromVideoEnd, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
 import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
@@ -14,6 +14,7 @@ import { AllNames, IstanbulName, OuterNames } from './Names';
 import { atlasKey, atlasStage } from '@/lib/tarih/atlas';
 import { pickPlace, useAtlas } from './atlas-store';
 import type { Rects } from './rects';
+import { Yigin } from './yigin';
 
 type MapStage = Extract<StageT, { k: 'harita' }>;
 type SilStage = Extract<StageT, { k: 'siluet' }>;
@@ -53,7 +54,7 @@ function OpeningLayer({ dark }: { dark: boolean }) {
 export function OpeningBackdrop() {
   return (
     <div className="film-stage" aria-hidden>
-      <div className="film-layer" data-on="">
+      <div className="film-layer" data-gor="" data-on="">
         <OpeningLayer dark={false} />
       </div>
       <div className="film-scrim" />
@@ -67,8 +68,9 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const key = sceneKey(st);
 
   // Önceki an (videodan haritaya devir için): önceki çizimden gelen bilgi, durum olarak tutulur
-  const [track, setTrack] = useState({ active, prev: active });
-  if (track.active !== active) setTrack({ active, prev: track.active });
+  // `son`: az önce geçilen anlar; hızlı ilerlerken alttaki katman sökülmesin (yenisi örtene dek görünür)
+  const [track, setTrack] = useState({ active, prev: active, son: [active] });
+  if (track.active !== active) setTrack({ active, prev: track.active, son: [track.active, ...track.son].slice(0, 3) });
   const prevItem = items[track.active !== active ? track.active : track.prev];
   const prevIndex = track.active !== active ? track.active : track.prev;
 
@@ -83,8 +85,14 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
       const had = m.get(k);
       if (!had || d < had.dist) m.set(k, { stage: s, note: it.kind === 'beat' ? it.beat.note : it.first.note, dist: d });
     }
+    for (const i of track.son) {
+      const it = items[i];
+      const s = stageOf(it);
+      const k = sceneKey(s);
+      if (!m.has(k)) m.set(k, { stage: s, note: it.kind === 'beat' ? it.beat.note : it.first.note, dist: 9 });
+    }
     return m;
-  }, [items, active]);
+  }, [items, active, track.son]);
 
   // Harita ve silüet bir kez takılınca kalır
   const wantMap = near.has('map');
@@ -132,10 +140,29 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
 
   const dim = item.kind === 'title';
 
+  // Katmanların görünürlüğü ve sırası (yigin.ts): etkin katman üstte belirir, eskisi örtülünce kalkar
+  const kap = useRef<HTMLDivElement>(null);
+  const yigin = useRef<Yigin | null>(null);
+  useLayoutEffect(() => {
+    const el = kap.current?.querySelector<HTMLElement>(`:scope > [data-k="${CSS.escape(key)}"]`);
+    if (!el) return;
+    const ilk = !yigin.current;
+    yigin.current ??= new Yigin(reduced ? 250 : 1100);
+    yigin.current.goster(el, ilk);
+  }, [key, reduced]);
+  useEffect(
+    () => () => {
+      yigin.current?.birak();
+      yigin.current = null;
+    },
+    [reduced],
+  );
+
   return (
     <div className={`film-stage${reduced ? ' film-reduced' : ''}`} aria-hidden>
+      <div ref={kap} className="film-katmanlar">
       {mounted.map || wantMap ? (
-        <div className="film-layer" data-on={key === 'map' ? '' : undefined}>
+        <div className="film-layer" data-k="map">
           <FilmMap
             on={key === 'map'}
             stage={mapStage}
@@ -148,12 +175,12 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
         </div>
       ) : null}
       {(mounted.sil || wantSil) && silStage ? (
-        <div className="film-layer" data-on={key === 'sil' ? '' : undefined}>
+        <div className="film-layer" data-k="sil">
           <Silhouette upto={silStage.upto} fire={!!silStage.fire} on={key === 'sil'} rects={rects} reduced={reduced} />
         </div>
       ) : null}
       {sahneMounted ? (
-        <div className="film-layer" data-on={key === 'sahne' ? '' : undefined}>
+        <div className="film-layer" data-k="sahne">
           <SahneKatmani aktif={st.k === 'sahne' ? st : null} yakin={sahneYakin} rects={rects} reduced={reduced} yalin={still} />
         </div>
       ) : null}
@@ -174,11 +201,12 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
             el = set === 'disaridan' ? <OuterNames on={on} rects={rects} reduced={reduced} /> : set === 'istanbul' ? <IstanbulName on={on} rects={rects} reduced={reduced} /> : <AllNames on={on} rects={rects} reduced={reduced} />;
           }
           return (
-            <div key={k} className="film-layer" data-on={on ? '' : undefined}>
+            <div key={k} className="film-layer" data-k={k}>
               {el}
             </div>
           );
         })}
+      </div>
       <div className="film-scrim" />
       <div className="film-dim" data-on={dim ? '' : undefined} />
     </div>
