@@ -39,3 +39,6 @@ Dört yöntem Fatih'in şehrinde aynı karede karşılaştırıldı:
 Fatih'in şehrinde altın dalga geçene kadar henüz dönüşmemiş bölgeler haritanın kendi 2560 × 1440 çiziminden gelir
 (`scripts/tarih/canlandirma/birlestir.py`); videonun yalnız duran haritadan oluşan ilk saniyesi yarım saniyeye indi.
 Topaz da ayrıntıyı kendisi ekler: evlerin, ağaçların ve taşların dokusu belge değildir, görüntü temsilî kalır.
+
+Hipodrom ve karadan gemiler de aynı yolla netleştirildi (8'er sn, her biri ~5,5 dk, toplam 1,28 $); üç videonun da 1440p sürümü var.
+Topaz özgün videodaki hataları düzeltmez: Hipodrom'da hızlı geçen atların bacaklarında ve araba tekerleklerinde bozulma sürüyor.
