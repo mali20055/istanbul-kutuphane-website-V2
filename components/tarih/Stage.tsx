@@ -3,9 +3,9 @@
 // (±2 an), uzaktakiler hiç takılmaz. Harita ve silüet tektir ve bir kez takılınca kalır (kamera sürekliliği).
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stage as StageT } from '@/lib/tarih/film';
-import { camFromVideoEnd, sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
+import { sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
 import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
-import { FilmMap } from './FilmMap';
+import { FilmMap, type HaritaAni } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
 import { Silhouette } from './Silhouette';
 import { HaneChart, NufusChart } from './Charts';
@@ -15,8 +15,6 @@ import { pickPlace, useAtlas } from './atlas-store';
 import type { Rects } from './rects';
 import { Yigin } from './yigin';
 
-type MapStage = Extract<StageT, { k: 'harita' }>;
-type SilStage = Extract<StageT, { k: 'siluet' }>;
 
 interface Props {
   items: Item[];
@@ -31,16 +29,14 @@ interface Props {
 function OpeningLayer({ dark }: { dark: boolean }) {
   return (
     <div className="absolute inset-0">
-      <picture>
-        <source type="image/webp" srcSet="/gezi/yarimada.webp" />
-        <img
-          src="/tarih/video/ucus-0.avif"
-          alt=""
-          className="open-bg absolute h-full w-full object-cover"
-          style={{ top: 0, left: 0, filter: `brightness(${dark ? 0.32 : 0.62}) saturate(0.9)`, transition: 'filter 1.4s' }}
-          fetchPriority="high"
-        />
-      </picture>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/gezi/yarimada.webp"
+        alt=""
+        className="open-bg absolute h-full w-full object-cover"
+        style={{ top: 0, left: 0, filter: `brightness(${dark ? 0.32 : 0.62}) saturate(0.9)`, transition: 'filter 1.4s' }}
+        fetchPriority="high"
+      />
       <div className="open-vig absolute inset-0" />
     </div>
   );
@@ -66,12 +62,9 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const st = stageOf(item);
   const key = sceneKey(st);
 
-  // Önceki an (videodan haritaya devir için): önceki çizimden gelen bilgi, durum olarak tutulur
   // `son`: az önce geçilen anlar; hızlı ilerlerken alttaki katman sökülmesin (yenisi örtene dek görünür)
-  const [track, setTrack] = useState({ active, prev: active, son: [active] });
-  if (track.active !== active) setTrack({ active, prev: track.active, son: [track.active, ...track.son].slice(0, 3) });
-  const prevItem = items[track.active !== active ? track.active : track.prev];
-  const prevIndex = track.active !== active ? track.active : track.prev;
+  const [track, setTrack] = useState({ active, son: [active] });
+  if (track.active !== active) setTrack({ active, son: [track.active, ...track.son].slice(0, 3) });
 
   // Komşu sahneler (±2 an); aynı anahtar için en yakın anın sahnesi
   const near = useMemo(() => {
@@ -112,30 +105,35 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const [sahneMounted, setSahneMounted] = useState(false);
   if (sahneYakin.length && !sahneMounted) setSahneMounted(true);
 
-  const lastOf = useMemo(() => {
-    const find = <K extends 'harita' | 'siluet'>(k: K) => {
-      for (let i = active; i >= 0; i--) {
-        const s = stageOf(items[i]);
-        if (s.k === k) return s as Extract<StageT, { k: K }>;
+  const silStage = useMemo(() => {
+    for (const L of [items.slice(0, active + 1).reverse(), items.slice(active + 1)])
+      for (const it of L) {
+        const s = stageOf(it);
+        if (s.k === 'siluet') return s;
       }
-      for (let i = active + 1; i < items.length; i++) {
-        const s = stageOf(items[i]);
-        if (s.k === k) return s as Extract<StageT, { k: K }>;
-      }
-      return null;
-    };
-    return { map: find('harita'), sil: find('siluet') };
+    return null;
   }, [items, active]);
   // Kapanış haritası: dönem ve seçili yer kartla paylaşılan durumdan
   const atlas = useAtlas();
   const isAtlas = st.k === 'atlas';
-  const atlasMap = useMemo(() => (isAtlas ? atlasStage(atlas) : null), [isAtlas, atlas]);
-  const mapStage: MapStage | null = atlasMap ?? lastOf.map;
-  const silStage: SilStage | null = lastOf.sil;
-
-  // Videonun son karesinden haritaya
-  const prevStage = stageOf(prevItem);
-  const from = key === 'map' && prevStage.k === 'video' && Math.abs(prevIndex - active) === 1 ? camFromVideoEnd(prevStage.v, rects.area, rects.safe) : null;
+  // Haritanın anı ve sıradaki harita anı (önceden hazırlanır); etkin an harita değilse sıradaki harita bekler
+  const harita = useMemo(() => {
+    const al = (i: number): HaritaAni | null => {
+      const it = items[i];
+      const s = it && stageOf(it);
+      return s?.k === 'harita' ? { id: it!.kind === 'title' ? it!.first.id : it!.id, stage: s, baslik: it!.kind === 'title' } : null;
+    };
+    const ileri = (i: number): { an: HaritaAni; i: number } | null => {
+      for (let n = i; n < Math.min(items.length, i + 6); n++) {
+        const an = al(n);
+        if (an) return { an, i: n };
+      }
+      return null;
+    };
+    const su = ileri(active);
+    return { an: su?.an ?? null, sonraki: su ? (ileri(su.i + 1)?.an ?? null) : null };
+  }, [items, active]);
+  const atlasAn = useMemo<HaritaAni | null>(() => (isAtlas ? { id: atlasKey(atlas), stage: atlasStage(atlas) } : null), [isAtlas, atlas]);
 
   const dim = item.kind === 'title';
 
@@ -164,9 +162,9 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
         <div className="film-layer" data-k="map">
           <FilmMap
             on={key === 'map'}
-            stage={mapStage}
-            stageKey={key !== 'map' ? 'off' : isAtlas ? atlasKey(atlas) : item.id}
-            from={from}
+            an={atlasAn ?? harita.an}
+            sonraki={atlasAn ? null : harita.sonraki}
+            perde={item.id}
             rects={rects}
             reduced={reduced}
             onPick={isAtlas ? pickPlace : undefined}

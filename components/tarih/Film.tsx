@@ -16,6 +16,7 @@ import { OpeningBackdrop, Stage } from './Stage';
 import { FilmSection } from './Sections';
 import { ChapterSheet, Controls, Rail, chapterStarts, type Mode } from './Chrome';
 import { Anlatici, readAnlatimPref, writeAnlatimPref } from './anlatici';
+import { perdeSaati } from './perde-saati';
 import { FilmMusic, readMusicPref, writeMusicPref } from './music';
 import { IceriGir } from './sahne/IceriGir';
 import { sahneDurum, useSahneDurum } from './sahne/durum';
@@ -129,6 +130,8 @@ export function Film() {
     return () => window.removeEventListener('resize', m);
   }, [sinema]);
 
+  /** Sayfanın adres çubuğuna en son kendi yazdığı adres */
+  const kendiAdres = useRef('');
   const targetTop = useCallback((i: number) => {
     // Henüz canlanmamış (hydrate edilmemiş) bölümün ref'i boş olabilir: sunucudan gelen öğe aynı kimlikle orada
     const el = secs.current[i] ?? document.getElementById(items[i]?.id ?? '');
@@ -161,23 +164,32 @@ export function Film() {
           activeRef.current = n;
           auto.current = true;
           // Atlanan yerin çevresindeki perdeler ilk kez çizilince (content-visibility) gerçek boylarına kavuşur ve
-          // hedef kayar; birkaç kare boyunca yeniden otur, bu arada gözlemci komşu perdeyi seçmesin.
+          // hedef kayar; yeri durulana dek (altı kare ve 0,7 sn kıpırtısız, en çok 4 sn) yeniden otur, bu arada
+          // gözlemci komşu perdeyi seçmesin.
           // Kullanıcı bu arada kaydırır, tuşa basar ya da başka bir bağlantıya giderse (yeni atlama dahil) bırakılır.
           hold.current = n;
           const gen = ++jumpGen.current;
           window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
           let k = 0;
+          const bas = performance.now();
+          let sabit = bas;
           let quit = false;
           const href = location.href;
           const stop = () => (quit = true);
           const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown', 'hashchange'] as const;
           evs.forEach((e) => window.addEventListener(e, stop, { passive: true, capture: true }));
           const settle = () => {
-            if (location.href !== href) quit = true; // bağlantıyla başka bir perdeye gidildi
-            const last = quit || gen !== jumpGen.current || ++k >= 6;
+            // bağlantıyla başka bir perdeye gidildi (adresi sayfanın kendisi yazdıysa değil)
+            if (location.href !== href && location.href !== kendiAdres.current) quit = true;
+            const simdi = performance.now();
+            const last = quit || gen !== jumpGen.current || (++k >= 6 && simdi - sabit > 700) || simdi - bas > 4000;
             if (!quit && gen === jumpGen.current) {
-              const t = targetTop(n);
-              if (Math.abs(window.scrollY - t) > 1) window.scrollTo({ top: t, behavior: 'instant' as ScrollBehavior });
+              const t = Math.min(targetTop(n), document.documentElement.scrollHeight - window.innerHeight);
+              if (Math.abs(window.scrollY - t) > 1) {
+                window.scrollTo({ top: t, behavior: 'instant' as ScrollBehavior });
+                k = 0;
+                sabit = simdi;
+              }
             }
             if (!last) {
               requestAnimationFrame(settle);
@@ -386,6 +398,7 @@ export function Film() {
     const t = window.setTimeout(() => {
       const url = ci >= 0 && ci < CHAPTERS.length ? `#bolum-${CHAPTERS[ci].id}` : location.pathname;
       if (location.hash !== url) history.replaceState(history.state, '', url);
+      kendiAdres.current = location.href;
     }, 400);
     return () => window.clearTimeout(t);
   }, [ci]);
@@ -400,6 +413,7 @@ export function Film() {
   const saat = useRef({ at: -1, ms: 0 });
   useEffect(() => {
     if (mode === 'manual' || saat.current.at !== active) saat.current = { at: active, ms: 0 };
+    Object.assign(perdeSaati, { id: items[active]!.id, ms: Math.max(0, saat.current.ms - BAS_ES), durum: mode === 'playing' ? 'oynuyor' : mode === 'paused' ? 'durdu' : 'elle' });
     if (mode !== 'playing') return;
     const s = saat.current;
     const item = items[active]!;
@@ -458,6 +472,7 @@ export function Film() {
           }
         }
       } else s.ms += gecen;
+      perdeSaati.ms = Math.max(0, s.ms - BAS_ES);
       musicRef.current?.setKonusma(konusuyor && !sozBitti);
       if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / toplam).toFixed(4)})`;
       if (!inildi && s.ms >= toplam * 0.45) in_();

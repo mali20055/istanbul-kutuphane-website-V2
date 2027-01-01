@@ -147,7 +147,7 @@ export default {
     { baslik: 'Altmış gün', metin: 'Bu kapıdaki iki yazıt onarımı anlatır. Yunancası, vali Konstantinos’un altmış günde “duvara duvar eklediğini” söyler; Latincesi, tanrıça Pallas’ın bile bu kadar sağlam bir kaleyi bu kadar çabuk zor kuracağını yazar. Marcellinus’a göre iş üç aydan kısa sürdü.', yer: [-3.4, 8.4, 40.4], duzey: 'belgeli', kaynak: [K.millingen, K.livius], menzil: 26 },
     { baslik: 'Batıdaki duman', metin: '447’de Attila’nın ordusu Trakya’yı yağmaladı, Büyükçekmece’ye kadar geldi. Kuledekiler batıyı bu yüzden gözlüyor. Hunlar sura saldırmadı; ufuktaki duman o tehdidi anlatmak için eklendi.', yer: [-18.6, 6.6, -24], duzey: 'temsili', kaynak: [K.millingen, K.deprem], menzil: 18 },
   ],
-  gez: { baslangic: [-11.4, 6, 172], alan: [-17.4, -84, 14, 40], adim: 0.25 },
+  gez: { baslangiclar:  {'kara-surlari': [-12.5, 14, -12]}, baslangic: [-11.4, 6, 172], alan: [-17.4, -84, 14, 40], adim: 0.25 },
   pisir: { zeminYogun: 0.8 },
   cekim: {
     'kara-surlari': { yol: [{ p: [-128, 40, 190], b: [-20, 2, 40], a: 36 }, { p: [-70.5, 2.6, 86], b: [-26, 1.2, 42], a: 44 }, { p: [-69, 1.6, 76], b: [-24, 2.4, 38], a: 44 }], sure: 36, gelis: 6 },

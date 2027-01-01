@@ -74,7 +74,7 @@ export default {
     { baslik: 'İmparator locası', metin: 'Kathisma denen loca saraya bağlıydı. İmparator halkın karşısına burada çıkar, kazananın çelengi burada verilirdi. Yapının kendisinden iz kalmadı; görünüşü tahminîdir.', yer: [-36, 7, -12.4], duzey: 'tahmin', kaynak: [KAYNAK.akyurek], menzil: 60 },
   ],
   // Koşu yolu ve zafer turunun halkası yürüyüşe kapalı; ziyaretçi dönüşün dışında ve batı tribününün önünde gezer
-  gez: { baslangic: [23, 104, -126], alan: [-37, -60, 39, 128], adim: 0.35, yasak: [...H.yasak, [[-19, -61], [19, -61], [19, 88], [-19, 88]], dizi(13, (i) => [19 * Math.cos((i * Math.PI) / 12), 88 + 19 * Math.sin((i * Math.PI) / 12)]), [[12, -31], [31.4, -31], [31.4, 15.5], [12, 15.5]]] },
+  gez: { baslangiclar:  {hipodrom:  [-5, 113, 165], porphyrios:  [22, 20, 146]}, baslangic: [23, 104, -126], alan: [-37, -60, 39, 128], adim: 0.35, yasak: [...H.yasak, [[-19, -61], [19, -61], [19, 88], [-19, 88]], dizi(13, (i) => [19 * Math.cos((i * Math.PI) / 12), 88 + 19 * Math.sin((i * Math.PI) / 12)]), [[12, -31], [31.4, -31], [31.4, 15.5], [12, 15.5]]] },
   pisir: { zeminYogun: 0.7 },
   cekim: {
     hipodrom: { yol: [{ p: [-26, 7, 121], b: [0, 4, 80], a: 44 }, { p: [-6, 1.9, 110.4], b: [4.5, 4.4, 78], a: 42 }, { p: [-3.5, 1.8, 110.6], b: [6, 4.4, 78], a: 42 }], sure: 32, gelis: 5 },

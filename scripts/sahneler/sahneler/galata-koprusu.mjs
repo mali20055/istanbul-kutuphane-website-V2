@@ -142,7 +142,7 @@ export default {
     { baslik: 'Köprüden geçenler', metin: 'Edmondo De Amicis 1874’te köprünün üstünde durup geçenleri seyretmişti: hamallar, dervişler, tahtırevandaki hanımlar, askerler, Rum, Ermeni ve Yahudi tüccarlar yan yana akardı. Onun anlattığı, bir önceki ahşap köprüydü; kalabalık yeni köprüde de aynıydı.', yer: [5.6, 5.6, 208], duzey: 'belgeli', kaynak: [{ ad: 'Edmondo De Amicis, Constantinopoli (1877), Köprü bölümü', url: 'https://www.gutenberg.org/ebooks/search/?query=De+Amicis+Constantinople' }], menzil: 14 },
     { baslik: 'Yeni Cami', metin: 'Eminönü kıyısındaki caminin yapımına 1597’de Safiye Sultan’ın isteğiyle başlandı, yarım kaldı; Turhan Sultan 1663’te bitirtti. 1880’lerde önünde dükkânlar, arabalar ve satıcılar vardı.', yer: [9.6, 5.4, 246], duzey: 'belgeli', kaynak: [{ ad: 'Wikipedia, New Mosque (Istanbul)', url: 'https://en.wikipedia.org/wiki/New_Mosque_(Istanbul)' }], menzil: 18 },
   ],
-  gez: { baslangic: [-4.2, 212, 8, kot(212)], alan: [-24, 100, 40, 300], adim: 0.25 },
+  gez: { baslangiclar:  {abdullah:  [15, 150, 167]}, baslangic: [-4.2, 212, 8, kot(212)], alan: [-24, 100, 40, 300], adim: 0.25 },
   pisir: { zeminYogun: 0.5 },
   cekim: {
     'galata-koprusu': { yol: [{ p: [34, 15, 150], b: [6, 5, 262], a: 42 }, { p: [-1.3, 5.0, 220.4], b: [6.4, 6.1, 262], a: 46 }, { p: [-2.6, 5.2, 215], b: [5, 6.2, 262], a: 46 }, { p: [-1.5, 4.95, 221.8], b: [8, 6.1, 262], a: 46 }], sure: 36, gelis: 6 },

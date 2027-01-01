@@ -31,7 +31,7 @@ düzeltip `node --experimental-strip-types scripts/tarih/senaryo.mjs` çalışt�
 
 ## Açılış
 
-**1. acilis** · Açılış künyesi: başlık, “İzle” düğmesi; arkada uçuş videosunun ilk karesi
+**1. acilis** · Açılış künyesi: başlık, “İzle” düğmesi; arkada yarımadanın 3B görüntüsü
 
 **2. epigraf** · Karanlık; Herodotos’un cümlesi harf harf belirir
 
@@ -41,7 +41,7 @@ düzeltip `node --experimental-strip-types scripts/tarih/senaryo.mjs` çalışt�
 
 Herodotos kitabının ilk cümlesinde yaptığı işi *historíē*, yani “araştırma” diye tanımlar; Batı dillerinde “tarih” anlamına gelen sözcük buradan türemiştir. Boğaz’a kurulan ilk köprüyü bize anlatan da bu kitaptır.
 
-**3. ucus** · Video: **ucus**
+**3. ucus** · Harita **bogaz** (15.0×24.0 km)
 
 İstanbul Boğazı, Karadeniz’i Marmara’ya bağlayan otuz bir kilometrelik bir su yoludur. En dar yerinde iki kıyıyı yalnızca yedi yüz metre kadar ayırır. Asya ile Avrupa’nın bu kadar yaklaştığı bu geçit, şehrin bütün tarihini belirleyecektir.
 
@@ -61,13 +61,13 @@ Boğaz’ın güney ucunda, üç yanı suyla çevrili bir burun uzanır: kuzeyin
 
 > **Biliyor muydunuz?** Yarımburgaz Mağarası 1971’de *Ali Baba ve Kırk Haramiler* filminde hazine mağarası olarak kullanıldı. Sonraki dizi çekimleri sırasında mağaradaki Bizans dönemi freskleri kazınarak tahrip edildi. _(Araştırma §1 [K10])_
 
-**2. yenikapi-koy** · Harita **yenikapi** (4.6×3.3 km) · katmanlar: eskikiyi · çizilerek gelir: eskikiyi · işaretler: Yenikapı
+**2. yenikapi-koy** · Canlı sahne **yenikapi-koyu** (çekim: yenikapi-koy)
 
-Tarihî Yarımada’nın en eski yerleşmesi ise Yenikapı’da, bugünkü deniz seviyesinin altında ortaya çıktı. Sekiz bin yılı aşkın bu köyde ahşap kulübelerin izleri ve ölülerin cenin biçiminde kıvrılarak gömüldüğü mezarlar bulundu. Haritadaki altın çizgi Bizans çağındaki kıyıyı gösterir; o kıyının önü bugün dolgu ve karadır.
+Tarihî Yarımada’nın en eski yerleşmesi ise Yenikapı’da, bugünkü deniz seviyesinin altında ortaya çıktı. Sekiz bin yılı aşkın bu köyde ahşap kulübelerin izleri ve ölülerin cenin biçiminde kıvrılarak gömüldüğü mezarlar bulundu. Köy kurulduğunda deniz bugünkünden alçaktı; kulübeler bir dere ağzının ve sazlığın yanında duruyordu.
 
-**3. ayak-izleri** · Görsel **ayakizleri** (Ken Burns: yukari)
+**3. ayak-izleri** · Canlı sahne **yenikapi-koyu** (çekim: ayak-izleri)
 
-Yenikapı’da, yumuşak kil üzerinde bırakılmış yüzlerce ayak izi de korunmuştu; bu, dünyada az rastlanan bir buluntudur. Bütün bu keşifler planlı bir arkeoloji projesinin değil, 2004’te başlayan Marmaray ve metro inşaatının ürünüdür. Kazılar 2013’e kadar sürdü.
+Yenikapı’da, yumuşak kil üzerinde bırakılmış iki bini aşkın ayak izi de korunmuştu; bu, dünyada az rastlanan bir buluntudur. Bütün bu keşifler planlı bir arkeoloji projesinin değil, 2004’te başlayan Marmaray ve metro inşaatının ürünüdür. Kazılar 2013’e kadar sürdü.
 
 > **Biliyor muydunuz?** Aynı kazı, Bizans’ın Theodosius Limanı’nın dolgusu içinde otuzdan fazla gemi batığını da gün ışığına çıkardı. Buluntular yüzünden Marmaray projesi dört yıl gecikti. _(Araştırma §1, §17 [K11][K12])_
 
@@ -99,7 +99,7 @@ Byzantion’un akropolü, bugün Topkapı Sarayı’nın bulunduğu tepedeydi. �
 
 Şehrin kuruluşu sonraki yüzyıllarda bir efsaneye bağlandı. Rivayete göre kurucu Byzas Delfi kâhinine danışmış, kâhin de ona şehrini “körlerin karşısına” kurmasını söylemişti. Oysa bu sözün bilinen en eski biçimi Herodotos’ta bir Pers komutanının ağzındadır: Megabazos, bu eşsiz burnu görmeyip karşı kıyıya yerleşen Kalkhedonluların kör olması gerektiğini söylemişti.
 
-> **Biliyor muydunuz?** Bizans İmparatorluğu’nun halkı kendine her zaman “Romalı” dedi. Devlete “Bizans” adını, imparatorluk yıkıldıktan bir asır sonra, 1555’te Alman tarihçi Hieronymus Wolf verdi. Ad, bu küçük koloniden geliyordu. _(Araştırma §2 [K3][K4])_
+> **Biliyor muydunuz?** Bizans İmparatorluğu’nun halkı kendine her zaman “Romalı” dedi. “Bizans” adı, imparatorluk yıkıldıktan bir asır sonra Batılı bilginlerin kitaplarında yerleşti; bunu çoğunlukla Alman tarihçi Hieronymus Wolf’un 1557’de yayımladığı kaynak derlemesine bağlarlar. Ad, bu küçük koloniden geliyordu. _(Araştırma §2 [K3][K4])_
 
 **4. sikke** · Görsel **sikke** (Ken Burns: in)
 
@@ -110,7 +110,7 @@ Byzantion’un MÖ 5. ve 4. yüzyıllarda bastığı gümüş sikkelerde, bir yu
 **Şehrin adı:** Byzantion (Pers egemenliğinde)  
 **Yönetenler:** I. Dareios (MÖ 522–486) · Megabazos · Otanes
 
-**1. dareios** · Video: **bogaz**
+**1. dareios** · Harita **dar** (2.6×2.2 km)
 
 MÖ 513’te Pers kralı I. Dareios, Karadeniz’in kuzeyindeki bozkırlarda yaşayan İskitlere karşı büyük bir sefer başlattı. Asya’dan Avrupa’ya geçmek isteyen ordunun önünde tek bir engel vardı: Boğaz.
 
@@ -119,21 +119,19 @@ MÖ 513’te Pers kralı I. Dareios, Karadeniz’in kuzeyindeki bozkırlarda ya�
 > “…hesabım doğruysa, Byzantion ile Karadeniz ağzındaki tapınağın tam ortasında.”  
 > — Herodotos, *Tarih*
 
-Herodotos köprünün yerini bu sözlerle tarif eder. Su yolu boyunca ölçüldüğünde bu yarı yol, Boğaz’ın en dar geçidinin bir buçuk kilometre kadar kuzeyine düşer. Üç buçuk yüzyıl sonra yazan Polybios ise köprünün en dar yerde, Avrupa yakasındaki Hermaion burnunda kurulduğunun söylendiğini aktarır. Bu burun geleneksel olarak bugünkü Rumelihisarı’nın yeri sayılır.
+Herodotos köprünün yerini bu sözlerle tarif eder. Su yolu boyunca ölçüldüğünde bu yarı yol, Boğaz’ın en dar geçidinin bir buçuk kilometre kadar kuzeyine düşer. Köprüden üç buçuk yüzyıl sonra yazan Polybios ise köprünün en dar yerde, Avrupa yakasındaki Hermaion burnunda kurulduğunun söylendiğini aktarır. Bu burun geleneksel olarak bugünkü Rumelihisarı’nın yeri sayılır.
 
-**3. gemi-koprusu** · Harita **dar** (2.6×2.2 km) · katmanlar: gemikoprusu · çizilerek gelir: gemikoprusu · _[şematik]_
+**3. gemi-koprusu** · Canlı sahne **pers-koprusu** (çekim: gemi-koprusu)
 
 Köprüyü Samoslu Yunan mühendis Mandrokles kurdu. Bu, taş bir köprü değil, yan yana bağlanmış gemilerin üzerine döşenmiş bir yoldu. Herodotos köprünün uzunluğunu vermez; bu geçidin genişliği bugün yedi yüz metre kadardır.
 
 > **Biliyor muydunuz?** Boğaz’ı köprüyle geçen bilinen ilk hükümdar bir Pers kralıydı. Herodotos’a göre köprüden geçen ordu 700.000 kişiydi ve ona 600 gemilik bir donanma eşlik ediyordu. Modern tarihçiler bu rakamları büyük ölçüde abartılı bulur. _(Herodotos 4.87–88)_
 
-**4. dareios-resim** · Görsel **darius** (Ken Burns: sag)
+**4. dareios-resim** · Canlı sahne **pers-koprusu** (çekim: dareios-resim)
 
 Dareios geçişten önce Boğaz kıyısına beyaz mermerden iki dikili taş diktirdi. Birine çivi yazısıyla, öbürüne Yunan harfleriyle ordusundaki bütün kavimlerin adlarını yazdırdı. Herodotos’a göre Byzantionlular bu taşları sonradan şehre taşıyıp Artemis Orthosia sunağında kullandı.
 
-_Görsel notu: Dareios’un ordusu köprüde: 1850’de yayımlanmış bir kitap için hayal edilmiş sahne._
-
-**5. mandrokles** · Harita **dar** (2.6×2.2 km) · katmanlar: gemikoprusu · işaretler: Rumelihisarı, Anadoluhisarı
+**5. mandrokles** · Canlı sahne **pers-koprusu** (çekim: mandrokles)
 
 > “Balıklı Bosporos’u köprüleyen Mandrokles, Hera’ya gemi köprüsünün anısını adadı; Kral Dareios’un dileğini yerine getirip kendine taç, Samoslulara şan kazandı.”  
 > — Mandrokles’in adak resminin yazıtı, Herodotos’un aktarımıyla
@@ -172,9 +170,9 @@ Boğaz’dan geçen gemilerden para almak da bu çağda başladı. MÖ 410’da 
 **Şehrin adı:** Byzantium (kısa bir süre Augusta Antonina)  
 **Yönetenler:** Septimius Severus (193–211) · Caracalla · Licinius (308–324)
 
-**1. severus-kusatma** · Harita **severus** (2.7×2.1 km) · katmanlar: akropol · ışık: yangin
+**1. severus-kusatma** · Canlı sahne **severus-kusatmasi** (çekim: severus-kusatma)
 
-Byzantion, MS 1. yüzyılda Roma İmparatorluğu’na katıldı ve Latince adıyla Byzantium oldu. 193’te taht için iç savaş çıktığında şehir, Septimius Severus’a karşı rakibi Pescennius Niger’in tarafını tuttu. Severus’un orduları şehri üç yıl boyunca kuşattı. Çağın tarihçisi Cassius Dio’ya göre savunanlar, atacak taşları tükenince surlardan bronz heykeller fırlattılar.
+Byzantion, MS 1. yüzyılda Roma İmparatorluğu’na katıldı ve Latince adıyla Byzantium oldu. 193’te taht için iç savaş çıktığında şehir, Septimius Severus’a karşı rakibi Pescennius Niger’in tarafını tuttu. Severus’un orduları şehri üç yıl boyunca kuşattı. Çağın tarihçisi Cassius Dio’ya göre savunanlar, sura yüklenenlerin üstüne tiyatroların taşlarını ve bronz heykelleri attılar.
 
 **2. severus-sur** · Harita **severus** (2.7×2.1 km) · katmanlar: severus · çizilerek gelir: severus · işaretler: Hipodrom · _[şematik]_
 
@@ -197,27 +195,23 @@ Severus, yeniden kurduğu şehre oğlu Antoninus’un, tarihteki adıyla Caracal
 
 Konstantin, yeni başkentini bu şehrin üzerine kurmaya karar verdi. 5. yüzyıl kilise tarihçisi Philostorgios’un anlattığına göre imparator, yeni sınırı mızrağı elinde yürüyerek kendisi çizdi. Çizginin bu kadar uzağa gitmesine şaşıranlara “Önümde yürüyen durana kadar” diye cevap verdi. Yeni sur, Severus surunun yaklaşık 2,8 kilometre batısına kuruldu.
 
-**2. acilis330** · Görsel **mozaik** (Ken Burns: in)
+**2. acilis330** · Canlı sahne **forum-330** (çekim: acilis330)
 
-Şehir 11 Mayıs 330’da büyük törenlerle açıldı. Resmî adı *Nova Roma*, yani “Yeni Roma”ydı. Ne var ki halk şehri kurucusunun adıyla anmayı tercih etti: *Konstantinopolis*, “Konstantin’in şehri”. Bu ad, farklı dillerde bin altı yüz yıl yaşayacaktı.
+Şehir 11 Mayıs 330’da büyük törenlerle açıldı. Konstantin şehre kendi adını verdi: *Konstantinopolis*, “Konstantin’in şehri”. O yılların paralarında da bu ad yazar. *Nova Roma*, yani “Yeni Roma” ise şehrin adından çok unvanıydı. Bu ad, farklı dillerde bin altı yüz yıl yaşayacaktı.
 
-_Görsel notu: Konstantin şehri, Justinianus Ayasofya’yı Meryem’e sunar: Ayasofya’nın güneybatı girişindeki 10. yüzyıl mozaiği._
-
-**3. anitlar** · Harita **severus** (2.7×2.1 km) · katmanlar: konstantin, yollar · çizilerek gelir: yollar · işaretler: Konstantin Sütunu, Milion, Hipodrom, Ayasofya
+**3. anitlar** · Canlı sahne **forum-330** (çekim: anitlar)
 
 Konstantin yeni başkenti bir imparatorluk merkezine yaraşır anıtlarla donattı. Forumunun ortasına, tepesinde kendi heykelinin durduğu porfir bir sütun diktirdi: bugün Çemberlitaş diye bilinen sütun. İmparatorluğun bütün yollarının ölçüldüğü sıfır noktası Milion da bu dönemde kuruldu. Şehrin ana caddesi Mese, bugünkü Divanyolu’nun izinden giderdi.
 
-**4. hipodrom** · Hipodrom planı: pist, spina, Dikilitaş, Yılanlı Sütun, Örme Dikilitaş
+**4. hipodrom** · Canlı sahne **hipodrom** (çekim: hipodrom)
 
-Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 450 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.
+Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 430 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.
 
 > **Biliyor muydunuz?** Sultanahmet’teki Dikilitaş, şehrin kendisinden yaklaşık 800 yıl daha yaşlıdır: Firavun III. Thutmose onu MÖ 1450 dolaylarında Karnak’taki tapınağın önüne diktirmişti. _(Araştırma §6 [K36])_
 
-**5. dikilitas** · Görsel **dikilitas** (Ken Burns: sol)
+**5. dikilitas** · Canlı sahne **dikilitas-390** (çekim: dikilitas)
 
-Dikilitaşı Hipodrom’a diktiren I. Theodosius, kaidedeki kabartmada imparator locasında otururken görülür. 395’te Theodosius öldüğünde imparatorluk iki oğlu arasında paylaşıldı. Konstantinopolis bundan sonra Doğu Roma İmparatorluğu’nun başkenti olarak yoluna devam etti.
-
-_Görsel notu: Dikilitaş’ın kaidesi: imparator locasında I. Theodosius._
+Dikilitaşı 390’da Hipodrom’a diktiren I. Theodosius’tu. Kaidenin Latince yazıtı işin otuz günde, Yunancası otuz iki günde bittiğini söyler; kabartmalardan biri de imparatoru locasında otururken gösterir. 395’te Theodosius öldüğünde imparatorluk iki oğlu arasında paylaşıldı. Konstantinopolis bundan sonra Doğu Roma İmparatorluğu’nun başkenti olarak yoluna devam etti.
 
 > **Biliyor muydunuz?** Fener Rum Patriği’nin resmî unvanında bugün de “Yeni Roma” geçer. Şehir 381’de toplanan İstanbul Konsili’nin kararlarında da bu adla anılır. _(Araştırma §6 [K3])_
 
@@ -226,31 +220,47 @@ _Görsel notu: Dikilitaş’ın kaidesi: imparator locasında I. Theodosius._
 **Şehrin adı:** Konstantinopolis (halk dilinde ἡ Πόλις, “Şehir”)  
 **Yönetenler:** II. Theodosius (408–450) · I. Justinianus (527–565) ve Theodora
 
-**1. kara-surlari** · Harita **yarimada** (7.8×5.6 km) · katmanlar: konstantin, theodosius, blakherna, denizsurlari · çizilerek gelir: theodosius, blakherna, denizsurlari · işaretler: Altınkapı, Blakherna
+**1. kara-surlari** · Canlı sahne **kara-surlari-447** (çekim: kara-surlari)
 
-Şehir büyüdükçe Konstantin’in suru dar geldi. Çocuk yaştaki II. Theodosius adına devleti yöneten vali Anthemios, iki kilometre kadar batıda yeni bir sur yaptırdı; 413’te tamamlanan sur, Marmara’dan Haliç’e 5,7 kilometre boyunca uzanıyordu. Doksan altı kuleli iç surun önünde bir dış sur ve geniş bir hendek vardı. Bu üç katlı savunma hattı 1453’e kadar hiçbir ordu tarafından zorla aşılamadı.
+Şehir büyüdükçe Konstantin’in suru dar geldi. Çocuk yaştaki II. Theodosius adına devleti yöneten vali Anthemios, iki kilometre kadar batıda yeni bir sur yaptırdı; 413’te tamamlanan sur Marmara’dan Haliç’e uzanıyordu; bugün Tekfur Sarayı’na kadar olan 5,7 kilometresi duruyor. Doksan altı kuleli iç surun önünde bir dış sur ve geniş bir hendek vardı. Bu üç katlı savunma hattı 1453’e kadar hiçbir ordu tarafından zorla aşılamadı.
 
-**2. surlar-bugun** · Görsel **surlar** (Ken Burns: sag)
+**2. surlar-bugun** · Canlı sahne **kara-surlari-447** (çekim: surlar-bugun)
 
-447’de büyük bir deprem surların bir bölümünü yıktığında Hun hükümdarı Attila’nın ordusu Balkanlarda ilerliyordu. Hipodrom’un iki büyük yarış tarafı, Maviler ve Yeşiller, onarım için on altı bin kişi verdi; surlar altmış günde yeniden ayağa kaldırıldı. Dış surun da bu sırada eklendiği düşünülür.
+447’de büyük bir deprem surların bir bölümünü yıktığında Hun hükümdarı Attila’nın ordusu Balkanlarda ilerliyordu. Hipodrom’un iki büyük yarış tarafı, Maviler ve Yeşiller, yüzyıllar sonra yazılmış bir anlatıya göre onarıma on altı bin kişi verdi; surlar altmış günde yeniden ayağa kaldırıldı. Dış surun da bu sırada eklendiği düşünülür.
 
 > **Biliyor muydunuz?** San Francisco’daki Golden Gate adını Haliç’ten alır: Frémont 1846’da bu boğaza, Bizans limanına Altın Boynuz denmesiyle aynı gerekçeyle “Altın Kapı” dedi. _(Araştırma §7 [K113])_
 
-**3. nika** · Harita **severus** (2.7×2.1 km) · katmanlar: konstantin, yollar · işaretler: Hipodrom, Ayasofya · ışık: yangin
+**3. porphyrios** · Canlı sahne **hipodrom** (çekim: porphyrios)
+
+Yarış sürücüleri bu şehrin yıldızlarıydı. En ünlüleri Porphyrios, 500 dolaylarında hem Maviler hem Yeşiller için yarıştı ve altmış yaşında hâlâ pistteydi. Hipodrom’un ortasına onun için birkaç bronz heykel dikildi. Heykeller kayboldu, ama ikisinin mermer kaidesi bugün İstanbul Arkeoloji Müzeleri’nde: üzerlerinde arabasıyla Porphyrios, onu selamlayan taraftarlar ve atlarının adları görülür.
+
+> **Biliyor muydunuz?** Kazanan sürücünün, yendiği rakibinin atlarını alıp yeniden yarışmasına ve bir daha kazanmasına *diversium* denirdi. Kaidelerdeki şiirler Porphyrios’un bunu tek günde iki kez başardığını söyler. _(A. Cameron, *Porphyrius the Charioteer* (1973))_
+
+**4. nika** · Canlı sahne **nika** (çekim: nika)
 
 Ocak 532’de Hipodrom’daki yarışlar bir isyana dönüştü. Normalde birbirine rakip olan Maviler ve Yeşiller, İmparator I. Justinianus’a karşı birleşip “Nika!”, yani “Yen!” diye bağırarak sokaklara döküldü. Günlerce süren yangınlarda şehrin merkezi ve Ayasofya kül oldu. Çağın tarihçisi Prokopios’a göre isyan, Hipodrom’da otuz bin kişinin öldürülmesiyle bastırıldı.
 
-**4. ayasofya** · Ayasofya kesiti çizilir: kemerler → pandantifler → 40 pencere → kubbe
+**5. ayasofya** · Canlı sahne **ayasofya-537** (çekim: ayasofya)
 
-Justinianus yanan kilisenin yerine çok daha büyüğünü yaptırdı. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; yapım 532’de başladı ve yeni Ayasofya 27 Aralık 537’de açıldı. Dört büyük kemerin arasındaki pandantifler, kırk pencereli bir halkayı ve onun üzerindeki kubbeyi taşır. 558 depreminde çöken kubbe daha yüksek olarak yeniden yapıldı; tepesi bugün yerden 55,6 metre yüksektedir.
+Justinianus yanan kilisenin yerine çok daha büyüğünü yaptırdı. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; yapım 532’de başladı ve yeni Ayasofya 27 Aralık 537’de açıldı. Dört büyük kemerin arasındaki pandantifler, kırk pencereli bir halkayı ve onun üzerindeki kubbeyi taşır. Aralık 557 depreminde çatlayan ilk kubbe, 558 Mayıs’ında onarılırken çöktü ve daha yüksek olarak yeniden yapıldı; tepesi bugün yerden 55,6 metre yüksektedir.
 
-**5. ayasofya-ic** · Görsel **fossati_ic** (Ken Burns: yukari) · _[rivayet]_
+**6. ayasofya-ic** · Canlı sahne **ayasofya-ic** (çekim: ayasofya-ic) · _[rivayet]_
 
 Kubbenin dibindeki pencerelerden giren ışık, onu boşlukta asılı duruyormuş gibi gösterir. Ayasofya’nın kubbesi, 16. yüzyılın sonunda Roma’daki Aziz Petrus Bazilikası’nınki tamamlanana kadar bin yıldan uzun bir süre dünyanın en büyük pandantifli kubbesi olarak kaldı. Justinianus’un açılışta “Süleyman, seni geçtim!” dediği ise ancak 9. yüzyıl dolaylarında yazılmış bir efsane metninde geçer.
 
-_Görsel notu: Ayasofya’nın içi, Fossati’nin 1852 litografisinde._
+**7. sarnic** · Canlı sahne **yerebatan** (çekim: sarnic)
 
-**6. belisarius** · Görsel **belisariuskule** (Ken Burns: in) · _[rivayet]_
+Kubbenin gölgesinde bir de yeraltı yapısı yükseldi. Prokopios, kurak yazlarda şehre su kalsın diye Justinianus’un bir bazilikanın avlusunu kazdırıp dev bir sarnıca çevirttiğini anlatır. Bugün *Yerebatan* dediğimiz bu salonun tonozlarını 336 mermer sütun taşır. Sütunların birçoğunun başka yapılardan toplandığı düşünülür; ikisinin altında, biri yan, biri baş aşağı duran Medusa başları vardır. Neden böyle konduklarını kesin olarak bilen yok.
+
+> **Biliyor muydunuz?** Sarnıcı 1540’larda Avrupalılara tanıtan Petrus Gyllius, evlerinin bodrumundaki kuyudan su çeken, hatta balık tutan İstanbulluların izini sürmüştü. Üstünde yaşayanların çoğu altında ne olduğunu bilmiyordu. _(P. Gyllius, *De topographia Constantinopoleos* 2.20)_
+
+**8. veba** · Canlı sahne **veba-542** (çekim: veba) · _[tartışmalı]_
+
+542 baharında şehre veba ulaştı. O günleri burada yaşayan Prokopios, sokakların boşaldığını, her işin durduğunu, dışarıda en çok ölü taşıyanlara rastlandığını yazar. Justinianus cenazeler için Theodoros adlı görevlisine para verdi. Mezar yeri kalmayınca ölüler karşı kıyıya, Sykai (bugünkü Galata) surlarının kulelerine götürüldü. İmparator da hastalandı ama iyileşti. Prokopios en ağır günlerde günde beş bin, hatta on binden fazla kişinin öldüğünü söyler. Bugünün tarihçileri bu sayılara ihtiyatla yaklaşıyor; salgının etkisi hâlâ tartışılıyor.
+
+> **Biliyor muydunuz?** Hastalığın adını 2013’te bir mezarlık doğruladı. Bavyera’daki Aschheim’da 6. yüzyılda birlikte gömülen kişilerin dişlerinde veba bakterisi *Yersinia pestis*’in izi bulundu. _(M. Harbeck ve ark., *PLoS Pathogens* 9 (2013))_
+
+**9. belisarius** · Görsel **belisariuskule** (Ken Burns: in) · _[rivayet]_
 
 **Efsane:** Justinianus’un ünlü komutanı Belisarius sonunda gözden düşmüş, kör edilmiş ve “Belisarius’a bir obolos verin” diyerek dilenmişti. Yenikapı açığında bir zamanlar duran deniz kulesi de onun adıyla anılır.  
 **Tarih:** Belisarius 562’de imparatora karşı bir komploya karışmakla suçlanıp yargılandı, ertesi yıl affedildi ve 565’te öldü. Körlük hikâyesi ölümünden yüzyıllar sonra ortaya çıkar. Kuleyi ona bağlayan çağdaş bir kaynak da yoktur; Piri Reis’e dayanan İstanbul resminde kulenin adı *Kule-i Hamza*’dır.
@@ -264,48 +274,68 @@ _Görsel notu: Nicolas de Fer, 1696: solda, Marmara kıyısının önünde deniz
 
 **1. ordular** · Harita **sehir** (11.5×8.2 km) · katmanlar: theodosius, blakherna, denizsurlari, ordular · çizilerek gelir: ordular · _[şematik]_
 
-Justinianus’tan sonraki dört yüz yıl boyunca şehir, neredeyse her kuşağın bir kuşatma gördüğü bir kale-başkente dönüştü. 626’da Avarlar ve Persler iki yakadan birlikte saldırdı; 674–678 ve 717–718’de Arap orduları ve donanmaları geldi; ardından Bulgarlar ve Ruslar şanslarını denedi. Hiçbiri kara surlarını aşamadı.
+Justinianus’tan sonraki dört yüz yıl boyunca şehir, neredeyse her kuşağın bir kuşatma gördüğü bir kale-başkente dönüştü. 626’da Avarlar ve Persler iki yakadan birlikte saldırdı; 670’lerde ve 717–718’de Arap orduları ve donanmaları geldi (ilk kuşatmanın yılları bugün de tartışılıyor); ardından Bulgarlar ve Ruslar şanslarını denedi. Hiçbiri kara surlarını aşamadı.
 
-**2. rum-atesi** · Görsel **rumatesi** (Ken Burns: in)
+**2. rum-atesi** · Canlı sahne **rum-atesi** (çekim: rum-atesi)
 
-Bizans’ın denizdeki en büyük silahı, kaynaklarda “Rum ateşi” diye anılan sıvı bir yangındı. Gemilerin burnundaki borulardan püskürtülen bu ateş suda sönmüyordu. Bizanslı tarihçi Theophanes onu Suriyeli mimar Kallinikos’a atfeder. 7. ve 8. yüzyıl kuşatmalarında Arap donanmaları büyük ölçüde bu silahla yakıldı.
-
-_Görsel notu: Rum ateşi, 12. yüzyıl Madrid Skylitzes yazmasında._
+Bizans’ın denizdeki en büyük silahı, kaynaklarda “Rum ateşi” diye anılan sıvı bir yangındı. Gemilerin burnundaki borulardan püskürtülen bu ateş suda sönmüyordu. Bizanslı tarihçi Theophanes onu Suriyeli mimar Kallinikos’a atfeder. 7. ve 8. yüzyıl kuşatmalarında pek çok Arap gemisi bu silahla yakıldı; donanmalar en ağır kayıplarını ise dönüş yolundaki fırtınalarda verdi.
 
 > **Biliyor muydunuz?** Rum ateşinin formülü bugün bilinmiyor: bir devlet sırrıydı ve sırrıyla birlikte kayboldu. _(Araştırma §8 [K49])_
 
-**3. uzak-adlar** · Adlar sahnesi: **disaridan**
+**3. theodosius-limani** · Canlı sahne **theodosius-limani** (çekim: theodosius-limani)
+
+Bu yüzyıllarda şehrin en önemli limanlarından biri Marmara kıyısında, bugünkü Yenikapı’daydı. I. Theodosius’un yaptırdığı liman zamanla dere çamuruyla doldu ve karaya karıştı. 2004’te başlayan kazılarda dolgusundan binlerce amfora ile 5. yüzyıldan 11. yüzyıl başına uzanan 37 batık çıktı. Biri, 9. yüzyıldan kalma, boyu dokuz metreyi biraz aşan küçük bir yük teknesiydi. Gemilerin kiminin fırtınada battığı, kiminin de eskidiği için limana bırakıldığı düşünülüyor.
+
+> **Biliyor muydunuz?** O küçük tekne, Yenikapı 12, batığından yola çıkılarak yeniden yapıldı ve 2017’de Tuzla’da denize indirildi. 2019’da İstanbul’daki Rahmi M. Koç Müzesi’nde sergilendi. _(*Hürriyet Daily News*, “Replica of ancient shipwreck at Rahmi Koç Museum”, 22 Şubat 2019)_
+
+**4. uzak-adlar** · Adlar sahnesi: **disaridan**
 
 Şehrin ünü imparatorluğun sınırlarını çoktan aşmıştı ve her halk ona kendi dilinde bir ad verdi. İskandinavlar *Mikligarðr*, “Büyük Kale” dedi; Slavlar *Tsarigrad*, “İmparatorun şehri”. Araplar Konstantinopolis adını *Qusṭanṭīniyya* biçiminde benimsedi; Çin kayıtları ise Bizans’tan *Fulin* diye söz eder.
 
-**4. runler** · Görsel **runler** (Ken Burns: in)
+**5. magnaura** · Canlı sahne **magnaura** (çekim: magnaura)
+
+949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’nda gördüklerini yazdı. Tahtın önünde yaldızlı tunçtan bir ağaç duruyor, dallarındaki kuşların her biri kendi türünün sesini çıkarıyordu; altın kaplı aslanlar kuyruklarını yere vurup kükrüyordu. Liutprand üç kez yere kapandı. Başını kaldırdığında, az önce biraz yüksekte oturan imparator tavana yakın bir yere çıkmıştı ve üstünde başka bir giysi vardı.
+
+> **Biliyor muydunuz?** Liutprand tahtın nasıl yükseldiğini anlayamadı; üzüm cenderesinin kollarını kaldıran türden bir araç olabileceğini düşündü. Aslanlardan ise korkmadı: neyle karşılaşacağını önceden sorup öğrenmişti. _(Liutprand, *Antapodosis* 6.5)_
+
+**6. runler** · Canlı sahne **runler** (çekim: runler)
 
 Bu uzak ülkelerden gelenlerin bir kısmı şehirde iz bıraktı. Ayasofya’nın üst galerisindeki mermer korkuluğa İskandinav run harfleriyle bir yazı kazınmıştır; bugün okunabilen tek parça “…ftan”, yani Halfdan adıdır. Yazıyı büyük olasılıkla imparatorun İskandinav muhafız birliği Vareglerden biri kazıdı.
 
-> **Biliyor muydunuz?** 949’da şehre elçi olarak gelen Cremonalı Liutprand, Magnaura Sarayı’ndaki tahtı anlatır: tahtın yanında mekanik aslanlar kükrüyor, altın kuşlar ötüyordu. _(Araştırma §8 [K59])_
+> **Biliyor muydunuz?** 1975’te karşıdaki kuzey galerisinin bir nişinde ikinci bir run yazısı görüldü. Orada da kısa bir ad okunuyor: Ári ya da Árni. _(M. G. Larsson, *Fornvännen* 84 (1989))_
+
+**7. aforoz** · Canlı sahne **aforoz-1054** (çekim: aforoz)
+
+16 Temmuz 1054 Cumartesi, Ayasofya’da ayin başlarken Kardinal Humbert ile iki papalık elçisi sunağa yürüdü, üstüne bir aforoz belgesi bıraktı ve çıktı. Bir altdiyakon peşlerinden koşup belgeyi geri vermek istedi; almadılar, belge yere düştü. Metin iki kiliseyi değil, Patrik Mihail Kerularios’u ve yandaşlarını hedef alıyordu. Birkaç gün sonra patriğin sinodu da elçileri aforoz etti. O gün kimse Hristiyanlığın ikiye bölündüğünü düşünmedi; kopuş, 1204’ün de ağırlığıyla, zamanla yerleşti.
+
+> **Biliyor muydunuz?** Elçileri gönderen Papa IX. Leo nisanda ölmüştü; yetkilerinin o gün hâlâ geçerli olup olmadığı bugün de tartışılır. Karşılıklı aforozları Papa VI. Paulus ile Patrik Athenagoras ancak 7 Aralık 1965’te kaldırdı. _(The Great Schism: Medieval Myth?, Medievalists.net, 2026; Katolik-Ortodoks Ortak Bildirisi, 7 Aralık 1965)_
 
 ## IX. 1204 · 1081 – 1261
 
 **Şehrin adı:** Konstantinopolis (Latinler için Constantinopolis)  
 **Yönetenler:** I. Aleksios Komnenos (1081–1118) · Latin imparatorları (1204–1261) · VIII. Mikhail Palaiologos
 
-**1. mahalleler** · Harita **halic** (4.8×3.4 km) · katmanlar: theodosius, denizsurlari · işaretler: İtalyan mahalleleri
+**1. pantokrator** · Canlı sahne **pantokrator-hastanesi** (çekim: pantokrator)
+
+II. İoannes Komnenos ile eşi Eirene’nin kurduğu Pantokrator Manastırı’nın, bugünkü Zeyrek Camii’nin, bir de hastanesi vardı. Ekim 1136 tarihli vakfiye elli yatağı beş koğuşa böler; her koğuşun hekimini, yatakların örtüsünü, haftada iki yıkanmayı tek tek yazar. Kadınlar koğuşunda bir kadın hekim de çalışırdı. Binadan bugüne bir şey kalmadı; hastaneyi yalnız bu belgeden tanıyoruz.
+
+> **Biliyor muydunuz?** Vakfiye ayrıntıyı seviyordu: hastanenin üç ocağına yılda yirmi araba kömür, her yatağa hasır, döşek, yastık ve örtü, kışın da iki battaniye daha ayrılmıştı. _(P. Gautier, *Revue des études byzantines* 32 (1974))_
+
+**2. mahalleler** · Harita **halic** (4.8×3.4 km) · katmanlar: theodosius, denizsurlari · işaretler: İtalyan mahalleleri
 
 11. yüzyılın sonunda I. Aleksios Komnenos, Normanlara karşı Venedik donanmasının desteğini aldı ve karşılığında Venedikli tüccarlara Haliç kıyısında bir mahalle ile vergi ayrıcalıkları verdi. Zamanla kıyı Venedik, Pisa, Amalfi ve Ceneviz tüccarlarının mahalleleriyle doldu; 12. yüzyılın sonunda şehirde 60.000–80.000 yabancı yaşıyordu. İtalyanların zenginliğine duyulan öfke, 1182’de Latinlere karşı kanlı bir ayaklanmaya dönüştü.
 
-**2. haclilar** · Görsel **delacroix** (Ken Burns: in)
+**3. haclilar** · Canlı sahne **hacli-1204** (çekim: haclilar)
 
-Kudüs’ü almak için yola çıkan Dördüncü Haçlı Seferi’nin ordusu, Venedik’e olan borcunu ödemek ve tahttan indirilmiş bir Bizans prensini yeniden tahta çıkarmak için rotasını Konstantinopolis’e çevirdi. 12 Nisan 1204’te Haçlılar Venedik gemilerinden Haliç surlarına tırmanarak şehre girdi. Bunu üç gün süren bir yağma izledi.
+Kudüs’ü almak için yola çıkan Dördüncü Haçlı Seferi’nin ordusu, Venedik’e olan borcunu ödemek ve tahttan indirilmiş Bizans imparatoru ile oğlunu tahta çıkarmak için rotasını Konstantinopolis’e çevirdi. 12 Nisan 1204’te Haçlılar Venedik gemilerinden Haliç surlarına tırmanarak şehre girdi. Bunu üç gün süren bir yağma izledi.
 
-_Görsel notu: Delacroix, *Haçlıların Konstantinopolis’e girişi*, 1840: olaydan altı yüz yıl sonra yapılmış romantik bir tablo._
+**4. atlar** · Canlı sahne **atlar-1204** (çekim: atlar)
 
-**3. atlar** · Harita **severus** (2.7×2.1 km) · katmanlar: denizsurlari, yollar · işaretler: Hipodrom, Ayasofya · ışık: yangin
-
-Yağmada şehrin yüzyıllardır biriktirdiği hazineler Avrupa’ya dağıldı. Hipodrom’u süsleyen dört yaldızlı at heykeli Venedik’e götürüldü; bugün San Marco Bazilikası’ndadır. Seferi yöneten yaşlı ve kör Venedik Doçu Enrico Dandolo ise ertesi yıl şehirde öldü ve Ayasofya’ya gömüldü.
+Yağmada şehrin yüzyıllardır biriktirdiği hazineler Avrupa’ya dağıldı. Hipodrom’u süsleyen dört yaldızlı at heykeli Venedik’e götürüldü; bugün San Marco Bazilikası’ndadır. Seferin önderlerinden, yaşlı ve kör Venedik Doçu Enrico Dandolo ise ertesi yıl şehirde öldü ve Ayasofya’ya gömüldü.
 
 > **Biliyor muydunuz?** San Marco’nun “bronz” diye bilinen atları, yapılan analizlere göre aslında en az yüzde 96,67 bakırdır. _(Araştırma §9 [K66])_
 
-**4. altinkapi** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari · işaretler: Altınkapı
+**5. altinkapi** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari · işaretler: Altınkapı
 
 Haçlılar şehirde bir Latin imparatorluğu kurarken Bizans soyluları İznik’e çekilip direnişi orada sürdürdü. 1261 yazında İznik İmparatorluğu’nun generali Aleksios Strategopulos, Latin garnizonu şehir dışındayken Konstantinopolis’i neredeyse rastlantıyla ele geçirdi. 15 Ağustos 1261’de VIII. Mikhail Palaiologos şehre Altınkapı’dan girdi; bu, kapıdan yapılan son zafer girişi oldu.
 
@@ -324,13 +354,19 @@ Palaiologoslar döneminde imparatorluk küçüldükçe başkent de boşaldı. 13
 
 _Görsel notu: Deesis mozaiği, Ayasofya, 1261’den sonra._
 
-**3. hisarlar** · Harita **dar** (2.6×2.2 km) · işaretler: Anadoluhisarı, Rumelihisarı
+**3. kariye** · Canlı sahne **kariye-1320** (çekim: kariye)
+
+Aynı dönemin öbür büyük eseri, surların yakınındaki Khora Manastırı’nın kilisesi, bugünkü Kariye Camii’dir. İmparatorun en yakın devlet adamı Theodoros Metokhites, 1315 ile 1321 arasında kiliseyi mozaik ve fresklerle bezetti. Kapının üstündeki mozaikte diz çökmüş, kilisesinin modelini İsa’ya uzatır. 1328’de imparator tahtını yitirince o da gözden düşüp sürüldü. Döndüğünde kendi onarttığı manastıra çekildi ve 1332’de orada öldü.
+
+> **Biliyor muydunuz?** Metokhites kitaplığını da Khora’ya bırakmıştı. Sürgündeyken keşişlere yazdığı mektupta kitaplarına iyi bakmalarını istedi. _(I. Ševčenko, *The Kariye Djami* IV (1975))_
+
+**4. hisarlar** · Canlı sahne **rumeli-hisari** (çekim: hisarlar)
 
 Bu sırada Osmanlılar Anadolu’dan Balkanlara yayılmış, şehri dört bir yandan çevirmişti. Yıldırım Bayezid 1390’larda şehri yıllarca abluka altında tuttu ve Boğaz’ın Asya yakasına Anadoluhisarı’nı yaptırdı. 1452’de II. Mehmed de tam karşısına Rumelihisarı’nı dikti. Böylece Boğaz’ın en dar yeri, Dareios’un köprüsünün kurulduğu söylenen geçit, Osmanlıların denetimine girdi; buradan geçmek isteyen her gemi ya duracak ya da batırılmayı göze alacaktı.
 
 > **Biliyor muydunuz?** Rumelihisarı bir yıl dolmadan yükseldi: yapımına 1452 baharında başlandı, aynı yıl bitti. Üç büyük kulesini Çandarlı Halil, Zağanos ve Saruca paşalar yaptırdı. _(Araştırma §10 [K16])_
 
-**4. stin-poli** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari, galata
+**5. stin-poli** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari, galata
 
 > στην Πόλι  
 > “stin Poli”: Şehre, Şehir’de  
@@ -343,37 +379,47 @@ Türkler bu dönemde şehre artık İstanbul diyordu. Ad, Rumların gündelik ko
 **Şehrin adı:** Konstantinopolis  
 **Yönetenler:** XI. Konstantinos Palaiologos (1449–1453) · II. Mehmed (1451–1481)
 
-**1. zincir** · Harita **halic** (4.8×3.4 km) · katmanlar: theodosius, blakherna, denizsurlari, galata, zincir · çizilerek gelir: zincir
+**1. zincir** · Canlı sahne **halic-zinciri** (çekim: zincir)
 
 Kuşatma 6 Nisan 1453’te başladı. Bizanslılar, Osmanlı donanmasının Haliç’e girmesini önlemek için limanın ağzına şehirden Galata’ya uzanan kalın bir zincir gerdi. İmparatorun sırdaşı Sphrantzes’in sayımına göre surları savunacak yalnızca 4.773 Rum ve 200 yabancı vardı. Karşılarında on binlerce kişilik bir ordu ve dökümcü Orban’ın döktüğü dev toplar duruyordu.
 
 > **Biliyor muydunuz?** Haliç’i 1453’te kapattığı kabul edilen zincirin parçaları bugün İstanbul Arkeoloji Müzeleri’nde ve Rumelihisarı’nın bahçesinde sergileniyor. _(Araştırma §11 [K5][K16])_
 
-**2. top-atesi** · Görsel **tavernier** (Ken Burns: sol)
+**2. top-atesi** · Canlı sahne **halic-zinciri** (çekim: top-atesi)
 
 Osmanlı topları en ağır ateşi, Lykos deresinin vadisine, surların en zayıf kesimine yöneltti. Denizde ise ilk başarı Bizans’ın oldu: 20 Nisan’da yardım getiren dört Hristiyan gemisi Osmanlı donanmasını yararak zincirin ardındaki limana sığındı. Bu yenilgi üzerine II. Mehmed donanma komutanı Baltaoğlu’nu görevden aldı.
 
-_Görsel notu: Kuşatma, Jean Le Tavernier’nin 1455’ten sonra yaptığı minyatürde._
-
-**3. gemiler-karadan** · Video: **gemiler** · _[şematik]_
+**3. gemiler-karadan** · Canlı sahne **karadan-gemiler** (çekim: gemiler-karadan)
 
 Zinciri aşamayan II. Mehmed cesur bir çözüme başvurdu. 21’i 22 Nisan’a bağlayan gece Osmanlı gemileri Boğaz kıyısında karaya çekildi, yağlanmış kızaklar üzerinde Galata’nın arkasındaki tepelerden aşırıldı ve Kasımpaşa’dan Haliç’e indirildi. Sabah olduğunda zincirin ardındaki limanda yetmiş kadar Osmanlı gemisi vardı.
 
-**4. gemiler-harita** · Harita **gemiler** (5.6×3.7 km) · katmanlar: galata, zincir, gemiler, denizsurlari · işaretler: Diplokionion, Pera sırtı, Kasımpaşa · _[hesap]_
+**4. gemiler-harita** · Canlı sahne **karadan-gemiler** (çekim: gemiler-harita) · _[hesap]_
 
 Gemilerin hangi yoldan geçtiği tam olarak bilinmiyor; kaynaklar genellikle Beşiktaş–Dolmabahçe kıyısından başlayıp Kasımpaşa’da biten bir güzergâhtan söz eder. Bugünkü arazi verilerine göre Boğaz’dan Haliç’e Galata surlarının dışından inen her yol, en az 70 metre yüksekliğinde bir sırtı aşmak zorundadır. Bu, yirmi katlı bir binanın yüksekliğine denk gelir.
 
-**5. zonaro** · Görsel **zonaro_gemiler** (Ken Burns: sag)
+**5. zonaro** · Canlı sahne **karadan-gemiler** (çekim: zonaro)
 
-Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; şehirde ay tutulması ve sis gibi olaylar kötüye yoruldu. Mayıs ayının sonunda II. Mehmed son saldırıya karar verdi.
+Haliç’e inen gemiler savunmayı derinden sarstı: zaten az olan askerler şimdi Haliç surlarına da dağıtılmak zorundaydı. Mayıs boyunca bombardıman, lağımlar ve kıtlık sürdü; kuşatılmışlar her olağandışı olayı bir alamet gibi okumaya başladı.
 
-_Görsel notu: Fausto Zonaro, *Gemilerin Haliç’e indirilmesi*, 1908._
+**6. lagim** · Canlı sahne **lagim-savasi** (çekim: lagim)
 
-**6. son-saldiri** · Harita **yarimada** (7.8×5.6 km) · katmanlar: lykos, theodosius, blakherna, denizsurlari, galata · işaretler: Topkapı · ışık: yangin
+Savaş yer altında da sürdü. Zağanos Paşa’nın emrindeki madenciler, Sırbistan’ın Novo Brdo gümüş ocaklarından getirilmişti; Kaligaria’da, bugünkü Eğrikapı yakınında surun altına tünel kazıyorlardı. İlk lağım 16 Mayıs’ta bulundu. Savunmada bu işi Johannes Grant yönetiyordu: adamları toprağı dinleyip karşı tünel açtı, içeri girip direkleri ateşe verdi. Tavan, kazanların üstüne çöktü. 25 Mayıs’a kadar yeni lağımlar bulundu, hiçbiri suru yıkamadı.
 
-Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun sokaklarda savaşarak öldüğünü yazar.
+> **Biliyor muydunuz?** Savunmada bulunan Jacopo Tetaldi on dört lağım sayar. Savunucuların tünellere duman verdiğini, su saldığını, kimi zaman da yer altında göğüs göğüse dövüştüğünü anlatır. _(E. Pears, *The Destruction of the Greek Empire* (1903), Tetaldi’den)_
 
-**7. giris** · Görsel **zonaro_giris** (Ken Burns: in)
+**7. tutulma** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari, galata · ışık: gece · _[hesap]_
+
+22 Mayıs akşamı Ay, şehrin üzerinde kararmış olarak doğdu: kısmi bir Ay tutulmasıydı. Hesaba göre tutulmanın en büyük anında Ay henüz ufkun altındaydı ve Asya yakasından tutulmuş hâlde yükseldi. Bunun şehrin sonunu bildiren bir kehaneti gerçekleştirdiği söylendi. Dört gün sonra şehri koyu bir sis kapladı; Kritovulos, sis kalkınca Ayasofya’nın kubbesinde görülen tuhaf ışığın Tanrı’nın şehri terk edişine yorulduğunu yazar.
+
+> **Biliyor muydunuz?** Hesap (22 Mayıs 1453, Jülyen takvimi; yerel güneş saati): tutulma 17.40’ta başladı, en büyük anı 19.10’du; Ay’ın %77’si gölgedeydi ama Ay ufkun 2,8° altındaydı. Ay 19.23’te tutulmuş doğdu, Güneş 19.24’te battı; tutulma 20.39’da bitti. _(Hesap: Meeus, astronomy-engine ile denetlendi · Araştırma §11 [K6])_
+
+**8. son-saldiri** · Canlı sahne **son-saldiri** (çekim: son-saldiri)
+
+Saldırı 29 Mayıs’ta gece yarısından sonra başladı ve üç dalga hâlinde sürdü: önce düzensiz birlikler, ardından Anadolu askerleri, en son yeniçeriler. Kara surlarının savunmasını yöneten Cenevizli komutan Giovanni Giustiniani ağır yaralanıp çekilince savunma çöktü. Son imparator XI. Konstantinos Palaiologos’un nasıl öldüğü bilinmiyor; kaynakların çoğu onun surdaki gediğin ve kapının çevresinde öldüğünü yazar.
+
+> **Biliyor muydunuz?** Hesap (29 Mayıs 1453, Jülyen takvimi; Gregoryen takvimle 7 Haziran): İstanbul’da Güneş yerel güneş saatiyle 04.27’de doğdu. Şafaktan önce gökte, güneyde 40° yükseklikte, %64’ü aydınlık, küçülen bir Ay vardı. _(Hesap: Meeus, astronomy-engine ile denetlendi)_
+
+**9. giris** · Görsel **zonaro_giris** (Ken Burns: in)
 
 II. Mehmed aynı gün şehre girdi ve doğruca Ayasofya’ya gitti. Yağmayı durdurdu, binaları kendi malı ilan etti; Ayasofya camiye çevrildi ve 1 Haziran’da orada ilk cuma namazı kılındı. Yirmi bir yaşındaki sultan artık “Fatih” diye anılıyordu ve kendini Roma imparatorlarının mirasçısı sayarak *Kayser-i Rûm* unvanını kullandı.
 
@@ -388,7 +434,7 @@ _Görsel notu: Fausto Zonaro, *Fatih’in İstanbul’a girişi*, 1903._
 
 **1. iskan** · Grafik: **hane1477** (yalnız kaynaklı noktalar)
 
-Fetihten sonra şehir büyük ölçüde boşalmıştı. II. Mehmed önce gönüllü göçmenlere ev, bağ ve bahçe vaat etti; bu yeterli olmayınca Anadolu’nun ve Rumeli’nin dört bir yanından aileleri zorla getirtti. Kaçan Rumların dönmesine izin verildi ve 1454’te Gennadios Skholarios patrik yapıldı. 1477’de yapılan sayım şehirde 15.174 hane olduğunu gösterir.
+Fetihten sonra şehir büyük ölçüde boşalmıştı. II. Mehmed önce gönüllü göçmenlere ev, bağ ve bahçe vaat etti; bu yeterli olmayınca Anadolu’nun ve Rumeli’nin dört bir yanından aileleri zorla getirtti. Kaçan Rumların dönmesine izin verildi ve 1454’te Gennadios Skholarios patrik yapıldı. 1477’de yapılan sayım, Galata’yla birlikte 16.324 hane olduğunu gösterir.
 
 **2. katmanlar** · Harita **yarimada** (7.8×5.6 km) · katmanlar: theodosius, blakherna, denizsurlari, galata · işaretler: Topkapı Sarayı, Fatih Camii, Eski Saray, Bedesten, Yedikule, Eyüp
 
@@ -408,6 +454,12 @@ Osmanlı belgelerinde şehrin resmî adı, Arapça Qusṭanṭīniyya’dan gele
 
 _Görsel notu: Nürnberg Kroniği’nde Konstantinopolis, 1493._
 
+**5. deprem-1509** · Canlı sahne **deprem-1509** (çekim: deprem-1509)
+
+10 Eylül 1509 gecesi şehir büyük bir depremle sarsıldı. Dönemin tarihçisi Rûhî 109 mescidin yıkıldığını yazar, ama sonraki araştırmalar bu kadar yıkımı doğrulayamadı; minarelerin çoğu hasar gördü, surların onlarca burcu yıkıldı ya da çatladı. Artçılar haftalarca sürdü. Halk evine dönmeye korktu, bahçelerde ve meydanlarda çadırlarda yattı. Bu felaket *kıyamet-i suğra*, “küçük kıyamet” diye anıldı.
+
+> **Biliyor muydunuz?** Onarım için Anadolu’dan ve Rumeli’den on binlerce işçi ve binlerce usta getirildi, her haneden 22 akçe toplandı. Şehir surlarının onarımı 29 Mart 1510’da başladı, 1 Haziran’da bitti. _(K. Sawai, *Mediterranean World* 22 (2015))_
+
 ## XIII. Silüetin doğuşu · 1520 – 1600
 
 **Şehrin adı:** Kostantiniyye (onur adları Dersaadet, Âsitâne)  
@@ -425,23 +477,55 @@ Camiye çevrilen Ayasofya’ya minareler eklendi. Ardından dördüncü tepede F
 
 Bugün tanıdığımız silüeti ise büyük ölçüde Mimar Sinan çizdi. 1539’dan 1588’deki ölümüne kadar yarım yüzyıl boyunca saray başmimarı olan Sinan, şehrin tepelerini birer birer büyük camilerle taçlandırdı. Şehzade (1548), Süleymaniye (1557) ve Rüstem Paşa camileri bunların başında gelir; Ayasofya’ya da destek duvarları ve minareler ekledi.
 
-**4. lorichs** · Video: **lorichs**
+**4. suleymaniye-santiye** · Canlı sahne **suleymaniye-santiye** (çekim: suleymaniye-santiye)
+
+Süleymaniye’nin yapımı 1550’de başladı. Yalnız defterleri kalan son beş buçuk yılda iki milyon altı yüz binden çok iş günü harcandı. Çalışanların yarıdan çoğu ücretliydi; yanlarında acemi oğlanlar ve az sayıda forsa vardı. Ücretler her haftanın sonunda deftere işlendi ve bu defterlerin büyük bölümü bugün elimizde. 3.523 ustanın adını sayarlar: yarıya yakını Müslüman, yarıdan biraz fazlası Hristiyandı.
+
+> **Biliyor muydunuz?** Kubbe kapanıp yazısı yazıldığında iskele hâlâ içerideydi. Sinan’ı çekemeyenler padişaha bunun kusur gizlemek için olduğunu, kubbenin duracağının şüpheli olduğunu anlattı. _(Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*)_
+
+**5. suleymaniye-ic** · Canlı sahne **suleymaniye-ic** (çekim: suleymaniye-ic)
+
+Cami 1557’de açıldı. İçeride yükü dört fil ayağı taşır; yanlardaki pencereli büyük duvarların altında dört yekpare granit sütun durur. Süs azdır: çini yalnız mihrabın çevresinde ve bazı pencerelerin üstünde kullanıldı, taş yüzeyler yalın bırakıldı. Kubbeye, gökleri ve yeri yerinde tutanı anan bir ayet yazıldı.
+
+> **Biliyor muydunuz?** Kaynaklara göre dört sütunun biri İstanbul’da Kıztaşı yakınından, biri İskenderiye’den gemiyle, biri Baalbek’ten, biri de saray bahçesinden getirildi. _(Sai Mustafa Çelebi, *Tezkiretü’l-bünyân*)_
+
+**6. kahvehane** · Canlı sahne **kahvehane-1555** (çekim: kahvehane)
+
+O yıllarda Tahtakale’de şehrin alışık olmadığı bir yer açıldı. Tarihçi Peçevî, Halepli Hakem ile Şamlı Şems’in 1554–1555’te birer büyük dükkân tutup kahve satmaya başladığını yazar. Gelenlerin kimi kitap okuyor, kimi tavla ya da satranç oynuyor, kimi şairlerin yeni gazellerini dinliyordu. Kahvehane öyle tutuldu ki bir süre sonra oturacak yer bulmak güçleşti.
+
+> **Biliyor muydunuz?** III. Murad kahvehaneleri kapattırmak istediyse de emri uygulanamadı. _(Araştırma §13 [K88][K128])_
+
+**7. lorichs** · Video: **lorichs**
 
 Danimarkalı ressam Melchior Lorichs 1559’da Haliç’in karşısından, Galata’dan bakarak şehrin on bir metreyi aşan bir panoramasını çizdi. Süleymaniye’nin yeni tamamlandığı yıllara ait bu çizim, silüetin oluştuğu anın eşsiz bir tanığıdır. Bu sitedeki levhalar da onun 1902’de yapılan tıpkıbasımından alındı.
 
-**5. sinan-portre** · Görsel **lokman_sinan** (Ken Burns: in)
+**8. sinan-portre** · Görsel **lokman_sinan** (Ken Burns: in)
 
 Sinan, Kayseri yöresinde Hristiyan bir ailede doğdu. 1512’de devşirme olarak İstanbul’a getirildi, yeniçeri ocağında yetişti ve seferlerde askerî mühendis olarak ün kazandı. Öldüğünde Süleymaniye’nin yanında, kendi yaptığı sade bir türbeye gömüldü. Bu yüzyılda şehrin onur adları da çoğaldı: *Dersaadet*, “Mutluluk Kapısı”; *Âsitâne*, “Eşik”; *Pâyitaht*, “Tahtın ayağı”.
 
 _Görsel notu: Ölçü çubuklu ak sakallı figür Mimar Sinan olarak bilinir: Kanuni’nin türbesinin yapımı, 1579 minyatürü._
 
-> **Biliyor muydunuz?** İstanbul’un ilk kahvehanesi 1554 ya da 1555’te açıldı. Kahvehaneler kısa sürede şehrin sohbet yerleri oldu; III. Murad onları kapattırmak istediyse de emri uygulanamadı. _(Araştırma §13 [K88][K128])_
+**9. kubbealti** · Canlı sahne **kubbealti** (çekim: kubbealti)
 
-**6. rasathane** · Görsel **taqi** (Ken Burns: sol)
+Topkapı’nın ikinci avlusunda, Kanuni’nin ilk yıllarında yenilenen kubbeli odada devlet haftada dört gün toplanıyordu. Sadrazam, vezirler, kazaskerler, defterdarlar ve nişancı şafakta yerlerini alır; hem devlet işlerini görüşür hem şikâyetleri dinlerdi. Kadın erkek, Müslüman ya da gayrimüslim, davası olan arzuhalini buraya kadar getirebilirdi. Padişahlar Fatih’ten beri divana başkanlık etmeyi adım adım bırakmıştı; Kanuni de toplantılara katılmıyordu. Ama yukarıda, Adalet Kulesi’ne açılan kafesli bir pencere vardı; padişah dilerse arkasına geçer, görünmeden dinlerdi.
 
-1577’de astronom Takiyüddin Tophane sırtında bir rasathane kurdu; Danimarka’da Tycho Brahe’nin Uraniborg’u da aynı yıllarda yükseliyordu. Ancak aynı yıl görülen büyük kuyruklu yıldızın ardından gelen veba ve ölümler rasathaneye bağlandı. Yapı 1580’de yıktırıldı.
+> **Biliyor muydunuz?** Pencereden ilk söz eden, sonradan nişancı olan Celâlzade Mustafa Çelebi’dir. Ona göre padişah vezirlerin oturduğu divanhaneyi ara sıra buradan izler, işlerin doğru yürüyüp yürümediğine kendi gözüyle bakardı. _(Celâlzade Mustafa Çelebi’den aktaran Gülru Necipoğlu, *Architecture, Ceremonial, and Power* (1991))_
 
-_Görsel notu: Takiyüddin’in rasathanesi, *Şehinşahnâme*, 1581 civarı._
+**10. saray-mutfagi** · Canlı sahne **topkapi-mutfak** (çekim: saray-mutfagi)
+
+1574’te çıkan bir yangın saray mutfaklarını harap etti; onarımı Mimar Sinan üstlendi. Yan yana on birimin her birinde önde hazırlık yeri, arkada yemeğin piştiği ocaklar vardı. Yamaklar, kalfalar ve ustalar bu kazanlardan her gün en az dört beş bin kişiye yemek çıkarırdı. Divan günlerinde siniler yalnız vezirlere gitmezdi: davası için avluda bekleyen halk da, askerler de saray yemeğinden payını alırdı.
+
+> **Biliyor muydunuz?** Yeniçerilere maaşlarının dağıtıldığı ulufe günlerinde bu sayı on beş bini bulabiliyordu. Zehre karşı bir önlem olarak, pişen yemekleri önce aşçılar, sonra çaşnigir tadardı. _(Fatma Sedes, “Topkapı Palace Kitchens… Matbah-ı Amire”, *Aydın Gastronomy* 9/2 (2025))_
+
+**11. rasathane** · Canlı sahne **rasathane** (çekim: rasathane)
+
+1577’de astronom Takiyüddin Tophane sırtında bir rasathane kurdu; Danimarka’da Tycho Brahe’nin Uraniborg’u da aynı yıllarda yükseliyordu. Aynı yıl gökte büyük bir kuyruklu yıldız göründü, ardından veba geldi. Biyografi yazarı Atâî’ye göre Şeyhülislam Kadızade, yıldızları gözlemenin felaket getireceğini söyledi; yapı Ocak 1580’de padişahın emriyle yıktırıldı.
+
+**12. senlik** · Canlı sahne **senlik-1582** (çekim: senlik)
+
+1582 yazında III. Murad, oğlu Mehmed’in sünneti için eski Hipodrom’da, Atmeydanı’nda elli günü aşan bir şenlik düzenledi. Loncalar işliklerini arabalara kurup meydandan geçti: camcılar ocağın başında, hamamcılar tekerlekli bir hamamın içinde çalışıyordu; mimarlar Süleymaniye’nin bir maketini taşıdı. Padişah alayları İbrahim Paşa Sarayı’na eklenen köşkten izledi. O günler *Sûrnâme-i Hümâyun*’un minyatürlerinde bugün de görülebiliyor.
+
+> **Biliyor muydunuz?** Alayların en gösterişli parçası nahıllardı: iskeletine balmumundan çiçek ve meyve dizilen, bereketi simgeleyen ağaçlar. En büyüklerini kalabalık bir ekip taşır, dört yandan iplerle doğrulturdu. _(A. T. Demirbaş, *MSGSÜ Sosyal Bilimler* 24 (2021); taşınışı için John Covel’in günlüğü, Edirne şenliği, 1675)_
 
 ## XIV. Lale ve yangın · 1600 – 1808
 
@@ -464,28 +548,52 @@ Evlerinin çoğu ahşap olan İstanbul’un en büyük düşmanı yangındı; ne
 
 _Görsel notu: Levnî, *Surnâme-i Vehbî*, 1720 şenliği._
 
+**4. deprem-1766** · Canlı sahne **deprem-1766** (çekim: deprem-1766)
+
+22 Mayıs 1766 sabahı, kurban bayramının üçüncü günü, büyük bir deprem şehri vurdu. Fatih’in 1470’te biten camisinin kubbesi çöktü, minareleri yıkıldı. Namaz bitmiş, kalabalık dağılmıştı; yine de yüzden fazla medrese öğrencisinin enkaz altında kaldığı yazılır. Hassa mimarları şehrin yapılarını tek tek dolaşıp hasarı kayda geçirdi. III. Mustafa camiyi başka bir planla yeniden yaptırdı: bugünkü Fatih Camii, 1771’de açılan bu ikinci yapıdır.
+
+> **Biliyor muydunuz?** Şadırvanlı avlu, taçkapı ve minarelerin alt kısımları ise Fatih’in yapısından kaldı. _(TDV İslâm Ansiklopedisi, “Fâtih Camii ve Külliyesi”)_
+
 ## XV. Köprü, buhar, tünel · 1808 – 1908
 
 **Şehrin adı:** Kostantiniyye (1876 Anayasası’nda “İstanbul”)  
 **Yönetenler:** II. Mahmud (1808–1839) · Abdülmecid · Abdülaziz · II. Abdülhamid
 
-**1. galata-koprusu** · Harita **galata** (2.6×2.0 km) · katmanlar: galata, galatakoprusu · çizilerek gelir: galatakoprusu
+**1. vaka-i-hayriye** · Canlı sahne **vaka-i-hayriye** (çekim: vaka-i-hayriye)
 
-19. yüzyıl, İstanbul için modernleşme yüzyılı oldu. II. Mahmud’un 1826’da yeniçeri ocağını kaldırması ve 1839’da Gülhane’de okunan Tanzimat Fermanı, devleti ve başkenti köklü bir dönüşüme soktu. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı; köprü parası ancak 31 Mayıs 1930’da kaldırıldı.
+19. yüzyıl İstanbul için modernleşme yüzyılı oldu ve top sesleriyle başladı. Haziran 1826’da II. Mahmud’un talimli yeni birliğine karşı çıkan yeniçeriler, kazanlarını Etmeydanı’na taşıdı; bu, başkaldırı demekti. 15 Haziran’da topçular, medrese öğrencileri ve mahalle halkı kışlaları kuşattı. Kapı topla açıldı, ahşap odalar yandı ve dört buçuk yüzyıllık ocak ortadan kalktı. Dönemin tarihçileri bu güne *Vaka-i Hayriye*, “Hayırlı Olay” dedi.
 
-**2. abdullah** · Görsel **abdullah_kopru** (Ken Burns: sag)
+> **Biliyor muydunuz?** “Kazan kaldırmak” deyimi buradan kalmadır. Her ortanın yemeği büyük bir kazanda pişerdi; kazanın meydana çıkarılması padişahın yemeğini, yani buyruğunu geri çevirmek anlamına gelirdi. _(K. Beydilli, “Vak‘a-i Hayriyye”, *TDV İslâm Ansiklopedisi* 42)_
+
+**2. galata-koprusu** · Canlı sahne **galata-koprusu** (çekim: galata-koprusu)
+
+Yeniçeri ocağının kalkmasını 1839’da Gülhane’de okunan Tanzimat Fermanı izledi; devlet ve başkent köklü bir dönüşüme girdi. 1845’te Karaköy ile Eminönü arasına ilk Galata Köprüsü kuruldu. Köprüden geçmek paralıydı: iki ucunda beyaz önlüklü tahsildarlar durur, yayadan, yük taşıyandan ve arabadan ayrı ücret alırdı. Köprü parası ancak 31 Mayıs 1930’da kaldırıldı.
+
+**3. abdullah** · Canlı sahne **galata-koprusu** (çekim: abdullah)
 
 Boğaz’ın iki yakası da buharla birbirine yaklaştı. 1851’de kurulan Şirket-i Hayriye, Osmanlı Devleti’nin ilk anonim şirketiydi. İngiltere’den getirttiği yandan çarklı vapurlar 1854’te Üsküdar’a ilk seferini yaptı ve vapur kısa sürede İstanbullunun gündelik hayatının parçası oldu.
 
-_Görsel notu: Galata Köprüsü, Abdullah Frères, 1880–1893._
+**4. selimiye** · Canlı sahne **selimiye-hastanesi** (çekim: selimiye)
 
-**3. tunel** · Harita **galata** (2.6×2.0 km) · katmanlar: galata, galatakoprusu, tunel · çizilerek gelir: tunel · işaretler: Karaköy, Beyoğlu
+1854’te Kırım Savaşı’na giren İngiltere, Üsküdar’daki Selimiye Kışlası’nı askerî hastane olarak kullandı. Florence Nightingale ile otuz sekiz hemşire 4 Kasım’da geldiğinde koğuşlar dolmuş, yaralılar koridorlara yatırılmıştı. Nightingale geceleri elinde katlanır bir fenerle yatakların arasında dolaşırdı; “Lambalı Kadın” adı buradan kaldı. Ölümleri asıl azaltan ise ertesi bahar lağımların temizlenmesi ve koğuşların havalandırılması oldu.
+
+> **Biliyor muydunuz?** Şubat 1855’te Selimiye’deki her yüz hastadan 42’si ölüyordu. Nightingale savaştan sonra bu sayıları grafiklere döktü ve askerlerin çoğunu yaraların değil, hastalığın öldürdüğünü gösterdi. _(National Army Museum, *Florence Nightingale*)_
+
+**5. tunel** · Canlı sahne **tunel-1875** (çekim: tunel)
 
 Karaköy’den Beyoğlu’na tırmanan dik yokuş da bir çözüm bekliyordu. 17 Ocak 1875’te iki semt arasında yeraltından işleyen Tünel açıldı. Londra metrosundan sonra dünyanın en eski ikinci yeraltı kent demiryolu olan Tünel, bugün de çalışmaktadır.
 
 > **Biliyor muydunuz?** Boğaz’ın altından tren geçirme fikri Marmaray’dan en az 122 yıl eskidir: 1891’de Simon Préault, içinden buharlı trenlerin geçeceği bir tüp önerdi. _(Araştırma §15 [K114])_
 
-**4. payitaht** · Görsel **yenicami1895** (Ken Burns: in)
+**6. bedesten** · Canlı sahne **bedesten** (çekim: bedesten)
+
+Eski şehirde ise alışverişin kalbi hâlâ Kapalıçarşı’ydı; onun kalbi de Fatih’in yaptırdığı on beş kubbeli Cevahir Bedesteni. Mücevher, silah ve antika burada satılır, tüccar parasını kalın duvarların içindeki mahzenlerde saklatırdı. Işık yalnız çatı altındaki küçük pencerelerden girer, yangın korkusuyla içeride tütün içilmezdi. 1870’lerde gelen İtalyan yazar Edmondo De Amicis burayı çarşıdan çok müzeye benzetti.
+
+**7. orient-express** · Canlı sahne **orient-express** (çekim: orient-express)
+
+Paris’ten İstanbul’a aktarmasız ilk tren 1 Haziran 1889’da yola çıktı; yolculuk 67 buçuk saat sürüyordu. 3 Kasım 1890’da Prusyalı mimar August Jasmund’un tasarladığı Sirkeci Garı açıldı. Orient Express’in yataklı ve yemekli vagonları diplomatları, tüccarları ve meraklı gezginleri üç gecede Haliç kıyısına indiriyordu. Vagonlar bugün akla gelen lacivert renkte değildi: cilalı tik ağacıyla kaplıydı, lacivert 1922’de geldi.
+
+**8. payitaht** · Görsel **yenicami1895** (Ken Burns: in)
 
 > “Devlet-i Osmaniyenin payitahtı İstanbul şehridir.”  
 > — Kanun-ı Esasî, 1876
@@ -578,7 +686,7 @@ _Katmanlar: eskikiyi, konstantin, theodosius, blakherna, denizsurlari, yollar, g
 Bugünkü yapı, 532’deki Nika ayaklanmasında yanan kilisenin yerine I. Justinianus’un yaptırdığı üçüncü Ayasofya’dır. Mimarları Trallesli Anthemios ile Miletli İsidoros’tu; 27 Aralık 537’de açılan kilise, dünyanın en geniş kapalı mekânıydı. Patriğin kilisesiydi ve imparatorlar burada taç giyerdi.
 
 **Hipodrom** (bugün Sultanahmet Meydanı) · an: `hipodrom`  
-Yaklaşık 450 metre uzunluğundaki araba yarışı pisti şehrin hem eğlence hem siyaset meydanıydı. Maviler ve Yeşiller adlı yarış tarafları burada imparatoru alkışlar ya da protesto ederdi; 532’deki Nika ayaklanması da burada başladı ve burada kanla bastırıldı. 1204’te Haçlılar, Hipodrom’u süsleyen bronz atları Venedik’e götürdü.
+Yaklaşık 430 metre uzunluğundaki araba yarışı pisti şehrin hem eğlence hem siyaset meydanıydı. Maviler ve Yeşiller adlı yarış tarafları burada imparatoru alkışlar ya da protesto ederdi; 532’deki Nika ayaklanması da burada başladı ve burada kanla bastırıldı. 1204’te Haçlılar, Hipodrom’u süsleyen bronz atları Venedik’e götürdü.
 
 **Konstantin Sütunu** (bugün Çemberlitaş) · an: `anitlar`  
 Konstantin kendi adını taşıyan forumun ortasına porfir taşından bir sütun diktirdi; tepesinde imparatorun heykeli duruyordu. Heykel 1106’da şiddetli bir fırtınada düştü. 1515 dolaylarında Osmanlılar gövdeyi demir çemberlerle sağlamlaştırdı; Türkçe adı Çemberlitaş buradan gelir.
@@ -666,4 +774,4 @@ Boğaz’ın iki yakasını birleştiren ilk köprü, Cumhuriyet’in ellinci y�
 
 ---
 
-Toplam: 17 bölüm, 82 an, 21 kart.
+Toplam: 17 bölüm, 104 an, 41 kart.

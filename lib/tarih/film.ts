@@ -112,7 +112,7 @@ export type LayerId =
   | 'ordular'; // 626–941 kuşatmaları (şematik oklar)
 
 export type SilhouetteStep = 'bizans' | 'fatih' | 'bayezid' | 'sinan' | 'sultanahmet' | 'yenicami';
-export type VideoId = 'ucus' | 'bogaz' | 'gemiler' | 'lorichs';
+export type VideoId = 'lorichs';
 export type ChartId = 'nufus' | 'hane1477';
 export type Tag = 'rivayet' | 'tartışmalı' | 'geç kaynak' | 'hesap' | 'şematik' | 'tek kaynak';
 
@@ -201,7 +201,7 @@ export const OPENING: readonly Beat[] = [
   },
   {
     id: 'ucus',
-    stage: { k: 'video', v: 'ucus' },
+    stage: { k: 'harita', view: 'bogaz' },
     text: 'İstanbul Boğazı, Karadeniz’i Marmara’ya bağlayan otuz bir kilometrelik bir su yoludur. En dar yerinde iki kıyıyı yalnızca yedi yüz metre kadar ayırır. Asya ile Avrupa’nın bu kadar yaklaştığı bu geçit, şehrin bütün tarihini belirleyecektir.',
     hold: 12500,
   },
@@ -314,7 +314,7 @@ export const CHAPTERS: readonly Chapter[] = [
     beats: [
       {
         id: 'dareios',
-        stage: { k: 'video', v: 'bogaz' },
+        stage: { k: 'harita', view: 'dar' },
         text: 'MÖ 513’te Pers kralı I. Dareios, Karadeniz’in kuzeyindeki bozkırlarda yaşayan İskitlere karşı büyük bir sefer başlattı. Asya’dan Avrupa’ya geçmek isteyen ordunun önünde tek bir engel vardı: Boğaz.',
         hold: 9000,
       },

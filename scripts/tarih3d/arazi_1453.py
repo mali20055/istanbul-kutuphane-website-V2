@@ -124,7 +124,7 @@ rgb[..., 1] = q & 255
 Image.fromarray(rgb, 'RGB').save(os.path.join(out_dir, 'arazi.png'), optimize=True)
 
 # ---- renk dokusu ----
-# rampa: bugünkü haritanın deri tonları (colorize.py), ışıklı sahnede görünsün diye bir kademe açık
+# rampa: bugünkü haritanın deri tonları (K-40), ışıklı sahnede görünsün diye bir kademe açık
 def ramp(e):
     stops = [(0, (104, 79, 48)), (30, (112, 85, 52)), (70, (122, 94, 58)), (140, (134, 104, 66)), (260, (146, 116, 76)), (450, (156, 126, 84))]
     e = np.clip(e, 0, 450)

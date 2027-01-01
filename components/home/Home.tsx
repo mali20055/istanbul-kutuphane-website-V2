@@ -192,10 +192,10 @@ export function Home() {
             href="/tarih"
             className="group relative block overflow-hidden rounded-l border border-line bg-[#0d0a07] focus-visible:outline-offset-4"
           >
-            {/* Videonun son karesi: gerçek yükseltiden tarihî yarımada (K-37) */}
+            {/* Belgeselin gravür haritasından bir kare: 1475’in yarımadası (K-88) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/tarih/video/ucus-1.avif"
+              src="/tarih/gravur/kare/kart.webp"
               alt=""
               loading="lazy"
               decoding="async"

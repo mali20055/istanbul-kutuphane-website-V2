@@ -21,13 +21,15 @@ export class Gezgin {
   constructor(
     private s: SahneOrnek,
     private ses: SahneSesi,
+    an = '',
   ) {
     const g = s.v.gez!;
-    const [x, z, r = 0, y] = g.baslangic as [number, number, number, number?];
+    const [x, z, r, y, e] = (g.baslangiclar?.[an] ?? g.baslangic) as [number, number, number, (number | null)?, number?];
     this.goz = g.goz ?? 1.66;
     this.yavas = g.hiz ?? 1.55;
     this.yer.set(x, s.yuru?.y(x, z) ?? y ?? s.zeminY(x, z), z);
     this.yon = this.hy = ((r + 180) * Math.PI) / 180;
+    this.egim = this.he = ((e ?? 0) * Math.PI) / 180;
   }
   /** Sürükleme (piksel). */
   bak(dx: number, dy: number, k = 0.0032) {

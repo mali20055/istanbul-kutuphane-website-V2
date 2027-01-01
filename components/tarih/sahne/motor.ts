@@ -332,7 +332,9 @@ export class SahneMotoru {
   iceri() {
     const o = this.sahne;
     if (!o?.v.gez || this.gezgin) return null;
-    this.gezgin = new Gezgin(o, this.ses);
+    const an = this.istenen?.an ?? '';
+    o.yuruAlani(an);
+    this.gezgin = new Gezgin(o, this.ses, an);
     this.yonetmen.yuruyus(this.yonetmen.kam.aspect < 1 ? 68 : 58);
     this.onOlay({ tur: 'gez', acik: true });
     if (!this.acik) this.basla();
@@ -342,6 +344,7 @@ export class SahneMotoru {
     if (!this.gezgin) return;
     this.gezgin = null;
     const o = this.sahne;
+    o?.yuruAlani(null);
     const c = o && (o.v.cekim[this.istenen?.an ?? ''] ?? Object.values(o.v.cekim)[0]);
     this.ses.ac(false);
     if (c) {

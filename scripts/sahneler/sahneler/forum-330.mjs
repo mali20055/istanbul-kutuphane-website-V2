@@ -137,7 +137,7 @@ export default {
     { baslik: 'Takın Medusa’sı', metin: 'Forum takının kilit taşı olduğu düşünülen kocaman bir Medusa başı bugün İstanbul Arkeoloji Müzeleri’nde. Yerebatan Sarnıcı’ndaki iki başın da onun ikiye ayrılmış eşi olabileceği düşünülüyor.', yer: [80.5, 4.2, 0], duzey: 'tahmin', kaynak: [{ ad: 'A. Kaldellis, GRBS 56 (2016)', url: 'https://grbs.library.duke.edu/index.php/grbs/article/view/15755' }], menzil: 24 },
     { baslik: 'Mese', metin: 'Şehrin ana caddesi forumun içinden geçiyordu. Forum ile bütün uzaklıkların ölçüldüğü Milion arasındaki bölümün iki yanı revaklıydı. Bugünkü Divanyolu aşağı yukarı aynı çizgiyi izler.', yer: [96, 2.4, 0], duzey: 'belgeli', kaynak: [{ ad: 'P. Magdalino, “Byzantine Constantinople: Topography and Settlement”, İstanbul Tarihi (İBB)', url: 'https://istanbultarihi.ist/389-byzantine-constantinople-topography-and-settlement' }], menzil: 24 },
   ],
-  gez: { baslangic: [50, 15, 262], alan: [-68, -66, 118, 66], adim: 0.36 },
+  gez: { baslangiclar:  {anitlar:  [82, 2, 268]}, baslangic: [50, 15, 262], alan: [-68, -66, 118, 66], adim: 0.36 },
   pisir: { boy: 2048, zeminYogun: 0.5 },
   cekim: {
     acilis330: { yol: [{ p: [58, 15, 30], b: [8, 6, -8], a: 48 }, { p: [54, 3.7, 12], b: [23, 11, -0.6], a: 55 }, { p: [52.5, 3.7, 13.5], b: [24, 10.4, 1], a: 55 }, { p: [48.5, 3.8, 16], b: [24, 9, 0], a: 55 }], sure: 40, gelis: 6, dar: [{ p: [58, 15, 30], b: [8, 10, -8], a: 62 }, { p: [54, 3.7, 12], b: [20, 12.6, 0], a: 66 }, { p: [50, 3.8, 15], b: [20, 11, 1], a: 66 }] },

@@ -6,8 +6,9 @@ import { ERAS, placesOf } from '../../lib/tarih/atlas.ts';
 
 const stageText = (s) => {
   switch (s.k) {
-    case 'acilis': return 'Açılış künyesi: başlık, “İzle” düğmesi; arkada uçuş videosunun ilk karesi';
+    case 'acilis': return 'Açılış künyesi: başlık, “İzle” düğmesi; arkada yarımadanın 3B görüntüsü';
     case 'epigraf': return 'Karanlık; Herodotos’un cümlesi harf harf belirir';
+    case 'sahne': return `Canlı sahne **${s.id}** (çekim: ${s.an})`;
     case 'video': return `Video: **${s.v}**`;
     case 'harita': {
       const v = VIEWS[s.view];

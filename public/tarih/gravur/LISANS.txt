@@ -1,0 +1,14 @@
+Gravür haritanın verisi (K-88). Üretim: scripts/tarih/gravur/veri.py ve kareler.mjs
+
+k400.webp, k1470.webp, k2026.webp (dönem kıyıları) ve kare/ içindeki görseller:
+  Sémhur (Ivan d’Hostingue), "Siege of Constantinople 1453", Wikimedia Commons, CC BY-SA 4.0 haritasından
+  uyarlanan kıyı ve sur çizgilerini içerir. Değiştirildi: dönem kıyıları ayrıldı, küçük adacıklar ve modern
+  iskeleler temizlendi, kıyı yumuşatıldı. Aynı lisansla paylaşılır: https://creativecommons.org/licenses/by-sa/4.0/
+yuk.webp (iç alanın yükseltisi):
+  GEM-15 v1.1.0. This dataset is produced by Google. CC BY 4.0. Değiştirildi: yeniden örneklendi, yumuşatıldı.
+dyuk.webp (dış alanın yükseltisi):
+  produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018
+  provided under COPERNICUS by the European Union and ESA; all rights reserved.
+dk.webp (dış alanın kıyısı):
+  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover
+  consortium. CC BY 4.0. Değiştirildi: barajlar çıkarıldı, kıyıya uzaklığa çevrildi, yumuşatıldı.

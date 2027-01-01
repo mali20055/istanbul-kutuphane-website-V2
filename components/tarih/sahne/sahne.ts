@@ -121,6 +121,28 @@ export class SahneOrnek {
     this.glb.push(yol);
     return this.y.glb(yol);
   }
+  private asilYuru: YuruIzgara | null | undefined;
+  /** Anın kendi açık arazisi varsa yürünür alan oradan çıkarılır; null: sahnenin kendi ızgarasına dön. */
+  yuruAlani(an: string | null) {
+    const t = an ? this.v.gez?.alanlar?.[an] : undefined;
+    if (this.asilYuru !== undefined) this.yuru = this.asilYuru;
+    this.asilYuru = undefined;
+    if (!t) return;
+    this.asilYuru = this.yuru;
+    const [x0, z0, x1, z1] = t.alan;
+    const adim = 0.5;
+    const [en, boy] = [Math.round((x1 - x0) / adim) + 1, Math.round((z1 - z0) / adim) + 1];
+    const su = (this.v.deniz?.y ?? -1e3) + 0.35;
+    const taban = Math.min(0, su);
+    const v = new Uint16Array(en * boy).fill(65535);
+    for (let j = 0; j < boy; j++)
+      for (let i = 0; i < en; i++) {
+        const [x, z] = [x0 + i * adim, z0 + j * adim];
+        const h = this.zeminY(x, z);
+        if (h > su && !t.kapali?.some(([a, b, r]) => Math.hypot(x - a, z - b) < r)) v[j * en + i] = Math.min(65534, Math.round((h - taban) * 100));
+      }
+    this.yuru = new YuruIzgara({ x0, z0, adim, en, boy, taban }, v);
+  }
   /** Zeminin yüksekliği (üçgen yüzeyden). */
   zeminY(x: number, z: number) {
     const g = this.zeminH;

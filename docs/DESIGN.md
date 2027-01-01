@@ -316,5 +316,9 @@ Belgesel sahnesi **hep koyu** (K-37). 3B maket bu sahnenin içinde durur; tema k
 
 - **Telefonda** (≤ 640 px) sahne araç çubukları yalnız simge (44 px), lejant sahnenin kendi düğmelerini örtmez; Gez'de
   lejant küçük haritanın solunda tek sütun.
+- **Gravür harita** (K-88): belgeselin ve kapanışın haritası koyu zeminde altın çizgi: eş yükselti taraması, kıyı boyunca
+  iki ince su çizgisi, temsilî evler çizgiyle aynı tonda. Simge yapılar taş, kiremit ve kurşun tonlarında, tek sıcak ışıkta. Sıcak
+  kırmızı ordu, zincir ve yangının, mavi suyun ve akarsuyun rengidir; tek ayrık 1919'un işgal bölgeleri.
+- **Levha:** yerin üstünde ince direk, ad (Cinzel), altında yıl ve tek satır bilgi. Sığmayan levha gizlenir, üst üste binmez. Metin kartının ve düğmelerin altına girmez.
 - **İmza anı tek:** XIII. bölümün minyatürü (K-73). Uçuşlar, yıl akışı ve canlılık imza sayılmaz, süs gibi de
   kullanılmaz.

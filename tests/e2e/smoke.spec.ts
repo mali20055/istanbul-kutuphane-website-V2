@@ -163,10 +163,13 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
     const box = await b.boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
-  // Haritadaki işaret de seçilir (sahnede, ekran okuyucuya kapalı)
-  const pin = page.locator('.fm-mark[data-pick="topkapi"][data-on]');
-  await expect(pin).toHaveCount(1);
-  await pin.dispatchEvent('click');
+  // Haritadaki levha da seçilir (sahnede, ekran okuyucuya kapalı). Ekran kartı olmayan makinede harita hazır karedir,
+  // levhası yoktur: orada yer listeden seçilir.
+  const pin = page.locator('.gl[data-pick="topkapi"][data-on]');
+  const kare = page.locator('.gl-kare');
+  await expect(pin.or(kare).first()).toBeAttached({ timeout: 15_000 });
+  if (await kare.count()) await page.getByRole('button', { name: 'Topkapı Sarayı', exact: true }).click();
+  else await pin.dispatchEvent('click');
   await expect(page.getByRole('heading', { level: 3, name: 'Topkapı Sarayı' })).toBeVisible();
   await page.getByRole('button', { name: 'Dönemin haritasına dön' }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Şehrin haritası' })).toBeVisible();

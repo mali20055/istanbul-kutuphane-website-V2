@@ -1,8 +1,7 @@
 // Kare klasörünü sayfa videosuna çevirir: VP9 WebM + H.264 MP4 (sessiz) ve ilk/son kare AVIF afişleri.
 // Çalıştır: node scripts/tarih/encode.mjs <kareler-klasörü> <video-adı> [gravur]
 // "gravur": kâğıt dokusu ve ince tarama çok bit yer; hafif gürültü süzgeci ve daha yüksek CRF.
-// Arazi uçuşları (K-40): 1080p, iki geçişli VP9 ve düşük CRF. Eski ayar (CRF 41, 720p) ince kıyı çizgisini
-// karede bir görünüp kaybolacak kadar eziyordu. CRF_VP9 / CRF_264 ortam değişkenleriyle denenebilir.
+// CRF_VP9 / CRF_264 ortam değişkenleriyle denenebilir.
 // Çıktı: public/tarih/video/<ad>.webm, <ad>.mp4, <ad>-0.avif (ilk kare), <ad>-1.avif (son kare)
 import { execFileSync } from 'node:child_process';
 import { readdirSync, mkdirSync, statSync } from 'node:fs';
@@ -35,8 +34,7 @@ else {
 }
 ff([...vf, '-c:v', 'libx264', '-crf', crf264, '-preset', 'slow', '-profile:v', 'high', ...color, '-movflags', '+faststart',
   '-an', join(out, `${name}.mp4`)]);
-// Afişler. İlk kare yalnız video başlayana kadar görünür ve ucus-0 açılışın kararmış arka planıdır (fetchPriority
-// high: açılış cümlesinin yazı tipiyle aynı anda iner): 1280 px, ~20 KB. Son kare, hareket azaltıldığında videonun
+// Afişler. İlk kare yalnız video başlayana kadar görünür (1280 px); son kare, hareket azaltıldığında videonun
 // yerine durur: video boyunda, 1920 px.
 for (const [i, f, w, q] of [[0, frames[0], 1280, 45], [1, frames.at(-1), 1920, 50]]) {
   await sharp(join(dir, f)).resize({ width: w, withoutEnlargement: true }).avif({ quality: q, effort: 6 }).toFile(join(out, `${name}-${i}.avif`));

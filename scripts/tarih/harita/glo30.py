@@ -2,7 +2,7 @@
 # Kaynak karolar (AWS Open Data, ücretsiz; atıf gerekir):
 #   https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N{40,41}_00_E0{28,29}_00_DEM/<aynı ad>.tif
 # usage: GLO_DIR=glo/ python3 -I scripts/tarih/harita/glo30.py out_dir
-# Çıktı: out_dir/{z11,z13,z14,dar}_elev.npy (metre, float32), colorize.py'nin beklediği ızgaralarda:
+# Çıktı: out_dir/{z11,z13,z14,dar}_elev.npy (metre, float32), web Mercator ızgaralarında:
 #   z11: z11 x 1186–1191, y 764–769 (1536²)     z13: z13 x 4752–4759, y 3062–3073 (2048×3072)
 #   z14: z14 x 9507–9512, y 6139–6143 (1536×1280) dar: z14 x 9512–9516, y 6135–6139 (1280²)
 # Yöntem: bütün katmanlar tek bir z13 tabanından (z11 kapsamı, 14,4 m) türetilir; böylece üst üste çizilen

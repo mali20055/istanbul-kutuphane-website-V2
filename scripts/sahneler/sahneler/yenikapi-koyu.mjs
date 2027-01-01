@@ -103,7 +103,7 @@ export default {
     { baslik: 'Sürü, balık ve av', metin: 'Kazıdan sığır, koyun, keçi, domuz ve köpek kemikleri çıktı. Köylüler balık da tutuyor, geyik de avlıyordu; buğday ambarları ve öğütme taşı tarım yaptıklarını gösterir.', yer: [2.0, 2.1, 12.8], duzey: 'belgeli', kaynak: [{ ad: 'İstanbul Tarihi, “Istanbul Excavations”', url: 'https://istanbultarihi.ist/385-istanbul-excavations-the-marmaray-and-metro-rail-construction-projects-and-the-contributions-of-archeological-recovery-excavations-to-the-urban-history-of-istanbul' }], menzil: 16 },
     { baslik: 'Mezarlar', metin: 'Köyün güneyinde, dizleri karnına çekilmiş biçimde yatırılmış ölüler bulundu. Yakılarak gömülenler de vardı. Buradaki toprak yığınlarının görünüşü temsilîdir.', yer: [-33.4, 2.6, 22.4], duzey: 'belgeli', kaynak: [{ ad: 'İstanbul Tarihi, “Istanbul Excavations”', url: 'https://istanbultarihi.ist/385-istanbul-excavations-the-marmaray-and-metro-rail-construction-projects-and-the-contributions-of-archeological-recovery-excavations-to-the-urban-history-of-istanbul' }], menzil: 18 },
   ],
-  gez: { baslangic: [-3.4, 22.4, 150], alan: [-44, -28, 12, 34], adim: 0.25 },
+  gez: { baslangiclar:  {'ayak-izleri': [0.2, -5.2, -2, null, -16]}, baslangic: [-3.4, 22.4, 150], alan: [-44, -28, 12, 34], adim: 0.25 },
   pisir: { boy: 3072, zeminYogun: 0.8 },
   cekim: {
     'yenikapi-koy': { yol: [{ p: [20, 8, 50], b: [-10, 1, 4], a: 40 }, { p: [-0.6, 2.25, 25.6], b: [-8.2, 1.9, 8], a: 42 }, { p: [-2.4, 2.1, 25], b: [-9, 1.9, 8], a: 42 }], sure: 36, gelis: 6 },

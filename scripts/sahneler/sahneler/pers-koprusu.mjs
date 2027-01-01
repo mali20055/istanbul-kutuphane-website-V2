@@ -66,7 +66,7 @@ export default {
     { baslik: 'Kralın seyir yeri', metin: 'Mandrokles’in Hera tapınağına adadığı resimde Dareios, geçen orduyu yüksek bir yerden tahtında oturarak izliyordu. Tepenin yeri ve gölgeliğin biçimi temsilîdir.', yer: [-27, 9.2, 27], duzey: 'temsili', kaynak: [{ ad: 'Herodotos 4.88' }], menzil: 26 },
     { baslik: 'Geçen ordu', metin: 'Herodotos ordunun 700.000 kişi olduğunu söyler; bugünün tarihçileri bu sayıyı çok abartılı bulur. Sahnede yüzlerce kişi yürür; giysiler Trak ve Yunan modellerinden uyarlanmıştır, Pers giysisi değildir.', yer: [-16, 5, 0], duzey: 'temsili', kaynak: [{ ad: 'Herodotos 4.87' }] },
   ],
-  gez: { baslangic: [-22, 8, 100], alan: [-62, -40, 60, 52], adim: 0.25 },
+  gez: { baslangiclar:  {'gemi-koprusu': [2, 1.5, 90], 'dareios-resim': [-19.5, 12.5, 95], mandrokles:  [-31, 29.5, 118]}, baslangic: [-22, 8, 100], alan: [-62, -40, 60, 52], adim: 0.25 },
   pisir: { zeminYogun: 0.8 },
   cekim: {
     'gemi-koprusu': { yol: [{ p: [-70, 62, 130], b: [190, 0, -10], a: 34 }, { p: [-9, 8.4, 9.5], b: [70, 2.4, -3], a: 38 }, { p: [-4, 6.2, 6.6], b: [80, 2.8, -4], a: 38 }, { p: [10, 5.0, 4.9], b: [80, 3.2, -4], a: 38 }], sure: 34, gelis: 6 },

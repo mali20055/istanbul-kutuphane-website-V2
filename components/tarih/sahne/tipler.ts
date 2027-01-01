@@ -194,7 +194,17 @@ export interface SahneVeri {
   aksesuar: Record<string, AksesuarTanim>;
   kalabalik: Grup[];
   yuru: { x0: number; z0: number; adim: number; en: number; boy: number; taban: number } | null;
-  gez: { baslangic: number[]; alan: [number, number, number, number]; goz?: number; hiz?: number } | null;
+  gez: {
+    /** x, z, bakış (derece; 0 = +z, 90 = +x), göz altı yüksekliği, başın eğimi (derece) */
+    baslangic: (number | null)[];
+    /** Aynı sahneyi kullanan anların kendi başlangıçları: her düğme anlatılan yere götürür (K-88). */
+    baslangiclar?: Record<string, (number | null)[]>;
+    /** Sahnenin ızgarası dışında, yalnız o anda yürünen açık arazi: zeminden çıkarılır; `kapali`: x, z, yarıçap. */
+    alanlar?: Record<string, { alan: [number, number, number, number]; kapali?: [number, number, number][] }>;
+    alan: [number, number, number, number];
+    goz?: number;
+    hiz?: number;
+  } | null;
   cekim: Record<string, Cekim>;
   bilgi: BilgiNoktasi[];
   ses: Record<string, number>;

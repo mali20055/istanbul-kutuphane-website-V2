@@ -318,13 +318,18 @@ function Credits() {
           </ul>
         </div>
         <div>
-          <h3 className="film-eyebrow mb-2">Harita ve videolar</h3>
+          <h3 className="film-eyebrow mb-2">Harita</h3>
           <p>
-            Kabartma ve uçuşlar gerçek yükselti verisinden: Copernicus DEM GLO-30 (30 m, AWS Açık Veri). Şehir dokusunun pürüzü yumuşatıldı; videolar
-            three.js ile bu veriden çizildi, yükseklikler 1,5 kat abartılıdır. Lisans notu:{' '}
+            Harita gerçek yükselti verisinden, tarayıcıda canlı çizilir; yükseklikler bir miktar abartılıdır, evler temsilîdir, yapılar görünsün diye
+            büyütülmüştür. Şehrin yükseltisi GEM-15 (CC BY 4.0): <i lang="en">This dataset is produced by Google</i>. Çevrenin yükseltisi Copernicus DEM
+            GLO-30:{' '}
             <i lang="en">
               produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
               European Union and ESA; all rights reserved
+            </i>
+            . Çevrenin kıyısı ESA WorldCover (CC BY 4.0):{' '}
+            <i lang="en">
+              © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
             </i>
             . Salacak’tan yarımada silueti Mapzen Terrarium karolarından (AWS Açık Veri); bu karoların kaynak notu:{' '}
             <i lang="en">
@@ -334,8 +339,8 @@ function Credits() {
             .
           </p>
           <p className="mt-3">
-            Kıyı çizgisi, kara ve deniz surları, Haliç zinciri: Sémhur (Ivan d’Hostingue), <i>Siege of Constantinople 1453</i>, Wikimedia Commons, CC BY-SA 4.0;
-            bu çizgiler ondan uyarlandı ve aynı lisansla paylaşılır. Byzas, Severus ve Konstantin surları şematiktir.
+            Şehrin dönem kıyıları, kara ve deniz surları, Haliç zinciri: Sémhur (Ivan d’Hostingue), <i>Siege of Constantinople 1453</i>, Wikimedia Commons,
+            CC BY-SA 4.0; bu çizgiler ondan uyarlandı ve aynı lisansla paylaşılır. Byzas, Severus ve Konstantin surları şematiktir.
           </p>
           <p className="mt-3">
             Lorichs panoraması (1559): Leiden Üniversitesi Kütüphanesi, kamu malı. Görsellerin bir kısmı sahneye sığsın diye kırpıldı (Dareios gravürü,

@@ -371,17 +371,8 @@ describe('belgeselde 3B (Faz 3, Faz 11, Faz 12, Faz 13)', () => {
     }
   });
 
-  test('her 3B bölümünün en az bir harita anı maketle; 2B kalan harita anları maketin kutusu dışına bakar', () => {
+  test('her 3B bölümünün en az bir harita anı maketle', () => {
     for (const b of BELGESEL_BOLUMLER) expect(items.some((i) => i.chapter?.id === b && BELGESEL_RECETE[i.id]), b).toBe(true);
-    for (const it of items) {
-      if (!(BELGESEL_BOLUMLER as readonly string[]).includes(it.chapter?.id ?? '') || BELGESEL_RECETE[it.id]) continue;
-      const st = stageOf(it);
-      if (st.k !== 'harita') continue;
-      const v = VIEWS[st.view];
-      const [lat, lon] = v.c;
-      const icerde = lat > BOX.lat0 && lat < BOX.lat1 && lon > BOX.lon0 && lon < BOX.lon1;
-      expect(icerde && v.w < 12000, it.id).toBe(false);
-    }
   });
 
   test('zaman şehrinin yılı anlatı sırasıyla ilerler; geri dönüş yalnız maket gizliyken (araya 2B an girince)', () => {

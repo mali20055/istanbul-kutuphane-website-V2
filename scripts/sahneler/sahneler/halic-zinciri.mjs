@@ -144,7 +144,7 @@ export default {
     { baslik: 'Galata', metin: 'Karşı yakadaki surlu yerleşim Cenevizlilerindi ve kuşatmada tarafsız kaldığını söylüyordu. Yamacın tepesindeki yuvarlak kule bugünkü Galata Kulesi’dir.', yer: [12.6, 3.2, -9.6], duzey: 'belgeli', kaynak: [{ ad: 'E. Pears, The Destruction of the Greek Empire (1903)', url: 'https://www.gutenberg.org/ebooks/58119' }], menzil: 14 },
     { baslik: '20 Nisan çarpışması', metin: 'Üç Ceneviz gemisiyle imparatorun tahıl gemisi, rüzgâr kesilince burada kuşatıldı. Yüksek bordaları sayesinde saatlerce dayandılar; akşama doğru rüzgâr dönünce sura yanaştılar ve gece zincirin içine alındılar.', yer: [27, 3.2, -9.2], duzey: 'belgeli', kaynak: [{ ad: 'Nicolò Barbaro, Giornale' }, { ad: 'Kritoboulos, II. Mehmed tarihi' }, { ad: 'E. Pears, The Destruction of the Greek Empire (1903), s. 257–268', url: 'https://www.gutenberg.org/ebooks/58119' }], menzil: 18 },
   ],
-  gez: { baslangic: [-6.2, -5.9, 158, 1], alan: [-59.6, -11, 59.6, 1], adim: 0.25 },
+  gez: { baslangiclar:  {'top-atesi': [27, -7.5, 132, 1]}, baslangic: [-6.2, -5.9, 158, 1], alan: [-59.6, -11, 59.6, 1], adim: 0.25 },
   pisir: { zeminYogun: 0.35 },
   cekim: {
     zincir: { yol: [{ p: [-2.9, 2.9, -8.2], b: [0.5, 1.2, -11.2], a: 42 }, { p: [-1.0, 1.38, -14.4], b: [0.9, 0.72, -24], a: 44 }, { p: [-0.35, 1.75, -20.4], b: [2.0, 0.9, -34], a: 44 }], sure: 40, gelis: 6 },
