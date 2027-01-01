@@ -4,9 +4,9 @@
 export const CANLI = {
   hipodrom: { ad: 'Hipodrom’da araba yarışı, 500 dolayları', ms: 8000 },
   gemiler: { ad: 'Gemiler karadan yürütülüyor, 21–22 Nisan 1453 gecesi', ms: 8000 },
-  // İlk karesi gravür haritanın kendisi: kamera video açılmadan önce bu kadraja uçar
-  fatih: { ad: 'Fatih’in şehri, 1475 dolayları', ms: 10000, kadraj: { ll: [41.0118, 28.983], en: 1900, yon: 146, egim: 32 } },
-} as const satisfies Record<string, { ad: string; ms: number; kadraj?: Kadraj }>;
+  // genis: 2560 × 1440 sürümü var (Topaz ile netleştirildi). İlk karesi gravür haritanın kendisi: kamera video açılmadan önce bu kadraja uçar
+  fatih: { ad: 'Fatih’in şehri, 1475 dolayları', ms: 9500, genis: true, kadraj: { ll: [41.0118, 28.983], en: 1900, yon: 146, egim: 32 } },
+} as const satisfies Record<string, { ad: string; ms: number; genis?: boolean; kadraj?: Kadraj }>;
 export type CanliId = keyof typeof CANLI;
 export const CANLI_ETIKET = 'Temsilî · yapay zekâ ile üretildi';
 

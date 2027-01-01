@@ -69,8 +69,13 @@ Yapay zekâ ile üretilmiş temsilî videolar. Üretim ücretlidir ve her seferi
 `canlandirma/<kimlik>.txt`. Model Muse Video 2 (fal): Hipodrom ve gemiler `reference-to-video` (referans: sahnelerin hazır
 kareleri), Fatih'in şehri `image-to-video` (ilk kare: gravür haritanın 1280 × 720 yazısız görüntüsü, `CANLI.fatih.kadraj`).
 
+Kaynak 720p'dir; yayındakiler fal'da Topaz Starlight Precise 2.5 ile 2 kat büyütülür (saniyesi 0,08 $, bütçe onayı ister), sonra karelere
+ayrılır. Ücretsiz ama daha düz sonuç veren yol `netlestir.py` (betiklerin başında gerekenler yazar):
+
 ```bash
-bash scripts/tarih/canlandirma/hazirla.sh <kaynak.mp4> <kimlik>   # → public/tarih/video/canli-<kimlik>-*
+python3 scripts/tarih/canlandirma/netlestir.py <model> <kaynak.mp4> <kareler>
+python3 scripts/tarih/canlandirma/birlestir.py <kaynak.mp4> <harita.png> <kareler> <çıkış>   # yalnız fatih
+bash scripts/tarih/canlandirma/hazirla.sh <kareler> <kaynak.mp4> <kimlik> [ses başlangıcı]
 ```
 
 ## Lorichs panoraması (video)

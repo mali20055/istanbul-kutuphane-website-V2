@@ -98,11 +98,10 @@ export function Film() {
   const dwellBar = useRef<HTMLElement>(null);
   const speedRef = useRef(1);
 
-  // Canlandırma videosu (K-89): izlerken anlatımdan sonra kendiliğinden, elle gezerken düğmeyle açılır
+  // Canlandırma videosu (K-89): izlerken anlatımdan sonra kendiliğinden açılır
   const [film, setFilm] = useState<CanliFilm | null>(null);
   const filmRef = useRef<CanliFilm | null>(null);
   const [canliTakili, setCanliTakili] = useState<readonly CanliId[]>([]);
-  const canliDugme = useRef<HTMLElement | null>(null);
   const filmYap = useCallback((f: CanliFilm | null) => {
     filmRef.current = f;
     setFilm(f);
@@ -115,7 +114,6 @@ export function Film() {
   };
   // İzlerken sıradaki video önceden iner; yalnız yakındaki perdelerin videosu takılı kalır (kapanışı da sürsün)
   const simdiki = onden ?? active;
-  const oynuyor: Mode = film?.elle ? (film.dur ? 'paused' : 'playing') : mode;
   const izleniyor = mode === 'playing' && !reduced && !saveData;
   const yakinCanli = [simdiki - 1, simdiki, simdiki + 1]
     .map((i) => ({ i, id: canliOf(i) }))
@@ -444,7 +442,7 @@ export function Film() {
   useEffect(() => {
     if (mode === 'manual' || saat.current.at !== active) saat.current = { at: active, ms: 0 };
     Object.assign(perdeSaati, { id: items[active]!.id, ms: Math.max(0, saat.current.ms - BAS_ES), durum: mode === 'playing' ? 'oynuyor' : mode === 'paused' ? 'durdu' : 'elle' });
-    if (filmRef.current && !filmRef.current.elle && filmRef.current.i === active) {
+    if (filmRef.current?.i === active) {
       // Söz bitti, video sürüyor: duraklatma ve devam videoyu ilgilendirir
       filmYap({ ...filmRef.current, dur: mode !== 'playing' });
       return;
@@ -535,7 +533,7 @@ export function Film() {
       if (inisler[0] && s.ms >= inisler[0].ms) in_(inisler.shift()!.fazla());
       if (s.ms >= toplam) {
         window.clearInterval(sayac);
-        if (canli) filmYap({ i: active, id: canli, elle: false, faz: 'bekliyor', dur: false });
+        if (canli) filmYap({ i: active, id: canli, faz: 'bekliyor', dur: false });
         else if (activeRef.current >= items.length - 1) setMode('manual');
         else goTo(activeRef.current + 1, 'smooth');
       }
@@ -551,14 +549,11 @@ export function Film() {
     };
   }, [mode, active, anlatimOn, goTo, items, reduced, saveData, filmYap]);
 
-  // Canlandırma videosunun sonu: izlerken sıradaki perdeye, düğmeyle açıldıysa aynı metne dönülür
+  // Canlandırma videosunun sonu: sıradaki perdeye geçilir
   const onFilmBitti = useCallback(() => {
     const f = filmRef.current;
     if (!f) return;
-    if (f.elle) {
-      filmYap(null);
-      canliDugme.current?.focus({ preventScroll: true });
-    } else if (f.i >= items.length - 1) {
+    if (f.i >= items.length - 1) {
       filmYap(null);
       setMode('manual');
     } else goTo(f.i + 1, 'smooth'); // perde değişince video da kapanır
@@ -568,7 +563,7 @@ export function Film() {
     (ms: number) => {
       const f = filmRef.current;
       filmMs.current = ms;
-      if (!f || f.elle || !dwellBar.current) return;
+      if (!f || !dwellBar.current) return;
       const once = perdeSuresi(items[f.i]!, anlatimOn);
       const ek = canliSuresi(f.id);
       dwellBar.current.style.transform = `scaleX(${Math.min(1, (once + ('kadraj' in CANLI[f.id] ? UCUS : 0) + ms) / (once + ek)).toFixed(4)})`;
@@ -586,21 +581,6 @@ export function Film() {
       a.sus();
     };
   }, [filmSes]);
-  const onCanli = useCallback(
-    (perde: string) => {
-      const i = items.findIndex((it) => it.id === perde);
-      const it = items[i];
-      if (it?.kind !== 'beat' || !it.beat.canli) return;
-      if (anlatimOn) (anlaticiRef.current ??= new Anlatici()).prime();
-      canliDugme.current = document.activeElement as HTMLElement | null;
-      if (modeRef.current === 'playing') setMode('paused');
-      if (i !== activeRef.current) goTo(i, 'jump');
-      filmMs.current = 0;
-      filmYap({ i, id: it.beat.canli, elle: true, faz: 'bekliyor', dur: false });
-      document.querySelector<HTMLButtonElement>('.film-ctl .play')?.focus({ preventScroll: true });
-    },
-    [items, anlatimOn, goTo, filmYap],
-  );
 
   // Sahnenin içine girilince belgesel bekler, müzik kısılır (sahnenin kendi sesi duyulsun)
   const [oncekiGez, setOncekiGez] = useState(gez);
@@ -670,7 +650,6 @@ export function Film() {
         anlaticiRef.current?.sus(true);
         setMusicForced(false);
         if (modeRef.current === 'playing') setMode('paused');
-        if (filmRef.current?.elle) filmYap({ ...filmRef.current, dur: true });
       }
     };
     document.addEventListener('visibilitychange', onVis);
@@ -695,10 +674,6 @@ export function Film() {
 
   const togglePlay = useCallback(() => {
     const m = modeRef.current;
-    if (filmRef.current?.elle) {
-      filmYap({ ...filmRef.current, dur: !filmRef.current.dur });
-      return;
-    }
     setMusicForced(false);
     if (m === 'playing') {
       setMode('paused');
@@ -708,7 +683,7 @@ export function Film() {
     if (activeRef.current >= items.length - 1) requestAnimationFrame(() => goTo(0, 'jump'));
     else if (m === 'manual') requestAnimationFrame(() => goTo(activeRef.current, 'smooth'));
     setMode('playing');
-  }, [goTo, items.length, primeMusic, filmYap]);
+  }, [goTo, items.length, primeMusic]);
 
   const enterSinema = useCallback(async () => {
     document.documentElement.classList.add('film-sinema');
@@ -851,7 +826,7 @@ export function Film() {
 
   // İzlerken ya da sinema kipinde araçlar 3 sn hareketsizlikte çekilir
   useEffect(() => {
-    if (oynuyor !== 'playing' && !sinema) return;
+    if (mode !== 'playing' && !sinema) return;
     let t = window.setTimeout(() => setIdle(true), 3000);
     const wake = () => {
       setIdle(false);
@@ -868,7 +843,7 @@ export function Film() {
       window.removeEventListener('keydown', wake);
       setIdle(false);
     };
-  }, [oynuyor, sinema]);
+  }, [mode, sinema]);
 
   const setRef = useCallback(
     (i: number) => (el: HTMLElement | null) => {
@@ -901,11 +876,6 @@ export function Film() {
   }, [play]);
   const onPlay = useCallback(() => playRef.current(), []);
   const onIceri = useCallback((id: string, an: string) => sahneDurum.iceri(id, an), []);
-  const onCanliRef = useRef(onCanli);
-  useEffect(() => {
-    onCanliRef.current = onCanli;
-  }, [onCanli]);
-  const onCanliSabit = useCallback((perde: string) => onCanliRef.current(perde), []);
   // Kapanış haritasından belgeseldeki ana dön ("Belgeselde izle")
   const goToRef = useRef(goTo);
   useEffect(() => {
@@ -923,12 +893,12 @@ export function Film() {
   const flow = useMemo(
     () =>
       (allSecs ? groups : groups.slice(0, 2)).flatMap((g) =>
-        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} onCanli={onCanliSabit} minutes={i ? 0 : minutes} />),
+        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} minutes={i ? 0 : minutes} />),
       ),
-    [allSecs, groups, items, refs, onPlay, onJump, onIceri, onCanliSabit, minutes],
+    [allSecs, groups, items, refs, onPlay, onJump, onIceri, minutes],
   );
 
-  const hideChrome = idle && (oynuyor === 'playing' || sinema);
+  const hideChrome = idle && (mode === 'playing' || sinema);
   return (
     <div
       ref={rootRef}
@@ -943,7 +913,7 @@ export function Film() {
       </div>
       <Rail items={items} ci={ci} starts={starts} closing={closing} fillRef={railFill} onJump={(i) => goTo(i)} reduced={reduced} />
       <Controls
-        mode={oynuyor}
+        mode={mode}
         speed={speed}
         sinema={sinema}
         hidden={hideChrome || (active === 0 && mode === 'manual')}

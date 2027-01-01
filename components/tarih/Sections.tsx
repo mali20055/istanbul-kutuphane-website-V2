@@ -3,7 +3,7 @@
 // (ekran okuyucu ve arama için); sahne arkada, aria-hidden. Etkin olan perde aydınlanır.
 import Link from 'next/link';
 import { Fragment, memo, type CSSProperties } from 'react';
-import { Clapperboard, DoorOpen, Play } from 'lucide-react';
+import { DoorOpen, Play } from 'lucide-react';
 import { TAG_TEXT, type Beat, type Tag } from '@/lib/tarih/film';
 import { IMAGES } from '@/lib/tarih/images';
 import { parseRuns, type Item } from '@/lib/tarih/timeline';
@@ -119,22 +119,10 @@ const TitleSection = memo(function TitleSection({ item, setRef }: SecProps) {
 });
 
 type Iceri = (id: string, an: string) => void;
-/** Canlandırma videosunu aç (perdenin kimliği) */
-type Canli = (perde: string) => void;
 const DUZEY: Record<string, string> = { belgeli: 'Belgeli', tahmin: 'Kaynağa dayalı tahmin', temsili: 'Temsilî' };
 
-function CanliDugme({ b, onCanli }: { b: Beat; onCanli: Canli }) {
-  return b.canli ? (
-    <button type="button" className="sahne-gir" data-video onClick={() => onCanli(b.id)}>
-      <Clapperboard size={18} aria-hidden />
-      Videoyu izle
-      <span className="sr-only">: {CANLI[b.canli].ad}. Yapay zekâ ile üretilmiş temsilî görüntü.</span>
-    </button>
-  ) : null;
-}
-
 /** Canlı sahnenin künyesi ve giriş düğmesi. */
-function SahneGiris({ id, an, onIceri, ek }: { id: string; an: string; onIceri: Iceri; ek?: React.ReactNode }) {
+function SahneGiris({ id, an, onIceri }: { id: string; an: string; onIceri: Iceri }) {
   const s = SAHNELER[id];
   if (!s) return null;
   return (
@@ -147,7 +135,6 @@ function SahneGiris({ id, an, onIceri, ek }: { id: string; an: string; onIceri: 
             <span className="sr-only">: {s.ad}</span>
           </button>
         ) : null}
-        {ek}
         <span className="gezi-duzey" data-d={s.duzey}>
           {DUZEY[s.duzey]}
         </span>
@@ -177,7 +164,7 @@ function Eser({ img, note }: { img: string; note: string }) {
   );
 }
 
-function Card({ b, label, onIceri, onCanli }: { b: Beat; label: string | null; onIceri: Iceri; onCanli: Canli }) {
+function Card({ b, label, onIceri }: { b: Beat; label: string | null; onIceri: Iceri }) {
   const img = b.stage.k === 'gorsel' ? IMAGES[b.stage.img] : null;
   return (
     <div className="film-card">
@@ -224,12 +211,7 @@ function Card({ b, label, onIceri, onCanli }: { b: Beat; label: string | null; o
         <p className="film-credit-flow lg:hidden">{VIDEO_CREDIT[b.stage.v]}</p>
       ) : null}
       {b.eser && b.stage.k === 'sahne' ? <Eser img={b.eser.img} note={b.eser.note} /> : null}
-      {b.stage.k === 'sahne' ? <SahneGiris id={b.stage.id} an={b.stage.an} onIceri={onIceri} ek={<CanliDugme b={b} onCanli={onCanli} />} /> : null}
-      {b.canli && b.stage.k !== 'sahne' ? (
-        <div className="sahne-giris">
-          <CanliDugme b={b} onCanli={onCanli} />
-        </div>
-      ) : null}
+      {b.stage.k === 'sahne' ? <SahneGiris id={b.stage.id} an={b.stage.an} onIceri={onIceri} /> : null}
       {b.card ? (
         <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
@@ -509,18 +491,18 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
   );
 });
 
-const BeatSection = memo(function BeatSection({ item, setRef, onIceri, onCanli }: SecProps & { onIceri: Iceri; onCanli: Canli }) {
+const BeatSection = memo(function BeatSection({ item, setRef, onIceri }: SecProps & { onIceri: Iceri }) {
   if (item.kind !== 'beat') return null;
   const ch = item.chapter;
   const label = ch ? `${ch.num} · ${ch.short}` : null;
   return (
     <section ref={setRef} id={item.id} className="film-sec" data-on={firstOn(item)} data-sahne={item.beat.stage.k === 'sahne' ? '' : undefined}>
-      <Card b={item.beat} label={label} onIceri={onIceri} onCanli={onCanli} />
+      <Card b={item.beat} label={label} onIceri={onIceri} />
     </section>
   );
 });
 
-export const FilmSection = memo(function FilmSection(props: SecProps & { onPlay: () => void; onJump: (id: string) => void; onIceri: Iceri; onCanli: Canli; minutes: number }) {
+export const FilmSection = memo(function FilmSection(props: SecProps & { onPlay: () => void; onJump: (id: string) => void; onIceri: Iceri; minutes: number }) {
   const { item } = props;
   if (item.kind === 'title') return <TitleSection {...props} />;
   if (item.id === 'acilis') return <OpeningSection {...props} />;

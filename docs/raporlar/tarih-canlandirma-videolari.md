@@ -12,14 +12,30 @@
 - “İzle”de söz bitince metin çekilir, video belirir; bitmesine 1,5 sn kala altında sıradaki sahne kurulur ve video söner.
 - Fatih'in şehrinde harita kamerası önce videonun ilk karesine uçar. Uçuşun son karesi videonun ilk karesiyle 1280 × 720 ve
   1440 × 900'de yan yana bakılarak karşılaştırıldı, kıyı ve yapılar üst üste oturuyor.
-- Elle gezerken “Videoyu izle” düğmesi açar, bitince metne dönülür. Duraklat, hız, Esc ve kaydırma çalışır.
+- Elle gezerken açılmaz. Duraklat, hız, Esc ve kaydırma çalışır.
 - Videonun ortam sesi yalnız sesli anlatım açıkken duyulur.
 - Hareket azaltma ve veri tasarrufunda kendiliğinden açılmaz. 3 sn içinde yüklenmezse belgesel sürer.
-- Video yalnız belgesel izlenirken ve sırası yaklaşınca iner: masaüstünde 2,2–5,6 MB, telefonda 1,2–3,1 MB (AV1);
-  AV1 açamayan cihazlarda H.264: 4,4–8,2 MB ve 2,0–3,7 MB.
+- Video yalnız belgesel izlenirken ve sırası yaklaşınca iner: retina ve geniş ekrana 1440p, telefona ve küçük ekrana 1080p;
+  önce AV1, açamayan cihaza H.264.
 
 ## Bilinen kusurlar
-- Kaynak 720p; masaüstüne 1080p'ye büyütüldü, 3B sahneler kadar keskin değil.
+- Kaynak 720p'dir; netlik sonradan eklenmiştir (aşağıda).
 - Hipodrom: mavi arabada bazı karelerde üç at görünür, yeşil araba birden öne geçer.
 - Gemiler: ilk saniye karanlıktır. Fatih'in şehri: Fatih Camii seçilmez, Topkapı temsilîdir.
 - Gerçek ekran kartında, telefonda ve Safari'de denenmedi; videoların sesi dinlenmedi.
+
+## Netlik turu (1 Ocak 2027)
+
+Kullanıcı videoları bulanık buldu ve “Videoyu izle” düğmesini istemedi; düğme kalktı, video yalnız “İzle”de kendiliğinden açılır.
+Dört yöntem Fatih'in şehrinde aynı karede karşılaştırıldı:
+
+| Yöntem | Süre | Ücret | Sonuç |
+|---|---|---|---|
+| Lanczos + keskinlik (ilk yayın) | – | – | bulanık |
+| Real-ESRGAN, makinede | kare başına ~11 sn | 0 $ | kenarlar net, dokular düz |
+| ByteDance 4K, standart | 169 sn | 0,26 $ | ücretsize yakın |
+| **Topaz Starlight Precise 2.5, 2 kat** | 381 sn | 0,72 $ | **seçilen**: kiremit, pencere, taş ayrıntısı gerçekten artıyor |
+
+Fatih'in şehrinde altın dalga geçene kadar henüz dönüşmemiş bölgeler haritanın kendi 2560 × 1440 çiziminden gelir
+(`scripts/tarih/canlandirma/birlestir.py`); videonun yalnız duran haritadan oluşan ilk saniyesi yarım saniyeye indi.
+Topaz da ayrıntıyı kendisi ekler: evlerin, ağaçların ve taşların dokusu belge değildir, görüntü temsilî kalır.

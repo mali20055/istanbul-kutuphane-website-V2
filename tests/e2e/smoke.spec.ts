@@ -148,14 +148,6 @@ test('tarih belgeseli: açılır, izleme modu ve klavye çalışır (K-37)', asy
   // Oklar sahne sahne ilerler; bölüme girilince adres çubuğu o bölümü gösterir
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
   await expect(page).toHaveURL(/#bolum-[a-z0-9-]+$/, { timeout: 10_000 });
-  // Canlandırma videosu (K-89): düğmeyle açılır, metin çekilir, Esc ile kapanıp metne dönülür
-  await page.evaluate(() => document.getElementById('hipodrom')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
-  await page.locator('#hipodrom').getByRole('button', { name: /^Videoyu izle/ }).click();
-  await expect(page.locator('.canli[data-canli=hipodrom][data-acik]')).toBeVisible({ timeout: 15_000 });
-  await expect(page.locator('.canli[data-acik] .canli-not')).toContainText('yapay zekâ ile üretildi');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.canli[data-acik]')).toHaveCount(0);
-  await expect(page.locator('#hipodrom').getByRole('button', { name: /^Videoyu izle/ })).toBeVisible();
   await page.keyboard.press('End');
   await expect(page.getByRole('heading', { level: 2, name: 'Şehrin haritası' })).toBeInViewport({ timeout: 15_000 });
 

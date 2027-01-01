@@ -8,11 +8,11 @@ const perdeler = buildItems().flatMap((it) => (it.kind === 'beat' && it.beat.can
 describe('canlandırma videoları (K-89)', () => {
   it('her videonun bir perdesi, her perdenin dosyaları var', () => {
     expect(perdeler.map((b) => b.canli).sort()).toEqual(Object.keys(CANLI).sort());
-    for (const id of Object.keys(CANLI)) {
-      for (const ek of ['-1080.webm', '-1080.mp4', '-720.webm', '-720.mp4', '.mp3']) {
+    for (const id of Object.keys(CANLI) as CanliId[]) {
+      for (const ek of ['-1080.webm', '-1080.mp4', '.mp3', ...('genis' in CANLI[id] ? ['-1440.webm', '-1440.mp4'] : [])]) {
         const f = `public/tarih/video/canli-${id}${ek}`;
         expect(existsSync(f), f).toBe(true);
-        expect(statSync(f).size, f).toBeLessThan(11_000_000);
+        expect(statSync(f).size, f).toBeLessThan(15_000_000);
       }
       expect(existsSync(`scripts/tarih/canlandirma/${id}.txt`), id).toBe(true);
     }

@@ -1,7 +1,7 @@
 'use client';
 // Canlandırma videosu (K-89): anlatım bitince sahnenin üstünde belirir, biterken altından sıradaki sahne çıkar.
 // Görüntü hep sessizdir (tarayıcı engellemesin); ortam sesini anlatıcının öğesi çalar (Film.tsx).
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { CANLI, CANLI_ETIKET, CIKIS, UCUS, canliKutusu, type CanliId } from '@/lib/tarih/canlandirma';
 import type { Rects } from './rects';
 
@@ -9,8 +9,6 @@ export interface CanliFilm {
   /** Perdenin sırası */
   i: number;
   id: CanliId;
-  /** Düğmeyle açıldı: bitince aynı perdeye dönülür */
-  elle: boolean;
   /** bekliyor: video yükleniyor · ucus: harita kadraja iniyor · acik: video görünüyor */
   faz: 'bekliyor' | 'ucus' | 'acik';
   dur: boolean;
@@ -31,7 +29,6 @@ export const Canlandirma = memo(function Canlandirma({ id, film, hiz, rects, onF
   const ref = useRef<HTMLVideoElement>(null);
   const acik = film?.faz === 'acik';
   const basladi = !!film;
-  const elle = !!film?.elle;
   const dur = !!film?.dur;
   const geri = useRef({ onFaz, onBitti, onKonum });
   useEffect(() => {
@@ -65,8 +62,8 @@ export const Canlandirma = memo(function Canlandirma({ id, film, hiz, rects, onF
       el.preload = 'auto';
       if (el.networkState !== el.NETWORK_LOADING) el.load();
       el.addEventListener('canplay', ac);
-      // Ağ yavaşsa belgesel boş yere beklemesin; düğmeye basan daha çok bekler
-      saat = window.setTimeout(olmadi, elle ? 15000 : 3000);
+      // Ağ yavaşsa belgesel boş yere beklemesin
+      saat = window.setTimeout(olmadi, 3000);
     }
     return () => {
       iptal = true;
@@ -74,7 +71,7 @@ export const Canlandirma = memo(function Canlandirma({ id, film, hiz, rects, onF
       el.removeEventListener('canplay', ac);
       el.removeEventListener('error', olmadi, true);
     };
-  }, [basladi, id, elle]);
+  }, [basladi, id]);
 
   // Oynat / duraklat; sonuna yaklaşınca çıkış
   useEffect(() => {
@@ -124,11 +121,12 @@ export const Canlandirma = memo(function Canlandirma({ id, film, hiz, rects, onF
 
   const k = canliKutusu(rects.vw, rects.vh);
   const tam = k.h === rects.vh;
-  const boy = rects.desktop ? 1080 : 720;
+  // Ekranın gerçek pikseline göre: retina ve geniş ekranda 1440p, telefonda ve küçük ekranda 1080p
+  const [boy] = useState(() => ('genis' in CANLI[id] && rects.vw * window.devicePixelRatio > 2000 ? 1440 : 1080));
   return (
     <div className="canli" data-canli={id} data-acik={acik ? '' : undefined} data-tam={tam ? '' : undefined}>
       <video ref={ref} muted playsInline preload="auto" disablePictureInPicture style={{ left: k.x, top: k.y, width: k.w, height: k.h }}>
-        <source src={`/tarih/video/canli-${id}-${boy}.webm`} type='video/webm; codecs="av01.0.08M.08"' />
+        <source src={`/tarih/video/canli-${id}-${boy}.webm`} type='video/webm; codecs="av01.0.12M.08"' />
         <source src={`/tarih/video/canli-${id}-${boy}.mp4`} type="video/mp4" />
       </video>
       <p className="canli-not" style={tam ? undefined : { top: k.y + k.h + 14 }}>
