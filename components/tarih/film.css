@@ -460,9 +460,17 @@
   transform: translateY(10px);
   transition:
     opacity 0.7s var(--ease-quill) 0.5s,
-    transform 0.8s var(--ease-quill) 0.5s;
+    transform 0.8s var(--ease-quill) 0.5s,
+    border-color 0.6s var(--ease-quill),
+    background-color 0.6s var(--ease-quill);
 }
 .film-sec[data-on] .film-fact { opacity: 1; transform: none; }
+/* Telefonda kutunun alt kenarı oynatma çubuğunun altında kalmasın */
+@media (max-width: 1023.98px) {
+  .film-fact { margin-bottom: 28px; }
+}
+/* Anlatıcı kutuyu okurken göz de oraya gelsin (K-90) */
+.film-fact[data-okunuyor] { border-color: var(--f-gold); background-color: rgb(34 23 13 / 0.92); }
 .film-fact::before {
   content: '';
   position: absolute;

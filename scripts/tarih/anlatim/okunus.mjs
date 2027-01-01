@@ -46,6 +46,13 @@ const KALIP = [
   ['Sykai (bugünkü Galata) surlarının', 'Sykai, yani bugünkü Galata surlarının'],
   ['geldi (ilk kuşatmanın yılları bugün de tartışılıyor); ardından', 'geldi. İlk kuşatmanın yılları bugün de tartışılıyor. Ardından'],
   ['Istanbul (Not Constantinople)', 'İstanbul, not Constantinople'],
+  ['Hesap (22 Mayıs 1453, Jülyen takvimi; yerel güneş saati): tutulma 17.40’ta başladı, en büyük anı 19.10’du; Ay’ın %77’si gölgedeydi ama Ay ufkun 2,8° altındaydı. Ay 19.23’te tutulmuş doğdu, Güneş 19.24’te battı; tutulma 20.39’da bitti.',
+    'Hesaba göre, Jülyen takvimiyle 22 Mayıs 1453’te, yerel güneş saatiyle on yedi kırkta tutulma başladı; en büyük anı on dokuz ondu. Ay’ın yüzde yetmiş yedisi gölgedeydi, ama Ay ufkun 2,8 derece altındaydı. Ay on dokuz yirmi üçte tutulmuş doğdu, Güneş on dokuz yirmi dörtte battı. Tutulma yirmi otuz dokuzda bitti.'],
+  ['Hesap (29 Mayıs 1453, Jülyen takvimi; Gregoryen takvimle 7 Haziran): İstanbul’da Güneş yerel güneş saatiyle 04.27’de doğdu. Şafaktan önce gökte, güneyde 40° yükseklikte, %64’ü aydınlık, küçülen bir Ay vardı.',
+    'Hesaba göre, Jülyen takvimiyle 29 Mayıs 1453’te, Gregoryen takvimle yedi Haziran’da, İstanbul’da Güneş yerel güneş saatiyle dört yirmi yedide doğdu. Şafaktan önce gökte, güneyde kırk derece yükseklikte, yüzde altmış dördü aydınlık, küçülen bir Ay vardı.'],
+  ['Arba’ah Turim (1493; bazı araştırmacılara göre 1503–1504)', 'Arbaa Turim. Basım yılı 1493, bazı araştırmacılara göre ise 1503 ya da 1504'],
+  ['ikinci bir run yazısı', 'ikinci bir runik yazı'], // “run” İngilizce okunuyordu
+  ['Rahmi M. Koç', 'Rahmi Me Koç'],
   ['tek parça “…ftan”, yani', 'tek parça “ftan”, yani'],
 ];
 
@@ -57,6 +64,8 @@ const AD = {
   Sphrantzes: 'Sfrancis', Clavijo: 'Klaviho', Escomboli: 'Eskomboli', Skholarios: 'Skolaryos', Mikhail: 'Mihail', 'San Marco': 'San Marko', 'Enrico Dandolo': 'Enriko Dandolo',
   'Giovanni Giustiniani': 'Covanni Custinyani', 'Johannes Grant': 'Yohannes Grant', 'Novo Brdo': 'Novo Bırdo', 'da Vinci': 'da Vinçi', 'De Amicis': 'de Amiçis', 'Melchior Lorichs': 'Melkiyor Loriks', 'Tycho Brahe': 'Tiko Brahe',
   Cremonalı: 'Kremonalı', Khora: 'Hora', Metokhites: 'Metohites', 'Florence Nightingale': 'Florens Naytingeyl', Nightingale: 'Naytingeyl', 'August Jasmund': 'Ogust Yasmund', 'Orient Express': 'Oryent Ekspres',
+  'Hieronymus Wolf': 'Hiyeronimus Volf', Thutmose: 'Tutmose', 'San Francisco': 'San Fransisko', 'Golden Gate': 'Goldın Geyt', Frémont: 'Frimont', Gyllius: 'Gilyus', Aschheim: 'Aşhaym', Athenagoras: 'Atenagoras',
+  'Jacopo Tetaldi': 'Yakopo Tetaldi', 'Simon Préault': 'Simon Preo', Ári: 'Ari', Árni: 'Arni',
   Battûta: 'Battuta', 'Qusṭanṭīniyya': 'Kustantiniyya', Mikligarðr: 'Mikligard', historíē: 'historie', Deesis: 'Deisis', Levnî: 'Levni',
 };
 

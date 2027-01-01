@@ -2,8 +2,8 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import dizin from '@/lib/tarih/anlatim.json';
-import { BAS_ES, SON_ES, filmDakikasi, klipOf, perdeSuresi } from '@/lib/tarih/anlatim';
-import { kunyeAnlatimi, metinOzeti, perdeAnlatimi } from '@/lib/tarih/anlatim-metin';
+import { BAS_ES, KART_ES, SON_ES, filmDakikasi, parcalar, perdeSuresi } from '@/lib/tarih/anlatim';
+import { kartAnlatimi, kartKimligi, kunyeAnlatimi, metinOzeti, perdeAnlatimi } from '@/lib/tarih/anlatim-metin';
 import { buildItems, dwell } from '@/lib/tarih/timeline';
 import { okunus, sayi, sira } from '../../scripts/tarih/anlatim/okunus.mjs';
 
@@ -37,8 +37,8 @@ describe('okunuş: yazılı metin kulağa göre', () => {
 
   it('belgeselin hiçbir metninde rakam, kısaltma ya da işaret kalmaz', () => {
     for (const it of items) {
-      const m = okunus(it.kind === 'title' ? kunyeAnlatimi(it.chapter, it.ci) : perdeAnlatimi(it.beat));
-      expect(m, it.id).not.toMatch(/[0-9*()[\]–]|(?<!\p{L})(MÖ|MS|[IVX]{1,4}\.)(?!\p{L})/u);
+      const m = okunus(it.kind === 'title' ? kunyeAnlatimi(it.chapter, it.ci) : `${perdeAnlatimi(it.beat)}\n\n${kartAnlatimi(it.beat)}`);
+      expect(m, it.id).not.toMatch(/[0-9*()[\]–%°]|\p{L}\.\p{L}|(?<!\p{L})(MÖ|MS|[IVX]{1,4}\.)(?!\p{L})/u);
     }
   });
 });
@@ -57,19 +57,26 @@ describe('anlatım dizini', () => {
   });
 
   it('klip yalnız ekrandaki metne aitse kullanılır', () => {
-    const it0 = items.find((i) => i.kind === 'beat' && klipOf(i))!;
+    const it0 = items.find((i) => i.kind === 'beat' && i.beat.card && parcalar(i).length === 2)!;
     if (it0.kind !== 'beat') throw new Error();
-    expect(klipOf(it0)!.url).toContain(it0.id);
-    expect(klipOf({ ...it0, beat: { ...it0.beat, text: `${it0.beat.text} Yeni cümle.` } })).toBeNull();
+    const [metin, kart] = parcalar(it0);
+    expect(metin!.url).toContain(`/${it0.id}.`);
+    expect(kart!.url).toContain(`/${kartKimligi(it0.id)}.`);
+    // Metni değişen susar, öteki okunmayı sürdürür
+    const yeniMetin = parcalar({ ...it0, beat: { ...it0.beat, text: `${it0.beat.text} Yeni cümle.` } });
+    expect(yeniMetin.map((p) => [p.kart, p.bas])).toEqual([[true, BAS_ES]]);
+    const yeniKart = parcalar({ ...it0, beat: { ...it0.beat, card: { ...it0.beat.card!, t: 'Başka bilgi.' } } });
+    expect(yeniKart.map((p) => p.kart)).toEqual([false]);
     expect(metinOzeti('a')).not.toBe(metinOzeti('b'));
   });
 
   it('sesli perde sözden de sessiz okumadan da kısa kalmaz', () => {
     for (const it of items) {
-      const k = klipOf(it);
       const ms = perdeSuresi(it, true);
       expect(ms).toBeGreaterThanOrEqual(dwell(it));
-      if (k) expect(ms).toBeGreaterThanOrEqual(BAS_ES + k.ms + SON_ES);
+      const p = parcalar(it);
+      if (p.length) expect(ms).toBeGreaterThanOrEqual(p.at(-1)!.son + SON_ES);
+      if (p.length === 2) expect(p[1]!.bas).toBe(p[0]!.son + KART_ES);
       expect(perdeSuresi(it, false)).toBe(dwell(it));
     }
     expect(filmDakikasi(items, true)).toBeGreaterThan(filmDakikasi(items, false));

@@ -10,7 +10,7 @@ import { CANLI, canliSuresi, UCUS, type CanliId } from '@/lib/tarih/canlandirma'
 import type { CanliFilm } from './Canlandirma';
 import { CHAPTERS } from '@/lib/tarih/film';
 import { buildItems } from '@/lib/tarih/timeline';
-import { BAS_ES, filmDakikasi, klipOf, perdeSuresi } from '@/lib/tarih/anlatim';
+import { BAS_ES, filmDakikasi, parcalar, perdeSuresi } from '@/lib/tarih/anlatim';
 import { useReducedMotion } from '@/lib/motion';
 import { Observer, gsap, setupGsap } from './gsap';
 import { measure, type Rects } from './rects';
@@ -453,34 +453,50 @@ export function Film() {
     const s = saat.current;
     const item = items[active]!;
     const canli = item.kind === 'beat' && !reduced && !saveData ? item.beat.canli : undefined;
-    const klip = anlatimOn ? klipOf(item) : null;
-    const toplam = perdeSuresi(item, !!klip);
-    const anlatici = klip ? (anlaticiRef.current ??= new Anlatici()) : null;
+    // Sırayla okunanlar: perdenin metni, ardından “Biliyor muydunuz?” kutusu
+    const sozler = anlatimOn ? parcalar(item) : [];
+    const toplam = perdeSuresi(item, anlatimOn);
+    const anlatici = sozler.length ? (anlaticiRef.current ??= new Anlatici()) : null;
     const sonraki = items[active + 1];
-    const sonrakiKlip = anlatimOn && sonraki ? klipOf(sonraki) : null;
-    if (klip) void anlatici!.hazirla(klip.url);
+    const sonrakiKlip = anlatimOn && sonraki ? parcalar(sonraki)[0] : undefined;
+    let sira = sozler.filter((p) => s.ms >= p.son).length;
+    for (const p of sozler.slice(sira)) void anlatici!.hazirla(p.url);
     let konusuyor = false;
-    let sozBitti = !klip || s.ms >= BAS_ES + klip.ms;
+    const kutu = secs.current[active]?.querySelector('.film-fact');
     let son = performance.now();
 
-    // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kartı) baştan gösterilir; okuma
-    // süresinin ortasına doğru kalan kısmına yavaşça inilir, yoksa kart izleme boyunca çubuğun altında kalırdı.
-    let inildi = s.ms >= toplam * 0.45;
+    // Ekrana sığmayan perde (telefonda uzun anlatım + “Biliyor muydunuz?” kutusu) baştan gösterilir, kalan kısmına
+    // yavaşça inilir. Kutu sesli okunuyorsa iki adımda: önce metnin sonu, kutunun sözü başlarken kutu görünür.
+    const sec = item.kind === 'beat' ? secs.current[active] : null;
+    const tasan = () => (sec ? sec.offsetHeight - window.innerHeight : 0);
+    const metinTasan = () => {
+      const t = sec?.querySelector('.film-text');
+      const cubuk = document.querySelector('.film-ctl');
+      if (!sec || !t || !cubuk) return 0;
+      return Math.min(tasan(), t.getBoundingClientRect().bottom - sec.getBoundingClientRect().top - cubuk.getBoundingClientRect().top + 20);
+    };
+    const kart = sozler.find((p) => p.kart);
+    const inisler = (
+      kart
+        ? [
+            { ms: kart.bas * 0.4, fazla: metinTasan },
+            { ms: Math.max(0, kart.bas - 2500), fazla: tasan },
+          ]
+        : [{ ms: toplam * 0.45, fazla: tasan }]
+    ).filter((x) => s.ms < x.ms || (x.ms === 0 && s.ms === 0));
     let tw: gsap.core.Tween | undefined;
-    const in_ = () => {
-      inildi = true;
-      const el = secs.current[active];
-      const extra = el && item.kind === 'beat' ? el.offsetHeight - window.innerHeight : 0;
+    const in_ = (extra: number) => {
       if (extra <= 4 || want.current !== null) return; // sığıyor ya da hâlâ bu perdeye kayılıyor
-      const y = el!.getBoundingClientRect().top + window.scrollY + extra;
+      const y = sec!.getBoundingClientRect().top + window.scrollY + extra;
       if (reduced) {
         window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
         return;
       }
+      tw?.kill();
       auto.current = true;
       tw = gsap.to(window, {
         scrollTo: { y, autoKill: true },
-        duration: Math.min(5, Math.max(2.2, extra / 70)),
+        duration: Math.min(5, Math.max(2.2, Math.abs(y - window.scrollY) / 70)),
         ease: 'sine.inOut',
         onComplete: () => void (auto.current = false),
         onInterrupt: () => void (auto.current = false),
@@ -491,27 +507,32 @@ export function Film() {
       const now = performance.now();
       const gecen = Math.min(1000, Math.max(0, now - son)) * speedRef.current;
       son = now;
-      if (klip && anlatici && !sozBitti) {
+      const p = sozler[sira];
+      if (p && anlatici) {
         if (konusuyor) {
-          const d = anlatici.durum(klip.url);
-          if (d.bitti || d.bozuk) {
-            sozBitti = true;
-            if (d.bitti) s.ms = BAS_ES + klip.ms;
-          } else if (d.takildi) s.ms += gecen; // sessiz sürer; ses sonradan gelirse saat ona döner
-          else if (d.ms > 0) s.ms = BAS_ES + d.ms;
+          const d = anlatici.durum(p.url);
+          if (d.bitti) s.ms = p.son;
+          else if (d.bozuk || d.takildi) s.ms += gecen; // sessiz sürer; ses sonradan gelirse saat ona döner
+          else if (d.ms > 0) s.ms = p.bas + d.ms;
+          if (d.bitti || ((d.bozuk || d.takildi) && s.ms >= p.son)) {
+            konusuyor = false;
+            sira++;
+          }
         } else {
-          s.ms = s.ms < BAS_ES ? Math.min(BAS_ES, s.ms + gecen) : s.ms;
-          if (s.ms >= BAS_ES) {
+          s.ms = s.ms < p.bas ? Math.min(p.bas, s.ms + gecen) : s.ms;
+          if (s.ms >= p.bas) {
             konusuyor = true;
-            anlatici.cal(klip.url, s.ms - BAS_ES, speedRef.current);
-            if (sonrakiKlip) void anlatici.hazirla(sonrakiKlip.url);
+            anlatici.cal(p.url, s.ms - p.bas, speedRef.current);
+            if (sonrakiKlip && sira === sozler.length - 1) void anlatici.hazirla(sonrakiKlip.url);
           }
         }
       } else s.ms += gecen;
+      kutu?.toggleAttribute('data-okunuyor', konusuyor && !!sozler[sira]?.kart);
       perdeSaati.ms = Math.max(0, s.ms - BAS_ES);
-      musicRef.current?.setKonusma(konusuyor && !sozBitti);
+      // Metinle kutu arasındaki kısa esde müzik yükselip alçalmasın
+      musicRef.current?.setKonusma(konusuyor || (sira > 0 && sira < sozler.length));
       if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / (toplam + (canli ? canliSuresi(canli) : 0))).toFixed(4)})`;
-      if (!inildi && s.ms >= toplam * 0.45) in_();
+      if (inisler[0] && s.ms >= inisler[0].ms) in_(inisler.shift()!.fazla());
       if (s.ms >= toplam) {
         window.clearInterval(sayac);
         if (canli) filmYap({ i: active, id: canli, elle: false, faz: 'bekliyor', dur: false });
@@ -524,6 +545,7 @@ export function Film() {
     return () => {
       window.clearInterval(sayac);
       anlatici?.sus();
+      kutu?.removeAttribute('data-okunuyor');
       musicRef.current?.setKonusma(false);
       if (tw?.isActive()) tw.kill();
     };
@@ -547,7 +569,7 @@ export function Film() {
       const f = filmRef.current;
       filmMs.current = ms;
       if (!f || f.elle || !dwellBar.current) return;
-      const once = perdeSuresi(items[f.i]!, anlatimOn && !!klipOf(items[f.i]!));
+      const once = perdeSuresi(items[f.i]!, anlatimOn);
       const ek = canliSuresi(f.id);
       dwellBar.current.style.transform = `scaleX(${Math.min(1, (once + ('kadraj' in CANLI[f.id] ? UCUS : 0) + ms) / (once + ek)).toFixed(4)})`;
     },

@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { okunus } from './okunus.mjs';
 import { CHAPTERS, CLOSING, OPENING } from '../../../lib/tarih/film.ts';
-import { kunyeAnlatimi, metinOzeti, perdeAnlatimi } from '../../../lib/tarih/anlatim-metin.ts';
+import { kartAnlatimi, kartKimligi, kunyeAnlatimi, metinOzeti, perdeAnlatimi } from '../../../lib/tarih/anlatim-metin.ts';
 
 export const SES = { id: 'fg8pljYEn5ahwjyOQaro', ad: 'Mustafa Silici' };
 export const MODEL = 'eleven_v4';
@@ -39,7 +39,12 @@ const yalniz = arg.includes('--yalniz') ? new Set(arg[arg.indexOf('--yalniz') + 
  *  v4 karakter başına ~0,45 kredi düşüyor; 0,6 yazıya çevirme denetimini de karşılar. */
 const SINIR = var_('--en-cok') ? +arg[arg.indexOf('--en-cok') + 1] : Infinity;
 if (Number.isNaN(SINIR)) throw new Error('--en-cok bir sayı ister');
-const kullanim = async () => JSON.parse(await istek('/user/subscription', [])).character_count;
+// Sayaç en çok 20 sn'de bir sorulur: her klipte sorulunca API hız sınırına takılıyor (429). Aradaki harcama `gonderilen`de.
+let sayac = { t: -Infinity, p: Promise.resolve(0) };
+const kullanim = () => {
+  if (Date.now() - sayac.t > 20_000) sayac = { t: Date.now(), p: istek('/user/subscription', []).then((j) => JSON.parse(j).character_count) };
+  return sayac.p;
+};
 let ilkKullanim = 0;
 let gonderilen = 0;
 async function harca(karakter, is) {
@@ -52,12 +57,13 @@ async function harca(karakter, is) {
   return is();
 }
 
-/** Belgeselin sırasıyla okunacak perdeler. */
+/** Belgeselin sırasıyla okunacak perdeler; “Biliyor muydunuz?” kutusu ayrı kliptir (`<perde>-kart`). */
 function perdeler() {
   const out = [];
   const beat = (b) => {
     const m = perdeAnlatimi(b);
     if (m) out.push({ id: b.id, metin: m });
+    if (b.card) out.push({ id: kartKimligi(b.id), metin: kartAnlatimi(b) });
   };
   OPENING.forEach(beat);
   CHAPTERS.forEach((ch, ci) => {
@@ -98,7 +104,7 @@ async function istek(yol, args, cikti) {
 }
 
 const sade = (s) =>
-  okunus(s).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\u0302/g, '').normalize('NFC').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+  okunus(s.replace(/%\s?(?=\d)/g, 'yüzde ')).toLocaleLowerCase('tr-TR').normalize('NFD').replace(/\u0302/g, '').normalize('NFC').replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean);
 
 /** Tutmayan sözcükler (en uzun ortak dizi). */
 function fark(a, b) {

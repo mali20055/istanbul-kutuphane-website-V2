@@ -15,12 +15,18 @@ const SIRA = [
   'On birinci', 'On ikinci', 'On üçüncü', 'On dördüncü', 'On beşinci', 'On altıncı', 'On yedinci', 'On sekizinci', 'On dokuzuncu', 'Yirminci',
 ];
 
-/** Perdenin okunacak metni. Notlar, künyeler ve “Biliyor muydunuz?” kutuları okunmaz: ekranda kalır. */
+/** Perdenin okunacak metni. Notlar ve künyeler okunmaz: ekranda kalır. */
 export function perdeAnlatimi(b: Pick<Beat, 'id' | 'text' | 'quote'>): string {
   const giris = ALINTI_GIRIS[b.id];
   const alinti = b.quote && giris !== '' ? [giris, b.quote.t].filter(Boolean).join(' ') : '';
   return [alinti, b.text].filter(Boolean).join('\n\n');
 }
+
+/** “Biliyor muydunuz?” kutusu: perdenin metninden sonra, ayrı klip olarak okunur (K-90). */
+export function kartAnlatimi(b: Pick<Beat, 'card'>): string {
+  return b.card ? `Biliyor muydunuz?\n\n${b.card.t}` : '';
+}
+export const kartKimligi = (id: string) => `${id}-kart`;
 
 /** Bölüm künyesinde yalnız sıra ve ad okunur. */
 export function kunyeAnlatimi(ch: Pick<Chapter, 'title'>, ci: number): string {
