@@ -283,6 +283,45 @@
   .fv-play:hover { background: rgb(40 28 14 / 0.94); }
 }
 
+/* --- Canlandırma videosu (K-89): metin ve perde çekilir, video sahnenin üstünde belirir --- */
+.canli { position: absolute; inset: 0; background: var(--f-bg); opacity: 0; visibility: hidden; transition: opacity 1s var(--ease-silk) 0.75s, visibility 0s 1.8s; }
+/* Açılırken sahnenin üstünde; kapanırken altındaki yeni sahne belirsin diye önce biraz bekler */
+.canli[data-acik] { opacity: 1; visibility: visible; transition: opacity 1s var(--ease-silk); }
+.film-reduced .canli { transition-duration: 0.25s, 0s; transition-delay: 0s; }
+.canli video { position: absolute; object-fit: cover; }
+.canli:not([data-tam]) video {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+}
+.canli-not {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--f-ink-2);
+  text-align: center;
+}
+.canli-not b { display: block; font: 500 17px/1.35 var(--font-serif); color: var(--f-ink); }
+.canli[data-tam] .canli-not {
+  left: clamp(20px, 2.4vw, 40px);
+  right: auto;
+  bottom: 28px;
+  max-width: 24rem;
+  padding: 8px 14px 9px;
+  border-radius: 6px;
+  background: rgb(10 7 5 / 0.72);
+  text-align: left;
+}
+@media (max-width: 1023.98px) { .canli[data-tam] .canli-not { bottom: calc(132px + env(safe-area-inset-bottom)); } }
+.film-scrim { transition: opacity 0.9s var(--ease-silk); }
+.film-canli .film-scrim { opacity: 0; }
+/* Dönüşte bekler: eski metin görünmeden kaydırma biter, yenisi yerinde belirir */
+.film-flow { transition: opacity 0.7s var(--ease-silk) 0.9s, visibility 0s 0.9s; }
+.film-canli .film-flow { opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease-silk), visibility 0s 0.6s; }
+.film-canli .film-rail:not(:hover, :focus-within) { opacity: 0; }
+.gl-kok, .gl-not { transition: opacity 0.6s var(--ease-silk); }
+.gravur[data-kadraj] .gl-kok, .gravur[data-kadraj] .gl-not { opacity: 0; }
+
 /* --- Akış: metin sütunu --- */
 .film-flow {
   position: relative;

@@ -4,6 +4,8 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Stage as StageT } from '@/lib/tarih/film';
 import { sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
+import { CANLI, type CanliId } from '@/lib/tarih/canlandirma';
+import { Canlandirma, type CanliFilm } from './Canlandirma';
 import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
 import { FilmMap, type HaritaAni } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
@@ -23,6 +25,13 @@ interface Props {
   reduced: boolean;
   paused: boolean;
   still: boolean;
+  /** Canlandırma videosu (K-89): oynayan, takılı olanlar ve olayları */
+  film: CanliFilm | null;
+  canlilar: readonly CanliId[];
+  hiz: number;
+  onFaz: (f: CanliFilm['faz']) => void;
+  onBitti: (oldu: boolean) => void;
+  onKonum: (ms: number) => void;
 }
 
 /** Açılışın arka planı. Ölçü gerektirmez: Sahne ölçülmeden önce sunucuda da çizilir (OpeningBackdrop). */
@@ -57,7 +66,7 @@ export function OpeningBackdrop() {
   );
 }
 
-export const Stage = memo(function Stage({ items, active, rects, reduced, paused, still }: Props) {
+export const Stage = memo(function Stage({ items, active, rects, reduced, paused, still, film, canlilar, hiz, onFaz, onBitti, onKonum }: Props) {
   const item = items[active];
   const st = stageOf(item);
   const key = sceneKey(st);
@@ -136,6 +145,9 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const atlasAn = useMemo<HaritaAni | null>(() => (isAtlas ? { id: atlasKey(atlas), stage: atlasStage(atlas) } : null), [isAtlas, atlas]);
 
   const dim = item.kind === 'title';
+  const ortulu = film?.faz === 'acik';
+  const bilgi = film && film.faz !== 'bekliyor' ? CANLI[film.id] : null;
+  const kadraj = bilgi && 'kadraj' in bilgi ? bilgi.kadraj : null;
 
   // Katmanların görünürlüğü ve sırası (yigin.ts): etkin katman üstte belirir, eskisi örtülünce kalkar
   const kap = useRef<HTMLDivElement>(null);
@@ -167,6 +179,8 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
             perde={item.id}
             rects={rects}
             reduced={reduced}
+            kadraj={kadraj}
+            ortulu={ortulu}
             onPick={isAtlas ? pickPlace : undefined}
           />
         </div>
@@ -178,7 +192,7 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
       ) : null}
       {sahneMounted ? (
         <div className="film-layer" data-k="sahne">
-          <SahneKatmani aktif={st.k === 'sahne' ? st : null} yakin={sahneYakin} rects={rects} reduced={reduced} yalin={still} />
+          <SahneKatmani aktif={st.k === 'sahne' ? st : null} yakin={sahneYakin} rects={rects} reduced={reduced} yalin={still} ortulu={ortulu} />
         </div>
       ) : null}
       {[...near.entries()]
@@ -202,6 +216,9 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
           );
         })}
       </div>
+      {canlilar.map((id) => (
+        <Canlandirma key={id} id={id} film={film?.id === id ? film : null} hiz={hiz} rects={rects} onFaz={onFaz} onBitti={onBitti} onKonum={onKonum} />
+      ))}
       <div className="film-scrim" />
       <div className="film-dim" data-on={dim ? '' : undefined} />
     </div>

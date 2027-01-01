@@ -3,6 +3,7 @@
 // hangi anda ne görüneceği lib/tarih/gravur.ts'te. WebGL açılamazsa aynı haritanın hazır kareleri gösterilir.
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { Stage } from '@/lib/tarih/film';
+import { canliKutusu, type Kadraj } from '@/lib/tarih/canlandirma';
 import { planOf, type Plan } from '@/lib/tarih/gravur';
 import { isLowPower } from '@/lib/motion';
 import type { GravurMotor } from './gravur/motor';
@@ -27,6 +28,10 @@ interface Props {
   perde: string;
   rects: Rects;
   reduced: boolean;
+  /** Canlandırma videosunun ilk karesi: kamera oraya uçar, yazılar çekilir (K-89) */
+  kadraj: Kadraj | null;
+  /** Üstünü video örttü: çizim durur */
+  ortulu: boolean;
   /** Tıklanabilir yerler (kapanış haritası): dokunulan yerin kimliği */
   onPick?: (id: string) => void;
 }
@@ -35,7 +40,7 @@ const plan = (a: HaritaAni): Plan => planOf(a.id, a.stage, a.baslik);
 /** Yedek karenin adı: kapanış haritasında dönemin genel görünüşü. */
 const kareAdi = (id: string) => (id.startsWith('atlas:') ? `atlas-${id.split(':')[1]}` : id);
 
-export const FilmMap = memo(function FilmMap({ on, an, sonraki, perde, rects, reduced, onPick }: Props) {
+export const FilmMap = memo(function FilmMap({ on, an, sonraki, perde, rects, reduced, kadraj, ortulu, onPick }: Props) {
   const tuval = useRef<HTMLCanvasElement>(null);
   const yazi = useRef<HTMLDivElement>(null);
   const motor = useRef<GravurMotor | null>(null);
@@ -106,13 +111,18 @@ export const FilmMap = memo(function FilmMap({ on, an, sonraki, perde, rects, re
   useEffect(() => {
     const m = motor.current;
     if (!m) return;
-    if (on) m.basla();
+    if (on && !ortulu) m.basla();
     else {
       // üstteki katman örtene dek kıpırdamaya devam eder
       const t = window.setTimeout(() => m.dur(), 1300);
       return () => window.clearTimeout(t);
     }
-  }, [on, hazir]);
+  }, [on, ortulu, hazir]);
+
+  useEffect(() => {
+    motor.current?.filme(kadraj, canliKutusu(rects.vw, rects.vh));
+    if (reduced) motor.current?.ciz(0);
+  }, [kadraj, rects, reduced, hazir]);
 
   // Yeni an: kamera uçar, levhalar değişir
   const once = useRef<{ p: Plan | null; on: boolean }>({ p: null, on: false });
@@ -137,7 +147,7 @@ export const FilmMap = memo(function FilmMap({ on, an, sonraki, perde, rects, re
   }, [sonraki, hazir]);
 
   return (
-    <div className="gravur absolute inset-0">
+    <div className="gravur absolute inset-0" data-kadraj={kadraj ? '' : undefined}>
       {yedek ? (
         kareler.map((k) => (
           <picture key={k}>

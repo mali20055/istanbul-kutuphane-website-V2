@@ -12,6 +12,8 @@
 //
 // Bu dosya bağımsızdır (yalnız tür tanımları); Node betiği de doğrudan okur.
 
+import type { CanliId } from './canlandirma';
+
 export type LatLon = readonly [number, number];
 
 /** Harita çerçevesi: merkez ve görünmesi gereken alan (metre). Sayfa bunu güvenli alana sığdırır. */
@@ -166,6 +168,8 @@ export interface Beat {
   note?: string;
   /** Canlı sahnede: olayı anlatan dönem eseri ya da buluntu (IMAGES), kartta küçük resim olarak */
   eser?: { img: string; note: string };
+  /** Anlatımdan sonra oynayan canlandırma videosu (lib/tarih/canlandirma.ts) */
+  canli?: CanliId;
   /** İzleme modunda en az bekleme (ms); yoksa metnin uzunluğundan hesaplanır. */
   hold?: number;
 }
@@ -455,6 +459,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'hipodrom',
         stage: { k: 'sahne', id: 'hipodrom', an: 'hipodrom' },
+        canli: 'hipodrom',
         text: 'Severus’un başlattığı Hipodrom da büyütüldü. Yaklaşık 430 metre uzunluğundaki bu araba yarışı pisti on binlerce seyirci alıyordu ve şehrin hem eğlence hem siyaset meydanı oldu. Pistin ortası imparatorluğun dört bir yanından getirilen anıtlarla süslendi: Delfi’den Yılanlı Sütun, 390’da da Mısır’daki Karnak’tan bir firavun dikilitaşı.',
         card: {
           t: 'Sultanahmet’teki Dikilitaş, şehrin kendisinden yaklaşık 800 yıl daha yaşlıdır: Firavun III. Thutmose onu MÖ 1450 dolaylarında Karnak’taki tapınağın önüne diktirmişti.',
@@ -745,6 +750,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'gemiler-karadan',
         stage: { k: 'sahne', id: 'karadan-gemiler', an: 'gemiler-karadan' },
+        canli: 'gemiler',
         text: 'Zinciri aşamayan II. Mehmed cesur bir çözüme başvurdu. 21’i 22 Nisan’a bağlayan gece Osmanlı gemileri Boğaz kıyısında karaya çekildi, yağlanmış kızaklar üzerinde Galata’nın arkasındaki tepelerden aşırıldı ve Kasımpaşa’dan Haliç’e indirildi. Sabah olduğunda zincirin ardındaki limanda yetmiş kadar Osmanlı gemisi vardı.',
         hold: 13000,
       },
@@ -818,6 +824,7 @@ export const CHAPTERS: readonly Chapter[] = [
       {
         id: 'katmanlar',
         stage: { k: 'harita', view: 'yarimada', layers: ['theodosius', 'blakherna', 'denizsurlari', 'galata'], marks: ['topkapisarayi', 'fatihcamii', 'eskisaray', 'bedesten', 'yedikule', 'eyup'] },
+        canli: 'fatih',
         text: 'Yeni başkentin anıtları eski şehrin tam üzerine yükseldi. Topkapı Sarayı, Byzantion’un kurulduğu akropol tepesine; Fatih Camii, Konstantin’in gömülü olduğu Havariler Kilisesi’nin yerine yapıldı. Şehrin ortasında Eski Saray ile bugünkü Kapalıçarşı’nın çekirdeği olan Bedesten kuruldu, Altınkapı’nın arkasına Yedikule eklendi. Şehir, eski katmanlarının üzerine yeniden yazılıyordu.',
       },
       {

@@ -6,6 +6,8 @@
 // Fon müziği (music.ts) izlerken çalar; durdurulunca kısılır. Elle gezerken de düğmeyle açılabilir.
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { CANLI, canliSuresi, UCUS, type CanliId } from '@/lib/tarih/canlandirma';
+import type { CanliFilm } from './Canlandirma';
 import { CHAPTERS } from '@/lib/tarih/film';
 import { buildItems } from '@/lib/tarih/timeline';
 import { BAS_ES, filmDakikasi, klipOf, perdeSuresi } from '@/lib/tarih/anlatim';
@@ -95,6 +97,34 @@ export function Film() {
   const anlaticiRef = useRef<Anlatici | null>(null);
   const dwellBar = useRef<HTMLElement>(null);
   const speedRef = useRef(1);
+
+  // Canlandırma videosu (K-89): izlerken anlatımdan sonra kendiliğinden, elle gezerken düğmeyle açılır
+  const [film, setFilm] = useState<CanliFilm | null>(null);
+  const filmRef = useRef<CanliFilm | null>(null);
+  const [canliTakili, setCanliTakili] = useState<readonly CanliId[]>([]);
+  const canliDugme = useRef<HTMLElement | null>(null);
+  const filmYap = useCallback((f: CanliFilm | null) => {
+    filmRef.current = f;
+    setFilm(f);
+  }, []);
+  const filmKapat = useCallback(() => filmRef.current && filmYap(null), [filmYap]);
+  const onFilmFaz = useCallback((faz: CanliFilm['faz']) => filmRef.current && filmYap({ ...filmRef.current, faz }), [filmYap]);
+  const canliOf = (i: number): CanliId | undefined => {
+    const it = items[i];
+    return it?.kind === 'beat' ? it.beat.canli : undefined;
+  };
+  // İzlerken sıradaki video önceden iner; yalnız yakındaki perdelerin videosu takılı kalır (kapanışı da sürsün)
+  const simdiki = onden ?? active;
+  const oynuyor: Mode = film?.elle ? (film.dur ? 'paused' : 'playing') : mode;
+  const izleniyor = mode === 'playing' && !reduced && !saveData;
+  const yakinCanli = [simdiki - 1, simdiki, simdiki + 1]
+    .map((i) => ({ i, id: canliOf(i) }))
+    .filter((x) => x.id && (canliTakili.includes(x.id) || film?.i === x.i || (izleniyor && x.i >= simdiki)))
+    .map((x) => x.id!);
+  if (yakinCanli.join() !== canliTakili.join()) setCanliTakili(yakinCanli);
+  useEffect(() => {
+    if (filmRef.current && filmRef.current.i !== simdiki) filmYap(null);
+  }, [simdiki, filmYap]);
 
   useEffect(() => {
     activeRef.current = active;
@@ -414,9 +444,15 @@ export function Film() {
   useEffect(() => {
     if (mode === 'manual' || saat.current.at !== active) saat.current = { at: active, ms: 0 };
     Object.assign(perdeSaati, { id: items[active]!.id, ms: Math.max(0, saat.current.ms - BAS_ES), durum: mode === 'playing' ? 'oynuyor' : mode === 'paused' ? 'durdu' : 'elle' });
+    if (filmRef.current && !filmRef.current.elle && filmRef.current.i === active) {
+      // Söz bitti, video sürüyor: duraklatma ve devam videoyu ilgilendirir
+      filmYap({ ...filmRef.current, dur: mode !== 'playing' });
+      return;
+    }
     if (mode !== 'playing') return;
     const s = saat.current;
     const item = items[active]!;
+    const canli = item.kind === 'beat' && !reduced && !saveData ? item.beat.canli : undefined;
     const klip = anlatimOn ? klipOf(item) : null;
     const toplam = perdeSuresi(item, !!klip);
     const anlatici = klip ? (anlaticiRef.current ??= new Anlatici()) : null;
@@ -474,11 +510,12 @@ export function Film() {
       } else s.ms += gecen;
       perdeSaati.ms = Math.max(0, s.ms - BAS_ES);
       musicRef.current?.setKonusma(konusuyor && !sozBitti);
-      if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / toplam).toFixed(4)})`;
+      if (dwellBar.current) dwellBar.current.style.transform = `scaleX(${Math.min(1, s.ms / (toplam + (canli ? canliSuresi(canli) : 0))).toFixed(4)})`;
       if (!inildi && s.ms >= toplam * 0.45) in_();
       if (s.ms >= toplam) {
         window.clearInterval(sayac);
-        if (activeRef.current >= items.length - 1) setMode('manual');
+        if (canli) filmYap({ i: active, id: canli, elle: false, faz: 'bekliyor', dur: false });
+        else if (activeRef.current >= items.length - 1) setMode('manual');
         else goTo(activeRef.current + 1, 'smooth');
       }
     };
@@ -490,7 +527,58 @@ export function Film() {
       musicRef.current?.setKonusma(false);
       if (tw?.isActive()) tw.kill();
     };
-  }, [mode, active, anlatimOn, goTo, items, reduced]);
+  }, [mode, active, anlatimOn, goTo, items, reduced, saveData, filmYap]);
+
+  // Canlandırma videosunun sonu: izlerken sıradaki perdeye, düğmeyle açıldıysa aynı metne dönülür
+  const onFilmBitti = useCallback(() => {
+    const f = filmRef.current;
+    if (!f) return;
+    if (f.elle) {
+      filmYap(null);
+      canliDugme.current?.focus({ preventScroll: true });
+    } else if (f.i >= items.length - 1) {
+      filmYap(null);
+      setMode('manual');
+    } else goTo(f.i + 1, 'smooth'); // perde değişince video da kapanır
+  }, [filmYap, goTo, items.length]);
+  const filmMs = useRef(0);
+  const onFilmKonum = useCallback(
+    (ms: number) => {
+      const f = filmRef.current;
+      filmMs.current = ms;
+      if (!f || f.elle || !dwellBar.current) return;
+      const once = perdeSuresi(items[f.i]!, anlatimOn && !!klipOf(items[f.i]!));
+      const ek = canliSuresi(f.id);
+      dwellBar.current.style.transform = `scaleX(${Math.min(1, (once + ('kadraj' in CANLI[f.id] ? UCUS : 0) + ms) / (once + ek)).toFixed(4)})`;
+    },
+    [items, anlatimOn],
+  );
+  // Videonun ortam sesi anlatıcının öğesinden çalar (Safari'nin kilidi onda açık); anlatım kapalıysa sessiz
+  const filmSes = film?.faz === 'acik' && !film.dur && anlatimOn ? film.id : null;
+  useEffect(() => {
+    if (!filmSes) return;
+    const a = (anlaticiRef.current ??= new Anlatici());
+    a.cal(`/tarih/video/canli-${filmSes}.mp3`, filmMs.current, speedRef.current);
+    return () => {
+      filmMs.current = 0;
+      a.sus();
+    };
+  }, [filmSes]);
+  const onCanli = useCallback(
+    (perde: string) => {
+      const i = items.findIndex((it) => it.id === perde);
+      const it = items[i];
+      if (it?.kind !== 'beat' || !it.beat.canli) return;
+      if (anlatimOn) (anlaticiRef.current ??= new Anlatici()).prime();
+      canliDugme.current = document.activeElement as HTMLElement | null;
+      if (modeRef.current === 'playing') setMode('paused');
+      if (i !== activeRef.current) goTo(i, 'jump');
+      filmMs.current = 0;
+      filmYap({ i, id: it.beat.canli, elle: true, faz: 'bekliyor', dur: false });
+      document.querySelector<HTMLButtonElement>('.film-ctl .play')?.focus({ preventScroll: true });
+    },
+    [items, anlatimOn, goTo, filmYap],
+  );
 
   // Sahnenin içine girilince belgesel bekler, müzik kısılır (sahnenin kendi sesi duyulsun)
   const [oncekiGez, setOncekiGez] = useState(gez);
@@ -501,14 +589,19 @@ export function Film() {
       setMusicForced(false);
     }
   }
-
-  // Elle kaydırma izlemeyi duraklatır
   useEffect(() => {
-    if (mode !== 'playing') return;
+    if (gez) filmKapat();
+  }, [gez, filmKapat]);
+
+  // Elle kaydırma izlemeyi duraklatır, videoyu kapatır (metin geri gelir)
+  const filmVar = !!film;
+  useEffect(() => {
+    if (mode !== 'playing' && !filmVar) return;
     const stop = (e: Event) => {
       const t = e.target as HTMLElement | null;
       if (t?.closest?.('.film-ctl, .film-rail')) return;
-      setMode('paused');
+      filmKapat();
+      if (modeRef.current === 'playing') setMode('paused');
     };
     window.addEventListener('wheel', stop, { passive: true });
     window.addEventListener('touchmove', stop, { passive: true });
@@ -516,7 +609,7 @@ export function Film() {
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchmove', stop);
     };
-  }, [mode]);
+  }, [mode, filmVar, filmKapat]);
 
   // Fon müziği: Safari sesi ancak bir dokunuşun içinde başlatır, bu yüzden oynatmayı başlatan olaylarda hazırlanır.
   const primeMusic = useCallback(() => {
@@ -555,11 +648,12 @@ export function Film() {
         anlaticiRef.current?.sus(true);
         setMusicForced(false);
         if (modeRef.current === 'playing') setMode('paused');
+        if (filmRef.current?.elle) filmYap({ ...filmRef.current, dur: true });
       }
     };
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
-  }, []);
+  }, [filmYap]);
   const toggleMusic = useCallback(() => {
     const on = !musicOn;
     setMusicOn(on);
@@ -579,6 +673,10 @@ export function Film() {
 
   const togglePlay = useCallback(() => {
     const m = modeRef.current;
+    if (filmRef.current?.elle) {
+      filmYap({ ...filmRef.current, dur: !filmRef.current.dur });
+      return;
+    }
     setMusicForced(false);
     if (m === 'playing') {
       setMode('paused');
@@ -588,7 +686,7 @@ export function Film() {
     if (activeRef.current >= items.length - 1) requestAnimationFrame(() => goTo(0, 'jump'));
     else if (m === 'manual') requestAnimationFrame(() => goTo(activeRef.current, 'smooth'));
     setMode('playing');
-  }, [goTo, items.length, primeMusic]);
+  }, [goTo, items.length, primeMusic, filmYap]);
 
   const enterSinema = useCallback(async () => {
     document.documentElement.classList.add('film-sinema');
@@ -665,7 +763,10 @@ export function Film() {
           toggleAnlatim();
           break;
         case 'Escape':
-          if (sinema) exitSinema();
+          if (filmRef.current) {
+            filmKapat();
+            if (modeRef.current === 'playing') setMode('paused');
+          } else if (sinema) exitSinema();
           else if (modeRef.current === 'playing') setMode('paused');
           break;
         case 'Home':
@@ -680,7 +781,7 @@ export function Film() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goTo, step, togglePlay, toggleSinema, toggleMusic, toggleAnlatim, exitSinema, sinema, items.length]);
+  }, [goTo, step, togglePlay, toggleSinema, toggleMusic, toggleAnlatim, exitSinema, sinema, items.length, filmKapat]);
 
   // Okuma harfi önceden yüklenmez; açılış çizildikten sonra boşta indirilir
   useEffect(() => {
@@ -728,7 +829,7 @@ export function Film() {
 
   // İzlerken ya da sinema kipinde araçlar 3 sn hareketsizlikte çekilir
   useEffect(() => {
-    if (mode !== 'playing' && !sinema) return;
+    if (oynuyor !== 'playing' && !sinema) return;
     let t = window.setTimeout(() => setIdle(true), 3000);
     const wake = () => {
       setIdle(false);
@@ -745,7 +846,7 @@ export function Film() {
       window.removeEventListener('keydown', wake);
       setIdle(false);
     };
-  }, [mode, sinema]);
+  }, [oynuyor, sinema]);
 
   const setRef = useCallback(
     (i: number) => (el: HTMLElement | null) => {
@@ -778,6 +879,11 @@ export function Film() {
   }, [play]);
   const onPlay = useCallback(() => playRef.current(), []);
   const onIceri = useCallback((id: string, an: string) => sahneDurum.iceri(id, an), []);
+  const onCanliRef = useRef(onCanli);
+  useEffect(() => {
+    onCanliRef.current = onCanli;
+  }, [onCanli]);
+  const onCanliSabit = useCallback((perde: string) => onCanliRef.current(perde), []);
   // Kapanış haritasından belgeseldeki ana dön ("Belgeselde izle")
   const goToRef = useRef(goTo);
   useEffect(() => {
@@ -795,18 +901,18 @@ export function Film() {
   const flow = useMemo(
     () =>
       (allSecs ? groups : groups.slice(0, 2)).flatMap((g) =>
-        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} minutes={i ? 0 : minutes} />),
+        g.at.map((i) => <FilmSection key={items[i]!.id} item={items[i]!} setRef={refs[i]!} onPlay={onPlay} onJump={onJump} onIceri={onIceri} onCanli={onCanliSabit} minutes={i ? 0 : minutes} />),
       ),
-    [allSecs, groups, items, refs, onPlay, onJump, onIceri, minutes],
+    [allSecs, groups, items, refs, onPlay, onJump, onIceri, onCanliSabit, minutes],
   );
 
-  const hideChrome = idle && (mode === 'playing' || sinema);
+  const hideChrome = idle && (oynuyor === 'playing' || sinema);
   return (
     <div
       ref={rootRef}
-      className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}`}
+      className={`film ${filmRead.variable}${reduced ? ' film-reduced' : ''}${mode === 'paused' ? ' film-paused' : ''}${hideChrome ? ' film-idle' : ''}${film && film.faz !== 'bekliyor' ? ' film-canli' : ''}`}
     >
-      {rects ? <Stage items={items} active={onden ?? active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} /> : <OpeningBackdrop />}
+      {rects ? <Stage items={items} active={onden ?? active} rects={rects} reduced={reduced} paused={mode === 'paused'} still={reduced || saveData} film={film} canlilar={canliTakili} hiz={speed} onFaz={onFilmFaz} onBitti={onFilmBitti} onKonum={onFilmKonum} /> : <OpeningBackdrop />}
       <div className="film-flow">
         {flow}
       </div>
@@ -815,7 +921,7 @@ export function Film() {
       </div>
       <Rail items={items} ci={ci} starts={starts} closing={closing} fillRef={railFill} onJump={(i) => goTo(i)} reduced={reduced} />
       <Controls
-        mode={mode}
+        mode={oynuyor}
         speed={speed}
         sinema={sinema}
         hidden={hideChrome || (active === 0 && mode === 'manual')}
@@ -835,7 +941,7 @@ export function Film() {
       <ChapterSheet open={sheet} onOpenChange={setSheet} ci={ci} starts={starts} onJump={(i) => goTo(i)} speed={speed} onSpeed={setSpeed} />
       <IceriGir />
       <p className="sr-only" aria-live="polite">
-        {mode === 'playing' ? 'Sunum oynatılıyor' : mode === 'paused' ? 'Sunum duraklatıldı' : ''}
+        {film?.faz === 'acik' ? `Video oynuyor: ${CANLI[film.id].ad}` : mode === 'playing' ? 'Sunum oynatılıyor' : mode === 'paused' ? 'Sunum duraklatıldı' : ''}
       </p>
     </div>
   );

@@ -22,6 +22,8 @@ interface Props {
   reduced: boolean;
   /** Veri tasarrufu ya da hareket azaltma: yalnız kareler; canlı sahne ancak “İçeri gir” ile açılır. */
   yalin: boolean;
+  /** Üstünü canlandırma videosu örttü */
+  ortulu: boolean;
 }
 /** Belgesel katmanının (.film-layer) ve karenin (.sahne-kare) belirme süreleri */
 const KATMAN = 1160;
@@ -34,7 +36,7 @@ const kareler = async (n: number) => {
   while (n--) await new Promise<void>((c) => requestAnimationFrame(() => c()));
 };
 
-export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, reduced, yalin }: Props) {
+export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, reduced, yalin, ortulu }: Props) {
   const kok = useRef<HTMLDivElement>(null);
   const tuval = useRef<HTMLCanvasElement>(null);
   const [motor, setMotor] = useState<SahneMotoru | null>(null);
@@ -179,6 +181,17 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
       iptal = true;
     };
   }, [motor, id, an, yalin, gez]);
+
+  // Üstünü canlandırma videosu örtünce çizim durur, video kalkarken sürer (K-89)
+  useEffect(() => {
+    const k = kok.current;
+    if (!motor || !ortulu || gez) return;
+    const t = setTimeout(() => motor.dur(), 1300);
+    return () => {
+      clearTimeout(t);
+      if (k?.hasAttribute('data-canli')) motor.basla();
+    };
+  }, [motor, ortulu, gez]);
 
   // “İçeri gir”
   useEffect(() => {

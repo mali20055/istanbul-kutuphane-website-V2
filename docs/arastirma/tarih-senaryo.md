@@ -22,10 +22,8 @@ düzeltip `node --experimental-strip-types scripts/tarih/senaryo.mjs` çalışt�
 - **Elle kaydırma**: her an bir ekran yüksekliğinde; normal kaydırma sahneleri sırayla değiştirir.
 - **Hareketi azalt**: kamera hareketleri, Ken Burns, çizim ve harf animasyonları kapanır; sahneler yumuşak geçişle
   değişir, videolar oynamaz (afişleri durur).
-- **Videolar**: `ucus` (açılış: Karadeniz ağzından yarımadaya, sonu haritanın ilk karesi), `bogaz` (Dareios:
-  Boğaz’ın en dar yerine iniş), `gemiler` (1453: şematik güzergâh boyunca kabartma üstünde uçuş), `lorichs`
-  (1559 panoramasında yavaş yolculuk). Hepsi gerçek veriden ya da kamu malı eserden üretildi; yapay zekâyla tarihî
-  görüntü üretilmedi (araştırma §26).
+- **Videolar**: `lorichs` 1559 panoramasında yavaş yolculuktur (kamu malı eser). Hipodrom, karadan gemiler ve Fatih’in
+  şehri anlarında anlatımdan sonra yapay zekâ ile üretilmiş kısa bir canlandırma oynar; ekranda temsilî olduğu yazar (K-89).
 - **Kartlar**: “Biliyor muydunuz?” kartları yalnız belgeli ya da açıkça etiketlenmiş bilgiden (araştırma §19).
 - **Etiketler**: _[rivayet]_, _[tartışmalı]_, _[geç kaynak]_, _[hesap]_, _[şematik]_, _[tek kaynak]_ sayfada da görünür.
 

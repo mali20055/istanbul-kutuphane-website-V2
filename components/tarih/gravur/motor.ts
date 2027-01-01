@@ -2,6 +2,7 @@
 // duraklarını dolaşır, söz bitince de ağır ağır süzülür; dalgalar ve gemiler hiç durmaz.
 import * as T from 'three';
 import { SEMTLER, type Bakis, type Plan, type Semt } from '@/lib/tarih/gravur';
+import { KARE, UCUS, type Kadraj, type Kutu } from '@/lib/tarih/canlandirma';
 import { zoomPath, type Rect } from '@/lib/tarih/timeline';
 import { kadirga, vapur } from '@/lib/tarih3d/kit';
 import { toXZ } from '@/lib/tarih3d/geo';
@@ -143,6 +144,9 @@ export class GravurMotor {
   private ucusT = 1;
   private ucusSure = 1;
   private gelis = false;
+  private kamFov = 32;
+  /** Canlandırma videosunun ilk karesine uçuş (K-89): hedef, videonun kutusu, ilerleme */
+  private film: { k: Kadraj; kutu: Kutu; bas: Poz; u: number } | null = null;
   /** Anın içinde geçen süre (sn): anlatımın konumu ya da elle gezerken kendi sayacı */
   saat = 0;
   /** Ana geleli (sn): sözden sonra da süren süzülme */
@@ -404,16 +408,44 @@ export class GravurMotor {
     this.r.setSize(vw, vh, false);
     const d = this.r.getDrawingBufferSize(new T.Vector2());
     this.uEkran.value.set(d.x, d.y).divideScalar(this.r.getPixelRatio());
+    this.kamFov = vw / vh < 0.8 ? 40 : 32;
     this.kam.aspect = vw / vh;
-    this.kam.fov = vw / vh < 0.8 ? 40 : 32;
-    this.kam.setViewOffset(vw, vh, -(safe.x + safe.w / 2 - vw / 2), -(safe.y + safe.h / 2 - vh / 2), vw, vh);
+    this.mercek(0);
     this.kirli = true;
   }
+  /** Merceğin odağı ve ekrandaki merkezi: 0 sayfanın güvenli alanı, 1 canlandırma videosunun kadrajı. */
+  private mercek(u: number) {
+    const { vw, vh, safe } = this.olcu;
+    let f = vh / (2 * Math.tan((this.kamFov * D2R) / 2));
+    let [x, y] = [safe.x + safe.w / 2, safe.y + safe.h / 2];
+    if (u && this.film) {
+      const { kutu: k } = this.film;
+      const s = Math.max(k.w / KARE.vw, k.h / KARE.vh); // videonun kutuyu kapladığı ölçek
+      const ff = (KARE.vh * s) / (2 * Math.tan(16 * D2R));
+      f *= (ff / f) ** u;
+      x += (k.x + k.w / 2 + (KARE.safe.x + KARE.safe.w / 2 - KARE.vw / 2) * s - x) * u;
+      y += (k.y + k.h / 2 + (KARE.safe.y + KARE.safe.h / 2 - KARE.vh / 2) * s - y) * u;
+    }
+    this.kam.fov = (2 * Math.atan(vh / 2 / f)) / D2R;
+    this.kam.setViewOffset(vw, vh, vw / 2 - x, vh / 2 - y, vw, vh);
+  }
+  /** Canlandırma videosunun ilk karesine uç; null: sayfanın bakışına dön. */
+  filme(k: Kadraj | null, kutu?: Kutu) {
+    if (k && kutu) {
+      if (this.film?.k === k) this.film.kutu = kutu;
+      else if (this.poz) this.film = { k, kutu, bas: this.poz, u: 0 };
+    } else if (this.film) {
+      this.film = null;
+      this.mercek(0);
+      this.bas = this.poz;
+      this.ucusT = this.azalt ? 1 : 0;
+      this.ucusSure = 2.4;
+    }
+  }
   /** Durağı güvenli alana sığdıran kamera: alanın yakın kenarı da ekranda kalır. */
-  private sigdir(k: Bakis): Poz {
-    const { vh, safe } = this.olcu;
+  private sigdir(k: Bakis, { vh, safe }: Pick<Olcu, 'vh' | 'safe'> = this.olcu, fov = this.kamFov): Poz {
     const e = k.egim * D2R;
-    const t = Math.tan((this.kam.fov * D2R) / 2);
+    const t = Math.tan((fov * D2R) / 2);
     const yan = Math.abs(Math.sin(k.yon * D2R)); // kamera yandan bakınca alanın eni ile boyu yer değiştirir
     const w = k.w * (1 - yan) + k.h * yan;
     const h = k.h * (1 - yan) + k.w * yan;
@@ -456,6 +488,7 @@ export class GravurMotor {
   /** Yeni an: kamera bulunduğu yerden uçar, eskiyen yapılar çöker, yenileri saati gelince yükselir. */
   git(plan: Plan, { ani = false, gelis = false } = {}) {
     const ilk = !this.plan;
+    this.filme(null);
     this.plan = plan;
     this.saat = 0;
     this.gecen = 0;
@@ -578,6 +611,16 @@ export class GravurMotor {
       const db = ((((hedef.b - this.bas.b + 180) % 360) + 360) % 360) - 180;
       this.poz = { x: c.cx, z: c.cy, r: c.vw, e: this.bas.e + (hedef.e - this.bas.e) * u, b: this.bas.b + db * u };
     } else this.poz = hedef;
+    if (this.film) {
+      const F = this.film;
+      F.u = this.azalt ? 1 : Math.min(1, F.u + dt / (UCUS / 1000));
+      const u = ucus(F.u);
+      const h = this.sigdir({ t: 0, c: F.k.ll, w: F.k.en, h: F.k.en * 0.68, yon: F.k.yon, egim: F.k.egim }, KARE, 32);
+      const c = zoomPath({ cx: F.bas.x, cy: F.bas.z, vw: F.bas.r }, { cx: h.x, cy: h.z, vw: h.r }).at(u);
+      const db = ((((h.b - F.bas.b + 180) % 360) + 360) % 360) - 180;
+      this.poz = { x: c.cx, z: c.cy, r: c.vw, e: F.bas.e + (h.e - F.bas.e) * u, b: F.bas.b + db * u };
+      this.mercek(u);
+    }
     const { x, z, r, e: ed, b: bd } = this.poz;
     const [e, b] = [ed * D2R, bd * D2R];
     const y = this.yuk(x, z);

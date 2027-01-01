@@ -63,6 +63,16 @@ node scripts/tarih/gravur/kareler.mjs http://127.0.0.1:3000 kart      # ana sayf
 
 `harita/glo30.py` 3B maket verisinin (`scripts/tarih3d/`) yükselti girdisini üretir; GLO-30 karolarını `GLO_DIR`'den okur.
 
+## Canlandırma videoları (K-89)
+
+Yapay zekâ ile üretilmiş temsilî videolar. Üretim ücretlidir ve her seferinde kullanıcının bütçe onayı gerekir; istemler
+`canlandirma/<kimlik>.txt`. Model Muse Video 2 (fal): Hipodrom ve gemiler `reference-to-video` (referans: sahnelerin hazır
+kareleri), Fatih'in şehri `image-to-video` (ilk kare: gravür haritanın 1280 × 720 yazısız görüntüsü, `CANLI.fatih.kadraj`).
+
+```bash
+bash scripts/tarih/canlandirma/hazirla.sh <kaynak.mp4> <kimlik>   # → public/tarih/video/canli-<kimlik>-*
+```
+
 ## Lorichs panoraması (video)
 
 Melchior Lorichs'in 1559 panoramasından dört levhada yavaş kaydırma (Commons taramaları, kamu malı):

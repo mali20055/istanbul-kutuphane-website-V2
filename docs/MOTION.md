@@ -190,6 +190,9 @@ Kurallar:
 - **Ağır iş ana iş parçacığında değil:** şehir, bugünkü binalar ve yakın plan kütleleri işçide (Worker) kurulur;
   kamera kayarken uzun görev olmaz. Yakın planın seçimi kare başına ~0,001 ms; 700 m'de açılır, 850 m'de kapanır.
 - **Anlatım DOM'da.** Sahne `aria-hidden`; her bilginin ekran okuyucu eşdeğeri var (kanıt listesi, Gez'deki yer listesi).
+- **Canlandırma videosu (K-89):** anlatım bitince metin 0,6 sn'de çekilir, video 1 sn'de belirir; bitmesine 1,5 sn kala sıradaki
+  sahne altında belirir, video 0,75 sn bekleyip söner (son kare donup durmaz). Haritada önce kamera 2,8 sn'de videonun ilk
+  karesine uçar. Video örtünce 3B çizim durur. Hareket azaltmada kendiliğinden açılmaz.
 - **Gravür harita (K-88):** kameranın, yükselen yapıların ve levhaların saati perdenin saatidir (`perde-saati.ts`); ses
   beklerse harita da bekler. Söz bitince kamera yavaşça süzülür (dakikada birkaç derece), ani hareket yok. Yavaş cihazda
   önce uzaktaki evler, sonra (en az 0,8'e kadar) çözünürlük azalır. Hareket azaltmada her an son hâliyle, duran kare olarak gelir.
