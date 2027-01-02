@@ -64,6 +64,7 @@ export class SahneMotoru {
   /** Denenip tutmayan basamağın üstüne yeniden çıkılmaz */
   private tavan = 0;
   private cikti = -1;
+  private agir = 0;
   private no = 0;
   private poz = 0;
   private pozHedef: number | undefined;
@@ -181,6 +182,7 @@ export class SahneMotoru {
     }
     o.kare(0, kam, 1);
     await this.kuyruk.is(() => Sinema.katmanla(o.kok), () => o.biten);
+    await this.sinema?.isit();
     const ag: T.Mesh[] = [];
     o.kok.traverse((x) => {
       if ((x as T.Mesh).isMesh || (x as T.Points).isPoints || (x as T.Line).isLine || (x as unknown as T.Sprite).isSprite) ag.push(x as T.Mesh);
@@ -265,6 +267,8 @@ export class SahneMotoru {
   /** Belgeselin istediği an. Sahne hazırsa hemen, değilse hazır olunca geçer. `dogrudan`: geliş uçuşu olmadan. */
   async git(id: string, an: string, { dogrudan = false } = {}): Promise<void> {
     if (this.istenen?.id === id && this.istenen.an === an && this.etkin?.id === id) return;
+    // Gezinti açıkken sahne altından değişmez: kamera başka bir sahnenin boşluğunda kalırdı
+    if (this.gezgin && this.etkin?.id !== id) return;
     this.istenen = { id, an };
     const o = await this.hazirla(id);
     if (this.istenen?.id !== id || this.istenen.an !== an || this.biten) return;
@@ -314,6 +318,15 @@ export class SahneMotoru {
    * ortancayı oynatmaz, bir şey kısmaz.
    */
   private uyarla(ham: number) {
+    // Çok ağır kaldıysa (saniyede 7 karenin altı, art arda) ölçüm beklenmez: iki basamak birden iner
+    this.agir = ham > 0.14 && ham < 2 ? this.agir + 1 : 0;
+    if (this.sinema && this.agir >= 4 && this.basamak < BASAMAK.length - 1) {
+      this.agir = 0;
+      this.sure.length = 0;
+      this.tavan = this.basamak = Math.min(BASAMAK.length - 1, this.basamak + 2);
+      this.basamakUygula();
+      return;
+    }
     this.sure.push(ham);
     if (this.sure.length < 45) return;
     const s = [...this.sure].sort((a, b) => a - b)[Math.floor(this.sure.length * 0.6)]!;
@@ -414,6 +427,7 @@ export class SahneMotoru {
   disari() {
     if (!this.gezgin) return;
     this.gezgin = null;
+    if (this.biten) return;
     const o = this.sahne;
     o?.yuruAlani(null);
     const c = o && (o.v.cekim[this.istenen?.an ?? ''] ?? Object.values(o.v.cekim)[0]);

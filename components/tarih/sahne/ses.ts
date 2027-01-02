@@ -28,7 +28,7 @@ export class SahneSesi {
       clearInterval(this.zaman);
       this.zaman = null;
       const c = this.ctx;
-      setTimeout(() => !this.acik && void c.suspend(), 900);
+      setTimeout(() => !this.acik && c.state === 'running' && void c.suspend(), 900);
     }
     if (v) this.uygula();
   }

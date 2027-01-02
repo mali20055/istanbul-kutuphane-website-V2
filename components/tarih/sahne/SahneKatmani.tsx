@@ -6,7 +6,7 @@ import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { okuSeviye, tahminEt } from '@/components/tarih3d/kalite';
 import type { Rects } from '../rects';
 import { Yigin } from '../yigin';
-import { sahneDurum, useSahneDurum, webglVar } from './durum';
+import { dusur, sahneDurum, sahneSeviyesi, useSahneDurum, webglVar } from './durum';
 import type { SahneMotoru } from './motor';
 
 export interface SahneAn {
@@ -41,6 +41,8 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   const tuval = useRef<HTMLCanvasElement>(null);
   const [motor, setMotor] = useState<SahneMotoru | null>(null);
   const [olmaz, setOlmaz] = useState(false);
+  /** Ekran kartı bağlamı düşünce artar: yeni tuval, yeni motor */
+  const [tur, setTur] = useState(0);
   const { gez } = useSahneDurum();
   const canli = !olmaz && (!yalin || !!gez);
 
@@ -62,14 +64,24 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
       if (!webglVar()) throw new Error('WebGL2 yok');
       const { SahneMotoru: M } = await import('./motor');
       if (iptal || !tuval.current || kurulu.current) return;
-      const m = new M(tuval.current, okuSeviye() ?? tahminEt(), reduced);
+      const secim = okuSeviye();
+      const m = new M(tuval.current, sahneSeviyesi(secim ?? tahminEt(), !!secim), reduced);
       m.onOlay = (o) => {
         if (o.tur === 'kayip') {
-          // Ekran kartı bağlamı gitti: kareler görünmeye devam eder
+          // Ekran kartı çizimi düşürdü: kare görünür, motor bir alt düzeyde yeniden kurulur; “İçeri gir” isteği durur
           kok.current?.removeAttribute('data-canli');
           if (sonAn.current) kareGoster(sonAn.current, true);
-          sahneDurum.cik();
-          setOlmaz(true);
+          const surer = document.hidden || dusur(m.seviye) !== null;
+          kurulu.current = null;
+          setMotor(null);
+          setTimeout(() => m.birak());
+          if (surer) {
+            sahneDurum.bekle();
+            setTimeout(() => takili.current && setTur((n) => n + 1), 1200);
+          } else {
+            setOlmaz(true);
+            sahneDurum.hata();
+          }
         } else if (o.tur === 'hata' && sahneDurum.oku().gez?.id === o.id) sahneDurum.hata();
       };
       kurulu.current = m;
@@ -82,7 +94,16 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
     return () => {
       iptal = true;
     };
-  }, [canli, reduced]);
+  }, [canli, reduced, tur]);
+  // Daha önce açılamadıysa “İçeri gir” yeniden dener
+  const [istek, setIstek] = useState(gez);
+  if (gez !== istek) {
+    setIstek(gez);
+    if (gez && olmaz) {
+      setOlmaz(false);
+      setTur(tur + 1);
+    }
+  }
   const takili = useRef(false);
   useEffect(() => {
     takili.current = true;
@@ -113,7 +134,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   // Yaklaşan sahneler sırayla, kare aralarında hazırlanır
   const sira = [...new Set(yakin.map((y) => y.id))].join(' ');
   useEffect(() => {
-    if (!motor || yalin || !sira) return;
+    if (!motor || yalin || !sira || gez) return;
     let iptal = false;
     void (async () => {
       // Ağır hazırlık (doku, gölgelendirici) geçişin ortasında başlamaz: önce kaydırma ve belirme biter
@@ -127,7 +148,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
     return () => {
       iptal = true;
     };
-  }, [motor, sira, yalin]);
+  }, [motor, sira, yalin, gez]);
 
   // Geçiş
   const id = aktif?.id;
@@ -136,18 +157,19 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   const acildi = useRef(0);
   useLayoutEffect(() => {
     const k = kok.current;
-    if (!k || !id || !an) return;
+    if (!k || !id || !an || gez) return;
     const ilk = !sonAn.current;
     sonAn.current = an;
     if (ilk) acildi.current = performance.now();
     // Canlı sahnenin içinde yeni ana kamera uçar: kare gerekmez
     if (!ilk && k.hasAttribute('data-canli') && kurulu.current?.sahne?.v.id === id) return;
     kareGoster(an, ilk);
-  }, [id, an]);
+  }, [id, an, gez]);
   useEffect(() => {
     const k = kok.current;
-    if (!motor || !k) return;
-    if (id && an && yalin && !gez) {
+    // Gezintide motor yalnız gezilen sahnenindir: arkadaki an karışmaz, çıkınca yerine gelir
+    if (!motor || !k || gez) return;
+    if (id && an && yalin) {
       // Yalnız kareler: gezintiden dönüldüyse tuval durur, kare yerine gelir
       motor.dur();
       if (k.hasAttribute('data-canli')) kareGoster(an, true);
@@ -206,8 +228,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
     if (!motor || !gez) return;
     let iptal = false;
     void motor
-      .hazirla(gez.id)
-      .then(() => motor.git(gez.id, gez.an, { dogrudan: true }))
+      .git(gez.id, gez.an, { dogrudan: true })
       .then(() => {
         if (iptal || !motor.iceri()) return;
         kok.current?.setAttribute('data-canli', '');
@@ -232,7 +253,7 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   const yer = { left: area.x, top: area.y, width: area.w, height: h };
   return (
     <div ref={kok} className="sahne-kok" data-olmaz={olmaz ? '' : undefined}>
-      <canvas ref={tuval} className="sahne-tuval" style={gez ? { left: 0, top: 0, width: vw, height: vh } : yer} />
+      <canvas key={tur} ref={tuval} className="sahne-tuval" style={gez ? { left: 0, top: 0, width: vw, height: vh } : yer} />
       {yakin.map((y, i) => (
         <picture key={y.an} className="sahne-kare" data-an={y.an} style={yer}>
           <source media="(max-width: 1023px)" srcSet={`/tarih/sahne/${y.id}/kare-${y.an}-dar.webp`} type="image/webp" />

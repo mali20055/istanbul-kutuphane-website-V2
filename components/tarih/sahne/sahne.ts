@@ -178,7 +178,8 @@ export class SahneOrnek {
     // Kamera durakları deniz düzeyinden ölçülür: arazi yüksekteyse tavan onunla birlikte yükselir
     a.ust = Math.max(a.ust, dip + (this.v.gok.ic ? 5 : 24));
     const h = (this.hacim = new Hacim(a, dip - 2, !!this.v.gok.ic));
-    void this.is(h.isle(this.kok));
+    // Sahne bırakılırsa iş düşer; beklenen bir durumdur
+    this.is(h.isle(this.kok)).catch((e: unknown) => (e as Error)?.name === 'AbortError' || console.error('Uçuş alanı işlenemedi', e));
   }
   /** Zeminin yüksekliği (üçgen yüzeyden). */
   zeminY(x: number, z: number) {

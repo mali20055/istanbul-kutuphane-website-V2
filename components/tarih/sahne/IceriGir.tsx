@@ -46,7 +46,7 @@ function Gezinti({ motor, hata }: { motor: SahneMotoru | null; hata: boolean }) 
   const v = motor?.sahne?.v ?? null;
   return (
     <div ref={kutu} className="gezi-kutu" role="dialog" aria-modal="true" aria-label={v ? `${v.ad}: sahnenin içi` : 'Sahnenin içi'} onKeyDown={tus}>
-      {motor && v ? <Alan motor={motor} v={v} /> : <div className="gezi-bekle">{hata ? <p>Sahne bu cihazda açılamadı. Belgeselde sahnenin karesi görünmeye devam eder.</p> : <p aria-live="polite">Sahne açılıyor…</p>}</div>}
+      {motor && v ? <Alan motor={motor} v={v} /> : <div className="gezi-bekle">{hata ? <p>Ekran kartı sahneyi açamadı. Belgesele dönüp yeniden deneyebilirsiniz; açık öbür sekmeleri kapatmak işe yarayabilir.</p> : <p aria-live="polite">Sahne açılıyor…</p>}</div>}
       <button ref={cik} type="button" className="gezi-dugme gezi-cik" onClick={() => sahneDurum.cik()}>
         <X size={20} aria-hidden /> <span>Belgesele dön</span>
       </button>

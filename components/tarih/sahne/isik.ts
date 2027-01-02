@@ -120,13 +120,13 @@ float sabitGolge(vec3 yer,vec3 n){
   if(p.x<=.002||p.y<=.002||p.x>=.998||p.y>=.998||p.z>=1.)return 1.;
   if(uGolgeTohum>-.5){
     float n0=fract(52.9829189*fract(dot(gl_FragCoord.xy+uGolgeTohum*5.588238,vec2(.06711056,.00583715))))*6.2831853,k=uGolgeOlc.y,c0=cos(n0),s0=sin(n0);
-    vec2 y=vec2(c0,s0)*uGolgeOlc.x;float u=.25+1.75*(1.-texture(uGolge,p+vec3(y*.05,-1.*k)))+5.*(1.-texture(uGolge,p+vec3(-y*.12,-4.*k)))+12.*(1.-texture(uGolge,p+vec3(y.yx*.2,-12.*k)));
+    vec2 y=vec2(c0,s0)*uGolgeOlc.x;float u=.25+1.75*(1.-textureLod(uGolge,p+vec3(y*.05,-1.*k),0.))+5.*(1.-textureLod(uGolge,p+vec3(-y*.12,-4.*k),0.))+12.*(1.-textureLod(uGolge,p+vec3(y.yx*.2,-12.*k),0.));
     float r=max(uGolgeBoy*1.2,u*.0082*uGolgeOlc.x),t=0.;
-    for(int i=0;i<8;i++){float a=float(i)*2.39996+n0,q=sqrt((float(i)+.5)/8.)*r;t+=texture(uGolge,p+vec3(cos(a)*q,sin(a)*q,-r/uGolgeOlc.x*k*.35));}
+    for(int i=0;i<8;i++){float a=float(i)*2.39996+n0,q=sqrt((float(i)+.5)/8.)*r;t+=textureLod(uGolge,p+vec3(cos(a)*q,sin(a)*q,-r/uGolgeOlc.x*k*.35),0.);}
     vec2 b=min(p.xy,1.-p.xy);return mix(1.,t/8.,smoothstep(.002,.03,min(b.x,b.y)));
   }
-  float e=uGolgeBoy*1.1,s=texture(uGolge,p)*2.;
-  s+=texture(uGolge,p+vec3(e,e*.4,0.))+texture(uGolge,p+vec3(-e*.4,e,0.))+texture(uGolge,p+vec3(-e,-e*.4,0.))+texture(uGolge,p+vec3(e*.4,-e,0.));
+  float e=uGolgeBoy*1.1,s=textureLod(uGolge,p,0.)*2.;
+  s+=textureLod(uGolge,p+vec3(e,e*.4,0.),0.)+textureLod(uGolge,p+vec3(-e*.4,e,0.),0.)+textureLod(uGolge,p+vec3(-e,-e*.4,0.),0.)+textureLod(uGolge,p+vec3(e*.4,-e,0.),0.);
   vec2 k=min(p.xy,1.-p.xy);
   return mix(1.,s/6.,smoothstep(.002,.03,min(k.x,k.y)));
 }`;

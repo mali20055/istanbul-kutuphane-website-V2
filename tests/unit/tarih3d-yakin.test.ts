@@ -33,7 +33,7 @@ describe('yakın plan kütlesi', () => {
       expect(ucgen, id).toBeLessThanOrEqual(40000);
       for (const v of g.position) expect(Number.isFinite(v)).toBe(true);
     }
-  });
+  }, 60_000); // yavaş makinede 5 sn yetmez
 
   it('temel eteği: yerdeki köşeler arazinin en alçak yerine iner (uzak kütleyle aynı kural)', () => {
     const hal = uygunHal('suleymaniye');

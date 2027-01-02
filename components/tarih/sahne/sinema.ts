@@ -54,15 +54,20 @@ export const SINEMA: SinemaAyar = {
 };
 
 const VS = `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+/**
+ * Ara yüzeylerin ara düzeyi (mip) yoktur: hep 0. düzey okunur. Döngü içinde düz `texture` yazılınca Windows'taki derleyici
+ * türev için döngüyü açar; derleme saniyeler sürer ve ekran kartı çizimi düşürebilir.
+ */
+const T2 = '#define T2(t,u) textureLod(t,u,0.)\n';
 const ORTAK = /* glsl */ `varying vec2 v;uniform sampler2D tD;uniform mat4 uPT,uVT;uniform vec2 uYF,uPx;uniform float uTohum;
 float ign(vec2 p){return fract(52.9829189*fract(dot(p+uTohum*5.588238,vec2(.06711056,.00583715))));}
 float goruntuZ(float d){return uYF.x*uYF.y/((uYF.y-uYF.x)*d-uYF.y);}
-vec3 yer(vec2 u){float d=texture2D(tD,u).r;vec4 p=uPT*vec4(u*2.-1.,d*2.-1.,1.);return p.xyz/p.w;}`;
+vec3 yer(vec2 u){float d=T2(tD,u).r;vec4 p=uPT*vec4(u*2.-1.,d*2.-1.,1.);return p.xyz/p.w;}`;
 
 const AO = /* glsl */ `${ORTAK}
 uniform float uR,uPr;uniform int uD,uS;
 void main(){
-  float d0=texture2D(tD,v).r;if(d0>=1.){gl_FragColor=vec4(1.);return;}
+  float d0=T2(tD,v).r;if(d0>=1.){gl_FragColor=vec4(1.);return;}
   vec3 P=yer(v);
   vec3 a=yer(v+vec2(uPx.x,0.))-P,b=P-yer(v-vec2(uPx.x,0.)),c=yer(v+vec2(0.,uPx.y))-P,e=P-yer(v-vec2(0.,uPx.y));
   vec3 N=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(e.z)?c:e));
@@ -92,18 +97,18 @@ float gur(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 s=vec2(1.,0.);
   #define H(q) fract(sin(dot(q,vec3(127.1,311.7,74.7)))*43758.5453)
   return mix(mix(mix(H(i),H(i+s.xyy),f.x),mix(H(i+s.yxy),H(i+s.xxy),f.x),f.y),mix(mix(H(i+s.yyx),H(i+s.xyx),f.x),mix(H(i+s.yxx),H(i+s.xxx),f.x),f.y),f.z);}
 void main(){
-  float d=texture2D(tD,v).r;vec4 q=uPT*vec4(v*2.-1.,d*2.-1.,1.);vec3 P=q.xyz/q.w;
+  float d=T2(tD,v).r;vec4 q=uPT*vec4(v*2.-1.,d*2.-1.,1.);vec3 P=q.xyz/q.w;
   vec3 W=mat3(uVT)*P;float L=length(W);vec3 Y=W/L;L=min(L,uUzun);
   float n=ign(gl_FragCoord.xy),top=0.,gec=1.,on=0.;vec3 S=vec3(0.);
   // Dumanın arkasında kalan pus görünmez: o uzaklıktan ötesi dumanın örttüğü kadar eksilir
-  vec2 du=vec2(1e9,0.);if(hacimVar>.5){vec4 h=texture2D(hacimUz,v);if(h.a>.004)du=vec2(h.r/h.a,min(h.a,1.));}
+  vec2 du=vec2(1e9,0.);if(hacimVar>.5){vec4 h=T2(hacimUz,v);if(h.a>.004)du=vec2(h.r/h.a,min(h.a,1.));}
   if(uGVar>.5&&uHuz>0.){
     for(float i=0.;i<128.;i++){
       if(i>=uAdim)break;
       float t=(i+n)/uAdim;t=t*t*L;float dt=(t-on);on=t;
       vec3 p=uGozY+Y*t;float yg=uYog*exp(-max(p.y,0.)/uTavan)*(.45+1.1*gur(p*.16+vec3(uZaman*.05,0.,uZaman*.03)));
       vec3 g=(uGM*vec4(p,1.)).xyz;float k=1.;
-      if(g.x>0.&&g.y>0.&&g.x<1.&&g.y<1.&&g.z<1.)k=texture(uG,g);
+      if(g.x>0.&&g.y>0.&&g.x<1.&&g.y<1.&&g.z<1.)k=textureLod(uG,g,0.);
       top+=k*yg*dt*gec*(t>du.x?1.-du.y:1.);gec*=exp(-yg*dt);
     }
     float c=dot(Y,uGunY);S+=uGunR*uHuz*top*(hg(c,.72)*.8+hg(c,.1)*.5)*12.;
@@ -118,12 +123,12 @@ void main(){
 }`;
 
 const SUZ = /* glsl */ `${ORTAK}uniform sampler2D tA;uniform vec2 uY;
-void main(){float z=goruntuZ(texture2D(tD,v).r);vec4 t=vec4(0.);float a=0.;for(int i=-3;i<=3;i++){vec2 o=v+uY*float(i);float w=exp(-float(i*i)*.14)*exp(-abs(goruntuZ(texture2D(tD,o).r)-z)/(.03*-z+.02));t+=texture2D(tA,o)*w;a+=w;}gl_FragColor=t/a;}`;
+void main(){float z=goruntuZ(T2(tD,v).r);vec4 t=vec4(0.);float a=0.;for(int i=-3;i<=3;i++){vec2 o=v+uY*float(i);float w=exp(-float(i*i)*.14)*exp(-abs(goruntuZ(T2(tD,o).r)-z)/(.03*-z+.02));t+=T2(tA,o)*w;a+=w;}gl_FragColor=t/a;}`;
 
 /** Cilalı zeminin ekran yansıması: yukarı bakan yüzeylerde ışın, derinlik görüntüsünde yürütülür. */
 const YAN = /* glsl */ `${ORTAK}uniform sampler2D tR;uniform mat4 uP;uniform vec3 uUst;uniform vec2 uYuk;uniform float uPuruz;uniform int uN;
 void main(){
-  gl_FragColor=vec4(0.);float d=texture2D(tD,v).r;if(d>=1.)return;vec3 P=yer(v);
+  gl_FragColor=vec4(0.);float d=T2(tD,v).r;if(d>=1.)return;vec3 P=yer(v);
   vec3 a=yer(v+vec2(uPx.x,0.))-P,b=P-yer(v-vec2(uPx.x,0.)),c=yer(v+vec2(0.,uPx.y))-P,e=P-yer(v-vec2(0.,uPx.y));
   vec3 N=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(e.z)?c:e));if(dot(N,uUst)<.93)return;
   float yw=(uVT*vec4(P,1.)).y;if(yw<uYuk.x||yw>uYuk.y)return;
@@ -133,27 +138,27 @@ void main(){
   float t=.04*-P.z*.2+.03,on=0.;vec2 u=v;bool k=false;
   for(int i=0;i<56;i++){if(i>=uN)break;
     vec3 q=P+uUst*.01+R*t;if(q.z>-.05)break;vec4 h=uP*vec4(q,1.);u=h.xy/h.w*.5+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)break;
-    float z=goruntuZ(texture2D(tD,u).r),f=z-q.z;
-    if(f>0.&&f<.25+t*.12){for(int j=0;j<5;j++){float m=(on+t)*.5;q=P+R*m;h=uP*vec4(q,1.);u=h.xy/h.w*.5+.5;if(goruntuZ(texture2D(tD,u).r)>q.z)t=m;else on=m;}k=true;break;}
+    float z=goruntuZ(T2(tD,u).r),f=z-q.z;
+    if(f>0.&&f<.25+t*.12){for(int j=0;j<5;j++){float m=(on+t)*.5;q=P+R*m;h=uP*vec4(q,1.);u=h.xy/h.w*.5+.5;if(goruntuZ(T2(tD,u).r)>q.z)t=m;else on=m;}k=true;break;}
     on=t;t*=1.+.13*(.7+.6*n);t+=.02;
   }
   if(!k)return;vec2 w=smoothstep(vec2(0.),vec2(.1),u)*smoothstep(vec2(1.),vec2(.9),u);
-  float A=F*w.x*w.y;gl_FragColor=vec4(min(texture2D(tR,u).rgb,vec3(8.))*A,A);
+  float A=F*w.x*w.y;gl_FragColor=vec4(min(T2(tR,u).rgb,vec3(8.))*A,A);
 }`;
 
 /** Katı yüzeylerin son hâli: köşe karartması ve zemin yansıması renge işlenir, derinlik sonraki (saydam) çizime aktarılır. */
 const KATI = /* glsl */ `${ORTAK}uniform sampler2D tR,tO,tY;uniform float uAo,uYan,uZem,uLeke;
-vec3 al(vec2 k){return min(texture2D(tR,v+k*uPx).rgb,vec3(60.));}
-void main(){float d=texture2D(tD,v).r;gl_FragDepth=d;vec3 c=al(vec2(0.));
+vec3 al(vec2 k){return min(T2(tR,v+k*uPx).rgb,vec3(60.));}
+void main(){float d=T2(tD,v).r;gl_FragDepth=d;vec3 c=al(vec2(0.));
   if(uLeke>0.){vec3 m=max(max(al(vec2(1.5,0.)),al(vec2(-1.5,0.))),max(al(vec2(0.,1.5)),al(vec2(0.,-1.5))));float l=max(max(c.r,c.g),c.b),e=max(max(m.r,m.g),m.b)*1.25+.02;if(l>e)c*=mix(1.,e/l,uLeke);}
-  if(uYan>0.){vec4 y=texture2D(tY,v);float z=clamp(y.a*uYan,0.,.9);c=mix(c*mix(1.,uZem,smoothstep(0.,.02,y.a)),y.rgb/max(y.a,.0001),z);}
+  if(uYan>0.){vec4 y=T2(tY,v);float z=clamp(y.a*uYan,0.,.9);c=mix(c*mix(1.,uZem,smoothstep(0.,.02,y.a)),y.rgb/max(y.a,.0001),z);}
   if(uAo>0.&&d<1.){float z0=goruntuZ(d),a=0.,w=0.;vec2 tb=vec2(textureSize(tO,0)),f=v*tb-.5,b=floor(f);f-=b;
-    for(int i=0;i<4;i++){vec2 k=vec2(float(i%2),float(i/2)),u=(b+k+.5)/tb;vec2 g=mix(1.-f,f,k);float q=g.x*g.y*exp(-abs(goruntuZ(texture2D(tD,u).r)-z0)/(.04*-z0+.02))+1e-4;a+=texture2D(tO,u).r*q;w+=q;}
+    for(int i=0;i<4;i++){vec2 k=vec2(float(i%2),float(i/2)),u=(b+k+.5)/tb;vec2 g=mix(1.-f,f,k);float q=g.x*g.y*exp(-abs(goruntuZ(T2(tD,u).r)-z0)/(.04*-z0+.02))+1e-4;a+=T2(tO,u).r*q;w+=q;}
     a/=w;float l=dot(c,vec3(.2126,.7152,.0722));a=mix(1.,a,uAo*(1.-smoothstep(3.,9.,l)));vec3 alb=clamp(c/(max(max(c.r,c.g),c.b)+.001),0.,1.)*.5;
     vec3 A=2.0404*alb-.3324,B=-4.7951*alb+.6417,C=2.7552*alb+.6903;c*=max(vec3(a),((a*A+B)*a+C)*a);}
   gl_FragColor=vec4(c,1.);}`;
 const KAT = /* glsl */ `varying vec2 v;uniform sampler2D tR,tH;uniform float uHv;
-void main(){vec3 c=min(texture2D(tR,v).rgb,vec3(60.));if(uHv>.5){vec4 h=texture2D(tH,v);c=c*h.a+h.rgb;}gl_FragColor=vec4(c,1.);}`;
+void main(){vec3 c=min(T2(tR,v).rgb,vec3(60.));if(uHv>.5){vec4 h=T2(tH,v);c=c*h.a+h.rgb;}gl_FragColor=vec4(c,1.);}`;
 
 /** Kareler arası birikim: önceki kare dünya konumuyla yerine taşınır, komşuluğun renk aralığına kırpılır (iz bırakmaz). */
 const TAA = /* glsl */ `${ORTAK}uniform sampler2D tR,tG,tK;uniform mat4 uOnce;uniform vec2 uKay;uniform float uYeni;
@@ -162,33 +167,33 @@ vec3 dis(vec3 y){vec3 c=vec3(y.x+y.y-y.z,y.x+y.z,y.x-y.y-y.z);c=clamp(c,0.,.985)
 vec3 gecmis(vec2 u){ // Catmull-Rom, beş okuma: taşınan kare bulanıklaşmaz
   vec2 n=1./uPx,s=u*n,c=floor(s-.5)+.5,f=s-c;vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w=w1+w2;
   vec2 a=(c-1.)*uPx,b=(c+w2/w)*uPx,e=(c+2.)*uPx;
-  vec4 t=vec4(texture2D(tG,vec2(b.x,a.y)).rgb,1.)*w.x*w0.y+vec4(texture2D(tG,vec2(a.x,b.y)).rgb,1.)*w0.x*w.y+vec4(texture2D(tG,b).rgb,1.)*w.x*w.y+vec4(texture2D(tG,vec2(e.x,b.y)).rgb,1.)*w3.x*w.y+vec4(texture2D(tG,vec2(b.x,e.y)).rgb,1.)*w.x*w3.y;
+  vec4 t=vec4(T2(tG,vec2(b.x,a.y)).rgb,1.)*w.x*w0.y+vec4(T2(tG,vec2(a.x,b.y)).rgb,1.)*w0.x*w.y+vec4(T2(tG,b).rgb,1.)*w.x*w.y+vec4(T2(tG,vec2(e.x,b.y)).rgb,1.)*w3.x*w.y+vec4(T2(tG,vec2(b.x,e.y)).rgb,1.)*w.x*w3.y;
   return max(t.rgb/t.a,vec3(0.));}
 void main(){
-  vec3 o=ic(texture2D(tR,v).rgb),m=o,m2=o*o;float dy=texture2D(tD,v).r;vec2 yk=vec2(0.);
-  for(int i=0;i<9;i++){if(i==4)continue;vec2 k=vec2(float(i%3)-1.,float(i/3)-1.);vec3 c=ic(texture2D(tR,v+k*uPx).rgb);m+=c;m2+=c*c;float e=texture2D(tD,v+k*uPx).r;if(e<dy){dy=e;yk=k;}}
+  vec3 o=ic(T2(tR,v).rgb),m=o,m2=o*o;float dy=T2(tD,v).r;vec2 yk=vec2(0.);
+  for(int i=0;i<9;i++){if(i==4)continue;vec2 k=vec2(float(i%3)-1.,float(i/3)-1.);vec3 c=ic(T2(tR,v+k*uPx).rgb);m+=c;m2+=c*c;float e=T2(tD,v+k*uPx).r;if(e<dy){dy=e;yk=k;}}
   m/=9.;vec3 s=sqrt(max(m2/9.-m*m,0.))*1.15+.0015;
   vec2 g=v+yk*uPx;vec4 p=uPT*vec4(g*2.-1.,dy*2.-1.,1.),q=uOnce*vec4(p.xyz/p.w,1.);vec2 u=q.xy/q.w*.5+.5+(v-g)+uKay;
   float al=uYeni;if(q.w<=0.||u.x<0.||u.y<0.||u.x>1.||u.y>1.)al=1.;
   if(al<1.){vec3 h=ic(gecmis(u)),r=h-m,z=abs(r/s);float e=max(z.x,max(z.y,z.z));if(e>1.)h=m+r/e;float hz=length((u-v)/uPx);al=max(al,min(.35,.012*hz));
     // Kımıldayan kişi (isik.ts canli): geçmişi kırpıldıkça yeni kareye pay; duran kişi eskisi gibi birikir
-    al=max(al,clamp((1.-texture2D(tK,g).a)*2.,0.,1.)*min(.6,.24+.35*max(e-.5,0.)));o=mix(h,o,al);}
+    al=max(al,clamp((1.-T2(tK,g).a)*2.,0.,1.)*min(.6,.24+.35*max(e-.5,0.)));o=mix(h,o,al);}
   gl_FragColor=vec4(dis(o),1.);
 }`;
 
 const INDIR = /* glsl */ `varying vec2 v;uniform sampler2D tR;uniform vec2 uPx;uniform float uIlk,uEsik;
-vec3 o(vec2 k){vec3 c=texture2D(tR,v+k*uPx).rgb;if(uIlk>.5){float l=max(max(c.r,c.g),c.b);c*=max(l-uEsik,0.)/max(l,.001);c/=1.+.06*l;}return c;}
+vec3 o(vec2 k){vec3 c=T2(tR,v+k*uPx).rgb;if(uIlk>.5){float l=max(max(c.r,c.g),c.b);c*=max(l-uEsik,0.)/max(l,.001);c/=1.+.06*l;}return c;}
 void main(){vec3 a=o(vec2(-1.))+o(vec2(1.,-1.))+o(vec2(-1.,1.))+o(vec2(1.));vec3 b=o(vec2(-2.,0.))+o(vec2(2.,0.))+o(vec2(0.,-2.))+o(vec2(0.,2.))+o(vec2(-2.))+o(vec2(2.))+o(vec2(-2.,2.))+o(vec2(2.,-2.));gl_FragColor=vec4(a*.17+b*.03+o(vec2(0.))*.08,1.);}`;
 const CIKAR = /* glsl */ `varying vec2 v;uniform sampler2D tR,tU;uniform vec2 uPx;uniform float uK;
-void main(){vec3 c=vec3(0.);c+=texture2D(tU,v+vec2(-1.,-1.)*uPx).rgb+texture2D(tU,v+vec2(1.,-1.)*uPx).rgb+texture2D(tU,v+vec2(-1.,1.)*uPx).rgb+texture2D(tU,v+uPx).rgb;c+=2.*(texture2D(tU,v+vec2(uPx.x,0.)).rgb+texture2D(tU,v-vec2(uPx.x,0.)).rgb+texture2D(tU,v+vec2(0.,uPx.y)).rgb+texture2D(tU,v-vec2(0.,uPx.y)).rgb);c+=4.*texture2D(tU,v).rgb;gl_FragColor=vec4(texture2D(tR,v).rgb+c/16.*uK,1.);}`;
+void main(){vec3 c=vec3(0.);c+=T2(tU,v+vec2(-1.,-1.)*uPx).rgb+T2(tU,v+vec2(1.,-1.)*uPx).rgb+T2(tU,v+vec2(-1.,1.)*uPx).rgb+T2(tU,v+uPx).rgb;c+=2.*(T2(tU,v+vec2(uPx.x,0.)).rgb+T2(tU,v-vec2(uPx.x,0.)).rgb+T2(tU,v+vec2(0.,uPx.y)).rgb+T2(tU,v-vec2(0.,uPx.y)).rgb);c+=4.*T2(tU,v).rgb;gl_FragColor=vec4(T2(tR,v).rgb+c/16.*uK,1.);}`;
 
 const SON = /* glsl */ `varying vec2 v;uniform sampler2D tR,tB;uniform vec2 uPx;uniform float uKes;uniform float uPar,uKar,uDoy,uKose,uKum,uTohum,uEn;uniform vec3 uGT,uIT;
 void main(){
   vec2 q=(v-.5)*vec2(uEn,1.);float r2=dot(q,q);
-  vec3 c=texture2D(tR,v).rgb;
-  if(uKes>0.){vec3 a=texture2D(tR,v+vec2(uPx.x,0.)).rgb,b=texture2D(tR,v-vec2(uPx.x,0.)).rgb,e=texture2D(tR,v+vec2(0.,uPx.y)).rgb,f=texture2D(tR,v-vec2(0.,uPx.y)).rgb;
+  vec3 c=T2(tR,v).rgb;
+  if(uKes>0.){vec3 a=T2(tR,v+vec2(uPx.x,0.)).rgb,b=T2(tR,v-vec2(uPx.x,0.)).rgb,e=T2(tR,v+vec2(0.,uPx.y)).rgb,f=T2(tR,v-vec2(0.,uPx.y)).rgb;
     vec3 lo=min(c,min(min(a,b),min(e,f))),hi=max(c,max(max(a,b),max(e,f)));c=clamp(c+(c-(a+b+e+f)*.25)*uKes,lo,hi);}
-  c+=texture2D(tB,v).rgb*uPar;
+  c+=T2(tB,v).rgb*uPar;
   c*=1.-uKose*smoothstep(.12,1.05,r2);
   c=CustomToneMapping(c);
   vec3 g=pow(max(c,0.),vec3(1./2.2));float l=dot(g,vec3(.2126,.7152,.0722));
@@ -202,25 +207,25 @@ void main(){
 
 /** Mercek: netlik düzleminden uzaklaştıkça açılan daire. İlk geçiş yarı boyda rengi ve daire yarıçapını (piksel) yazar. */
 const MER1 = /* glsl */ `varying vec2 v;uniform sampler2D tR,tD;uniform vec2 uPx,uYF;uniform float uNet,uAc,uEnC;
-float z(vec2 u){float d=texture2D(tD,u).r;return uYF.x*uYF.y/(uYF.y-(uYF.y-uYF.x)*d);}
-void main(){vec3 c=texture2D(tR,v+uPx*vec2(.5,.5)).rgb+texture2D(tR,v+uPx*vec2(-.5,.5)).rgb+texture2D(tR,v+uPx*vec2(.5,-.5)).rgb+texture2D(tR,v-uPx*.5).rgb;
+float z(vec2 u){float d=T2(tD,u).r;return uYF.x*uYF.y/(uYF.y-(uYF.y-uYF.x)*d);}
+void main(){vec3 c=T2(tR,v+uPx*vec2(.5,.5)).rgb+T2(tR,v+uPx*vec2(-.5,.5)).rgb+T2(tR,v+uPx*vec2(.5,-.5)).rgb+T2(tR,v-uPx*.5).rgb;
  float a=z(v);gl_FragColor=vec4(c*.25,clamp((1./uNet-1./max(a,.05))*uAc,-uEnC,uEnC));}`;
 /** Yarı boyda 28 örnekli toplama: arkadaki bulanıklık öndeki net nesnenin üstüne taşmaz. */
 const MER2 = /* glsl */ `varying vec2 v;uniform sampler2D tR;uniform vec2 uPx;uniform float uEnC;
-void main(){vec4 m=texture2D(tR,v);vec3 t=m.rgb;float w=1.;float r=.6;
- for(int i=1;i<29;i++){float a=float(i)*2.39996,q=sqrt(float(i)/28.)*uEnC;vec4 s=texture2D(tR,v+vec2(cos(a),sin(a))*q*uPx);
+void main(){vec4 m=T2(tR,v);vec3 t=m.rgb;float w=1.;float r=.6;
+ for(int i=1;i<29;i++){float a=float(i)*2.39996,q=sqrt(float(i)/28.)*uEnC;vec4 s=T2(tR,v+vec2(cos(a),sin(a))*q*uPx);
   float c=abs(s.a);if(s.a>m.a)c=min(c,abs(m.a)*2.);float k=smoothstep(q-.75,q+.75,c);t+=mix(t/w,s.rgb,k);w+=1.;}
  gl_FragColor=vec4(t/w,m.a);}`;
 /** Birleştirme: net ile bulanığın sınırı tam boyda dokuz noktanın ortalamasıdır; tek örnekle kesilince saç ve fes kenarı tırtıklı kalıyordu. */
 const MER3 = /* glsl */ `varying vec2 v;uniform sampler2D tR,tB,tD;uniform vec2 uPx,uYF;uniform float uNet,uAc;
-float k(vec2 u){float d=texture2D(tD,u).r,a=uYF.x*uYF.y/(uYF.y-(uYF.y-uYF.x)*d);return smoothstep(.35,1.4,abs((1./uNet-1./max(a,.05))*uAc));}
+float k(vec2 u){float d=T2(tD,u).r,a=uYF.x*uYF.y/(uYF.y-(uYF.y-uYF.x)*d);return smoothstep(.35,1.4,abs((1./uNet-1./max(a,.05))*uAc));}
 void main(){float f=k(v)*.25;
  f+=(k(v+vec2(uPx.x,0.))+k(v-vec2(uPx.x,0.))+k(v+vec2(0.,uPx.y))+k(v-vec2(0.,uPx.y)))*.125;
  f+=(k(v+uPx)+k(v-uPx)+k(v+uPx*vec2(1.,-1.))+k(v+uPx*vec2(-1.,1.)))*.0625;
- gl_FragColor=vec4(mix(texture2D(tR,v).rgb,texture2D(tB,v).rgb,f),1.);}`;
+ gl_FragColor=vec4(mix(T2(tR,v).rgb,T2(tB,v).rgb,f),1.);}`;
 
 type U = Record<string, { value: unknown }>;
-const gec = (fs: string, u: U, o: Partial<T.ShaderMaterialParameters> = {}) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, blending: T.NoBlending, ...o });
+const gec = (fs: string, u: U, o: Partial<T.ShaderMaterialParameters> = {}) => new T.ShaderMaterial({ vertexShader: VS, fragmentShader: T2 + fs, uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, blending: T.NoBlending, ...o });
 const ht = (i: number) => {
   // R2 dizisi: az örnekle düzgün dağılım
   const a = 0.7548776662, b = 0.569840291;
@@ -274,6 +279,22 @@ export class Sinema {
   constructor(private r: T.WebGLRenderer) {
     this.q.frustumCulled = false;
     this.sah.add(this.q);
+  }
+  private isindi: Promise<void> | null = null;
+  /** Ara geçişlerin gölgelendiricileri ilk kareden önce, beklemeden derlenir. */
+  isit(): Promise<void> {
+    return (this.isindi ??= (async () => {
+      const { r } = this, rt = new T.WebGLRenderTarget(8, 8, { type: T.HalfFloatType });
+      const soz = [this.mAo, this.mHa, this.mSu, this.mYa, this.mKi, this.mKa, this.mTa, this.mIn, this.mCi, this.mSo, this.mM1, this.mM2, this.mM3].map((m) => {
+        const ag = new T.Mesh(this.q.geometry, m), once = r.getRenderTarget();
+        r.setRenderTarget(m === this.mSo ? null : rt);
+        const p = r.compileAsync(ag, this.kam, this.sah);
+        r.setRenderTarget(once);
+        return p;
+      });
+      await Promise.all(soz);
+      rt.dispose();
+    })());
   }
   private yuz(ad: string, w: number, h: number, o: T.RenderTargetOptions = {}) {
     w = Math.max(1, Math.round(w));
