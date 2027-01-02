@@ -1,9 +1,10 @@
 // Dikilitaş dikiliyor, 390. Taşı, halatları, bocurgat millerini ve onları çeviren işçileri components/tarih/sahne/ozel/dikilitas-390.ts yürütür.
 // Taş −Z yanındaki toprak rampadan kaldırılır; kamera kuzeyde (+Z) durur, imparator locası kulenin solunda görünür.
 import { dizi, fbm, rastgele, yumusak } from '../ortak.mjs';
-import { hipodrom, koltuklar, sec, yer, OLCU } from './ortak-hipodrom.mjs';
+import { arazi, cevre, DENIZ, disZemin, hipodrom, koltuklar, MEYDAN, meydanBos, sec, yer, OLCU } from './ortak-hipodrom.mjs';
 import { taraftar } from './ortak-taraftar.mjs';
 const f = rastgele(390), Z0 = OLCU.dikilitasZ;
+const CEVRE = cevre({ tohum: 5, bos: meydanBos });
 const H = hipodrom({ odak: [10, 34], dikilitas: 'kaide', orme: false, santiye: [-8.8, 32] });
 // 390: yarış günü değil, işi seyre gelen karışık halk. Locanın karşısı dolu, loca yanında (doğu) üst sıralar yer yer boş; doğuda z 6–60 arasının ilk sıralarında gerçek figürler oturur
 const ALAN = [-36, -30, 37, 72];
@@ -26,9 +27,11 @@ const KAYNAK = {
 export default {
   id: 'dikilitas-390', ad: 'Dikilitaş dikiliyor', tarih: '390', odak: [8, 34], yaricap: 52, yakinMenzil: 110, ortaMenzil: 240,
   gok: { hdr: 'ogleden', gunes: { az: 74, yuk: 33, guc: 8.2, renk: '#ffe4bf' }, siddet: 1, sis: { renk: '#d6d1c5', uzak: 1500, tavan: 120 }, pozlama: 0.6 },
-  zemin: { kare: [-42, -44, 42, 86], adim: 1, uzak: 170, buyume: 1.3, h: (x, z) => 0.07 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak', 'moloz'], olcek: [3, 3.4, 2.6],
-    agirlik: (x, z) => { const d = Math.hypot(x / 1.3, (z - 24) / 1.6), is = 1 - yumusak(d, 12, 22); return [1.0 - 0.6 * is, 0.12 + 0.75 * is * (0.45 + fbm(x / 3, z / 3, 3, 6)), 0.5 * is * yumusak(fbm(x / 2.2, z / 2.2, 3, 9), 0.52, 0.7)]; } },
-  yapilar: () => [...H.yapilar,
+  deniz: DENIZ,
+  zemin: { kare: [-42, -44, 42, 86], adim: 1, uzak: 900, buyume: 1.13, h: (x, z) => arazi(x, z) + 0.07 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak', 'moloz', 'ot'], olcek: [3, 3.4, 2.6, 3],
+    agirlik: disZemin((x, z) => { const d = Math.hypot(x / 1.3, (z - 24) / 1.6), is = 1 - yumusak(d, 12, 22); return [1.0 - 0.6 * is, 0.12 + 0.75 * is * (0.45 + fbm(x / 3, z / 3, 3, 6)), 0.5 * is * yumusak(fbm(x / 2.2, z / 2.2, 3, 9), 0.52, 0.7), 0]; }, [0.2, 1, 0.1, 0.85]) },
+  agac: () => CEVRE.agac,
+  yapilar: () => [...H.yapilar, ...CEVRE.evler, ...MEYDAN,
     { m: '#dikilitas/kule', x: 0, y: 0, z: Z0, r: 180, lod: 'yakin', gecilir: true }, { m: '#dikilitas/rampa', x: 0, y: 0, z: Z0, r: 180, lod: 'yakin' },
     { m: '#dikilitas/kursu', x: 9.6, y: 0, z: 47.5, r: 25, lod: 'yakin' }, { m: '#dikilitas/taht', ...(([x, z, r, y]) => ({ x, z, r, y }))(L(0, 10.0)), lod: 'yakin' },
   ],
@@ -86,7 +89,7 @@ export default {
   belge: {
     ozet: 'Karnak’tan gelen dikilitaşın 390’da Hipodrom’un ortasında kaldırılışı.', duzey: 'tahmin',
     kaynaklar: [KAYNAK.safran, KAYNAK.legacy, KAYNAK.livius, KAYNAK.proculus, KAYNAK.theodosius],
-    temsili: ['Kaldırma kulesi, toprak rampa ve bocurgatların sayısı, ölçüsü, yeri', 'İmparatorun törende bulunması (kaidedeki kabartmaya göre)', 'İşçilerin, memurların ve seyircilerin sayısı', 'Kaidenin taş dikilmeden önce kabartmalı ve bitmiş olması', 'Tribünlerin ve locanın ayrıntısı'],
+    temsili: ['Hipodrom’un dışındaki sokaklar ve evler; kuzeydeki kilisenin biçimi, hamamın ve bazilikanın aralığı', 'Kaldırma kulesi, toprak rampa ve bocurgatların sayısı, ölçüsü, yeri', 'İmparatorun törende bulunması (kaidedeki kabartmaya göre)', 'İşçilerin, memurların ve seyircilerin sayısı', 'Kaidenin taş dikilmeden önce kabartmalı ve bitmiş olması', 'Tribünlerin ve locanın ayrıntısı'],
   },
   ozel: 'dikilitas-390',
 };

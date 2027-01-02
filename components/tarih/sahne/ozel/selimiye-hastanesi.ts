@@ -107,11 +107,11 @@ const kur: OzelKur = (s) => {
     // Fenerin yeri: kalkık sağ ön kolun ucu (figürün −X yanı), fanusun ortası elin 0,27 m altında
     const si = Math.sin(q.r);
     const co = Math.cos(q.r);
-    const on = 0.34;
-    const yan = -0.17;
+    const on = 0.24;
+    const yan = -0.42;
     isik.position.set(
       q.x + si * on + co * yan,
-      q.y + 0.82,
+      q.y + 0.7,
       q.z + co * on - si * yan,
     );
     parilti.position.copy(isik.position);
@@ -120,7 +120,7 @@ const kur: OzelKur = (s) => {
       0.05 * Math.sin(t * 9.1) +
       0.035 * Math.sin(t * 14.7 + 1.3) +
       0.03 * Math.sin(t * 4.3);
-    isik.intensity = 5.2 * k;
+    isik.intensity = 4.2 * k;
     parilti.material.opacity = 0.3 * k;
   };
 

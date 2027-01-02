@@ -3,9 +3,21 @@ import * as T from 'three';
 import type { HareketliTanim, Ornekler, SahneVeri, V3 } from './tipler';
 import { bagla, birimler, gokKubbe, golgeCiz, yansimaOrtami, type IsikBirimleri } from './isik';
 import { Kalabalik, type KisiKaynak } from './kalabalik';
-import { Deniz, kirisikUret } from './deniz';
+import { yeniInsan } from './parcali';
+import { bitkiMalzeme, Koru } from './bitki';
+import { Deniz, derinlikUret } from './deniz';
 import { gurultuUret, Hava } from './hava';
+import { alevIste, alevTuru, alevUret, type AlevTur } from './ates';
+import { hacimGurultuUret } from './duman';
+import { bulutSec, havaAyar } from './hava-ayar';
+import { pufUret } from './puf';
+import { bulutAyar, CanliGok } from './bulut';
 import { YuruIzgara } from './yuru';
+import { detayDoku, gurultu3Doku, gurultu3Uret, tepeCiz, tepeOku, setAgi, yerIsikCiz, yuzeyEk, yuzeySinifi } from './yuzey';
+import { haritaBagla, kumeler, yerAyar, yerHaritasi, yerKatmanlari, zeminAgi, zeminEk, type YerBilgi, type YerHam, type YerHarita, type ZeminAg } from './zemin';
+import { otKur, type Ot } from './cim';
+import { kayaKur, type Kaya } from './kaya';
+import { Hacim, ucusAlani } from './hacim';
 import type { SahneSesi } from './ses';
 import type { Parca, Yukleyici } from './yukle';
 import { OZEL } from './ozel';
@@ -29,6 +41,18 @@ interface GokBilgi {
   renk: V3;
 }
 let gokler: Promise<Record<string, GokBilgi>> | null = null;
+let yerBilgi: Promise<YerBilgi> | null = null;
+/** Bir karenin yer haritaları ve üstünde bitenler (zemin.ts kumeler) */
+interface Yer {
+  harita: YerHarita;
+  /** Saçılım bitince bırakılan ham ızgara */
+  ham: YerHam | null;
+  tepe: T.WebGLRenderTarget | null;
+  isik: T.WebGLRenderTarget | null;
+  kaya: Kaya | null;
+  ot: Ot | null;
+}
+const UZAKTA = new T.Vector4(1e9, 1e9, 1, 1);
 
 /** Hareketli nesne: gemi, araba, kapı, gülle… Özel sahne kancası `o` üzerinde oynar. */
 export class Hareketli {
@@ -72,15 +96,6 @@ const AGAC = (v: string) =>
   #endif
   float f=uZaman*.9+k.x*.37+k.z*.21;transformed.x+=(sin(f)+.45*sin(f*2.3+transformed.y*.5))*h*h*.0007;transformed.z+=cos(f*.8+.7)*h*h*.0005;transformed.xz+=.018*vec2(sin(uZaman*3.1+transformed.x*3.+transformed.y*2.),cos(uZaman*2.7+transformed.z*3.))*smoothstep(1.,4.,h);}`,
   );
-const CIM = (v: string) =>
-  ('uniform float uZaman;varying float vBoy;\n' + v)
-    .replace('#include <beginnormal_vertex>', 'vec3 objectNormal=vec3(0.,1.,0.);')
-    .replace(
-      '#include <begin_vertex>',
-      `#include <begin_vertex>
-  vBoy=position.y;{vec3 k=instanceMatrix[3].xyz;float r=uZaman*1.6+k.x*.45+k.z*.3;transformed.x+=position.y*position.y*(.22*sin(r)+.1*sin(r*2.7+k.z));transformed.z+=position.y*position.y*.12*cos(r*1.3);}`,
-    );
-
 export class SahneOrnek {
   kok = new T.Scene();
   u: IsikBirimleri = birimler();
@@ -88,7 +103,9 @@ export class SahneOrnek {
   deniz: Deniz | null = null;
   hava: Hava | null = null;
   yuru: YuruIzgara | null = null;
+  private koru: Koru | null = null;
   hareketli = new Map<string, Hareketli[]>();
+  gok: CanliGok | null = null;
   gunes = new T.DirectionalLight('#ffffff', 0);
   hazir = false;
   biten = false;
@@ -100,17 +117,20 @@ export class SahneOrnek {
   /** Kameranın sarsılması (top atışı, deprem), 0..1 */
   sarsinti = 0;
   titrek = 1;
-  private at: (() => void)[] = [];
+  at: (() => void)[] = [];
   private glb: string[] = [];
   private doku: string[] = [];
   private ozel: import('./ozel').OzelSahne | null = null;
   private golgeRt: T.WebGLRenderTarget | null = null;
-  private zeminH: { x: Float32Array; z: Float32Array; h: Float32Array } | null = null;
+  private zeminH: ZeminAg | null = null;
+  private ayar!: ReturnType<typeof yerAyar>;
+  private yerler: Yer[] = [];
+  private yer: Yer | null = null;
 
   constructor(
     public v: SahneVeri,
     private y: Yukleyici,
-    private r: T.WebGLRenderer,
+    readonly r: T.WebGLRenderer,
     public seviye: Seviye,
   ) {}
   private iptal = () => this.biten;
@@ -143,6 +163,23 @@ export class SahneOrnek {
       }
     this.yuru = new YuruIzgara({ x0, z0, adim, en, boy, taban }, v);
   }
+  /** Uçuşun çarpışma hacmi: ilk istenince, çizimi bekletmeden dilim dilim kurulur. */
+  hacim: Hacim | null = null;
+  private hacimAn = '';
+  hacimKur(an: string) {
+    const k = this.v.gez?.alanlar?.[an] ? an : '';
+    if (this.hacim && this.hacimAn === k) return;
+    this.hacimAn = k;
+    const a = ucusAlani(this.v, an);
+    const su = this.v.deniz?.y;
+    let dip = su ?? (this.v.yuru ? this.v.yuru.taban + 300 : 0);
+    if (this.zeminH) for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) dip = Math.min(dip, this.zeminY(a.x0 + ((a.x1 - a.x0) * i) / 12, a.z0 + ((a.z1 - a.z0) * j) / 12));
+    if (su !== undefined) dip = Math.max(dip, su);
+    // Kamera durakları deniz düzeyinden ölçülür: arazi yüksekteyse tavan onunla birlikte yükselir
+    a.ust = Math.max(a.ust, dip + (this.v.gok.ic ? 5 : 24));
+    const h = (this.hacim = new Hacim(a, dip - 2, !!this.v.gok.ic));
+    void this.is(h.isle(this.kok));
+  }
   /** Zeminin yüksekliği (üçgen yüzeyden). */
   zeminY(x: number, z: number) {
     const g = this.zeminH;
@@ -171,7 +208,10 @@ export class SahneOrnek {
     const { v, y, u } = this;
     const id = v.id;
     const A = AYAR[this.seviye];
-    gokler ??= y.json<Record<string, GokBilgi>>('gok/gok.json');
+    // Kesilen indirme hatayı kalıcı kılmasın: sonraki sahne yeniden dener
+    gokler ??= y.json<Record<string, GokBilgi>>('gok/gok.json').catch((e) => ((gokler = null), Promise.reject(e)));
+    yerBilgi ??= y.json<YerBilgi>('doku/yer.json').catch((e) => ((yerBilgi = null), Promise.reject(e)));
+    this.ayar = yerAyar(v);
     // Sahne inerken bırakılırsa gelen resim hemen silinir, kalan şeritler atlanır
     const resim = async (url: string, o: { tekrar?: boolean; mip?: boolean } = {}) => {
       const t = await y.resim(url, { ...o, srgb: true, iptal: () => this.biten });
@@ -179,8 +219,19 @@ export class SahneOrnek {
       else this.at.push(() => t.dispose());
       return t;
     };
+    // Alev kareleri sahneyle birlikte inmeye başlar
+    const havalar = havaAyar(v);
+    const alevler = new Set<AlevTur>();
+    for (const o of havalar) {
+      const t = o.tur === 'ates' ? alevTuru(o.boy ?? 0.35) : null;
+      if (t) alevler.add(t);
+    }
+    for (const t of alevler) alevIste(this.r, t);
+    // İçeride ve hafif düzeyde gök fotoğraftır; dışarıda bulutsuz gök ayrı iner, bulutlar canlı çizilir
+    const bulutT = bulutSec(v);
+    const bulut = v.gok.ic || bulutT === false || this.seviye === 'hafif' ? null : bulutAyar(v.gok.hdr, bulutT);
     // ---- hepsi birlikte iner
-    const [G, isikT, ortamT, gokT, yuruB, zeminB, cimB, sabit] = await Promise.all([
+    const [G, isikT, ortamT, gokT, yuruB, zeminB, cimB, sabit, acikB, bilgi, detay] = await Promise.all([
       gokler,
       resim(`/tarih/sahne/${id}/isik.webp`, { mip: true }),
       resim(`/tarih/sahne/${id}/ortam.webp`),
@@ -189,8 +240,17 @@ export class SahneOrnek {
       v.zemin ? y.ikili(`${id}/zemin.bin`) : null,
       v.cim ? y.ikili(`${id}/cim.bin`) : null,
       v.sabit ? this.al(`${id}/s.glb`) : ([] as Parca[]),
+      // Açık göğü ayrılmamış görüntü (sisli, gece) ya da inmeyen dosya sahneyi bozmaz: durağan kubbeye dönülür
+      bulut ? y.ikili(`gok/${v.gok.hdr}-acik.bin`).catch(() => null) : null,
+      yerBilgi,
+      this.seviye === 'hafif' ? null : detayDoku(y),
+      this.is(gurultu3Uret()),
     ]);
     if (this.biten) return;
+    u.uGur.value = gurultu3Doku();
+    u.uDetay.value = detay;
+    u.uDisari.value = v.gok.ic ? 0 : 1;
+    u.uIslak.value = this.ayar.islak;
     if (yuruB && v.yuru) this.yuru = new YuruIzgara(v.yuru, new Uint16Array(yuruB));
     const gk = G[v.gok.hdr]!;
     const S = v.gok.siddet;
@@ -216,11 +276,21 @@ export class SahneOrnek {
     // ---- gök ve yansıma
     await this.is(
       function* (this: SahneOrnek) {
-        if (S > 0) this.kok.add(gokKubbe(gokT, { ust: gk.ust, don: v.gok.don, siddet: S, gunes: v.gunes.guc > 0 ? v.gunes.guc : 0, gunesRenk }, u));
-        yield;
+        // Yansıma önce: süzgeci eşzamanlı derlenir, kuyruk doluyken beklemesi uzar
         const rt = yansimaOrtami(this.r, gokT, { ust: gk.ust, don: v.gok.don, siddet: Math.max(S, 0.02) });
         this.kok.environment = rt.texture;
         this.at.push(() => rt.dispose());
+        yield;
+        const gs = { don: v.gok.don, siddet: S, gunes: Math.max(v.gunes.guc, 0), gunesRenk };
+        if (S > 0 && bulut && acikB) {
+          yield* hacimGurultuUret(this.r);
+          const g = (this.gok = new CanliGok(this.r, u, acikB, gs, bulut, this.seviye, { tex: gokT, ust: gk.ust }));
+          this.at.push(() => g.birak());
+          this.kok.add(g.ag);
+          yield* g.hazirla(this.t);
+          if (v.gunes.guc > 0 && g.ortu > 0) (u.uBulutG.value as T.Vector4).set(1 / 260, 0.34 * Math.min(1, g.ortu * 2), g.ruzgar.x, g.ruzgar.y);
+        } else if (S > 0) this.kok.add(gokKubbe(gokT, { ust: gk.ust, ...gs, akar: !v.gok.ic && v.gok.hdr !== 'gece' }, u));
+        yield;
         const L = this.gunes;
         L.color.copy(gunesRenk);
         L.intensity = v.gunes.guc;
@@ -245,7 +315,7 @@ export class SahneOrnek {
       m.lightMap = isikT;
       m.lightMapIntensity = Math.PI * v.isik.olcek;
       if (m.transparent && m.opacity < 1) m.envMapIntensity = 1.5;
-      return bagla(m, u);
+      return bagla(m, u, yuzeyEk(m, { v, seviye: this.seviye }));
     };
     await this.is(
       function* (this: SahneOrnek) {
@@ -263,7 +333,13 @@ export class SahneOrnek {
             im.name = `modul:${M.ad}`;
             this.ekleSabit(im);
           } else {
-            const o = new T.Mesh(p.geo, mat);
+            let geo = p.geo;
+            if (this.seviye !== 'hafif' && !p.mat.transparent && p.geo.getAttribute('position').count < 4000 && yuzeySinifi(p.mat) === 'toprak') {
+              geo = setAgi(p.geo, p.matris);
+              this.at.push(() => geo.dispose());
+              yield;
+            }
+            const o = new T.Mesh(geo, mat);
             o.applyMatrix4(p.matris);
             o.name = p.ad;
             this.ekleSabit(o);
@@ -274,16 +350,40 @@ export class SahneOrnek {
       }.call(this),
     );
     // ---- zemin
-    if (v.zemin && zeminB) await this.zeminKur(zeminB, isikT);
+    if (v.zemin && zeminB) await this.zeminKur(zeminB, isikT, bilgi);
+    if (this.biten) return;
+    if (this.zeminH || this.yuru)
+      await this.is(
+        function* (this: SahneOrnek) {
+          for (const k of kumeler(v)) {
+            const { ham, ...harita } = yield* yerHaritasi(v, k, this.zeminH, (x, z) => this.yuru?.y(x, z) ?? null, bilgi, this.ayar, this.seviye, cimB && new Float32Array(cimB));
+            this.yerler.push({ harita, ham, tepe: null, isik: null, kaya: null, ot: null });
+            this.at.push(() => (harita.yer.dispose(), harita.renk.dispose()));
+          }
+          this.yerBagla(this.yerler[0]!);
+          const kat = v.zemin?.kat.map((k) => bilgi[this.ayar.kat?.[k] ?? k]?.renk).find(Boolean);
+          if (kat) u.uTozRenk.value.setRGB(...kat).multiplyScalar(1.15);
+        }.call(this),
+      );
     // ---- eşya, ağaç, çim, kişiler
     const isler: Promise<unknown>[] = [];
+    this.koru = new Koru(v, u, this.seviye, {
+      ekle: (im) => this.ekleSabit(im),
+      birakilan: (f) => this.at.push(f),
+      al: (k) => this.al(k),
+      is: (g) => this.is(g),
+      zemin: this.zeminH ? (x, z) => this.zeminY(x, z) : null,
+    });
+    const koru = this.koru.kur(v.agac);
     const cogalt = (L: Ornekler[], agac: boolean) =>
       L.map(async (o) => {
         const P = await this.al(`esya/${o.k}.glb`);
         await this.is(
           function* (this: SahneOrnek) {
             for (const p of P) {
-              const m = bagla(p.mat.clone(), u, agac ? { ad: 'agac', tepe: AGAC } : {});
+              // Sarmaşık, yaprak döküntüsü: köşesinde rüzgâr ağırlığı olan her model yaprak malzemesiyle
+              const k = p.mat.clone();
+              const m = p.geo.hasAttribute('_ruzgar') ? bitkiMalzeme(p, u, undefined, { ...v.bitki, gecirgen: (v.bitki?.gecirgen ?? 1) * 0.5 }) : bagla(k, u, agac ? { ad: 'agac', tepe: AGAC } : yuzeyEk(k, { v, seviye: this.seviye, esya: true }));
               this.at.push(() => m.dispose());
               const im = new T.InstancedMesh(p.geo, m, o.y.length);
               const q = new T.Matrix4();
@@ -296,24 +396,27 @@ export class SahneOrnek {
               im.computeBoundingSphere();
               im.name = `${agac ? 'agac' : 'esya'}:${o.m}`;
               this.ekleSabit(im);
+              if (agac) im.userData.tepe = false;
               yield;
             }
           }.call(this),
         );
       });
-    isler.push(...cogalt(v.esya, false), ...cogalt(v.agac, true));
+    isler.push(...cogalt(v.esya, false), ...cogalt(koru.kalan, true), ...koru.isler);
     for (const t of v.hareketli)
       isler.push(
         this.al(`esya/${t.k}.glb`).then((P) =>
           this.is(
             function* (this: SahneOrnek) {
               const h = new Hareketli(t);
+              const yuzer = { uYuzer: { value: t.yuz ? 1 : 0 } };
               for (const p of P) {
                 const kur = t.kurek;
+                const k = p.mat.clone();
                 const m = bagla(
-                  p.mat.clone(),
+                  k,
                   u,
-                  kur ? { ad: 'kurek', tepe: KUREK, birim: { uKur: { value: new T.Vector4(kur.en, kur.sn ?? 2.6, ((kur.aci ?? 24) * Math.PI) / 180, kur.kalk ?? 0.16) }, uKurG: h.kurekGuc, uKurF: { value: (t.x * 0.7 + t.z * 0.3) % 6.28 } } } : {},
+                  kur ? { ad: 'kurek', tepe: KUREK, birim: { ...yuzer, uKur: { value: new T.Vector4(kur.en, kur.sn ?? 2.6, ((kur.aci ?? 24) * Math.PI) / 180, kur.kalk ?? 0.16) }, uKurG: h.kurekGuc, uKurF: { value: (t.x * 0.7 + t.z * 0.3) % 6.28 } } } : { ...yuzeyEk(k, { v, seviye: this.seviye, yerel: true, esya: true }), birim: yuzer },
                 );
                 this.at.push(() => m.dispose());
                 const o = new T.Mesh(p.geo, m);
@@ -331,12 +434,15 @@ export class SahneOrnek {
           ),
         ),
       );
-    if (cimB) isler.push(this.cimKur(new Float32Array(cimB)));
     // kişiler
     const kay = new Map<string, KisiKaynak>();
+    const yeni = await yeniInsan(y, v.id);
+    // Tribünlü sahnede kameranın yanındaki dilimlere gerçek insanlar oturur (ozel/tribunKisi.ts)
+    if (yeni && v.esya.some((e) => e.k.includes('taraftar-'))) yeni.konukPay = { hafif: 0, dengeli: 450, yuksek: 800 }[this.seviye];
+    if (yeni) isler.push(yeni.yukle(y, (f) => this.al(f), v.kalabalik));
     isler.push(
       Promise.all(
-        v.kisi.map(async (k) => {
+        v.kisi.filter((k) => !yeni || yeni.eskiGerek(v.kalabalik, k)).map(async (k) => {
           const [P, R] = await Promise.all([this.al(`kisi/${k}.glb`), y.rig(k)]);
           kay.set(k, { k, rig: R.rig, duzey: ['y', 'o', 'u'].map((d) => P.filter((p) => p.ad.split('_')[0] === d)) });
         }),
@@ -347,7 +453,8 @@ export class SahneOrnek {
     await Promise.all(isler);
     if (this.biten) return;
     if (v.kalabalik.length) {
-      const kb = new Kalabalik(v, kay, u, this.yuru, aks, A.kisi);
+      yeni?.hazirlan(v.aksesuar, aks, this.seviye);
+      const kb = new Kalabalik(v, kay, u, this.yuru, aks, A.kisi, yeni);
       await this.is(kb.kur());
       this.kisi = kb;
       this.kok.add(kb.kok);
@@ -358,9 +465,14 @@ export class SahneOrnek {
       function* (this: SahneOrnek) {
         const ort = new T.Color().setRGB(...(gk.tepe.map((q, i) => (q * 0.6 + gk.ufuk[i]! * 0.4) * S) as V3));
         if (v.gok.ic) ort.setRGB(0.12, 0.1, 0.08);
-        if (v.hava.length) yield* gurultuUret();
-        const h = new Hava(u, { renk: gunesRenk, guc: v.gunes.guc }, ort, A.hava);
-        for (const o of v.hava) {
+        if (havalar.length) {
+          yield* gurultuUret();
+          yield* hacimGurultuUret(this.r);
+          for (const t of alevler) yield* alevUret(this.r, t);
+          if (havalar.some((o) => o.tur === 'duman' && (o.cizim === 'kart' || this.seviye === 'hafif'))) yield* pufUret(this.r);
+        }
+        const h = new Hava(u, { renk: gunesRenk, guc: v.gunes.guc }, ort, A.hava, { r: this.r, ic: v.gok.ic, seviye: this.seviye, zemin: this.yuru || this.zeminH ? (x, z) => this.yuru?.y(x, z) ?? (this.zeminH ? this.zeminY(x, z) : 0) : null, su: v.deniz ? (v.deniz.y ?? 0) : null });
+        for (const o of havalar) {
           h.ekle(o);
           yield;
         }
@@ -368,12 +480,13 @@ export class SahneOrnek {
         this.kok.add(h.kok);
         this.at.push(() => h.birak());
         if (v.deniz) {
-          const dk = this.zeminH ? this.derinlik() : null;
-          yield;
-          yield* kirisikUret();
+          const dk = this.zeminH ? yield* derinlikUret(v.deniz.y ?? 0, v.odak, v.yaricap * 1.6, (x, z) => this.zeminY(x, z)) : null;
           const d = new Deniz(v.deniz, u, { tex: gokT, ust: gk.ust, don: v.gok.don, siddet: S }, { renk: gunesRenk, guc: v.gunes.guc }, dk, this.seviye);
           this.deniz = d;
           this.kok.add(d.ag);
+          for (const L of this.hareketli.values()) for (const h of L) if (h.t.yuz) d.gemiEkle(h);
+          if (v.gok.ic) d.kandilKoy(v.hava.flatMap((o) => (o.tur === 'ates' ? (o.yerler ?? [o.yer!]).map((q): [number, number, number, number] => [q[0], q[1], q[2], o.boy ?? 0.35]) : [])));
+          this.kok.onBeforeRender = (r) => d.hazirla(r);
           this.at.push(
             () => d.birak(),
             () => dk?.tex.dispose(),
@@ -381,6 +494,36 @@ export class SahneOrnek {
         }
       }.call(this),
     );
+    // ---- çatıların ve yere düşen ışığın haritası, kaya, ot, çiçek, çakıl
+    const disari = !v.gok.ic && this.yerler.length > 0;
+    const kayalar = disari && this.zeminH && this.seviye !== 'hafif' && this.ayar.tas > 0 ? await this.al('esya/kaya.glb') : null;
+    if (this.biten) return;
+    for (const q of disari ? this.yerler : []) {
+      const { harita: h } = q;
+      await this.is(
+        function* (this: SahneOrnek) {
+          q.tepe = tepeCiz(this.r, this.kok, { ...h, boy: { hafif: 512, dengeli: 1024, yuksek: h.yari > 75 ? 2048 : 1024 }[this.seviye] }, h.taban);
+          yield;
+          if (this.zeminH) q.isik = yerIsikCiz(this.r, this.kok, { ...h, boy: this.seviye === 'hafif' ? 256 : 512 }, isikT, Math.PI * v.isik.olcek);
+        }.call(this),
+      );
+      if (this.biten) return;
+      if (!this.zeminH) continue;
+      const tepe = await tepeOku(this.r, q.tepe!, h.taban);
+      if (this.biten) return;
+      await this.is(
+        function* (this: SahneOrnek) {
+          if (kayalar) q.kaya = yield* kayaKur(u, v, h, q.ham!, tepe, kayalar, (x, z) => this.yuru?.y(x, z) != null, this.seviye, this.ayar.tas);
+          if (q.kaya) this.kok.add(q.kaya.ag);
+          // Sahnenin kendi üçgeni çoksa yakın ot seyrelir: toplam yük 1,2 milyonu aşmasın
+          const seyrek = Math.min(1, Math.max(0.45, 1 - (this.ucgen() - 9e5) / 7e5));
+          q.ot = yield* otKur(u, h, q.ham!, tepe, this.ayar, this.seviye, seyrek, (f) => this.at.push(f));
+          for (const o of q.ot.aglar) this.kok.add(o);
+          q.ham = null;
+        }.call(this),
+      );
+    }
+    if (this.yerler.length) this.yerBagla(this.yerler[0]!);
     // ---- güneşin sabit gölgesi
     if (v.gunes.guc > 0)
       await this.is(
@@ -389,13 +532,14 @@ export class SahneOrnek {
           yield* golgeCiz(this.r, this.kok, u, { yon, merkez: m, yari: v.yaricap * 1.35, boy: A.golge }, (rt) => (this.golgeRt = rt));
         }.call(this),
       );
-    const O = v.ozel ? OZEL[v.ozel] : null;
+    const O = OZEL[v.ozel ?? v.id]; // modülü sonradan yazılan sahnenin dosyasında `ozel` alanı yoktur
     if (O) {
       const mod = await O();
       if (this.biten) return;
       // Sahnenin kendi kurulumu da kuyrukta: üreteç döndüren dilim dilim, ötekiler kendi karesinde çalışır
       await this.is(
         function* (this: SahneOrnek) {
+          if (mod.hazir) yield* mod.hazir(this.r);
           this.ozel = mod.default(this);
           yield;
           const g = this.ozel.kur?.();
@@ -409,185 +553,65 @@ export class SahneOrnek {
   private ekleSabit(o: T.Mesh) {
     o.receiveShadow = true;
     o.userData.golgeAtar = !(o.material as T.Material).transparent;
+    o.userData.tepe = true;
     o.updateMatrixWorld(true);
     o.matrixAutoUpdate = false;
     this.kok.add(o);
   }
-  private derinlik() {
-    const N = 192;
-    const y = this.v.deniz!.y ?? 0;
-    const R = this.v.yaricap * 1.6;
-    const [ox, oz] = this.v.odak;
-    const d = new Uint8Array(N * N);
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) d[j * N + i] = Math.max(0, Math.min(255, ((y - this.zeminY(ox - R + (2 * R * (i + 0.5)) / N, oz - R + (2 * R * (j + 0.5)) / N) + 2) / 12) * 255));
-    const t = new T.DataTexture(d, N, N, T.RedFormat, T.UnsignedByteType);
-    t.minFilter = t.magFilter = T.LinearFilter;
-    t.needsUpdate = true;
-    return { tex: t, alan: new T.Vector4(ox - R, oz - R, 1 / (2 * R), 1 / (2 * R)) };
+  /** Duran ağların üçgeni: otun payı buna göre belirlenir */
+  private ucgen() {
+    let n = 0;
+    for (const o of this.kok.children) {
+      const m = o as T.InstancedMesh;
+      if (!m.isMesh || m.userData.golgeAtar === undefined || (m as unknown as T.BatchedMesh).isBatchedMesh) continue;
+      n += ((m.geometry.index?.count ?? m.geometry.getAttribute('position').count) / 3) * (m.isInstancedMesh ? m.count : 1);
+    }
+    return n;
   }
-  private async zeminKur(b: ArrayBuffer, isikT: T.Texture) {
+  /** Yerin haritalarını bütün malzemelere bağlar; öbür karelerin otu ve kayası çizilmez. */
+  private yerBagla(q: Yer) {
+    this.yer = q;
+    haritaBagla(this.u, q.harita);
+    this.u.uTepe.value = q.tepe?.texture ?? null;
+    this.u.uTepeAlan.value.copy(q.tepe ? q.harita.alan : UZAKTA);
+    this.u.uYerIsik.value = q.isik?.texture ?? null;
+    for (const o of this.yerler) {
+      if (o.kaya) o.kaya.ag.visible = o === q;
+      if (o.ot && o !== q) o.ot.gorunur = false;
+    }
+  }
+  /** Kamera başka karenin içine geçtiyse haritalar değişir; iki karenin dışında son kare kalır. */
+  private yerSec(x: number, z: number) {
+    if (this.yerler.length < 2) return;
+    const ic = (q: Yer) => Math.max(Math.abs(x - q.harita.x), Math.abs(z - q.harita.z)) / q.harita.yari;
+    if (ic(this.yer!) < 0.95) return;
+    const en = this.yerler.reduce((a, b) => (ic(b) < ic(a) ? b : a));
+    if (en !== this.yer) this.yerBagla(en);
+  }
+  private async zeminKur(b: ArrayBuffer, isikT: T.Texture, bilgi: YerBilgi) {
     const { v, y, u } = this;
     const z = v.zemin!;
     const nx = z.x.length;
     const nz = z.z.length;
     const q = new Uint16Array(b, 0, nx * nz);
-    const W = new Uint8Array(b, nx * nz * 2);
-    const X = Float32Array.from(z.x);
-    const Z = Float32Array.from(z.z);
     const H = new Float32Array(nx * nz);
     for (let i = 0; i < H.length; i++) H[i] = z.alt + (q[i]! / 65535) * (z.ust - z.alt);
-    this.zeminH = { x: X, z: Z, h: H };
-    const kat = await Promise.all(
-      z.kat.map((k) => {
-        this.doku.push(`zemin-${k}-r`, `zemin-${k}-n`);
-        return Promise.all([y.doku(`zemin-${k}-r`), y.doku(`zemin-${k}-n`, 'normal')]);
-      }),
-    );
+    this.zeminH = { x: Float32Array.from(z.x), z: Float32Array.from(z.z), h: H, w: new Uint8Array(b, nx * nz * 2) };
+    const kat = yerKatmanlari(v, this.ayar, this.seviye).map((k) => (bilgi[k] ? k : 'toprak'));
+    const [r, n] = await Promise.all([y.dokuDizisi(kat.map((k) => `yer-${k}-r`)), this.seviye === 'hafif' ? null : y.dokuDizisi(kat.map((k) => `yer-${k}-n`), 'normal')]);
+    this.at.push(() => (r.dispose(), n?.dispose()));
     if (this.biten) return;
-    const n = kat.length;
-    const m = new T.MeshStandardMaterial({ roughness: 0.96, metalness: 0 });
+    const m = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
     m.lightMap = isikT;
     m.lightMapIntensity = Math.PI * v.isik.olcek;
-    const birim: Record<string, { value: unknown }> = { zOlc: { value: new T.Vector4(...([0, 1, 2, 3].map((i) => 1 / (z.olcek[i] ?? z.olcek[0] ?? 3)) as [number, number, number, number])) } };
-    kat.forEach(([r, no], i) => {
-      birim[`zR${i}`] = { value: r };
-      birim[`zN${i}`] = { value: no };
-    });
-    const kats = [...Array(n).keys()];
-    bagla(m, u, {
-      ad: `zemin${n}`,
-      birim,
-      tepe: (s) => 'attribute vec4 agirlik;varying vec4 vAg;\n' + s.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAg=agirlik;'),
-      parca: (f) =>
-        (`varying vec4 vAg;uniform vec4 zOlc;${kats.map((i) => `uniform sampler2D zR${i},zN${i};`).join('')}\nvec3 gZemN;\n` + f)
-          .replace(
-            '#include <map_fragment>',
-            `{vec2 p=vDunya.xz;vec4 a=vAg;vec3 c=vec3(0.),nn=vec3(0.);float t=0.;
-  ${kats
-    .map(
-      (i) => `{float w=a[${i}];if(w>.004){vec2 q=p*zOlc[${i}];vec2 q2=mat2(.8,.6,-.6,.8)*q*.27+.37;vec3 r=texture2D(zR${i},q).rgb,r2=texture2D(zR${i},q2).rgb;float l=dot(r,vec3(.3,.6,.1)),l2=dot(r2,vec3(.3,.6,.1));vec3 k=r*(.45+.55*l2/max(.03,textureLod(zR${i},q,8.).g));w*=(.35+1.3*l/max(.03,textureLod(zR${i},q,8.).g));w=pow(w,1.6);c+=k*w;nn+=(texture2D(zN${i},q).xyz*2.-1.)*w;t+=w;}}`,
-    )
-    .join('\n  ')}
-  diffuseColor.rgb*=c/max(t,1e-4);gZemN=normalize(nn/max(t,1e-4)+vec3(0.,0.,.001));}`,
-          )
-          .replace('#include <normal_fragment_maps>', `{vec3 N=normalize(vDunyaN),X=normalize(vec3(1.,0.,0.)-N*N.x),Z=cross(X,N);vec3 q=normalize(X*gZemN.x+Z*gZemN.y+N*max(gZemN.z,.3));normal=normalize((viewMatrix*vec4(q,0.)).xyz);}`),
-    });
+    bagla(m, u, zeminEk(v, { r, n }, bilgi, this.ayar, this.seviye));
     this.at.push(() => m.dispose());
-    const [ux, uy, uw, uh] = z.uv;
     await this.is(
-      function* (this: SahneOrnek) {
-        const K = 56;
-        for (let j0 = 0; j0 < nz - 1; j0 += K)
-          for (let i0 = 0; i0 < nx - 1; i0 += K) {
-            const w = Math.min(K, nx - 1 - i0) + 1;
-            const h = Math.min(K, nz - 1 - j0) + 1;
-            const P = new Float32Array(w * h * 3);
-            const N = new Int8Array(w * h * 4);
-            const U = new Uint16Array(w * h * 2);
-            const G = new Uint8Array(w * h * 4);
-            const I = new Uint16Array((w - 1) * (h - 1) * 6);
-            let k = 0;
-            for (let j = 0; j < h; j++)
-              for (let i = 0; i < w; i++, k++) {
-                const a = i0 + i;
-                const c = j0 + j;
-                const o = c * nx + a;
-                P[3 * k] = X[a]!;
-                P[3 * k + 1] = H[o]!;
-                P[3 * k + 2] = Z[c]!;
-                const al = Math.max(0, a - 1);
-                const ar = Math.min(nx - 1, a + 1);
-                const cu = Math.max(0, c - 1);
-                const cd = Math.min(nz - 1, c + 1);
-                const dx = (H[c * nx + ar]! - H[c * nx + al]!) / (X[ar]! - X[al]!);
-                const dz = (H[cd * nx + a]! - H[cu * nx + a]!) / (Z[cd]! - Z[cu]!);
-                const L = Math.hypot(dx, 1, dz);
-                N[4 * k] = (-dx / L) * 127;
-                N[4 * k + 1] = 127 / L;
-                N[4 * k + 2] = (-dz / L) * 127;
-                U[2 * k] = (ux + (a / (nx - 1)) * uw) * 65535;
-                U[2 * k + 1] = (1 - uy - (c / (nz - 1)) * uh) * 65535;
-                G.set(W.subarray(o * 4, o * 4 + 4), k * 4);
-              }
-            k = 0;
-            for (let j = 0; j < h - 1; j++)
-              for (let i = 0; i < w - 1; i++) {
-                const a = j * w + i;
-                I.set([a, a + w, a + 1, a + 1, a + w, a + w + 1], k);
-                k += 6;
-              }
-            const g = new T.BufferGeometry();
-            g.setAttribute('position', new T.BufferAttribute(P, 3));
-            g.setAttribute('normal', new T.BufferAttribute(N, 4, true));
-            g.setAttribute('uv1', new T.BufferAttribute(U, 2, true));
-            g.setAttribute('agirlik', new T.BufferAttribute(G, 4, true));
-            g.setIndex(new T.BufferAttribute(I, 1));
-            const o = new T.Mesh(g, m);
-            o.name = 'zemin';
-            this.ekleSabit(o);
-            this.at.push(() => g.dispose());
-            yield;
-          }
-      }.call(this),
-    );
-  }
-  private cimKur(f: Float32Array) {
-    return this.is(
-      function* (this: SahneOrnek) {
-        // Bir tutam: üç yöne açılan, uca doğru incelen on yedi yaprak
-        const P: number[] = [];
-        let a = 3;
-        const r = () => ((a = (a * 16807) % 2147483647), a / 2147483647);
-        for (let i = 0; i < 17; i++) {
-          const y = r() * 6.28;
-          const d = 0.24 * Math.sqrt(r());
-          const h = 0.1 + 0.2 * r() * (1.3 - d * 3);
-          const e = 0.0035 + 0.003 * r();
-          const x = Math.cos(y * 3.3) * d;
-          const z = Math.sin(y * 3.3) * d;
-          const c = Math.cos(y);
-          const s = Math.sin(y);
-          const k = 0.05 + 0.13 * r();
-          P.push(x - c * e, 0, z - s * e, x + c * e, 0, z + s * e, x + s * k * 0.4 + c * e * 0.6, h * 0.6, z - c * k * 0.4 + s * e * 0.6);
-          P.push(x - c * e, 0, z - s * e, x + s * k * 0.4 + c * e * 0.6, h * 0.6, z - c * k * 0.4 + s * e * 0.6, x + s * k * 0.4 - c * e * 0.6, h * 0.6, z - c * k * 0.4 - s * e * 0.6);
-          P.push(x + s * k * 0.4 - c * e * 0.6, h * 0.6, z - c * k * 0.4 - s * e * 0.6, x + s * k * 0.4 + c * e * 0.6, h * 0.6, z - c * k * 0.4 + s * e * 0.6, x + s * k, h, z - c * k);
-        }
-        const g = new T.BufferGeometry();
-        g.setAttribute('position', new T.Float32BufferAttribute(P, 3));
-        const m = bagla(new T.MeshStandardMaterial({ roughness: 1, side: T.DoubleSide }), this.u, {
-          ad: 'cim',
-          tepe: CIM,
-          parca: (q) => 'varying float vBoy;\n' + q.replace('#include <color_fragment>', '#include <color_fragment>\n #ifdef USE_INSTANCING_COLOR\n  diffuseColor.rgb*=mix(.45,1.15,smoothstep(0.,.3,vBoy));\n #endif'),
-        });
-        const n = f.length / 5;
-        const oran = { hafif: 0.35, dengeli: 0.7, yuksek: 1 }[this.seviye];
-        // Uzamsal öbekler: kamera arkasındaki çim çizilmez
-        const ob = new Map<string, number[]>();
-        for (let i = 0; i < n; i++) if ((i * 0.618) % 1 < oran) ((k) => (ob.get(k) ?? ob.set(k, []).get(k)!).push(i))(`${Math.floor(f[i * 5]! / 24)},${Math.floor(f[i * 5 + 2]! / 24)}`);
-        const TON = ['#5f6a3a', '#7f7c4c', '#94865a', '#4f5d30'].map((c) => new T.Color(c));
-        for (const L of ob.values()) {
-          const im = new T.InstancedMesh(g, m, L.length);
-          const q = new T.Matrix4();
-          const c = new T.Color();
-          L.forEach((i, k) => {
-            const s = f[i * 5 + 3]!;
-            q.makeRotationY((i * 2.4) % 6.28)
-              .scale(new T.Vector3(s, s * (0.8 + ((i * 0.37) % 1) * 0.5), s))
-              .setPosition(f[i * 5]!, f[i * 5 + 1]!, f[i * 5 + 2]!);
-            im.setMatrixAt(k, q);
-            im.setColorAt(k, c.copy(TON[Math.floor(f[i * 5 + 4]!) % 4]!).multiplyScalar(0.8 + 0.4 * ((i * 0.71) % 1)));
-          });
-          im.computeBoundingSphere();
-          im.name = 'cim';
-          this.ekleSabit(im);
-          im.userData.golgeAtar = false;
-          yield;
-        }
-        this.at.push(
-          () => g.dispose(),
-          () => m.dispose(),
-        );
-      }.call(this),
+      zeminAgi(this.zeminH, z.uv, m, (o, g) => {
+        this.ekleSabit(o);
+        o.userData.tepe = false;
+        this.at.push(() => g.dispose());
+      }),
     );
   }
 
@@ -599,6 +623,10 @@ export class SahneOrnek {
     this.ozel?.an?.(an);
   }
   private tmp = new T.Vector3();
+  /** Kameranın izleyebileceği araç (`Plan.izle`). */
+  izlenen(ad: string) {
+    return this.ozel?.izlenen?.(ad) ?? null;
+  }
   private hareketliKare(dt: number) {
     for (const L of this.hareketli.values())
       for (const h of L) {
@@ -655,7 +683,12 @@ export class SahneOrnek {
     this.ozel?.kare?.(dt, this.t);
     this.kisi?.kare(dt, this.t, kam, olcum);
     this.hava?.kare(dt, this.t, kam);
+    this.koru?.kare(kam);
     this.deniz?.kare(kam);
+    this.gok?.kare(this.t);
+    this.yerSec(kam.position.x, kam.position.z);
+    this.yer?.kaya?.kare(kam.position);
+    this.yer?.ot?.kare(kam);
     const L = this.gunes;
     if (L.castShadow) {
       // Kişilerin gölgesi: kameranın önündeki alanı izler, doku noktasına oturtulur
@@ -680,11 +713,20 @@ export class SahneOrnek {
   }
   birak() {
     this.biten = true;
+    this.hacim = null;
     this.ozel?.birak?.();
     for (const f of this.at.reverse()) f();
     this.at = [];
     this.golgeRt?.depthTexture?.dispose();
     this.golgeRt?.dispose();
+    for (const q of this.yerler) {
+      q.tepe?.dispose();
+      q.isik?.dispose();
+      q.kaya?.ag.dispose();
+      q.kaya?.mat.dispose();
+    }
+    this.yerler = [];
+    this.yer = null;
     this.kok.traverse((x) => {
       const m = x as T.InstancedMesh;
       if (m.isInstancedMesh) m.dispose();

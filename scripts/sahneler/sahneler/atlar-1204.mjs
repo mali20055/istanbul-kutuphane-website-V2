@@ -1,9 +1,11 @@
 // Hipodrom'un atları indiriliyor, 1204. Düzen ortak-hipodrom'dan: +Z carceres, −Z sphendone; kamera pistte, carceres'e bakar.
 // İnen atı, askıyı, halatları ve bocurgatı components/tarih/sahne/ozel/atlar-1204.ts yürütür. Tasmalar atlara sonradan takıldığı için burada yok.
 import { dizi, fbm, rastgele, yumusak, serp } from '../ortak.mjs';
-import { hipodrom } from './ortak-hipodrom.mjs';
+import { arazi, cevre, DENIZ, disZemin, hipodrom } from './ortak-hipodrom.mjs';
 import { KISI } from '../modeller/hacli-1204/figur.mjs';
 const f = rastgele(12041), A = '#atlar-1204/', D = '#dikilitas/';
+// 1203–1204 yangınlarından sonra seyrek mahalle; Ayasofya ile önündeki meydan açık
+const CEVRE = cevre({ tohum: 8, dolu: 0.66, agacSayi: 140, bos: (x, z) => Math.hypot((x + 110) / 98, (z - 484) / 92) < 1 || (x > -95 && x < 10 && z > 207 && z < 400) });
 const H = hipodrom({ odak: [0, 194], dikilitas: true, orme: true, porphyrios: true });
 const MIL = [12, 199.5], sov = [KISI('sovalye-beyaz'), KISI('sovalye-mavi'), KISI('sovalye-kirmizi'), KISI('zirhli')], isci = ['3-denizci-hamal', KISI('cavus'), '3-zanaatkar-dukkanci'];
 const K = {
@@ -15,9 +17,11 @@ const K = {
 export default {
   id: 'atlar-1204', ad: 'Hipodrom’un atları', tarih: '1204', odak: [0, 199], yaricap: 40, yakinMenzil: 90, ortaMenzil: 230,
   gok: { hdr: 'ogleden', gunes: { az: 38, yuk: 34, guc: 8.0, renk: '#ffdfb4' }, siddet: 0.95, sis: { renk: '#cfc8bb', uzak: 1500, tavan: 130 }, pozlama: 0.58 },
-  zemin: { kare: [-44, 128, 44, 208], adim: 1, uzak: 200, buyume: 1.3, h: (x, z) => 0.08 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak', 'moloz', 'ot'], olcek: [3, 3.4, 2.6, 3],
-    agirlik: (x, z) => { const is = 1 - yumusak(Math.hypot(x / 1.7, z - 200), 7, 15), ot = yumusak(Math.abs(x), 24, 36) + 0.4 * yumusak(170 - z, 0, 30); return [0.9 - 0.4 * is, 0.25 + 0.8 * is * (0.4 + fbm(x / 3, z / 3, 3, 6)), 0.45 * yumusak(fbm(x / 2.2, z / 2.2, 3, 9), 0.52, 0.7), 1.3 * ot * yumusak(fbm(x / 4, z / 4, 3, 4), 0.48, 0.62)]; } },
-  yapilar: () => [...H.yapilar,
+  deniz: DENIZ,
+  zemin: { kare: [-44, 128, 44, 208], adim: 1, uzak: 900, buyume: 1.13, h: (x, z) => arazi(x, z) + 0.08 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak', 'moloz', 'ot'], olcek: [3, 3.4, 2.6, 3],
+    agirlik: disZemin((x, z) => { const is = 1 - yumusak(Math.hypot(x / 1.7, z - 200), 7, 15), ot = yumusak(Math.abs(x), 24, 36) + 0.4 * yumusak(170 - z, 0, 30); return [0.9 - 0.4 * is, 0.25 + 0.8 * is * (0.4 + fbm(x / 3, z / 3, 3, 6)), 0.45 * yumusak(fbm(x / 2.2, z / 2.2, 3, 9), 0.52, 0.7), 1.3 * ot * yumusak(fbm(x / 4, z / 4, 3, 4), 0.48, 0.62)]; }, [0.3, 1, 0.25, 0.7]) },
+  agac: () => CEVRE.agac,
+  yapilar: () => [...H.yapilar, ...CEVRE.evler,
     { m: A + 'seki', x: 0, y: 0, z: 211.5, r: 180, lod: 'yakin' }, { m: A + 'vinc', x: 0, y: 0, z: 211.5, r: 180, lod: 'yakin', gecilir: true },
     { m: '3/ayasofya', x: -110, y: 0, z: 484, r: 0, lod: 'uzak' },
   ],
@@ -75,6 +79,6 @@ export default {
   cekim: { atlar: { yol: [{ p: [9.4, 3.0, 176], b: [0.9, 9.2, 206], a: 47 }, { p: [4.2, 3.0, 187.4], b: [0.5, 4.5, 204.1], a: 42 }, { p: [-1.6, 3.2, 187.2], b: [-0.3, 4.4, 204.1], a: 42 }], sure: 44, gelis: 7, dar: [{ p: [5.6, 2.8, 181], b: [0, 8.2, 204.5], a: 58 }, { p: [3.4, 2.9, 187], b: [0, 5.6, 204.1], a: 56 }] } },
   ses: { kalabalik: 0.4, cekic: 0.35, ruzgar: 0.35, ates: 0.12, at: 0.1 },
   belge: { ozet: 'Atların yağmada Hipodrom’dan alınıp Venedik’e götürüldüğü genel olarak kabul edilir; yağmayı yaşayan Clari ile Villehardouin bundan söz etmez, sökülüşleri de anlatılmaz. Sahnedeki vinç, askı ve kızak dönemin tekniğine uygun bir varsayımdır.', duzey: 'tahmin', kaynaklar: [K.wiki, K.penelope, K.niketas, K.clari, K.bassett],
-    temsili: ['Atların carceres üstündeki seki ve kaideleri', 'Vinç, bocurgat, askı ve kızaklar; atların nasıl indirildiği', 'Ganimetin Hipodrom’da sayılması ve yığınlardaki eşya', 'At heykelleri bir at modelinden türetildi; duruşları San Marco atlarına benzetildi', 'Hipodrom’un 1204’teki yıpranma düzeyi'] },
+    temsili: ['Hipodrom’un dışındaki sokaklar ve evler; Ayasofya gerçekte daha yakındaydı', 'Atların carceres üstündeki seki ve kaideleri', 'Vinç, bocurgat, askı ve kızaklar; atların nasıl indirildiği', 'Ganimetin Hipodrom’da sayılması ve yığınlardaki eşya', 'At heykelleri bir at modelinden türetildi; duruşları San Marco atlarına benzetildi', 'Hipodrom’un 1204’teki yıpranma düzeyi'] },
   ozel: 'atlar-1204',
 };

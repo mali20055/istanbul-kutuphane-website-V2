@@ -10,13 +10,13 @@ interface Satir {
   beat: string;
   bolum: string;
 }
-/** Her sahnenin belgeseldeki ilk anı. */
+/** Her sahnenin belgeseldeki ilk anı; seçince girişin durduğu bölüm sonuna gidilir. */
 const LISTE: Satir[] = (() => {
   const L: Satir[] = [];
   for (const c of CHAPTERS)
     for (const b of c.beats) {
       const s = b.stage;
-      if (s.k === 'sahne' && SAHNELER[s.id] && !L.some((x) => x.id === s.id)) L.push({ id: s.id, an: s.an, beat: b.id, bolum: c.num });
+      if (s.k === 'sahne' && SAHNELER[s.id] && !L.some((x) => x.id === s.id)) L.push({ id: s.id, an: s.an, beat: `sahneler-${c.id}`, bolum: c.num });
     }
   return L;
 })();

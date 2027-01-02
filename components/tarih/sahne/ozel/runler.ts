@@ -2,6 +2,8 @@
 // İki figürün duruşu her karede burada hesaplanır (gövde, baş ve kollar; eller hedefe yetişir) ve kendi hareket dokularına yazılır.
 import * as T from 'three';
 import { BONES, poz } from '../pozlar';
+import { satirYaz, elKoy, type TurK } from '../kopru';
+import { NO } from '../insan';
 import type { GrupDenetim } from '../kalabalik';
 import type { Rig, V3 } from '../tipler';
 import type { OzelKur } from './index';
@@ -66,6 +68,7 @@ const SAP_Y = 0.04;
 const TUTUS = 0.158; // bıçağın ucundan yumruğun ortasına
 /** Açık duran sağ elin parmaklarını sapın çevresine kapatır, başparmağı üstlerine getirir. Ağ bu kişiye özel kopyalanır. */
 const yumruk = (t: Tur) => {
+  if ((t as unknown as TurK).k2) return;
   const r = t.kay.rig;
   const a = r.kol[0];
   if (!a) return;
@@ -143,11 +146,13 @@ class Oyuncu {
   constructor(
     public q: Kisi,
     public t: Tur,
+    sag: 'kavra' | 'duz',
   ) {
     const r = t.kay.rig;
     this.ileri.makeRotationY(((r.yon || 0) * Math.PI) / 180).premultiply(tut.makeScale(r.H, r.H, r.H)).premultiply(tut.makeTranslation(...r.o));
     this.geri.copy(this.ileri).invert();
     q.olcek = 1;
+    elKoy(q as never, sag, 'duz');
     q.kar = 1;
     q.karHiz = 0;
     t.bir.uBakar!.value = 0;
@@ -228,10 +233,10 @@ class Oyuncu {
   /** Sapı elde duran nesneyi (ucu sıfırda, sapı +y) yumruğa oturtur */
   tasi(o: T.Object3D) {
     const { q } = this;
-    const e = this.eksen;
+    const e = this.yeni?.e ?? this.eksen;
     const c = Math.cos(q.r);
     const n = Math.sin(q.r);
-    const p = this.tutus.applyMatrix4(this.ileri).addScaledVector(e, -TUTUS);
+    const p = (this.yeni?.o ?? this.tutus.applyMatrix4(this.ileri)).addScaledVector(e, -TUTUS);
     o.position.set(q.x + p.x * c + p.z * n, q.y + p.y, q.z - p.x * n + p.z * c);
     o.quaternion.setFromUnitVectors(va.set(0, 1, 0), vb.set(e.x * c + e.z * n, e.y, -e.x * n + e.z * c));
   }
@@ -243,17 +248,38 @@ class Oyuncu {
     eklem(B[2]!, B[1]!, r.bas, d.bas[0], d.bas[1], d.bas[2]);
     for (const k of [0, 1] as const) this.kol(k, this.iceri(this.H.copy(d.el[k])), d.dirsek[k], d.burgu[k]);
     if (d.sap && r.kol[0]) this.kavra(d.sap, d.dirsek[0], d.burgu[0]);
-    const veri = this.t.doku.image.data as unknown as Uint16Array;
     const bas = this.t.klipler.get('tut')!.bas;
-    for (let b = 0; b < BONES; b++) {
-      const e = this.m.copy(this.ileri).multiply(B[b]!).multiply(this.geri).elements;
-      for (let s = 0; s < 2; s++) {
-        const o = ((bas + s) * BONES + b) * 12;
-        for (let k = 0; k < 3; k++) for (let c = 0; c < 4; c++) veri[o + k * 4 + c] = T.DataUtils.toHalfFloat(e[c * 4 + k]!);
-      }
-    }
-    this.t.doku.needsUpdate = true;
+    satirYaz(this.t as unknown as TurK, bas, B);
+    satirYaz(this.t as unknown as TurK, bas + 1, B);
+    if (d.sap) this.yeniKavra(d.sap, bas);
   }
+  /** Yeni insanın avucu başka yerdedir: sap onun avcundan geçsin, ucu yine çizgide kalsın diye kolu kendi iskeletinde yeniden kurulur. */
+  private yeniKavra(s: { uc: T.Vector3; yon: T.Vector3 }, bas: number) {
+    const { k2: K, tablo } = this.t as unknown as TurK;
+    if (!K || !tablo) return;
+    const { q } = this;
+    const g = K.tutus[0]!;
+    const el = NO.hand_r!;
+    const ters = Q.setFromAxisAngle(va.set(0, 1, 0), -q.r).clone();
+    const uc = s.uc.clone().sub(va.set(q.x, q.y, q.z)).applyQuaternion(ters).divideScalar(q.olcek);
+    const yon = s.yon.clone().applyQuaternion(ters);
+    // Avuç aşağı ve içe, parmaklar ileri: kalem gibi değil, kama gibi tutar
+    const ileri = new T.Vector3(0.62, -0.5, 0.6);
+    ileri.addScaledVector(yon, -ileri.dot(yon)).normalize();
+    const cer = (a: T.Vector3, b: T.Vector3) => {
+      const y = b.clone().addScaledVector(a, -b.dot(a)).normalize();
+      return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(a, y, a.clone().cross(y)));
+    };
+    const D = cer(yon, ileri).multiply(cer(g.sap, g.ileri).invert());
+    const avuc = uc.clone().addScaledVector(yon, TUTUS / q.olcek);
+    const bilek = avuc.clone().sub(g.o.clone().sub(K.J[el]!).applyQuaternion(D));
+    K.kol(0, bilek, D, new T.Vector3(-1, -0.35, -0.2));
+    for (const k of [0, 1]) K.yaz(tablo, bas + k);
+    // Kol yetişmediyse sap yine elde kalır
+    avuc.copy(g.o).sub(K.J[el]!).applyQuaternion(D).add(K.p[el]!);
+    this.yeni = { o: avuc.multiplyScalar(q.olcek), e: yon.clone() };
+  }
+  private yeni: { o: T.Vector3; e: T.Vector3 } | null = null;
 }
 
 const kur: OzelKur = (s) => {
@@ -318,7 +344,7 @@ const kur: OzelKur = (s) => {
         const t = q && turler[q.kaynak];
         if (!q || !t || !t.klipler.has('tut')) return null;
         q.y = GALERI;
-        return new Oyuncu(q, t);
+        return new Oyuncu(q, t, ad === 'halfdan' ? 'kavra' : 'duz');
       };
       halfdan = al('halfdan');
       arkadas = al('arkadas');

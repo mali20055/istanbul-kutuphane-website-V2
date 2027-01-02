@@ -136,6 +136,8 @@ export class GravurMotor {
     uGun: { value: new T.Vector3(-0.62, 0.5, -0.6).normalize() },
     uHalka: { value: new T.Vector4() },
   };
+  private uBulut = { uK: { value: 0 }, uEn: { value: 1 }, uSiddet: { value: 1 } };
+  private bulut: T.Mesh | null = null;
   private uEkran = { value: new T.Vector2(1, 1) };
   private olcu: Olcu = { vw: 1, vh: 1, safe: { x: 0, y: 0, w: 1, h: 1 } };
   private plan: Plan | null = null;
@@ -727,9 +729,32 @@ export class GravurMotor {
       g.o.position.set(p.x, 1 + Math.sin(t * 1.3 + g.f * 40) * 2, p.z);
       g.o.rotation.set(Math.sin(t * 0.9 + g.f * 9) * 0.05, Math.atan2(-d.z, d.x), 0);
     }
+    this.bulutKare();
     this.r.render(this.sahne, this.kam);
     this.kirli = false;
     this.onKare?.();
+  }
+  /** Açılışta kamera buluttan iner: bulut önce ekranı kapar, sonra ortadan dışa açılır. */
+  private bulutKare() {
+    const b = this.plan?.bulut;
+    const t = this.saat;
+    const var_ = !!b && !this.azalt && this.gecen > 0 && t < b[2];
+    if (!var_) {
+      if (this.bulut) this.bulut.visible = false;
+      return;
+    }
+    if (!this.bulut) {
+      const g = new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+      const m = new T.ShaderMaterial({ uniforms: { ...this.uBulut, uT: this.U.uT }, vertexShader: G.BULUT_V, fragmentShader: G.BULUT_F, transparent: true, premultipliedAlpha: true, depthTest: false, depthWrite: false });
+      this.bulut = new T.Mesh(g, m);
+      this.bulut.frustumCulled = false;
+      this.bulut.renderOrder = 1000;
+      this.sahne.add(this.bulut);
+    }
+    this.bulut.visible = true;
+    this.uBulut.uEn.value = this.olcu.vw / this.olcu.vh;
+    this.uBulut.uSiddet.value = ks(0, b[0], t);
+    this.uBulut.uK.value = t < b[1] ? 0 : Math.min(1, (t - b[1]) / (b[2] - b[1]));
   }
   private v = new T.Vector3();
   /** Dünyadaki noktanın ekrandaki yeri (CSS pikseli); arkadaysa null. */

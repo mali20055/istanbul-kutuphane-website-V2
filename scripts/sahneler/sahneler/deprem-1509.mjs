@@ -88,7 +88,7 @@ export default {
     { baslik: 'Çatlayan surlar', metin: 'Surların kırk dokuz burcu yıkıldı ya da hasar gördü. Hangi burcun nasıl kırıldığı bilinmiyor.', yer: [-11, 5, -20], duzey: 'tahmin', kaynak: [K.afyoncu, K.ambraseys], menzil: 40 },
     { baslik: 'On binlerce işçi', metin: 'Onarım için Anadolu’dan ve Rumeli’den ustalar, taşçılar, marangozlar getirildi, her haneden 22 akçe toplandı. Şehir surlarının onarımı 29 Mart 1510’da başladı, 1 Haziran’da bitti.', yer: [8.4, 2.4, 9.6], duzey: 'belgeli', kaynak: [K.sawai, K.afyoncu], menzil: 18 },
   ],
-  gez: { baslangic: [4.4, 17.5, 176], alan: [-17, -9, 18, 24], adim: 0.25 },
+  gez: { baslangic: [4.4, 17.5, 176], alan: [-28, -14, 29, 33], adim: 0.25 },
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.8 },
   cekim: { 'deprem-1509': {
     yol: [{ p: [-4, 13, 30], b: [4, 2, -8], a: 42 }, { p: [1.6, 2.5, 18.6], b: [5.4, 3.7, -6], a: 43 }, { p: [0.0, 2.3, 17.0], b: [5.4, 3.7, -6], a: 43 }], sure: 40, gelis: 6,

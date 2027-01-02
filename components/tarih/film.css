@@ -356,10 +356,10 @@
 /* Telefonda canlı sahne önce görünür: metin görüntünün alt kenarından başlar, okurken üstüne kayar */
 @media (max-width: 1023.98px) and (orientation: portrait) {
   .film-sec[data-sahne] { padding-top: calc(var(--f-top) + 44svh); }
-  /* Giriş düğmesi metnin üstünde: altta kalınca oynatma çubuğu örtüyordu */
-  .film-sec[data-sahne] .film-card { display: flex; flex-direction: column; }
-  .film-sec[data-sahne] .film-card > :first-child { order: -2; }
-  .film-sec[data-sahne] .sahne-giris { order: -1; margin: 0 0 16px; }
+}
+/* Yatay tutulan telefon ve küçük tablette metin solda dar bir sütun olur, sahne sağda açık kalır */
+@media (min-width: 640px) and (max-width: 1023.98px) and (orientation: landscape) {
+  .film-sec[data-sahne] .film-card { width: 46vw; }
 }
 /* Etkin olmayan perde soluk durur; etkin olan yükselerek aydınlanır. Yalnız opacity ve transform (K-39): bulanıklık
    filtresi geçiş sonunda yazıyı yeniden boyatıyor, harfler "kasarak" netleşiyordu. */
@@ -1036,6 +1036,12 @@
 .sahne-kare[data-gor] { visibility: visible; transition: opacity 0.8s var(--ease-silk); }
 .sahne-kare[data-on] { opacity: 1; }
 .sahne-kare img { width: 100%; height: 100%; object-fit: cover; }
+/* Sahne hazırlanırken kapak karesi durağan kalmaz: ağır ağır yaklaşır (canlı sahne gelince altında kalır) */
+.sahne-kare { overflow: hidden; }
+.sahne-kare[data-gor] img { animation: sahne-yaklas 40s cubic-bezier(0.2, 0.5, 0.5, 1) both; }
+@keyframes sahne-yaklas { to { transform: scale(1.1); } }
+.film-reduced .sahne-kare[data-gor] img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sahne-kare[data-gor] img { animation: none; } }
 .sahne-kok[data-olmaz] .sahne-tuval { visibility: hidden; }
 .film-reduced .sahne-kare[data-gor] { transition-duration: 0.2s; }
 
@@ -1044,12 +1050,19 @@
 .film-eser img { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--f-gold) 45%, transparent); }
 .film-eser figcaption { font: 400 14px/1.45 var(--font-sans); color: var(--f-ink-2); text-wrap: pretty; }
 .film-eser figcaption span { display: block; margin-top: 2px; font-size: 13px; opacity: 0.85; }
-.sahne-giris { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
-.sahne-gir {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px 0 16px; border-radius: 999px;
-  border: 1px solid var(--f-gold); color: var(--f-gold-bright); font: 600 15px/1 var(--font-sans); transition: background 0.15s, color 0.15s;
-}
-@media (hover: hover) { .sahne-gir:hover { background: var(--f-gold); color: #1a1006; } }
+.film-sahneler h3 { margin-top: 8px; font: 500 clamp(24px, 2.4vw, 32px)/1.15 var(--font-serif); color: var(--f-ink); }
+.film-sahneler ul { margin-top: 18px; border-top: 1px solid var(--f-line); }
+.film-sahneler li { padding: 14px 0; border-bottom: 1px solid var(--f-line); }
+.sahne-yer { display: flex; width: 100%; align-items: center; gap: 16px; text-align: left; color: var(--f-ink); }
+.sahne-yer img { flex: none; width: clamp(104px, 11vw, 144px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: rgb(243 232 210 / 0.08); }
+.sahne-yer b { display: block; font: 500 18px/1.3 var(--font-serif); }
+.sahne-yer small { display: block; margin-top: 3px; font: 400 13px/1.4 var(--font-sans); color: var(--f-muted); }
+.sahne-yer em { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font: 500 14px/1.3 var(--font-sans); color: var(--f-gold-bright); }
+@media (hover: hover) { .sahne-yer:hover b { color: var(--f-gold-bright); } .sahne-yer:hover em { text-decoration: underline; text-underline-offset: 4px; } }
+.sahne-bas { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0 0 calc(clamp(104px, 11vw, 144px) + 16px); }
+.sahne-bas button { min-height: 44px; font: 400 14px/1.3 var(--font-sans); color: var(--f-ink-2); text-decoration: underline; text-decoration-color: var(--f-line); text-underline-offset: 5px; }
+@media (hover: hover) { .sahne-bas button:hover { color: var(--f-gold-bright); text-decoration-color: currentColor; } }
+.sahne-not .gezi-duzey { display: flex; margin-bottom: 4px; }
 .sahne-not { margin-top: 12px; font: 400 13px/1.55 var(--font-sans); color: var(--f-ink-2); }
 .gezi-duzey { display: inline-flex; align-items: center; gap: 7px; font: 500 13px/1.3 var(--font-sans); color: var(--f-ink-2); }
 .gezi-duzey::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--f-gold); }
@@ -1077,6 +1090,8 @@
 @media (hover: hover) { .gezi-dugme:hover { border-color: var(--f-gold); color: var(--f-gold-bright); } }
 .gezi-cik { position: absolute; right: calc(16px + env(safe-area-inset-right)); top: calc(16px + env(safe-area-inset-top)); }
 .gezi-arac { position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+.gezi-dugme:disabled, .gezi-dugme[aria-disabled] { opacity: 0.55; }
+.gezi-tek { width: 48px; padding: 0; touch-action: none; }
 .gezi-ust { position: absolute; left: calc(20px + env(safe-area-inset-left)); top: calc(18px + env(safe-area-inset-top)); max-width: min(56vw, 480px); pointer-events: none; text-shadow: 0 1px 12px rgb(0 0 0 / 0.75), 0 0 2px rgb(0 0 0 / 0.6); }
 .gezi-ust h2 { margin: 4px 0 6px; font: 500 clamp(20px, 2.4vw, 30px)/1.15 var(--font-serif); }
 .gezi-ust .film-eyebrow, .gezi-ust .gezi-duzey { color: var(--f-ink); }
@@ -1102,8 +1117,11 @@
 .gezi-ipucu[data-gor] { opacity: 1; }
 @media (max-width: 639px) {
   .gezi-cik span, .gezi-arac .gezi-dugme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .gezi-ipucu { bottom: calc(164px + env(safe-area-inset-bottom)); }
+  .gezi-ipucu { bottom: calc(196px + env(safe-area-inset-bottom)); }
   .gezi-nokta span { display: none; }
+  /* Uçarken yüksel ve alçal, yön dairesinin üstüne binmesin: sağ kenarda üst üste durur */
+  .gezi-tek { position: absolute; right: 0; bottom: 112px; }
+  .gezi-tek + .gezi-tek { bottom: 56px; }
 }
 .gezi-kutu button:focus-visible, .gezi-kutu a:focus-visible { outline: 2px solid var(--f-gold-bright); outline-offset: 2px; }
 

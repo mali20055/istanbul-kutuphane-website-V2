@@ -3,7 +3,9 @@
 import * as T from 'three';
 import type { OzelKur } from './index';
 import type { Yap } from '../tipler';
-import { SIS, bagla } from '../isik';
+import { bagla } from '../isik';
+import { Patlama } from '../puf';
+export { pufUret as hazir } from '../puf';
 
 /** Olayların saniyesi (anın başından) */
 const ATIS: readonly [number, number][] = [
@@ -57,7 +59,6 @@ const kur: OzelKur = (s) => {
     const x = k.kok.position.x;
     return { o: k.kok, sag, x, y: k.kok.position.y, z: k.kok.position.z, m: sag ? 2.24 - x : x + 2.24 };
   });
-  const alev = s.hava?.bul('alev') ?? [];
   const yangin2 = s.hava?.bul('yangin2') ?? [];
   const G = (ad: string) => s.kisi?.gruplar.get(ad);
   const akan = ['hucumSol', 'hucumSolA', 'hucumSag', 'hucumOrta'].map(G);
@@ -71,75 +72,41 @@ const kur: OzelKur = (s) => {
 
   // Kapalı kanat kendi gölgesine düşmez; sekiz parçanın ikinci çizimi boşa gitmesin
   kanat.forEach((k) => k.kok.traverse((o) => (o.castShadow = false)));
-  // Alev levhasının alt kenarında pow() eksi değer alıp ince parlak çizgi bırakıyor: bu sahnenin alevlerinde dikey ölçüyü kıstır
-  for (const o of s.hava?.ogeler ?? []) {
-    const m = (o.kok as T.Mesh).material as T.ShaderMaterial | undefined;
-    if (m?.uniforms?.isi && m.uniforms.kat) {
-      m.fragmentShader = m.fragmentShader.replace('float y=q.y*.5+.5;', 'float y=clamp(q.y*.5+.5,.004,1.);');
-      m.needsUpdate = true;
-    }
-  }
-
-  // ---- patlama bulutu: her parçacık kendi doğuş anını taşır; yeri gölgelendiricide zamandan çıkar
-  const g = new T.InstancedBufferGeometry();
-  g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3));
-  g.setIndex([0, 1, 2, 0, 2, 3]);
-  g.instanceCount = N;
-  const ek = (ad: string, w: number) => {
-    const a = new T.InstancedBufferAttribute(new Float32Array(N * w), w);
-    a.setUsage(T.DynamicDrawUsage);
-    g.setAttribute(ad, a);
-    return a;
-  };
-  const aYer = ek('yer', 3);
-  const aHiz = ek('hiz', 3);
-  const aPar = ek('par', 4); // doğuş, ömür, ilk boy, son boy
-  const aRk = ek('rk', 4); // renk (0 barut dumanı … 1 taş tozu), kor, tohum, yoğunluk
-  const mat = new T.ShaderMaterial({
-    uniforms: { ...s.u, isk: { value: s.gunes.color.clone().multiplyScalar(s.gunes.intensity * 0.15) }, ort: { value: new T.Color('#a9b4c4').multiplyScalar(1.0) } },
+  // ---- patlama bulutu ve namlu alevi
+  const bulut = new Patlama(s.r, s.u, { n: N, ruzgar: [-0.62, 0.34, 0.2], ivme: [-0.05, 0, 0.02], isk: s.gunes.color.clone().multiplyScalar(s.gunes.intensity * 0.15), ort: new T.Color('#a9b4c4'), barut: '#dcd9d4', toz: '#ccbfaa', taban: 0.12 });
+  s.kok.add(bulut.kok);
+  temiz.push(() => bulut.birak());
+  // ---- yanan pencerelerin kömürleşmiş içi ve üstündeki is izi: duvarı yalayan alevin boyadığı, yukarı doğru açılıp solan leke
+  const pen = s.v.hava.find((o) => o.tur === 'ates' && o.boy === 1.9)?.yerler ?? [];
+  const isG = new T.PlaneGeometry(2, 4).translate(0, 1.9, 0);
+  const isM = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    side: T.DoubleSide,
-    vertexShader: `attribute vec3 yer,hiz;attribute vec4 par,rk;uniform float uZaman;varying vec2 q;varying float yas;varying vec3 vY;varying vec4 vR;
-void main(){float t=uZaman-par.x;yas=t/par.y;vR=rk;q=position.xy;if(t<0.||yas>=1.){gl_Position=vec4(0.,0.,-9.,1.);return;}
- float f=(1.-exp(-3.2*t))/3.2;vec3 p=yer+hiz*f+vec3(-.62,.34,.2)*t*(.6+.6*rk.z)+vec3(-.05,0.,.02)*t*t;p.y=max(p.y,.12);float b=par.z+(par.w-par.z)*(1.-exp(-1.7*t));
- float a=rk.z*6.28+t*(rk.z-.5)*.9;vY=p;vec4 v=viewMatrix*vec4(p,1.);v.xy+=mat2(cos(a),sin(a),-sin(a),cos(a))*position.xy*b;gl_Position=projectionMatrix*v;}`,
-    fragmentShader: `varying vec2 q;varying float yas;varying vec3 vY;varying vec4 vR;uniform vec3 isk,ort;${SIS}
-float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+1.),f.x),f.y);}
-void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k*1.3+yas*.8)*.5+gr(k*2.9-yas)*.3+gr(k*6.1)*.2;float a=smoothstep(.1,.85,(1.-r)*1.2-.45+n*.95-.22);
- a*=smoothstep(0.,.03,yas)*pow(1.-yas,1.25)*vR.w;if(a<.004)discard;vec3 c=mix(vec3(.72,.70,.66),vec3(.60,.52,.40),vR.x);float us=.62+.5*n-.25*q.y*-1.*.4;c*=ort*(.5+.5*n)+isk*us;
- c+=vec3(7.,2.7,.7)*vR.y*exp(-yas*26.)*(1.-r);gl_FragColor=vec4(sisle(c,vY),a);
-#include <tonemapping_fragment>
-#include <colorspace_fragment>
-}`,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+    vertexShader: 'varying vec2 v;varying vec3 y;void main(){v=uv;vec4 p=instanceMatrix*vec4(position,1.);y=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
+    fragmentShader: `varying vec2 v;varying vec3 y;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=p-i;f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+void main(){vec2 p=vec2(y.x+y.z,y.y);float g=n(p*vec2(3.1,1.3))*.6+n(p*vec2(7.7,3.)+4.)*.4,x=abs(v.x-.5)*2.,q=(v.y*4.-1.25)/2.65,e=x/mix(.55,1.,sqrt(max(q,0.)))+(g-.5)*.55;
+  float a=max(smoothstep(1.,.3,e)*smoothstep(1.,.2,q+(g-.5)*.5)*smoothstep(-.02,.06,q),smoothstep(.54,.44,x)*smoothstep(.0,.04,v.y)*smoothstep(.45,.40,v.y)*(.7+.5*g))*.95;gl_FragColor=vec4(vec3(.010,.008,.007),a);}`,
   });
-  const bulut = new T.Mesh(g, mat);
-  bulut.frustumCulled = false;
-  bulut.renderOrder = 11;
-  s.kok.add(bulut);
+  const isI = new T.InstancedMesh(isG, isM, pen.length);
+  const isQ = new T.Matrix4();
+  // Ön cephe z −7,1'de, yan cephe x 14,05'te
+  pen.forEach((p, i) => isI.setMatrixAt(i, p[2] > -7 ? isQ.makeTranslation(p[0], p[1], -7.02) : isQ.makeRotationY(-Math.PI / 2).setPosition(13.97, p[1], p[2])));
+  isI.frustumCulled = false;
+  isI.renderOrder = 2;
+  s.kok.add(isI);
   temiz.push(
-    () => g.dispose(),
-    () => mat.dispose(),
+    () => isG.dispose(),
+    () => isM.dispose(),
+    () => isI.dispose(),
   );
-  let uc = 0;
   let to = 7;
   const r = () => {
     to = (to * 16807) % 2147483647;
     return to / 2147483647;
-  };
-  /** n parçacık: yer çevresinde, yöne doğru hızla, süre ve boyla. */
-  const pat = (t: number, n: number, x: number, y: number, z: number, sac: number, hx: number, hy: number, hz: number, dag: number, omur: number, b0: number, b1: number, renk: number, kor: number, yog: number) => {
-    for (let k = 0; k < n; k++) {
-      const i = uc;
-      uc = (uc + 1) % N;
-      aYer.setXYZ(i, x + (r() - 0.5) * sac, y + (r() - 0.5) * sac, z + (r() - 0.5) * sac * 0.6);
-      const u = 0.25 + 0.75 * r();
-      aHiz.setXYZ(i, hx * u + (r() - 0.5) * dag, hy * u + (r() - 0.35) * dag, hz * u + (r() - 0.5) * dag);
-      aPar.setXYZW(i, t + r() * 0.06, omur * (0.65 + 0.5 * r()), b0 * (0.7 + 0.6 * r()), b1 * (0.65 + 0.7 * r()));
-      aRk.setXYZW(i, renk, kor, r(), yog * (0.75 + 0.4 * r()));
-    }
-    aYer.needsUpdate = aHiz.needsUpdate = aPar.needsUpdate = aRk.needsUpdate = true;
   };
 
   // ---- kıymık ve taş parçaları: doğuş anından atış denklemiyle uçar, yerde kalır
@@ -221,7 +188,6 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
   let hUcus = -1;
   let hNo = 0;
   const atisT = [-99, -99];
-  const alevT = [-99, -99];
 
   const basla = () => {
     t0 = s.t;
@@ -229,11 +195,10 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
     salvo = 0;
     hUcus = -1;
     hNo = 0;
-    atisT[0] = atisT[1] = alevT[0] = alevT[1] = -99;
+    atisT[0] = atisT[1] = -99;
     K.fill(0);
     kiyKare(s.t);
-    for (let i = 0; i < N; i++) aPar.setX(i, 1e9);
-    aPar.needsUpdate = true;
+    bulut.sustur();
     akan.forEach((g2, i) => {
       if (!g2) return;
       g2.oran = 1;
@@ -254,9 +219,9 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
     const a = topR[i]!;
     const ux = Math.sin(a);
     const uz = Math.cos(a);
-    atisT[i] = alevT[i] = s.t;
-    pat(s.t, 26, o.x + ux * 1.35, 1.08, o.z + uz * 1.35, 0.35, ux * 11, 0.9, uz * 11, 2.2, 4.6, 0.22, 1.75, 0, 1, 0.8);
-    pat(s.t, 6, o.x - ux * 0.75, 1.3, o.z - uz * 0.75, 0.15, 0, 2.6, 0, 0.8, 2.2, 0.08, 0.5, 0, 0.6, 0.6);
+    atisT[i] = s.t;
+    bulut.top(s.t, [o.x + ux * 1.25, 1.08, o.z + uz * 1.25], [ux, 0.04, uz], 0.62);
+    bulut.at(s.t, 6, [o.x - ux * 0.75, 1.3, o.z - uz * 0.75], 0.15, [0, 2.6, 0], 0.8, 2.2, 0.08, 0.5, 0, 0.6, 0.6);
     s.sarsinti = Math.max(s.sarsinti, 0.42);
     s.ses?.patla(1);
   };
@@ -317,7 +282,7 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
             const x = i ? 1.5 : -0.7;
             const y = i ? 3.6 : 2.3;
             isabet = zaman;
-            pat(zaman + 0.04, 18, x, y, 0.15, 0.5, 0, 0.5, 5, 3.2, 3.2, 0.16, 1.15, 1, 0, 0.8);
+            bulut.at(zaman + 0.04, 18, [x, y, 0.15], 0.5, [0, 0.5, 5], 3.2, 3.2, 0.16, 1.15, 1, 0, 0.8);
             kir(zaman + 0.04, i ? 14 : 12, x, y, 0.2, 0.5, 0, 1.6, 3.4, 3, i === 1);
           } else yap(dolduran[i], 'egil', 0.18, 0);
         }
@@ -325,9 +290,9 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
       if (gecti(t, 7.4)) yap(topcu[1], 'cek', 0.5, 0.4);
       if (gecti(t, 8.6)) topcu.forEach((g2) => yap(g2, 'dur', 0.4, 0.2));
       if (gecti(t, KIRIL)) {
-        pat(zaman, 44, 0, 2.2, -0.2, 3.0, 0, 1.0, 6.5, 4.2, 6.2, 0.4, 2.5, 1, 0, 0.95);
-        pat(zaman, 30, 0, 1.4, -3.4, 2.6, 0, 1.2, -7, 3.4, 7.5, 0.4, 2.7, 1, 0, 0.85);
-        pat(zaman + 0.12, 22, 0, 0.5, 1.8, 3.4, 0, 0.3, 5, 6.5, 7.5, 0.35, 2.3, 1, 0, 0.6);
+        bulut.at(zaman, 44, [0, 2.2, -0.2], 3.0, [0, 1.0, 6.5], 4.2, 6.2, 0.4, 2.5, 1, 0, 0.95);
+        bulut.at(zaman, 30, [0, 1.4, -3.4], 2.6, [0, 1.2, -7], 3.4, 7.5, 0.4, 2.7, 1, 0, 0.85);
+        bulut.at(zaman + 0.12, 22, [0, 0.5, 1.8], 3.4, [0, 0.3, 5], 6.5, 7.5, 0.35, 2.3, 1, 0, 0.6);
         kir(zaman, 34, 0, 2.4, -0.9, 3.2, 0, 2.4, -4.2, 4.4, false);
         kir(zaman, 16, 0, 2.6, -0.4, 3, 0, 2.2, 4.6, 4.6, false);
         kir(zaman, 12, 0, 4.4, 0.1, 2.6, 0, 0.8, 2.6, 3.4, true);
@@ -362,14 +327,14 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
         const g2 = u < 0 || u > 8 ? 0 : (1 - Math.exp(-u * 11)) * (1 - yum(u, 1.4, 3.2));
         q.kok.position.set(o.x - Math.sin(topR[i]!) * 0.85 * g2, o.y, o.z - Math.cos(topR[i]!) * 0.85 * g2);
         q.kok.rotation.x = u >= 0 && u < 0.5 ? -0.07 * Math.sin(Math.min(1, u / 0.3) * Math.PI) : 0;
-        alev[i]?.guc(u >= 0 && u < 0.13 ? 1 - u / 0.16 : 0);
       });
       // ---- havan
       const hs = HAVAN0 + hNo * HAVAN_ARA;
       if (t >= hs && hUcus < 0) {
         hUcus = zaman;
         hNo++;
-        pat(zaman, 16, 10.3, 1.4, 14.9, 0.3, -1.4, 7, -3.5, 1.4, 4.4, 0.2, 1.5, 0, 0.8, 0.75);
+        bulut.namlu(zaman, [10.3, 1.3, 14.9], [-0.18, 0.89, -0.42], 1.8);
+        bulut.at(zaman, 16, [10.3, 1.4, 14.9], 0.3, [-1.4, 7, -3.5], 1.4, 4.4, 0.2, 1.5, 0, 0.8, 0.75);
         yap(havanci, 'egil', 0.2, 0.1);
         s.sarsinti = Math.max(s.sarsinti, 0.22);
         s.ses?.patla(0.75);
@@ -378,7 +343,7 @@ void main(){float r=length(q);if(r>1.)discard;vec2 k=q*1.7+vR.z*37.;float n=gr(k
         const f = (zaman - hUcus) / UCUS;
         const h = HEDEF[(hNo - 1) % HEDEF.length]!;
         if (f >= 1) {
-          pat(zaman, 20, h[0], h[1], h[2], 1.6, 0, 5, 0, 5, 6, 0.5, 3.2, 0.7, 1, 0.9);
+          bulut.at(zaman, 20, [h[0], h[1], h[2]], 1.6, [0, 5, 0], 5, 6, 0.5, 3.2, 0.7, 1, 0.9);
           s.ses?.patla(0.5);
           s.sarsinti = Math.max(s.sarsinti, 0.18);
           hUcus = -1;

@@ -1,0 +1,1 @@
+{"kaynak": "2-satici-seyyar", "sinif": "erkek", "goz": 1.615, "cene": 1.5, "boyun": [0, -0.01], "merkez": [0, 0.03], "kenar": {"on": 1.66, "yan": 1.625, "arka": 1.595}, "bolge": [{"ad": "keçe başlık", "no": 1, "ornek": [[0, 1.71, "on", 0.05], [0, 1.71, "arka", 0.05]]}], "tur": "baslik", "kol": "uzun", "kenarYum": 50, "kenarEnCok": 0.012, "halkaDerin": 0.45}

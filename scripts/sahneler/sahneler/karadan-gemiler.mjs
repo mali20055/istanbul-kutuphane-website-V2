@@ -64,7 +64,7 @@ export default {
   gok: { hdr: 'safak', gunes: { az: 74, yuk: 5, guc: 0.9, renk: '#ff9f86' }, siddet: 0.34, pozlama: 1.35, titresim: 0.05, sis: { renk: '#2a2c3c', gunes: '#8a5254', uzak: 2300, tavan: 170 } },
   zemin: { kare: [-620, -26, 160, 196], adim: 2, buyume: 1.07, uzak: 3400, h, kat: ['camur', 'yamac', 'toprak', 'kiyi'], olcek: [3.6, 9, 3, 3.4],
     agirlik: (x, z, y) => { const c = x > -760 && x < 800 && z > -80 && z < 420 ? yola(x, z) : { d: 99 }, yol = yumusak(15 - c.d + 9 * (fbm(x / 7, z / 7, 3, 5) - 0.5), 0, 8), n = fbm(x / 14, z / 14, 3, 4); return [(1.25 - yol * 1.4) * (0.45 + n) * yumusak(y, 0.8, 2.4), (1 - yol) * 1.5 * yumusak(fbm(x / 34, z / 34, 3, 9), 0.4, 0.62) * yumusak(y, 1, 3), 0.18 + yol * 1.7 + 0.8 * yumusak(n, 0.6, 0.75), 2.6 * (1 - yumusak(y, 0.5, 1.6))]; } },
-  deniz: { y: 0, dalga: 0.12, yon: 215, renk: '#0a1c28', sig: '#1f4048', berrak: 0.5 },
+  deniz: { y: 0, dalga: 0.08, yon: 215, tur: 'halic', derinRenk: '#20242a' },
   yapilar: () => [
     ...dizi(YB, (i) => { const s = KIYI_D + 5 + i * 10, p = yer(s); return { m: '3/gemilerin-karadan-yurutulmesi/yol', x: p.x, y: p.y, z: p.z, r: p.r, egX: p.eg, lod: yakinS(s) ? 'yakin' : 'orta', modul: !yakinS(s) || undefined }; }).map((q) => ({ ...q, modul: q.lod === 'orta' })),
     { ...AN.find((a) => /galata-kulesi/.test(a.m)), m: '3/galata-kulesi', lod: 'orta' },

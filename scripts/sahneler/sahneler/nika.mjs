@@ -1,13 +1,15 @@
 // Nika Ayaklanması, 18 Ocak 532. Hipodrom'un doğu pistinde Maviler ve Yeşiller locaya karşı bağırır; kuzeyde (kareye göre arkada) eski Ayasofya yanar.
 // Olay ozel/nika.ts'te: locadaki Justinianus çekilir, Belisarius'un askerleri tribünden, Mundus'unkiler Nekra kapısından iner, kalkan hattı kalabalığı geri iter.
 import { fbm, rastgele, yumusak } from '../ortak.mjs';
-import { hipodrom, kenar, yer, DILIM, OLCU } from './ortak-hipodrom.mjs';
+import { arazi, cevre, DENIZ, disZemin, hipodrom, kenar, yer, DILIM, OLCU } from './ortak-hipodrom.mjs';
 import { taraftar } from './ortak-taraftar.mjs';
 const f = rastgele(532), KZ = OLCU.kathisma[1];
 // Kamera duraklarının yeri; kalabalık bu yolu boş bırakır (ozel betik de kaçanları buradan uzak tutar)
 const KAM = [[-8, -76], [-16.5, -48.5], [-18, -45.5]];
 const yolaUzak = (x, z) => Math.min(...KAM.slice(1).map(([bx, bz], i) => { const [ax, az] = KAM[i], L = (bx - ax) ** 2 + (bz - az) ** 2, t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / L)); return Math.hypot(x - ax - (bx - ax) * t, z - az - (bz - az) * t); }));
 export const MERDIVEN = 12, NEKRA = 33;
+// Yanan kilise, Zeuxippos ve Augustaion'un yeri boş kalır
+const CEVRE = cevre({ tohum: 5, bos: (x, z) => x < 130 && x > -185 && z > 95 && (x < 60 || z > 207) });
 const H = hipodrom({ odak: [-14, -46], porphyrios: true });
 // Maviler tahtın sağında (kuzey, +Z; Belisarius'un geçtiği “Maviler revağı”), Yeşiller solda; o gün birleştikleri için her üç dört dilimden biri karışık.
 // Doğuda z 18,6'nın altı ve −56'nın üstü boş: askerlerin indiği basamak, loca ve gerçek figürlerin durduğu bölüm.
@@ -54,9 +56,11 @@ const KIL = [-94, 13, 256];                                   // yanan kilise: g
 export default {
   id: 'nika', ozel: 'nika', ad: 'Nika Ayaklanması', tarih: 'Ocak 532', odak: [-18, -30], yaricap: 62, yakinMenzil: 95, ortaMenzil: 420,
   gok: { hdr: 'gunbatimi', gunes: { az: 26, yuk: 10, guc: 8.5, renk: '#ff9850' }, siddet: 0.5, sis: { renk: '#a5705a', uzak: 1100, tavan: 160 }, pozlama: 0.78 },
-  zemin: { kare: [-42, -112, 42, 62], adim: 1, uzak: 420, buyume: 1.35, h: (x, z) => 0.05 * (fbm(x / 5, z / 7, 3, 2) - 0.5) + 13 * yumusak(z, 222, 240), kat: ['kum', 'toprak'], olcek: [3, 3.4],
-    agirlik: (x, z) => { const a = Math.abs(x), kosu = yumusak(a, 5, 8) * (1 - yumusak(a, 24, 33)); return [1 - 0.6 * kosu, 0.25 + kosu * (0.5 + fbm(x / 1.3, z / 9, 3, 6))]; } },
-  yapilar: () => [...H.yapilar,
+  deniz: DENIZ,
+  zemin: { kare: [-42, -112, 42, 62], adim: 1, uzak: 900, buyume: 1.13, h: (x, z) => arazi(x, z) + 0.05 * (fbm(x / 5, z / 7, 3, 2) - 0.5) + 13 * yumusak(z, 222, 240), kat: ['kum', 'toprak', 'ot'], olcek: [3, 3.4, 3],
+    agirlik: disZemin((x, z) => { const a = Math.abs(x), kosu = yumusak(a, 5, 8) * (1 - yumusak(a, 24, 33)); return [1 - 0.6 * kosu, 0.25 + kosu * (0.5 + fbm(x / 1.3, z / 9, 3, 6)), 0]; }, [0.2, 1, 0.7]) },
+  agac: () => CEVRE.agac,
+  yapilar: () => [...H.yapilar, ...CEVRE.evler,
     { m: '#nika/merdiven', x: kenar('dogu', MERDIVEN), y: 0, z: MERDIVEN, r: 90, lod: 'yakin' }, { m: '#nika/nekra', x: kenar('dogu', NEKRA), y: 0, z: NEKRA, r: 90, lod: 'yakin' },
     { m: '#nika/kursu', x: -39.4, y: 4.5, z: KZ, r: 90, sx: 3.6, lod: 'yakin' }, { m: '#nika/kursu', x: -39.45, y: 5.05, z: KZ, r: 90, sz: 0.8, lod: 'yakin' }, { m: '#nika/ortu', x: -37.72, y: 4.5, z: KZ, r: 90, lod: 'yakin' }, { m: '#nika/kilise', x: KIL[0], y: KIL[1] - 0.3, z: KIL[2], r: 180, sy: 1.18, lod: 'yakin' },
     { m: '#nika/barikat', x: -33.4, y: 0, z: -31.5, r: 78, lod: 'yakin' },
@@ -115,6 +119,6 @@ export default {
   belge: {
     ozet: '18 Ocak 532: Maviler ve Yeşiller Hipodrom’da I. Justinianus’a karşı toplanmış, Belisarius ile Mundus’un askerleri iki ayrı yerden içeri giriyor.', duzey: 'tahmin',
     kaynaklar: [KAYNAK.prokopios, KAYNAK.grout, KAYNAK.paskhale, KAYNAK.greatrex, KAYNAK.akyurek, KAYNAK.mainstone],
-    temsili: ['Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez', 'Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı', 'Akşam ışığı', 'Nekra kapısının yeri ve biçimi, tribünden piste inen basamak, kalabalığın yığdığı barikatlar', 'Eski Ayasofya’nın görünüşü (yalnız giriş revağının kalıntısı biliniyor)', 'Tribünlerde Mavilerin ve Yeşillerin oturduğu bölümlerin sınırı, karışık bölümler ve doluluk', 'Kişilerin sayısı, yüzleri ve askerlerin donanımı; katliam gösterilmez'],
+    temsili: ['Hipodrom’un dışındaki sokaklar ve evler', 'Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez', 'Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı', 'Akşam ışığı', 'Nekra kapısının yeri ve biçimi, tribünden piste inen basamak, kalabalığın yığdığı barikatlar', 'Eski Ayasofya’nın görünüşü (yalnız giriş revağının kalıntısı biliniyor)', 'Tribünlerde Mavilerin ve Yeşillerin oturduğu bölümlerin sınırı, karışık bölümler ve doluluk', 'Kişilerin sayısı, yüzleri ve askerlerin donanımı; katliam gösterilmez'],
   },
 };

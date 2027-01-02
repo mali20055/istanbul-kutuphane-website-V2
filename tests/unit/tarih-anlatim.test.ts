@@ -37,6 +37,7 @@ describe('okunuş: yazılı metin kulağa göre', () => {
 
   it('belgeselin hiçbir metninde rakam, kısaltma ya da işaret kalmaz', () => {
     for (const it of items) {
+      if (it.kind === 'ic') continue; // sessiz perde: girilecek yerlerin listesi
       const m = okunus(it.kind === 'title' ? kunyeAnlatimi(it.chapter, it.ci) : `${perdeAnlatimi(it.beat)}\n\n${kartAnlatimi(it.beat)}`);
       expect(m, it.id).not.toMatch(/[0-9*()[\]–%°]|\p{L}\.\p{L}|(?<!\p{L})(MÖ|MS|[IVX]{1,4}\.)(?!\p{L})/u);
     }

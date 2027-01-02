@@ -1,12 +1,12 @@
 // Porphyrios’un yarışı, ~500. İki an aynı sahnede: 'hipodrom' (yarış, kuzeydoğu dönüşü) ve 'porphyrios' (batı pistinde zafer turu).
 // Arabaları, atları ve sürücüleri components/tarih/sahne/ozel/hipodrom.ts yürütür; buradaki yerler başlangıçtır.
 import { dizi, fbm, rastgele, yumusak } from '../ortak.mjs';
-import { hipodrom, koltuklar, sec, yer, DILIM, OLCU, YAY } from './ortak-hipodrom.mjs';
+import { arazi, cevre, DENIZ, disZemin, hipodrom, koltuklar, MEYDAN, meydanBos, sec, yer, DILIM, OLCU, YAY } from './ortak-hipodrom.mjs';
 const f = rastgele(500);
 // Maviler loca tarafından bakınca sağda (kuzey), Yeşiller solda (güney); sınır kathisma'nın karşısı
 const takim = (z) => (z > OLCU.yilanliZ ? 'mavi' : 'yesil');
 const gercek = (z) => (z > 44 && z < 108) || (z > -48 && z < 22);          // ilk yedi sırasına gerçek figür oturan dilimler (batı)
-const H = hipodrom({ odak: [8, 70], porphyrios: true });
+const H = hipodrom({ odak: [8, 70], porphyrios: true }), CEVRE = cevre({ tohum: 5, bos: meydanBos });
 // Uzak seyirci: her dilimde alt 7 ve üst 13 sıra ayrı model. Düzeyi (yakın, orta, uzak) ve görünürlüğü çalışma anında ozel/hipodrom.ts seçer; buradaki düzey yalnız ışık pişirmesi içindir.
 const TARAFTAR = (() => {
   const L = [], ad = (t) => `#hipodrom/taraftar-${t}`, uz = (d) => { const u = Math.hypot(d.x - 10, d.z - 60); return u < 50 ? 'yakin' : u < 110 ? 'orta' : 'uzak'; };
@@ -42,14 +42,16 @@ for (const [t, z0, z1, k] of [['mavi', 45, 107, 1], ['mavi', -11.4, 21, 2], ['ye
 export default {
   id: 'hipodrom', ad: 'Porphyrios’un yarışı', tarih: '500 dolayları', odak: [10, 60], yaricap: 78, yakinMenzil: 120, ortaMenzil: 260,
   gok: { hdr: 'sabah', gunes: { az: 246, yuk: 36, guc: 8.8, renk: '#ffe3bb' }, siddet: 1, sis: { renk: '#d8d3c6', uzak: 1500, tavan: 120 }, pozlama: 0.6 },
-  zemin: { kare: [-42, -60, 42, 130], adim: 1, uzak: 130, buyume: 1.3, h: (x, z) => 0.05 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak'], olcek: [3, 3.4],
-    agirlik: (x, z) => { const a = Math.abs(x), d = z > 88 ? Math.hypot(x, z - 88) : a, kosu = yumusak(d, 5, 8) * (1 - yumusak(d, 20, 27)); return [1.1 - 0.75 * kosu, 0.15 + kosu * (0.5 + fbm(x / 1.3, z / 9, 3, 6))]; } },
-  yapilar: () => H.yapilar,
+  deniz: DENIZ,
+  zemin: { kare: [-42, -60, 42, 130], adim: 1, uzak: 900, buyume: 1.13, h: (x, z) => arazi(x, z) + 0.05 * (fbm(x / 5, z / 7, 3, 2) - 0.5), kat: ['kum', 'toprak', 'ot'], olcek: [3, 3.4, 3],
+    agirlik: disZemin((x, z) => { const a = Math.abs(x), d = z > 88 ? Math.hypot(x, z - 88) : a, kosu = yumusak(d, 5, 8) * (1 - yumusak(d, 20, 27)); return [1.1 - 0.75 * kosu, 0.15 + kosu * (0.5 + fbm(x / 1.3, z / 9, 3, 6)), 0]; }, [0.2, 1, 0.85]) },
+  yapilar: () => [...H.yapilar, ...CEVRE.evler, ...MEYDAN],
+  agac: () => CEVRE.agac,
   esya: () => TARAFTAR,
   hareketli: [
     { m: '#hipodrom/araba-beyaz', ad: 'araba', x: 12, y: 0, z: 60 }, { m: '#hipodrom/tekerlek', ad: 'teker', x: 14, y: 0.36, z: 60 },      // ozel betik çoğaltır ve boyar
   ],
-  aksesuar: { 'kosum-doru': kosum('doru', 1.81, [0, 0, 0.005], [0.005, 0.638, 0.327]), 'kosum-kir': kosum('kir', 1.78, [0, 0, 0], [-0.002, 0.64, 0.234]), kamci: { sekil: 'kisa-mizrak', kemik: 'elSag', olcek: 0.45 }, celenk: { m: '#hipodrom/celenk', kemik: 'elSag', yer: [0, 0.02, 0.02] }, palmiye: { m: '#hipodrom/palmiye', kemik: 'elSol' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, flamaMavi: { sekil: 'flama', kemik: 'elSag', renk: '#2f5c9e' }, flamaYesil: { sekil: 'flama', kemik: 'elSag', renk: '#3c7a3e' } },
+  aksesuar: { 'kosum-doru': kosum('doru', 1.81, [0, 0, 0.005], [0.005, 0.638, 0.327]), 'kosum-kir': kosum('kir', 1.78, [0, 0, 0], [-0.002, 0.64, 0.234]), kamci: { sekil: 'kisa-mizrak', kemik: 'elSag', olcek: 0.45 }, celenk: { m: '#hipodrom/celenk', kemik: 'elSag', yer: [0, 0.02, 0.02], kollar: ['kaldir', 'dizgin'] }, palmiye: { m: '#hipodrom/palmiye', kemik: 'elSol' }, mizrak: { sekil: 'mizrak', kemik: 'elSag' }, flamaMavi: { sekil: 'flama', kemik: 'elSag', renk: '#2f5c9e' }, flamaYesil: { sekil: 'flama', kemik: 'elSag', renk: '#3c7a3e' } },
   kalabalik: () => [
     ...TAKIM.map((t, i) => ({ ad: `at${i}`, kim: `0-at-${AT[i]}`, aksesuar: [`kosum-${AT[i]}`], yerler: dizi(4, (k) => [12 + k, 50 - i * 6, 180, 0]), yap: 'kos', klipler: ['dur'], olcek: 0.86, tohum: 70 + i })),
     { ad: 'surucu', kim: '%2/figur/hipodrom-surucusu', yerler: TAKIM.map((t, i) => [12, 60 - i * 6, 180, 0.45]), yap: 'tut' },
@@ -84,7 +86,7 @@ export default {
   belge: {
     ozet: 'Konstantinopolis Hipodromu’nda dört atlı araba yarışı ve sürücü Porphyrios’un zafer turu, 500 dolayları.', duzey: 'tahmin',
     kaynaklar: [KAYNAK.akyurek, KAYNAK.cameron, KAYNAK.vasiliev, KAYNAK.penelope, KAYNAK.dikilitas],
-    temsili: ['Tribünlerin, imparator locasının ve başlangıç kapılarının ayrıntısı', 'Spinadaki havuzların, heykellerin ve Porphyrios anıtlarının sırası ve yeri', 'Taraftar bölümlerinin sınırı ve yoğunluğu; kıyafetlerin mavi ve yeşil tonları', 'Arabaların ve koşumların biçimi, sürücülerin yüzü', 'Örme Dikilitaş (yapım tarihi bilinmiyor)', 'Zafer turunun izlediği yol'],
+    temsili: ['Hipodrom’un dışındaki sokaklar ve evler; kuzeydeki kilisenin biçimi, hamamın ve bazilikanın aralığı', 'Tribünlerin, imparator locasının ve başlangıç kapılarının ayrıntısı', 'Spinadaki havuzların, heykellerin ve Porphyrios anıtlarının sırası ve yeri', 'Taraftar bölümlerinin sınırı ve yoğunluğu; kıyafetlerin mavi ve yeşil tonları', 'Arabaların ve koşumların biçimi, sürücülerin yüzü', 'Örme Dikilitaş (yapım tarihi bilinmiyor)', 'Zafer turunun izlediği yol'],
   },
   ozel: 'hipodrom',
 };

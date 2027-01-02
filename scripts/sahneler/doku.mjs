@@ -8,7 +8,7 @@ const cozucu = async (b) => {
   const { data, info } = await sharp(b).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   return { data: new Uint8Array(data), width: info.width, height: info.height };
 };
-/** tur: 'renk' (sRGB, ETC1S) · 'duz' (doğrusal, ETC1S) · 'normal' · 'alfa' (sRGB + saydamlık) */
+/** tur: 'renk' (sRGB, ETC1S) · 'duz' (doğrusal, ETC1S) · 'normal' · 'alfa' (sRGB + saydamlık) · 'bolge' (doğrusal, UASTC: ETC1S 4×4 blokta tek ton tuttuğundan iki bölgenin sınırı basamaklı çıkar) */
 async function kodla(girdi, cikti, { tur = 'renk', boy = 1024, kalite } = {}) {
   if (fs.existsSync(cikti)) return fs.statSync(cikti).size;
   let im = sharp(girdi);
@@ -16,7 +16,7 @@ async function kodla(girdi, cikti, { tur = 'renk', boy = 1024, kalite } = {}) {
   const w = Math.min(boy, 2 ** Math.round(Math.log2(m.width))), h = Math.min(boy, 2 ** Math.round(Math.log2(m.height)));
   const png = await im.resize(Math.max(4, w), Math.max(4, h), { fit: 'fill', kernel: 'lanczos3' }).png().toBuffer();
   const out = await encodeToKTX2(new Uint8Array(png), {
-    isUASTC: false, generateMipmap: true, imageDecoder: cozucu,
+    isUASTC: tur === 'bolge', ...(tur === 'bolge' ? { needSupercompression: true } : {}), generateMipmap: true, imageDecoder: cozucu,
     isPerceptual: tur === 'renk' || tur === 'alfa', isSetKTX2SRGBTransferFunc: tur === 'renk' || tur === 'alfa',
     isNormalMap: tur === 'normal', qualityLevel: kalite ?? (tur === 'normal' ? 200 : 170), compressionLevel: 1,
   });

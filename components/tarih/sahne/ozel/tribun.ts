@@ -3,6 +3,7 @@
 import * as T from "three";
 import { bagla } from "../isik";
 import type { SahneOrnek } from "../sahne";
+import { TribunKisi } from "./tribunKisi";
 
 const ORTA = 40; // m (43°'lik karede): bundan yakını tam ayrıntı
 const UZAK = 96;
@@ -47,6 +48,8 @@ interface Tur {
   yer: T.Matrix4[];
   kure: T.Sphere[];
   secim: Uint8Array;
+  /** Bu dilimi şimdi gerçek insanlar mı çiziyor */
+  insan: (() => boolean)[];
 }
 
 export interface TribunAyar {
@@ -68,12 +71,14 @@ export class Tribun {
   private pm = new T.Matrix4();
   private kam = new T.Vector3();
   private carpan: number;
+  private kisi: TribunKisi;
 
   constructor(
     private s: SahneOrnek,
     { cosku = 0.35, soluk = 0.42, ton = 0.86 }: TribunAyar = {},
   ) {
     this.hedef = cosku;
+    this.kisi = new TribunKisi(s);
     this.cosku = { value: cosku };
     this.carpan = { hafif: 0.55, dengeli: 0.8, yuksek: 1 }[s.seviye];
     const birim = { uCosku: this.cosku, uSoluk: { value: soluk } };
@@ -92,6 +97,7 @@ export class Tribun {
       L.sort((a, b) => boy(b) - boy(a));
       const yer: T.Matrix4[] = [];
       const kure: T.Sphere[] = [];
+      const insan: (() => boolean)[] = [];
       for (const m of L) {
         m.visible = false; // sabit gölge haritasını bunlar çizdi; ekrana aşağıdaki seçilmiş kopyalar gelir
         if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
@@ -101,6 +107,7 @@ export class Tribun {
           const k = m.geometry.boundingSphere!.clone().applyMatrix4(M);
           k.radius += YUKSEK;
           yer.push(M.clone());
+          insan.push(this.kisi.ekle(L[0]!.geometry, M, m.name));
           kure.push(k);
         }
       }
@@ -126,6 +133,7 @@ export class Tribun {
         duzey,
         yer,
         kure,
+        insan,
         secim: new Uint8Array(yer.length).fill(YOK),
       });
     }
@@ -148,7 +156,7 @@ export class Tribun {
         const q = t.kure[i]!;
         const eski = t.secim[i]!;
         let yeni = YOK;
-        if (this.onk.intersectsSphere(q)) {
+        if (!t.insan[i]!() && this.onk.intersectsSphere(q)) {
           const d = q.center.distanceTo(this.kam) * b;
           const kaba = eski === YOK ? 1 : eski - n + 3; // 0 yakın, 1 orta, 2 uzak
           const a = ORTA * (kaba > 0 ? 1 / PAY : PAY);
@@ -178,6 +186,7 @@ export class Tribun {
   }
 
   birak() {
+    this.kisi.birak();
     this.s.kok.onBeforeRender = () => {};
     for (const t of this.turler)
       for (const m of t.duzey) {

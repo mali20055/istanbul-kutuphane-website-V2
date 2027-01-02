@@ -1,0 +1,513 @@
+{
+ "4-softa": {
+  "yas": "genc",
+  "baslik": "sarik",
+  "kenar": 0.04
+ },
+ "2-asker-muhafiz": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "1-kadin-khiton": {
+  "sinif": "kadin"
+ },
+ "1-kadin-peplos": {
+  "sinif": "kadin"
+ },
+ "2-kadin-orta": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06,
+  "ortuKes": 0.035
+ },
+ "2-kadin-yoksul": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06,
+  "ortuKes": 0.035
+ },
+ "2-senator-varlikli-kadin": {
+  "sinif": "kadin"
+ },
+ "3-halk-kadin": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06,
+  "ortuKes": 0.035
+ },
+ "3-kesis-rahibe": {
+  "sinif": "erkek",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06,
+  "yas": "yasli",
+  "olc": [
+   0.95,
+   1.2
+  ]
+ },
+ "3-soylu-kadin": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06
+ },
+ "4-frenk-kadin": {
+  "sinif": "kadin",
+  "baslik": "sapka",
+  "kenar": 0.045,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-gayrimuslim-kadin": {
+  "sinif": "kadin",
+  "baslik": "bone",
+  "kenar": 0.06,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-hanim": {
+  "sinif": "kadin",
+  "olc": [
+   0.95,
+   1.3
+  ],
+  "baslik": "ortu",
+  "ortu": "renk",
+  "kenar": 0.06,
+  "yaw": [
+   70,
+   90
+  ]
+ },
+ "4-musluman-kadin-carsaf": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06
+ },
+ "4-musluman-kadin-ferace": {
+  "sinif": "kadin",
+  "baslik": "ortu",
+  "ortu": "renk",
+  "kenar": 0.06
+ },
+ "4-hamal": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "sarik",
+  "kenar": 0.04,
+  "at": [
+   [
+    -0.5,
+    1,
+    -0.5,
+    -0.1,
+    1.56,
+    0.5
+   ],
+   [
+    0.1,
+    1,
+    -0.5,
+    0.5,
+    1.56,
+    0.5
+   ]
+  ],
+  "ense": 0.011
+ },
+ "4-kahveci": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "fes",
+  "kenar": 0.055
+ },
+ "4-seyyar-satici": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-tulumbaci": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-simitci": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "fes",
+  "kenar": 0.055
+ },
+ "4-dilenci": {
+  "olc": [
+   1.3,
+   2.2
+  ],
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yas": "yasli",
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-kahve-musterisi": {
+  "olc": [
+   1.0,
+   1.75
+  ],
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yas": "yasli",
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-alim": {
+  "yaw": [
+   -110,
+   -90,
+   -70
+  ],
+  "olc": [
+   0.95,
+   1.6
+  ],
+  "baslik": "sarik",
+  "kenar": 0.04,
+  "yas": "yasli"
+ },
+ "2-katip": {
+  "yaw": [
+   -20,
+   0,
+   20
+  ],
+  "pit": [
+   40,
+   65
+  ],
+  "olc": [
+   0.95,
+   1.5
+  ]
+ },
+ "1-kurekci": {
+  "yaw": [
+   45,
+   75,
+   100,
+   130
+  ],
+  "pit": [
+   0,
+   25
+  ],
+  "olc": [
+   0.95,
+   1.5
+  ]
+ },
+ "2-hipodrom-surucu": {
+  "yaw": [
+   -120,
+   -100,
+   -80
+  ],
+  "pit": [
+   0,
+   25,
+   45
+  ],
+  "olc": [
+   0.95,
+   1.3
+  ],
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "3-savunucu-ceneviz-arbaletci": {
+  "olc": [
+   0.95,
+   1.4
+  ],
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "1-balikci": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "1-tuccar-gemici": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "1-zanaatkar": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "2-denizci-hamal": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "3-balikci": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "3-savunucu-rum-okcu": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "3-zanaatkar-dukkanci": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "4-balikci-galata": {
+  "baslik": "bere",
+  "kenar": 0.025
+ },
+ "1-ciftci": {
+  "baslik": "sapka",
+  "kenar": 0.045
+ },
+ "3-bostanci-koylu": {
+  "baslik": "sapka",
+  "kenar": 0.045
+ },
+ "3-savunucu-venedikli": {
+  "baslik": "sapka",
+  "kenar": 0.045
+ },
+ "4-frenk": {
+  "baslik": "sapka",
+  "kenar": 0.045,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-pera-ziyaretci": {
+  "baslik": "sapka",
+  "kenar": 0.045,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "1-hoplit": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "1-hoplit-nobet": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "2-muhafiz-nobet": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "3-savunucu-ceneviz-zirhli": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "3-savunucu-kalkanli": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "3-savunucu-rum-piyade": {
+  "baslik": "migfer",
+  "metal": 1,
+  "kenar": 0.035
+ },
+ "1-rahip-kahin": {
+  "baslik": "celenk",
+  "kenar": 0.05,
+  "yas": "yasli"
+ },
+ "2-forum-hatibi": {
+  "baslik": "celenk",
+  "kenar": 0.05
+ },
+ "2-pagan-rahip": {
+  "baslik": "celenk",
+  "kenar": 0.05,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "1-trak-koylu": {
+  "baslik": "kurk",
+  "kenar": 0.04,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "3-denizci-hamal": {
+  "baslik": "kukuleta",
+  "kenar": 0.03
+ },
+ "2-kumas-saticisi": {
+  "baslik": "ortu",
+  "ortu": "duz",
+  "kenar": 0.06,
+  "sinif": "kadin",
+  "ortuKes": 0.035
+ },
+ "2-satici-seyyar": {
+  "baslik": "sarik",
+  "kenar": 0.04
+ },
+ "3-galata-tuccari": {
+  "baslik": "sarik",
+  "kenar": 0.04
+ },
+ "4-ulema": {
+  "baslik": "sarik",
+  "kenar": 0.04,
+  "yas": "yasli"
+ },
+ "4-yahudi-erkek": {
+  "baslik": "sarik",
+  "kenar": 0.04,
+  "yas": "yasli"
+ },
+ "3-rahip": {
+  "baslik": "kamilavka",
+  "kenar": 0.05,
+  "yas": "yasli",
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "3-soylu-erkek": {
+  "baslik": "kulah",
+  "kenar": 0.05
+ },
+ "4-dervis": {
+  "baslik": "sikke",
+  "kenar": 0.05
+ },
+ "4-kurt-arnavut-tasra": {
+  "baslik": "takke",
+  "kenar": 0.05,
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-asker": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-efendi": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-ermeni-erkek": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "4-esnaf": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "4-kayikci": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 16,
+  "kesY": 0.008
+ },
+ "4-rum-erkek": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "4-saka": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "at": [
+   [
+    -0.5,
+    1,
+    -0.5,
+    -0.12,
+    1.6,
+    0.5
+   ],
+   [
+    0.12,
+    1,
+    -0.5,
+    0.5,
+    1.6,
+    0.5
+   ]
+  ]
+ },
+ "4-surucu": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "4-zaptiye": {
+  "baslik": "fes",
+  "kenar": 0.055,
+  "yas": "genc",
+  "yaka": 14,
+  "kesY": 0.02,
+  "sakalsiz": 1
+ },
+ "2-kole-hizmetci": {
+  "sinif": "kadin"
+ },
+ "2-din-adami": {
+  "yas": "yasli"
+ },
+ "3-papaz": {
+  "yas": "yasli",
+  "yaka": 14,
+  "kesY": 0.012
+ },
+ "2-candidatus": {
+  "yas": "genc"
+ }
+}

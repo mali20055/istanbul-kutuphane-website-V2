@@ -109,6 +109,8 @@ export interface Kurgu {
   /** Gecede bir an aydınlanma (sn). */
   isik?: number;
   gemi?: 'kurekli' | 'vapur';
+  /** Kamera bu saniyeler arasında bulutun içinden geçer: [kapanır, açılır, biter]. */
+  bulut?: readonly [number, number, number];
 }
 
 const bak = (t: number, v: ViewId | readonly [number, number, number, number?], yon: number, egim: number): Bakis => {
@@ -121,6 +123,7 @@ const KURGU: Record<string, Kurgu> = {
   // --- Açılış: boğazın bütünü → Karadeniz ağzı → en dar yer → yarımada
   ucus: {
     yil: -7000,
+    bulut: [0.9, 1.5, 4.6],
     bak: [bak(0, [41.11, 29.05, 22000, 30000], 180, 62), bak(3.6, [41.195, 29.1, 11000], 168, 36), bak(7.6, [41.086, 29.06, 3900], 150, 30), bak(11.6, [41.022, 28.99, 11500], 176, 40)],
     ek: [
       su('karadeniz', 41.265, 29.13, 'Karadeniz', 1.6),
@@ -411,6 +414,7 @@ export interface Plan {
   gece: boolean;
   isik?: number;
   gemi: 'kurekli' | 'vapur';
+  bulut?: readonly [number, number, number];
 }
 
 /** Bölüm künyesinde harita aynı yere, yazısız ve daha yüksekten bakar: ilk anın açılışı. */
@@ -445,7 +449,7 @@ export function planOf(anId: string, stage: Harita, baslik = false): Plan {
   const ilk = k.bak[0]!;
   return baslik
     ? { yil: k.yil, bak: [{ ...ilk, egim: Math.min(64, ilk.egim + 10), w: ilk.w * 1.25, h: ilk.h * 1.25 }], ev, yapi: (k.yapi ?? []).filter((y) => y.t === 0), sur: Object.fromEntries(Object.entries(sur).filter(([, v]) => v.t === 0).map(([a, v]) => [a, { ...v, son: undefined }])), hat: {}, yazi: [], gece: !!k.gece, gemi: k.gemi ?? 'kurekli' }
-    : { yil: k.yil, bak: k.bak, ev, yapi: k.yapi ?? [], sur, hat, yazi, gece: !!k.gece, isik: k.isik, gemi: k.gemi ?? 'kurekli' };
+    : { yil: k.yil, bak: k.bak, ev, yapi: k.yapi ?? [], sur, hat, yazi, gece: !!k.gece, isik: k.isik, gemi: k.gemi ?? 'kurekli', bulut: k.bulut };
 }
 /** Kurgusu yazılmış anlar (birim test film.ts'teki bütün harita anlarını arar). */
 export const KURGULU = Object.keys(KURGU);

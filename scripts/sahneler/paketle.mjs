@@ -34,14 +34,14 @@ if (Y.zemin) { const h = fs.readFileSync(`${D}/zemin-h.bin`), w = fs.readFileSyn
 if (K.yuru) fs.copyFileSync(`${D}/yuru.bin`, `${C}/yuru.bin`); else fs.rmSync(`${C}/yuru.bin`, { force: true });
 let cim = null; if (Y.cim.length) { const f = new Float32Array(Y.cim.length * 5); Y.cim.forEach((c, i) => f.set([c.x, c.y, c.z, c.s, c.t], i * 5)); fs.writeFileSync(`${C}/cim.bin`, Buffer.from(f.buffer)); cim = Y.cim.length; }
 const kalabalik = Y.kalabalik.map((g) => ({ ...g, kim: g.kim.map((a) => kisiler[a]) }));
-const J = { id, ad: Y.ad, tarih: Y.tarih, odak: Y.odak, yaricap: Y.yaricap, gok: { ...K.gok, sis: Y.gok?.sis ?? null, pozlama: Y.gok?.pozlama ?? 1, ic: !!Y.gok?.ic, yansima: Y.gok?.yansima ?? null, titresim: Y.gok?.titresim ?? 0 }, gunes: K.gunes, isik: { olcek: L.olcek, ortam: L.ortam, alan: (K.ortam ?? JSON.parse(fs.readFileSync(`${C}/sahne.json`)).isik).alan }, deniz: Y.deniz, zemin, sabit: fs.existsSync(`${D}/statik.glb`), modul: K.modul, esya, agac, hareketli, cim, kisi: Object.values(kisiler), aksesuar, kalabalik, yuru: K.yuru, gez: Y.gez, cekim: Y.cekim, bilgi: Y.bilgi, ses: Y.ses, belge: Y.belge, ozel: Y.ozel, hava: Y.hava, atif: [...atif.values()] };
+const J = { id, ad: Y.ad, tarih: Y.tarih, odak: Y.odak, yaricap: Y.yaricap, gok: { ...K.gok, sis: Y.gok?.sis ?? null, pozlama: Y.gok?.pozlama ?? 1, ic: !!Y.gok?.ic, yansima: Y.gok?.yansima ?? null, titresim: Y.gok?.titresim ?? 0, bulut: Y.gok?.bulut }, gunes: K.gunes, isik: { olcek: L.olcek, ortam: L.ortam, alan: (K.ortam ?? JSON.parse(fs.readFileSync(`${C}/sahne.json`)).isik).alan }, deniz: Y.deniz, zemin, sabit: fs.existsSync(`${D}/statik.glb`), modul: K.modul, esya, agac, hareketli, cim, kisi: Object.values(kisiler), aksesuar, kalabalik, yuru: K.yuru, gez: Y.gez, cekim: Y.cekim, bilgi: Y.bilgi, ses: Y.ses, belge: Y.belge, ozel: Y.ozel, hava: Y.hava, yipranma: Y.yipranma, yer: Y.yer, atif: [...atif.values()] };
 fs.writeFileSync(`${C}/sahne.json`, JSON.stringify(J));
 await ktxBitir();
 // ---- ağırlık raporu: bu sahnenin indireceği bütün dosyalar
 const d = new Set([...fs.readdirSync(C).filter((f) => !/^kare/.test(f)).map((f) => `${C}/${f}`)]); const dokular = new Set();
 const glbler = [...[...esya, ...agac, ...hareketli].map((e) => `${CIKTI}/esya/${e.k}.glb`), ...J.kisi.map((k) => `${CIKTI}/kisi/${k}.glb`), ...Object.values(aksesuar).filter((a) => a.k).map((a) => `${CIKTI}/esya/${a.k}.glb`), ...(J.sabit ? [`${C}/s.glb`] : [])];
 for (const g of new Set(glbler)) { d.add(g); const b = fs.readFileSync(g), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12))); for (const m of j.materials ?? []) for (const a of ['doku', 'normal']) if (m.extras?.[a]) dokular.add(m.extras[a]); }
-for (const k of zemin?.kat ?? []) { dokular.add(`zemin-${k}-r`); dokular.add(`zemin-${k}-n`); }
+for (const k of zemin?.kat ?? []) { const q = Y.yer?.kat?.[k] ?? k; dokular.add(`yer-${q}-r`); dokular.add(`yer-${q}-n`); }
 for (const t of dokular) d.add(`${CIKTI}/doku/${t}.ktx2`);
 let top = 0; for (const f of d) top += fs.statSync(f).size; const js = zlib.gzipSync(fs.readFileSync(`${C}/sahne.json`)).length;
 console.log(`${id}: toplam ${(top / 1e6).toFixed(1)} MB (${dokular.size} doku, sabit ${Math.round(sabitKB)} KB, sahne.json gz ${Math.round(js / 1024)} KB), kişi modeli ${J.kisi.length}, eşya türü ${esya.length}, ağaç türü ${agac.length}`);

@@ -1,6 +1,6 @@
 // Kamera yönetmeni: ana uçar, varınca ağır ağır gezinir; içeri girilince yürüyüşe geçer.
 import * as T from 'three';
-import type { Cekim, Durak } from './tipler';
+import type { Cekim, Durak, Plan } from './tipler';
 
 const yum = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 /** Merkezcil olmayan, uçları sabit Catmull–Rom. */
@@ -41,6 +41,18 @@ export class Yonetmen {
   private kayS = new T.Vector2();
   /** Çekim sırasında zaman donuk mu (hareket azaltma, poster karesi). */
   sabit = false;
+  /** Kesme sayacı: değişince önceki karelerle karıştırma sıfırlanır. */
+  kesim = 0;
+  /** Etkin planın merceği: açıklık 0 ise alan derinliği yoktur. */
+  mercek = { aciklik: 0, netlik: 12 };
+  /** Sahnedeki kişiler ve izlenebilen araçlar: netlik kadrajdaki kişiyi izler, boş kalan plan atlanır. */
+  kaynak: { kisiler: () => readonly { x: number; y: number; z: number; olcek: number; gor: boolean }[]; izlenen: (ad: string) => { x: number; z: number; yon: number } | null } | null = null;
+  private izYon = 0;
+  private planlar: { sn: number; acik: number; izle?: string; D: Durak[]; P: T.Vector3[]; B: T.Vector3[] }[] = [];
+  /** -1: ana çekim */
+  private planNo = -1;
+  private planT = 0;
+  private ana = 12;
 
   boyut(en: number, kx = 0, ky = 0) {
     this.en = en;
@@ -59,7 +71,8 @@ export class Yonetmen {
   }
   /** Yeni çekim. `ucus`: aynı sahnedeyiz, bulunduğumuz yerden uç; değilse ilk duraktan gel; `dogrudan`: geliş atlanır. */
   cek(c: Cekim, ucus: boolean, dogrudan = false) {
-    const D = this.en < 0.85 && c.dar?.length ? c.dar : c.yol;
+    const sec = (q: Pick<Plan, 'yol' | 'dar'>) => (this.en < 0.85 && q.dar?.length ? q.dar : q.yol);
+    const D = sec(c);
     const varis = Math.min(1, D.length - 1);
     this.bas = ucus ? { p: this.kam.position.toArray() as Durak['p'], b: this.bak.toArray() as Durak['b'], a: this.aci } : D.length > 1 ? D[0]! : null;
     this.yol = D.slice(varis);
@@ -68,6 +81,10 @@ export class Yonetmen {
     const L = this.bas ? V(this.bas.p).distanceTo(this.P[0]!) : 0;
     this.gelis = this.bas && !this.sabit && !(dogrudan && !ucus) ? (ucus ? Math.min(4.2, 1.6 + L * 0.02) : (c.gelis ?? 4.5)) : 0;
     this.sure = c.sure ?? 36;
+    this.ana = this.gelis + (c.ana ?? 12);
+    this.planlar = (c.planlar ?? []).map((q) => ({ sn: q.sn, acik: q.acik ?? 0, izle: q.izle, D: sec(q), P: sec(q).map((d) => V(d.p)), B: sec(q).map((d) => V(d.b)) }));
+    this.planNo = -1;
+    this.planT = 0;
     this.t = 0;
     this.kare(0);
   }
@@ -75,8 +92,63 @@ export class Yonetmen {
   get an() {
     return this.t;
   }
+  /** Belirli bir plana doğrudan geç (deneme karesi ve film için); -1 ana çekim. */
+  planAc(n: number, t = 0) {
+    this.planNo = n < this.planlar.length ? n : -1;
+    this.planT = t;
+    this.netlikAt = true;
+    this.kesim++;
+  }
+  private netlikAt = true;
+  /** Plan bir arabayı izliyor: kamera, araba o karede yerini aldıktan sonra bir kez daha oturtulur. */
+  get izliyor() {
+    return this.planNo >= 0 && !!this.planlar[this.planNo]!.izle;
+  }
+  /** Kadrajda, netlik uzaklığı `d` yakınındaki kişinin uzaklığı; kimse yoksa 0. */
+  private kisiUzak(p: T.Vector3, b: T.Vector3, d: number, a: number) {
+    const L = this.kaynak?.kisiler();
+    if (!L) return d;
+    const yx = (b.x - p.x) / d, yy = (b.y - p.y) / d, yz = (b.z - p.z) / d;
+    const yari = Math.tan((a * Math.PI) / 360) * Math.min(1.3, this.en) * 0.85;
+    let iyi = 1.3, uz = 0;
+    for (const q of L) {
+      if (!q.gor) continue;
+      const x = q.x - p.x, z = q.z - p.z;
+      // Oturan ve eğilen de sayılır: bakış çizgisine gövdenin en yakın yüksekliği alınır
+      const y = Math.min(q.y + 1.5 * q.olcek, Math.max(q.y + 0.6 * q.olcek, p.y + yy * Math.hypot(x, z))) - p.y;
+      const o = x * yx + y * yy + z * yz;
+      if (o < d * 0.4 || o > d * 4) continue;
+      const yan = Math.sqrt(Math.max(0, x * x + y * y + z * z - o * o)) / o;
+      if (yan > yari) continue;
+      const puan = Math.abs(Math.log(o / d)) + yan * 0.9;
+      if (puan < iyi) ((iyi = puan), (uz = o));
+    }
+    return uz;
+  }
+  /** Kişiye bakan planın kadrajı dolu mu: yürüyen kişi başka yerdeyse plan atlanır. */
+  private dolu(q: { acik: number; izle?: string; D: Durak[] }) {
+    if (q.izle) return !!this.kaynak?.izlenen(q.izle);
+    if (!q.acik) return true;
+    const p = V(q.D[0]!.p), b = V(q.D[0]!.b);
+    return this.kisiUzak(p, b, p.distanceTo(b), q.D[0]!.a ?? 42) > 0;
+  }
+  private kurgu(dt: number) {
+    if (!this.planlar.length || this.sabit) return;
+    this.planT += dt;
+    if (this.planT < (this.planNo < 0 ? this.ana : this.planlar[this.planNo]!.sn)) return;
+    this.planT = 0;
+    do this.planNo = this.planNo + 1 < this.planlar.length ? this.planNo + 1 : -1;
+    while (this.planNo >= 0 && !this.dolu(this.planlar[this.planNo]!));
+    this.netlikAt = true;
+    // Ana çekime dönüşte geliş yinelenmez, gezinti kaldığı yerden sürer
+    if (this.planNo < 0) this.ana = Math.max(6, this.ana - this.gelis);
+    this.kesim++;
+  }
   kare(dt: number, sars = 0) {
-    this.t += dt;
+    this.kurgu(dt);
+    const plan = this.planNo < 0 ? null : this.planlar[this.planNo]!;
+    // Plan oynarken ana çekimin saati durur
+    if (!plan) this.t += dt;
     const p = this.kam.position;
     const son = this.t - this.gelis;
     let a = this.yol[0]?.a ?? 42;
@@ -97,8 +169,24 @@ export class Yonetmen {
       const i = Math.min(n - 1, Math.floor(f));
       a = (this.yol[i]!.a ?? 42) * (1 - (f - i)) + (this.yol[i + 1]!.a ?? 42) * (f - i);
     };
-    gez();
-    if (son < 0 && this.bas) {
+    if (plan) {
+      const u = Math.min(1, this.planT / plan.sn);
+      const n = plan.D.length - 1;
+      egri(plan.P, u, p);
+      egri(plan.B, u, this.bak);
+      const i = Math.min(Math.max(0, n - 1), Math.floor(u * n));
+      const f = u * n - i;
+      a = n > 0 ? (plan.D[i]!.a ?? 42) * (1 - f) + (plan.D[i + 1]!.a ?? 42) * f : (plan.D[0]!.a ?? 42);
+      const iz = plan.izle ? this.kaynak?.izlenen(plan.izle) : null;
+      if (iz) {
+        // Dönüşte kamera arabanın burnuna yapışmaz, biraz geriden döner
+        const fark = Math.atan2(Math.sin(iz.yon - this.izYon), Math.cos(iz.yon - this.izYon));
+        this.izYon += this.netlikAt ? fark : fark * Math.min(1, dt * 5);
+        const s = Math.sin(this.izYon), c = Math.cos(this.izYon);
+        for (const v of [p, this.bak]) v.set(iz.x - c * v.x + s * v.z, v.y, iz.z + s * v.x + c * v.z);
+      }
+    } else gez();
+    if (!plan && son < 0 && this.bas) {
       const k = yum(Math.max(0, this.t / this.gelis));
       const q = V(this.bas.p);
       // Uçuş hafif yaylanır: iki nokta arasında yapıların içinden geçmesin
@@ -111,10 +199,17 @@ export class Yonetmen {
     this.kayS.lerp(this.kay, dt ? Math.min(1, dt * 2.2) : 0);
     const nef = this.sabit ? 0 : 1;
     const d = p.distanceTo(this.bak);
+    const el = this.t + this.planT;
+    const me = this.mercek;
+    const kisi = plan?.acik ? this.kisiUzak(p, this.bak, d, a) : d;
+    const gec = this.netlikAt || this.sabit ? 1 : Math.min(1, dt * 3.5);
+    me.netlik += (Math.max(0.3, kisi || me.netlik) - me.netlik) * gec;
+    me.aciklik = plan?.acik ? me.aciklik + ((kisi ? plan.acik : 0) - me.aciklik) * gec : 0;
+    this.netlikAt = false;
     const sag = new T.Vector3().subVectors(this.bak, p).cross(new T.Vector3(0, 1, 0)).normalize();
     const by = this.bak.clone();
-    by.addScaledVector(sag, (this.kayS.x * 0.05 + Math.sin(this.t * 0.31) * 0.0025 * nef) * d);
-    by.y += (-this.kayS.y * 0.03 + Math.sin(this.t * 0.43 + 1) * 0.002 * nef) * d;
+    by.addScaledVector(sag, (this.kayS.x * 0.05 + Math.sin(el * 0.31) * 0.0025 * nef) * d);
+    by.y += (-this.kayS.y * 0.03 + Math.sin(el * 0.43 + 1) * 0.002 * nef) * d;
     if (sars > 0.002) {
       const t = this.t * 31;
       by.addScaledVector(sag, Math.sin(t) * sars * d * 0.012);

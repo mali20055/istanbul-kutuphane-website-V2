@@ -33,7 +33,7 @@ export default {
   gok: { hdr: 'gunbatimi', gunes: { az: 250, yuk: 8, guc: 5.2, renk: '#ffb070' }, siddet: 0.8, sis: { renk: '#c9a184', uzak: 2600, tavan: 300 }, pozlama: 0.6 },
   zemin: { kare: [-1060, -760, -300, 460], adim: 16, uzak: 3200, buyume: 1.22, h, kat: ['cayir', 'kuru-toprak', 'kiyi', 'orman'], olcek: [6, 5, 4, 9],
     agirlik: (x, z, y) => { const n = fbm(x / 60, z / 60, 4, 4), b = fbm(x / 170, z / 170, 3, 12); return [0.8 * yumusak(y, 1.5, 4), 0.3 + 0.9 * yumusak(n, 0.45, 0.7), 2.2 * (1 - yumusak(y, 0.8, 2.4)), 1.4 * yumusak(b, 0.45, 0.6) * yumusak(y, 5, 16)]; } },
-  deniz: { y: 0, dalga: 0.17, yon: 205, renk: '#0b2c36', sig: '#336a68', berrak: 0.4, yansima: true },
+  deniz: { y: 0, dalga: 0.14, yon: 205, tur: 'bogaz', yansima: true, govde: [[A, RA], [B, RB]].map(([G, r]) => ({ x: +G.p(0, -0.55)[0].toFixed(2), z: +G.p(0, -0.55)[1].toFixed(2), r, boy: 28.6, en: 5.2, hiz: 1.1, kurek: [7.7, 2.5] })) },
   yapilar: () => [
     { m: M + 'dromon', x: 0, y: 0, z: 0, r: RA }, { m: M + 'sifon', x: A.p(0, -13.6)[0], y: ZB, z: A.p(0, -13.6)[1], r: RA },
     { m: M + 'dromon-kurekli', x: B.p(0, 0)[0], y: 0, z: B.p(0, 0)[1], r: RB, lod: 'orta' }, { m: M + 'sifon', x: B.p(0, -13.6)[0], y: ZB, z: B.p(0, -13.6)[1], r: RB, lod: 'orta' },

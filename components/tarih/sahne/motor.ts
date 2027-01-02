@@ -8,9 +8,25 @@ import { Yonetmen } from './kamera';
 import { Gezgin } from './gez';
 import { SahneSesi } from './ses';
 import { tonKur } from './isik';
+import { Sinema, type SinemaAyar, type SinemaDuzey } from './sinema';
+import { gorunus } from './gorunus';
+import { KURGU } from './kurgu';
 import type { Seviye } from '@/components/tarih3d/kalite';
 
 const DPR: Record<Seviye, number> = { hafif: 1.15, dengeli: 1.5, yuksek: 2 };
+/**
+ * Kare süresi uzadıkça inilen basamaklar: sinema katmanının inceliği, iç çözünürlük, kalabalığın sıklığı, yansımanın iki karede bire inmesi.
+ * Ekranın kendi çözünürlüğü değişmez; son geçiş keskinleştirerek büyütür.
+ */
+const BASAMAK: { duzey: SinemaDuzey; olcek: number; kisi: number; seyrek: boolean }[] = [
+  { duzey: 3, olcek: 1, kisi: 1, seyrek: false },
+  { duzey: 3, olcek: 0.88, kisi: 1, seyrek: false },
+  { duzey: 2, olcek: 1, kisi: 1, seyrek: false },
+  { duzey: 2, olcek: 0.88, kisi: 0.8, seyrek: false },
+  { duzey: 2, olcek: 0.88, kisi: 0.64, seyrek: true },
+  { duzey: 2, olcek: 0.76, kisi: 0.55, seyrek: true },
+  { duzey: 1, olcek: 0.8, kisi: 0.5, seyrek: true },
+];
 interface Kayit {
   id: string;
   o: SahneOrnek | null;
@@ -28,6 +44,7 @@ export class SahneMotoru {
   y: Yukleyici;
   private L = new Map<string, Kayit>();
   private etkin: Kayit | null = null;
+  private kesim = 0;
   private istenen: { id: string; an: string; cekim?: string } | null = null;
   private gezgin: Gezgin | null = null;
   private raf = 0;
@@ -39,6 +56,14 @@ export class SahneMotoru {
   private oran = 1;
   /** Yansıma ve hareketli gölge iki karede bir (yavaş ekran kartı) */
   private seyrek = false;
+  /** Sinema katmanı; Hafif'te yok (doğrudan ekrana çizilir) */
+  readonly sinema: Sinema | null;
+  /** Yalnız önizleme: denenen ayarlar sahnenin görünüşünün üstüne yazılır */
+  sinemaEk: Partial<SinemaAyar> | null = null;
+  private basamak = 0;
+  /** Denenip tutmayan basamağın üstüne yeniden çıkılmaz */
+  private tavan = 0;
+  private cikti = -1;
   private no = 0;
   private poz = 0;
   private pozHedef: number | undefined;
@@ -56,7 +81,8 @@ export class SahneMotoru {
     private azalt = false,
   ) {
     tonKur();
-    this.r = new T.WebGLRenderer({ canvas: tuval, antialias: seviye !== 'hafif' || devicePixelRatio < 1.5, alpha: false, powerPreference: 'high-performance', stencil: false });
+    // Sinema katmanı kendi ara yüzeyinde kenar yumuşatır; ekrana yalnız son görüntü yazılır
+    this.r = new T.WebGLRenderer({ canvas: tuval, antialias: seviye === 'hafif' && devicePixelRatio < 1.5, alpha: false, powerPreference: 'high-performance', stencil: false });
     const r = this.r;
     r.toneMapping = T.CustomToneMapping;
     r.outputColorSpace = T.SRGBColorSpace;
@@ -67,7 +93,13 @@ export class SahneMotoru {
     r.setClearColor('#0c0a08', 1);
     this.y = new Yukleyici(r, this.kuyruk);
     this.y.aniz = seviye === 'yuksek' ? 8 : 4;
+    this.y.kapsama = seviye !== 'hafif' || devicePixelRatio < 1.5;
+    this.sinema = seviye === 'hafif' ? null : new Sinema(r);
+    this.tavan = this.basamak = seviye === 'yuksek' ? 0 : 2;
+    this.basamakUygula();
+    this.yonetmen.kam.layers.enable(1);
     this.yonetmen.sabit = azalt;
+    this.yonetmen.kaynak = { kisiler: () => this.sahne?.kisi?.kisiler ?? [], izlenen: (ad) => this.sahne?.izlenen(ad) ?? null };
     tuval.addEventListener('webglcontextlost', this.kayip);
     document.addEventListener('visibilitychange', this.gorunur);
   }
@@ -148,7 +180,7 @@ export class SahneMotoru {
       kam.updateMatrixWorld();
     }
     o.kare(0, kam, 1);
-    await this.kuyruk.is(() => {}, () => o.biten);
+    await this.kuyruk.is(() => Sinema.katmanla(o.kok), () => o.biten);
     const ag: T.Mesh[] = [];
     o.kok.traverse((x) => {
       if ((x as T.Mesh).isMesh || (x as T.Points).isPoints || (x as T.Line).isLine || (x as unknown as T.Sprite).isSprite) ag.push(x as T.Mesh);
@@ -156,16 +188,17 @@ export class SahneMotoru {
     // Isıtma ara yüzeye çizer ama ekranın sürümünü kullanmalı: yoksa three her malzemeyi ikinci kez, kareyi bekleterek derler
     const ekran = new T.WebGLRenderTarget(8, 8, { samples: 0, colorSpace: T.SRGBColorSpace });
     (ekran as T.WebGLRenderTarget & { isXRRenderTarget: boolean }).isXRRenderTarget = true;
-    const yuzey = [ekran];
+    const S = this.sinema;
+    const yuzey = S ? [new T.WebGLRenderTarget(8, 8, { samples: 4, type: T.HalfFloatType })] : [ekran];
     // Su yansıması gerçek bir ara yüzeye çizilir; three orası için ayrı (ton eşlemesiz) bir sürüm ister, o da burada hazırlanır
     const yansir = !!(o.deniz && o.v.deniz?.yansima);
-    if (yansir) yuzey.unshift(new T.WebGLRenderTarget(8, 8, { samples: 0 }));
+    if (yansir && !S) yuzey.unshift(new T.WebGLRenderTarget(8, 8, { samples: 0 }));
     try {
       for (const rt of yuzey) await this.isitYuzey(o, kam, ag, rt);
       // Son olarak bir tam kare: gölge haritası ve kalan durum
       await this.kuyruk.ekle(
         (function* () {
-          r.setRenderTarget(ekran);
+          r.setRenderTarget(yuzey[yuzey.length - 1]!);
           r.render(o.kok, kam);
           r.setRenderTarget(null);
           yield;
@@ -174,7 +207,10 @@ export class SahneMotoru {
         })(),
         () => o.biten,
       );
+      // Havadaki ışığın gölge haritası (pencereden giren güneş) da burada, dilim dilim
+      if (S && !o.biten) await this.kuyruk.ekle(S.hazirla(o), () => o.biten);
     } finally {
+      ekran.dispose();
       yuzey.forEach((rt) => rt.dispose());
     }
     o.t = 0;
@@ -234,7 +270,8 @@ export class SahneMotoru {
     if (this.istenen?.id !== id || this.istenen.an !== an || this.biten) return;
     const ayni = this.etkin?.id === id;
     this.etkin = this.L.get(id) ?? null;
-    const c: Cekim | undefined = o.v.cekim[an] ?? Object.values(o.v.cekim)[0];
+    const c0: Cekim | undefined = o.v.cekim[an] ?? Object.values(o.v.cekim)[0];
+    const c = c0 && { ...c0, ...KURGU[an] };
     o.anaGec(an);
     this.pozHedef = c?.poz;
     if (!ayni) this.poz = 0;
@@ -281,6 +318,16 @@ export class SahneMotoru {
     if (this.sure.length < 45) return;
     const s = [...this.sure].sort((a, b) => a - b)[Math.floor(this.sure.length * 0.6)]!;
     this.sure.length = 0;
+    if (this.sinema) {
+      if (s > 1 / 38 && this.basamak < BASAMAK.length - 1) {
+        // Az önce çıkılan basamak tutmadıysa orada kalınır: görüntü gidip gelmez
+        if (this.cikti === this.basamak) this.tavan = this.basamak + 1;
+        this.basamak++;
+      } else if (s < 1 / 56 && this.basamak > this.tavan) this.cikti = --this.basamak;
+      else return;
+      this.basamakUygula();
+      return;
+    }
     const once = this.oran;
     if (s > 1 / 38) {
       if (this.olcum > 0.55) this.olcum *= 0.8;
@@ -296,13 +343,23 @@ export class SahneMotoru {
       this.boyut(q.x, q.y);
     }
   }
-  ciz(dt: number) {
+  private basamakUygula() {
+    if (!this.sinema) return;
+    const b = BASAMAK[this.basamak]!;
+    this.sinema.duzey = b.duzey;
+    this.sinema.olcek = b.olcek;
+    this.olcum = b.kisi;
+    this.seyrek = b.seyrek;
+  }
+  /** `alt` > 0: durağan kare (kapak görseli, önizleme); kareler arası birikim yerine o kadar alt kare toplanır. */
+  ciz(dt: number, alt = 0) {
     const o = this.sahne;
     if (!o) return;
     const kam = this.yonetmen.kam;
     if (this.gezgin) this.gezgin.kare(dt, kam, o.sarsinti);
     else this.yonetmen.kare(dt, o.sarsinti);
     o.kare(dt, kam, this.olcum);
+    if (!this.gezgin && this.yonetmen.izliyor) this.yonetmen.kare(0, o.sarsinti);
     const r = this.r;
     // Çekimin kendi pozlaması varsa uçuş sırasında yumuşakça geçilir; sahne değişince doğrudan
     const hedef = this.pozHedef ?? o.v.gok.pozlama;
@@ -311,8 +368,20 @@ export class SahneMotoru {
     r.info.reset();
     const tam = !this.seyrek || this.no++ % 2 === 0;
     r.shadowMap.autoUpdate = tam;
+    if (o.deniz && this.sinema) o.deniz.incelik = this.sinema.duzey;
     if (tam && o.deniz && o.v.deniz?.yansima) o.deniz.yansit(r, o.kok, kam);
-    r.render(o.kok, kam);
+    const S = this.sinema;
+    if (S) {
+      if (this.kesim !== this.yonetmen.kesim) {
+        this.kesim = this.yonetmen.kesim;
+        S.kes();
+      }
+      S.a = this.sinemaEk ? { ...gorunus(o.v, this.istenen?.an), ...this.sinemaEk } : gorunus(o.v, this.istenen?.an);
+      const me = this.yonetmen.mercek;
+      if (me.aciklik && !this.gezgin) S.a = { ...S.a, ...me };
+      if (alt) S.ciz(o, kam, this.poz, alt);
+      else S.canli(o, kam, this.poz);
+    } else r.render(o.kok, kam);
     this.onKare?.(this);
   }
   /** Her çizilen kareden sonra çağrılacak iş (bilgi noktalarının yeri); null: bırak. */
@@ -335,6 +404,8 @@ export class SahneMotoru {
     const an = this.istenen?.an ?? '';
     o.yuruAlani(an);
     this.gezgin = new Gezgin(o, this.ses, an);
+    this.gezgin.sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    o.hacimKur(an);
     this.yonetmen.yuruyus(this.yonetmen.kam.aspect < 1 ? 68 : 58);
     this.onOlay({ tur: 'gez', acik: true });
     if (!this.acik) this.basla();
@@ -363,6 +434,11 @@ export class SahneMotoru {
     if (!o?.yuru) return null;
     const kam = this.yonetmen.kam;
     const v = new T.Vector3(x * 2 - 1, 1 - y * 2, 0.5).unproject(kam).sub(kam.position).normalize();
+    if (this.gezgin?.kip === 'uc') {
+      // Uçarken dokunulan yüzeyin önüne kadar gidilir; boşluğa dokununca o yöne
+      const t = o.hacim!.isin(kam.position, v, 120);
+      return kam.position.clone().addScaledVector(v, Math.max(0, t - (o.v.gok.ic ? 1.2 : 4)));
+    }
     if (v.y > -0.02) return null;
     for (let t = 0.6; t < 40; t += 0.15) {
       const px = kam.position.x + v.x * t;
@@ -381,6 +457,7 @@ export class SahneMotoru {
     this.L.clear();
     this.y.birak();
     this.ses.birak();
+    this.sinema?.birak();
     this.r.dispose();
   }
 }

@@ -126,10 +126,10 @@ export function SahneKaynaklari() {
         </Bolum>
 
         {SAHNE_ATIF.length > 0 && (
-          <Bolum id="modeller" eyebrow="Atıflar" title="Başkalarının modelleri">
+          <Bolum id="modeller" eyebrow="Atıflar" title="Başkalarının modelleri ve hareketleri">
             <p className="max-w-[68ch] font-serif text-[17px] leading-relaxed text-ink-2">
-              Yapıların çoğu bu belgesel için yapıldı. Aşağıdaki modeller, sahiplerinin izin verdiği lisanslarla kullanıldı; sahnelere uysun diye sadeleştirildi ve
-              yeniden boyutlandırıldı.
+              Yapıların çoğu bu belgesel için yapıldı. İnsanların yürüyüşü, duruşu ve iş görüşü gerçek kişilerden kaydedilmiş hareketlerden gelir. Aşağıdaki
+              modeller ve hareket kayıtları, sahiplerinin izin verdiği lisanslarla kullanıldı; sahnelere uysun diye uyarlandı ve kısaltıldı.
             </p>
             <ul className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {SAHNE_ATIF.map((a) => (

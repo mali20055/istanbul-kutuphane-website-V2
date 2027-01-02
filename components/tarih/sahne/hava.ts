@@ -3,6 +3,10 @@
 import * as T from 'three';
 import type { HavaTanim, V3 } from './tipler';
 import { SIS, type IsikBirimleri } from './isik';
+import { DumanPerde, DumanSutunu, HACIM_KATMAN, hacimYap, type HacimOrtam } from './duman';
+import { alevKur } from './ates';
+import { Yagmur } from './yagmur';
+import { PUF_PARCA, PUF_TEPE, pufDoku } from './puf';
 
 let gurultu: T.DataTexture | null = null;
 /** Duman ve alevin ortak gürültüsü: ilk gerektiğinde bir kez, dilim dilim üretilir. */
@@ -70,17 +74,22 @@ export interface HavaOge {
   /** 0..1 yoğunluk; olaylar açıp kapatır. */
   guc: (v: number) => void;
   kare?: (dt: number, t: number, kam: T.Camera) => void;
+  /** Hacimli duman: kaynağın yeri ve hızı buradan değişir. */
+  sutun?: DumanSutunu;
 }
 type Bir = Record<string, { value: unknown }>;
 export class Hava {
   kok = new T.Group();
   ogeler: HavaOge[] = [];
   private r: () => number;
+  private perde: DumanPerde | null = null;
+  private hacimler: T.Object3D[] = [];
   constructor(
     private u: IsikBirimleri,
     private gunes: { renk: T.Color; guc: number },
     private ortam: T.Color,
     private az: number,
+    private o: Pick<HacimOrtam, 'r' | 'ic' | 'seviye'> & { zemin: ((x: number, z: number) => number) | null; su: number | null },
   ) {
     let a = 12345;
     this.r = () => {
@@ -95,25 +104,50 @@ export class Hava {
     this.ogeler.push(q);
     this.kok.add(q.kok);
     if (o.gizle) q.guc(0);
+    if (q.sutun) this.hacimEkle(q.kok);
     return q;
+  }
+  /** Işın yürütülen hacim (duman sütunu, alev demeti): yarım boydaki geçişte çizilir. Hafif düzeyde o geçiş yoktur, doğrudan çizilir. */
+  hacimEkle(x: T.Object3D) {
+    this.kok.add(x);
+    if (this.o.seviye === 'hafif') return;
+    hacimYap(x);
+    this.hacimler.push(x);
+    if (!this.perde) this.kok.add((this.perde = new DumanPerde()).ag);
+  }
+  /** Hacimli duman varsa `yuz`un verdiği yarım boy yüzeye çizilir; saydam çizimde kendi sırasında görüntüye karışır. */
+  hacimCiz(kam: T.PerspectiveCamera, yuz: () => T.WebGLRenderTarget) {
+    if (!this.perde) return;
+    if (this.hacimler.some((o) => o.visible)) this.perde.ciz(this.o.r, this.kok, kam, yuz());
+    else this.perde.kapat();
+  }
+  /** Tek geçişli çizim: dumanlar saydamlarla birlikte, doğrudan girer. */
+  hacimAc(kam: T.PerspectiveCamera) {
+    this.perde?.kapat();
+    kam.layers.enable(HACIM_KATMAN);
   }
   bul(ad: string) {
     return this.ogeler.filter((o) => o.ad === ad);
   }
   private duman(o: HavaTanim): HavaOge {
     const Y = o.yerler ?? [o.yer!];
+    if (o.cizim !== 'kart' && this.o.seviye !== 'hafif') {
+      const s = new DumanSutunu({ ...this.o, u: this.u, gunes: this.gunes, ortam: this.ortam }, { yerler: Y, n: o.n ?? 22, boyut: o.boyut ?? [0.5, 4], omur: o.omur ?? 9, hiz: o.hiz ?? 1.4, ruzgar: o.ruzgar ?? [0.7, 0, 0.25], renk: renk(o.renk ?? '#8d8983'), yogun: o.yogun ?? 0.42, koz: o.koz ?? 0, tohum: Y.map(() => this.r()) });
+      if (o.atil) for (const h of s.hiz) h.set(-o.atil[0], -o.atil[1], -o.atil[2], 1);
+      return { kok: s.ag, sutun: s, guc: (v) => s.guc(v), kare: (_dt, _t, kam) => s.kare(kam) };
+    }
     const her = Math.max(4, Math.round((o.n ?? 22) * this.az));
     const n = Y.length * her;
     const guc = { value: 1 };
-    const b: Bir = { ...this.u, gr: { value: gurultuDoku() }, guc, omur: { value: o.omur ?? 9 }, hiz: { value: o.hiz ?? 1.4 }, boyut: { value: new T.Vector2(...(o.boyut ?? [0.5, 4])) }, ruzgar: { value: new T.Vector3(...(o.ruzgar ?? [0.7, 0, 0.25])) }, renk: { value: renk(o.renk ?? '#8d8983') }, yogun: { value: o.yogun ?? 0.42 }, isk: { value: this.gunes.renk.clone().multiplyScalar(this.gunes.guc * 0.16) }, ort: { value: this.ortam.clone() }, koz: { value: o.koz ?? 0 } };
+    const b: Bir = { ...this.u, ...pufDoku(this.o.r), guc, omur: { value: o.omur ?? 9 }, hiz: { value: o.hiz ?? 1.4 }, boyut: { value: new T.Vector2(...(o.boyut ?? [0.5, 4])) }, ruzgar: { value: new T.Vector3(...(o.ruzgar ?? [0.7, 0, 0.25])) }, atil: { value: new T.Vector3(...(o.atil ?? [0, 0, 0])) }, renk: { value: renk(o.renk ?? '#8d8983') }, yogun: { value: o.yogun ?? 0.42 }, isk: { value: this.gunes.renk.clone().multiplyScalar(this.gunes.guc * 0.16) }, ort: { value: this.ortam.clone() }, koz: { value: o.koz ?? 0 } };
     const m = parcacik(
       n,
       b,
-      `attribute vec3 yer;attribute vec4 rs;uniform float uZaman,omur,hiz;uniform vec2 boyut;uniform vec3 ruzgar;varying vec2 q;varying float yas,rs1;varying vec3 vY;
-void main(){float t=fract(uZaman/omur*(.85+.3*rs.y)+rs.x);yas=t;rs1=rs.z;float s=mix(boyut.x,boyut.y,pow(t,.7))*(.75+.5*rs.w);vec3 p=yer;p.xz+=(rs.zw-.5)*boyut.x*1.2;p.y+=hiz*omur*(t-.32*t*t);p+=ruzgar*omur*t*t*(.7+.6*rs.y);p.x+=sin(t*7.+rs.x*20.)*s*.18;p.z+=cos(t*6.+rs.y*20.)*s*.18;vY=p;float a=rs.x*6.28+t*(rs.y-.5)*2.4;vec2 k=mat2(cos(a),sin(a),-sin(a),cos(a))*position.xy;q=position.xy;vec4 v=viewMatrix*vec4(p,1.);v.xy+=k*s;gl_Position=projectionMatrix*v;}`,
-      `varying vec2 q;varying float yas,rs1;varying vec3 vY;uniform sampler2D gr;uniform float yogun,guc,koz,uZaman;uniform vec3 renk,isk,ort;${SIS}
-void main(){float r=length(q);if(r>1.)discard;float n=texture2D(gr,q*.22+rs1*3.7+vec2(0.,-yas*.35)).r*.65+texture2D(gr,q*.5+rs1*9.1).g*.5;float a=smoothstep(.05,.8,(1.-r)*1.25-.55+n*.85-.18);a*=smoothstep(0.,.07,yas)*pow(1.-yas,1.35)*yogun*guc;if(a<.004)discard;
- vec3 c=renk*(ort*(.75+.5*n)+isk*(.5+.8*n)*(1.-.35*r));c+=vec3(1.6,.55,.12)*koz*pow(1.-yas,9.)*n;c=sisle(c,vY);gl_FragColor=vec4(c,a);${SON}}`,
+      `attribute vec3 yer;attribute vec4 rs;uniform float uZaman,omur,hiz;uniform vec2 boyut;uniform vec3 ruzgar,atil,uGunesYon;varying float yas,taban;varying vec3 vY;${PUF_TEPE}
+void main(){float t=fract(uZaman/omur*(.85+.3*rs.y)+rs.x);yas=t;float s=mix(boyut.x,boyut.y,pow(t,.7))*(.75+.5*rs.w)*1.15;vec3 p=yer;p.xz+=(rs.zw-.5)*boyut.x*1.2;p.y+=hiz*omur*(t-.32*t*t);p+=ruzgar*omur*t*t*(.7+.6*rs.y)+atil*omur*t*(.7+.6*rs.w);p.x+=sin(t*7.+rs.x*20.)*s*.18;p.z+=cos(t*6.+rs.y*20.)*s*.18;${o.yerde ? 'p.y+=s*.2;' : ''}vY=p;vec2 k=pufKur(position.xy,rs.x*6.28+t*(rs.y-.5)*2.4,rs.z)*s${o.yerde ? '*vec2(1.,.6)' : ''};vec4 v=viewMatrix*vec4(p,1.);v.xy+=k;taban=${o.yerde ? '(p.y+viewMatrix[1][0]*k.x+viewMatrix[1][1]*k.y-.03)/(.12+.42*s)' : '1.'};gl_Position=projectionMatrix*v;}`,
+      `varying float yas,taban;varying vec3 vY;uniform float yogun,guc,koz;uniform vec3 renk,isk,ort;${SIS}${PUF_PARCA}
+void main(){vec4 w=pufOku(yas*.8);float a=w.w*smoothstep(0.,.07,yas)*pow(1.-yas,1.35)*min(yogun*1.25,1.)*guc*smoothstep(0.,1.,taban)*smoothstep(.3,1.8,distance(vY,cameraPosition));if(a<.004)discard;
+ vec3 c=renk*ort*(.25+.95*w.y)+(renk*1.25+.01)*isk*(.10+1.45*w.x);c+=vec3(1.7,.55,.11)*koz*pow(1.-yas,8.)*(.2+w.z);c=sisle(c,vY);gl_FragColor=vec4(c,a);${SON}}`,
     );
     const y: number[] = [];
     const s: number[] = [];
@@ -122,32 +156,11 @@ void main(){float r=length(q);if(r>1.)discard;float n=texture2D(gr,q*.22+rs1*3.7
     ek(m.geometry, 'rs', 4, s);
     return { kok: m, guc: (v) => ((guc.value = v), (m.visible = v > 0.01)) };
   }
-  /** Alev: kandil (boy .06), meşale (.35), yangın (3+). Göze göre dönen levha, üstü yalaz. */
+  /** Alev: kandil (boy .06), meşale (.35), yangın (3+). */
   private ates(o: HavaTanim): HavaOge {
-    const Y = o.yerler ?? [o.yer!];
     const boy = o.boy ?? 0.35;
-    const kat = boy > 1 ? Math.max(2, Math.round(5 * this.az)) : boy > 0.15 ? 2 : 1;
-    const guc = { value: 1 };
-    const isi = o.parlak ?? (boy < 0.12 ? 10 : 6);
-    const b: Bir = { ...this.u, gr: { value: gurultuDoku() }, guc, boy: { value: boy }, isi: { value: isi }, renk: { value: renk(o.renk ?? '#ff8a2a') }, kat: { value: kat } };
-    const m = parcacik(
-      Y.length * kat,
-      b,
-      `attribute vec3 yer;attribute vec4 rs;uniform float boy,uZaman,kat,guc;varying vec2 q;varying float rs1;varying vec3 vY;
-void main(){q=position.xy;rs1=rs.x;float g=kat>2.?1.:0.,b=boy*(.8+.4*rs.y)*(.4+.6*guc);vec3 p=yer+vec3((rs.y-.5)*boy*.8*g,0.,(rs.z-.5)*boy*.8*g);vY=p;vec3 sag=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);float e=b*(kat>2.?.55:.36);p+=sag*position.x*e*(1.+.1*sin(uZaman*9.+rs.x*30.));p.y+=(position.y*.5+.42)*b;p+=sag*(position.y+1.)*(position.y+1.)*.05*b*sin(uZaman*4.7+rs.x*40.);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-      `varying vec2 q;varying float rs1;varying vec3 vY;uniform sampler2D gr;uniform float uZaman,isi,guc,boy,uSisUzak;uniform vec3 renk;
-void main(){float y=clamp(q.y*.5+.5,.004,1.);float n=texture2D(gr,vec2(q.x*.16+rs1*5.,y*.24-uZaman*.42*(boy>1.?.55:1.)-rs1*3.)).r,n2=texture2D(gr,vec2(q.x*.34+rs1*2.,y*.5-uZaman*.75)).g;
- float w=mix(.62,.05,pow(y,1.15))*smoothstep(0.,.16,y);float x=abs(q.x+(n-.5)*.75*y)+(n2-.5)*.35*y;float a=smoothstep(w,w*.35,x)*smoothstep(1.,.62,y+(n-.5)*.7);
- float ic=smoothstep(w*.75,0.,x)*(1.-y);vec3 c=mix(renk,vec3(1.,.78,.42),ic)*isi*(.35+.9*ic);float d=length(cameraPosition-vY);
- float hal=exp(-dot(q*vec2(1.,.8)+vec2(0.,.3),q*vec2(1.,.8)+vec2(0.,.3))*5.)*.05;vec3 s=(c*a+renk*hal*isi*.5)*guc*exp(-d/uSisUzak);if(s.r<.004)discard;gl_FragColor=vec4(s,1.);${SON}}`,
-      { toplamali: true },
-    );
-    const y: number[] = [];
-    const s: number[] = [];
-    for (const p of Y) for (let i = 0; i < kat; i++) (y.push(...p), s.push(this.r(), this.r(), this.r(), this.r()));
-    ek(m.geometry, 'yer', 3, y);
-    ek(m.geometry, 'rs', 4, s);
-    return { kok: m, guc: (v) => ((guc.value = v), (m.visible = v > 0.01)) };
+    const q = alevKur(this.o.r, this.u, this.o.seviye, { yerler: o.yerler ?? [o.yer!], boy, parlak: o.parlak ?? (boy < 0.12 ? 10 : 6), renk: renk(o.renk ?? '#ff8a2a'), ruzgar: [o.ruzgar?.[0] ?? 0.12, o.ruzgar?.[2] ?? 0.05], tohum: this.r, az: this.az, kivilcim: !this.o.ic || boy > 0.7 });
+    return { kok: q.ag, guc: q.guc };
   }
   /** Pencereden giren ışık huzmesi: her pencereden güneş yönünde uzanan saydam kutu. */
   private isin(o: HavaTanim): HavaOge {
@@ -320,6 +333,11 @@ void main(){vK=kat;vec3 p=yol(uZaman),q=yol(uZaman+.25),f=normalize(q-p),s=norma
     return { kok: q, guc: (v) => ((guc.value = v), (q.visible = v > 0.01)) };
   }
   private yagmur(o: HavaTanim): HavaOge {
+    if (!o.kar) {
+      const q = new Yagmur(this.o.r, this.u, { n: Math.round((o.n ?? 5200) * this.az), ruzgar: [o.ruzgar?.[0] ?? 1.2, o.ruzgar?.[2] ?? 0.4], ortam: this.ortam, zemin: this.o.zemin, su: this.o.su, tohum: this.r });
+      q.ayar(1);
+      return { kok: q.kok, guc: (v) => q.ayar(v), kare: (_dt, _t, kam) => q.kare(kam) };
+    }
     const n = Math.round((o.n ?? 900) * this.az);
     const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0]), 3));
@@ -332,14 +350,13 @@ void main(){vK=kat;vec3 p=yol(uZaman),q=yol(uZaman+.25),f=normalize(q-p),s=norma
       Array.from({ length: n * 3 }, () => this.r()),
     );
     const guc = { value: 1 };
-    const kar = !!o.kar;
     const m = new T.ShaderMaterial({
-      uniforms: { ...this.u, guc, ort: { value: this.ortam.clone().multiplyScalar(kar ? 0.9 : 0.35) }, hiz: { value: kar ? 1.2 : 11 }, boy: { value: kar ? 0.03 : 0.5 }, en: { value: kar ? 0.014 : 0.0035 } },
+      uniforms: { ...this.u, guc, ort: { value: this.ortam.clone().multiplyScalar(0.9) } },
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
-      vertexShader: `attribute vec3 rs;uniform float uZaman,hiz,boy,en;void main(){vec3 k=vec3(26.,15.,26.),c=cameraPosition;vec3 p=rs*k+vec3(${kar ? 'sin(uZaman*.8+rs.y*30.)*.6' : 'uZaman*1.2'},-uZaman*hiz*(.85+.3*rs.x),0.);p=mod(p-c+k*.5,k)-k*.5+c;vec3 sag=normalize(cross(vec3(0.,1.,0.),c-p));p+=sag*position.x*en+vec3(-.10,1.,0.)*position.y*boy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-      fragmentShader: `uniform vec3 ort;uniform float guc;void main(){gl_FragColor=vec4(ort,${kar ? '.85' : '.32'}*guc);${SON}}`,
+      vertexShader: `attribute vec3 rs;uniform float uZaman;void main(){vec3 k=vec3(26.,15.,26.),c=cameraPosition;vec3 p=rs*k+vec3(sin(uZaman*.8+rs.y*30.)*.6,-uZaman*1.2*(.85+.3*rs.x),0.);p=mod(p-c+k*.5,k)-k*.5+c;vec3 sag=normalize(cross(vec3(0.,1.,0.),c-p));p+=sag*position.x*.014+vec3(-.10,1.,0.)*position.y*.03;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+      fragmentShader: `uniform vec3 ort;uniform float guc;void main(){gl_FragColor=vec4(ort,.85*guc);${SON}}`,
     });
     const q = new T.Mesh(g, m);
     q.frustumCulled = false;

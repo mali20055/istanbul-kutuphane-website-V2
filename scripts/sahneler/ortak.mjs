@@ -2,6 +2,7 @@
 // Eksen (three.js): X sağ (çoğu sahnede doğu), Y yukarı, Z izleyene doğru (güney). Ölçü metre, açı DERECE.
 // Bir modelin önü +Z'ye bakar; r=90 onu +X'e, r=180 −Z'ye, r=-90 −X'e çevirir.
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { SITE } from './yollar.mjs';
 
@@ -65,7 +66,7 @@ export function serp({ alan: [x0, z0, x1, z1], n, ara = 1, tohum = 1, uygun = ()
  */
 export function arazi(enlem, boylam, aci = 0) {
   const K = SITE + '/public/tarih3d/1453/', j = JSON.parse(fs.readFileSync(K + 'arazi.json')), [W, H] = j.grid, b = j.box;
-  const ham = execFileSync('node', ['-e', `import('${SITE}/scripts/sahneler/node_modules/sharp/dist/index.mjs').then(s=>s.default('${K}arazi.png').removeAlpha().raw().toBuffer()).then(b=>process.stdout.write(b))`], { maxBuffer: 1e8 });
+  const ham = execFileSync('node', ['-e', `require(${JSON.stringify(createRequire(import.meta.url).resolve('sharp'))})('${K}arazi.png').removeAlpha().raw().toBuffer().then(b=>process.stdout.write(b))`], { maxBuffer: 1e8 });
   const al = (i, k) => { i = Math.min(W - 1, Math.max(0, i)); k = Math.min(H - 1, Math.max(0, k)); const o = (k * W + i) * 3; return (ham[o] * 256 + ham[o + 1]) / 20 - 100; };
   const c = Math.cos(derece(aci)), s = Math.sin(derece(aci)), mx = b.w / (b.lon[1] - b.lon[0]), my = b.h / (b.lat[1] - b.lat[0]);
   return (x, z) => {

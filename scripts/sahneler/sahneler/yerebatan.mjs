@@ -17,7 +17,7 @@ export default {
   id: 'yerebatan', ad: 'Yerebatan Sarnıcı', tarih: 'MS 541 dolayları', odak: [-6, 0], yaricap: 34, yakinMenzil: 46, ortaMenzil: 70,
   gok: { hdr: 'gunduz', gunes: { az: 200, yuk: 74, guc: 14, renk: '#fff0d8' }, siddet: 0.6, pozlama: 1.9, ic: true, titresim: 0.05, sis: { renk: '#1a1410', uzak: 130 } },
   zemin: null,
-  deniz: { y: SU, dalga: 0.012, renk: '#0a1512', sig: '#1c3a30', yansima: true, kopuk: 0, boyut: 90, berrak: 0.7 },
+  deniz: { y: SU, dalga: 0.012, tur: 'sarnic', yansima: true, kopuk: 0, boyut: 90, taban: 0, damla: 0.6, ayna: 2.2, sutun: [X(0), Z(0), A, A, 0.36] },
   yapilar: () => [
     ...dizi(NX * NZ, (n) => { const i = n % NX, j = Math.floor(n / NX), q = kuyu(i, j), med = (i === 1 && j === 1) || (i === 2 && j === 1); return { m: q != null ? '#yerebatan/goz-kuyu' : med ? '#yerebatan/goz-medusa' : `#yerebatan/goz-${(i * 7 + j * 5) % 9 < 3 ? 'a' : (i * 3 + j) % 5 ? 'b' : 'c'}`, x: X(i), y: 0, z: Z(j), r: q ?? 0, modul: false, ...(i < 5 && j < 4 ? { lod: 'yakin' } : {}) }; }),
     ...dizi(NX * NZ, (n) => ({ m: '#yerebatan/doseme', x: X(n % NX), y: 0, z: Z(Math.floor(n / NX)), modul: false, lod: 'uzak' })),

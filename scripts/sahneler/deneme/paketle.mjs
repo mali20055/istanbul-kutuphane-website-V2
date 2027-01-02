@@ -43,8 +43,8 @@ for (const d of ['tarih', 'gezi', 'img', 'icons']) fs.cpSync(path.join(K, 'publi
   const havuz = ['doku', 'esya', 'kisi'];
   for (const d of fs.readdirSync(S)) if (fs.existsSync(path.join(S, d, 'sahne.json'))) for (const f of ['sahne.json', 's.glb']) if (fs.existsSync(path.join(S, d, f))) topla(path.join(S, d, f));
   // Önce kullanılan eşya ve kişiler, sonra onların dokuları
-  // zemin-<kat>-r/n adları çalışma anında kurulur, sahne.json'da geçmez: hepsi kalır
-  const kullan = (x) => x.startsWith('zemin-') || gonder.has(x) || gonder.has(x.replace(/\.[^.]+$/, '')) || gonder.has(x.split('.')[0]);
+  // Yerin katmanları (yer-<kat>-r/n), kabartma ve kaya adları çalışma anında kurulur, sahne.json'da geçmez: hepsi kalır
+  const kullan = (x) => /^(yer[-.]|detay\.|kaya[-.])/.test(x) || gonder.has(x) || gonder.has(x.replace(/\.[^.]+$/, '')) || gonder.has(x.split('.')[0]);
   for (const k of havuz.slice(1)) for (const f of fs.readdirSync(path.join(S, k))) if (kullan(f)) topla(path.join(S, k, f));
   let n = 0, b = 0;
   for (const k of havuz) for (const f of fs.readdirSync(path.join(S, k))) if (!kullan(f)) { const p = path.join(S, k, f); n++; b += fs.statSync(p).size; fs.rmSync(p); }

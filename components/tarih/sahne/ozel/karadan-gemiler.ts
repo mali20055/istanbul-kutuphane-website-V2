@@ -365,7 +365,20 @@ export default function karadanGemiler(s: SahneOrnek): OzelSahne {
       }
       // Gemi suya inince halat bırakılır, tutanlar iki yana çekilir
       const bit = yum(m, SU - 16, SU + 40);
-      if (bit > 0) l += Math.sign(b.l || 1) * bit * (8 + (b.sira % 5) * 1.6);
+      if (bit > 0) l += Math.sign(b.l || 1) * bit * (2 + (b.sira % 5) * 0.6);
+      // Halatın bağlı olmadığı yerde (sırtı aşarken, gemi suya inince) kimse boşluğu çekmez: dinlenir, kimi sevinir
+      if (b.tur === 'halat' && s.kisi) {
+        const bosta = m >= SU - 14 || (f >= 0.12 && f <= 0.88);
+        const y = !bosta ? 'cek' : m >= SU - 14 && (b.sira + b.gemi) % 3 === 0 ? 'alkis' : 'dur';
+        if (q.yap !== y) {
+          s.kisi.hareket(q, y, 0.6, ((b.sira * 0.37) % 1) * 0.5);
+          if (y === 'cek') {
+            q.klip[2] = 1 / VURUS;
+            q.klip[3] = ((b.sira * 0.37) % 1) * 0.16 - 0.08;
+          }
+        }
+        if (bosta) yon = m >= SU - 14 ? ((b.sira * 0.61) % 1) * 0.9 - 0.45 : yon;
+      }
       const ms = son + a + (b.tur === 'halat' ? geri * 0.12 : 0);
       yer(ms, l, g);
       q.gor = ms > 62 && m < SU + 260 && ms < SU - 8;

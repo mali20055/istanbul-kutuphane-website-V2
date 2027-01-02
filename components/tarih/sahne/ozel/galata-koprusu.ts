@@ -224,13 +224,30 @@ const kur: OzelKur = (s) => {
     });
   };
 
-  // ---- baca dumanı: her tanecik doğduğu anda bacanın olduğu yerde kalır, gemi ilerledikçe iz bırakır
-  const duman = s.hava?.bul('baca')[0]?.kok as T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined;
+  // ---- baca dumanı: duman doğduğu yerde kalır, gemi ilerledikçe arkasında iz bırakır. Hacimli sütun geminin hızını alır,
+  // kartlar doğdukları andaki bacadan başlar
+  const baca = s.hava?.bul('baca')[0];
+  const duman = baca?.sutun ? undefined : (baca?.kok as T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined);
+  const bacaYer = (g: number, saat: number, v: T.Vector3) => {
+    yer(g, saat, V[2]!);
+    const w = V[2]!;
+    return v.set(w[0]! + Math.sin(w[2]!) * -3.1, 12.3, w[1]! + Math.cos(w[2]!) * -3.1);
+  };
+  const b0 = new T.Vector3();
+  const b1 = new T.Vector3();
   const dYer = duman?.geometry.getAttribute('yer') as T.BufferAttribute | undefined;
   const dRs = duman?.geometry.getAttribute('rs') as T.BufferAttribute | undefined;
   const omur = (duman?.material.uniforms.omur?.value as number | undefined) ?? 11;
   const tur = dRs ? new Float64Array(dRs.count).fill(NaN) : null;
-  const dumanKare = (t: number, saat: number) => {
+  const dumanKare = (saat: number) => {
+    const S = baca?.sutun;
+    if (S)
+      for (let g = 0; g < 2; g++) {
+        bacaYer(g, saat, b0);
+        bacaYer(g, saat - 2.5, b1);
+        S.yer[g]!.set(b0.x, b0.y, b0.z, S.yer[g]!.w);
+        S.hiz[g]!.set((b0.x - b1.x) / 2.5, 0, (b0.z - b1.z) / 2.5, 1);
+      }
     if (!dYer || !dRs || !tur) return;
     const her = dRs.count / 2;
     let degis = false;
@@ -241,13 +258,11 @@ const kur: OzelKur = (s) => {
       if (tur[i] === n) continue;
       tur[i] = n;
       const g = i < her ? 0 : 1;
-      yer(g, saat - (f - n) / h, V[2]!);
-      const w = V[2]!;
-      dYer.setXYZ(i, w[0]! + Math.sin(w[2]!) * -3.1, 12.3, w[1]! + Math.cos(w[2]!) * -3.1);
+      bacaYer(g, saat - (f - n) / h, b0);
+      dYer.setXYZ(i, b0.x, b0.y, b0.z);
       degis = true;
     }
     if (degis) dYer.needsUpdate = true;
-    void t;
   };
 
   // ---- dümen suyu: geminin geçtiği yolda açılan köpük şeridi
@@ -353,7 +368,7 @@ void main(){float yas=vQ.y,k=abs(vQ.x);float n=nn(vY.xz*1.1)*.5+nn(vY.xz*2.7+uZa
     }
     if (cimaci) cimaci.kisiler.forEach((_, i) => yap(cimaci, i, m > P - 7 || (m > DUR - 5 && m < DUR + 3) || m < 2 ? 'cek' : 'dur'));
     yolcuKare(saat);
-    dumanKare(s.t, saat);
+    dumanKare(saat);
     izKare(saat);
     // arabalar: iki at, sürücü; çift numaralılarda müşteri
     araba.forEach((h, i) => {

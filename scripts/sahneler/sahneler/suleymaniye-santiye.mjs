@@ -30,7 +30,7 @@ export default {
     kare: [30, -46, 100, 76], adim: 1, uzak: 2600, buyume: 1.07, h, kat: ['toprak', 'cakil', 'cayir', 'yamac'], olcek: [3.2, 2.6, 3.4, 4.5],
     agirlik: (x, z, y) => { const n = fbm(x / 7, z / 7, 3, 4), n2 = fbm(x / 19, z / 19, 3, 9), k = duzluk(x, z), yol = 1 - yumusak(yola(x, z) + (n - 0.5) * 2, 1.6, 3.4); return [(0.7 + yol * 1.6 + 0.5 * n) * (1 - 0.8 * k * (1 - yol)), (1 - k) * (0.9 * yumusak(n2, 0.42, 0.62) + 0.35 * yumusak(n, 0.55, 0.75)) * (1 - yol * 0.6), (0.08 * yumusak(n, 0.5, 0.7) + k * (1.6 + 1.2 * n2)) * (1 - yol), k * 0.35 * yumusak(n, 0.5, 0.7) * (1 - yol)]; },
   },
-  deniz: { y: DENIZ, dalga: 0.2, yon: 40, renk: '#0b3a4a', sig: '#3f8580', berrak: 0.4 },
+  deniz: { y: DENIZ, dalga: 0.2, yon: 40, tur: 'bogaz' },
   yapilar: () => [
     ...['govde', 'kubbe', 'iskele', 'minareler', 'avlu'].map((ad) => ({ m: R + ad, x: 0, y: 0, z: 0, lod: 'yakin' })),
     { m: M + 'vinc', x: VX, y: VY - 0.02, z: VZ, r: 90 },

@@ -24,6 +24,7 @@
 //   1582 → { spina: false, heykeller: false, kathisma: false, carceres: false, sfendone: false, bati: false, dogu: false } (zemin yükseldi: anıtlara eksi y verilmeli)
 //   seyirci: { bati, dogu, yay } (z, i) → 'mavi' | 'yesil' | 'karma' | 'mavi-ust' | 'yesil-ust' | null    dilim başına uzak kalabalık ('-ust': ilk 7 sıra boş, gerçek figür için)
 // DÖNEN  { yapilar, seyirci, yasak }   seyirci `esya` listesine, yasak `gez.yasak`a eklenir.
+import { fbm, rastgele, yumusak } from '../ortak.mjs';
 export const OLCU = { z0: -155, z1: 207, xBati: 39.5, R: 38, sira: 20, podyum: 2.5, basamak: [0.4, 0.7], revakKot: 10.5, revak: [15, 20], dis: 20.5, spina: { x: 3, z0: -141.5, z1: 85.5, h: 1.6 }, meta: [88.4, -144.4], dikilitasZ: 25, yilanliZ: -12.4, ormeZ: -56, kathisma: [-50, -12.4] };
 const BOY = OLCU.z1 - OLCU.z0, EGIK = (Math.atan2(1.5, BOY) * 180) / Math.PI, rad = Math.PI / 180;
 /** Pist kenarının x'i (taraf: 'bati' +1, 'dogu' −1) */
@@ -57,9 +58,10 @@ export function hipodrom(o = {}) {
   const T = DILIM.filter((d) => (d.taraf === 'bati' ? bati : dogu));
   T.forEach((d, i) => {
     yapilar.push({ m: '2/hipodrom-tribun-dilimi', x: d.x, y: 0, z: d.z, r: d.r, sx: d.sx, lod: 'yakin', modul: true });
+    yapilar.push({ m: '#hipodrom/podyum-sus', x: d.x, y: 0, z: d.z, r: d.r, sx: d.sx, lod: 'yakin', modul: true });
     const t = S[d.taraf]?.(d.z, i); if (t) seyirci.push({ m: `#hipodrom/seyirci-${t}`, x: d.x, y: 0, z: d.z, r: d.r, sx: d.sx, lod: lod(d.x, d.z, 62, 120) });
   });
-  if (sfendone) YAY.forEach((d, i) => { yapilar.push({ m: '2/hipodrom-sphendone-dilimi', x: d.x, y: 0, z: d.z, r: d.r, lod: 'yakin', modul: true }); if (S.yay?.(d.a, i)) seyirci.push({ m: '#hipodrom/seyirci-yay', x: d.x, y: 0, z: d.z, r: d.r, lod: lod(d.x, d.z, 62, 120) }); });
+  if (sfendone) YAY.forEach((d, i) => { yapilar.push({ m: '2/hipodrom-sphendone-dilimi', x: d.x, y: 0, z: d.z, r: d.r, lod: 'yakin', modul: true }, { m: '#hipodrom/podyum-sus-yay', x: d.x, y: 0, z: d.z, r: d.r, lod: 'yakin', modul: true }); if (S.yay?.(d.a, i)) seyirci.push({ m: '#hipodrom/seyirci-yay', x: d.x, y: 0, z: d.z, r: d.r, lod: lod(d.x, d.z, 62, 120) }); });
   if (carceres) yapilar.push({ m: '#hipodrom/carceres', x: 0, y: 0, z: 0, lod: lod(0, 207, 175, 400) });
   if (kathisma) yapilar.push({ m: '2/kathisma', x: OLCU.kathisma[0], y: 0, z: OLCU.kathisma[1], r: 90, lod: lod(-50, -12.4, 130, 400) });
   // ---- spina: [z, tür]; tür başına anıt. Dikilitaş ve Örme Dikilitaş yerde durur, havuzlar onlarda kesilir.
@@ -83,7 +85,7 @@ export function hipodrom(o = {}) {
       else { havuz(z, az + y + 1.2); uc(az + y + 0.6, 180); uc(az - y - 0.6, 0); z = az - y - 1.2; }
     }
     havuz(z, OLCU.spina.z0 + 1.2); uc(OLCU.spina.z0 + 0.6, 180);
-    yapilar.push({ m: '2/hipodrom-meta', x: 0, y: 0, z: 87.4, r: 0, lod: 'yakin' }, { m: '2/hipodrom-meta', x: 0, y: 0, z: -143.4, r: 180, lod: lod(0, -143, 120, 200) });
+    yapilar.push({ m: '#hipodrom/meta', x: 0, y: 0, z: 87.4, r: 0, lod: 'yakin' }, { m: '#hipodrom/meta', x: 0, y: 0, z: -143.4, r: 180, lod: lod(0, -143, 120, 200) });
     yasak.push([[-3.3, 90.2], [3.3, 90.2], [3.3, -146.2], [-3.3, -146.2]]);
   }
   const H = 1.6, koy = (m, z, y = H, ek = {}) => yapilar.push({ m, x: 0, y: spina ? y : 0, z, lod: lod(0, z, 90, 220), ...ek });
@@ -103,3 +105,57 @@ export function hipodrom(o = {}) {
   if (orme) koy('3/orme-dikilitas', oz, 0, { lod: 'yakin' });
   return { yapilar, seyirci, yasak };
 }
+
+// ---- Çevre: tribünün üstünden ya da uçarken görünen mahalle. Evlerin yeri ve sırası temsilîdir; hipodromun doğusunda saray, batısında konaklar ve kira evleri vardı.
+/** Hipodrom yapısının dış çizgisine uzaklık (m); içeride 0. */
+export const disari = (x, z) => { const a = Math.max(0, Math.abs(x) - 58), b = z > OLCU.z1 + 14 ? z - OLCU.z1 - 14 : z < OLCU.z0 ? Math.max(0, Math.hypot(x, z - OLCU.z0) - 58) : 0; return z < OLCU.z0 ? b : Math.hypot(a, b); };
+/** Uzaktaki arazi: tepe doğuda ve güneybatıda Marmara'ya iner (gerçekte de kıyı yapının 300–400 m ötesindedir), batıda ve kuzeyde alçak sırtlar. Kıyının çizgisi temsilîdir. */
+export const arazi = (x, z) => {
+  const d = disari(x, z); if (d < 90) return 0;
+  const k = Math.max(-x - 318, -z - 452) + 70 * (fbm(x / 150, z / 150, 3, 31) - 0.5), in_ = yumusak(k, -75, 95);
+  return -40 * in_ + (1 - in_) * yumusak(d, 230, 520) * 30 * (fbm(x / 210, z / 210, 3, 8) - 0.3);
+};
+export const DENIZ = { y: -29, dalga: 0.16, yon: 30, tur: 'bogaz' };
+const MAHALLE = {
+  roma: ['insula-01', 'insula-02', 'insula-07', 'insula-04', 'villa-01', 'domus-06', 'kucuk-08', 'kucuk-10'].map((k) => '%2/konut/' + k),
+  saray: ['villa-01', 'domus-06', 'insula-07'].map((k) => '%2/konut/' + k),
+};
+/** Evlerin sokak sıraları: dış çizgiye uzaklık (m) ve doluluk. Yakın sıralar sık, uzaklar seyrek. */
+const SIRA = [[25, 0.96], [52, 0.92], [86, 0.84], [114, 0.74], [150, 0.6], [188, 0.45]];
+/** Evlerin tabanı (en, derinlik; m). İç içe giren evde pişen ışık kararır. */
+const TABAN = { 'domus-06': [21.6, 28.7], 'insula-01': [16.3, 14.9], 'insula-02': [20.1, 16.2], 'insula-04': [28.0, 20.9], 'insula-07': [20.2, 19.6], 'kucuk-08': [7.2, 19.1], 'kucuk-10': [8.5, 16.7], 'villa-01': [15.2, 15.5] };
+// Dik açıya yakın dönüşler: taban kutuları dünya eksenine göre, 2,5 m sokak payıyla
+const kutu = (e) => { const [w, d] = TABAN[e.m.split('/').pop()], c = Math.abs(Math.cos(e.r * rad)), s = Math.abs(Math.sin(e.r * rad)); return [(w * c + d * s) / 2, (w * s + d * c) / 2]; };
+const cakisir = (e, f) => { const a = kutu(e), b = kutu(f); return Math.abs(e.x - f.x) < a[0] + b[0] + 2.5 && Math.abs(e.z - f.z) < a[1] + b[1] + 2.5; };
+/** evler: yapilar listesine; agac: agac listesine. bos(x, z): sahnenin kendi yapısı ya da meydanı olan yer. Sıralar yapının iki yanında düz, kavisli ucun arkasında halka hâlinde gider. */
+export function cevre({ tohum = 5, bos = () => false, dolu = 1, agacSayi = 130 } = {}) {
+  const r = rastgele(tohum), sec1 = (L) => L[Math.floor(r() * L.length)], evler = [], agac = [];
+  const yol = (x, z) => (Math.abs(x + 15) < 62 && z > OLCU.z1 && z < OLCU.z1 + 92) || bos(x, z), YAKIN = 30; // kapıların önü meydan
+  const koy = (x, z, yon, pay) => {
+    const q = r(), tur = sec1(x < 0 ? MAHALLE.saray : MAHALLE.roma), a = yon + Math.floor(r() * 4) * 90 + (r() - 0.5) * 7;
+    x += (r() - 0.5) * 5; z += (r() - 0.5) * 5;
+    if (q > pay * dolu || disari(x, z) < 20 || yol(x, z) || evler.some((e) => cakisir(e, { m: tur, x, z, r: a }))) return;
+    const y = arazi(x, z); if (y < -14) return; // su kenarı boş
+    evler.push({ m: tur, x, z, y: y - 0.25, r: a, modul: true, lod: 'uzak' });
+  };
+  for (const [d, pay] of SIRA) {
+    const adim = d < 100 ? 28 : 34, R = 58 + d;
+    for (let z = OLCU.z0 + 10; z < OLCU.z1 + 130; z += adim) for (const t of [-1, 1]) koy(t * R, z, 0, pay);
+    for (let n = Math.round((Math.PI * R) / adim), k = 1; k < n; k++) { const b = (Math.PI * k) / n; koy(R * Math.cos(b), OLCU.z0 - R * Math.sin(b), (-b * 180) / Math.PI, pay); }
+  }
+  // Kuzeydoğu: kapıların ve meydanın ardındaki sokaklar
+  for (let k = 0; k < 7; k++) for (let x = -250 + (k % 2) * 12; x < 250; x += 31) koy(x, OLCU.z1 + 58 + k * 33, 0, 0.94 - k * 0.07);
+  // Ağaçların çoğu evlerin arasındaki bahçelerde, kalanı uzakta
+  const A = ['0/servi-olgun', '0/defne-agaccigi', '0/fistik-cami-olgun'];
+  for (let n = 0, k = 0; n < agacSayi && k < 9000; k++) {
+    const yakin = n < agacSayi * 0.72, x = (r() - 0.5) * (yakin ? 360 : 760), z = yakin ? OLCU.z0 - 150 + r() * (OLCU.z1 - OLCU.z0 + 400) : 26 + (r() - 0.5) * 900, d = disari(x, z), tur = sec1(A), don = r() * 360, s = 0.75 + r() * 0.4;
+    if (d < 8 || arazi(x, z) < -20 || (yakin && d > YAKIN * 4) || yol(x, z) || evler.some((e) => Math.hypot(e.x - x, e.z - z) < 14.5) || agac.some((e) => Math.hypot(e.x - x, e.z - z) < 6)) continue;
+    agac.push({ m: tur, x, z, r: don, s, dy: -0.2, lod: 'uzak' }); n++;
+  }
+  return { evler, agac };
+}
+/** Kuzeydoğudaki meydanın yapıları (Konstantin çağından sonra): Milion, Zeuxippos hamamı, bazilika avlusu ve kilise. Yönleri doğru, aralıkları ve kilisenin biçimi temsilîdir. */
+export const MEYDAN = [['2/milion', 26, 262, 0], ['2/zeuxippos-hamami', -128, 214, 90], ['2/bazilika', 118, 356, 90], ['2/aya-irini', -96, 392, 0, 1.5]].map(([m, x, z, r, s = 1]) => ({ m, x, y: 0, z, r, s, lod: 'uzak' }));
+export const meydanBos = (x, z) => (Math.abs(x + 128) < 62 && Math.abs(z - 214) < 62) || (Math.abs(x - 118) < 100 && Math.abs(z - 356) < 56) || (Math.abs(x + 96) < 44 && Math.abs(z - 392) < 66);
+/** Zemin karışımı: dışarıda pist kumu yerine koyu toprak. */
+export const disZemin = (ag, dis) => (x, z) => { const k = yumusak(disari(x, z), 0, 14), a = ag(x, z); return k ? a.map((v, i) => v * (1 - k) + (dis[i] ?? 0) * k * (i === 1 ? 1 : 0.5 + fbm(x / 22, z / 22, 3, 12 + i))) : a; };

@@ -1,0 +1,669 @@
+{
+ "kahvehane-1555": {
+  "k0": {
+   "b": "k-4-alim",
+   "h": null,
+   "klip": [
+    "bagdas-dinle",
+    "bagdas"
+   ]
+  },
+  "k1": {
+   "o": "o-sehirli",
+   "klip": [
+    "bagdas-sohbet-b",
+    "bagdas-dinle"
+   ],
+   "tasa": "sag"
+  },
+  "k3": {
+   "klip": [
+    "bagdas-sohbet-a"
+   ],
+   "dinle": false
+  },
+  "k2": {
+   "klip": [
+    "sohbet-a",
+    "dinle-a"
+   ]
+  }
+ },
+ "ayasofya-ic": {
+  "dogu-g": {
+   "ark": {
+    "antik-halk-e": 0.449,
+    "antik-soylu-e": 0.136,
+    "antik-memur": 0.095,
+    "antik-halk-k": 0.218,
+    "antik-soylu-k": 0.102
+   },
+   "disKadin": true
+  },
+  "dogu-k": {
+   "ark": {
+    "antik-halk-e": 0.449,
+    "antik-soylu-e": 0.136,
+    "antik-memur": 0.095,
+    "antik-halk-k": 0.218,
+    "antik-soylu-k": 0.102
+   },
+   "disKadin": true
+  },
+  "halk-g": {
+   "ark": {
+    "antik-halk-e": 0.462,
+    "antik-soylu-e": 0.14,
+    "antik-memur": 0.098,
+    "antik-halk-k": 0.204,
+    "antik-soylu-k": 0.096
+   },
+   "disKadin": true
+  },
+  "halk-g2": {
+   "ark": {
+    "antik-halk-e": 0.462,
+    "antik-soylu-e": 0.14,
+    "antik-memur": 0.098,
+    "antik-halk-k": 0.204,
+    "antik-soylu-k": 0.096
+   },
+   "disKadin": true
+  },
+  "halk-g3": {
+   "ark": {
+    "antik-halk-e": 0.363,
+    "antik-soylu-e": 0.11,
+    "antik-memur": 0.077,
+    "antik-halk-k": 0.306,
+    "antik-soylu-k": 0.144
+   },
+   "disKadin": true
+  },
+  "halk-k": {
+   "ark": {
+    "antik-halk-e": 0.462,
+    "antik-soylu-e": 0.14,
+    "antik-memur": 0.098,
+    "antik-halk-k": 0.204,
+    "antik-soylu-k": 0.096
+   },
+   "disKadin": true
+  },
+  "halk-k2": {
+   "ark": {
+    "antik-halk-e": 0.462,
+    "antik-soylu-e": 0.14,
+    "antik-memur": 0.098,
+    "antik-halk-k": 0.204,
+    "antik-soylu-k": 0.096
+   },
+   "disKadin": true
+  },
+  "halk-k3": {
+   "ark": {
+    "antik-halk-e": 0.363,
+    "antik-soylu-e": 0.11,
+    "antik-memur": 0.077,
+    "antik-halk-k": 0.306,
+    "antik-soylu-k": 0.144
+   },
+   "disKadin": true
+  },
+  "patrik": {
+   "b": "k-3-papaz"
+  }
+ },
+ "hipodrom": {
+  "mavi-*": {
+   "hizip": "mavi",
+   "geri": 0.27
+  },
+  "yesil-*": {
+   "hizip": "yesil",
+   "geri": 0.27
+  },
+  "senlik-mavi": {
+   "hizip": "mavi"
+  },
+  "bayrak-mavi": {
+   "hizip": "mavi"
+  },
+  "senlik-yesil": {
+   "hizip": "yesil"
+  },
+  "bayrak-yesil": {
+   "hizip": "yesil"
+  },
+  "surucu": {
+   "klip": [
+    "dur-b"
+   ],
+   "h": null,
+   "el": {
+    "sag": "y-deri-bant",
+    "bas": "y-roma-migfer"
+   },
+   "kisi": [
+    {
+     "renk": [
+      "#34609c",
+      null,
+      null
+     ],
+     "b": "k-2-candidatus"
+    },
+    {
+     "renk": [
+      "#3f7040",
+      null,
+      null
+     ],
+     "b": "k-2-memur"
+    },
+    {
+     "renk": [
+      "#9a2f26",
+      null,
+      null
+     ],
+     "b": "k-2-muhafiz-nobet"
+    },
+    {
+     "renk": [
+      "#ddd5c2",
+      null,
+      null
+     ],
+     "b": "k-2-katip"
+    },
+    {
+     "renk": [
+      "#34609c",
+      null,
+      null
+     ],
+     "b": "k-2-insaat-iscisi"
+    },
+    {
+     "renk": [
+      "#3f7040",
+      null,
+      null
+     ],
+     "b": "k-2-asker-muhafiz"
+    },
+    {
+     "renk": [
+      "#34609c",
+      null,
+      null
+     ],
+     "b": "k-2-din-adami"
+    },
+    {
+     "renk": [
+      "#3f7040",
+      null,
+      null
+     ],
+     "b": "k-2-zanaatkar-dukkanci"
+    }
+   ]
+  },
+  "porphyrios": {
+   "klip": [
+    "dur-b"
+   ],
+   "h": null,
+   "el": {
+    "sag": "celenk",
+    "govde": "y-deri-bant"
+   },
+   "kisi": [
+    {
+     "renk": [
+      "#3f7040",
+      null,
+      null
+     ],
+     "b": "k-1-yurttas-erkek"
+    }
+   ]
+  }
+ },
+ "dikilitas-390": {
+  "seyirci-*": {
+   "geri": 0.27
+  }
+ },
+ "senlik-1582": {
+  "padisah": {
+   "y": 0.42
+  },
+  "koscu": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-baget-kos-sag",
+    "sol": "y-baget-kos-sol"
+   }
+  },
+  "pehlivan": {
+   "kollar": [
+    "gures",
+    "gures"
+   ],
+   "kisi": [
+    {
+     "b": "k-2-katip",
+     "klip": [
+      "agir-it"
+     ]
+    },
+    {
+     "b": "k-1-yurttas-erkek",
+     "klip": [
+      "agir-it"
+     ]
+    },
+    {
+     "b": "k-2-denizci-hamal",
+     "klip": [
+      "kaz"
+     ]
+    },
+    {
+     "b": "k-2-candidatus",
+     "klip": [
+      "kaz"
+     ]
+    }
+   ]
+  },
+  "tellak": {
+   "renk": [
+    "#e9e1cf",
+    null,
+    null
+   ]
+  },
+  "nakkareci": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-baget-sag",
+    "sol": "y-baget-sol",
+    "govde": "nakkare"
+   },
+   "kollar": [
+    "nakkare",
+    "nakkare"
+   ]
+  }
+ },
+ "kubbealti": {
+  "d0": {
+   "b": "k-3-papaz"
+  },
+  "d3": {
+   "b": "k-2-din-adami"
+  },
+  "d1": {
+   "b": "k-1-yurttas-erkek"
+  }
+ },
+ "selimiye-hastanesi": {
+  "florence": {
+   "b": "k-4-gayrimuslim-kadin"
+  },
+  "rahibe": {
+   "b": "k-3-soylu-kadin",
+   "h": null,
+   "hrenk": [
+    "#33343a"
+   ]
+  }
+ },
+ "karadan-gemiler": {
+  "tayfa": {
+   "otur": true
+  },
+  "dinlenen": {
+   "ark": "os15-azap"
+  },
+  "solak": {
+   "ark": "os15-yeniceri"
+  },
+  "kosculer": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-baget-kos-sag",
+    "sol": "y-baget-kos-sol"
+   }
+  }
+ },
+ "son-saldiri": {
+  "solak": {
+   "ark": "os15-yeniceri"
+  },
+  "tirmanan": {
+   "klip": [
+    "halat-cek"
+   ],
+   "el": {
+    "bas": "y-bork-ak"
+   }
+  },
+  "tirmananUzun": {
+   "klip": [
+    "halat-cek"
+   ],
+   "el": null
+  },
+  "koscu": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-baget-kos-sag",
+    "sol": "y-baget-kos-sol"
+   }
+  }
+ },
+ "rumeli-hisari": {
+  "solak": {
+   "ark": "os15-yeniceri"
+  },
+  "solak2": {
+   "ark": "os15-yeniceri"
+  }
+ },
+ "pantokrator-hastanesi": {
+  "kapidaki": {
+   "ark": {
+    "orta-rahibe": 0.5,
+    "orta-kesis": 0.5
+   }
+  }
+ },
+ "aforoz-1054": {
+  "elci": {
+   "b": "k-2-memur"
+  },
+  "elci-2": {
+   "b": "k-2-insaat-iscisi"
+  },
+  "elci-3": {
+   "b": "k-2-katip"
+  }
+ },
+ "runler": {
+  "halfdan": {
+   "ark": "vareg-sivil",
+   "b": "k-2-katip",
+   "ozel": true
+  },
+  "arkadas": {
+   "ark": "vareg-sivil",
+   "b": "k-1-yurttas-erkek",
+   "ozel": true
+  }
+ },
+ "atlar-1204": {
+  "halk": {
+   "ark": {
+    "orta-halk-k": 0.75,
+    "orta-rahip": 0.25
+   }
+  }
+ },
+ "hacli-1204": {
+  "papaz": {
+   "ark": "latin-elci"
+  }
+ },
+ "magnaura": {
+  "sancaktar": {
+   "ark": {
+    "orta-hadim": 0.5,
+    "orta-vareg": 0.5
+   }
+  },
+  "elci": {
+   "ozel": true
+  },
+  "imparator": {
+   "ozel": true
+  },
+  "imparator-2": {
+   "ozel": true
+  }
+ },
+ "halic-zinciri": {
+  "_atla": [
+   "g-softa",
+   "g-soylu",
+   "g-sehirli",
+   "g-onluk"
+  ]
+ },
+ "theodosius-limani": {
+  "kurekci": {
+   "kisi": {
+    "0": {
+     "o": "o-gemici"
+    },
+    "1": {
+     "o": "o-tunik",
+     "klip": [
+      "otur-dinle"
+     ]
+    }
+   }
+  }
+ },
+ "suleymaniye-santiye": {
+  "yukleyen": {
+   "kisi": {
+    "0": {
+     "b": "k-3-zanaatkar-dukkanci",
+     "h": "h-sarik-softa",
+     "hrenk": [
+      "#e9dfca"
+     ]
+    }
+   }
+  }
+ },
+ "tunel-1875": {
+  "borular": {
+   "klip": [
+    "ic-ayakta"
+   ]
+  },
+  "trampetler": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-baget-sag",
+    "sol": "y-baget-sol",
+    "govde": "trampet"
+   }
+  },
+  "okur": {
+   "klip": [
+    "dur-b"
+   ],
+   "el": {
+    "sag": "y-gazete",
+    "bas": "y-silindir"
+   }
+  }
+ },
+ "galata-koprusu": {
+  "tahsildar": {
+   "g": "g-efendi",
+   "renk": [
+    "#ddd6c4",
+    "#33405c",
+    null
+   ],
+   "el": {}
+  },
+  "simitci": {
+   "el": {
+    "sag": "y-simit-tepsi"
+   },
+   "klip": [
+    "dur-zincir-a",
+    "dur-zincir-d"
+   ]
+  },
+  "serbetci": {
+   "el": {
+    "sag": "y-tepsi"
+   },
+   "klip": [
+    "dur-zincir-a",
+    "dur-zincir-d"
+   ]
+  }
+ },
+ "orient-express": {
+  "sef": {
+   "kisi": {
+    "0": {
+     "b": "k-4-efendi",
+     "h": null
+    }
+   }
+  },
+  "hamal-denk": {
+   "el": {
+    "sag": "sandik"
+   }
+  },
+  "satici": {
+   "kisi": {
+    "0": {
+     "el": {
+      "sag": "y-simit-tepsi"
+     },
+     "klip": [
+      "dur-zincir-a",
+      "dur-zincir-d"
+     ]
+    },
+    "2": {
+     "el": {
+      "sag": "y-simit-tepsi"
+     },
+     "klip": [
+      "dur-zincir-a",
+      "dur-zincir-d"
+     ]
+    }
+   }
+  }
+ },
+ "pers-koprusu": {
+  "dareios": {
+   "o": "o-tunik",
+   "renk": [
+    "#4c2450",
+    "#8a6a30",
+    null
+   ],
+   "y": 0.12,
+   "klip": [
+    "otur-duz",
+    "otur-dinle"
+   ]
+  },
+  "semsiyeci": {
+   "kisi": {
+    "0": {
+     "el": {
+      "sag": "y-semsiye",
+      "bas": "y-tiara-4"
+     }
+    }
+   }
+  }
+ },
+ "lagim-savasi": {
+  "lagimci-a": {
+   "ozel": true
+  },
+  "lagimci-b": {
+   "ozel": true
+  },
+  "lagimci-d": {
+   "ozel": true
+  }
+ },
+ "severus-kusatmasi": {
+  "signifer": {
+   "h": null,
+   "el": {
+    "sag": "signum",
+    "bas": "y-roma-migfer"
+   }
+  },
+  "kapOn": {
+   "ark": "rom-lejyoner"
+  },
+  "kapSag": {
+   "ark": "rom-lejyoner"
+  },
+  "kapSol": {
+   "ark": "rom-lejyoner"
+  },
+  "kapUst": {
+   "ark": "rom-lejyoner"
+  },
+  "hucum": {
+   "ark": "rom-lejyoner"
+  },
+  "hucum2": {
+   "ark": "rom-lejyoner"
+  },
+  "merdivenci": {
+   "ark": "rom-lejyoner"
+  },
+  "merdivenalti": {
+   "ark": "rom-lejyoner"
+  },
+  "yedek1": {
+   "ark": "rom-lejyoner"
+  },
+  "yedek2": {
+   "ark": "rom-lejyoner"
+  },
+  "yedek3": {
+   "ark": "rom-lejyoner"
+  },
+  "kol": {
+   "ark": "rom-lejyoner"
+  },
+  "dusen": {
+   "ark": "rom-lejyoner"
+  },
+  "yarali": {
+   "ark": "rom-lejyoner"
+  },
+  "sancaktar": {
+   "h": null,
+   "el": {
+    "sag": "vexillum",
+    "bas": "y-roma-migfer"
+   }
+  }
+ }
+}

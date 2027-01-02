@@ -22,7 +22,11 @@ const items = buildItems();
 describe('buildItems', () => {
   it('açılış, her bölüm için künye + perdeler, kapanış', () => {
     const beats = OPENING.length + CHAPTERS.reduce((a, c) => a + c.beats.length, 0) + CLOSING.length;
-    expect(items).toHaveLength(beats + CHAPTERS.length);
+    // Canlı sahnesi olan her bölüm, girilebilen yerlerin listesiyle kapanır
+    const ic = items.filter((i) => i.kind === 'ic');
+    expect(ic.map((i) => i.ci)).toEqual(CHAPTERS.flatMap((c, n) => (c.beats.some((b) => b.stage.k === 'sahne') ? [n] : [])));
+    for (const i of ic) expect(items[items.indexOf(i) + 1]?.ci).toBe(i.ci + 1);
+    expect(items).toHaveLength(beats + CHAPTERS.length + ic.length);
     expect(CHAPTERS).toHaveLength(17);
     const titles = items.filter((i) => i.kind === 'title');
     expect(titles.map((t) => t.id)).toEqual(CHAPTERS.map((c) => `bolum-${c.id}`));
@@ -130,6 +134,7 @@ describe('dwell', () => {
     for (const it of items) {
       const ms = dwell(it);
       if (it.kind === 'title') expect(ms).toBe(4200);
+      else if (it.kind === 'ic') expect(ms).toBeGreaterThanOrEqual(5200);
       else {
         expect(ms).toBeGreaterThanOrEqual(5200);
         if (it.beat.stage.k === 'video') expect(ms).toBeGreaterThanOrEqual(VIDEO_LEN[it.beat.stage.v] * 1000 + 900);

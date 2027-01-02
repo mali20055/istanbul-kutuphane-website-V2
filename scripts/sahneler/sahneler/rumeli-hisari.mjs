@@ -43,7 +43,7 @@ export default {
       return [Math.max(0, 1.15 - yol * 1.8 - duz * 1.4) * (0.45 + n2), 0.1 + san * (0.1 + 0.75 * yumusak(n2, 0.5, 0.68)) + yol * 1.5 + duz * 1.0 + san * 0.5 * yumusak(e, 0.7, 1.1), Math.max(0, 1.1 - yol * 1.8 - duz) * yumusak(n, 0.38, 0.62) * (1 - 0.45 * san), 2.6 * (1 - yumusak(y, 0.55, 1.35))];
     },
   },
-  deniz: { y: 0, dalga: 0.24, yon: 25, renk: '#0b3a4a', sig: '#3f8580', berrak: 0.5 },
+  deniz: { y: 0, dalga: 0.24, yon: 25, tur: 'bogaz' },
   yapilar: () => [
     ...['halil', 'halil-iskele', 'perde-dogu', 'perde-kuzey'].map((ad) => ({ m: R + ad, x: 0, y: 0, z: 0, lod: 'yakin' })),
     ...['perde-bati', 'perde-guney', 'saruca', 'saruca-iskele', 'zaganos', 'zaganos-iskele'].map((ad) => ({ m: R + ad, x: 0, y: 0, z: 0, lod: 'yakin' })),
@@ -158,7 +158,7 @@ export default {
     { baslik: 'Kireç ocağı', metin: 'Harç için kireçtaşı günlerce odun ateşinde yakılırdı. Ocakların kıyıda, burada durduğu temsilîdir; biçimleri geleneksel kuyu ocaklardan alındı.', yer: [OCAK[0] + 4.4, h(...OCAK) + 2.2, OCAK[1] + 2.4], duzey: 'temsili', kaynak: [K.en], menzil: 26 },
     { baslik: 'Karşıdaki hisar', metin: 'Karşı kıyıdaki hisarı II. Mehmed’in büyük dedesi Yıldırım Bayezid, 1390’larda yaptırmıştı. İki hisarın topları Boğaz’ın en dar yerini iki yandan tutacaktı.', yer: [RX + 12.6, 2.9, RZ - 1.2], duzey: 'belgeli', kaynak: [K.ah, K.krit], menzil: 26 },
   ],
-  gez: { baslangic: [23.6, 13.6, beyR + 4, h(23.6, 13.6) + 0.3], alan: [-8, -48, 100, 60], adim: 0.3 },
+  gez: { baslangic: [24.2, 14, beyR + 4, h(24.2, 14) + 0.3], alan: [-8, -48, 100, 60], adim: 0.3 },
   pisir: { zeminYogun: 1.0, ortam: [-10, -60, 96, 60] },
   cekim: {
     hisarlar: { yol: [{ p: [-1, 39.5, 33], b: [66, 9, -10], a: 43 }, { p: [13.6, 26.7, 18.6], b: [60, 13.4, -0.5], a: 40 }, { p: [15.2, 25.9, 17.4], b: [60, 13.8, -0.5], a: 39 }], sure: 40, gelis: 6 },

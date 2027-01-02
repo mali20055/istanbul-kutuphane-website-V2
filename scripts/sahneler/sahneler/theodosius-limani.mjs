@@ -26,7 +26,7 @@ export default {
   gok: { hdr: 'kapali', gunes: { az: 252, yuk: 26, guc: 8.5, renk: '#ffdcae' }, siddet: 0.62, sis: { renk: '#7f8b95', uzak: 1300, tavan: 320 }, pozlama: 0.72 },
   zemin: { kare: [-66, -46, 96, 16], adim: 1, uzak: 1500, buyume: 1.16, h, kat: ['kuru-toprak', 'kiyi', 'ot', 'tas-yol'], olcek: [3.2, 3, 3.4, 3],
     agirlik: (x, z, y) => { const n = fbm(x / 8, z / 8, 3, 4), d = kiyi(x) - z; return [0.8 + 0.5 * n, 3 * (1 - yumusak(y, 0.9, 1.75)), (x > -30 && x < 94 ? 1.5 * yumusak(-z, 34, 60) : 2.8 * yumusak(d, 9, 22)) * yumusak(n, 0.25, 0.5), x > -30 && x < 94 && d > 0 && z > -13.5 ? 2.2 * yumusak(n, 0.3, 0.5) : 0]; } },
-  deniz: { y: 0, dalga: 0.13, yon: 20, renk: '#16323a', sig: '#4c6f68', berrak: 0.34, yansima: true },
+  deniz: { y: 0, dalga: 0.09, yon: 20, tur: 'liman', yansima: true },
   yapilar: () => [
     ...[-16, 8, 32, 56, 80].map((x) => ({ m: '2/liman-rihtimi', x, y: 0, z: 0, modul: false })),
     { m: '2/liman-rihtimi-iskele', x: 32, y: 0.3, z: 0.1, lod: 'yakin' },

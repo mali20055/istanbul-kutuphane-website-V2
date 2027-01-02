@@ -23,7 +23,8 @@ export default {
   gok: { hdr: 'sabah', gunes: { az: 118, yuk: 24, guc: 9, renk: '#ffd9a8' }, siddet: 1, sis: { renk: '#c9d3da', uzak: 1500, tavan: 260 }, pozlama: 0.62 },
   zemin: { kare: [-64, -56, 26, 64], adim: 1, uzak: 2300, buyume: 1.17, h, kat: ['ot', 'kuru-toprak', 'kiyi', 'kaya'], olcek: [3.2, 3.4, 3, 6],
     agirlik: (x, z, y) => { const e = Math.hypot(h(x + 1.5, z) - h(x - 1.5, z), h(x, z + 1.5) - h(x, z - 1.5)) / 3, yol = yumusak(5.4 - Math.abs(z), 0, 2.4), n = fbm(x / 9, z / 9, 3, 4); return [Math.max(0, 1.1 - yol * 1.4 - e * 0.7) * yumusak(y, 0.9, 2.2) * (0.35 + n), 0.25 + yol * 1.5 + 0.8 * yumusak(n, 0.55, 0.75), 2.4 * (1 - yumusak(y, 0.7, 1.7)), 1.6 * yumusak(e, 0.62, 1.05)]; } },
-  deniz: { y: 0, dalga: 0.22, yon: 200, renk: '#0b3440', sig: '#3f8580', berrak: 0.5 },
+  // Açıklık başına iki tekne; Boğaz akıntısı baştan (güney) kıça akıp her birinin ardında iz bırakır
+  deniz: { y: 0, dalga: 0.22, yon: 200, tur: 'bogaz', govde: dizi(40, (i) => ({ x: (i >> 1) * B + 7 + (i % 2 ? 3.5 : -3.5), z: 0, r: 0, boy: 27, en: 3.3, hiz: 0.6 })) },
   yapilar: (y) => [
     ...dizi(N, (i) => ({ m: '1/dareios-koprusu-aciklik', x: i * B + 7, y: 0, z: 0, modul: true, lod: i < 5 ? 'yakin' : i < 16 ? 'orta' : 'uzak' })),
     { m: '1/dareios-koprusu-kiyi', x: 0, y: 0, z: 0, r: 180 }, { m: '1/dareios-koprusu-kiyi', x: L, y: 0, z: 0 },

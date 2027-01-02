@@ -56,7 +56,7 @@ export default {
   id: 'rasathane', ad: 'Takiyüddin’in rasathanesi', tarih: '12 Kasım 1577', odak: [-0.5, -1], yaricap: 15, yakinMenzil: 45, ortaMenzil: 130, ozel: 'rasathane',
   gok: { hdr: 'gece', gunes: { az: 62, yuk: 44, guc: 0.42, renk: '#9db4ea' }, siddet: 0.115, pozlama: 1.55, ic: true, titresim: 0.04, yansima: 0.55, sis: { renk: '#1c2438', gunes: '#4a3a3c', uzak: 5200, tavan: 0 } },
   zemin: { kare: [-26, 16, 26, 60], adim: 3, buyume: 1.12, uzak: 3400, h, kat: ['toprak', 'ot', 'cayir', 'yamac'], olcek: [3, 3.4, 4, 9], agirlik: (x, z) => { const n = fbm(x / 22, z / 22, 3, 4); return [0.4 + yumusak(n, 0.5, 0.7), 0.9, yumusak(n, 0.35, 0.55), 0.3]; } },
-  deniz: { y: -YK, dalga: 0.1, yon: 210, renk: '#0b1626', sig: '#14283a', berrak: 0.5, boyut: 5200 },
+  deniz: { y: -YK, dalga: 0.1, yon: 210, tur: 'bogaz', boyut: 5200 },
   yapilar: (h) => [
     { m: R + 'oda', x: 0, z: 0, y: 0, lod: 'yakin', modul: false }, { m: R + 'dis', x: 0, z: 0, y: 0, lod: 'yakin', modul: false }, { m: R + 'teras', x: 0, z: 0, y: 0, lod: 'yakin', modul: false },
     // kuzey duvarı minyatürdeki gibi: badem dalı panosu, yanında kitap rafları; batıda uzun raf ve saat, doğuda kapı ve raf

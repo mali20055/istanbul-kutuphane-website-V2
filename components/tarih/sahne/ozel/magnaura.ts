@@ -2,6 +2,7 @@
 // O yere kapanmışken taht perdesi kapanır, imparator giysi değiştirir, taht tavana doğru yükselir. Sonra iner, elçi çıkar.
 // Düzenek kaynakta anlatılmaz (Liutprand, Antapodosis 6.5); vida ve perde temsilîdir.
 import * as T from 'three';
+import { satirYaz, type TurK } from '../kopru';
 import type { GrupDenetim } from '../kalabalik';
 import type { OzelKur } from './index';
 
@@ -159,19 +160,10 @@ function klipYaz(t: Tur, ad: string, durus: (u: number) => Durus) {
   if (!k) return;
   const r = t.kay.rig;
   const B = Array.from({ length: KEMIK }, () => new T.Matrix4());
-  const geri = new T.Matrix4().makeRotationY(((r.yon ?? 0) * PI) / 180).premultiply(new T.Matrix4().makeScale(r.H, r.H, r.H)).premultiply(new T.Matrix4().makeTranslation(...r.o));
-  const ileri = geri.clone().invert();
-  const m = new T.Matrix4();
-  const veri = t.doku.image.data as unknown as Uint16Array;
   for (let i = 0; i <= k.n; i++) {
     durusYaz(r, durus(i / k.n), B);
-    for (let b = 0; b < KEMIK; b++) {
-      const e = m.copy(geri).multiply(B[b]!).multiply(ileri).elements;
-      const o = ((k.bas + i) * KEMIK + b) * 12;
-      for (let s = 0; s < 3; s++) for (let c = 0; c < 4; c++) veri[o + s * 4 + c] = T.DataUtils.toHalfFloat(e[c * 4 + s]!);
-    }
+    satirYaz(t as unknown as TurK, k.bas + i, B);
   }
-  t.doku.needsUpdate = true;
 }
 /** 0 ayakta, 0,5 diz üstünde, 1 alnı yerde */
 const secde = (u: number): Durus => {

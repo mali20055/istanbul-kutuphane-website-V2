@@ -37,7 +37,7 @@ export default {
   esya: () => [
     ...[[6.6, 19.0, 10]].map(([x, z, r]) => ({ m: '!3-masa-uzun', x, z, r, s: 0.9 })),
     { m: '!3-odun-yigini', x: -8.6, z: 8.8, r: 20 }, { m: '%0/santiye/kalip-1', x: -13.4, z: 9.6, r: 78, s: 0.9 }, { m: '0/el-arabasi', x: 1.6, z: 11.8, r: 200 }, { m: '@3-tokmak', x: -6.8, z: 7.6, r: 40 }, { m: '@4-odun-kufesi', x: 3.8, z: 7.2, r: 0, s: 0.8 }, { m: '@4-odun-kufesi', x: 14.4, z: 10.2, r: 60, s: 0.8 },
-    { m: '!3-araba-uzun', x: -3.4, z: 26.8, r: 96 }, { m: '@3-sandik', x: -15.2, z: 15.4, y: 0.62, r: 90 }, { m: '@4-hali', x: -20.2, z: 20.8, y: 0.62, r: 10 }, { m: '@4-rahle', x: -19.6, z: 18.4, y: 0.62, r: 70 }, { m: '@4-ibrik', x: 2.9, z: 19.4, y: 0.2, r: 20 },
+    { m: '!3-araba-uzun', x: -3.4, z: 26.8, r: 96 }, { m: '@3-sandik', x: -20.9, z: 15.4, y: 0.62, r: 90 }, { m: '@4-hali', x: -20.2, z: 20.8, y: 0.62, r: 10 }, { m: '@4-rahle', x: -19.6, z: 18.4, y: 0.62, r: 70 }, { m: '@4-ibrik', x: 2.9, z: 19.4, y: 0.2, r: 20 },
   ],
   agac: () => [
     ...[[-12.6, 24.6, 0.72]].map(([x, z, s]) => ({ m: '0/servi-olgun', x, z, r: f() * 360, s, lod: 'yakin' })),
@@ -85,7 +85,7 @@ export default {
     { baslik: 'Keşif', metin: 'Hassa mimarları depremden sonra şehrin yapılarını tek tek dolaşıp hasarı yazdı. Onarımlarda on binlerce kişi çalıştı. Payandaların ve iskelenin yeri temsilîdir.', yer: [6.6, 2.5, 19.0], duzey: 'belgeli', kaynak: [K.mazlum, K.sarikaya], menzil: 18 },
     { baslik: 'Avlu ayakta kaldı', metin: 'Camiyi III. Mustafa yeniden yaptırdı; bugünkü dört yarım kubbeli yapı 1771’de açıldı. Şadırvan avlusu, taçkapı ve minarelerin alt kısımları ise Fatih’in yapısından kaldı.', yer: [-17.2, 3.4, 10], duzey: 'belgeli', kaynak: [K.tdv], menzil: 22 },
   ],
-  gez: { baslangic: [9.4, 27.6, 191], alan: [-17.6, 1.2, 17.6, 35.6], adim: 0.25 },
+  gez: { baslangic: [9.4, 27.6, 191], alan: [-24.5, 0, 24.5, 42], adim: 0.25 },
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.8 },
   cekim: { 'deprem-1766': {
     yol: [{ p: [12, 15, 33], b: [2, 12, -8], a: 46 }, { p: [10.6, 2.7, 29.6], b: [1.6, 11.2, -6], a: 53 }, { p: [8.8, 2.4, 28.2], b: [2.0, 11.2, -6], a: 54 }], sure: 40, gelis: 6,

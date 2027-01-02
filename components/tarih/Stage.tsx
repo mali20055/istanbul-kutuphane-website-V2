@@ -6,6 +6,7 @@ import type { Stage as StageT } from '@/lib/tarih/film';
 import { sceneKey, stageOf, type Item } from '@/lib/tarih/timeline';
 import { CANLI, type CanliId } from '@/lib/tarih/canlandirma';
 import { Canlandirma, type CanliFilm } from './Canlandirma';
+import { useSahneDurum } from './sahne/durum';
 import { SahneKatmani, type SahneAn } from './sahne/SahneKatmani';
 import { FilmMap, type HaritaAni } from './FilmMap';
 import { FilmImage, FilmVideo } from './FilmMedia';
@@ -111,8 +112,10 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
     for (const d of [0, 1, 2, 3, -1, -2]) al(active + d);
     return L;
   }, [items, active]);
+  // “İçeri gir” sayfa bir sahnenin yakınına gelmeden de istenebilir (hızlı kaydırma, sahne listesi)
+  const { gez } = useSahneDurum();
   const [sahneMounted, setSahneMounted] = useState(false);
-  if (sahneYakin.length && !sahneMounted) setSahneMounted(true);
+  if ((sahneYakin.length || gez) && !sahneMounted) setSahneMounted(true);
 
   const silStage = useMemo(() => {
     for (const L of [items.slice(0, active + 1).reverse(), items.slice(active + 1)])
@@ -130,7 +133,7 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
     const al = (i: number): HaritaAni | null => {
       const it = items[i];
       const s = it && stageOf(it);
-      return s?.k === 'harita' ? { id: it!.kind === 'title' ? it!.first.id : it!.id, stage: s, baslik: it!.kind === 'title' } : null;
+      return s?.k === 'harita' ? { id: it!.kind === 'beat' ? it!.id : it!.first.id, stage: s, baslik: it!.kind === 'title' } : null;
     };
     const ileri = (i: number): { an: HaritaAni; i: number } | null => {
       for (let n = i; n < Math.min(items.length, i + 6); n++) {
@@ -149,16 +152,18 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
   const bilgi = film && film.faz !== 'bekliyor' ? CANLI[film.id] : null;
   const kadraj = bilgi && 'kadraj' in bilgi ? bilgi.kadraj : null;
 
+  // Gezintide üstte daima canlı sahne durur: liste, harita ya da görsel gösteren bir perdede de olabilir
+  const ust = gez ? 'sahne' : key;
   // Katmanların görünürlüğü ve sırası (yigin.ts): etkin katman üstte belirir, eskisi örtülünce kalkar
   const kap = useRef<HTMLDivElement>(null);
   const yigin = useRef<Yigin | null>(null);
   useLayoutEffect(() => {
-    const el = kap.current?.querySelector<HTMLElement>(`:scope > [data-k="${CSS.escape(key)}"]`);
+    const el = kap.current?.querySelector<HTMLElement>(`:scope > [data-k="${CSS.escape(ust)}"]`);
     if (!el) return;
     const ilk = !yigin.current;
     yigin.current ??= new Yigin(reduced ? 250 : 1100);
     yigin.current.goster(el, ilk);
-  }, [key, reduced]);
+  }, [ust, reduced]);
   useEffect(
     () => () => {
       yigin.current?.birak();
@@ -173,7 +178,7 @@ export const Stage = memo(function Stage({ items, active, rects, reduced, paused
       {mounted.map || wantMap ? (
         <div className="film-layer" data-k="map">
           <FilmMap
-            on={key === 'map'}
+            on={ust === 'map'}
             an={atlasAn ?? harita.an}
             sonraki={atlasAn ? null : harita.sonraki}
             perde={item.id}

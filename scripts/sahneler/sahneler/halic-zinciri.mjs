@@ -57,7 +57,7 @@ export default {
   gok: { hdr: 'gunduz', gunes: { az: 292, yuk: 31, guc: 8.4, renk: '#ffe0b4' }, siddet: 0.95, sis: { renk: '#c3cfd9', uzak: 3300, tavan: 320 }, pozlama: 0.6 },
   zemin: { kare: [-72, -14, 72, 26], adim: 2, uzak: 2600, buyume: 1.062, h, kat: ['yamac', 'moloz', 'kiyi', 'ot'], olcek: [9, 7, 3, 5],
     agirlik: (x, z, y) => { const n = fbm(x / 60, z / 60, 4, 4), b = fbm(x / 190, z / 190, 3, 12); return [0.8 * yumusak(y, 1.2, 3.4), 0.12 + 1.0 * yumusak(n, 0.46, 0.66) * yumusak(y, 1.6, 4), 2.4 * (1 - yumusak(y, 0.9, 2.3)), 1.2 * yumusak(b, 0.46, 0.6) * yumusak(y, 5, 16)]; } },
-  deniz: { y: 0, dalga: 0.15, yon: 118, renk: '#0c3038', sig: '#3a7772', berrak: 0.42 },
+  deniz: { y: 0, dalga: 0.085, yon: 118, tur: 'halic' },
   yapilar: () => [
     { m: T + 'kentenarion', x: 0, y: 0, z: 0, r: 180 }, 
     ...[-40, 40].map((x) => ({ m: '3/deniz-surlari/halic', x, y: 0, z: 0, r: 180, modul: false })),

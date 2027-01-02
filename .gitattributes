@@ -5,3 +5,4 @@ public/sehir/v12/**/*.bin -diff
 public/sehir/v12/peninsula/index.html -diff
 public/gezi/*.bin -text -diff
 public/sehir/v12/lisans/*.txt -whitespace
+public/tarih/sahne/gok/*.bin -text -diff

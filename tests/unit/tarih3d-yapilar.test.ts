@@ -121,7 +121,7 @@ describe('yapı kiti (Faz 4)', () => {
         g.dispose();
       }
     }
-  });
+  }, 60_000); // bütün yapılar kurulur: yavaş makinede 5 sn yetmez
 
   test('doğrulanmış yükseklikler kütleyle tutuyor (%3)', () => {
     let n = 0;
@@ -381,7 +381,7 @@ describe('Faz 18: yakın plan (K-79)', () => {
       expect(Math.abs(a[4] - b[4]) / b[4], `${k}: tepe`).toBeLessThan(0.01);
       expect(a[1], `${k}: yerin altına inmez`).toBeGreaterThan(-3);
     }
-  });
+  }, 60_000);
 
   test('ayrıntı: pencereler (koyu kanal) ve camilerde kubbe alemi; yakın ayrıntıda pencere yok', () => {
     const say = (g: BufferGeometry, mat: number) => (g.attributes.mat.array as Float32Array).filter((m) => m === mat).length;

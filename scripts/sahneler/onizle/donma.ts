@@ -17,7 +17,7 @@ const motor = new SahneMotoru(document.querySelector('canvas')!, 'yuksek', true)
 const uzun: number[] = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => uzun.push(Math.round(e.duration)))).observe({ type: 'longtask' });
 let adim: [number, string][] = []; const K = motor.kuyruk, ekle = K.ekle.bind(K);
 K.ekle = (g, iptal) => { const yer = (new Error().stack ?? '').split('\n').slice(2, 5).map((x) => x.trim().replace(/^at (async )?/, '').replace(/https?:\S+?js:/, '')).join(' < '); let n = 0;
-  return ekle((function* () { for (;;) { const t = performance.now(), r = g.next(), d = performance.now() - t; n++; if (d > 20) adim.push([Math.round(d), `adım ${n} · ${yer}`]); if (r.done) return; yield; } })(), iptal); };
+  return ekle((function* () { for (;;) { const t = performance.now(), r = g.next(), d = performance.now() - t; n++; if (d > 20) adim.push([Math.round(d), `adım ${n} · ${yer}`]); if (r.done) return; yield r.value; } })(), iptal); };
 window.hazirla = async (id) => { uzun.length = 0; adim = []; const t = performance.now(); await motor.hazirla(id); const sure = Math.round(performance.now() - t); await new Promise((c) => setTimeout(c, 150)); return { sure, uzun: uzun.sort((a, b) => b - a).slice(0, 4), adim: adim.sort((a, b) => b[0] - a[0]).slice(0, 4) }; };
 // Hızlı kaydırma: sahneler yarıda bırakılır; sonunda bellekte yalnız son üç sahne kalmalı
 window.savur = async (L, ms) => { for (const id of L) { motor.hazirla(id).catch(() => {}); await new Promise((c) => setTimeout(c, ms)); } for (const id of L.slice(-3)) await motor.hazirla(id); await new Promise((c) => setTimeout(c, 800)); const m = motor.r.info.memory; return { doku: m.textures, geo: m.geometries }; };

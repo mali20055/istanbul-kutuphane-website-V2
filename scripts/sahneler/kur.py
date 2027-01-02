@@ -1,6 +1,6 @@
 # Sahneyi Blender'da kurar, dolaylı ışığı yüzeye işler, yürünebilir alanı çıkarır.
 #   python kur.py <id> [--boy 2048] [--ornek 48] [--kare]      Çıktı: .ara/<id>/{statik.glb, isik.npy, ortam.npy, yuru.bin, kur.json}
-import bpy, bmesh, json, math, os, sys, time
+import hashlib, bpy, bmesh, json, math, os, sys, time
 import numpy as np
 import logging; logging.disable(logging.INFO)
 from mathutils import Matrix, Vector
@@ -136,6 +136,12 @@ for y in Y['yapilar']:
     m = model(y, 'yapi')
     if not m: continue
     M = matris(y, m); (modul.setdefault((y['dosya'], y['m']), []) if y['modul'] else tekil).append((y, m, M))
+# Işık haritasının yerleşimi pişen yapılara bağlı: biri değişmişse eski ışık kayar (duvarlar kara ya da lekeli çıkar)
+_yer = lambda y: [y['m']] + [round(float(y.get(k) or 0), 2) for k in ('x', 'y', 'z', 'r', 's')]
+IMZA = hashlib.md5(json.dumps([[_yer(t[0]) for t in tekil], [[k[1], _yer(L[min(len(L) // 3, 6)][0])] for k, L in modul.items()]]).encode()).hexdigest()
+if '--kursuz' in sys.argv and os.path.exists(D + 'kur.json'):
+    _es = json.load(open(D + 'kur.json')).get('imza')
+    if _es and _es != IMZA: sys.exit('Error: pişen yapılar değişmiş, eski ışık haritası uymaz; --kursuz olmadan pişir')
 for tur in ('esya', 'agac', 'hareketli'):
     for y in Y[tur]:
         m = model(y, tur)
@@ -326,6 +332,6 @@ for o in cikan: o.select_set(True)
 if cikan:
     bpy.context.view_layer.objects.active = cikan[0]; bpy.ops.export_scene.gltf(filepath=D + 'statik.glb', use_selection=True, export_format='GLB', export_image_format='NONE', export_texcoords=True, export_normals=True, export_materials='EXPORT', export_vertex_color='NAME', export_vertex_color_name='Color', export_animations=False)
 elif os.path.exists(D + 'statik.glb'): os.remove(D + 'statik.glb')
-json.dump(dict(malzeme={m.name: r for m, r in MALZ.values()}, doku=DOKU, modul=mods, zuv=zuv, atlas=BOY, ortam=None if '--kursuz' in sys.argv else dict(alan=[float(v) for v in alan], n=N), yuru=yb, gunes=dict(yon=[yon.x, yon.z, -yon.y], guc=gs.get('guc', 0) if not GUNES_PISIR else 0, renk=gs.get('renk', '#ffe2b8')), gok=dict(hdr=G.get('hdr', 'gunduz'), don=az - gk['gunesAz'], siddet=G.get('siddet', 1)), esyaOlcek=[y.get('_s', 1) for y in Y['esya']], agacOlcek=[y.get('_s', 1) for y in Y['agac']], hareketliOlcek=[y.get('_s', 1) for y in Y['hareketli']]), open(D + 'kur.json', 'w'))
+json.dump(dict(malzeme={m.name: r for m, r in MALZ.values()}, doku=DOKU, modul=mods, zuv=zuv, atlas=BOY, imza=IMZA, ortam=None if '--kursuz' in sys.argv else dict(alan=[float(v) for v in alan], n=N), yuru=yb, gunes=dict(yon=[yon.x, yon.z, -yon.y], guc=gs.get('guc', 0) if not GUNES_PISIR else 0, renk=gs.get('renk', '#ffe2b8')), gok=dict(hdr=G.get('hdr', 'gunduz'), don=az - gk['gunesAz'], siddet=G.get('siddet', 1)), esyaOlcek=[y.get('_s', 1) for y in Y['esya']], agacOlcek=[y.get('_s', 1) for y in Y['agac']], hareketliOlcek=[y.get('_s', 1) for y in Y['hareketli']]), open(D + 'kur.json', 'w'))
 gunluk('bitti: üçgen', sum(len(o.data.polygons) for o in cikan))
 if '--kaydet' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=D + 'sahne.blend')

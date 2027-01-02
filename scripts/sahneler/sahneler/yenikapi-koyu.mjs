@@ -50,7 +50,7 @@ export default {
   zemin: { kare: [-0.95, -2.25, 0.95, 2.25], adim: 0.018, uzak: 1000, buyume: 1.078, h, kat: ['toprak', 'cayir', 'kiyi', 'ot'], olcek: [2.6, 3, 2.7, 3.4],
     agirlik: (x, z, y) => { const d = dereye(x, z) - 2.4, n = fbm(x / 5, z / 5, 3, 4), a = avlu(x, z), kil = Math.max(1 - yumusak(d + (n - 0.5) * 2.4, 3.4, 5.4), 1 - yumusak(y, 0.02, 0.1), izAlani(x, z)), uzak = yumusak(Math.hypot(x + 15, z), 45, 120);
       return [a * 1.5 + 0.25 * yumusak(n, 0.5, 0.7), (1 - a) * (1 - kil) * (0.5 + n) * (1 - uzak * 0.7), kil * 2.2, (1 - a) * (1 - kil) * (0.25 + 0.9 * (1 - n) * 0.6 + uzak)]; } },
-  deniz: { y: 0, dalga: 0.03, yon: 200, renk: '#1d2a22', sig: '#5b5a40', berrak: 0.45, kopuk: 0 },
+  deniz: { y: 0, dalga: 0.03, yon: 200, tur: 'koy', kopuk: 0 },
   yapilar: () => EV.map(([m, x, z], i) => ({ m: K + m, x, z, r: R + ((i * 37) % 11) - 5, modul: false, dy: 0 })),
   esya: () => [
     ...OCAK.map(([x, z]) => ({ m: K + 'ocak', x, z, r: f() * 360 })),
@@ -82,7 +82,7 @@ export default {
       { ad: 'cocuk', kim: '1-kadin-peplos', n: 1, yol: [[0.3, -1.4], [0.3, 3], [0.55, 9], ...donus.map(([x, z]) => [x + 0.55, z - 0.4]), [0.3, -1.4]], sira: 1, hiz: 0.55, bas: 3.7, olcek: 0.64, renk: k, tohum: 4 },
       { ad: 'ocakbasi', kim: '1-kadin-peplos', yerler: [[-6.35, 18.0, -110], [-10.9, 17.9, 170]], yap: 'egil', renk: k }, { ad: 'oturan', kim: '1-kurekci', yerler: [[-8.95, 16.9, 60], [-5.9, 16.35, -35]], yap: 'dur', renk: e },
       { ad: 'agci', kim: '1-ag-tamir', yerler: [[-4.4, 21.0, 30]], yap: 'dur', renk: k }, { ad: 'derici', kim: '1-kole', yerler: [[-13.3, 19.9, 185]], yap: 'is', renk: e },
-      { ad: 'sivaci', kim: ['1-kole', '1-zanaatkar'], yerler: [[-4.7, -1.0, -125], [-5.9, 0.7, -140], [-3.6, -2.9, -125]], yap: 'is', renk: e }, { ad: 'orgucu', kim: '1-kole', yerler: [[-9.7, -0.6, 145]], yap: 'is', renk: k }, { ad: 'camurcu', kim: '1-kole', yerler: [[-4.9, 2.9, 90]], yap: 'egil', renk: k },
+      { ad: 'sivaci', kim: '1-kole', yerler: [[-4.7, -1.0, -125], [-5.9, 0.7, -140], [-3.6, -2.9, -125]], yap: 'is', renk: e }, { ad: 'orgucu', kim: '1-kole', yerler: [[-9.7, -0.6, 145]], yap: 'is', renk: k }, { ad: 'camurcu', kim: '1-kole', yerler: [[-4.9, 2.9, 90]], yap: 'egil', renk: k },
       { ad: 'sazci', kim: '1-kole', n: 2, yol: [[2.6, 21.6], [-1.4, 17.4], [-3.0, 9], [-3.0, 4.6]], dongu: 'gitgel', hiz: 0.7, yay: 0.2, aksesuar: ['saz'], renk: k }, { ad: 'sucu', kim: '1-amphora-tasiyan', n: 1, yol: [[3.0, 9.4], [-1.6, 12.4], [-3.6, 15.2], [-4.6, 19.4]], dongu: 'gitgel', hiz: 0.8, yay: 0.1, renk: e },
       { ad: 'cocuklar', kim: ['1-kadin-peplos', '1-kole'], yerler: [[-8.6, 19.4, 30], [-16.9, 12.4, 90], [-15.9, 12.7, -90]], yap: 'dur', olcek: 0.62, renk: k }, { ad: 'kosan', kim: '1-kole', n: 2, yol: [[-24, 7.6], [-13.4, 1.6], [-12.4, 1.4], [-12.6, 4.6], [-13.3, 12.6], [-13.6, 15.8], [-20, 13.2], [-24, 7.6]], yap: 'kos', hiz: 2.1, yay: 0.3, olcek: 0.62, renk: e },
       { ad: 'coban', kim: '1-coban', yerler: [[-2.2, -11.2, 60]], yap: 'dur', renk: '#8c7a66' }, { ad: 'suru', kim: ['0-keci', '0-koyun', '0-keci', '0-koyun-otlayan', '0-yavru-keci'], n: 14, alan: [-4.5, -24, 2.6, -11.5], yap: 'yuru', hiz: 0.35 }, { ad: 'sigir', kim: '1-sigir', yerler: [[17, 2, 200], [20.5, -4, 120], [15.6, -14, 20], [22, 8, 260]], yap: 'dur' },

@@ -86,15 +86,6 @@ const kur: OzelKur = (s) => {
   let once = -1;
   let tribun: Tribun | null = null;
 
-  // Alev levhasının alt kenarında pow() eksi değer alıp ince parlak çizgi bırakıyor: bu sahnenin alevlerinde dikey ölçüyü kıstır
-  for (const o of s.hava?.ogeler ?? []) {
-    const m = (o.kok as T.Mesh).material as T.ShaderMaterial | undefined;
-    if (m?.uniforms?.isi && m.uniforms.kat) {
-      m.fragmentShader = m.fragmentShader.replace('float y=q.y*.5+.5;', 'float y=clamp(q.y*.5+.5,.004,1.);');
-      m.needsUpdate = true;
-    }
-  }
-
   // ---- kıvılcımlar: pistin üstünde savrulan korlar ve kilisenin üstünde kalkan büyük korlar
   const N = 380;
   const g = new T.BufferGeometry();

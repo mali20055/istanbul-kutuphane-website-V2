@@ -69,6 +69,8 @@ Belgeselin arkasında artık bütün şehrin maketi değil, anlatılan olayın k
 Ölçümler ekran kartı olmayan bir makinede yapıldı. Yazılımsal çizim yanıltıcı olduğu için çizim çağrıları boşa
 düşürüldü; sayılar yalnız sayfanın ana iş parçacığını gösterir (`scripts/sahneler/donma.mjs`).
 
+Aşağıdaki tablo 31 Aralık sürümünündür; sinema hattı ve yeni insanlardan sonrası `tarih-sinema-insan.md`'dedir.
+
 | Ölçüm | Önce | Sonra |
 |---|---|---|
 | 41 sahnenin hazırlığında kareyi en uzun tutan adım | 285 ms | 62 ms |

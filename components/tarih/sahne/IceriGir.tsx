@@ -1,8 +1,8 @@
 'use client';
-// Sahnenin içi: tam ekran gezinti. Bakış sürükleyerek, yürüyüş tuşlarla, yön alanıyla ya da yere dokunarak.
+// Sahnenin içi: tam ekran gezinti. Bakış sürükleyerek, yürüyüş ve uçuş tuşlarla, yön alanıyla ya da dokunarak.
 // Bilgi noktaları gerçek düğmedir; klavye ve ekran okuyucu için aynı noktalar listede de durur.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ListTree, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Footprints, ListTree, Send, Volume2, VolumeX, X } from 'lucide-react';
 import { sahneDurum, useSahneDurum } from './durum';
 import { DUZEY_ADI, type BilgiNoktasi, type SahneVeri } from './tipler';
 import type { SahneMotoru } from './motor';
@@ -59,6 +59,8 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
   const [liste, setListe] = useState(false);
   const [ses, setSes] = useState(true);
   const [ipucu, setIpucu] = useState(true);
+  const [kip, setKip] = useState<'yuru' | 'uc' | 'in'>('yuru');
+  const [ucusHazir, setUcusHazir] = useState(false);
   const [dokun] = useState(() => window.matchMedia('(pointer: coarse)').matches);
   const nok = useRef<(HTMLButtonElement | null)[]>([]);
   const cubuk = useRef<HTMLSpanElement>(null);
@@ -70,17 +72,32 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
   useEffect(() => {
     const t = setTimeout(() => setIpucu(false), 9000);
     return () => clearTimeout(t);
-  }, []);
+  }, [ipucu]);
+  const kipRef = useRef(kip);
+  const gec = useCallback(() => {
+    const g = motor.gezen;
+    if (!g) return;
+    if (g.ucus()) {
+      setKip(g.kip);
+      setIpucu(true);
+    }
+  }, [motor]);
   // Bilgi noktaları kameranın her karesinde yerine oturur (yalnız transform)
   useEffect(() => {
     motor.kareDinle((m) => {
+      const g = m.gezen;
+      if (g) {
+        if (g.ucabilir) setUcusHazir(true);
+        if (g.kip !== kipRef.current) setKip((kipRef.current = g.kip));
+      }
       const w = innerWidth;
       const h = innerHeight;
       bilgi.forEach((b, i) => {
         const el = nok.current[i];
         if (!el) return;
         const e = m.ekranda(b.yer);
-        const gor = !!e && e.d < (b.menzil ?? 14);
+        // Alttaki düğme sırasının altına giren nokta gizlenir
+        const gor = !!e && e.y * h < h - 96 && e.d < (b.menzil ?? 14) * (g?.kip === 'uc' ? 2 : 1);
         el.toggleAttribute('data-gor', gor);
         if (e && gor) el.style.transform = `translate(${(e.x * w).toFixed(1)}px,${(e.y * h).toFixed(1)}px) translate(-50%,-50%)`;
       });
@@ -88,25 +105,43 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
     return () => motor.kareDinle(null);
   }, [motor, bilgi]);
   // Tuşlar basılı kaldıkça yürür
+  const sekme = useRef(false);
   useEffect(() => {
+    // Düğmeye Tab ile gelindiyse boşluk düğmeye basar; fareyle basıldıktan sonra odak orada kalsa da boşluk yükseltir
+    const fare = () => void (sekme.current = false);
     const T = /^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/;
     const bas = (e: KeyboardEvent) => {
-      if (!T.test(e.code) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.code === 'Tab') sekme.current = true;
+      if (e.code === 'KeyF') {
+        if (!e.repeat) gec();
+        return;
+      }
+      // Boşluk ve C yalnız uçarken tuşumuzdur
+      const dikey = motor.gezen?.kip === 'uc' && (e.code === 'KeyC' || (e.code === 'Space' && !(sekme.current && (e.target as HTMLElement).closest('button, a'))));
+      // Havalanma düğmesine klavyeyle basılınca da sıradaki boşluk yükseltir
+      if (!dikey && (e.code === 'Space' || e.code === 'Enter') && (e.target as HTMLElement).closest('.gezi-kip')) sekme.current = false;
+      if (!T.test(e.code) && !dikey) return;
       motor.gezen?.tus.add(e.code);
       e.preventDefault();
       setIpucu(false);
     };
-    const kalk = (e: KeyboardEvent) => motor.gezen?.tus.delete(e.code);
+    const kalk = (e: KeyboardEvent) => {
+      // Düğmenin tıklaması tuş kalkınca doğar: bizim tuşumuzsa doğmasın
+      if (motor.gezen?.tus.delete(e.code)) e.preventDefault();
+    };
     const sil = () => motor.gezen?.tus.clear();
     window.addEventListener('keydown', bas);
     window.addEventListener('keyup', kalk);
     window.addEventListener('blur', sil);
+    window.addEventListener('pointerdown', fare);
     return () => {
       window.removeEventListener('keydown', bas);
       window.removeEventListener('keyup', kalk);
       window.removeEventListener('blur', sil);
+      window.removeEventListener('pointerdown', fare);
     };
-  }, [motor]);
+  }, [motor, gec]);
 
   const surukle = useRef({ id: -1, x: 0, y: 0, yol: 0, t: 0 });
   const git = useCallback(
@@ -135,6 +170,11 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
     g.cubuk.set(x, -y);
     if (cubuk.current) cubuk.current.style.transform = `translate(${x * 34}px,${y * 34}px)`;
   };
+  const yuksel = (v: number) => () => {
+    if (motor.gezen) motor.gezen.dikey = v;
+    setIpucu(false);
+  };
+  const ucuyor = kip === 'uc';
   const sec: BilgiNoktasi | null = secili === null ? null : (bilgi[secili] ?? null);
 
   return (
@@ -183,6 +223,31 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
         </p>
       </header>
       <div className="gezi-arac">
+        {ucuyor
+          ? ([
+              ['Yüksel', 1, ArrowUp],
+              ['Alçal', -1, ArrowDown],
+            ] as const).map(([ad, v, Simge]) => (
+              <button
+                key={ad}
+                type="button"
+                className="gezi-dugme gezi-tek"
+                aria-label={ad}
+                onPointerDown={(e) => (e.currentTarget.setPointerCapture(e.pointerId), yuksel(v)())}
+                onPointerUp={yuksel(0)}
+                onPointerCancel={yuksel(0)}
+                onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && (e.preventDefault(), yuksel(v)())}
+                onKeyUp={yuksel(0)}
+                onBlur={yuksel(0)}
+              >
+                <Simge size={20} aria-hidden />
+              </button>
+            ))
+          : null}
+        <button type="button" className="gezi-dugme gezi-kip" aria-pressed={ucuyor} disabled={!ucusHazir} aria-disabled={kip === 'in' || undefined} onClick={() => kip !== 'in' && gec()} title={ucusHazir ? 'F tuşu' : 'Uçuş hazırlanıyor'}>
+          {ucuyor ? <Footprints size={20} aria-hidden /> : <Send size={20} aria-hidden />}
+          <span>{ucuyor ? 'Yere in' : 'Havalan'}</span>
+        </button>
         <button type="button" className="gezi-dugme" aria-pressed={ses} onClick={() => setSes(!ses)} aria-label={ses ? 'Sesi kapat' : 'Sesi aç'}>
           {ses ? <Volume2 size={20} aria-hidden /> : <VolumeX size={20} aria-hidden />}
         </button>
@@ -238,7 +303,13 @@ function Alan({ motor, v }: { motor: SahneMotoru; v: SahneVeri }) {
         </div>
       ) : null}
       <p className="gezi-ipucu" data-gor={ipucu ? '' : undefined}>
-        {dokun ? 'Bakmak için ekranı sürükleyin, yürümek için soldaki halkayı itin ya da yere dokunun.' : 'Bakmak için sürükleyin. Yürümek için W A S D ya da ok tuşları, hızlanmak için Shift. Yere tıklayınca oraya yürürsünüz.'}
+        {ucuyor
+          ? dokun
+            ? 'Soldaki halka baktığınız yöne uçurur; oklarla yükselip alçalırsınız.'
+            : 'W A S D baktığınız yöne uçurur. Boşluk yükseltir, C alçaltır, Shift hızlandırır. Yere inmek için F.'
+          : dokun
+            ? 'Bakmak için ekranı sürükleyin, yürümek için soldaki halkayı itin ya da yere dokunun.'
+            : 'Bakmak için sürükleyin. Yürümek için W A S D ya da ok tuşları, hızlanmak için Shift. Havalanmak için F.'}
       </p>
     </>
   );

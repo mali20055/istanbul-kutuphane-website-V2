@@ -4,6 +4,8 @@ import * as T from 'three';
 import type { SahneOrnek } from '../sahne';
 import type { Rig, V3, Yap } from '../tipler';
 import { BONES, poz, yerinde } from '../pozlar';
+import { satirYaz } from '../kopru';
+import type { Kafes } from '../insan';
 
 interface Cizim {
   mesh: T.InstancedMesh[];
@@ -12,6 +14,9 @@ export interface Tur {
   kay: { k: string; rig: Rig };
   klipler: Map<Yap, { bas: number; n: number }>;
   doku: T.DataTexture;
+  satir: number;
+  bir: Record<string, { value: unknown }>;
+  k2?: Kafes;
   ciz: Cizim[];
   aks: Map<string, Cizim>;
 }
@@ -36,6 +41,11 @@ export function kavra(t: Tur, k: 0 | 1, r: number): El | null {
   const R = t.kay.rig;
   const K = R.kol?.[k];
   if (!K) return null;
+  if (t.k2) {
+    // Yeni figürün eli parmaklıdır: kapanma el duruşundan gelir, burada yalnız tutuş çerçevesi verilir
+    const q = t.k2.tutus[k];
+    return { k, g: q.o.clone().divideScalar(R.H), a: q.sap.clone(), f: q.ileri.clone(), d: q.avuc.clone().negate(), omuz: v3(K.omuz), dirsek: v3(K.dirsek) };
+  }
   const el = v3(K.el);
   const dirsek = v3(K.dirsek);
   const f = el.clone().sub(dirsek).normalize();
@@ -131,6 +141,15 @@ export function aletTut(t: Tur, ad: string, e: El, yer: number, ters = false) {
   const R = t.kay.rig;
   const K = R.kol[e.k];
   if (!K) return;
+  if (t.k2) {
+    // Alet zaten yumruğun içinde: sap boyunca tutulan noktaya kaydır, gerekirse baş aşağı çevir
+    const c = t.k2.tutus[e.k];
+    const M = new T.Matrix4().makeTranslation(c.o.x, c.o.y, c.o.z);
+    if (ters) M.multiply(new T.Matrix4().makeRotationAxis(c.ileri, Math.PI));
+    M.multiply(new T.Matrix4().makeTranslation(-c.o.x - c.sap.x * yer, -c.o.y - c.sap.y * yer, -c.o.z - c.sap.z * yer));
+    for (const m of t.aks.get(ad)?.mesh ?? []) m.geometry.applyMatrix4(M);
+    return;
+  }
   const eski = yerinde(R, K.el);
   const g = yerinde(R, [e.g.x, e.g.y, e.g.z]);
   const y = e.a.clone().multiplyScalar(ters ? -1 : 1);
@@ -202,23 +221,10 @@ export function uzan(B: T.Matrix4[], e: El, P: T.Vector3, D: T.Vector3, dirsek: 
 export function hareketYaz(t: Tur, yap: Yap, fn: (an: number, B: T.Matrix4[]) => void) {
   const q = t.klipler.get(yap);
   if (!q) return;
-  const R = t.kay.rig;
-  const veri = t.doku.image.data as Uint16Array;
   const B = Array.from({ length: BONES }, () => new T.Matrix4());
-  const geri = new T.Matrix4()
-    .makeRotationY(((R.yon || 0) * Math.PI) / 180)
-    .premultiply(new T.Matrix4().makeScale(R.H, R.H, R.H))
-    .premultiply(new T.Matrix4().makeTranslation(...R.o));
-  const ileri = geri.clone().invert();
-  const m = new T.Matrix4();
   for (let i = 0; i <= q.n; i++) {
     fn((i % q.n) / q.n, B);
-    for (let b = 0; b < BONES; b++) {
-      const e = m.copy(geri).multiply(B[b]!).multiply(ileri).elements;
-      const o = ((q.bas + i) * BONES + b) * 12;
-      for (let k = 0; k < 3; k++) for (let c = 0; c < 4; c++) veri[o + k * 4 + c] = T.DataUtils.toHalfFloat(e[c * 4 + k]!);
-    }
+    satirYaz(t, q.bas + i, B);
   }
-  t.doku.needsUpdate = true;
 }
 export { poz };

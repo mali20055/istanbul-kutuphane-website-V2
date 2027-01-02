@@ -3,6 +3,7 @@
 // Aynı malzemeli kıyı ve tekne parçaları tek ağda birleşir (yansıma her parçayı ikinci kez çizdiğinden çağrı iki kat düşer).
 import * as T from 'three';
 import { BONES, HAREKET, poz, yerinde } from '../pozlar';
+import { elleriKaydir, satirEkle, satirYaz, type TurK } from '../kopru';
 import type { SahneOrnek } from '../sahne';
 import type { Kalabalik } from '../kalabalik';
 import type { Rig, V3, Yap } from '../tipler';
@@ -22,10 +23,10 @@ const GRUP = ['hamal1', 'hamal2', 'hamal3'];
 /** Yük alırken ve bırakırken duraklama; yük iyice eğilmişken el değiştirir (sn) */
 const DUR = 3.3;
 const ALIS = 1.7;
-/** Kürekçinin sandaldaki yeri: baştan kıça, yükseklik */
+/** Sandaldakiler (baştan kıça, yükseklik, yön): kürekçi topacın başında, sırtı gidiş yönüne; yolcu baş oturağında */
 const OTURAK = [
-  [0.75, 0.02],
-  [-0.7, 0.02],
+  [0.06, -0.1],
+  [0.8, -0.18],
 ] as const;
 
 interface Tur {
@@ -80,15 +81,8 @@ const yukle = (t: Tur, s: SahneOrnek) => {
   const yukler = [...t.aks.keys()].filter((y) => YUK[y] && !t.klipler.has(`yuru:${y}`));
   const yaplar = YUKLU.filter((y) => t.klipler.has(y));
   if (!yukler.length || !r.kol[0]) return;
-  const once = t.satir;
-  const satir = once + yukler.length * yaplar.reduce((n, y) => n + HAREKET[y].n + 1, 0);
-  const veri = new Uint16Array(satir * BONES * 12);
-  veri.set(t.doku.image.data as unknown as Uint16Array);
+  let bas = satirEkle(t as unknown as TurK, yukler.length * yaplar.reduce((n, y) => n + HAREKET[y].n + 1, 0));
   const B = Array.from({ length: BONES }, () => new T.Matrix4());
-  const ileri = new T.Matrix4().makeTranslation(...r.o).multiply(new T.Matrix4().makeScale(r.H, r.H, r.H)).multiply(new T.Matrix4().makeRotationY(((r.yon || 0) * Math.PI) / 180));
-  const geri = ileri.clone().invert();
-  const m = new T.Matrix4();
-  let bas = once;
   for (const y of yukler) {
     const kol = yukluKol(r, YUK[y]!.el, YUK[y]!.burgu)!;
     for (const yap of yaplar) {
@@ -97,11 +91,7 @@ const yukle = (t: Tur, s: SahneOrnek) => {
         poz(r, yap, (i % n) / n, B);
         B[9]!.multiplyMatrices(B[1]!, kol[0]);
         B[10]!.multiplyMatrices(B[1]!, kol[1]);
-        for (let b = 0; b < BONES; b++) {
-          const e = m.copy(ileri).multiply(B[b]!).multiply(geri).elements;
-          const o = ((bas + i) * BONES + b) * 12;
-          for (let k = 0; k < 3; k++) for (let c = 0; c < 4; c++) veri[o + k * 4 + c] = T.DataUtils.toHalfFloat(e[c * 4 + k]!);
-        }
+        satirYaz(t as unknown as TurK, bas + i, B);
       }
       t.klipler.set(`${yap}:${y}`, { bas, n });
       bas += n + 1;
@@ -113,14 +103,6 @@ const yukle = (t: Tur, s: SahneOrnek) => {
     const o = YUK[y]!.orta;
     for (const q of t.aks.get(y)!.mesh) q.geometry.translate(w.x + o[0] - p.x - A[0], w.y + o[1] - p.y - A[1], w.z + o[2] - p.z - A[2]);
   }
-  const tex = new T.DataTexture(veri, BONES * 3, satir, T.RGBAFormat, T.HalfFloatType);
-  tex.minFilter = tex.magFilter = T.LinearFilter;
-  tex.needsUpdate = true;
-  t.doku.dispose();
-  t.doku = tex;
-  t.satir = satir;
-  t.bir.uKlip!.value = tex;
-  t.bir.uSatir!.value = satir;
 };
 
 /** Aynı malzemeli, aynı düzende sabit ağları tek ağda toplar. Görüntü değişmez; yalnız çizim çağrısı azalır. */
@@ -174,6 +156,7 @@ export default function theodosiusLimani(s: SahneOrnek): OzelSahne {
   const sandal = s.hareketli.get('sandal')?.[0];
   const kurekci = s.kisi?.gruplar.get('kurekci')?.kisiler ?? [];
   const birlesik: T.Mesh[] = [];
+  let ek: T.Mesh | null = null;
   /** Yük taşıyorsa hareketin yüklü eşine geçer */
   const klip = (q: Kisi, yap: Yap) => {
     const t = (s.kisi as unknown as { turler: Tur[] }).turler[q.kaynak]!;
@@ -202,6 +185,17 @@ export default function theodosiusLimani(s: SahneOrnek): OzelSahne {
       }
       if (s.kisi)
         for (const t of (s.kisi as unknown as { turler: Tur[] }).turler) yukle(t, s);
+      if (sandal && kurekci[0]) {
+        const t = (s.kisi as unknown as { turler: Tur[] }).turler[kurekci[0].kaynak]!;
+        elleriKaydir(t as unknown as TurK, kurekci[0], 'kurek', [0.1, -0.31, 0.02]);
+        // Kürekçinin oturağı: sandalın iki oturağı topaca uzak kalır
+        {
+          const o = new T.Mesh(new T.BoxGeometry(1.42, 0.045, 0.24).translate(0, 0.28, 0.1), new T.MeshStandardMaterial({ color: '#6a5036', roughness: 0.85 }));
+          o.castShadow = o.receiveShadow = true;
+          sandal.kok.add(o);
+          ek = o;
+        }
+      }
       for (const q of s.kisi?.gruplar.get('iskeleci')?.kisiler ?? []) klip(q, 'yuru');
       for (const ad of GRUP) {
         const g = s.kisi?.gruplar.get(ad);
@@ -253,6 +247,11 @@ export default function theodosiusLimani(s: SahneOrnek): OzelSahne {
       }
     },
     birak() {
+      if (ek) {
+        ek.removeFromParent();
+        ek.geometry.dispose();
+        (ek.material as T.Material).dispose();
+      }
       for (const o of birlesik) {
         o.removeFromParent();
         o.geometry.dispose();

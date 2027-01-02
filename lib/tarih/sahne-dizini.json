@@ -145,6 +145,7 @@
     }
    ],
    "temsili": [
+    "Hipodrom’un dışındaki sokaklar ve evler; kuzeydeki kilisenin biçimi, hamamın ve bazilikanın aralığı",
     "Tribünlerin, imparator locasının ve başlangıç kapılarının ayrıntısı",
     "Spinadaki havuzların, heykellerin ve Porphyrios anıtlarının sırası ve yeri",
     "Taraftar bölümlerinin sınırı ve yoğunluğu; kıyafetlerin mavi ve yeşil tonları",
@@ -187,6 +188,7 @@
     }
    ],
    "temsili": [
+    "Hipodrom’un dışındaki sokaklar ve evler; kuzeydeki kilisenin biçimi, hamamın ve bazilikanın aralığı",
     "Kaldırma kulesi, toprak rampa ve bocurgatların sayısı, ölçüsü, yeri",
     "İmparatorun törende bulunması (kaidedeki kabartmaya göre)",
     "İşçilerin, memurların ve seyircilerin sayısı",
@@ -273,6 +275,7 @@
     }
    ],
    "temsili": [
+    "Hipodrom’un dışındaki sokaklar ve evler",
     "Justinianus’un sabahki çıkışı ile askerlerin öğleden sonraki girişi arka arkaya gösterilir; aradaki saatler ve Hypatios’un tahta oturtulması gösterilmez",
     "Günlere yayılan yangınların hepsi aynı anda görünür; kilise gerçekte daha uzaktaydı ve o gün çoktan yanmıştı",
     "Akşam ışığı",
@@ -664,6 +667,7 @@
     }
    ],
    "temsili": [
+    "Hipodrom’un dışındaki sokaklar ve evler; Ayasofya gerçekte daha yakındaydı",
     "Atların carceres üstündeki seki ve kaideleri",
     "Vinç, bocurgat, askı ve kızaklar; atların nasıl indirildiği",
     "Ganimetin Hipodrom’da sayılması ve yığınlardaki eşya",
@@ -1475,5 +1479,51 @@
    "ic": false
   }
  },
- "atif": []
+ "atif": [
+  {
+   "eser": "100STYLE Dataset",
+   "kisi": "Ian Mason, Sebastian Starke, Taku Komura",
+   "kaynak": "https://doi.org/10.1145/3522618",
+   "lisans": "CC BY 4.0",
+   "kol": "hareket",
+   "ne": "Yürüyüş, duruş, konuşma ve iş hareketleri; iskelete uyarlandı, düzeltildi ve kısaltıldı.",
+   "ek": "Retargeted and edited."
+  },
+  {
+   "eser": "CMU Graphics Lab Motion Capture Database",
+   "kisi": "Carnegie Mellon University",
+   "kaynak": "http://mocap.cs.cmu.edu/",
+   "lisans": "Serbest kullanım",
+   "kol": "hareket",
+   "ne": "Yürüyüş, duruş, konuşma ve iş hareketleri; iskelete uyarlandı, düzeltildi ve kısaltıldı.",
+   "ek": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Retargeted and edited."
+  },
+  {
+   "eser": "Motion Capture Benchmark of Industrial Tasks for Ergonomic Assessment and European Historic Crafts",
+   "kisi": "Brenda Elizabeth Olivas-Padilla, Sotiris Manitsaris, Alina Glushkova, Dimitrios Menychtas",
+   "kaynak": "https://doi.org/10.5281/zenodo.6472155",
+   "lisans": "CC BY 4.0",
+   "kol": "hareket",
+   "ne": "Yürüyüş, duruş, konuşma ve iş hareketleri; iskelete uyarlandı, düzeltildi ve kısaltıldı.",
+   "ek": "Retargeted and edited."
+  },
+  {
+   "eser": "Open Motion Project",
+   "kisi": "ACCAD, The Ohio State University",
+   "kaynak": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data",
+   "lisans": "CC BY 3.0",
+   "kol": "hareket",
+   "ne": "Yürüyüş, duruş, konuşma ve iş hareketleri; iskelete uyarlandı, düzeltildi ve kısaltıldı.",
+   "ek": "Retargeted and edited."
+  },
+  {
+   "eser": "Universal Animation Library 1, 2",
+   "kisi": "Quaternius",
+   "kaynak": "https://quaternius.com/",
+   "lisans": "CC0",
+   "kol": "hareket",
+   "ne": "Yürüyüş, duruş, konuşma ve iş hareketleri; iskelete uyarlandı, düzeltildi ve kısaltıldı.",
+   "ek": "Atıf gerekmez, teşekkür için."
+  }
+ ]
 }

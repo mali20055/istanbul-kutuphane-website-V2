@@ -19,7 +19,7 @@ export default {
   id: 'veba-542', ad: 'Justinianus vebası', tarih: '542 baharı', odak: [0, -6], yaricap: 46, yakinMenzil: 62, ortaMenzil: 130,
   gok: { hdr: 'sisli', gunes: { az: 112, yuk: 27, guc: 4.2, renk: '#ffe9cf' }, siddet: 1, pozlama: 0.64, sis: { renk: '#b9bfbf', uzak: 430, tavan: 260 } },
   zemin: { kare: [-80, -20, 80, 100], adim: 4, uzak: 720, buyume: 1.25, h, kat: ['kuru-toprak', 'ot', 'tas-yol'], olcek: [3.4, 3.2, 3], agirlik: (x, z) => { const n = fbm(x / 14, z / 14, 3, 8); return [1, z < -300 ? 1.6 : 1.1 * yumusak(n, 0.5, 0.7), Math.abs(x) < 9 && z > 60 ? 2 : 0]; } },
-  deniz: { y: SU, dalga: 0.07, yon: 60, renk: '#26393b', sig: '#58716a', berrak: 0.4 },
+  deniz: { y: SU, dalga: 0.07, yon: 60, tur: 'liman' },
   yapilar: () => [
     // cadde
     { m: '#veba/yol', x: 0, z: 42, y: 0, r: 90, modul: false, lod: 'yakin' },

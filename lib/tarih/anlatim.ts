@@ -39,7 +39,7 @@ export function parcalar(item: Item): Parca[] {
     out.push({ ...k, kart, bas, son: bas + k.ms });
   };
   if (item.kind === 'title') ekle(klip(item.id, kunyeAnlatimi(item.chapter, item.ci)), false);
-  else {
+  else if (item.kind === 'beat') {
     ekle(klip(item.id, perdeAnlatimi(item.beat)), false);
     ekle(klip(kartKimligi(item.id), kartAnlatimi(item.beat)), true);
   }

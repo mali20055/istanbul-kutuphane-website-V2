@@ -11,7 +11,7 @@ import { VIDEO_CREDIT } from './FilmMedia';
 import { ERAS, eraOf, placeOf, placesOf } from '@/lib/tarih/atlas';
 import { pickPlace, setEra, useAtlas } from './atlas-store';
 import { CANLI } from '@/lib/tarih/canlandirma';
-import { SAHNELER } from '@/lib/tarih/sahneler';
+import { GIRIS_ADI, SAHNELER } from '@/lib/tarih/sahneler';
 import { SahneListesi } from './SahneListesi';
 
 const TAG_HINT: Record<Tag, string> = {
@@ -121,30 +121,64 @@ const TitleSection = memo(function TitleSection({ item, setRef }: SecProps) {
 type Iceri = (id: string, an: string) => void;
 const DUZEY: Record<string, string> = { belgeli: 'Belgeli', tahmin: 'Kaynağa dayalı tahmin', temsili: 'Temsilî' };
 
-/** Canlı sahnenin künyesi ve giriş düğmesi. */
-function SahneGiris({ id, an, onIceri }: { id: string; an: string; onIceri: Iceri }) {
+/** Canlı sahnenin künyesi. Giriş bölümün sonunda, sahnelerin listesindedir (SahneSonu). */
+function SahneNotu({ id }: { id: string }) {
   const s = SAHNELER[id];
   if (!s) return null;
   return (
-    <>
-      <div className="sahne-giris">
-        {s.gez ? (
-          <button type="button" className="sahne-gir" onClick={() => onIceri(id, an)}>
-            <DoorOpen size={18} aria-hidden />
-            İçeri gir
-            <span className="sr-only">: {s.ad}</span>
-          </button>
-        ) : null}
-        <span className="gezi-duzey" data-d={s.duzey}>
-          {DUZEY[s.duzey]}
-        </span>
-      </div>
-      <p className="sahne-not">
-        Canlandırma: {s.ad}, {s.tarih}. {s.ozet}
-      </p>
-    </>
+    <p className="sahne-not">
+      <span className="gezi-duzey" data-d={s.duzey}>
+        {DUZEY[s.duzey]}
+      </span>
+      Canlandırma: {s.ad}, {s.tarih}. {s.ozet}
+    </p>
   );
 }
+
+/** Bölümün sonu: anlatılan yerlerin içine buradan girilir. Aynı yerin başka açıları o yerin altında başlangıç noktasıdır. */
+const SahneSonu = memo(function SahneSonu({ item, setRef, onIceri }: SecProps & { onIceri: Iceri }) {
+  if (item.kind !== 'ic') return null;
+  return (
+    <section ref={setRef} id={item.id} className="film-sec" aria-labelledby={`${item.id}-h`}>
+      <div className="film-card film-sahneler">
+        <p className="film-eyebrow">
+          {item.chapter.num} · {item.chapter.short}
+        </p>
+        <h3 id={`${item.id}-h`}>{item.sahneler.length > 1 ? 'Bu bölümün yerleri' : 'Bu bölümün yeri'}</h3>
+        <p className="film-note">İçeri girin; yürüyerek ya da havadan dolaşın.</p>
+        <ul>
+          {item.sahneler.map(({ id, anlar }) => {
+            const s = SAHNELER[id]!;
+            return (
+              <li key={id}>
+                <button type="button" className="sahne-yer" onClick={() => onIceri(id, anlar[0]!)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- hazır kare */}
+                  <img src={`/tarih/sahne/${id}/kare-${anlar[0]}-dar.webp`} alt="" loading="lazy" decoding="async" width={144} height={108} />
+                  <span>
+                    <b>{s.ad}</b>
+                    <small>{s.tarih}</small>
+                    <em>
+                      <DoorOpen size={16} aria-hidden /> İçeri gir
+                    </em>
+                  </span>
+                </button>
+                {anlar.length > 1 ? (
+                  <p className="sahne-bas">
+                    {anlar.map((a) => (
+                      <button key={a} type="button" onClick={() => onIceri(id, a)}>
+                        {GIRIS_ADI[a] ?? a}
+                      </button>
+                    ))}
+                  </p>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+});
 
 /** Sahnenin yanında olayın eski bir resmi, fotoğrafı ya da buluntusu: canlandırma ile kanıt yan yana. */
 function Eser({ img, note }: { img: string; note: string }) {
@@ -164,7 +198,7 @@ function Eser({ img, note }: { img: string; note: string }) {
   );
 }
 
-function Card({ b, label, onIceri }: { b: Beat; label: string | null; onIceri: Iceri }) {
+function Card({ b, label }: { b: Beat; label: string | null }) {
   const img = b.stage.k === 'gorsel' ? IMAGES[b.stage.img] : null;
   return (
     <div className="film-card">
@@ -211,7 +245,7 @@ function Card({ b, label, onIceri }: { b: Beat; label: string | null; onIceri: I
         <p className="film-credit-flow lg:hidden">{VIDEO_CREDIT[b.stage.v]}</p>
       ) : null}
       {b.eser && b.stage.k === 'sahne' ? <Eser img={b.eser.img} note={b.eser.note} /> : null}
-      {b.stage.k === 'sahne' ? <SahneGiris id={b.stage.id} an={b.stage.an} onIceri={onIceri} /> : null}
+      {b.stage.k === 'sahne' ? <SahneNotu id={b.stage.id} /> : null}
       {b.card ? (
         <aside className="film-fact" role="note" aria-label="Biliyor muydunuz?">
           <span className="film-eyebrow mb-1.5 block">Biliyor muydunuz?</span>
@@ -491,13 +525,13 @@ const AtlasSection = memo(function AtlasSection({ item, setRef, onJump }: SecPro
   );
 });
 
-const BeatSection = memo(function BeatSection({ item, setRef, onIceri }: SecProps & { onIceri: Iceri }) {
+const BeatSection = memo(function BeatSection({ item, setRef }: SecProps) {
   if (item.kind !== 'beat') return null;
   const ch = item.chapter;
   const label = ch ? `${ch.num} · ${ch.short}` : null;
   return (
     <section ref={setRef} id={item.id} className="film-sec" data-on={firstOn(item)} data-sahne={item.beat.stage.k === 'sahne' ? '' : undefined}>
-      <Card b={item.beat} label={label} onIceri={onIceri} />
+      <Card b={item.beat} label={label} />
     </section>
   );
 });
@@ -505,9 +539,10 @@ const BeatSection = memo(function BeatSection({ item, setRef, onIceri }: SecProp
 export const FilmSection = memo(function FilmSection(props: SecProps & { onPlay: () => void; onJump: (id: string) => void; onIceri: Iceri; minutes: number }) {
   const { item } = props;
   if (item.kind === 'title') return <TitleSection {...props} />;
+  if (item.kind === 'ic') return <SahneSonu item={item} setRef={props.setRef} onIceri={props.onIceri} />;
   if (item.id === 'acilis') return <OpeningSection {...props} />;
   if (item.id === 'epigraf') return <EpigraphSection {...props} />;
   if (item.kind === 'beat' && item.beat.stage.k === 'atlas') return <AtlasSection item={item} setRef={props.setRef} onJump={props.onJump} />;
-  return <BeatSection {...props} />;
+  return <BeatSection item={item} setRef={props.setRef} />;
 });
 

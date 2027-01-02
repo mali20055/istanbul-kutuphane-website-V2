@@ -3,9 +3,11 @@
 import * as T from 'three';
 import { bagla } from '../isik';
 import { BONES, HAREKET, poz, yerinde } from '../pozlar';
+import { satirOku, satirYaz, type TurK } from '../kopru';
 import type { SahneOrnek } from '../sahne';
 import type { V3 } from '../tipler';
 import type { OzelKur, OzelSahne } from './index';
+import { TribunKisi } from './tribunKisi';
 
 const R_T = 0.36; // teker yarıçapı
 const AT_ON = 2.05; // atların ortası arabanın ne kadar önünde
@@ -218,24 +220,9 @@ class Kayislar {
   }
 }
 
-/** Tozun tabanı: levha yere girip düz çizgiyle kesilmesin. Bulut yayvanlaşır, biraz yükselir ve yere yaklaştıkça incelir. */
-function tozYumusat(m: T.ShaderMaterial) {
-  const d = (k: string, a: string, b: string) => {
-    if (!k.includes(a)) throw new Error(`toz gölgelendiricisinde yok: ${a}`);
-    return k.replace(a, b);
-  };
-  let v = d(m.vertexShader, 'varying vec3 vY;', 'varying vec3 vY;varying float vTaban;');
-  v = d(v, 'vY=p;', 'p.y+=s*.2;vY=p;');
-  v = d(v, 'v.xy+=k*s;', 'vec2 e=k*s*vec2(1.,.6);v.xy+=e;vTaban=(p.y+viewMatrix[1][0]*e.x+viewMatrix[1][1]*e.y-.03)/(.12+.42*s);');
-  m.vertexShader = v;
-  const f = d(m.fragmentShader, 'varying vec3 vY;', 'varying vec3 vY;varying float vTaban;');
-  m.fragmentShader = d(f, 'if(a<.004)discard;', 'a*=smoothstep(0.,1.,vTaban);if(a<.004)discard;');
-  m.needsUpdate = true;
-}
-
 /** Tribün dilimleri: her karede görünenler seçilir, uzaklığa göre yakın (~90 üçgen/kişi), orta (~40) ya da uzak (~19) düzeyde çizilir. */
 class Tribun {
-  private turler: { duzey: T.InstancedMesh[]; yer: T.Matrix4[]; orta: T.Vector3[]; imza: string }[] = [];
+  private turler: { duzey: T.InstancedMesh[]; yer: T.Matrix4[]; orta: T.Vector3[]; insan: (() => boolean)[]; imza: string }[] = [];
   private kure = new T.Sphere(new T.Vector3(), 9);
   private onk = new T.Frustum();
   private pm = new T.Matrix4();
@@ -243,6 +230,7 @@ class Tribun {
   constructor(
     private kok: T.Scene,
     private carpan: number,
+    kisi: TribunKisi,
   ) {
     const G = new Map<string, T.InstancedMesh[]>();
     kok.traverse((o) => {
@@ -255,12 +243,14 @@ class Tribun {
       L.sort((a, b) => boy(b) - boy(a));
       const yer: T.Matrix4[] = [];
       const orta: T.Vector3[] = [];
+      const insan: (() => boolean)[] = [];
       for (const m of L) {
         m.visible = false;
         for (let i = 0; i < m.count; i++) {
           m.getMatrixAt(i, M);
           if (M.elements[13]! < -10) continue; // yalnız düzeyi pakete sokan yedek kopya
           yer.push(M.clone());
+          insan.push(kisi.ekle(L[0]!.geometry, M, m.name));
           orta.push(new T.Vector3(0, 6.5, 0).applyMatrix4(M).add(new T.Vector3(M.elements[8]!, 0, M.elements[10]!).normalize().multiplyScalar(-7)));
         }
       }
@@ -274,7 +264,7 @@ class Tribun {
         kok.add(im);
         return im;
       });
-      this.turler.push({ duzey, yer, orta, imza: '' });
+      this.turler.push({ duzey, yer, orta, insan, imza: '' });
     }
     kok.onBeforeRender = (_r, _s, k) => {
       if ((k as T.PerspectiveCamera).isPerspectiveCamera) this.sec(k as T.PerspectiveCamera);
@@ -290,7 +280,7 @@ class Tribun {
       for (let i = 0; i < t.yer.length; i++) {
         this.kure.center.copy(t.orta[i]!);
         const d = this.kure.center.distanceTo(this.kam) * b;
-        imza += !this.onk.intersectsSphere(this.kure) ? '-' : Math.max(0, n - 3 + (d < 40 ? 0 : d < 96 ? 1 : 2));
+        imza += t.insan[i]!() || !this.onk.intersectsSphere(this.kure) ? '-' : Math.max(0, n - 3 + (d < 40 ? 0 : d < 96 ? 1 : 2));
       }
       if (imza === t.imza) continue;
       t.imza = imza;
@@ -329,22 +319,15 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
   const yerler = Array.from({ length: adet }, () => ({ x: 0, z: 0, yon: 0, hiz: 0, var: true }));
   let ilerle = 0;
   let tribun: Tribun | null = null;
+  let tribunKisi: TribunKisi | null = null;
   let zs = 0;
   let toz: { mesh: T.Mesh; yer: T.InstancedBufferAttribute; rs: T.InstancedBufferAttribute; faz: Float32Array; her: number } | null = null;
   const OMUR = 2.7;
   let kayis: Kayislar | null = null;
   // Kemikli figürün çizimde kullandığı duruş tablosu (kalabalik.ts), işlemcide okunur: kayışın ucu ele ve halkaya tam oturur
   type Kisi = SahneOrnek['kisi'] extends infer K | null ? (K extends { kisiler: (infer Q)[] } ? Q : never) : never;
-  const tablo = new Map<number, Float32Array>();
+  const mOku = new T.Matrix4();
   const tur = (q: Kisi) => s.kisi!['turler'][q.kaynak]!;
-  const duruslar = (q: Kisi) => {
-    let t = tablo.get(q.kaynak);
-    if (!t) {
-      t = Float32Array.from(tur(q).doku.image.data as unknown as Uint16Array, (h) => T.DataUtils.fromHalfFloat(h));
-      tablo.set(q.kaynak, t);
-    }
-    return t;
-  };
   const tek = (p: T.Vector3, k: number): Bagli => ({ p: [p.x, p.y, p.z], k: [k, 0, 0], w: [1, 0, 0] });
   const atta = (p: V3, r: (typeof AT_ISKELET)['doru']): Bagli => ({ p, k: [2, 1, 0], w: atAgirlik(p[1], p[2], r) });
   let el: [Bagli, Bagli] | null = null;
@@ -354,7 +337,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
   };
   /** Figüre bağlı noktanın dünyadaki yeri. */
   const nerede = (q: Kisi, b: Bagli, o: V3): V3 => {
-    const T0 = duruslar(q);
+    const P = new T.Vector3();
     let x = 0;
     let y = 0;
     let z = 0;
@@ -372,10 +355,10 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
         for (let i = 0; i < 3; i++) {
           const w = b.w[i]! * f * g;
           if (!w) continue;
-          const m = ((s0 + u) * BONES + b.k[i]!) * 12;
-          x += w * (T0[m]! * b.p[0] + T0[m + 1]! * b.p[1] + T0[m + 2]! * b.p[2] + T0[m + 3]!);
-          y += w * (T0[m + 4]! * b.p[0] + T0[m + 5]! * b.p[1] + T0[m + 6]! * b.p[2] + T0[m + 7]!);
-          z += w * (T0[m + 8]! * b.p[0] + T0[m + 9]! * b.p[1] + T0[m + 10]! * b.p[2] + T0[m + 11]!);
+          P.set(b.p[0], b.p[1], b.p[2]).applyMatrix4(satirOku(tur(q) as unknown as TurK, s0 + u, b.k[i]!, mOku));
+          x += w * P.x;
+          y += w * P.y;
+          z += w * P.z;
         }
       }
     }
@@ -421,27 +404,20 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
   const solTutsun = (q: Kisi) => {
     const t = tur(q);
     const kl = t.klipler.get('alkis');
-    if (!kl) return;
+    if (!kl || (t as unknown as TurK).k2) return;
     const r = t.kay.rig;
-    const n = HAREKET.alkis.n;
     const yeni = () => Array.from({ length: BONES }, () => new T.Matrix4());
     const P = yeni();
     const Q2 = yeni();
-    const geri = new T.Matrix4().makeRotationY(((r.yon || 0) * Math.PI) / 180).premultiply(new T.Matrix4().makeScale(r.H, r.H, r.H)).premultiply(new T.Matrix4().makeTranslation(...r.o));
-    const ileri = geri.clone().invert();
-    const m = new T.Matrix4();
-    const veri = t.doku.image.data as unknown as Uint16Array;
-    for (let i = 0; i <= n; i++) {
-      poz(r, 'alkis', (i % n) / n, P);
-      poz(r, 'tut', (i % n) / n, Q2);
+    const nk = kl.n;
+    for (let i = 0; i <= nk; i++) {
+      poz(r, 'alkis', (i % nk) / nk, P);
+      poz(r, 'tut', (i % nk) / nk, Q2);
       const govdeye = P[1]!.clone().multiply(Q2[1]!.clone().invert());
-      for (const b of [11, 12]) {
-        const e = m.copy(geri).multiply(govdeye).multiply(Q2[b]!).multiply(ileri).elements;
-        const o = ((kl.bas + i) * BONES + b) * 12;
-        for (let k = 0; k < 3; k++) for (let c = 0; c < 4; c++) veri[o + k * 4 + c] = T.DataUtils.toHalfFloat(e[c * 4 + k]!);
-      }
+      for (const b of [11, 12]) P[b]!.copy(govdeye).multiply(Q2[b]!);
+      // Yeni figürde gövde de eski formülden yazılır ki kol omuzda dursun
+      satirYaz(t as unknown as TurK, kl.bas + i, P, (t as unknown as TurK).k2 ? undefined : [11, 12]);
     }
-    t.doku.needsUpdate = true;
   };
   const atlar = () => KUME.flatMap((k) => k.sira.map((q) => s.kisi?.gruplar.get(`at${q[0]}`)));
 
@@ -520,12 +496,15 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
       const po = s.kisi?.gruplar.get('porphyrios')?.kisiler[0];
       if (po) {
         solTutsun(po);
+        const K2 = (tur(po) as unknown as TurK).k2;
+        if (K2) el = [tek(K2.tutus[0]!.o, 10), tek(K2.tutus[1]!.o, 12)];
         const r = tur(po).kay.rig;
         const [sag, sol] = r.kol ?? [0, 0];
-        if (sag && sol) el = [tek(yerinde(r, sag.el), 10), tek(yerinde(r, sol.el), 12)];
+        if (!K2 && sag && sol) el = [tek(yerinde(r, sag.el), 10), tek(yerinde(r, sol.el), 12)];
       }
       kayis = new Kayislar(adet * 10, s);
-      tribun = new Tribun(s.kok, { hafif: 0.55, dengeli: 0.8, yuksek: 1 }[s.seviye]);
+      tribunKisi = new TribunKisi(s);
+      tribun = new Tribun(s.kok, { hafif: 0.55, dengeli: 0.8, yuksek: 1 }[s.seviye], tribunKisi);
       // Koşum parçaları: aynı takımın ağları kişi özniteliklerini paylaşır; doruda gem daha öndedir
       const kosum = new Map<unknown, T.BufferGeometry[]>();
       s.kisi?.kok.traverse((o) => {
@@ -558,10 +537,9 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
       });
       // Toz: durumsuz duman parçacıkları, ömrü dolan parçacık arabanın o andaki yerinden yeniden doğar
       const Y = Array.from({ length: adet }, (): [number, number, number] => [0, -50, 0]);
-      const o = s.hava?.ekle({ tur: 'duman', ad: 'toz', yerler: Y, n: 56, boyut: [0.4, 3.4], omur: OMUR, hiz: 0.46, ruzgar: [0.25, 0, 0.1], renk: '#d0b68e', yogun: 0.5 });
+      const o = s.hava?.ekle({ tur: 'duman', ad: 'toz', yerler: Y, n: 56, boyut: [0.4, 3.4], omur: OMUR, hiz: 0.46, ruzgar: [0.25, 0, 0.1], renk: '#d0b68e', yogun: 0.5, cizim: 'kart', yerde: true });
       if (o) {
         const mesh = o.kok as T.Mesh;
-        tozYumusat(mesh.material as T.ShaderMaterial);
         const yer = mesh.geometry.getAttribute('yer') as T.InstancedBufferAttribute;
         yer.setUsage(T.DynamicDrawUsage);
         toz = { mesh, yer, rs: mesh.geometry.getAttribute('rs') as T.InstancedBufferAttribute, faz: new Float32Array(yer.count).fill(2), her: yer.count / adet };
@@ -652,9 +630,11 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
       }
       cosku.value += ((v ? 0.8 : 0.42) - cosku.value) * Math.min(1, dt * 0.5);
     },
+    izlenen: (ad) => (ad.startsWith('araba') ? (yerler[+ad.slice(5)] ?? null) : null),
     birak() {
       for (const g of [...govde, ...teker]) g.dispose();
       tribun?.birak();
+      tribunKisi?.birak();
       kayis?.birak();
     },
   };

@@ -76,7 +76,7 @@ const kur: OzelKur = (s: SahneOrnek): OzelSahne => {
     if (!L) return;
     for (let c = 0; c < 2; c++) {
       const a = s.t * (c ? -0.16 : 0.2) + Math.sin(s.t * 0.9 + c * 2) * 0.34 + c * 1.1;
-      const R = 0.4 + 0.045 * Math.sin(s.t * 1.7 + c);
+      const R = (c ? 0.5 : 0.62) + 0.03 * Math.sin(s.t * 1.7 + c); // ilki alçaktan kapışır, ikincisi ayakta elense çeker
       const cx = GURES[0] + (c ? 2.05 : 0);
       const cz = GURES[1] + (c ? 1.5 : 0);
       for (let i = 0; i < 2; i++) {

@@ -1,205 +1,302 @@
-// Su: Gerstner dalgası + kısa kırışık dokusu, göğün yansıması, güneş parıltısı, sığlık ve kıyı köpüğü.
-// Kapalı su (sarnıç, Haliç) istenirse sahneyi gerçekten yansıtır.
+// Deniz: rüzgâr tayfından dalga (su-dalga), canlı kırışık, ışık ağı ve köpük dokuları (su-doku), yüzey gölgelendiricisi
+// (su-cizim) ve su altındaki yüzeylerin ışığı (su-isik). Kapalı su istenirse sahneyi gerçekten yansıtır; gemiler iz bırakır.
+//
+// Ekran görüntüsü (gerçek kırılma ve ekran yansıması): sinema katmanı katı yüzeyleri bitirince rengi ve derinliği `EKRAN`'a koyar;
+// su bu birimleri (ekran, ekranD, ekranVar, ekranPx, ekranYF) doğrudan paylaşır, kendi kopyasını almaz. Yansıma için ayrıca yarı
+// boy, küçültülmüş düzeyli bir görüntü üretilir (`aks`). Sinema katmanı yoksa ya da en alt basamaktaysa ekranVar 0'dır: dip
+// saydamlıkla görünür, yansıma gökten ve (varsa) aynadan gelir.
 import * as T from 'three';
 import type { SahneVeri } from './tipler';
-import { SIS, type IsikBirimleri } from './isik';
+import type { Hareketli } from './sahne';
+import type { IsikBirimleri } from './isik';
+import type { Seviye } from '@/components/tarih3d/kalite';
+import { evrele, tayfKur, yuzeyOku, type Tayf } from './su-dalga';
+import { suDokulari } from './su-doku';
+import { KANDIL, KESIT, suParca, suTepe } from './su-cizim';
+import { EKRAN, SAYDAM } from './sinema';
+import { suOptik } from './su-isik';
 
 type D = NonNullable<SahneVeri['deniz']>;
-const DALGA = [
-  [1, 0.0, 0.42, 26],
-  [0.82, 0.55, 0.3, 14.5],
-  [1.15, -0.7, 0.18, 8.3],
-  [0.9, 1.35, 0.1, 4.6],
-] as const;
-let kirisik: T.DataTexture | null = null;
-/** Döşenebilir kırışık: farklı yönlü sinüslerin türevi (R,G eğim; B yükseklik). İlk denizde bir kez, dilim dilim üretilir. */
-export function* kirisikUret(): Generator<void, void> {
-  if (kirisik) return;
-  const N = 256;
-  const v = new Uint8Array(N * N * 4);
-  const w: number[][] = [];
-  let a = 7;
-  const r = () => {
-    a = (a * 16807) % 2147483647;
-    return a / 2147483647;
-  };
-  for (let i = 0; i < 26; i++) {
-    const f = 2 + Math.floor(Math.pow(r(), 1.4) * 17);
-    const y = r() * Math.PI * 2;
-    const kx = Math.round(f * Math.cos(y));
-    const ky = Math.round(f * Math.sin(y));
-    if (!kx && !ky) continue;
-    w.push([kx, ky, r() * 6.283, 1 / Math.pow(Math.hypot(kx, ky), 1.15)]);
-  }
-  const e = w.reduce((q, x) => q + x[3]! * Math.hypot(x[0]!, x[1]!), 0) * 0.32;
-  const h = w.reduce((q, x) => q + x[3]!, 0) * 0.45;
-  for (let y = 0; y < N; y++) {
-    if (y % 8 === 7) yield;
-    for (let x = 0; x < N; x++) {
-      let dx = 0;
-      let dy = 0;
-      let z = 0;
-      for (const [kx, ky, f, g] of w as [number, number, number, number][]) {
-        const t = ((kx * x + ky * y) / N) * 6.2831853 + f;
-        const c = Math.cos(t) * g;
-        dx += c * kx;
-        dy += c * ky;
-        z += Math.sin(t) * g;
-      }
-      const i = (y * N + x) * 4;
-      v[i] = 128 + 127 * Math.max(-1, Math.min(1, dx / e));
-      v[i + 1] = 128 + 127 * Math.max(-1, Math.min(1, dy / e));
-      v[i + 2] = 128 + 127 * Math.max(-1, Math.min(1, z / h));
-      v[i + 3] = 255;
-    }
-  }
-  if (kirisik) return;
-  const t = new T.DataTexture(v, N, N);
-  t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.minFilter = T.LinearMipmapLinearFilter;
-  t.magFilter = T.LinearFilter;
-  t.generateMipmaps = true;
-  t.anisotropy = 4;
-  t.needsUpdate = true;
-  kirisik = t;
+export interface SuDerinligi {
+  tex: T.DataTexture;
+  /** x0, z0, 1/en, 1/boy */
+  alan: T.Vector4;
 }
-function kirisikDoku(): T.DataTexture {
-  if (!kirisik) for (const _ of kirisikUret()) void _;
-  return kirisik!;
+/** Arazinin su altındaki derinliği (m): kare alanda N×N örnek, yarım duyarlıklı; kıyıda basamak bırakmaz. */
+export function* derinlikUret(y: number, odak: [number, number], yari: number, zemin: (x: number, z: number) => number): Generator<void, SuDerinligi> {
+  const N = 288;
+  const v = new Uint16Array(N * N);
+  for (let j = 0; j < N; j++) {
+    if (j % 24 === 23) yield;
+    for (let i = 0; i < N; i++) v[j * N + i] = T.DataUtils.toHalfFloat(Math.max(-8, Math.min(60, y - zemin(odak[0] - yari + (2 * yari * (i + 0.5)) / N, odak[1] - yari + (2 * yari * (j + 0.5)) / N))));
+  }
+  const tex = new T.DataTexture(v, N, N, T.RedFormat, T.HalfFloatType);
+  tex.minFilter = tex.magFilter = T.LinearFilter;
+  tex.needsUpdate = true;
+  return { tex, alan: new T.Vector4(odak[0] - yari, odak[1] - yari, 1 / (2 * yari), 1 / (2 * yari)) };
 }
+
+const DUZEY = {
+  hafif: { dalga: 6, k: 0, gemi: 2, en: 72, boy: 84 },
+  dengeli: { dalga: 11, k: 1, gemi: 4, en: 128, boy: 120 },
+  yuksek: { dalga: 16, k: 2, gemi: 6, en: 190, boy: 160 },
+} as const;
+const ACI = (164 * Math.PI) / 180;
+type Gemi = { h: Hareketli | null; kurek: [number, number]; en: Float32Array; L: number; W: number; cz: number; x: number; z: number; y: number; U: number; yol: number; d: number };
 
 export class Deniz {
   ag: T.Mesh;
   y: number;
-  private dalga: number;
-  private yon: number;
+  /** Sinema katmanının basamağı (3 tam, 2 dengeli, 1 yalın): ekran yansımasının adımı buna göre azalır */
+  incelik = 3;
+  tayf: Tayf;
   private rt: T.WebGLRenderTarget | null = null;
   private ayna = new T.PerspectiveCamera();
   private bir: Record<string, { value: unknown }>;
+  private gemiler: Gemi[] = [];
+  private gA: T.Vector4[];
+  private gB: T.Vector4[];
+  private gC: T.Vector4[];
+  private gD: T.Vector4[];
+  private gE: T.Vector4[];
+  private t = 0;
+  private agVar: boolean;
+  private kandiller: T.Vector4[] = [];
+  private v2 = new T.Vector2();
+  private v3 = new T.Vector3();
   constructor(
-    private o: D,
+    o: D,
     private u: IsikBirimleri,
     gok: { tex: T.Texture; ust: number; don: number; siddet: number },
     gunes: { renk: T.Color; guc: number },
-    derinlik: { tex: T.Texture; alan: T.Vector4 } | null,
-    private kalite: 'hafif' | 'dengeli' | 'yuksek',
+    derinlik: SuDerinligi | null,
+    private kalite: Seviye,
   ) {
+    const Q = DUZEY[kalite];
+    const ic = !(gunes.guc > 0);
     this.y = o.y ?? 0;
-    this.dalga = o.dalga ?? 0.25;
-    this.yon = ((o.yon ?? 30) * Math.PI) / 180;
-    // Merkezi kamerayı izleyen, uzaklaştıkça seyrelen halkalar
-    const S = 96;
-    const R = 78;
-    const r0 = 0.6;
-    const uz = o.boyut ?? 4200;
-    const p = new Float32Array((R + 1) * S * 3);
-    const ix: number[] = [];
-    for (let j = 0; j <= R; j++) {
-      const r = j === 0 ? 0 : r0 * Math.pow(uz / r0, (j - 1) / (R - 1));
-      for (let i = 0; i < S; i++) {
-        const a = ((i + (j % 2) * 0.5) / S) * Math.PI * 2;
-        p.set([Math.cos(a) * r, 0, Math.sin(a) * r], (j * S + i) * 3);
-        if (j < R) {
-          const b = j * S + i;
-          const c = j * S + ((i + 1) % S);
-          ix.push(b, b + S, c, c, b + S, c + S);
-        }
-      }
-    }
-    const g = new T.BufferGeometry();
-    g.setAttribute('position', new T.BufferAttribute(p, 3));
-    g.setIndex(ix.map((_, i) => ix[i - (i % 3) + [0, 2, 1][i % 3]!]!));
-    const renk = (h: string) => new T.Color(h);
+    const dalga = o.dalga ?? 0.2;
+    const yon = ((o.yon ?? 30) * Math.PI) / 180;
+    this.tayf = tayfKur(dalga, yon, Q.dalga);
+    const op = suOptik(o);
+    const sari = () => Array.from({ length: Q.gemi }, () => new T.Vector4());
+    [this.gA, this.gB, this.gC, this.gD, this.gE] = [sari(), sari(), sari(), sari(), sari()];
+    const g = this.agKur(Q.en, Q.boy, o.boyut ?? 4200);
+    const gr = new T.Vector3(gunes.renk.r, gunes.renk.g, gunes.renk.b).multiplyScalar(Math.max(0, gunes.guc));
+    const kisa = this.tayf.kisa;
     this.bir = {
       ...u,
-      kir: { value: kirisikDoku() },
+      merkez: { value: new T.Vector3() },
+      merkezDon: { value: new T.Vector2(1, 0) },
+      aralik: { value: g.aralik },
+      dA: { value: this.tayf.a },
+      dB: { value: this.tayf.b },
+      esik: { value: this.tayf.esik },
+      kirA: { value: null },
+      kirB: { value: null },
+      kopT: { value: null },
+      /** x: kırışığın eğimi (kök değişinti), y: dokuda da görünmeyen en kısa dalganın değişintisi */
+      kisa: { value: new T.Vector2(Math.sqrt(kisa), kisa * 0.14) },
+      ruz: { value: new T.Vector2(Math.cos(yon), Math.sin(yon)) },
+      yonlu: { value: ic || dalga < 0.04 ? 0 : 1 },
+      damla: { value: o.damla ?? 0 },
+      kapali: { value: ic && !(gok.siddet > 0 && derinlik) ? 1 : 0 },
       gok: { value: gok.tex },
       ust: { value: gok.ust * gok.siddet },
       don: { value: gok.don / 360 },
-      gunesRenk: { value: gunes.renk.clone().multiplyScalar(gunes.guc) },
-      derin: { value: renk(o.renk ?? '#0d3a44') },
-      sig: { value: renk(o.sig ?? '#3d7f7a') },
+      gunesRenk: { value: gr },
+      derin: { value: op.derin },
+      sonum: { value: op.son },
       dibi: { value: derinlik?.tex ?? null },
-      dibiAlan: { value: derinlik?.alan ?? new T.Vector4(0, 0, 0, 0) },
-      merkez: { value: new T.Vector3() },
-      dw: { value: DALGA.map(([k, a, g2, L]) => new T.Vector4(Math.cos(this.yon + a), Math.sin(this.yon + a), g2 * this.dalga * k, 6.2831853 / (L * Math.max(0.5, Math.sqrt(this.dalga / 0.25))))) },
-      kisa: { value: Math.min(1, 0.25 + this.dalga * 1.6) },
+      dibiAlan: { value: derinlik?.alan ?? new T.Vector4() },
+      suTaban: { value: o.taban != null ? this.y - o.taban : 60 },
+      kopukVar: { value: o.kopuk ?? 1 },
+      suY: { value: this.y },
       yans: { value: null },
       yansM: { value: new T.Matrix4() },
       yansVar: { value: 0 },
-      kopukVar: { value: o.kopuk ?? 1 },
-      berrak: { value: o.berrak ?? 0.55 },
-      suY: { value: this.y },
+      ...(kalite === 'hafif' ? { ekranVar: { value: 0 } } : EKRAN),
+      ekranP: { value: new T.Vector4() },
+      aks: { value: null },
+      adim: { value: 24 },
+      izGuc: { value: o.iz ?? 1 },
+      ayna: { value: o.ayna ?? 1 },
+      gA: { value: this.gA },
+      gB: { value: this.gB },
+      gC: { value: this.gC },
+      gD: { value: this.gD },
+      gE: { value: this.gE },
+      kandil: { value: Array.from({ length: KANDIL }, () => new T.Vector4()) },
+      kandilN: { value: 0 },
+      sutun: { value: new T.Vector4(...(o.sutun?.slice(0, 4) ?? [0, 0, 1, 1])) },
+      sutunR: { value: o.sutun?.[4] ?? 0 },
+      gN: { value: 0 },
     };
-    const m = new T.ShaderMaterial({
-      uniforms: this.bir,
-      transparent: true,
-      vertexShader: `uniform vec3 merkez;uniform vec4 dw[4];uniform float uZaman,suY;varying vec3 vYer;varying vec3 vN;varying float vH;
-void main(){vec3 p=position+vec3(merkez.x,0.,merkez.z);float u=length(position.xz),s=1.-smoothstep(60.,420.,u);vec3 n=vec3(0.,1.,0.),q=vec3(p.x,suY,p.z);float h=0.;
- for(int i=0;i<4;i++){float k=dw[i].w,a=dw[i].z*s,f=k*dot(dw[i].xy,p.xz)-sqrt(9.81*k)*uZaman*.85,c=cos(f),e=sin(f);q.xz-=dw[i].xy*a*c*.8;h+=a*e;n.xz-=dw[i].xy*k*a*c;n.y-=.5*k*a*e;}
- q.y+=h;vH=h;vN=normalize(n);vYer=q;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
-      fragmentShader: `#include <common>
-varying vec3 vYer;varying vec3 vN;varying float vH;uniform sampler2D kir,gok,dibi,yans;uniform vec4 dibiAlan;uniform vec3 gunesRenk,derin,sig;uniform float ust,don,uZaman,kisa,yansVar,kopukVar,berrak,suY,uGolgeVar,uGolgeBoy,uOrtamGuc,uTitresim;uniform mat4 uGolgeM,yansM;uniform highp sampler2DShadow uGolge;uniform sampler2D uOrtam;uniform vec4 uOrtamAlan;${SIS}
-vec3 gokOku(vec3 y,float l){float c=atan(y.x,-y.z)/6.2831853,v=acos(clamp(max(y.y,.01),-1.,1.))/3.14159265;return textureLod(gok,vec2(fract(c-don),v),l).rgb*ust;}
-void main(){
- vec3 V=cameraPosition-vYer;float d=length(V);V/=d;vec2 p=vYer.xz;
- vec2 a=texture2D(kir,p*.21+vec2(.031,.017)*uZaman).xy-.5,b=texture2D(kir,p*.083-vec2(.011,.019)*uZaman).yx-.5,c=texture2D(kir,p*.63+vec2(-.05,.043)*uZaman).xy-.5,e=texture2D(kir,p*.013+vec2(.003,-.002)*uZaman).xy-.5;
- float uz=1./(1.+d*.012);vec2 k=(a*.55*uz+b*.7+c*.35*uz*uz+e*.5)*kisa*(.55+.45*uz);
- vec3 N=normalize(vec3(vN.x-k.x*.62,vN.y,vN.z-k.y*.62));
- float yuz=max(dot(N,V),0.02),F=.02+.98*pow(1.-yuz,5.);F=mix(F,F*.72,smoothstep(80.,900.,d));
- vec3 R=reflect(-V,N);R.y=abs(R.y)+.015;R=normalize(R);
- vec3 yan=gokOku(R,1.5);
- if(yansVar>.5){vec4 q=yansM*vec4(vYer.x,suY,vYer.z,1.);vec2 t=q.xy/q.w+k*vec2(.075,.12)*min(1.,6./d+.25);vec4 y=texture2D(yans,clamp(t,.002,.998));yan=y.rgb;}
- float su=60.,kum=0.;
- if(dibiAlan.z>0.){vec2 t=(p-dibiAlan.xy)*dibiAlan.zw;if(t.x>0.&&t.y>0.&&t.x<1.&&t.y<1.){float z=texture2D(dibi,t).r*12.-2.;su=max(0.,z+vH);vec2 k2=min(t,1.-t);su=mix(60.,su,smoothstep(0.,.04,min(k2.x,k2.y)));}}
- float sg=exp(-su*berrak);vec3 dolayli=dibiAlan.z>=0.?gokOku(vec3(0.,1.,0.),5.)*.9:vec3(0.);
- vec2 oq=clamp((p-uOrtamAlan.xy)*uOrtamAlan.zw,.006,.994);vec3 or=texture2D(uOrtam,vec2(oq.x,oq.y*.5)).rgb*uOrtamGuc*uTitresim;vec2 od=min(oq,1.-oq);dolayli=mix(dolayli*3.14159,or,smoothstep(.006,.08,min(od.x,od.y)))/3.14159;
- float gl=1.;if(uGolgeVar>.5){vec3 g=(uGolgeM*vec4(vYer,1.)).xyz;if(g.x>.002&&g.y>.002&&g.x<.998&&g.y<.998&&g.z<1.)gl=texture(uGolge,g);}
- float ny=max(uGunesYon.y,0.);
- vec3 govde=mix(derin,sig,sg)*(dolayli+gunesRenk*ny*gl*.3183*.8)*(1.+vH*.55);
- // Dalga sırtından geçen ışık
- govde+=sig*gunesRenk*gl*.05*pow(max(dot(-V,uGunesYon),0.),3.)*max(0.,vH);
- vec3 H=normalize(uGunesYon+V);float ps=mix(900.,160.,smoothstep(5.,300.,d));
- float par=pow(max(dot(N,H),0.),ps)*ps*.035;vec3 parla=gunesRenk*par*gl*(.02+.98*pow(1.-max(dot(H,V),0.),5.))*3.;
- vec3 r=mix(govde,yan,F)+min(parla,vec3(24.));
- // Kıyı köpüğü: dibin sığlaştığı yerde, gidip gelen dantel
- float ko=0.;if(kopukVar>0.){float n1=texture2D(kir,p*.34+uZaman*.012).b,n2=texture2D(kir,p*.11-uZaman*.009).b;float dl=su+.10*sin(uZaman*.7+p.x*.35+p.y*.27)-.02;ko=smoothstep(.34,.02,dl)*smoothstep(.36,.62,n1*.6+n2*.5+.12*(1.-dl))*kopukVar;ko+=smoothstep(.55,.95,vH/max(.12,${(this.dalga * 0.95).toFixed(3)}))*smoothstep(.58,.78,n1)*.45*step(.3,${this.dalga.toFixed(3)});}
- r=mix(r,(dolayli*3.14159+gunesRenk*ny*gl)*.27,clamp(ko,0.,.85));
- float alf=mix(1.,mix(1.,.28,sg*berrak*1.5),step(su,59.));alf=max(alf,max(F,ko));alf*=smoothstep(0.,.05,su);
- r=sisle(r,vYer);gl_FragColor=vec4(r,alf);
- #include <tonemapping_fragment>
- #include <colorspace_fragment>
-}`,
-    });
-    this.ag = new T.Mesh(g, m);
+    const m = new T.ShaderMaterial({ uniforms: this.bir, transparent: true, vertexShader: suTepe(Q.dalga), fragmentShader: suParca(Q.dalga, Q.k, Q.gemi) });
+    this.ag = new T.Mesh(g.geo, m);
     this.ag.frustumCulled = false;
     this.ag.renderOrder = 2;
+    this.ag.onBeforeRender = (r, _s, kam) => this.ekranAl(r, kam as T.PerspectiveCamera);
+    for (const q of o.govde ?? []) this.govdeEkle(q);
     if (o.yansima && kalite !== 'hafif') {
-      this.rt = new T.WebGLRenderTarget(16, 16, { type: T.HalfFloatType, samples: 0 });
+      this.rt = new T.WebGLRenderTarget(16, 16, { type: T.HalfFloatType, samples: 0, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
       this.bir.yans!.value = this.rt.texture;
       this.bir.yansVar!.value = 1;
     }
+    // Su altındaki yüzeyler (bagla): sönüm, derin renk, ışık ağı
+    u.uSuY.value = this.y;
+    // Kumsala tırmanma: dalgayla büyür, köpüksüz durgun koyda parmak kalınlığında
+    u.uKiyi.value = ic ? 0 : o.kopuk === 0 ? 0.008 : Math.min(0.1, 0.012 + 0.36 * dalga);
+    u.uSuSon.value.copy(op.son);
+    u.uSuDerin.value.copy(op.derin);
+    u.uSuGunes.value.copy(gr).multiplyScalar(Math.max(0, (u.uGunesYon.value as T.Vector3).y));
+    this.agVar = kalite !== 'hafif' && !(o.kostik === 0 && o.kostikUst === 0);
+    if (this.agVar) u.uKostikA.value.set(1 / (o.kostikBoy ?? (ic ? 3.4 : 5)), o.kostik ?? 1, o.kostikUst ?? 1, o.kostikYuk ?? (ic ? 14 : 5));
+  }
+  /** Kameranın önüne açılan yelpaze: yakında sık, ufka doğru seyrek. */
+  private agKur(S: number, R: number, uz: number) {
+    const r0 = 0.5;
+    const or = Math.pow(uz / r0, 1 / (R - 1));
+    const p = new Float32Array((R + 1) * (S + 1) * 3);
+    const ix = new Uint32Array(R * S * 6);
+    let k = 0;
+    for (let j = 0; j <= R; j++) {
+      const r = j === 0 ? 0 : r0 * Math.pow(or, j - 1);
+      for (let i = 0; i <= S; i++) {
+        const a = (i / S - 0.5) * ACI;
+        p.set([Math.sin(a) * r, 0, Math.cos(a) * r], (j * (S + 1) + i) * 3);
+        if (j < R && i < S) {
+          const b = j * (S + 1) + i;
+          const c = b + S + 1;
+          ix.set([b, c, b + 1, b + 1, c, c + 1], k);
+          k += 6;
+        }
+      }
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(p, 3));
+    geo.setIndex(new T.BufferAttribute(ix, 1));
+    return { geo, aralik: new T.Vector2(r0 * 0.5, Math.max(ACI / S, or - 1)) };
+  }
+  /** Yüzen nesne: gövdenin su çizgisindeki kesiti modelin kendisinden alınır (içi kuru kalır, köpük gövdenin gerçek kıyısında durur). */
+  gemiEkle(h: Hareketli) {
+    const t = h.t;
+    const sz = t.s * (t.s3?.[2] ?? 1);
+    const k = suKesiti(h.kok, (this.y + 0.07 - t.y) / (t.s * (t.s3?.[1] ?? 1)), t.kurek?.en ?? 1e3);
+    if (!k) return;
+    const en = k.en.map((x) => x * t.s * (t.s3?.[0] ?? 1));
+    const q = t.kurek;
+    this.gemiler.push({ h, kurek: q ? [Math.max(-t.min[0], t.max[0]) * t.s * 0.9, q.sn ?? 2.6] : [0, 1], en, L: k.L * sz, W: Math.max(...en), cz: k.cz * sz, x: NaN, z: 0, y: 0, U: 0, yol: 0, d: 0 });
+  }
+  /** Katı yüzeylere pişmiş gövde (sahnede kımıldamaz): `hiz` verilirse yol alıyormuş gibi baş dalgası ve iz bırakır. */
+  govdeEkle(g: NonNullable<D['govde']>[number]) {
+    const L = g.boy / 2;
+    const en = Float32Array.from({ length: KESIT }, (_, i) => (g.en / 2) * Math.pow(Math.max(0, 1 - Math.pow(Math.abs((2 * i) / (KESIT - 1) - 1), 2.4)), 0.62));
+    this.gemiler.push({ h: null, kurek: g.kurek ?? [0, 1], en, L, W: g.en / 2, cz: 0, x: g.x, z: g.z, y: (g.r * Math.PI) / 180, U: g.hiz ?? 0, yol: 0, d: 0 });
+  }
+  /** Ateşli kandil ve meşaleler (x, y, z, boy): aynasız kapalı suda izleri yansır. */
+  kandilKoy(L: [number, number, number, number][]) {
+    const k = this.bir.kandil!.value as T.Vector4[];
+    this.kandiller = L.map((x) => new T.Vector4(x[0], x[1], x[2], 0.03 * Math.min(1.5, x[3] / 0.3)));
+    this.bir.kandilN!.value = Math.min(k.length, L.length);
   }
   /** Gemiler için: su yüzeyinin yüksekliği ve eğimi. */
   yuzey(x: number, z: number, t: number) {
-    let h = 0;
-    let nx = 0;
-    let nz = 0;
-    for (const w of this.bir.dw!.value as T.Vector4[]) {
-      const f = w.w * (w.x * x + w.y * z) - Math.sqrt(9.81 * w.w) * t * 0.85;
-      h += w.z * Math.sin(f);
-      nx -= w.x * w.w * w.z * Math.cos(f);
-      nz -= w.y * w.w * w.z * Math.cos(f);
-    }
-    return { y: this.y + h, nx, nz };
+    return yuzeyOku(this.tayf, this.y, x, z, t, 1);
   }
   kare(kam: T.PerspectiveCamera) {
-    (this.bir.merkez!.value as T.Vector3).set(Math.round(kam.position.x / 2) * 2, 0, Math.round(kam.position.z / 2) * 2);
+    const t = this.u.uZaman.value;
+    const dt = t - this.t;
+    this.t = t;
+    evrele(this.tayf, t);
+    // Ağın merkezi kameranın biraz arkasında: aşağı bakınca ayağın altı da örtülür
+    const on = this.v3.set(0, 0, -1).applyQuaternion(kam.quaternion);
+    const yat = Math.hypot(on.x, on.z) || 1e-4;
+    const fx = on.x / yat;
+    const fz = on.z / yat;
+    const alt = Math.atan2(-on.y, yat) + (kam.fov * Math.PI) / 360;
+    const geri = 2 + Math.abs(kam.position.y - this.y) * (0.25 + 1.1 * Math.min(1, Math.max(0, (alt - 0.9) / 0.6)));
+    (this.bir.merkez!.value as T.Vector3).set(kam.position.x - fx * geri, 0, kam.position.z - fz * geri);
+    (this.bir.merkezDon!.value as T.Vector2).set(fz, fx);
+    this.gemiKare(dt, kam);
+  }
+  private gemiKare(dt: number, kam: T.PerspectiveCamera) {
+    const L = this.gemiler;
+    for (const g of L) {
+      const h = g.h;
+      let gor = true;
+      if (h) {
+        const p = h.kok.position;
+        const yol = Number.isNaN(g.x) ? 0 : Math.hypot(p.x - g.x, p.z - g.z);
+        const t = h.t;
+        // Hız: kendi yolundan; olay betiği sürüklüyorsa yer değişiminden (sıçrama sayılmaz)
+        if (t.yol && t.hiz) g.U = t.hiz * h.hizCarpan;
+        else if (dt > 1e-4) g.U += (Math.min(6, yol / dt < 14 ? yol / dt : 0) - g.U) * Math.min(1, dt * 3);
+        g.x = p.x;
+        g.z = p.z;
+        g.y = h.kok.rotation.y;
+        for (let o: T.Object3D | null = h.kok; o; o = o.parent) gor &&= o.visible;
+      }
+      g.yol += g.U * Math.max(0, dt);
+      g.d = gor ? Math.hypot(g.x - kam.position.x, g.z - kam.position.z) / (1 + g.U) - g.L : 1e9;
+    }
+    // Yakındakiler: birkaç eleman için yerinde sıralama
+    for (let i = 1; i < L.length; i++)
+      for (let j = i; j > 0 && L[j]!.d < L[j - 1]!.d; j--) {
+        const g = L[j]!;
+        L[j] = L[j - 1]!;
+        L[j - 1] = g;
+      }
+    let n = 0;
+    while (n < this.gA.length && n < L.length && L[n]!.d < 420) {
+      const g = L[n]!;
+      const e = g.en;
+      this.gA[n]!.set(g.x, g.z, Math.sin(g.y), Math.cos(g.y));
+      this.gB[n]!.set(g.L, g.W, g.U, g.yol % 4096);
+      this.gC[n]!.set(!g.h || g.h.kurekGuc.value > 0.1 ? g.kurek[0] : 0, g.kurek[1], g.h ? 1 : 0, g.cz);
+      this.gD[n]!.set(e[0]!, e[1]!, e[2]!, e[3]!);
+      this.gE[n]!.set(e[4]!, e[5]!, e[6]!, e[7]!);
+      n++;
+    }
+    this.bir.gN!.value = n;
+    // Aynasız kapalı su: en yakın kandiller
+    const K = this.kandiller;
+    if (K.length) {
+      const k = this.bir.kandil!.value as T.Vector4[];
+      const u = (a: T.Vector4) => (a.x - kam.position.x) ** 2 + (a.z - kam.position.z) ** 2;
+      for (let i = 0; i < Math.min(k.length, K.length); i++) {
+        let m = i;
+        for (let j = i + 1; j < K.length; j++) if (u(K[j]!) < u(K[m]!)) m = j;
+        const g = K[m]!;
+        K[m] = K[i]!;
+        K[i] = g;
+        k[i]!.copy(g);
+      }
+    }
+  }
+  /** Canlı dokular (kırışık, ışık ağı): sahne çizilmeden hemen önce, sahne saati değiştikçe bir kez. */
+  hazirla(r: T.WebGLRenderer) {
+    const d = suDokulari(r, this.kalite);
+    d.hazirla(r, this.t, this.agVar);
+    this.bir.kirA!.value = d.kir[0].texture;
+    this.bir.kirB!.value = d.kir[1].texture;
+    this.bir.kopT!.value = d.kopuk.texture;
+    this.u.uKostik.value = this.agVar ? d.isikAgi.texture : null;
+  }
+  /** Su çizilmeden hemen önce: izdüşüm birimleri ve (ekran görüntüsü varsa, ayna yoksa) yansıma dokusu. */
+  private ekranAl(r: T.WebGLRenderer, kam: T.PerspectiveCamera) {
+    if (this.kalite === 'hafif' || EKRAN.ekranVar.value < 0.5) return;
+    const P = kam.projectionMatrix.elements;
+    (this.bir.ekranP!.value as T.Vector4).set(P[0]!, P[5]!, P[8]!, P[9]!);
+    this.bir.adim!.value = this.incelik > 2 ? 24 : 15;
+    const px = EKRAN.ekranPx.value;
+    if (!this.rt) this.bir.aks!.value = suDokulari(r, this.kalite).aksCiz(r, this.bir, kam, Math.round(1 / px.x), Math.round(1 / px.y));
+    (this.ag.material as T.ShaderMaterial).uniformsNeedUpdate = true;
   }
   /** Yansıma geçişi: sahneyi suyun altından çizer (yalnız istenen sahnede). */
   yansit(r: T.WebGLRenderer, s: T.Scene, kam: T.PerspectiveCamera) {
     if (!this.rt) return;
-    const b = r.getDrawingBufferSize(new T.Vector2());
+    const b = r.getDrawingBufferSize(this.v2);
     const k = this.kalite === 'yuksek' ? 0.6 : 0.4;
     const w = Math.max(16, Math.round(b.x * k));
     const h = Math.max(16, Math.round(b.y * k));
@@ -207,23 +304,24 @@ void main(){
     const a = this.ayna;
     const y = this.y;
     // Kameranın su düzlemine göre aynası
-    const p = kam.getWorldPosition(new T.Vector3());
-    const on = new T.Vector3(0, 0, -1).applyQuaternion(kam.quaternion);
-    const ust = new T.Vector3(0, 1, 0).applyQuaternion(kam.quaternion);
+    const p = kam.getWorldPosition(YER);
+    const on = ON.set(0, 0, -1).applyQuaternion(kam.quaternion);
+    const ust = UST.set(0, 1, 0).applyQuaternion(kam.quaternion);
     a.position.set(p.x, 2 * y - p.y, p.z);
     a.up.set(ust.x, -ust.y, ust.z);
     a.lookAt(p.x + on.x, 2 * y - p.y - on.y, p.z + on.z);
     a.projectionMatrix.copy(kam.projectionMatrix);
+    a.layers.mask = kam.layers.mask;
     // Aynada sağ-sol yer değişir: konusu yana kaydırılmış görüşte (setViewOffset) kayma da ters döner
     a.projectionMatrix.elements[8]! *= -1;
     a.updateMatrixWorld();
     a.matrixWorldInverse.copy(a.matrixWorld).invert();
     (this.bir.yansM!.value as T.Matrix4).set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(a.projectionMatrix).multiply(a.matrixWorldInverse);
-    // Suyun altındakiler yansımaya girmesin: yakın düzlemi su yüzüne yatır (20 cm pay: dalga kaydırınca duvar dibinde gök görünmesin)
-    const d = new T.Plane(new T.Vector3(0, 1, 0), -y + 0.2).applyMatrix4(a.matrixWorldInverse);
-    const c = new T.Vector4(d.normal.x, d.normal.y, d.normal.z, d.constant);
+    // Suyun altındakiler yansımaya girmesin: yakın düzlemi su yüzüne yatır (dalga payı kadar aşağıda: duvar dibinde gök görünmesin)
+    const d = DUZ.set(UST.set(0, 1, 0), -y + Math.min(0.2, 0.03 + this.tayf.hs * 0.5)).applyMatrix4(a.matrixWorldInverse);
+    const c = C4.set(d.normal.x, d.normal.y, d.normal.z, d.constant);
     const P = a.projectionMatrix;
-    const q = new T.Vector4((Math.sign(c.x) + P.elements[8]!) / P.elements[0]!, (Math.sign(c.y) + P.elements[9]!) / P.elements[5]!, -1, (1 + P.elements[10]!) / P.elements[14]!);
+    const q = Q4.set((Math.sign(c.x) + P.elements[8]!) / P.elements[0]!, (Math.sign(c.y) + P.elements[9]!) / P.elements[5]!, -1, (1 + P.elements[10]!) / P.elements[14]!);
     c.multiplyScalar(2 / c.dot(q));
     P.elements[2] = c.x;
     P.elements[6] = c.y;
@@ -238,7 +336,12 @@ void main(){
     this.ag.visible = false;
     r.setRenderTarget(this.rt);
     r.clear();
+    // Alev ve duman kartları da suya düşer; ekran derinliği öbür kameranın olduğundan burada okunmaz
+    a.layers.enable(SAYDAM);
+    const ev = EKRAN.ekranVar.value;
+    EKRAN.ekranVar.value = 0;
     r.render(s, a);
+    EKRAN.ekranVar.value = ev;
     r.setRenderTarget(eski);
     this.ag.visible = true;
     r.toneMapping = ton;
@@ -248,5 +351,62 @@ void main(){
     this.ag.geometry.dispose();
     (this.ag.material as T.Material).dispose();
     this.rt?.dispose();
+    this.u.uKostik.value = null;
   }
 }
+/**
+ * Modelin yatay bir düzlemle kesiti: boyunca `KESIT` yerde en geniş yarı en. Üçgenlerin düzlemi kestiği doğru parçaları okunur;
+ * `enCok`tan dışarıda kalan (kürek) sayılmaz. Birimler modelin kendi uzayında.
+ */
+function suKesiti(kok: T.Object3D, y: number, enCok: number): { en: Float32Array; L: number; cz: number } | null {
+  const S: number[] = [];
+  const v = [new T.Vector3(), new T.Vector3(), new T.Vector3()] as const;
+  for (const c of kok.children) {
+    const g = (c as T.Mesh).geometry;
+    if (!g) continue;
+    c.updateMatrix();
+    const p = g.attributes.position!;
+    const n = g.index ? g.index.count : p.count;
+    for (let i = 0; i < n; i += 3) {
+      for (let j = 0; j < 3; j++) v[j]!.fromBufferAttribute(p, g.index ? g.index.getX(i + j) : i + j).applyMatrix4(c.matrix);
+      const bas = S.length;
+      let dis = false;
+      for (let j = 0; j < 3; j++) {
+        const a = v[j]!;
+        const b = v[(j + 1) % 3]!;
+        if (a.y < y === b.y < y) continue;
+        const f = (y - a.y) / (b.y - a.y);
+        const x = Math.abs(a.x + (b.x - a.x) * f);
+        dis ||= x > enCok;
+        S.push(x, a.z + (b.z - a.z) * f);
+      }
+      if (dis) S.length = bas;
+    }
+  }
+  if (!S.length) return null;
+  let z0 = 1e9;
+  let z1 = -1e9;
+  for (let i = 1; i < S.length; i += 2) {
+    z0 = Math.min(z0, S[i]!);
+    z1 = Math.max(z1, S[i]!);
+  }
+  const en = new Float32Array(KESIT);
+  const adim = (z1 - z0) / (KESIT - 1);
+  // Art arda iki nokta bir üçgenin kestiği parçadır; uzun tahtanın aradan geçtiği kesitler de payını alır
+  for (let i = 0; i + 3 < S.length; i += 4) {
+    const a = (S[i + 1]! - z0) / adim;
+    const b = (S[i + 3]! - z0) / adim;
+    const [u0, u1, x0, x1] = a < b ? [a, b, S[i]!, S[i + 2]!] : [b, a, S[i + 2]!, S[i]!];
+    for (let k = Math.ceil(u0 - 0.15); k <= u1 + 0.15 && k < KESIT; k++) if (k >= 0) en[k] = Math.max(en[k]!, u1 - u0 < 1e-4 ? Math.max(x0, x1) : x0 + (x1 - x0) * Math.min(1, Math.max(0, (k - u0) / (u1 - u0))));
+  }
+  // Tanımda küreği belirtilmemiş teknenin palası: ortancadan çok taşan kesit gövde değildir
+  const orta = Array.from(en).sort((a, b) => a - b)[KESIT / 2]! * 1.45;
+  for (let k = 0; k < KESIT; k++) if (en[k]! > orta) en[k] = orta;
+  return { en, L: (z1 - z0) / 2, cz: (z0 + z1) / 2 };
+}
+const YER = new T.Vector3();
+const ON = new T.Vector3();
+const UST = new T.Vector3();
+const DUZ = new T.Plane();
+const C4 = new T.Vector4();
+const Q4 = new T.Vector4();

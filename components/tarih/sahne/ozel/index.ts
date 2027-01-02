@@ -1,4 +1,5 @@
 // Sahneye özel olaylar: yükselen taht, gülle, çöken kubbe… Her modül `(s) => ({ kur, an, kare, birak })` verir.
+import type { WebGLRenderer } from 'three';
 import type { SahneOrnek } from '../sahne';
 export interface OzelSahne {
   /** Uzun işi olan sahne üreteç döndürür; her `yield` kareye ara verilebilecek yerdir. */
@@ -7,9 +8,12 @@ export interface OzelSahne {
   an?: (an: string) => void;
   kare?: (dt: number, t: number) => void;
   birak?: () => void;
+  /** `Plan.izle` adının o anki yeri ve yönü (radyan; 0: +Z). */
+  izlenen?: (ad: string) => { x: number; z: number; yon: number } | null;
 }
 export type OzelKur = (s: SahneOrnek) => OzelSahne;
-export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
+/** hazir: modülün kullandığı ortak dokular, kurulumdan önce dilim dilim üretilir */
+export const OZEL: Record<string, () => Promise<{ default: OzelKur; hazir?: (r: WebGLRenderer) => Generator<unknown, void> }>> = {
   // sahne-id: () => import('./sahne-id'),
   'ayasofya-537': () => import('./ayasofya-537'),
   'rum-atesi': () => import('./rum-atesi'),
@@ -44,4 +48,5 @@ export const OZEL: Record<string, () => Promise<{ default: OzelKur }>> = {
   'suleymaniye-santiye': () => import('./suleymaniye-santiye'),
   'kariye-1320': () => import('./kariye-1320'),
   rasathane: () => import('./rasathane'),
+  'pers-koprusu': () => import('./pers-koprusu'),
 };

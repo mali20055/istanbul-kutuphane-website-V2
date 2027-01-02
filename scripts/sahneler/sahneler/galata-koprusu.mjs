@@ -52,7 +52,7 @@ export default {
   gok: { hdr: 'ogleden', gunes: { az: 252, yuk: 30, guc: 8.5, renk: '#ffdcae' }, siddet: 1, sis: { renk: '#cfd3cf', uzak: 2600, tavan: 330 }, pozlama: 0.62 },
   zemin: { kare: [-150, -330, 230, 390], adim: 5, uzak: 1500, buyume: 1.12, h, kat: ['arnavut', 'kuru-toprak', 'kiyi', 'ot'], olcek: [3, 3.4, 3, 3.2],
     agirlik: (x, z, y) => { const n = fbm(x / 14, z / 14, 3, 4), d = z > 0 ? z - guney(x) : kuzey(x) - z; return [1.5 - yumusak(n, 0.6, 0.85) * 0.9, 0.35 + yumusak(n, 0.5, 0.75) * 1.1, 2.4 * (1 - yumusak(y, 0.4, 1.4)), 0.8 * yumusak(d, 120, 320) * yumusak(n, 0.4, 0.6)]; } },
-  deniz: { y: 0, dalga: 0.1, yon: 240, renk: '#12393f', sig: '#4b7d74', berrak: 0.5, kopuk: 0.7 },
+  deniz: { y: 0, dalga: 0.1, yon: 240, tur: 'halic', kopuk: 0.7 },
   yapilar: () => [
     ...dizi(12, (i) => ({ m: `#galata-koprusu/k${String(i).padStart(2, '0')}`, x: 0, y: 0, z: 0, modul: false })),
     { m: '#galata-koprusu/iskele-b', x: 12.8, y: 0, z: 140 },

@@ -74,7 +74,7 @@ export default {
     { baslik: 'Ocak ve fincanlar', yer: [5.2, 1.9, 2.6], menzil: 11, duzey: 'tahmin', metin: 'Kahve ocakta bakır ibriklerde pişer, kulpsuz küçük fincanlarla dağıtılırdı. Chester Beatty Kütüphanesi’ndeki bir Osmanlı minyatürü de kahvehaneyi böyle gösterir: ocak başında bir kahveci, raflarda kaplar, duvar boyunca oturanlar.', kaynak: [{ ad: 'Chester Beatty Library, Dublin, T 439, y. 9r (kahvehane minyatürü)' }, { ad: 'Ralph S. Hattox, Coffee and Coffeehouses (1985)' }] },
     { baslik: 'Tütün daha gelmedi', yer: [2.6, 2.0, 3.6], menzil: 11, duzey: 'belgeli', metin: 'Sonraki yüzyılların kahvehanesi çubuk ve nargile dumanıyla anılır. 1555’te ise tütün daha yaygın değildi: Osmanlı tarihçileri İstanbul’a gelişini 1598 ile 1606 arasına koyar.', kaynak: [{ ad: 'TDV İslâm Ansiklopedisi, “Tütün”', url: 'https://islamansiklopedisi.org.tr/tutun' }] },
   ],
-  gez: { baslangic: [0.45, 2.75, 200, 0], alan: [-4.85, -3.35, 5.4, 7.2], adim: 0.2, tavan: 2.8, yasak: [[[-2.6, 0.95], [-1.65, 0], [-0.75, -0.75], [0.05, 0.1], [-0.9, 1.1], [-1.7, 1.95]]] },
+  gez: { baslangic: [1.65, 3.35, 200, 0], alan: [-4.85, -3.35, 5.4, 7.2], adim: 0.2, tavan: 2.8, yasak: [[[-2.6, 0.95], [-1.65, 0], [-0.75, -0.75], [0.05, 0.1], [-0.9, 1.1], [-1.7, 1.95]]] },
   pisir: { boy: 3072, ornek: 14 },
   cekim: {
     kahvehane: { yol: [{ p: [-4.6, 2.35, -1.75], b: [1.6, 1.3, 0.9], a: 52 }, { p: [-4.05, 1.72, -1.5], b: [0.9, 1.05, 0.95], a: 48 }, { p: [-3.55, 1.5, -1.25], b: [1.2, 1.05, 0.75], a: 47 }], sure: 38,

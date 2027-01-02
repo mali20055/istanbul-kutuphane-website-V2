@@ -6,6 +6,7 @@ import { bagla, type IsikBirimleri } from './isik';
 import { BONES, HAREKET, gait, pisir, yerinde } from './pozlar';
 import { aksesuarSekli } from './sekiller';
 import type { YuruIzgara } from './yuru';
+import type { YeniInsanlar, YeniKisi } from './parcali';
 
 const TEPE = /* glsl */ `
 attribute vec4 _kemik,_agirlik;attribute vec4 aKlip,aKlip2,aRenk;
@@ -68,6 +69,8 @@ interface Kisi {
   sure: number;
   hedef: [number, number] | null;
   hiz: number;
+  /** Yeni insan: gövdesini parcali.ts çizer */
+  yn?: YeniKisi;
 }
 /** Sahne yönetmeninin bir gruba verdiği komutlar. */
 export class GrupDenetim {
@@ -129,13 +132,15 @@ export class Kalabalik {
     private yuru: YuruIzgara | null,
     private aksModel: Map<string, { geo: T.BufferGeometry; mat: T.MeshStandardMaterial }[]>,
     private oran = 1,
+    /** Atama dosyası olan sahnede yeni insanlar; null: herkes eski figür */
+    readonly yeni: YeniInsanlar | null = null,
   ) {}
 
   /** Parça parça kurulum: her `yield` bir kare arası verilebilecek yer. */
   *kur(): Generator<void> {
     const { veri } = this;
     const ihtiyac = new Map<string, Set<Yap>>();
-    veri.kalabalik.forEach((g, gi) => {
+    for (const [gi, g] of veri.kalabalik.entries()) {
       const d = new GrupDenetim(g, this);
       this.gruplar.set(g.ad, d);
       const r = rast((g.tohum ?? gi * 977 + 13) >>> 0);
@@ -160,6 +165,11 @@ export class Kalabalik {
       } else for (let i = 0; i < n; i++) yerler.push([0, 0, 0, 0]);
       yerler.forEach((q, i) => {
         const kim = g.kim.length === 1 ? g.kim[0]! : g.kim[Math.floor(r() * g.kim.length)]!;
+        const at = this.yeni?.atamasi(g, i);
+        if (at) {
+          this.yeniKisi(d, g, at, i, n, q, kos, r);
+          return;
+        }
         const kay = this.kaynaklar.get(kim);
         if (!kay) return;
         let ti = this.turler.findIndex((t) => t.kay === kay);
@@ -216,9 +226,15 @@ export class Kalabalik {
         d.kisiler.push(kisi);
         this.kisiler.push(kisi);
       });
-    });
+      yield;
+    }
     yield;
+    if (this.yeni) {
+      yield* this.yeni.kur(this.u);
+      this.kok.add(this.yeni.kok);
+    }
     for (const t of this.turler) {
+      if ('k2' in t) continue;
       const L = [...ihtiyac.get(t.kay.k)!];
       let sat = 0;
       for (const y of L) {
@@ -271,6 +287,31 @@ export class Kalabalik {
     this.taban.frustumCulled = false;
     this.taban.renderOrder = 3;
     this.kok.add(this.taban);
+  }
+
+  /** Yeni insan: yeri, yolu ve zamanlaması buradan, gövdesi ve hareketi parcali.ts'ten. */
+  private yeniKisi(d: GrupDenetim, g: Grup, at: NonNullable<ReturnType<YeniInsanlar['atamasi']>>, i: number, n: number, q: [number, number, number, number], kos: boolean, r: () => number) {
+    const yap: Yap = g.yol ? (kos ? 'kos' : (g.yap ?? 'yuru')) : (g.yap ?? 'dur');
+    const ton = new T.Color(g.renk ?? '#ffffff');
+    const a = ((q[2] ?? 0) * Math.PI) / 180;
+    const kisi: Kisi = { kaynak: -1, grup: d, x: q[0], z: q[1], y: q[3], r: a, hr: a, olcek: (g.olcek ?? 1) * (0.965 + 0.07 * r()), klip: [0, 1, 0, 0], klip2: [0, 1, 0, 0], kar: 1, karHiz: 0, ton: [ton.r, ton.g, ton.b], yap, aks: g.aksesuar?.length && r() < (g.oran ?? 1) ? g.aksesuar[Math.floor(r() * g.aksesuar.length)]! : null, gor: !g.gizle, s: 0, yan: 0, sure: r() * 6, hedef: null, hiz: 0 };
+    const y = this.yeni!.kisi(kisi, g, i, at, [...new Set<Yap>(['dur', yap, ...(g.klipler ?? [])])]);
+    if (!y) return;
+    kisi.kaynak = this.turler.findIndex((t) => (t as unknown) === y.tur);
+    if (kisi.kaynak < 0) kisi.kaynak = this.turler.push(y.tur as unknown as (typeof this.turler)[number]) - 1;
+    const dogal = (y.klip.get(yap)?.[0]?.hiz || 1.15) * kisi.olcek;
+    kisi.hiz = (g.hiz ?? dogal) * (g.sira ? 1 : 0.94 + 0.12 * r());
+    if (d.yol) {
+      if (g.sira) {
+        kisi.s = (g.bas ?? 0) + Math.floor(i / g.sira) * (g.aralik ?? 1.3) + (r() - 0.5) * 0.18;
+        kisi.yan = ((i % g.sira) - (g.sira - 1) / 2) * ((g.yay ?? 0.9) as number) + (r() - 0.5) * 0.14;
+      } else {
+        kisi.s = ((i + 0.5 * r()) / n) * d.toplam * (g.dongu === 'gitgel' ? 2 : 1);
+        kisi.yan = (r() - 0.5) * 2 * (g.yay ?? 0.8);
+      }
+    }
+    d.kisiler.push(kisi);
+    this.kisiler.push(kisi);
   }
 
   private aksesuarGeo(A: AksesuarTanim, ad: string, r: Rig) {
@@ -329,7 +370,7 @@ export class Kalabalik {
       const m = mat.clone();
       m.userData = {};
       const isikli = mat.name === 'isikli';
-      bagla(m, this.u, { ad: isikli ? 'kisi-isik' : 'kisi', birim: t.bir, tepe: tepeEkle, parca: isikli ? (f) => f.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance=vColor.rgb*vColor.rgb*(7.+2.*sin(uZaman*17.+vDunya.x*9.)+1.5*sin(uZaman*29.+vDunya.z*7.));') : PARCA });
+      bagla(m, this.u, { canli: true, ad: isikli ? 'kisi-isik' : 'kisi', birim: t.bir, tepe: tepeEkle, parca: isikli ? (f) => f.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance=vColor.rgb*vColor.rgb*(7.+2.*sin(uZaman*17.+vDunya.x*9.)+1.5*sin(uZaman*29.+vDunya.z*7.));') : PARCA });
       const im = new T.InstancedMesh(g, m, n);
       im.instanceMatrix = o.mat;
       im.count = 0;
@@ -350,6 +391,7 @@ export class Kalabalik {
   }
 
   private klipYaz(q: Kisi, hedef: Kisi['klip'], y: Yap, gecikme: number, ilk = false) {
+    if (q.yn) return this.yeni!.klipYaz(q, hedef, y, gecikme, this.zaman, ilk);
     const t = this.turler[q.kaynak]!;
     const k = t.klipler.get(y) ?? t.klipler.get('dur')!;
     const h = HAREKET[t.klipler.has(y) ? y : 'dur'];
@@ -466,6 +508,7 @@ export class Kalabalik {
         else if (q.grup.g.alan && q.grup.g.yap === 'yuru') this.gezin(q, dt);
       }
       if (q.kar < 1) q.kar = Math.min(1, q.kar + q.karHiz * dt);
+      if (q.yn && dt > 0) this.yeni!.degis(q, dt, zaman);
       const f = ((q.hr - q.r + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       q.r += f * Math.min(1, dt * 5 + (dt ? 0 : 1));
     }
@@ -476,6 +519,7 @@ export class Kalabalik {
       for (const z of t.ciz) z.n = 0;
       for (const z of t.aks.values()) z.n = 0;
     }
+    this.yeni?.basla(kam);
     let tn = 0;
     const tm = this.taban?.instanceMatrix.array as Float32Array | undefined;
     for (const q of this.kisiler) {
@@ -486,6 +530,7 @@ export class Kalabalik {
       this.kure.center.set(q.x, q.y + H * 0.55, q.z);
       this.kure.radius = H * 0.95 + 2.5;
       if (!this.onk.intersectsSphere(this.kure)) continue;
+      if (q.yn) this.yeni!.koy(q, d, olcum);
       const L = t.ciz.length;
       const di = Math.min(L - 1, d < 11 * olcum * H * 0.6 ? 0 : d < 34 * olcum * H * 0.6 ? 1 : 2);
       const co = Math.cos(q.r) * q.olcek;
@@ -522,8 +567,8 @@ export class Kalabalik {
         r[i * 4 + 2] = q.ton[2];
         r[i * 4 + 3] = q.kar * q.kar * (3 - 2 * q.kar);
       };
-      yaz(t.ciz[di]!);
-      if (q.aks && d < 160) {
+      if (!q.yn) yaz(t.ciz[di]!);
+      if (q.aks && !q.yn && d < 160) {
         const a = t.aks.get(q.aks);
         if (a) yaz(a);
       }
@@ -539,8 +584,9 @@ export class Kalabalik {
         tm[o + 15] = 1;
       }
     }
+    this.yeni?.bitir();
     for (const t of this.turler)
-      for (const z of [...t.ciz, ...t.aks.values()]) {
+      for (const z of 'k2' in t ? [] : [...t.ciz, ...t.aks.values()]) {
         for (const m of z.mesh) {
           m.count = z.n;
           m.visible = z.n > 0;
@@ -565,6 +611,7 @@ export class Kalabalik {
     this.tasindi = false;
   }
   birak() {
+    this.yeni?.birak();
     for (const t of this.turler) {
       t.doku?.dispose();
       for (const z of [...t.ciz, ...t.aks.values()])

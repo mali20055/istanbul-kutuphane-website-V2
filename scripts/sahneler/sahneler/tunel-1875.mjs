@@ -38,7 +38,7 @@ export default {
   ],
   hareketli: [{ m: M + 'vagon-giden', ad: 'tren', x: -TX, y: RAY, z: 5.6 }, { m: M + 'platform-giden', ad: 'tren', x: -TX, y: RAY, z: -4.8 }],
   aksesuar: {
-    boru: { m: M + 'tuba', kemik: 'govde', yer: [0.02, -0.02, 0.17], olcek: 0.72 }, tuba: { m: M + 'tuba', kemik: 'govde', yer: [0.02, 0, 0.2] }, trampet: { m: M + 'trampet', kemik: 'govde', yer: [0, -0.26, 0.27] }, davul: { m: M + 'davul', kemik: 'govde', yer: [0, -0.12, 0.44] },
+    boru: { m: M + 'tuba', kemik: 'govde', yer: [0.02, -0.02, 0.17], olcek: 0.72 }, tuba: { m: M + 'tuba', kemik: 'govde', yer: [0.02, 0, 0.2] }, trampet: { m: M + 'trampet', kemik: 'govde', yer: [0, -0.19, 0.25] }, davul: { m: M + 'davul', kemik: 'govde', yer: [0, -0.12, 0.44] },
     sopa: { sekil: 'sopa', kemik: 'elSag', olcek: 0.4 },
   },
   kalabalik: () => [

@@ -7,6 +7,17 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { Rig } from './tipler';
 
 export const KOK = '/tarih/sahne';
+/** `yield EKRAN_ISI`: yükü ekran kartında olan adım. Süresi burada ölçülemez, bu yüzden kare onunla biter; yoksa hepsi aynı kareye yığılır. */
+export const EKRAN_ISI = 1;
+/** Üretim gölgelendiricisi arkada derlenir; hazır olmadan çizilirse ana iş parçacığı derlemeyi bekler ve sayfa donar. Program yüzeyin renk uzayına göre ayrıldığı için çizilecek yüzeyle istenir. */
+export function* derle(r: T.WebGLRenderer, rt: T.WebGLRenderTarget, s: T.Scene, k: T.Camera): Generator<unknown, void> {
+  const h = r.getRenderTarget();
+  r.setRenderTarget(rt);
+  const M = [...r.compile(s, k)] as T.Material[];
+  r.setRenderTarget(h);
+  const hazir = (m: T.Material) => (r.properties.get(m) as { currentProgram?: { isReady(): boolean } }).currentProgram?.isReady() ?? true;
+  for (let i = 0; i < 600 && !M.every(hazir); i++) yield EKRAN_ISI;
+}
 /** Kare bütçeli iş kuyruğu. Her iş bir üreteçtir; `yield` ettiği yerde kareye ara verilebilir. */
 export class Kuyruk {
   private isler: { g: Generator<unknown>; coz: () => void; at: (e: unknown) => void; iptal: () => boolean }[] = [];
@@ -59,10 +70,11 @@ export class Kuyruk {
         continue;
       }
       try {
-        if (i.g.next().done) {
+        const s = i.g.next();
+        if (s.done) {
           this.isler.shift();
           i.coz();
-        }
+        } else if (s.value === EKRAN_ISI) break;
       } catch (e) {
         this.isler.shift();
         i.at(e);
@@ -80,6 +92,10 @@ interface Malz {
   ad?: string;
   doku?: string | null;
   normal?: string | null;
+  /** İnsan parçaları (insan/): yüzey dokusu, boyanacak bölgeler, parçanın türü */
+  maske?: string | null;
+  bolge?: string | null;
+  tur?: string;
   alfa?: number | 'saydam' | null;
   isik?: number[] | null;
 }
@@ -96,6 +112,8 @@ export class Yukleyici {
   private glbler = new Map<string, { p: Promise<Parca[]>; n: number }>();
   private yuklu = new WeakSet<T.Texture>();
   aniz = 4;
+  /** Yaprak kenarları çoklu örneklemeye kapsama olarak yazılsın mı (çizim yüzeyi çoklu örnekliyse) */
+  kapsama = false;
   constructor(
     private r: T.WebGLRenderer,
     public kuyruk: Kuyruk,
@@ -161,6 +179,45 @@ export class Yukleyici {
     }
     return t;
   }
+  /** Gri resmin baytları (yükseklik dokusu). */
+  async gri(yol: string): Promise<{ veri: Uint8Array; en: number; boy: number }> {
+    const b = await fetch(`${KOK}/${yol}`).then((r) => {
+      if (!r.ok) throw new Error(`${yol}: ${r.status}`);
+      return r.blob();
+    });
+    const i = await createImageBitmap(b, { colorSpaceConversion: 'none' });
+    const c = new OffscreenCanvas(i.width, i.height).getContext('2d', { willReadFrequently: true })!;
+    c.drawImage(i, 0, 0);
+    i.close();
+    const d = c.getImageData(0, 0, c.canvas.width, c.canvas.height).data;
+    const veri = new Uint8Array(d.length / 4);
+    for (let k = 0; k < veri.length; k++) veri[k] = d[k * 4]!;
+    return { veri, en: c.canvas.width, boy: c.canvas.height };
+  }
+  /** Katmanları aynı boyda sıkıştırılmış dokulardan tek dizi doku: çok katmanlı zemin iki doku birimiyle çizilir. */
+  async dokuDizisi(adlar: string[], tur: 'renk' | 'normal' = 'renk'): Promise<T.Texture> {
+    const L = (await Promise.all(adlar.map((a) => this.ktx.loadAsync(`${KOK}/doku/${a}.ktx2`)))) as T.CompressedTexture[];
+    const M = L[0]!.mipmaps;
+    const mip = M.map((m, k) => {
+      const n = m.data.byteLength;
+      const d = new Uint8Array(n * L.length);
+      L.forEach((t, i) => {
+        const q = t.mipmaps[k]!.data as unknown as Uint8Array;
+        d.set(new Uint8Array(q.buffer, q.byteOffset, n), i * n);
+      });
+      return { data: d, width: m.width, height: m.height };
+    });
+    const t = new T.CompressedArrayTexture(mip, M[0]!.width, M[0]!.height, L.length, L[0]!.format as T.CompressedPixelFormat, L[0]!.type);
+    L.forEach((q) => q.dispose());
+    t.wrapS = t.wrapT = T.RepeatWrapping;
+    t.minFilter = T.LinearMipmapLinearFilter;
+    t.magFilter = T.LinearFilter;
+    t.anisotropy = this.aniz;
+    t.colorSpace = tur === 'renk' ? T.SRGBColorSpace : T.NoColorSpace;
+    t.needsUpdate = true;
+    await this.kartaGonder(t);
+    return t;
+  }
   /** Büyük resim (ışık haritası, gök) ekran kartına tek seferde değil, şerit şerit gider: hiçbir kare onu beklemez. */
   private async seritle(i: ImageBitmap, secenek: ImageBitmapOptions, o: { srgb?: boolean; tekrar?: boolean; mip?: boolean; iptal?: () => boolean }): Promise<T.Texture> {
     const { width: w, height: h } = i;
@@ -175,7 +232,8 @@ export class Yukleyici {
     try {
       await this.kartaGonder(t, o.iptal);
       t.generateMipmaps = false;
-      const SERIT = 512;
+      // Şerit genişliğe göre kısalır: 4096'lık gökte 512 satır kareyi tutuyordu
+      const SERIT = Math.max(128, Math.min(512, Math.floor(2 ** 20 / w / 64) * 64));
       for (let y = 0; y < h; y += SERIT) {
         const s = await createImageBitmap(i, 0, y, w, Math.min(SERIT, h - y), secenek);
         try {
@@ -200,14 +258,16 @@ export class Yukleyici {
     gl.generateMipmap(gl.TEXTURE_2D);
     this.r.state.unbindTexture();
   }
-  private malzeme(e: Malz): { m: T.MeshStandardMaterial; bekle: Promise<unknown>[] } {
+  private malzeme(e0: Malz, insan = false): { m: T.MeshStandardMaterial; bekle: Promise<unknown>[] } {
+    const yol = (d?: string | null) => (d ? (d.includes('/') ? `../${d}` : `../insan/doku/${d}`) : d);
+    const e: Malz = insan ? { ...e0, doku: yol(e0.doku), normal: yol(e0.normal), maske: yol(e0.maske), bolge: yol(e0.bolge) } : e0;
     const m = new T.MeshStandardMaterial({ color: new T.Color().setRGB(...(e.renk as [number, number, number])), roughness: e.puruz, metalness: e.metal, side: e.ikiyuz ? T.DoubleSide : T.FrontSide });
     m.name = e.ad ?? '';
     if (typeof e.alfa === 'number') {
       if (e.doku) {
         m.alphaTest = e.alfa;
         // Yaprak kenarı piksel piksel kesilmesin: eşik çevresi, zaten açık olan çoklu örneklemeye kapsama olarak yazılır (isik.ts)
-        m.alphaToCoverage = !!this.r.getContextAttributes()?.antialias;
+        m.alphaToCoverage = this.kapsama;
       } else {
         m.transparent = true;
         m.opacity = e.alfa;
@@ -221,8 +281,18 @@ export class Yukleyici {
     }
     const bekle: Promise<unknown>[] = [];
     m.userData.dokular = [e.doku, e.normal].filter(Boolean);
-    if (e.doku) bekle.push(this.doku(e.doku).then((t) => (m.map = t)));
-    if (e.normal) bekle.push(this.doku(e.normal, 'normal').then((t) => (m.normalMap = t)));
+    // İnsan parçasının bir dokusu gelmezse sahne yine kurulur, parça dokusuz kalır
+    const al = (ad: string, tur: 'renk' | 'normal', ne: (t: T.Texture) => unknown) => bekle.push(insan ? this.doku(ad, tur).then(ne, (h) => console.warn('insan dokusu yok:', ad, h)) : this.doku(ad, tur).then(ne));
+    if (e.doku) al(e.doku, 'renk', (t) => (m.map = t));
+    if (e.normal) al(e.normal, 'normal', (t) => (m.normalMap = t));
+    if (insan) {
+      // Kopyalanırken JSON'a çevrilmesin diye doku sayılabilir alan değildir
+      const gizle = (o: T.Material, k: string, t: T.Texture) => Object.defineProperty(o.userData, k, { value: t, enumerable: false });
+      m.userData.tur = e.tur;
+      m.userData.dokular.push(...[e.maske, e.bolge].filter(Boolean));
+      if (e.maske) al(e.maske, 'normal', (t) => gizle(m, 'maskeT', t));
+      if (e.bolge) al(e.bolge, 'normal', (t) => gizle(m, 'bolgeT', t));
+    }
     return { m, bekle };
   }
   /** Bir GLB: parçaları ve hazır malzemeleri. Aynı dosya iki sahnede kullanılırsa paylaşılır. */
@@ -247,10 +317,10 @@ export class Yukleyici {
               const e = (o.material as T.Material).userData as Malz;
               const renkli = !!o.geometry.getAttribute('color');
               const k = `${(o.material as T.Material).uuid}${renkli}`;
-              if (!mats.has(k)) mats.set(k, this.malzeme(e.renk ? e : { renk: [0.6, 0.6, 0.6], puruz: 0.9, metal: 0, ikiyuz: false }));
+              if (!mats.has(k)) mats.set(k, this.malzeme(e.renk ? e : { renk: [0.6, 0.6, 0.6], puruz: 0.9, metal: 0, ikiyuz: false }, yol.startsWith('insan/')));
               mats.get(k)!.m.vertexColors = renkli;
               let ad = o.name;
-              for (let p = o.parent; p && p !== g.scene; p = p.parent) if (/^(statik|modul|y$|o$|u$)/.test(p.name)) ad = p.name;
+              for (let p = o.parent; p && p !== g.scene; p = p.parent) if (/^(statik|modul|y$|o$|u$|z$)/.test(p.name)) ad = p.name;
               L.push({ ad, geo: o.geometry, mat: mats.get(k)!.m, matris: o.matrixWorld.clone() });
             });
           });

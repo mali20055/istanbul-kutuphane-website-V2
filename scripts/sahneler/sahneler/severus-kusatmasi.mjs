@@ -28,7 +28,7 @@ export default {
       const n = fbm(x / 7, z / 7, 3, 4), n2 = fbm(x / 3, z / 3, 2, 9), dip = yumusak(-x, 1, 2.5) * (1 - yumusak(-x, 4.5, 8.5));
       return [0.8 + 0.5 * n2, 1.5 * yumusak(n, 0.5, 0.68) * (1 - yumusak(-x, 40, 60)), 1.6 * yumusak(-x, 36, 75) * (0.35 + n) + 0.5 * yumusak(n2, 0.62, 0.75) + (x > 6 ? 1.3 : 0), 1.7 * dip * yumusak(n2, 0.35, 0.6)];
     } },
-  deniz: { y: -11, dalga: 0.2, yon: 40, renk: '#12343f', sig: '#47807c' },
+  deniz: { y: -11, dalga: 0.2, yon: 40, tur: 'bogaz' },
   yapilar: (y) => [
     { m: '#severus/perde-yikik', x: 0, y: 0, z: -1, r: -90, lod: 'yakin' }, { m: '#severus/iskele-ic', x: 3.83, y: S, z: -1, r: -90, lod: 'yakin' },
     ...[-11, 9, 19, -28, -38, -48, 36, 46, 56, -65, -75, -85, 73, 83, 93, -102, -112, -122, 110, 120, 130, -139, -149, -159, 147, 157, 167].map(duvar), ...[-19.5, 27.5, -56.5, 64.5, -93.5, 101.5, -130.5, 138.5, -167.5].map(kule),
@@ -76,7 +76,7 @@ export default {
     kalkan: { m: '#severus/scutum', kemik: 'elSol', yer: [0.03, 0.12, 0.2] },
     pilum: { m: '#severus/kalkan-pilum', kemik: 'govde', yer: [0, 0, -0.04] },
     kOn: { m: '#severus/kap-on', kemik: 'govde', yer: [0, -0.02, 0] }, kSag: { m: '#severus/kap-yan', kemik: 'govde', yer: [0, -0.02, 0] }, kSol: { m: '#severus/kap-yan', kemik: 'govde', yer: [0, -0.02, 0], don: [0, 180, 0] },
-    kUst: { m: '#severus/scutum', kemik: 'govde', yer: [0, 0.7, -0.02], don: [-84, 0, 0] },
+    kUst: { m: '#severus/scutum', kemik: 'govde', yer: [0, 0.7, -0.02], don: [-84, 0, 0], kollar: ['ustte', 'ustte'] },
     vexillum: { m: '#severus/vexillum', kemik: 'elSag', yer: [0, 0.02, 0.05] }, signum: { m: '#severus/signum', kemik: 'elSag', yer: [0, 0.02, 0.05] },
     yay: { sekil: 'yay', kemik: 'elSol' }, tas: { sekil: 'taskiri', kemik: 'elSag' }, kazma: { sekil: 'kazma', kemik: 'elSag' }, cekic: { sekil: 'cekic', kemik: 'elSag' }, tepelik: { m: '#severus/tepelik', kemik: 'bas', yer: [0, 0.01, -0.01] },
   },

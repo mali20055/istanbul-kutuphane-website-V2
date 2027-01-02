@@ -21,7 +21,7 @@ export default {
   id: 'selimiye-hastanesi', ad: 'Selimiye’deki hastane', tarih: 'Kasım 1854', odak: [1.5, 0], yaricap: 36, yakinMenzil: 24, ortaMenzil: 48, ozel: 'selimiye-hastanesi',
   gok: { hdr: 'gece', gunes: { az: 270, yuk: 32, guc: 1.5, renk: '#b4c9ff' }, siddet: 0.09, pozlama: 2.1, ic: true, titresim: 0.03, yansima: 0.3, sis: { renk: '#0b0d14', uzak: 170 } },
   zemin: null,
-  deniz: { y: -27, dalga: 0.12, renk: '#0a1622', sig: '#12283a', yansima: false, kopuk: 0.1, boyut: 1400, berrak: 0.4 },
+  deniz: { y: -27, dalga: 0.12, tur: 'bogaz', kopuk: 0.1, boyut: 1400 },
   yapilar: () => [
     ...dizi(N, (i) => ({ m: M(`goz-${KAPI.includes(i) ? 'kapi' : i === ACIK ? 'acik' : NIS.includes(i) ? 'nis' : 'duvar'}`), x: 0, y: 0, z: Z(i), modul: false, lod: 'yakin' })),
     { m: M('uc-acik'), x: 0, y: 0, z: Z(0) - 2, modul: false, lod: 'yakin' }, { m: M('uc'), x: 0, y: 0, z: Z(N - 1) + 2, r: 180, modul: false, lod: 'yakin' },

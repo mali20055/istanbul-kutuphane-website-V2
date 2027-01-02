@@ -23,7 +23,7 @@ export default {
   gok: { hdr: 'gunduz', gunes: { az: 66, yuk: 34, guc: 8.0, renk: '#ffe6c2' }, siddet: 0.95, sis: { renk: '#c6ccd0', uzak: 2600, tavan: 260 }, pozlama: 0.6 },
   zemin: { kare: [-76, -14, 88, 30], adim: 2, uzak: 1500, buyume: 1.075, h, kat: ['yamac', 'toprak', 'kiyi', 'ot'], olcek: [9, 4, 3, 5],
     agirlik: (x, z, y) => { const n = fbm(x / 60, z / 60, 4, 4), b = fbm(x / 190, z / 190, 3, 12); const sehir = z > 4 ? 1 : 0; return [(0.8 - 0.45 * sehir) * yumusak(y, 1.2, 3.4), 0.3 + (0.7 + 0.7 * yumusak(n, 0.40, 0.6)) * (sehir ? 1.2 : yumusak(y, 1.6, 4)), 2.4 * (1 - yumusak(y, 0.9, 2.3)), sehir ? 1.1 * yumusak(fbm(x / 24, z / 24, 3, 14), 0.55, 0.68) * yumusak(z, 26, 40) : 0.5 * yumusak(b, 0.5, 0.64) * yumusak(y, 5, 16)]; } },
-  deniz: { y: 0, dalga: 0.17, yon: 200, renk: '#0f3038', sig: '#3c7168', berrak: 0.38 },
+  deniz: { y: 0, dalga: 0.17, yon: 200, tur: 'halic' },
   yapilar: () => [
     ...[-240, -192, -144, -96, -48, 0, 48, 96, 144, 192].map((x) => ({ m: '3/deniz-surlari/halic', x, y: 0, z: 0, r: 180, modul: false, lod: 'yakin' })),
     { m: H + 'ahsap-kat', x: 0, y: 0, z: 0, r: 180, lod: 'yakin' }, ...[-48, 48].map((x) => ({ m: H + 'ahsap-kat', x, y: 0, z: 0, r: 180, lod: 'yakin' })), ...[-144, -96, 96, 144].map((x) => ({ m: H + 'ahsap-kat', x, y: 0, z: 0, r: 180, lod: 'yakin' })),
@@ -103,7 +103,7 @@ export default {
     { baslik: 'Kulelere eklenen ahşap katlar', metin: 'İmparator V. Aleksios Dukas ilk hücumdan önce taş kulelerin üstüne ahşap katlar yaptırdı ve deriyle kaplattı. Clari beş, altı, yedi kattan söz eder; sahnede tek kat görünür.', yer: [6.8, 9.8, -1.2], duzey: 'belgeli', kaynak: [C.clari], menzil: 24 },
     { baslik: 'Sığınak altında koçbaşı', metin: 'Clari, surun dibini kazmak için yapılan üstü kapalı düzenekleri sayar. 9 Nisan’daki ilk hücumda bunlar iri taşlarla ezildi. Buradaki sığınak ve koçbaşı temsilîdir.', yer: [-13.2, 3.2, -6.4], duzey: 'temsili', kaynak: [C.clari], menzil: 18 },
   ],
-  gez: { baslangic: [27.2, -6.9, -72, 1], alan: [-13.2, -10.2, 58, -0.4], adim: 0.25 },
+  gez: { baslangic: [26.8, -6.7, -72, 1], alan: [-13.2, -10.2, 58, -0.4], adim: 0.25 },
   pisir: { boy: 2048, ornek: 12, zeminYogun: 0.35 },
   cekim: { haclilar: { yol: [{ p: [17, 24.2, -37], b: [0, 14.4, -10], a: 45 }, { p: [13.4, 19.7, -15.8], b: [1.3, 16.7, -6.9], a: 40 }, { p: [10.4, 19.5, -13.2], b: [1.0, 16.8, -5.8], a: 38 }], sure: 40, gelis: 7, dar: [{ p: [17, 23.6, -36], b: [0.8, 13.6, -12], a: 54 }, { p: [13.7, 20.0, -15.4], b: [1.3, 15.6, -6.6], a: 54 }] } },
   ses: { kalabalik: 0.75, dalga: 0.45, deniz: 0.3, ates: 0.25, cekic: 0.35, ruzgar: 0.35 },

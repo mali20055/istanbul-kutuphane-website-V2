@@ -23,7 +23,9 @@ def temizle(a):
     return o
 egri = lambda x: np.where(x <= .0031308, x * 12.92, 1.055 * np.maximum(x, 1e-9) ** (1 / 2.4) - .055)
 def yaz(ad, a, yuz=99.9, kal=90):
-    ust = max(float(np.percentile(a, yuz)), 1e-4) * 1.15; s = (egri(np.clip(a / ust, 0, 1)) * 255 + .5).astype(np.uint8); Image.fromarray(s).save(C + ad, quality=kal, method=6); return round(ust, 5)
+    ust = max(float(np.percentile(a, yuz)), 1e-4) * 1.15
+    # Tavanı aşan yer rengini koruyarak iner: kanallar ayrı kesilince mumun çevresinde kırmızı doyup yeşil leke kalıyordu
+    a = a * np.minimum(1, ust / np.maximum(a.max(-1, keepdims=True), 1e-9)); s = (egri(np.clip(a / ust, 0, 1)) * 255 + .5).astype(np.uint8); Image.fromarray(s).save(C + ad, quality=kal, method=6); return round(ust, 5)
 A = np.load(D + 'isik.npy'); m = A[..., 3] > .5; a = doldur(A[..., :3].copy(), m, 16)
 try: a = temizle(a)
 except Exception as e: sys.exit(f'HATA: ışık temizlenemedi ({e}); yap.sh ile çalıştır (LD_LIBRARY_PATH gerekir)')

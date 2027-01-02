@@ -19,7 +19,7 @@ export default {
     kare: [-120, -62, 150, 120], adim: 2, uzak: 900, buyume: 1.25, h, kat: ['cakil', 'arnavut', 'toprak', 'ot'], olcek: [3, 3, 4, 5],
     agirlik: (x, z, y) => { const ray = yumusak(z, 17, 19) * (1 - yumusak(z, 36, 40)) * yumusak(x, -64, -58), yol = (1 - yumusak(z, 12, 17)) * 1.2 + (1 - yumusak(x, -66, -60)); const g = fbm(x / 7, z / 7, 3, 9); return [ray * 1.6, yol, 0.5 + g * 0.5 + (y > 0.4 ? 0.3 : 0), z > 40 ? g * (y > 1 ? 1.4 : 0.8) : 0]; },
   },
-  deniz: { y: -1.1, dalga: 0.12, yon: 40, kopuk: 0.2 },
+  deniz: { y: -1.1, dalga: 0.12, yon: 40, tur: 'halic', kopuk: 0.2 },
   yapilar: () => [
     { m: '4/sirkeci-gari-acilis', x: 0, z: 0, y: 0, r: 180, lod: 'yakin' },
     ...dizi(8, (i) => ({ m: '#sirkeci-peron/peron', x: -52.5 + 15 * i, z: 0, y: 0, r: 180, modul: false, lod: 'yakin' })),

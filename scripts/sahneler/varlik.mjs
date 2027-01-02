@@ -12,8 +12,8 @@ const kopya = async (f) => io.read(f);
 const SURUM = 2;
 export async function esyaYap(ad, lod = 'yakin', { ucgen = 12000 } = {}) {
   const k = `${dosyaAdi(ad)}${lod === 'yakin' ? '' : '-' + lod}`, out = `${CIKTI}/esya/${k}.glb`, bil = out.replace('.glb', '.json');
-  // Kaynak model sonradan yenilendiyse eski kopya kullanılmaz
-  if (fs.existsSync(out) && fs.existsSync(bil)) { const o = JSON.parse(fs.readFileSync(bil)); if (o.surum === SURUM && fs.statSync(modelYolu(ad, lod)).mtimeMs <= fs.statSync(out).mtimeMs) return { k, ...o }; }
+  // Kaynak model sonradan yenilendiyse eski kopya kullanılmaz. Dallı ağaç ayrı paketlenir (modeller/agac/paket.mjs), buradaki kopya yalnız ölçü taşır
+  if (fs.existsSync(out) && fs.existsSync(bil)) { const o = JSON.parse(fs.readFileSync(bil)); if (o.surum === SURUM && (modelYolu(ad, lod).includes('/modeller/agac/') || fs.statSync(modelYolu(ad, lod)).mtimeMs <= fs.statSync(out).mtimeMs)) return { k, ...o }; }
   const doc = await kopya(modelYolu(ad, lod)); doc.getRoot().listAnimations().forEach((a) => a.dispose()); doc.getRoot().listSkins().forEach((a) => a.dispose());
   for (const m of doc.getRoot().listMeshes()) for (const p of m.listPrimitives()) for (const s of p.listSemantics()) if (!/^(POSITION|NORMAL|TEXCOORD_0|COLOR_0)$/.test(s)) p.setAttribute(s, null);
   renkDuzelt(doc); await doc.transform(dedup(), flatten(), join({ keepNamed: false }), weld());

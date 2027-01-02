@@ -196,11 +196,11 @@ export default function lagimSavasi(s: SahneOrnek): OzelSahne {
   return {
     kur() {
       if (dikme) bas.copy(dikme.quaternion);
-      // Yer altında gök yok: duman ve tozu ateşin ışığı aydınlatır, bu yüzden renkleri elle açılır
+      // Yer altında gök yok: duman ve tozu ateşin ışığı aydınlatır. Hacimli duman (uIc) bunu pişmiş ışıktan okur, kartın rengi elle açılır
       for (const [ad, k] of [['is', 3.2], ['toz-bulutu', 2.8]] as const)
         for (const h of s.hava?.bul(ad) ?? []) {
-          const c = ((h.kok as T.Mesh).material as T.ShaderMaterial).uniforms.renk?.value;
-          if (c instanceof T.Color) c.multiplyScalar(k);
+          const u = ((h.kok as T.Mesh).material as T.ShaderMaterial).uniforms;
+          if (!u.uIc && u.renk?.value instanceof T.Color) u.renk.value.multiplyScalar(k);
         }
       elleriOturt(s);
       s.kok.add(yangin, mesale, kesek);

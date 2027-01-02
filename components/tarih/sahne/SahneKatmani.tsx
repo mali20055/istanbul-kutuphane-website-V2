@@ -83,15 +83,18 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
       iptal = true;
     };
   }, [canli, reduced]);
-  useEffect(
-    () => () => {
+  const takili = useRef(false);
+  useEffect(() => {
+    takili.current = true;
+    return () => {
+      takili.current = false;
       yigin.current?.birak();
       kurulu.current?.birak();
       kurulu.current = null;
-      sahneDurum.cik();
-    },
-    [],
-  );
+      // Katman “İçeri gir” isteğiyle takılmış olabilir: hemen yeniden takılıyorsa (React geliştirme kipi) istek düşmez
+      setTimeout(() => takili.current || sahneDurum.cik());
+    };
+  }, []);
 
   // Ölçü: belgeselde görüntü alanı, gezintide bütün ekran. Konu, metnin örtmediği güvenli alanın ortasına kayar
   const { area, safe, desktop, vw, vh } = rects;
@@ -99,7 +102,12 @@ export const SahneKatmani = memo(function SahneKatmani({ aktif, yakin, rects, re
   useEffect(() => {
     if (!motor) return;
     if (gez) motor.boyut(vw, vh, 0, 0);
-    else motor.boyut(area.w, h, desktop ? (safe.x + safe.w / 2) / area.w - 0.5 : 0, (safe.y + safe.h / 2 - area.y) / h - 0.5);
+    else {
+      // Yatay küçük ekranda metin sütunu (46vw + 60 px) solda durur: konu kalan boşluğun ortasına gelir (film.css)
+      const yatay = !desktop && vw >= 640 && vw > vh;
+      const x = desktop ? (safe.x + safe.w / 2) / area.w : yatay ? (1.46 * vw + 60) / 2 / vw : 0.5;
+      motor.boyut(area.w, h, x - 0.5, (safe.y + safe.h / 2 - area.y) / h - 0.5);
+    }
   }, [motor, gez, area, safe, desktop, vw, vh, h]);
 
   // Yaklaşan sahneler sırayla, kare aralarında hazırlanır

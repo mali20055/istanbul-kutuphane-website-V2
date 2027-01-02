@@ -1,18 +1,39 @@
 // Belgesel sayfasının saf mantığı: senaryoyu düz bir "an" dizisine çevirir, izleme süresini hesaplar,
 // harita izdüşümünü ve kamera geçişini (yakınlaş–kaydır–uzaklaş) verir. DOM'a dokunmaz; birim testli.
 import { CHAPTERS, CLOSING, OPENING, VIEWS, type Beat, type Chapter, type LatLon, type MapView, type Stage, type VideoId, type ViewId } from './film';
+import { SAHNELER } from './sahneler';
 
 export type Item =
   | { kind: 'beat'; id: string; beat: Beat; chapter: Chapter | null; ci: number }
-  | { kind: 'title'; id: string; chapter: Chapter; ci: number; first: Beat };
+  | { kind: 'title'; id: string; chapter: Chapter; ci: number; first: Beat }
+  /** Bölümün sonunda girilebilen sahneler; arkada bölümün son anı (`first`) durur. */
+  | { kind: 'ic'; id: string; chapter: Chapter; ci: number; first: Beat; sahneler: IcSahne[] };
 
-/** Açılış (ci = -1), on yedi bölüm (her biri bir künye anıyla açılır), kapanış (ci = CHAPTERS.length). */
+/** Bir sahne ve ona girilen noktalar: aynı yerin başka açıları ayrı düğme değil, tek sahnenin başlangıçlarıdır. */
+export interface IcSahne {
+  id: string;
+  anlar: string[];
+}
+function icSahneler(beats: readonly Beat[]): IcSahne[] {
+  const L: IcSahne[] = [];
+  for (const { stage: s } of beats) {
+    if (s.k !== 'sahne' || !SAHNELER[s.id]?.gez) continue;
+    const v = L.find((x) => x.id === s.id);
+    if (!v) L.push({ id: s.id, anlar: [s.an] });
+    else if (!v.anlar.includes(s.an)) v.anlar.push(s.an);
+  }
+  return L;
+}
+
+/** Açılış (ci = -1), on yedi bölüm (her biri bir künye anıyla açılır, varsa sahneleriyle kapanır), kapanış (ci = CHAPTERS.length). */
 export function buildItems(): Item[] {
   const out: Item[] = [];
   for (const b of OPENING) out.push({ kind: 'beat', id: b.id, beat: b, chapter: null, ci: -1 });
   CHAPTERS.forEach((ch, ci) => {
     out.push({ kind: 'title', id: `bolum-${ch.id}`, chapter: ch, ci, first: ch.beats[0] });
     for (const b of ch.beats) out.push({ kind: 'beat', id: b.id, beat: b, chapter: ch, ci });
+    const sahneler = icSahneler(ch.beats);
+    if (sahneler.length) out.push({ kind: 'ic', id: `sahneler-${ch.id}`, chapter: ch, ci, first: ch.beats[ch.beats.length - 1]!, sahneler });
   });
   for (const b of CLOSING) out.push({ kind: 'beat', id: b.id, beat: b, chapter: null, ci: CHAPTERS.length });
   return out;
@@ -22,6 +43,7 @@ export function buildItems(): Item[] {
 export function stageOf(item: Item): Stage {
   if (item.kind === 'beat') return item.beat.stage;
   const s = item.first.stage;
+  if (item.kind === 'ic') return s;
   if (s.k !== 'harita') return s;
   // Bölüm başlığında harita sessiz durur: çizilecek katmanlar ve yer adları ilk perdede gelir.
   return { ...s, layers: (s.layers ?? []).filter((l) => !s.draw?.includes(l)), draw: undefined, marks: undefined };
@@ -60,6 +82,7 @@ const words = (s?: string) => (s ? s.split(/\s+/).filter(Boolean).length : 0);
 /** İzleme modunda bir anın ekranda kalma süresi (ms, 1× hızda): ~200 sözcük/dk + sahnenin kendi süresi. */
 export function dwell(item: Item): number {
   if (item.kind === 'title') return 4200;
+  if (item.kind === 'ic') return 5200 + item.sahneler.length * 700;
   const b = item.beat;
   const n = words(b.text) + words(b.quote?.t) + words(b.card?.t) * 0.8 + words(b.note) * 0.5;
   let ms = 2600 + (n / 200) * 60_000;

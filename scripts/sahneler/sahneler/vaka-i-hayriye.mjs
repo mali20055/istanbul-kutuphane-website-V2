@@ -115,7 +115,7 @@ export default {
     { baslik: 'Kaldırılan kazanlar', metin: 'Her ortanın yemeği büyük bir kazanda pişerdi. Kazanların Etmeydanı’na taşınması başkaldırı demekti; Haziran 1826’da da olay böyle başladı.', yer: [-2.6, 1.5, -18.2], duzey: 'belgeli', kaynak: [{ ad: 'K. Beydilli, “Vak‘a-i Hayriyye”, TDV İslâm Ansiklopedisi', url: 'https://islamansiklopedisi.org.tr/vaka-i-hayriyye' }], menzil: 14 },
     { baslik: 'Orta Cami', metin: 'Kışlaların ortasındaki sekiz köşeli cami ocağın toplanma yeriydi. Yangından ve yıkımdan sonra meydanın adı da silindi: Etmeydanı’na Ahmediye Meydanı dendi.', yer: [-1.5, 4.4, -37.6], duzey: 'tahmin', kaynak: [{ ad: 'TDV İslâm Ansiklopedisi, “Orta Cami”' }, { ad: 'K. Beydilli, “Vak‘a-i Hayriyye”' }], menzil: 20 },
   ],
-  gez: { baslangic: [-4.6, 21.5, 168], alan: [-17, -37, 17, 44], adim: 0.25 },
+  gez: { baslangic: [-4.6, 21.5, 168], alan: [-27, -37, 27, 50], adim: 0.25 },
   pisir: { zeminYogun: 0.8 },
   cekim: { 'vaka-i-hayriye': { yol: [{ p: [-26, 17, 50], b: [2, 4, -8], a: 40 }, { p: [-4.6, 2.05, 21.4], b: [0.4, 3.9, 0], a: 42 }, { p: [-2.4, 2.2, 18.8], b: [0.8, 4.0, -4], a: 43 }, { p: [0.9, 4.4, 14.8], b: [1.4, 4.4, -12], a: 45 }], sure: 34, gelis: 5, dar: [{ p: [-8, 8, 40], b: [1, 4, 0], a: 50 }, { p: [-3.4, 2.6, 24], b: [0.6, 4.4, 0], a: 52 }, { p: [0.4, 4.2, 18], b: [1, 5, -10], a: 54 }], olay: 0 } },
   ses: { ruzgar: 0.25, kalabalik: 0.75, tezahurat: 0.35, ates: 0.55, kus: 0.1 },

@@ -88,3 +88,32 @@ export const HAT_V = `${KOSE}${ORTAK}attribute vec3 yon; attribute vec2 o; attri
 void main(){ vec4 p=projectionMatrix*viewMatrix*vec4(position,1.); vec4 q=projectionMatrix*viewMatrix*vec4(position+yon*40.,1.); vec2 u=normalize((q.xy/q.w-p.xy/p.w)*uEkran+vec2(1e-5,0.)); vec2 n=vec2(-u.y,u.x); p.xy+=(n*o.x+u*o.y)*uKal/uEkran*2.*p.w; p.z-=.0009*p.w; vA=a; vO=o.x; vP=position; gl_Position=p; }`;
 export const HAT_F = `${ORTAK}uniform vec3 uRenk; uniform float uI,uCizik,uOp; varying float vA,vO; varying vec3 vP;
 void main(){ if(vA>uI) discard; float k=1.-smoothstep(.34,.5,abs(vO)); float op=mix(1.,k,step(vA,.9999)); if(uCizik>0.) op*=smoothstep(.0,.08,abs(fract(vA*uCizik)-.5)-.18); vec3 c=uRenk+vec3(1.,.85,.5)*exp(-(uI-vA)*26.)*step(uI,.999)*.8; gl_FragColor=vec4(sisle(c,vP),op*uOp); }`;
+
+/** Açılışın bulutu: ekranı kaplayan üç kat, kamera içinden geçerken dışa açılır. Kenarı haritanın kıyı çizgisi gibi altın eş çizgili. */
+export const BULUT_V = /* glsl */ `
+varying vec2 vP;
+void main() { vP = position.xy; gl_Position = vec4(position.xy, 0., 1.); }`;
+export const BULUT_F = /* glsl */ `
+varying vec2 vP;
+uniform float uK, uEn, uT, uSiddet;
+float h2(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float g2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (6. * f - 15.) + 10.); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + 1.), f.x), f.y); }
+float yigin(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * g2(p); p = mat2(1.62, 1.18, -1.18, 1.62) * p; a *= .5; } return s; }
+void main() {
+  vec2 q = vP * vec2(max(uEn, 1.), max(1. / uEn, 1.)) * .62;
+  vec4 C = vec4(0.);
+  for (int i = 0; i < 3; i++) {
+    float n = float(i), yol = clamp(uK * 1.5 - n * .22, 0., 1.), b = 1. + 3.4 * yol * yol * (1. + n * .4);
+    vec2 p = q / b * (2.1 - n * .35) + vec2(n * 7.3 + uT * .012, n * 3.1);
+    float taban = yigin(p), d = taban + .34 * yigin(p * 2.3 + 4.) - .17, acik = length(q) * (.55 - .2 * n);
+    float esik = mix(.24, .98 + .25 * n, yol) - acik * .22 * (1. - yol), k = smoothstep(esik, esik + .2, d);
+    float w = fwidth(d) * 1.1, e = abs(fract((d - esik) * 8. + .5) - .5) / 8., ciz = (1. - smoothstep(w * .5, w * 1.6, e)) * k * smoothstep(.55, .0, d - esik);
+    float isik = clamp(.45 + (taban - yigin(p + vec2(.07, .09))) * 3.8, 0., 1.);
+    vec3 r = mix(vec3(.022, .018, .016), vec3(.44, .33, .21), isik * isik * smoothstep(esik - .05, esik + .5, d + .12)) + vec3(.55, .37, .16) * ciz * (.16 + .1 * n);
+    float a = k * (1. - smoothstep(.72, 1., yol));
+    C.rgb = mix(C.rgb, r, a); C.a = a + C.a * (1. - a);
+  }
+  if (C.a < .003) discard;
+  gl_FragColor = vec4(C.rgb, C.a) * uSiddet;
+  #include <colorspace_fragment>
+}`;
